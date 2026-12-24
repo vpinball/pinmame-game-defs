@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Reproduce Bally Skateball's curated definition and recreation note.
 
-Semantic decisions live in this file and the pinned source tables. Spatial
-decisions are an independently reviewable seed. Generation never requires the
-external evidence roots; --verify-extraction checks them explicitly.
+Semantic decisions live in this file and the pinned source tables. The spatial seed
+holds the retained table's own positions; the photo register confirms or replaces them
+and adds the devices that the table lacks. Generation never requires the external
+evidence roots; --verify-extraction checks them explicitly.
 """
 from __future__ import annotations
 
@@ -20,15 +21,19 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
 from pinmame_game_defs.jsonio import canonical_bytes, file_sha256
 from pinmame_game_defs.conflicts import unresolved_conflicts
 import build_external_evidence_manifest as external_manifest
+import photo_cameras
+import playfield_register
 
 MACHINE_ID = "bally.skateball.1980"
-DEFINITION = ROOT / "machines/partial/bally/skateball-1980.json"
-AUTHOR_READY = ROOT / "machines/author-ready/bally/skateball-1980.json"
+DEFINITION = ROOT / "machines/author-ready/bally/skateball-1980.json"
+PARTIAL = ROOT / "machines/partial/bally/skateball-1980.json"
 KNOWLEDGE = ROOT / "knowledge/bally/skateball-1980.md"
 SEEDS = ROOT / "tools/seeds/bally"
 SOURCES = SEEDS / "skateball-1980-sources.json"
 SPATIAL = SEEDS / "skateball-1980-spatial.json"
 KNOWLEDGE_SEED = SEEDS / "skateball-1980-knowledge.md"
+REGISTER = SEEDS / "skateball-1980-photo-register.json"
+CAMERAS = SEEDS / "skateball-1980-cameras.json"
 REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
 CORE = "pinmame.core.46e1a01a0f73"
 PROFILE = "controller-profile.pinmame-by35"
@@ -39,7 +44,18 @@ TABLE = "vpx-table.skateball.1-0-4"
 LIBRARY = "vpinmame-library.bally-vbs"
 RUNTIME = "runtime.skateball.skatebll.switch-2-and-19-in-play"
 SERVICE_RUNTIME = "runtime.skateball.service-tests"
+OPTIONS = "rom-static.skateball.option-switches"
 LANE_PHOTO = "human-review.skateball.photo-026"
+LIT_REAR = "photo.skateball.original-b-rear"
+OLD_REAR = "photo.skateball.original-a-rear"
+BANK_PHOTOS = ("photo.skateball.drop-bank-skate", "photo.skateball.drop-bank-skate-fitted", "photo.skateball.drop-bank-skate-slot", "photo.skateball.drop-bank-three")
+# Page of the photo register -> source of the photograph.
+PAGE_SOURCES = {
+    "reproduction-top": "photo.skateball.reproduction-top", "reproduction-under": "photo.skateball.reproduction-under",
+    "original-a-top": "photo.skateball.original-a-top", "original-a-under": "photo.skateball.original-a-under",
+    "original-b-under": "photo.skateball.original-b-under", "rebuilt-top": "photo.skateball.rebuilt-top",
+}
+CAMERA_SOURCES = {"original-a-top": "photo.skateball.original-a-top", "original-a-rear": OLD_REAR, "original-b-rear": LIT_REAR}
 
 
 def load(path: Path) -> dict:
@@ -75,18 +91,18 @@ SWITCHES = {
     4: ("Middle left drop target", "leaf", False, "Middle three-target bank, left", []),
     5: ("Saucer", "leaf", False, "Upper-right saucer", []),
     6: ("Credit button", "button", False, "Coin door", ["cabinet.credit-button"]),
-    7: ("Tilt", "tilt", False, "Panel, plumb bob and ball tilt contacts", ["cabinet.tilt"]),
+    7: ("Tilt", "tilt", False, "Panel tilt under the playfield; plumb bob and roll cage in the cabinet", ["cabinet.tilt"]),
     8: ("Outhole", "leaf", False, "Outhole below the flippers", ["internal.trough"]),
     9: ("Coin III (right)", "leaf", True, "Coin door, right coin chute", ["cabinet.coin-door"]),
     10: ("Coin I (left)", "leaf", True, "Coin door, hinge-side coin chute", ["cabinet.coin-door"]),
     11: ("Coin II (middle)", "leaf", True, "Coin door, middle coin chute", ["cabinet.coin-door"]),
-    13: ("Number 3 lane", "leaf", True, "Rear rollover lane #3", []),
-    14: ("Number 2 lane", "leaf", True, "Rear rollover lane #2", []),
-    15: ("Number 1 lane", "leaf", True, "Rear rollover lane #1", []),
+    13: ("Number 3 lane", "leaf", True, "Rear rollover lane #3, right", []),
+    14: ("Number 2 lane", "leaf", True, "Rear rollover lane #2, middle", []),
+    15: ("Number 1 lane", "leaf", True, "Rear rollover lane #1, left", []),
     16: ("Slam tilt", "tilt", False, "Coin door and cabinet", ["cabinet.slam-tilt"]),
     17: ("Drop-target and rebound scoring contacts", "leaf", True, "Three drop-target hit contacts and four 30-point rebound contacts", []),
     18: ("B lane", "leaf", True, "Right side lane B", []),
-    19: ("A lane", "leaf", True, "Right side lane A", []),
+    19: ("A lane", "leaf", True, "Left side lane A", []),
     20: ("E drop target", "leaf", False, "Five-target SKATE bank, E", []),
     21: ("T drop target", "leaf", False, "Five-target SKATE bank, T", []),
     22: ("A drop target", "leaf", False, "Five-target SKATE bank, A", []),
@@ -97,7 +113,7 @@ SWITCHES = {
     28: ("Top left drop target", "leaf", False, "Top three-target bank, left", []),
     30: ("Lower rollover button", "leaf", True, "Lower star rollover button", []),
     31: ("Upper rollover button", "leaf", True, "Upper star rollover button", []),
-    32: ("Right flipper lane-change contact", "button", False, "Right cabinet flipper button, matrix contact", ["flipper.button.right"]),
+    32: ("Right flipper lane-change contact", "button", False, "Right cabinet flipper button, matrix contact", ["flipper.lower.right.button"]),
     33: ("Spinner", "leaf", True, "Spinner", []),
     34: ("Right outlane", "leaf", True, "Right outlane special", []),
     35: ("Left outlane", "leaf", True, "Left outlane special", []),
@@ -108,7 +124,7 @@ SWITCHES = {
     40: ("Left thumper bumper", "leaf", True, "Left thumper bumper", []),
 }
 BLANK_SWITCHES = {1, 12, 25, 29}
-CABINET = {6, 7, 9, 10, 11, 16, 32}
+CABINET = {6, 9, 10, 11, 16, 32}
 
 
 def matrix_switch(number: int, evidence: dict) -> dict:
@@ -126,19 +142,30 @@ def matrix_switch(number: int, evidence: dict) -> dict:
     if number == 2:
         notes += ["Legacy evidence mislabelled public 1 as tilt and public 2 as a ball-roll tilt. The factory table leaves 1 blank, puts all three tilts at 7, and names 2 MIDDLE RIGHT DROP TARGET. The retained gameplay trace closes 3 and 4 then 2 and the ROM resets the middle bank at output 10 without tilting."]
     if number == 17:
-        notes += ["The printed table names '3 DROP TARGET & 4 30 POINT REBOUNDS': seven physical contacts share this address. The scoring contacts are separate from the eleven latched target-down switches; the VPX uses sw17a-sw17g as pulse triggers."]
+        notes += ["The printed table names '3 DROP TARGET & 4 30 POINT REBOUNDS': seven physical contacts share this address. The scoring contacts are separate from the eleven latched target-down switches. Photographs of the banks out of their slots show one leaf strip per bank, beside the target levers, that every target of the bank strikes as it falls; it stands in the short stub at the rear side of the slot, between A and T on the SKATE bank and between the center and right targets on the two others. Positions 3, 4 and 7 are the closed ends of those stubs, measured on the board's openings; the table's walls sw17c, sw17d and sw17g stand up to 0.03 away. The four others are leaf switches behind rebound rubbers, each in its own hole in the board. The table pulses the address from its walls sw17a to sw17g."]
     if number == 32:
         notes += ["This independently wired matrix contact rotates the 1-2-3 lane awards. A recreation must assert it with the right cabinet button as well as public 82, which supplies the synthetic right-flipper state. It is neither an EOS input nor a copied FLIP_SWNO address."]
     if number in (13, 15):
-        notes += ["The manual's self-test table assigns public 13 to lane #3 and public 15 to lane #1 without specifying their sides. Figure V draws the rear rollover circles left-to-right 15, 14, 13, corroborating relative number order, but its differing upper-playfield geometry is not fitted to validate absolute placements or as-built artwork. The retained JPSalas table pairs switch 13 and lamp 24 at the left lane, and switch 15 and lamp 56 at the right. Its artwork and the physical replacement board in photo-026 instead label lane #1 left and #3 right. The observed placement follows that replacement-board orientation; original 1980 artwork orientation remains unverified. This is an observed layout mismatch, not a factory-proven table defect."]
+        side, other, wall = ("right", "left", "Trigger.sw15") if number == 13 else ("left", "right", "Trigger.sw13")
+        notes += [f"The manual's self-test table names public {number} lane #{3 if number == 13 else 1} without a side, and Figure V draws the lanes 15, 14, 13 from left to right. The inserts of two original boards print 1 left, 2 in the middle and 3 right, as the reproduction board and the table's artwork do, so this is the {side} lane. The retained table instead closes {number} from its {other} lane and lights lamp {24 if number == 13 else 56} there, a defect of that table; the placement is the {side} lane's trigger, {wall}."]
+    if number == 7:
+        notes += ["Three normally open contacts share the address: the panel tilt under the playfield, the plumb bob and the roll cage. The cabinet sheet W-1186-8 draws the last two in parallel on A4J3-2 and A4J3-15. The placement is the foot of the panel tilt's bracket at the front right of the underside, measured on photographs of two original boards; the other two are in the cabinet."]
+    if number == 8:
+        notes += ["The placement is the outhole cut-out in the front edge of the board, measured on photographs of an original and a reproduction board. The table has only a helper that destroys the ball below it."]
+    if number == 33:
+        notes += ["The spinner hangs between two posts above the board, so its place needs two views: three photographs put its plate 0.004 from the table's Spinner object, 57 table units above the wood. The linkage to the switch below runs through a hole beside its left post."]
+    if number in (36, 37):
+        notes += ["Two leaf switches in parallel, one behind each end of the rubber: the rear one in the first slot beside the kicker arm, the front one in a hole of its own. Both are measured on the board's openings and on undersides that show the switches."]
+    if number in {2, 3, 4, 20, 21, 22, 23, 24, 26, 27, 28}:
+        notes += ["The placement is the target's plate in the bank's slot. The plates divide the slot evenly, and the slot's ends, read on the board's picture and two photographs, put this plate within 0.01 of the table's wall."]
     physical = {"switch_type": contact, "location": location, "notes": " ".join(notes)}
-    if number in {7, 16, 17}:
-        physical["quantity"] = {7: 3, 16: 2, 17: 7}[number]
+    if number in {7, 16, 17, 36, 37}:
+        physical["quantity"] = {7: 3, 16: 2, 17: 7, 36: 2, 37: 2}[number]
     item = {"id": f"switch.{slug(label)}", "label": label, "kind": "switch",
             "binding": {"group": "pinmame.input.switch", "device": number},
             "aliases": aliases("pinmame.switch", number) + [{"namespace": "manual.address", "value": f"{number:02d}"}],
             "normally_closed": False, "pulse": pulse, "availability": "used", "physical": physical,
-            "provenance": prov(MANUAL, SCHEMATIC, SCRIPT, CORE, *([RUNTIME] if number == 2 else []))}
+            "provenance": prov(MANUAL, SCHEMATIC, SCRIPT, CORE, *([RUNTIME] if number == 2 else []), *([OLD_REAR, LIT_REAR, LANE_PHOTO] if number in (13, 15) else []), *(BANK_PHOTOS if number == 17 else []))}
     if number == 8:
         item["initial_active"] = True
     if roles:
@@ -171,6 +198,14 @@ DIP_FUNCTIONS = {
 }
 
 
+UNUSED_DIP = (
+    "The manual's adjustment pages (PDF 9-12) assign every other option switch and never mention S{n}, and the retained table's option form does not name it. "
+    "The program does not use it: of the four RAM bytes that hold the option switches, none of the three ROM sets keeps this bit in any instruction that addresses them directly, "
+    "while they do test every switch that has a function. Whole-game runs of skatebll with S{n} changed, alone and together with the other three, gave the same scores, lamps and solenoids at every step, "
+    "leaving out the nine lamps that move on by a timer, and control runs with S7, S24 and S30 changed did differ. The runs, not the static reading, cover reads through an index register."
+)
+
+
 def all_inputs(evidence: dict) -> list[dict]:
     inputs = []
     for number, label, role, location in [(-7, "Self-test button", "service.self-test", "Inside coin door"),
@@ -192,7 +227,9 @@ def all_inputs(evidence: dict) -> list[dict]:
                 "spatial": na("cabinet_or_service" if used else "unused", CORE, SCHEMATIC),
                 "physical": {"notes": "The driver declares FLIP_SW(FLIP_L) without FLIP_SWNO, FLIP_SOL, FLIP_EOS or upper bits. The ROM reads columns 1-6, never generic column 11. Only lower button bits 82/84 feed core_updateSw's synthetic output pairs; the other positions have no consumer on this driver."}}
         if used:
-            item.update(normally_closed=False, pulse=False, roles=[f"flipper.button.{side.lower()}"])
+            item.update(normally_closed=False, pulse=False, roles=[f"flipper.lower.{side.lower()}.button"],
+                        wiring={"board": "Solenoid driver / voltage regulator A3", "control_connection": f"A3J2-{1 if n == 82 else 2}", "control_wire": "10" if n == 82 else "20",
+                                "return_connection": "A2J2-9", "return_wire": "70"})
             item["physical"].update(switch_type="button", location=f"{side} cabinet flipper button")
             item["physical"]["notes"] += " Each button operates two physical flipper assemblies on its side."
             if n == 82:
@@ -200,15 +237,15 @@ def all_inputs(evidence: dict) -> list[dict]:
         inputs.append(item)
     for n in range(1, 33):
         known = n in DIP_FUNCTIONS
-        notes = DIP_FUNCTIONS.get(n, "No function is assigned in the game's complete adjustment pages or the retained table's DIP dialog. Its physical bank exists, but no function or non-use is inferred.")
+        notes = DIP_FUNCTIONS.get(n, UNUSED_DIP.format(n=n))
         notes += f" PinMAME's BY35 input-port default is {'ON' if n in (20, 21) else 'OFF'}."
         if n in (25, 26):
             notes += " On skatebla, S25 and S26 both ON enable free play instead, per its retained archive's info.txt."
-        inputs.append({"id": f"dip.option-switch-{n}", "label": f"MPU option switch S{n}" if known else f"Undocumented MPU option switch S{n}",
+        inputs.append({"id": f"dip.option-switch-{n}", "label": f"MPU option switch S{n}",
                        "kind": "dip_switch", "binding": {"group": "pinmame.input.dip", "device": n},
                        "aliases": [{"namespace": "pinmame.dip", "value": str(n)}, {"namespace": "manual.address", "value": f"S{n}"}],
-                       "availability": "used" if known else "unknown", "physical": {"switch_type": "dip", "location": "MPU A4, backbox", "notes": notes},
-                       "provenance": prov(MANUAL, CORE, SCRIPT), "spatial": na("dip_switch", MANUAL)})
+                       "availability": "used" if known else "unused", "physical": {"switch_type": "dip", "location": "MPU A4, backbox", "notes": notes},
+                       "provenance": prov(*(() if known else (OPTIONS,)), MANUAL, CORE, SCRIPT), "spatial": na("dip_switch", MANUAL)})
     return inputs
 
 
@@ -227,6 +264,14 @@ COILS = {
     15: ("Right slingshot", 5, "coil", "AO-26-1200", False),
     18: ("Coin lockout", 12, "coil", "FO-36-7000", True),
     19: ("K1 flipper-enable relay", 13, "relay", None, True),
+}
+
+COIL_PLACES = {
+    2: " The placement is the saucer's hole, which the coil's plunger empties from below.",
+    7: " The placement is the outhole cut-out in the front edge of the board, where the coil's arm throws the ball.",
+    **{n: " The coil is part of the bank under the board; the placement is the middle target of the bank it raises." for n in (8, 9, 10)},
+    **{n: " The placement is the bumper's middle." for n in (11, 12, 13)},
+    **{n: " The placement is the slot in which the kicker's arm moves, beside the rear leaf switch, measured on the board's openings; undersides show the arm there." for n in (14, 15)},
 }
 
 # Each tuple is (physical label, connector pin, literal wire code). The public
@@ -284,16 +329,23 @@ def lamp_output(number: int) -> dict:
     if number in (11, 12, 27, 28, 40, 43, 44, 57, 60):
         notes += ["The board also exposes this same SCR net on a connector pin marked N/U for that branch. The N/U branch does not make the populated load unused; all sixty decoded addresses have a fitted lamp."]
     if number in (25, 57):
-        notes += ["The retained JPSalas table swaps its left and right bumper-lamp bindings: NFadeL 25 names left Bumper1L and NFadeL 57 names right Bumper2L. The physical schematic fixes 25 at the right bumper and 57 at the left; this is a table defect, and any assembly-center projection follows the physical identity. The supplemental VPW table binds the bumper lamps to their correct physical sides."]
+        notes += ["The retained JPSalas table swaps its left and right bumper-lamp bindings: NFadeL 25 names left Bumper1L and NFadeL 57 names right Bumper2L. The physical schematic fixes 25 at the right bumper and 57 at the left; this is a table defect, and the placement follows the schematic. The supplemental VPW table binds the bumper lamps to their correct sides."]
+    if number in (25, 41, 57):
+        notes += ["The bulb stands in the middle of the bumper, under its cap; the bumper's cut-out in the board confirms the table's position."]
     if number in (24, 56):
-        notes += ["The lamp wiring table names public 24 lane #3 and public 56 lane #1 without assigning sides. The retained JPSalas script drives lamp 24 through Light.l24 on the left and lamp 56 through Light.l56 on the right, matching its switch 13/15 pairing. The table artwork and physical replacement board in photo-026 label #1 left and #3 right; the manual's Figure V corroborates the switches' relative number order but is not an absolute placement fit. This is an observed mismatch with that replacement/artwork; original 1980 artwork orientation remains unverified. No lamp socket position is adopted from these render lights."]
+        side, other = ("right", "left") if number == 24 else ("left", "right")
+        notes += [f"The lamp wiring table names public {number} lane #{3 if number == 24 else 1} without a side. The inserts of two original boards print 1 left and 3 right, so it is the {side} insert. The retained table lights its {other} insert from it (Light.l{number}), together with its swapped lane switches; that is a defect of the table."]
     if number in (7, 23, 39):
         notes += ["The factory wiring and physical insert artwork label the saucer awards 20K, 30K and 50K. The manual's feature prose instead says 50K and 100K on early SKATE completions; that stale rule wording does not rename the observed inserts."]
     item = {"id": f"lamp.{slug(label)}", "label": label, "kind": "lamp", "availability": "used",
             "physical": {"location": "Backbox" if number in BACKBOX_LAMPS else "Playfield apron credit window" if number == 59 else "Playfield", "notes": " ".join(notes)},
             "wiring": {"board": "Lamp driver A5 AS-2518-23", "driver_transistor": f"Q{SCRS[decoder][output]}",
                        "drive_connection": connector, "drive_wire": wire},
-            "provenance": prov(SCHEMATIC, CORE, *([MANUAL, SCRIPT, TABLE, LANE_PHOTO] if number in (24, 56) else []))}
+            "provenance": prov(SCHEMATIC, CORE, *([MANUAL, SCRIPT, TABLE, OLD_REAR, LIT_REAR, LANE_PHOTO] if number in (24, 56) else []))}
+    if number == 59:
+        item["physical"]["notes"] += " The socket hangs under the front left of the board, behind the apron's window; its place is measured on photographs of three boards."
+    if number not in BACKBOX_LAMPS:
+        item["physical"]["quantity"] = 1
     if number in BACKBOX_LAMPS:
         item["spatial"] = na("cabinet_or_service", SCHEMATIC)
         item["roles"] = ["cabinet.backglass"]
@@ -308,12 +360,14 @@ def all_outputs(evidence: dict) -> list[dict]:
             physical = {"location": label, "notes": f"Factory solenoid self-test number {test:02d}; this is distinct from public address {n}. The game's own A3 schematic traces the decoder/continuous PIA line to this load."}
             if part:
                 physical["part_number"] = part
+            physical["notes"] += COIL_PLACES.get(n, "")
             item = {"id": f"device.{slug(label)}", "label": label, "kind": kind,
                     "binding": {"group": "pinmame.output.solenoid", "device": n},
                     "aliases": aliases("pinmame.coil", n) + [{"namespace": "manual.self-test", "value": f"{test:02d}"}],
                     "availability": "used", "physical": physical, "provenance": prov(MANUAL, SCHEMATIC, CORE, SCRIPT, SERVICE_RUNTIME)}
             if cabinet:
                 item["spatial"] = na("cabinet_or_service", MANUAL, SCHEMATIC)
+                item["roles"] = [{6: "cabinet.knocker", 18: "cabinet.coin-door", 19: "cabinet.relay"}[n]]
             if n == 19:
                 item["physical"]["notes"] += " The retained gameplay trace raises this at game start, holds it through all three balls and right-button presses, and drops it at game over. It enables all four flippers; it is not an upper-right flipper output."
                 item["provenance"] = prov(MANUAL, SCHEMATIC, CORE, RUNTIME)
@@ -325,25 +379,28 @@ def all_outputs(evidence: dict) -> list[dict]:
                     "availability": "unused", "physical": {"notes": "The game's A3 solenoid-driver drawing marks the corresponding load N/U; the connector and playfield wiring fit no coil. A power-up/test pulse is output state, not a physical load."},
                     "provenance": prov(SCHEMATIC, CORE, SERVICE_RUNTIME), "spatial": na("unused", SCHEMATIC)}
             if n in (17, 20):
-                item.update(id=f"output.unfitted-continuous-{n}", label=f"Unfitted continuous output {n}", availability="unknown")
+                item.update(id=f"output.unfitted-continuous-{n}", label=f"Unfitted continuous output {n}")
                 item["physical"]["notes"] = (
-                    f"The game's A3 drawing positively marks the physical load behind continuous output {n} N/U, and the connector/playfield wiring fits no load. "
-                    "All three retained ROM runs publish a startup burst at outputs 17-20; the exact rising and falling edges remain recorded as observations. "
-                    "The PIA writes or ROM initialization causing that burst have not been established. Inverted PIA transport and startup timing alone do not explain its cause, so availability remains unknown. "
-                    "The not-applicable spatial record describes documented physical non-fitment; it does not resolve the published state."
+                    f"The game's A3 drawing marks the load behind continuous output {n} N/U, the connector and playfield wiring fit none, and the manual's solenoid table names thirteen loads without one here. "
+                    "The retained runs of all three ROMs show the address asserted only in the power-on pulse that briefly drives all four continuous outputs 17-20 together, "
+                    "never during the self tests or a game. The start-up code makes the port's lines outputs before it writes the off state to them; the edges and the code are in the startup excerpt."
                 )
-                item["provenance"] = prov(SCHEMATIC, CORE, SERVICE_RUNTIME, status="observed")
+                item["provenance"] = prov(MANUAL, SCHEMATIC, CORE, SERVICE_RUNTIME)
         outputs.append(item)
     for n, side, duplicate in [(45, "Right", True), (46, "Right", False), (47, "Left", True), (48, "Left", False)]:
         label = f"{side} synthetic flipper power state" if duplicate else f"{side} flipper pair"
         physical = {"notes": f"PinMAME fabricates outputs {45 if side == 'Right' else 47}/{46 if side == 'Right' else 48} together from button {82 if side == 'Right' else 84} while relay 19 is enabled. Both remain asserted for the held closure; neither measures EOS or individual winding timing."}
         if not duplicate:
             physical.update(quantity=2, part_number="AQ-25-500/34-4500", location=f"Upper and lower {side.lower()} flipper assemblies")
-            physical["notes"] += " The manual counts four flippers. The retained table's lower-side callback moves both flippers on that side; no separate upper output exists on this driver."
+            physical["notes"] += " The manual counts four flippers. The retained table's lower-side callback moves both flippers on that side; no separate upper output exists on this driver. The placements are the two bushings through which the flippers' shafts pass."
         item = {"id": f"output.{slug(label)}" if duplicate else f"device.{slug(label)}", "label": label,
                 "kind": "virtual" if duplicate else "coil", "binding": {"group": "pinmame.output.solenoid", "device": n},
                 "aliases": aliases("pinmame.coil", n), "availability": "used", "physical": physical,
                 "provenance": prov(CORE, PROFILE, MANUAL, SCHEMATIC, SCRIPT, SERVICE_RUNTIME)}
+        if not duplicate:
+            right = side == "Right"
+            item["wiring"] = {"board": "Hard-wired flipper circuit switched by the K1 relay", "control_connection": f"A3J2-{1 if right else 2}", "control_wire": "10" if right else "20",
+                              "drive_connection": f"A3J1-{9 if right else 8}", "drive_wire": "70" if right else "40"}
         if duplicate:
             item["spatial"] = na("virtual", CORE, PROFILE)
         outputs.append(item)
@@ -351,7 +408,84 @@ def all_outputs(evidence: dict) -> list[dict]:
         data = lamp_output(n)
         data.update(binding={"group": "pinmame.output.lamp", "device": n}, aliases=aliases("pinmame.lamp", n))
         outputs.append(data)
-    return outputs
+    return outputs + general_illumination()
+
+
+ALWAYS_ON = ("It is on whenever the machine is on; no driver and no PinMAME output switches it, so its binding is the controller profile's own "
+             "identity for the string and not an output address.")
+BACK_BOX = ("The A1 insert block of the plug-connector sheet draws each of the two back box strings as one lamp symbol with blank count parentheses, and joins the two feeds and the two returns at junction dots, "
+            "so the strings are in parallel. A photograph of the light board shows one soldered chain of 26 general illumination sockets, fed at two points, besides the sockets of the switched lamps; it does not show which bulbs belong to which feed, "
+            "so no count is recorded for either string. Both are on together whenever the machine is on, and how the bulbs divide between them changes nothing a player sees. ")
+GI_STRINGS = [
+    # id, label, location, notes, quantity, roles, sources, (power pin, wire, return pin, wire)
+    ("gi.general-illumination", "General illumination", "Playfield",
+     "The playfield's #44 bulbs outside the lamp matrix. The playfield wiring sheet draws the string as one lamp symbol without a count, so the bulbs are counted on the undersides of a reproduction board fitted with its sockets and of two wired original boards: 29 sockets "
+     "belong to no lamp circuit. Every other opening in the board is accounted for: an insert or bumper with its own circuit, a switch, a mechanism, or the hole of the spinner's linkage. ",
+     29, None, (SCHEMATIC, MANUAL, *(s for p, s in PAGE_SOURCES.items() if p.endswith("under"))), ("A2J1-5", "70", "A2J1-1", "50")),
+    ("gi.back-box-first", "Back box general illumination, first string", "Back box insert A1", BACK_BOX, None, "cabinet.backglass", (SCHEMATIC, "photo.skateball.back-box"), ("A2J3-11", "10", "A2J3-2", "50")),
+    ("gi.back-box-second", "Back box general illumination, second string", "Back box insert A1", BACK_BOX, None, "cabinet.backglass", (SCHEMATIC, "photo.skateball.back-box"), ("A2J3-10", "70", "A2J3-1", "40")),
+    ("gi.coin-door", "Coin door general illumination", "Coin door",
+     "The cabinet wiring sheet W-1186-8, which Bally bound into Skateball's schematics, draws three lamps in parallel between these two pins on the GEN. ILL. BUS. ",
+     3, "cabinet.coin-door", (SCHEMATIC,), ("A2J2-1", "38", "A2J2-5", "41")),
+]
+
+
+def general_illumination() -> list[dict]:
+    result = []
+    for number, (identity, label, location, notes, quantity, role, refs, (power, power_wire, back, back_wire)) in enumerate(GI_STRINGS, 1):
+        item = {"id": identity, "label": label, "kind": "gi", "binding": {"group": "physical.output.gi", "device": number}, "aliases": [], "availability": "used",
+                "physical": {"location": location, "notes": notes + ALWAYS_ON}, "provenance": prov(*refs, PROFILE),
+                "wiring": {"board": "Transformer and rectifier A2, uncontrolled", "nominal_voltage_v": 5.9, "voltage_type": "ac",
+                           "power_connection": power, "power_wire": power_wire, "return_connection": back, "return_wire": back_wire}}
+        if quantity:
+            item["physical"]["quantity"] = quantity
+        if role:
+            item["roles"] = [role]
+            item["spatial"] = na("cabinet_or_service", SCHEMATIC)
+        else:
+            item["physical"]["part_number"] = "E-125-22"
+        result.append(item)
+    return result
+
+
+def device_of(placement: str) -> str:
+    """The key, family and address, of the device that a placement ID of this record belongs to."""
+    if placement.startswith("gi.general-illumination."):
+        return "gi:1"
+    family, number, _ = placement.split(".")
+    return f"{family}:{number}"
+
+
+def place_devices(devices: dict[str, dict], table_points: dict[str, dict]) -> None:
+    """Give every device its placements: the table's where the photographs confirm it, the measured ones elsewhere."""
+    register, cameras = load(REGISTER), load(CAMERAS)
+    recorded = {point["id"]: (point["x"], point["y"]) for spatial in table_points.values() for point in spatial["placements"]}
+    measured = playfield_register.evaluate(register, recorded)["positions"]
+    scan = register["pages"]["table-playfield"]
+    objects = {name: (read["pixel"][0] / scan["image"]["width"], read["pixel"][1] / scan["image"]["height"]) for name, read in scan["reads"].items()}
+    raised = photo_cameras.evaluate(cameras, {**objects, **recorded})
+    placed: dict[str, dict] = {}
+    for name, item in measured.items():
+        if not item["enclosed"] and "extrapolation" not in item:
+            raise ValueError(f"{name}: no photograph's controls enclose it")
+        kept = any("object" in check for check in item["checks"])
+        x, y = recorded[name] if kept else (item["x"], item["y"])
+        pages = [PAGE_SOURCES[page] for page in dict.fromkeys([item["page"], *(check["page"] for check in item["checks"] if "page" in check)]) if page in PAGE_SOURCES]
+        placed[name] = {"x": x, "y": y, "refs": [*((TABLE, SCRIPT) if kept else (TABLE,) if item["page"] == "table-playfield" else ()), *pages]}
+    for name, part in cameras["parts"].items():
+        if "placement" in part:
+            x, y = recorded[part["placement"]]
+            placed[part["placement"]] = {"x": x, "y": y, "refs": [TABLE, SCRIPT, *(CAMERA_SOURCES[key] for key in part["reads"])]}
+            assert raised["parts"][name]["offset"] <= raised["limit"]
+    missing = sorted(set(recorded) - set(placed))
+    if missing:
+        raise ValueError(f"No photograph confirms {missing}")
+    for name in sorted(placed, key=lambda value: (device_of(value), value)):
+        device, point = devices[device_of(name)], placed[name]
+        refs = [*point["refs"], *([OLD_REAR, LIT_REAR] if name in {"switch.13.position-1", "switch.15.position-1", "lamp.24.position-1", "lamp.56.position-1"} else [])]
+        role = "sensor" if name.startswith("switch.") else "effect" if name.startswith("solenoid.") else "emitter"
+        spatial = device.setdefault("spatial", {"status": "validated", "placements": []})
+        spatial["placements"].append({"id": name, "role": role, "space": "playfield", "x": point["x"], "y": point["y"], "provenance": prov(*refs)})
 
 
 def mechanisms(inputs: list[dict], outputs: list[dict]) -> tuple[list[dict], list[dict]]:
@@ -363,7 +497,7 @@ def mechanisms(inputs: list[dict], outputs: list[dict]) -> tuple[list[dict], lis
                                        ("middle-bank", "Middle three-target bank", 10, [2, 3, 4])]:
         items.append({"id": f"mechanism.{slug_}", "label": label, "kind": "drop_target_bank",
                       "actuators": [outs[coil]], "sensors": [ins[n] for n in sensors],
-                      "behavior": f"{len(sensors)} independently latched drop targets; each down contact remains closed until the shared reset coil at public {coil} raises the bank. The script maps the target-down addresses {', '.join(map(str, sensors))} individually and raises all together on that output. Start/reset actions come from the ROM; do not substitute an all-down software timer. The three extra hit-scoring contacts on shared switch 17 are separate from these latched contacts; see the recreation note for their fitment.",
+                      "behavior": f"{len(sensors)} independently latched drop targets; each down contact remains closed until the shared reset coil at public {coil} raises the bank. The script maps the target-down addresses {', '.join(map(str, sensors))} individually and raises all together on that output. Start/reset actions come from the ROM; do not substitute an all-down software timer. A second leaf strip on the bank, which every target strikes as it falls, pulses the shared scoring switch 17; see the recreation note.",
                       "provenance": prov(MANUAL, SCHEMATIC, SCRIPT)})
     for slug_, label, coil, sensor, text in [
         ("outhole", "Single-ball outhole and serve", 7, 8, "One ball rests in the outhole at startup, closing 8. Output 7 kicks it toward the shooter lane and the switch opens as the ball leaves. The manual shooter then launches it; no shooter switch, multiball trough stack or ball lock is evidenced."),
@@ -400,21 +534,11 @@ def build_definition() -> dict:
             if item["binding"]["device"] in (46, 48):
                 item["physical"]["notes"] += " Named legacy flipper aliases follow their physical side to this synthetic pair; their former numeric bindings at continuous outputs 17/18/19/20 were incorrect. Numeric aliases remain address-bound."
     mechs, relationships = mechanisms(inputs, outputs)
-    devices = {f"{('switch' if d['binding']['group'] == 'pinmame.input.switch' else 'lamp' if d['binding']['group'] == 'pinmame.output.lamp' else 'solenoid')}:{d['binding']['device']}": d
+    devices = {f"{('switch' if d['binding']['group'] == 'pinmame.input.switch' else 'lamp' if d['binding']['group'] == 'pinmame.output.lamp' else 'gi' if d['binding']['group'] == 'physical.output.gi' else 'solenoid')}:{d['binding']['device']}": d
                for d in inputs + outputs if d["binding"]["group"] != "pinmame.input.dip"}
-    for key, value in spatial.get("device_spatial", {}).items():
-        if key not in devices:
-            raise ValueError(f"Spatial seed names an unenumerated device: {key}")
-        devices[key]["spatial"] = copy.deepcopy(value)
-    for key, value in spatial.get("device_physical", {}).items():
-        if key not in devices:
-            raise ValueError(f"Physical spatial seed names an unenumerated device: {key}")
-        # Append the geometric rationale rather than dropping semantic evidence.
-        patch = copy.deepcopy(value)
-        notes = patch.pop("notes", None)
-        devices[key].setdefault("physical", {}).update(patch)
-        if notes:
-            devices[key]["physical"]["notes"] = devices[key]["physical"].get("notes", "") + " " + notes
+    if unknown := sorted(set(spatial["device_spatial"]) - set(devices)):
+        raise ValueError(f"Spatial seed names unenumerated devices: {unknown}")
+    place_devices(devices, spatial["device_spatial"])
     sources = copy.deepcopy(evidence["sources"]) + copy.deepcopy(spatial.get("sources", []))
     if len({s["id"] for s in sources}) != len(sources):
         raise ValueError("Duplicate semantic/spatial source IDs")
@@ -429,18 +553,17 @@ def build_definition() -> dict:
     displays += [{"id": f"display.{slug(label)}", "label": label, "kind": "segment", "controller_index": index,
                   "segment_start": start, "width": 2, "provenance": prov(CORE, MANUAL), "spatial": na("cabinet_or_service", CORE, MANUAL)}
                  for label, index, start in [("Credits", 4, 35), ("Match and ball in play", 5, 38)]]
-    missing = ["input_semantics", "output_semantics", *spatial.get("coverage_missing", ["spatial_placement"])]
     definition = {"format": "pinmame-machine-definition", "schema_version": 2,
                   "machine": {"id": MACHINE_ID, "name": "Skateball", "manufacturer": "Bally", "year": 1980,
                               "kind": "physical_pinball", "model_number": "1210", "ipdb_id": 2170, "opdb_id": "GrNpx-M2YZq"},
                   "controller": {"platform": "pinmame.by35", "hardware_generation": "0x400000", "inversion_applied_by_emulator": True},
-                  "coverage": {"status": "partial", "missing": list(dict.fromkeys(missing)), "dimensions": {
-                      "catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "candidate",
+                  "coverage": {"status": "author_ready", "missing": [], "dimensions": {
+                      "catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated",
                       "physical_wiring": "validated", "mechanisms": "validated", "variant_coverage": "validated",
-                      "recreation_knowledge": "validated", "display_inventory": "validated", "spatial_placement": "observed"}},
+                      "recreation_knowledge": "validated", "display_inventory": "validated", "spatial_placement": "validated"}},
                   "drivers": copy.deepcopy(evidence["drivers"]), "inputs": inputs, "outputs": outputs, "displays": displays,
                   "mechanisms": mechs, "relationships": relationships, "sources": sources,
-                  "knowledge": {"path": "knowledge/bally/skateball-1980.md", "status": "partial"}, "conflicts": []}
+                  "knowledge": {"path": "knowledge/bally/skateball-1980.md", "status": "complete"}, "conflicts": []}
     if spatial.get("playfield"):
         definition["machine"]["playfield"] = copy.deepcopy(spatial["playfield"])
     if unresolved_conflicts(definition):
@@ -476,8 +599,8 @@ def main() -> int:
             return 0
         definition = build_definition()
         artifacts = {DEFINITION: canonical_bytes(definition), KNOWLEDGE: KNOWLEDGE_SEED.read_bytes()}
-        if AUTHOR_READY.exists():
-            raise ValueError("Refusing to overwrite or demote an existing author-ready definition")
+        if PARTIAL.exists():
+            raise ValueError("The partial record that this definition replaces still exists")
         if args.check:
             drift = [str(p.relative_to(ROOT)) for p, content in artifacts.items() if not p.exists() or p.read_bytes() != content]
             if drift:

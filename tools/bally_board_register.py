@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Centaur's and Kiss's placements against photographs of their boards.
+"""Check the placements of Centaur, Kiss and Skateball against photographs of their boards.
 
 ``tools/seeds/bally/<machine>-photo-register.json`` holds the pixel reads. The retained table's own playfield
 picture is the frame (``frame: table``): its openings are the board's drilled and routed holes, so a hole's pixel
@@ -29,7 +29,7 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
 from pinmame_game_defs.jsonio import file_sha256  # noqa: E402
 from playfield_register import evaluate, extrapolation_figures  # noqa: E402
 
-GAMES = {"centaur-1981": "bally.centaur.1981", "kiss-1979": "bally.kiss.1979"}
+GAMES = {"centaur-1981": "bally.centaur.1981", "kiss-1979": "bally.kiss.1979", "skateball-1980": "bally.skateball.1980"}
 ROOT_VARIABLES = {"manuals": "PINMAME_MANUALS_ROOT", "vpx-sources": "PINMAME_VPX_SOURCES_ROOT"}
 
 

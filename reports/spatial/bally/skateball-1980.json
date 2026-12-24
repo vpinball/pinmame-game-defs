@@ -12,18 +12,14 @@
       "mechanisms": "validated",
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
-      "semantic_naming": "candidate",
-      "spatial_placement": "observed",
+      "semantic_naming": "validated",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "input_semantics",
-      "output_semantics",
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
-  "definition_sha256": "b8d8d295890603aa33c212dfb44e86c08d97cec74834f2b45ae96b9ee23af029",
+  "definition_sha256": "56a1d4feecb94f225e9ecf679e3aac20d8d288ad72ce71c510b84eadab5ea1d6",
   "extraction": {
     "bounds": {
       "bottom": 1974,
@@ -36,7 +32,7 @@
     "total_bytes": 30137552,
     "vpxtool": "vpxtool git:v0.33.3"
   },
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
   "lamp_bulb_audit": {
     "bulb_mesh_light_names": [
       "gi1",
@@ -73,17 +69,20 @@
     "show_bulb_mesh_true": 27
   },
   "lane_orientation": {
-    "basis": "Physical replacement reproduction photographed as IMG_4432; original-era artwork orientation unverified",
+    "basis": "The inserts of two original boards print 1 left, 2 in the middle and 3 right; the reproduction board and the table artwork agree",
     "manual_role": "The self-test table assigns lane numbers without sides; Figure V draws rollover circles left-to-right 15, 14, 13 and corroborates relative order, but its differing geometry is not fitted to validate absolute placements/as-built artwork",
-    "original_1980_artwork_authenticated": false,
-    "placement_decision": "Retain observed crosswise outer-switch anchors; no lamp socket coordinates are adopted",
-    "replacement_labels": {
+    "placement_decision": "Switch 13 and lamp 24 are the right lane, switch 15 and lamp 56 the left lane; the table's swapped pairing is a defect of the table",
+    "printed_labels": {
       "left": 1,
       "middle": 2,
       "right": 3
     },
-    "source_ref": "human-review.skateball.photo-026",
-    "status": "observed",
+    "source_refs": [
+      "photo.skateball.original-b-rear",
+      "photo.skateball.original-a-rear",
+      "human-review.skateball.photo-026"
+    ],
+    "status": "validated",
     "table_pairing": {
       "left": {
         "lamp": 24,
@@ -101,13 +100,213 @@
   },
   "machine_id": "bally.skateball.1980",
   "not_applicable_counts": {
-    "cabinet_or_service": 27,
+    "cabinet_or_service": 29,
     "dip_switch": 32,
     "unused": 24,
     "virtual": 2
   },
+  "photo_register": {
+    "confirmed_table_positions": [
+      "lamp.25.position-1",
+      "lamp.41.position-1",
+      "lamp.57.position-1",
+      "solenoid.10.position-1",
+      "solenoid.11.position-1",
+      "solenoid.12.position-1",
+      "solenoid.13.position-1",
+      "solenoid.2.position-1",
+      "solenoid.46.position-1",
+      "solenoid.46.position-2",
+      "solenoid.48.position-1",
+      "solenoid.48.position-2",
+      "solenoid.8.position-1",
+      "solenoid.9.position-1",
+      "switch.13.position-1",
+      "switch.14.position-1",
+      "switch.15.position-1",
+      "switch.17.position-1",
+      "switch.17.position-2",
+      "switch.17.position-5",
+      "switch.17.position-6",
+      "switch.18.position-1",
+      "switch.19.position-1",
+      "switch.2.position-1",
+      "switch.20.position-1",
+      "switch.21.position-1",
+      "switch.22.position-1",
+      "switch.23.position-1",
+      "switch.24.position-1",
+      "switch.26.position-1",
+      "switch.27.position-1",
+      "switch.28.position-1",
+      "switch.3.position-1",
+      "switch.30.position-1",
+      "switch.31.position-1",
+      "switch.34.position-1",
+      "switch.35.position-1",
+      "switch.38.position-1",
+      "switch.39.position-1",
+      "switch.4.position-1",
+      "switch.40.position-1",
+      "switch.5.position-1"
+    ],
+    "extrapolated": {
+      "gi.general-illumination.left-lanes-3": "reproduction-top: 0.0366 beyond its controls, 2 controls held out over 0.0772, worst error 0.0067; original-a-top: 0.0367 beyond its controls, 2 controls held out over 0.0801, worst error 0.0047; the two boards agree within 0.0011",
+      "gi.general-illumination.left-side-4": "reproduction-top: 0.0096 beyond its controls, 5 controls held out over 0.0318, worst error 0.0062; original-a-top: 0.0096 beyond its controls, 5 controls held out over 0.032, worst error 0.0056; the two boards agree within 0.0013",
+      "gi.general-illumination.rear-left-1": "reproduction-top: 0.0289 beyond its controls, 2 controls held out over 0.0813, worst error 0.0053; original-b-under: 0.0303 beyond its controls, 2 controls held out over 0.1591, worst error 0.0083; the two boards agree within 0.0018",
+      "gi.general-illumination.rear-left-2": "reproduction-top: 0.0599 beyond its controls, 5 controls held out over 0.1412, worst error 0.0048; original-a-top: 0.0887 beyond its controls, 11 controls held out over 0.1852, worst error 0.008; the two boards agree within 0.0075",
+      "gi.general-illumination.rear-right": "reproduction-top: 0.0509 beyond its controls, 9 controls held out over 0.11, worst error 0.005; original-a-top: 0.0561 beyond its controls, 7 controls held out over 0.148, worst error 0.0039; the two boards agree within 0.0103",
+      "gi.general-illumination.right-side-1": "reproduction-top: 0.027 beyond its controls, 2 controls held out over 0.1266, worst error 0.0021; original-a-top: 0.027 beyond its controls, 2 controls held out over 0.1361, worst error 0.011; the two boards agree within 0.0027",
+      "gi.general-illumination.right-side-2": "reproduction-top: 0.0063 beyond its controls, 2 controls held out over 0.0415, worst error 0.0017; original-a-top: 0.0055 beyond its controls, 2 controls held out over 0.0415, worst error 0.003; the two boards agree within 0.0047",
+      "gi.general-illumination.right-side-7": "reproduction-top: 0.0237 beyond its controls, 3 controls held out over 0.0592, worst error 0.0035; original-a-top: 0.0242 beyond its controls, 3 controls held out over 0.0592, worst error 0.0043; the two boards agree within 0.0009",
+      "lamp.43.position-1": "reproduction-top: 0.0371 beyond its controls, 13 controls held out over 0.116, worst error 0.0082; original-a-top: 0.0369 beyond its controls, 7 controls held out over 0.1121, worst error 0.0071; the two boards agree within 0.0011",
+      "lamp.59.position-1": "reproduction-top: 0.0668 beyond its controls, 16 controls held out over 0.1417, worst error 0.009; original-a-top: 0.0668 beyond its controls, 13 controls held out over 0.1535, worst error 0.0081; the two boards agree within 0.0009",
+      "lamp.9.position-1": "reproduction-top: 0.0268 beyond its controls, 2 controls held out over 0.055, worst error 0.0042; original-a-top: 0.0341 beyond its controls, 3 controls held out over 0.0813, worst error 0.0127; the two boards agree within 0.0034",
+      "solenoid.7.position-1": "reproduction-top: 0.098 beyond its controls, 27 controls held out over 0.1997, worst error 0.0087; original-a-top: 0.0988 beyond its controls, 24 controls held out over 0.1997, worst error 0.0067; the two boards agree within 0.0011",
+      "switch.34.position-1": "reproduction-top: 0.0469 beyond its controls, 9 controls held out over 0.1175, worst error 0.0038; original-a-top: 0.048 beyond its controls, 8 controls held out over 0.1175, worst error 0.0039; the two boards agree within 0.0011",
+      "switch.7.position-1": "original-a-under: 0.1082 beyond its controls, 13 controls held out over 0.2476, worst error 0.0085; original-b-under: 0.1127 beyond its controls, 9 controls held out over 0.2453, worst error 0.0063; the two boards agree within 0.0047",
+      "switch.8.position-1": "reproduction-top: 0.098 beyond its controls, 27 controls held out over 0.1997, worst error 0.0087; original-a-top: 0.0988 beyond its controls, 24 controls held out over 0.1997, worst error 0.0067; the two boards agree within 0.0011"
+    },
+    "limit": 0.02,
+    "measured_positions": [
+      "gi.general-illumination.left-lanes-1",
+      "gi.general-illumination.left-lanes-2",
+      "gi.general-illumination.left-lanes-3",
+      "gi.general-illumination.left-side-1",
+      "gi.general-illumination.left-side-2",
+      "gi.general-illumination.left-side-3",
+      "gi.general-illumination.left-side-4",
+      "gi.general-illumination.middle-bank",
+      "gi.general-illumination.rear-left-1",
+      "gi.general-illumination.rear-left-2",
+      "gi.general-illumination.rear-right",
+      "gi.general-illumination.right-inner",
+      "gi.general-illumination.right-lanes-1",
+      "gi.general-illumination.right-lanes-2",
+      "gi.general-illumination.right-lanes-3",
+      "gi.general-illumination.right-side-1",
+      "gi.general-illumination.right-side-2",
+      "gi.general-illumination.right-side-3",
+      "gi.general-illumination.right-side-4",
+      "gi.general-illumination.right-side-5",
+      "gi.general-illumination.right-side-6",
+      "gi.general-illumination.right-side-7",
+      "gi.general-illumination.top-bank-1",
+      "gi.general-illumination.top-bank-2",
+      "gi.general-illumination.top-lanes-1",
+      "gi.general-illumination.top-lanes-2",
+      "gi.general-illumination.top-lanes-3",
+      "gi.general-illumination.top-lanes-4",
+      "gi.general-illumination.top-lanes-5",
+      "lamp.1.position-1",
+      "lamp.10.position-1",
+      "lamp.12.position-1",
+      "lamp.14.position-1",
+      "lamp.15.position-1",
+      "lamp.17.position-1",
+      "lamp.18.position-1",
+      "lamp.19.position-1",
+      "lamp.2.position-1",
+      "lamp.20.position-1",
+      "lamp.21.position-1",
+      "lamp.22.position-1",
+      "lamp.23.position-1",
+      "lamp.24.position-1",
+      "lamp.26.position-1",
+      "lamp.28.position-1",
+      "lamp.3.position-1",
+      "lamp.30.position-1",
+      "lamp.31.position-1",
+      "lamp.33.position-1",
+      "lamp.34.position-1",
+      "lamp.35.position-1",
+      "lamp.36.position-1",
+      "lamp.37.position-1",
+      "lamp.38.position-1",
+      "lamp.39.position-1",
+      "lamp.4.position-1",
+      "lamp.40.position-1",
+      "lamp.42.position-1",
+      "lamp.43.position-1",
+      "lamp.44.position-1",
+      "lamp.46.position-1",
+      "lamp.47.position-1",
+      "lamp.49.position-1",
+      "lamp.5.position-1",
+      "lamp.50.position-1",
+      "lamp.51.position-1",
+      "lamp.52.position-1",
+      "lamp.53.position-1",
+      "lamp.54.position-1",
+      "lamp.55.position-1",
+      "lamp.56.position-1",
+      "lamp.58.position-1",
+      "lamp.59.position-1",
+      "lamp.6.position-1",
+      "lamp.60.position-1",
+      "lamp.62.position-1",
+      "lamp.63.position-1",
+      "lamp.7.position-1",
+      "lamp.8.position-1",
+      "lamp.9.position-1",
+      "solenoid.14.position-1",
+      "solenoid.15.position-1",
+      "solenoid.7.position-1",
+      "switch.17.position-3",
+      "switch.17.position-4",
+      "switch.17.position-7",
+      "switch.36.position-1",
+      "switch.36.position-2",
+      "switch.37.position-1",
+      "switch.37.position-2",
+      "switch.7.position-1",
+      "switch.8.position-1"
+    ],
+    "pages": {
+      "original-a-top": {
+        "controls": 84,
+        "image_sha256": "499ef907885fac78622224615054b8da6c411e4207a88da3e620d4d9f8edfba0",
+        "leave_one_out_max": 0.0121,
+        "residual_max": 0.0104
+      },
+      "original-a-under": {
+        "controls": 36,
+        "image_sha256": "57097770cf916d554c946920385690f01a7d64fbd5096f3e9b32c256b97a6c2e",
+        "leave_one_out_max": 0.0078,
+        "residual_max": 0.0067
+      },
+      "original-b-under": {
+        "controls": 52,
+        "image_sha256": "e7e3cdc8a434bd75f328b77a518d0734a8e8c066441ac4a4f264e8679abec720",
+        "leave_one_out_max": 0.0105,
+        "residual_max": 0.0101
+      },
+      "rebuilt-top": {
+        "controls": 51,
+        "image_sha256": "0e5e44c8f81145898d0e0586f05eb5777b6a7f54cc034cdf9ccbb7610d88d689",
+        "leave_one_out_max": 0.0066,
+        "residual_max": 0.0055
+      },
+      "reproduction-top": {
+        "controls": 114,
+        "image_sha256": "6adfefb34485158d72c99e19342b215fb10b6d1c01b4fd5feb0c1a8140046d15",
+        "leave_one_out_max": 0.0078,
+        "residual_max": 0.0076
+      },
+      "reproduction-under": {
+        "controls": 107,
+        "image_sha256": "a165cfac3dba56c06b0cd3548a271484ace583452ef6489f6893c40f65eda319",
+        "leave_one_out_max": 0.0079,
+        "residual_max": 0.0075
+      },
+      "table-playfield": {
+        "controls": 0,
+        "image_sha256": "2a6f67915e1790ad8c7fcb20a84c53262869b3394d2dc624c9b30df7459ecd0f"
+      }
+    }
+  },
   "placement_status_counts": {
-    "observed": 50
+    "validated": 135
   },
   "projection_classes": {
     "assembly-projection": [
@@ -169,15 +368,105 @@
       "switch:17"
     ]
   },
-  "promotion_decision": "Partial: undocumented DIP functions, unexplained published startup states at unfitted continuous outputs 17/20, and incomplete spatial placements remain. The outhole switch/coil and remaining controlled playfield sockets are unplaced; all positions remain observed. Replacement-board lane orientation does not authenticate original 1980 artwork.",
+  "promotion_decision": "Promoted: photographs of real boards confirm or give every placement, and no used playfield device is unplaced.",
+  "raised_parts": {
+    "limit": 0.02,
+    "parts": {
+      "cap-bottom": {
+        "height": 75,
+        "largest_pixels": 7.5,
+        "object": "lamp.41.position-1",
+        "offset": 0.007,
+        "photos": 2,
+        "x": 0.541,
+        "y": 0.337
+      },
+      "cap-left": {
+        "height": 76,
+        "largest_pixels": 7.4,
+        "object": "lamp.57.position-1",
+        "offset": 0.005,
+        "photos": 2,
+        "x": 0.46,
+        "y": 0.239
+      },
+      "cap-right": {
+        "height": 73,
+        "largest_pixels": 12.2,
+        "object": "lamp.25.position-1",
+        "offset": 0.008,
+        "photos": 2,
+        "x": 0.668,
+        "y": 0.252
+      },
+      "spinner-end-left": {
+        "height": 58,
+        "largest_pixels": 6.7,
+        "photos": 3,
+        "x": 0.772,
+        "y": 0.169
+      },
+      "spinner-plate": {
+        "height": 57,
+        "largest_pixels": 11.0,
+        "object": "switch.33.position-1",
+        "offset": 0.004,
+        "photos": 2,
+        "x": 0.855,
+        "y": 0.181
+      }
+    },
+    "photos": {
+      "original-a-rear": {
+        "controls": 28,
+        "largest_pixels": 11.9,
+        "rms_pixels": 5.2
+      },
+      "original-a-top": {
+        "controls": 28,
+        "largest_pixels": 13.5,
+        "rms_pixels": 4.6
+      },
+      "original-b-rear": {
+        "controls": 12,
+        "largest_pixels": 19.3,
+        "rms_pixels": 11.3
+      }
+    }
+  },
+  "replaced_table_positions": [
+    "solenoid.14.position-1",
+    "solenoid.15.position-1",
+    "switch.17.position-3",
+    "switch.17.position-4",
+    "switch.17.position-7",
+    "switch.36.position-1",
+    "switch.37.position-1"
+  ],
   "source_hashes": {
+    "camera_seed_sha256": "49f8e7ca6ae7c7b937566ddc5ad9f81f1007efe28781568049aac975bee591a3",
     "extraction_manifest_sha256": "974f9fa675b77a99956f9d048cf5e426abbbef56bf13590cfc03043de98bbc0b",
     "manual_sha256": "0758b23c3d33b28c06be006ba768151075b0f31ae9cddad6739e6c5ab7513a1a",
-    "photo_022_sha256": "4e245b595de112cea952a5b344d047fec12c5f7ad5f0b5d762cf16fd67f9fe8e",
-    "photo_026_sha256": "8703e7d2fee918fb5838ccc7fd36a0b1a9563d019c0c4e984bce390049032a40",
-    "photo_036_sha256": "57097770cf916d554c946920385690f01a7d64fbd5096f3e9b32c256b97a6c2e",
+    "photo_register_seed_sha256": "cacfeac676ba9780802fe2b02bcd6698d188bdb4d12a5e68119eb99678482e9e",
+    "photographs": {
+      "human-review.skateball.photo-022": "4e245b595de112cea952a5b344d047fec12c5f7ad5f0b5d762cf16fd67f9fe8e",
+      "human-review.skateball.photo-026": "8703e7d2fee918fb5838ccc7fd36a0b1a9563d019c0c4e984bce390049032a40",
+      "photo.skateball.back-box": "3dfb05bf73295d534d69f40fb5b85d514406a3d01f42786ced56779a801409d0",
+      "photo.skateball.drop-bank-skate": "ef77f1a46a03a1d6932ce248e6212a76f6e83f77a7ee4a63a8cb346602e506d7",
+      "photo.skateball.drop-bank-skate-fitted": "7f9b9668f2a310a0168cf27c73e791d8fd26d97d1fa161ce41e9822057793374",
+      "photo.skateball.drop-bank-skate-slot": "8b3ecfc6d8e5821013b135b2d244bde2c0480e1ca9a4f964bc030489cb1fec51",
+      "photo.skateball.drop-bank-three": "552e17d06c4c978e632b8f6c140d7a5e6b3af54dfdc9f40d759329b8fa155e45",
+      "photo.skateball.original-a-rear": "7513af41eef779c79460fba4f9d4045cc12c0752293c0cbc094b987f5751d269",
+      "photo.skateball.original-a-top": "499ef907885fac78622224615054b8da6c411e4207a88da3e620d4d9f8edfba0",
+      "photo.skateball.original-a-under": "57097770cf916d554c946920385690f01a7d64fbd5096f3e9b32c256b97a6c2e",
+      "photo.skateball.original-b-rear": "26704f47b75583ea8cce59f864ea22300a44d51a2cad4d785b3806e9bd71e1c3",
+      "photo.skateball.original-b-under": "e7e3cdc8a434bd75f328b77a518d0734a8e8c066441ac4a4f264e8679abec720",
+      "photo.skateball.rebuilt-top": "0e5e44c8f81145898d0e0586f05eb5777b6a7f54cc034cdf9ccbb7610d88d689",
+      "photo.skateball.reproduction-top": "6adfefb34485158d72c99e19342b215fb10b6d1c01b4fd5feb0c1a8140046d15",
+      "photo.skateball.reproduction-under": "a165cfac3dba56c06b0cd3548a271484ace583452ef6489f6893c40f65eda319"
+    },
     "schematic_sha256": "1a16295a490fb6b3b00c9a88e829dbe9ee0aa3577c3b050dd0159406e241c91c",
-    "spatial_seed_sha256": "1b04ea1bd542f66445258504f34063a74ba4c4dd99322c1d19dc69ddaf29186e",
+    "spatial_seed_sha256": "2e11de47e49c6b49281b07abb3b4e346fb54416a9d51626498de4d3f9ce64304",
     "vpx_script_sha256": "79336a53246582251087cd3a0892fe0e228737ea9e626813e2010bdcd65928c7",
     "vpx_table_sha256": "ddbcae8cdc87ccdd7305f02ad853bd039d4b6489b25bcd2b82c0c8e03e07fb02"
   },
@@ -206,499 +495,8 @@
     "world_obj_path": "vpx-sources/bally/skateball-1980/vpw-1.0/world-obj/Skateball (Bally 1980) VPW 1.0.obj",
     "world_obj_sha256": "7501ac70d1e31d88f385d94ede21d05bdf11a04a2141bfc9ee5a0542a643e57b"
   },
-  "transformation": "VPX player view: x = raw_x / 952, y = raw_y / 1974, rounded to six decimals. Wall points use the arithmetic mean of all drag points; reset-coil projections use the arithmetic mean of raw target centers. Bank and coil projections are not physical coil centers.",
-  "unplaced_physical_devices": [
-    {
-      "binding": {
-        "device": 7,
-        "group": "pinmame.output.solenoid"
-      },
-      "id": "device.outhole-kicker",
-      "label": "Outhole kicker"
-    },
-    {
-      "binding": {
-        "device": 9,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.1-2-3-special",
-      "label": "1-2-3 special"
-    },
-    {
-      "binding": {
-        "device": 19,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.10k-bonus",
-      "label": "10K bonus"
-    },
-    {
-      "binding": {
-        "device": 1,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.1k-bonus",
-      "label": "1K bonus"
-    },
-    {
-      "binding": {
-        "device": 35,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.20k-bonus",
-      "label": "20K bonus"
-    },
-    {
-      "binding": {
-        "device": 7,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.20k-saucer",
-      "label": "20K saucer"
-    },
-    {
-      "binding": {
-        "device": 17,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.2k-bonus",
-      "label": "2K bonus"
-    },
-    {
-      "binding": {
-        "device": 6,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.2x-bonus",
-      "label": "2X bonus"
-    },
-    {
-      "binding": {
-        "device": 23,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.30k-saucer",
-      "label": "30K saucer"
-    },
-    {
-      "binding": {
-        "device": 33,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.3k-bonus",
-      "label": "3K bonus"
-    },
-    {
-      "binding": {
-        "device": 22,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.3x-bonus",
-      "label": "3X bonus"
-    },
-    {
-      "binding": {
-        "device": 51,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.40k-bonus",
-      "label": "40K bonus"
-    },
-    {
-      "binding": {
-        "device": 49,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.4k-bonus",
-      "label": "4K bonus"
-    },
-    {
-      "binding": {
-        "device": 38,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.4x-bonus",
-      "label": "4X bonus"
-    },
-    {
-      "binding": {
-        "device": 39,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.50k-saucer",
-      "label": "50K saucer"
-    },
-    {
-      "binding": {
-        "device": 2,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.5k-bonus",
-      "label": "5K bonus"
-    },
-    {
-      "binding": {
-        "device": 54,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.5x-bonus",
-      "label": "5X bonus"
-    },
-    {
-      "binding": {
-        "device": 53,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.60k-bonus",
-      "label": "60K bonus"
-    },
-    {
-      "binding": {
-        "device": 18,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.6k-bonus",
-      "label": "6K bonus"
-    },
-    {
-      "binding": {
-        "device": 34,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.7k-bonus",
-      "label": "7K bonus"
-    },
-    {
-      "binding": {
-        "device": 50,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.8k-bonus",
-      "label": "8K bonus"
-    },
-    {
-      "binding": {
-        "device": 3,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.9k-bonus",
-      "label": "9K bonus"
-    },
-    {
-      "binding": {
-        "device": 36,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.a-drop-target",
-      "label": "A drop target"
-    },
-    {
-      "binding": {
-        "device": 37,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.a-lane",
-      "label": "A lane"
-    },
-    {
-      "binding": {
-        "device": 21,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.b-lane",
-      "label": "B lane"
-    },
-    {
-      "binding": {
-        "device": 15,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.bonus-special",
-      "label": "Bonus special"
-    },
-    {
-      "binding": {
-        "device": 59,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.credit-indicator",
-      "label": "Credit indicator"
-    },
-    {
-      "binding": {
-        "device": 4,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.e-drop-target",
-      "label": "E drop target"
-    },
-    {
-      "binding": {
-        "device": 52,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.k-drop-target",
-      "label": "K drop target"
-    },
-    {
-      "binding": {
-        "device": 14,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.left-outlane-special",
-      "label": "Left outlane special"
-    },
-    {
-      "binding": {
-        "device": 28,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.lower-rollover-button",
-      "label": "Lower rollover button"
-    },
-    {
-      "binding": {
-        "device": 46,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.middle-drop-targets-100k",
-      "label": "Middle drop targets 100K"
-    },
-    {
-      "binding": {
-        "device": 30,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.middle-drop-targets-10k-center",
-      "label": "Middle drop targets 10K center"
-    },
-    {
-      "binding": {
-        "device": 62,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.middle-drop-targets-10k-left",
-      "label": "Middle drop targets 10K left"
-    },
-    {
-      "binding": {
-        "device": 47,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.middle-drop-targets-10k-right",
-      "label": "Middle drop targets 10K right"
-    },
-    {
-      "binding": {
-        "device": 63,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.middle-drop-targets-20k-left-arrow",
-      "label": "Middle drop targets 20K left arrow"
-    },
-    {
-      "binding": {
-        "device": 31,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.middle-drop-targets-20k-right-arrow",
-      "label": "Middle drop targets 20K right arrow"
-    },
-    {
-      "binding": {
-        "device": 56,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.number-1-lane",
-      "label": "Number 1 lane"
-    },
-    {
-      "binding": {
-        "device": 40,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.number-2-lane",
-      "label": "Number 2 lane"
-    },
-    {
-      "binding": {
-        "device": 24,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.number-3-lane",
-      "label": "Number 3 lane"
-    },
-    {
-      "binding": {
-        "device": 12,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.right-outlane-special",
-      "label": "Right outlane special"
-    },
-    {
-      "binding": {
-        "device": 5,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.s-drop-target",
-      "label": "S drop target"
-    },
-    {
-      "binding": {
-        "device": 43,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.same-player-shoots-again",
-      "label": "Same player shoots again"
-    },
-    {
-      "binding": {
-        "device": 8,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.saucer-collect-bonus",
-      "label": "Saucer collect bonus"
-    },
-    {
-      "binding": {
-        "device": 55,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.saucer-extra-ball",
-      "label": "Saucer extra ball"
-    },
-    {
-      "binding": {
-        "device": 60,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.spinner-1k",
-      "label": "Spinner 1K"
-    },
-    {
-      "binding": {
-        "device": 58,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.spot-multiplier",
-      "label": "Spot multiplier"
-    },
-    {
-      "binding": {
-        "device": 20,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.t-drop-target",
-      "label": "T drop target"
-    },
-    {
-      "binding": {
-        "device": 26,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.top-center-drop-target-arrow",
-      "label": "Top center drop target arrow"
-    },
-    {
-      "binding": {
-        "device": 42,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.top-left-drop-target-arrow",
-      "label": "Top left drop target arrow"
-    },
-    {
-      "binding": {
-        "device": 10,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.top-right-drop-target-arrow",
-      "label": "Top right drop target arrow"
-    },
-    {
-      "binding": {
-        "device": 44,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.upper-rollover-button",
-      "label": "Upper rollover button"
-    },
-    {
-      "binding": {
-        "device": 8,
-        "group": "pinmame.input.switch"
-      },
-      "id": "switch.outhole",
-      "label": "Outhole"
-    }
-  ],
-  "unresolved_output_states": {
-    "addresses": [
-      17,
-      20
-    ],
-    "coverage_requirement": "output_semantics",
-    "observation_excerpt": "evidence/excerpts/bally.skateball.1980/continuous-startup-observations.md",
-    "physical_fitment": "The game's A3 and harness drawings mark these physical loads N/U",
-    "published_state": "A startup burst is observed across outputs 17-20 on all three retained ROM runs; its PIA-write or ROM-initialization cause remains unpinned",
-    "source_refs": [
-      "schematic.bally.skateball.1980",
-      "runtime.skateball.service-tests"
-    ],
-    "status": "unknown"
-  },
-  "unvalidated_placements": [
-    "lamp.25.position-1",
-    "lamp.41.position-1",
-    "lamp.57.position-1",
-    "solenoid.10.position-1",
-    "solenoid.11.position-1",
-    "solenoid.12.position-1",
-    "solenoid.13.position-1",
-    "solenoid.14.position-1",
-    "solenoid.15.position-1",
-    "solenoid.2.position-1",
-    "solenoid.46.position-1",
-    "solenoid.46.position-2",
-    "solenoid.48.position-1",
-    "solenoid.48.position-2",
-    "solenoid.8.position-1",
-    "solenoid.9.position-1",
-    "switch.13.position-1",
-    "switch.14.position-1",
-    "switch.15.position-1",
-    "switch.17.position-1",
-    "switch.17.position-2",
-    "switch.17.position-3",
-    "switch.17.position-4",
-    "switch.17.position-5",
-    "switch.17.position-6",
-    "switch.17.position-7",
-    "switch.18.position-1",
-    "switch.19.position-1",
-    "switch.2.position-1",
-    "switch.20.position-1",
-    "switch.21.position-1",
-    "switch.22.position-1",
-    "switch.23.position-1",
-    "switch.24.position-1",
-    "switch.26.position-1",
-    "switch.27.position-1",
-    "switch.28.position-1",
-    "switch.3.position-1",
-    "switch.30.position-1",
-    "switch.31.position-1",
-    "switch.33.position-1",
-    "switch.34.position-1",
-    "switch.35.position-1",
-    "switch.36.position-1",
-    "switch.37.position-1",
-    "switch.38.position-1",
-    "switch.39.position-1",
-    "switch.4.position-1",
-    "switch.40.position-1",
-    "switch.5.position-1"
-  ],
+  "transformation": "VPX player view: x = raw_x / 952, y = raw_y / 1974, rounded to six decimals. Wall points use the arithmetic mean of all drag points; reset-coil points use the arithmetic mean of raw target centers. These are the retained table's own points. skateball-1980-photo-register.json and skateball-1980-cameras.json confirm them on photographs of real boards or replace them with measured points.",
+  "unplaced_physical_devices": [],
+  "unvalidated_placements": [],
   "version": 1
 }

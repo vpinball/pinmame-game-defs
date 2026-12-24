@@ -1,84 +1,51 @@
-# Skateball (Bally 1980) spatial blockers
+# Skateball (Bally 1980) spatial audit
 
-Coverage: **partial**; missing `input_semantics`, `output_semantics`, `spatial_placement`.
+Coverage: **author ready**. Promoted: photographs of real boards confirm or give every placement, and no used playfield device is unplaced.
 
-The retained VPX table SHA-256 is `ddbcae8cdc87ccdd7305f02ad853bd039d4b6489b25bcd2b82c0c8e03e07fb02`; script `79336a53246582251087cd3a0892fe0e228737ea9e626813e2010bdcd65928c7`; extraction manifest `974f9fa675b77a99956f9d048cf5e426abbbef56bf13590cfc03043de98bbc0b` (806 files, 30137552 bytes). The machine definition is `b8d8d295890603aa33c212dfb44e86c08d97cec74834f2b45ae96b9ee23af029` and spatial seed `1b04ea1bd542f66445258504f34063a74ba4c4dd99322c1d19dc69ddaf29186e`.
+The retained VPX table SHA-256 is `ddbcae8cdc87ccdd7305f02ad853bd039d4b6489b25bcd2b82c0c8e03e07fb02`; script `79336a53246582251087cd3a0892fe0e228737ea9e626813e2010bdcd65928c7`; extraction manifest `974f9fa675b77a99956f9d048cf5e426abbbef56bf13590cfc03043de98bbc0b` (806 files, 30137552 bytes). The machine definition is `56a1d4feecb94f225e9ecf679e3aac20d8d288ad72ce71c510b84eadab5ea1d6` and spatial seed `2e11de47e49c6b49281b07abb3b4e346fb54416a9d51626498de4d3f9ce64304`.
 
-VPX player view: x = raw_x / 952, y = raw_y / 1974, rounded to six decimals. Wall points use the arithmetic mean of all drag points; reset-coil projections use the arithmetic mean of raw target centers. Bank and coil projections are not physical coil centers.
+VPX player view: x = raw_x / 952, y = raw_y / 1974, rounded to six decimals. Wall points use the arithmetic mean of all drag points; reset-coil points use the arithmetic mean of raw target centers. These are the retained table's own points. skateball-1980-photo-register.json and skateball-1980-cameras.json confirm them on photographs of real boards or replace them with measured points.
 
-The seed holds 38 raw object anchors, their individual file hashes and drag points where applicable, and every device derivation. There are 50 placements: 50 observed. There are 53 used devices without placements.
+The seed holds 38 raw object anchors with their file hashes and drag points where applicable, and every derivation of a table position. There are 135 placements: 135 validated. Every used device on the playfield has one.
 
-## Evidence and decisions
+## Photographs of the boards
 
-- The manual (SHA-256 `0758b23c3d33b28c06be006ba768151075b0f31ae9cddad6739e6c5ab7513a1a`) PDF 21 lists the switch and coil self-test labels. PDF 13's top-parts drawing and an owner photograph show an upper-left drop bank with the rollover lanes to its right. Figure V on PDF 22 differs in upper-bank and lane geometry; it was not fitted or used to validate placements. All coordinates remain observed.
-- The switch positions use script-bound triggers, targets, bumpers, spinner and kicker centers, except for the observed outer-lane override. The manual's self-test table names switch 13 lane #3 and 15 lane #1 without assigning sides; Figure V separately draws rollover circles 15, 14, 13 left-to-right and corroborates relative number order. Its differing upper-playfield geometry is not fitted or used to validate absolute placements/as-built artwork. Photo-026 clearly shows #1 left and #3 right on a physical replacement reproduction, agreeing with the redrawn table artwork; it does not independently authenticate original 1980 artwork. The old-board photo-022 has unreadable lane numerals. Crosswise anchors 13 at Trigger.sw15/right and 15 at Trigger.sw13/left remain observed and cite photo-026 for orientation, the manual for identity/relative order, and table objects for coordinates.
-- The table's lane switch/lamp pairing is internally consistent: switch 13 with lamp 24 (Light.l24, x 481.5) at left, switch 15 with lamp 56 (Light.l56, x 685.6491) at right. Both halves differ from the observed replacement-board/artwork orientation; this is not described as a factory-proven lane defect. Lamps 24/56 remain unplaced and no render-light center is adopted as a socket position.
-- Switch 17 uses seven script-bound wall drag-point centroids as projections onto three drop-target and four rebound scoring assemblies; the slingshot switch locations likewise use wall centroids. Reset coils use the means of their bank targets; saucer, bumper, slingshot and flipper coils project onto their modeled mechanisms or pivots. None is a measured coil center.
-- The schematic (SHA-256 `1a16295a490fb6b3b00c9a88e829dbe9ee0aa3577c3b050dd0159406e241c91c`) PDF 10 names the left, bottom and right thumper lamps. Lamps 25, 41 and 57 use the corresponding bumper centers as projections of hidden bulbs, not observed socket centers. The retained table script swaps left and right bindings for 25 and 57; physical labels determine placement.
-- The table's Drain is a destroy/helper below the physical outhole, and BallRelease is a serve helper. Neither establishes the physical outhole center; switch 8 and coil 7 remain unplaced.
-- Of 119 extracted Light objects, 27 show a bulb mesh; all are gi-prefixed. No controlled lamp light shows a bulb mesh. The playfield underside photograph contains sockets but does not supply a registered per-socket map with circuit identities. No other controlled lamp positions are inferred from insert or render-helper centers.
-- The related VPW 1.0 recreation (table SHA-256 `7afc7026cfeb51b7346c8080dfc91a5d49e9ecb7ddd97a330b8139f0347b48fc`, script `d2f021710d7260d26f825176574ae2b3d7968d00973a865eefd75c734dabb0ff`, manifest `5a9c466b3c89d14f3a0ca4bde4fcdefbb76ade1cfb05d03484ed1c5fde2018d3`; 2507 files and 699407300 bytes) has 85 Light objects, none with a visible bulb mesh. It is based on a mod of the earlier table, so it is not independent geometry validation. Its combined `BM_Parts` mesh was exported to world-space OBJ `7501ac70d1e31d88f385d94ede21d05bdf11a04a2141bfc9ee5a0542a643e57b` and welded at 0.1 VPU into 965 pieces (inventory `22e1f79f39723a254c1a5d9d6b2954c0ae85ece1a5a21789c7ae9f1e1d278025`). The three largest pieces align with top-lane inserts and have flat profiles; the investigation does not establish a reliable physical socket identity and wiring map. The later lamp 25 and 57 lighting arrays agree with the factory bumper sides.
-- The table's always-on GI lights are not PinMAME-controlled GI outputs. The 5.9 VAC factory GI circuit is physical illumination; the table lights do not establish its complete socket count or wiring membership.
+`tools/seeds/bally/skateball-1980-photo-register.json` registers photographs of real boards to the openings of the table's own playfield picture, and `tools/bally_board_register.py` checks every position against them with a limit of 0.02. The photographs are original-a-top (84 controls, leave-one-out error at most 0.0121), original-a-under (36 controls, leave-one-out error at most 0.0078), original-b-under (52 controls, leave-one-out error at most 0.0105), rebuilt-top (51 controls, leave-one-out error at most 0.0066), reproduction-top (114 controls, leave-one-out error at most 0.0078), reproduction-under (107 controls, leave-one-out error at most 0.0079). They confirm 42 of the table's positions and give 92 that the table does not have or has wrong. A measured position is rounded to three decimals.
 
-- Continuous outputs 17/20 are physically unfitted according to the game's own wiring, but their published startup burst is unexplained. All 17-20 rising/falling edges are retained in continuous-startup-observations.md. Inversion and timing alone do not prove the PIA/ROM cause; availability remains unknown and output_semantics stays missing. Their spatial N/A records refer only to physical non-fitment.
+These positions lie outside the controls of a photograph and are accepted by the extrapolation rule of `docs/SPATIAL.md`:
 
-## Unplaced used devices
+- `gi.general-illumination.left-lanes-3`: reproduction-top: 0.0366 beyond its controls, 2 controls held out over 0.0772, worst error 0.0067; original-a-top: 0.0367 beyond its controls, 2 controls held out over 0.0801, worst error 0.0047; the two boards agree within 0.0011.
+- `gi.general-illumination.left-side-4`: reproduction-top: 0.0096 beyond its controls, 5 controls held out over 0.0318, worst error 0.0062; original-a-top: 0.0096 beyond its controls, 5 controls held out over 0.032, worst error 0.0056; the two boards agree within 0.0013.
+- `gi.general-illumination.rear-left-1`: reproduction-top: 0.0289 beyond its controls, 2 controls held out over 0.0813, worst error 0.0053; original-b-under: 0.0303 beyond its controls, 2 controls held out over 0.1591, worst error 0.0083; the two boards agree within 0.0018.
+- `gi.general-illumination.rear-left-2`: reproduction-top: 0.0599 beyond its controls, 5 controls held out over 0.1412, worst error 0.0048; original-a-top: 0.0887 beyond its controls, 11 controls held out over 0.1852, worst error 0.008; the two boards agree within 0.0075.
+- `gi.general-illumination.rear-right`: reproduction-top: 0.0509 beyond its controls, 9 controls held out over 0.11, worst error 0.005; original-a-top: 0.0561 beyond its controls, 7 controls held out over 0.148, worst error 0.0039; the two boards agree within 0.0103.
+- `gi.general-illumination.right-side-1`: reproduction-top: 0.027 beyond its controls, 2 controls held out over 0.1266, worst error 0.0021; original-a-top: 0.027 beyond its controls, 2 controls held out over 0.1361, worst error 0.011; the two boards agree within 0.0027.
+- `gi.general-illumination.right-side-2`: reproduction-top: 0.0063 beyond its controls, 2 controls held out over 0.0415, worst error 0.0017; original-a-top: 0.0055 beyond its controls, 2 controls held out over 0.0415, worst error 0.003; the two boards agree within 0.0047.
+- `gi.general-illumination.right-side-7`: reproduction-top: 0.0237 beyond its controls, 3 controls held out over 0.0592, worst error 0.0035; original-a-top: 0.0242 beyond its controls, 3 controls held out over 0.0592, worst error 0.0043; the two boards agree within 0.0009.
+- `lamp.43.position-1`: reproduction-top: 0.0371 beyond its controls, 13 controls held out over 0.116, worst error 0.0082; original-a-top: 0.0369 beyond its controls, 7 controls held out over 0.1121, worst error 0.0071; the two boards agree within 0.0011.
+- `lamp.59.position-1`: reproduction-top: 0.0668 beyond its controls, 16 controls held out over 0.1417, worst error 0.009; original-a-top: 0.0668 beyond its controls, 13 controls held out over 0.1535, worst error 0.0081; the two boards agree within 0.0009.
+- `lamp.9.position-1`: reproduction-top: 0.0268 beyond its controls, 2 controls held out over 0.055, worst error 0.0042; original-a-top: 0.0341 beyond its controls, 3 controls held out over 0.0813, worst error 0.0127; the two boards agree within 0.0034.
+- `solenoid.7.position-1`: reproduction-top: 0.098 beyond its controls, 27 controls held out over 0.1997, worst error 0.0087; original-a-top: 0.0988 beyond its controls, 24 controls held out over 0.1997, worst error 0.0067; the two boards agree within 0.0011.
+- `switch.34.position-1`: reproduction-top: 0.0469 beyond its controls, 9 controls held out over 0.1175, worst error 0.0038; original-a-top: 0.048 beyond its controls, 8 controls held out over 0.1175, worst error 0.0039; the two boards agree within 0.0011.
+- `switch.7.position-1`: original-a-under: 0.1082 beyond its controls, 13 controls held out over 0.2476, worst error 0.0085; original-b-under: 0.1127 beyond its controls, 9 controls held out over 0.2453, worst error 0.0063; the two boards agree within 0.0047.
+- `switch.8.position-1`: reproduction-top: 0.098 beyond its controls, 27 controls held out over 0.1997, worst error 0.0087; original-a-top: 0.0988 beyond its controls, 24 controls held out over 0.1997, worst error 0.0067; the two boards agree within 0.0011.
 
-- `device.outhole-kicker` — Outhole kicker
-- `lamp.1-2-3-special` — 1-2-3 special
-- `lamp.10k-bonus` — 10K bonus
-- `lamp.1k-bonus` — 1K bonus
-- `lamp.20k-bonus` — 20K bonus
-- `lamp.20k-saucer` — 20K saucer
-- `lamp.2k-bonus` — 2K bonus
-- `lamp.2x-bonus` — 2X bonus
-- `lamp.30k-saucer` — 30K saucer
-- `lamp.3k-bonus` — 3K bonus
-- `lamp.3x-bonus` — 3X bonus
-- `lamp.40k-bonus` — 40K bonus
-- `lamp.4k-bonus` — 4K bonus
-- `lamp.4x-bonus` — 4X bonus
-- `lamp.50k-saucer` — 50K saucer
-- `lamp.5k-bonus` — 5K bonus
-- `lamp.5x-bonus` — 5X bonus
-- `lamp.60k-bonus` — 60K bonus
-- `lamp.6k-bonus` — 6K bonus
-- `lamp.7k-bonus` — 7K bonus
-- `lamp.8k-bonus` — 8K bonus
-- `lamp.9k-bonus` — 9K bonus
-- `lamp.a-drop-target` — A drop target
-- `lamp.a-lane` — A lane
-- `lamp.b-lane` — B lane
-- `lamp.bonus-special` — Bonus special
-- `lamp.credit-indicator` — Credit indicator
-- `lamp.e-drop-target` — E drop target
-- `lamp.k-drop-target` — K drop target
-- `lamp.left-outlane-special` — Left outlane special
-- `lamp.lower-rollover-button` — Lower rollover button
-- `lamp.middle-drop-targets-100k` — Middle drop targets 100K
-- `lamp.middle-drop-targets-10k-center` — Middle drop targets 10K center
-- `lamp.middle-drop-targets-10k-left` — Middle drop targets 10K left
-- `lamp.middle-drop-targets-10k-right` — Middle drop targets 10K right
-- `lamp.middle-drop-targets-20k-left-arrow` — Middle drop targets 20K left arrow
-- `lamp.middle-drop-targets-20k-right-arrow` — Middle drop targets 20K right arrow
-- `lamp.number-1-lane` — Number 1 lane
-- `lamp.number-2-lane` — Number 2 lane
-- `lamp.number-3-lane` — Number 3 lane
-- `lamp.right-outlane-special` — Right outlane special
-- `lamp.s-drop-target` — S drop target
-- `lamp.same-player-shoots-again` — Same player shoots again
-- `lamp.saucer-collect-bonus` — Saucer collect bonus
-- `lamp.saucer-extra-ball` — Saucer extra ball
-- `lamp.spinner-1k` — Spinner 1K
-- `lamp.spot-multiplier` — Spot multiplier
-- `lamp.t-drop-target` — T drop target
-- `lamp.top-center-drop-target-arrow` — Top center drop target arrow
-- `lamp.top-left-drop-target-arrow` — Top left drop target arrow
-- `lamp.top-right-drop-target-arrow` — Top right drop target arrow
-- `lamp.upper-rollover-button` — Upper rollover button
-- `switch.outhole` — Outhole
+## The spinner, above the board
 
-## Projection and evidence inventory
+`tools/seeds/bally/skateball-1980-cameras.json` solves the cameras of three photographs of two original boards from flat inserts and lane slots. The caps of the three bumpers, which also stand above the board, are the check: they land 0.005, 0.008, 0.007 from the bumpers. The middle of the spinner's plate lands at (0.855, 0.181), 57 table units above the wood and 0.004 from the table's Spinner object, whose place is kept.
+
+## Decisions
+
+- **Replaced table positions**: `solenoid.14.position-1`, `solenoid.15.position-1`, `switch.17.position-3`, `switch.17.position-4`, `switch.17.position-7`, `switch.36.position-1`, `switch.37.position-1`. The table has only the middle of a wall there. The three contacts of switch 17 at the drop-target banks stand in the stubs of the slots; the slingshot switches and kicker arms in their own slots and holes.
+- **Drop targets and bank resets**: the plates divide a bank's slot evenly. The register reads the two ends of each slot on the playfield picture and on both sides of the reproduction board and works out the middle of each plate; the feet of standing targets on two photographs from above agree. Each reset coil is under its bank and is placed at the bank's middle target.
+- **Coils**: bumper and saucer coils are placed at the bumper and the saucer's hole, the slingshot coils at the slot of the kicker's arm, the outhole kicker at the outhole, each flipper at the bushing of its shaft.
+- **Lower flippers**: the ends of their shafts stand above the wood in the collars of the cranks, so an oblique view moves them. Those of original board A lie 0.013 and 0.017 from the bushings and are used; those of board B lie 0.022 and 0.024 away and are not.
+- **Rear lanes**: The inserts of two original boards print 1 left, 2 in the middle and 3 right; the reproduction board and the table artwork agree. Switch 13 and lamp 24 are the right lane, switch 15 and lamp 56 the left lane; the table's swapped pairing is a defect of the table.
+- **Lamps**: each controlled playfield lamp is one socket under its insert, measured on the drawn opening of the insert and on the boards. The schematic (SHA-256 `1a16295a490fb6b3b00c9a88e829dbe9ee0aa3577c3b050dd0159406e241c91c`) PDF 10 names the left, bottom and right thumper lamps; the retained table script swaps left and right for 25 and 57.
+- **General illumination**: 29 sockets belong to no lamp circuit. The census of the register names what fills each of the 115 openings of the playfield picture. The table shows 27 lights with a bulb mesh, all of its general illumination, and no measured position comes from them.
+- The VPW 1.0 recreation (table SHA-256 `7afc7026cfeb51b7346c8080dfc91a5d49e9ecb7ddd97a330b8139f0347b48fc`) is based on a mod of the same table and is not used for any position.
+
+## Derivation of the table positions
 
 - `assembly-projection`: `solenoid:11`, `solenoid:12`, `solenoid:13`, `solenoid:14`, `solenoid:15`, `solenoid:2`.
 - `bank-centroid-projection`: `solenoid:10`, `solenoid:8`, `solenoid:9`.
@@ -89,4 +56,4 @@ The seed holds 38 raw object anchors, their individual file hashes and drag poin
 - `wall-centroid`: `switch:36`, `switch:37`.
 - `wall-contact-projection`: `switch:17`.
 
-Retained evidence: `manuals/by-machine/bally.skateball.1980/` for the originals, rendered pages and OCR; `vpx-sources/bally/skateball-1980/` for the original table, extraction and candidates; `review-artifacts/skateball-1980/photos/` for old-board photos 022/036, replacement-board photo 026 and their download manifest. Photo excerpts are `evidence/excerpts/bally.skateball.1980/playfield-photo-observations.md` and `replacement-playfield-lanes.md`; exact unexplained callback edges are in `continuous-startup-observations.md`.
+Retained evidence: `manuals/by-machine/bally.skateball.1980/` for the originals, rendered pages, OCR and the photographs in `pinside/`; `vpx-sources/bally/skateball-1980/` for the table and its extraction; `review-artifacts/skateball-1980/photo-reads/` for the complete readings of the photographs with the readers' instructions.

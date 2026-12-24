@@ -1,0 +1,1116 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "skatebll",
+  "notes": "Option-switch comparison: a whole three-ball game that uses every scoring switch, with each drained ball's bonus counted out, run once per option-switch setting with frontier_dip_harness.py so that the runs can be compared step by step. The awards of the top and middle banks depend on which arrow or value lamp flashes at the moment of the hit, so those hits wait for a named lamp. Before the game the slingshots and thumper bumpers are closed in attract mode.",
+  "initial_switches": [
+    {
+      "state": 1,
+      "switch": 8
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "label": "boot",
+      "seconds": 25.0
+    },
+    {
+      "type": "pulse",
+      "label": "attract mode, public 37 left slingshot",
+      "switch": 37,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "attract mode, public 36 right slingshot",
+      "switch": 36,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "attract mode, public 40 left thumper bumper",
+      "switch": 40,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "attract mode, public 39 bottom thumper bumper",
+      "switch": 39,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "attract mode, public 38 right thumper bumper",
+      "switch": 38,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "coin chute I (public 10)",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "coin chute I again (public 10)",
+      "switch": 10,
+      "hold_ms": 150,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "credit button (public 6)",
+      "switch": 6,
+      "hold_ms": 150,
+      "settle_s": 5.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball leaves the outhole",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 3.0
+    },
+    {
+      "type": "pulse",
+      "label": "public 37 left slingshot",
+      "switch": 37,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 36 right slingshot",
+      "switch": 36,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 40 left thumper bumper",
+      "switch": 40,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 39 bottom thumper bumper",
+      "switch": 39,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 38 right thumper bumper",
+      "switch": 38,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 17 rebound contact",
+      "switch": 17,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 30 lower star rollover button",
+      "switch": 30,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 31 upper star rollover button",
+      "switch": 31,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 33 spinner",
+      "switch": 33,
+      "hold_ms": 100,
+      "settle_s": 1.0
+    },
+    {
+      "type": "pulse",
+      "label": "public 13 #3 rollover lane",
+      "switch": 13,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 14 #2 rollover lane",
+      "switch": 14,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 32 right flipper button's lane-change contact",
+      "switch": 32,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 15 #1 rollover lane",
+      "switch": 15,
+      "hold_ms": 300,
+      "settle_s": 2.0
+    },
+    {
+      "type": "pulse",
+      "label": "public 13 #3 rollover lane",
+      "switch": 13,
+      "hold_ms": 300,
+      "settle_s": 2.0
+    },
+    {
+      "type": "pulse",
+      "label": "public 14 #2 rollover lane",
+      "switch": 14,
+      "hold_ms": 300,
+      "settle_s": 2.0
+    },
+    {
+      "type": "pulse",
+      "label": "public 15 #1 rollover lane",
+      "switch": 15,
+      "hold_ms": 300,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 5 saucer: ball enters",
+      "switch": 5,
+      "state": 1,
+      "settle_s": 9.0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 5 saucer: ball leaves",
+      "switch": 5,
+      "state": 0,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 1st completion: public 24 S drop target down",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 1st completion: public 23 K drop target down",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 1st completion: public 22 A drop target down",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 1st completion: public 21 T drop target down",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 1st completion: public 20 E drop target down",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 8.0
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 1st completion: public 24 S drop target raised",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 1st completion: public 23 K drop target raised",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 1st completion: public 22 A drop target raised",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 1st completion: public 21 T drop target raised",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 1st completion: public 20 E drop target raised",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 19 A lane",
+      "switch": 19,
+      "hold_ms": 300,
+      "settle_s": 2.0
+    },
+    {
+      "type": "pulse",
+      "label": "public 18 B lane",
+      "switch": 18,
+      "hold_ms": 300,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "after the 1st SKATE completion, public 5 saucer: ball enters",
+      "switch": 5,
+      "state": 1,
+      "settle_s": 9.0
+    },
+    {
+      "type": "set_switch",
+      "label": "after the 1st SKATE completion, public 5 saucer: ball leaves",
+      "switch": 5,
+      "state": 0,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 2nd completion: public 24 S drop target down",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 2nd completion: public 23 K drop target down",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 2nd completion: public 22 A drop target down",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 2nd completion: public 21 T drop target down",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 2nd completion: public 20 E drop target down",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 8.0
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 2nd completion: public 24 S drop target raised",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 2nd completion: public 23 K drop target raised",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 2nd completion: public 22 A drop target raised",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 2nd completion: public 21 T drop target raised",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 2nd completion: public 20 E drop target raised",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "pulse",
+      "label": "2nd round, public 19 A lane",
+      "switch": 19,
+      "hold_ms": 300,
+      "settle_s": 2.0
+    },
+    {
+      "type": "pulse",
+      "label": "2nd round, public 18 B lane",
+      "switch": 18,
+      "hold_ms": 300,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "after the 2nd SKATE completion, public 5 saucer: ball enters",
+      "switch": 5,
+      "state": 1,
+      "settle_s": 9.0
+    },
+    {
+      "type": "set_switch",
+      "label": "after the 2nd SKATE completion, public 5 saucer: ball leaves",
+      "switch": 5,
+      "state": 0,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 3rd completion: public 24 S drop target down",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 3rd completion: public 23 K drop target down",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 3rd completion: public 22 A drop target down",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 3rd completion: public 21 T drop target down",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 3rd completion: public 20 E drop target down",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 8.0
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 3rd completion: public 24 S drop target raised",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 3rd completion: public 23 K drop target raised",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 3rd completion: public 22 A drop target raised",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 3rd completion: public 21 T drop target raised",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "SKATE bank, 3rd completion: public 20 E drop target raised",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "after the 3rd SKATE completion, public 5 saucer: ball enters",
+      "switch": 5,
+      "state": 1,
+      "settle_s": 9.0
+    },
+    {
+      "type": "set_switch",
+      "label": "after the 3rd SKATE completion, public 5 saucer: ball leaves",
+      "switch": 5,
+      "state": 0,
+      "settle_s": 2.0
+    },
+    {
+      "type": "wait_until_output",
+      "label": "top bank, 1st completion: lamp 42 flashes on",
+      "channel": "lamp",
+      "addresses": [
+        42
+      ],
+      "active_only": true,
+      "timeout_s": 15.0
+    },
+    {
+      "type": "set_switch",
+      "label": "top bank, 1st completion: public 28 top bank left drop target down",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "wait_until_output",
+      "label": "top bank, 1st completion: lamp 26 flashes on",
+      "channel": "lamp",
+      "addresses": [
+        26
+      ],
+      "active_only": true,
+      "timeout_s": 15.0
+    },
+    {
+      "type": "set_switch",
+      "label": "top bank, 1st completion: public 27 top bank center drop target down",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "wait_until_output",
+      "label": "top bank, 1st completion: lamp 10 flashes on",
+      "channel": "lamp",
+      "addresses": [
+        10
+      ],
+      "active_only": true,
+      "timeout_s": 15.0
+    },
+    {
+      "type": "set_switch",
+      "label": "top bank, 1st completion: public 26 top bank right drop target down",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 8.0
+    },
+    {
+      "type": "set_switch",
+      "label": "top bank, 1st completion: public 28 top bank left drop target raised",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "top bank, 1st completion: public 27 top bank center drop target raised",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "top bank, 1st completion: public 26 top bank right drop target raised",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "top bank, 2nd completion: public 28 top bank left drop target down",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "top bank, 2nd completion: public 27 top bank center drop target down",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "top bank, 2nd completion: public 26 top bank right drop target down",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 8.0
+    },
+    {
+      "type": "set_switch",
+      "label": "top bank, 2nd completion: public 28 top bank left drop target raised",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "top bank, 2nd completion: public 27 top bank center drop target raised",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "top bank, 2nd completion: public 26 top bank right drop target raised",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "top bank, 3rd completion: public 28 top bank left drop target down",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "top bank, 3rd completion: public 27 top bank center drop target down",
+      "switch": 27,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "top bank, 3rd completion: public 26 top bank right drop target down",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 8.0
+    },
+    {
+      "type": "set_switch",
+      "label": "top bank, 3rd completion: public 28 top bank left drop target raised",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "top bank, 3rd completion: public 27 top bank center drop target raised",
+      "switch": 27,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "top bank, 3rd completion: public 26 top bank right drop target raised",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "middle bank, 1st completion: public 4 middle bank left drop target down",
+      "switch": 4,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "middle bank, 1st completion: public 3 middle bank center drop target down",
+      "switch": 3,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "wait_until_output",
+      "label": "middle bank, 1st completion: lamp 63 flashes on",
+      "channel": "lamp",
+      "addresses": [
+        63
+      ],
+      "active_only": true,
+      "timeout_s": 15.0
+    },
+    {
+      "type": "set_switch",
+      "label": "middle bank, 1st completion: public 2 middle bank right drop target down",
+      "switch": 2,
+      "state": 1,
+      "settle_s": 8.0
+    },
+    {
+      "type": "set_switch",
+      "label": "middle bank, 1st completion: public 4 middle bank left drop target raised",
+      "switch": 4,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "middle bank, 1st completion: public 3 middle bank center drop target raised",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "middle bank, 1st completion: public 2 middle bank right drop target raised",
+      "switch": 2,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "middle bank, 2nd completion: public 4 middle bank left drop target down",
+      "switch": 4,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "middle bank, 2nd completion: public 3 middle bank center drop target down",
+      "switch": 3,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "wait_until_output",
+      "label": "middle bank, 2nd completion: lamp 31 flashes on",
+      "channel": "lamp",
+      "addresses": [
+        31
+      ],
+      "active_only": true,
+      "timeout_s": 15.0
+    },
+    {
+      "type": "set_switch",
+      "label": "middle bank, 2nd completion: public 2 middle bank right drop target down",
+      "switch": 2,
+      "state": 1,
+      "settle_s": 8.0
+    },
+    {
+      "type": "set_switch",
+      "label": "middle bank, 2nd completion: public 4 middle bank left drop target raised",
+      "switch": 4,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "middle bank, 2nd completion: public 3 middle bank center drop target raised",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "middle bank, 2nd completion: public 2 middle bank right drop target raised",
+      "switch": 2,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "middle bank, 3rd completion: public 4 middle bank left drop target down",
+      "switch": 4,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "middle bank, 3rd completion: public 3 middle bank center drop target down",
+      "switch": 3,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "wait_until_output",
+      "label": "middle bank, 3rd completion: lamp 46 flashes on",
+      "channel": "lamp",
+      "addresses": [
+        46
+      ],
+      "active_only": true,
+      "timeout_s": 15.0
+    },
+    {
+      "type": "set_switch",
+      "label": "middle bank, 3rd completion: public 2 middle bank right drop target down",
+      "switch": 2,
+      "state": 1,
+      "settle_s": 8.0
+    },
+    {
+      "type": "set_switch",
+      "label": "middle bank, 3rd completion: public 4 middle bank left drop target raised",
+      "switch": 4,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "middle bank, 3rd completion: public 3 middle bank center drop target raised",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "middle bank, 3rd completion: public 2 middle bank right drop target raised",
+      "switch": 2,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 30 lower star rollover button",
+      "switch": 30,
+      "hold_ms": 300,
+      "settle_s": 3.0
+    },
+    {
+      "type": "pulse",
+      "label": "public 31 upper star rollover button",
+      "switch": 31,
+      "hold_ms": 300,
+      "settle_s": 3.0
+    },
+    {
+      "type": "pulse",
+      "label": "public 34 right outlane",
+      "switch": 34,
+      "hold_ms": 300,
+      "settle_s": 3.0
+    },
+    {
+      "type": "pulse",
+      "label": "public 35 left outlane",
+      "switch": 35,
+      "hold_ms": 300,
+      "settle_s": 3.0
+    },
+    {
+      "type": "pulse",
+      "label": "public 33 spinner",
+      "switch": 33,
+      "hold_ms": 100,
+      "settle_s": 1.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 1 drains and its bonus is counted",
+      "switch": 8,
+      "state": 1,
+      "settle_s": 25.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 2 leaves the outhole",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 3.0
+    },
+    {
+      "type": "pulse",
+      "label": "ball 2: public 19 A lane",
+      "switch": 19,
+      "hold_ms": 300,
+      "settle_s": 2.0
+    },
+    {
+      "type": "pulse",
+      "label": "ball 2: public 18 B lane",
+      "switch": 18,
+      "hold_ms": 300,
+      "settle_s": 2.0
+    },
+    {
+      "type": "pulse",
+      "label": "ball 2: public 34 right outlane",
+      "switch": 34,
+      "hold_ms": 300,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 2: public 5 saucer: ball enters",
+      "switch": 5,
+      "state": 1,
+      "settle_s": 9.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 2: public 5 saucer: ball leaves",
+      "switch": 5,
+      "state": 0,
+      "settle_s": 2.0
+    },
+    {
+      "type": "wait_until_output",
+      "label": "ball 2: lamp 42 flashes on",
+      "channel": "lamp",
+      "addresses": [
+        42
+      ],
+      "active_only": true,
+      "timeout_s": 15.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 2: public 28 top bank left drop target down",
+      "switch": 28,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 2: public 28 raised",
+      "switch": 28,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 2: public 4 middle bank left drop target down",
+      "switch": 4,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 2: public 4 raised",
+      "switch": 4,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "pulse",
+      "label": "ball 2: public 13 #3 rollover lane",
+      "switch": 13,
+      "hold_ms": 300,
+      "settle_s": 2.0
+    },
+    {
+      "type": "pulse",
+      "label": "ball 2: public 14 #2 rollover lane",
+      "switch": 14,
+      "hold_ms": 300,
+      "settle_s": 2.0
+    },
+    {
+      "type": "pulse",
+      "label": "ball 2: public 15 #1 rollover lane",
+      "switch": 15,
+      "hold_ms": 300,
+      "settle_s": 2.0
+    },
+    {
+      "type": "pulse",
+      "label": "ball 2: public 33 spinner",
+      "switch": 33,
+      "hold_ms": 100,
+      "settle_s": 1.0
+    },
+    {
+      "type": "pulse",
+      "label": "ball 2: public 35 left outlane",
+      "switch": 35,
+      "hold_ms": 300,
+      "settle_s": 3.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 2 drains and its bonus is counted",
+      "switch": 8,
+      "state": 1,
+      "settle_s": 25.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 3 leaves the outhole",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 3.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 3: SKATE bank: public 24 S drop target down",
+      "switch": 24,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 3: SKATE bank: public 23 K drop target down",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 3: SKATE bank: public 22 A drop target down",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 3: SKATE bank: public 21 T drop target down",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 3: SKATE bank: public 20 E drop target down",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 8.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 3: SKATE bank: public 24 S drop target raised",
+      "switch": 24,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 3: SKATE bank: public 23 K drop target raised",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 3: SKATE bank: public 22 A drop target raised",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 3: SKATE bank: public 21 T drop target raised",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 3: SKATE bank: public 20 E drop target raised",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "pulse",
+      "label": "ball 3: public 19 A lane",
+      "switch": 19,
+      "hold_ms": 300,
+      "settle_s": 2.0
+    },
+    {
+      "type": "pulse",
+      "label": "ball 3: public 18 B lane",
+      "switch": 18,
+      "hold_ms": 300,
+      "settle_s": 2.0
+    },
+    {
+      "type": "pulse",
+      "label": "ball 3: public 34 right outlane",
+      "switch": 34,
+      "hold_ms": 300,
+      "settle_s": 2.0
+    },
+    {
+      "type": "pulse",
+      "label": "ball 3: public 35 left outlane",
+      "switch": 35,
+      "hold_ms": 300,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 3: public 5 saucer: ball enters",
+      "switch": 5,
+      "state": 1,
+      "settle_s": 9.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 3: public 5 saucer: ball leaves",
+      "switch": 5,
+      "state": 0,
+      "settle_s": 2.0
+    },
+    {
+      "type": "pulse",
+      "label": "ball 3: public 40 left thumper bumper",
+      "switch": 40,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "ball 3: public 37 left slingshot",
+      "switch": 37,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "ball 3: public 17 rebound contact",
+      "switch": 17,
+      "hold_ms": 300,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 3 drains, the bonus is counted, the match number is drawn and the game ends",
+      "switch": 8,
+      "state": 1,
+      "settle_s": 30.0
+    },
+    {
+      "type": "wait",
+      "label": "attract mode",
+      "seconds": 5.0
+    }
+  ]
+}

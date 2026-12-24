@@ -90,12 +90,12 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Comet's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 89,
+				"author_ready_count": 90,
 				"driver_count": 2981,
 				"game_count": 819,
 				"machine_count": 842,
 				"non_game_count": 23,
-				"partial_count": 727,
+				"partial_count": 726,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

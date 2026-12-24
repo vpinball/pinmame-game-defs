@@ -1,4 +1,4 @@
-"""Tests of the evidence that Centaur and Kiss share: board photographs, flipper and kicker runs, auxiliary lamp scans."""
+"""Tests of the evidence that Centaur, Kiss and Skateball share: board photographs; and, for the first two, runs and lamp scans."""
 
 from __future__ import annotations
 
@@ -19,6 +19,8 @@ import by35_auxiliary_lamp_scan as aux_scan  # noqa: E402
 import by35_flipper_and_kicker_summary as runs  # noqa: E402
 from build_external_evidence_manifest import check_manifest  # noqa: E402
 
+# The two games with the AS-2518-43 auxiliary lamp board.
+AUXILIARY = ("centaur-1981", "kiss-1979")
 SLINGSHOTS_AND_BUMPERS = {
 	"centaur-1981": {37: 13, 38: 12, 39: 11, 40: 10},
 	"kiss-1979": {35: 13, 36: 12, 37: 11, 38: 8, 39: 10, 40: 9},
@@ -44,7 +46,7 @@ class BallyBoardTests(unittest.TestCase):
 
 	def test_the_photographs_support_every_registered_placement(self) -> None:
 		counts = {game: len(register.verify(self.definitions[game], self.seeds[game])["positions"]) for game in register.GAMES}
-		self.assertEqual({"centaur-1981": 130, "kiss-1979": 112}, counts)
+		self.assertEqual({"centaur-1981": 130, "kiss-1979": 112, "skateball-1980": 134}, counts)
 
 	def test_a_displaced_placement_is_refused(self) -> None:
 		for game, address in (("centaur-1981", 15), ("kiss-1979", 8)):
@@ -56,7 +58,7 @@ class BallyBoardTests(unittest.TestCase):
 					register.verify(definition, self.seeds[game])
 
 	def test_the_playfield_strings_place_every_socket_of_the_register(self) -> None:
-		for game, count in (("centaur-1981", 22), ("kiss-1979", 25)):
+		for game, count in (("centaur-1981", 22), ("kiss-1979", 25), ("skateball-1980", 29)):
 			string = self.outputs(game, "physical.output.gi")[1]
 			names = {point["id"] for point in string["spatial"]["placements"]}
 			self.assertEqual({name for name in self.seeds[game]["positions"] if name.startswith("gi.")}, names)
@@ -64,11 +66,12 @@ class BallyBoardTests(unittest.TestCase):
 
 	def test_back_box_and_coin_door_strings(self) -> None:
 		quantities = {game: {address: item["physical"].get("quantity") for address, item in self.outputs(game, "physical.output.gi").items()} for game in register.GAMES}
-		self.assertEqual({"centaur-1981": {1: 22, 2: 28, 4: 3}, "kiss-1979": {1: 25, 2: None, 3: None, 4: 3}}, quantities)
+		self.assertEqual({"centaur-1981": {1: 22, 2: 28, 4: 3}, "kiss-1979": {1: 25, 2: None, 3: None, 4: 3},
+			"skateball-1980": {1: 29, 2: None, 3: None, 4: 3}}, quantities)
 
 	def test_auxiliary_mirrors(self) -> None:
 		"""The AS-2518-43 takes two selector bits, and no scanned program strobes a selector beyond 3."""
-		for game in register.GAMES:
+		for game in AUXILIARY:
 			lamps = self.outputs(game, "pinmame.output.lamp")
 			for line in range(4):
 				for selector in range(4, 15):

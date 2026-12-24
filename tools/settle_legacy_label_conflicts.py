@@ -287,7 +287,7 @@ SETTLEMENTS: list[dict[str, Any]] = [
 		),
 	},
 	{
-		"path": "machines/partial/bally/skateball-1980.json",
+		"path": "machines/author-ready/bally/skateball-1980.json",
 		"machine_id": "bally.skateball.1980",
 		"conflict_id": "conflict.pinmame-input-switch-2-none",
 		"binding": {"group": "pinmame.input.switch", "device": 2},
@@ -315,7 +315,7 @@ SETTLEMENTS: list[dict[str, Any]] = [
 		),
 	},
 	{
-		"path": "machines/partial/bally/skateball-1980.json",
+		"path": "machines/author-ready/bally/skateball-1980.json",
 		"machine_id": "bally.skateball.1980",
 		"conflict_id": "conflict.pinmame-output-solenoid-19-none",
 		"binding": {"group": "pinmame.output.solenoid", "device": 19},

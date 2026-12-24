@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Reproduce Skateball's spatial blocker reports from the definition and seed.
+"""Reproduce Skateball's spatial audit reports from the definition and its seeds.
 
 The checked-in inputs are sufficient; verification of the retained VPX extraction
 is a separate gate. Refuse to describe a definition that has drifted from the
-seed, so report hashes and unplaced-device lists cannot silently go stale.
+seeds, so report hashes and the lists of positions cannot silently go stale.
 """
 from __future__ import annotations
 
@@ -14,21 +14,37 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
+import bally_board_register as register  # noqa: E402
+import photo_cameras  # noqa: E402
 from pinmame_game_defs.jsonio import canonical_bytes, file_sha256  # noqa: E402
 
-DEFINITION = ROOT / "machines/partial/bally/skateball-1980.json"
+DEFINITION = ROOT / "machines/author-ready/bally/skateball-1980.json"
 SEED = ROOT / "tools/seeds/bally/skateball-1980-spatial.json"
 REPORT = ROOT / "reports/spatial/bally/skateball-1980.json"
 MARKDOWN = ROOT / "reports/spatial/bally/skateball-1980.md"
 MACHINE_ID = "bally.skateball.1980"
+GAME = "skateball-1980"
+REGISTER_SEED = "tools/seeds/bally/skateball-1980-photo-register.json"
+CAMERA_SEED = "tools/seeds/bally/skateball-1980-cameras.json"
+REGISTER_PATH, CAMERA_PATH = ROOT / REGISTER_SEED, ROOT / CAMERA_SEED
+
+
+def cameras(definition: dict) -> dict:
+    """Solve the cameras of the raised parts against the definition's own coordinates."""
+    seed, scan = json.loads(CAMERA_PATH.read_text(encoding="utf-8")), register.load(GAME)["pages"]["table-playfield"]
+    ground = {name: (read["pixel"][0] / scan["image"]["width"], read["pixel"][1] / scan["image"]["height"]) for name, read in scan["reads"].items()}
+    recorded = register.placements(definition)
+    result = photo_cameras.evaluate(seed, {**ground, **recorded})
+    photo_cameras.check_placements(seed, result, recorded)
+    return result
 
 
 def build_report(definition: dict, seed: dict, definition_hash: str, seed_hash: str) -> tuple[dict, str]:
     if definition["machine"]["id"] != MACHINE_ID or seed["machine_id"] != MACHINE_ID:
         raise ValueError("Unexpected machine identity")
-    if definition["coverage"]["status"] != "partial" or "spatial_placement" not in definition["coverage"]["missing"]:
-        raise ValueError("The report is for a partial machine with spatial placement outstanding")
+    if definition["coverage"]["status"] != "author_ready" or definition["coverage"]["missing"]:
+        raise ValueError("The audit is for an author-ready machine")
     devices = {}
     for group in ("inputs", "outputs"):
         for device in definition[group]:
@@ -39,19 +55,21 @@ def build_report(definition: dict, seed: dict, definition_hash: str, seed_hash: 
                 devices[f"{family}:{binding['device']}"] = device
     if definition["machine"].get("playfield") != seed["playfield"]:
         raise ValueError("Definition playfield extent differs from seed")
+    board, raised = register.report(definition, register.load(GAME)), cameras(definition)
+    confirmed = {*board["confirmed_table_positions"], *(part["object"] for part in raised["parts"].values() if "object" in part)}
+    replaced = []
     for key, spatial in seed["device_spatial"].items():
-        if key not in devices or devices[key].get("spatial") != spatial:
-            raise ValueError(f"Definition spatial data differs from seed: {key}")
-    for key, patch in seed.get("device_physical", {}).items():
         if key not in devices:
-            raise ValueError(f"Definition is missing physical device: {key}")
-        actual = devices[key].get("physical", {})
-        for field, value in patch.items():
-            if field == "notes":
-                if value not in actual.get("notes", ""):
-                    raise ValueError(f"Definition is missing spatial note: {key}")
-            elif actual.get(field) != value:
-                raise ValueError(f"Definition physical data differs from seed: {key}.{field}")
+            raise ValueError(f"Definition lacks a device of the seed: {key}")
+        points = {point["id"]: point for point in devices[key].get("spatial", {}).get("placements", [])}
+        for point in spatial["placements"]:
+            here = points.get(point["id"])
+            if here is None:
+                raise ValueError(f"Definition spatial data differs from seed: {point['id']}")
+            if point["id"] in board["measured_positions"]:
+                replaced.append(point["id"])
+            elif point["id"] not in confirmed or (here["x"], here["y"]) != (point["x"], point["y"]):
+                raise ValueError(f"Definition spatial data differs from seed: {point['id']}")
     sources = {source["id"]: source for source in definition["sources"]}
     for source in seed.get("sources", []):
         if sources.get(source["id"]) != source:
@@ -76,13 +94,13 @@ def build_report(definition: dict, seed: dict, definition_hash: str, seed_hash: 
                 status_counts[status] += 1
                 if status != "validated":
                     unvalidated.append(placement["id"])
-    unplaced.sort(key=lambda item: item["id"])
-    unvalidated.sort()
+    if unplaced or unvalidated:
+        raise ValueError(f"Not every used device has a validated place: {unplaced} {unvalidated}")
     classes: dict[str, list[str]] = {}
     for key, derivation in seed["derivations"].items():
         classes.setdefault(derivation["method"], []).append(key)
     report = {
-        "format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID,
+        "format": "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID,
         "coordinate_convention": {"space": "playfield", "x": "0=left, 1=right in player view",
                                   "y": "0=rear/backglass end, 1=front/apron end"},
         "coverage": definition["coverage"], "definition_sha256": definition_hash,
@@ -93,9 +111,8 @@ def build_report(definition: dict, seed: dict, definition_hash: str, seed_hash: 
                           "spatial_seed_sha256": seed_hash,
                           "manual_sha256": "0758b23c3d33b28c06be006ba768151075b0f31ae9cddad6739e6c5ab7513a1a",
                           "schematic_sha256": "1a16295a490fb6b3b00c9a88e829dbe9ee0aa3577c3b050dd0159406e241c91c",
-                          "photo_022_sha256": "4e245b595de112cea952a5b344d047fec12c5f7ad5f0b5d762cf16fd67f9fe8e",
-                          "photo_026_sha256": sources["human-review.skateball.photo-026"]["sha256"],
-                          "photo_036_sha256": "57097770cf916d554c946920385690f01a7d64fbd5096f3e9b32c256b97a6c2e"},
+                          "photographs": {source["id"]: source["sha256"] for source in definition["sources"] if source["id"].startswith(("photo.", "human-review.skateball."))},
+                          "photo_register_seed_sha256": file_sha256(REGISTER_PATH), "camera_seed_sha256": file_sha256(CAMERA_PATH)},
         "extraction": {"file_count": seed["extraction_file_count"], "total_bytes": seed["extraction_total_bytes"],
                        "vpxtool": "vpxtool git:v0.33.3", "bounds": seed["bounds"],
                        "external_path": "vpx-sources/bally/skateball-1980/extracted-vpxtool"},
@@ -105,32 +122,32 @@ def build_report(definition: dict, seed: dict, definition_hash: str, seed_hash: 
         "lamp_bulb_audit": seed["lamp_bulb_audit"],
         "supplemental_vpw_audit": seed["supplemental_vpw_audit"],
         "lane_orientation": seed["lane_orientation"],
-        "unresolved_output_states": seed["unresolved_output_states"],
+        "photo_register": board, "raised_parts": raised, "replaced_table_positions": sorted(replaced),
         "unplaced_physical_devices": unplaced, "unvalidated_placements": unvalidated,
-        "promotion_decision": "Partial: undocumented DIP functions, unexplained published startup states at unfitted continuous outputs 17/20, and incomplete spatial placements remain. The outhole switch/coil and remaining controlled playfield sockets are unplaced; all positions remain observed. Replacement-board lane orientation does not authenticate original 1980 artwork.",
+        "promotion_decision": "Promoted: photographs of real boards confirm or give every placement, and no used playfield device is unplaced.",
     }
     lines = [
-        "# Skateball (Bally 1980) spatial blockers", "",
-        f"Coverage: **{definition['coverage']['status']}**; missing " + ", ".join(f"`{x}`" for x in definition["coverage"]["missing"]) + ".", "",
+        "# Skateball (Bally 1980) spatial audit", "",
+        "Coverage: **author ready**. " + report["promotion_decision"], "",
         f"The retained VPX table SHA-256 is `{seed['source_vpx_sha256']}`; script `{seed['source_script_sha256']}`; extraction manifest `{seed['extraction_manifest_sha256']}` ({seed['extraction_file_count']} files, {seed['extraction_total_bytes']} bytes). The machine definition is `{definition_hash}` and spatial seed `{seed_hash}`.", "",
         seed["transformation"], "",
-        f"The seed holds {len(seed['objects'])} raw object anchors, their individual file hashes and drag points where applicable, and every device derivation. There are {sum(status_counts.values())} placements: " + ", ".join(f"{v} {k}" for k, v in sorted(status_counts.items())) + f". There are {len(unplaced)} used devices without placements.", "",
-        "## Evidence and decisions", "",
-        "- The manual (SHA-256 `0758b23c3d33b28c06be006ba768151075b0f31ae9cddad6739e6c5ab7513a1a`) PDF 21 lists the switch and coil self-test labels. PDF 13's top-parts drawing and an owner photograph show an upper-left drop bank with the rollover lanes to its right. Figure V on PDF 22 differs in upper-bank and lane geometry; it was not fitted or used to validate placements. All coordinates remain observed.",
-        "- The switch positions use script-bound triggers, targets, bumpers, spinner and kicker centers, except for the observed outer-lane override. The manual's self-test table names switch 13 lane #3 and 15 lane #1 without assigning sides; Figure V separately draws rollover circles 15, 14, 13 left-to-right and corroborates relative number order. Its differing upper-playfield geometry is not fitted or used to validate absolute placements/as-built artwork. Photo-026 clearly shows #1 left and #3 right on a physical replacement reproduction, agreeing with the redrawn table artwork; it does not independently authenticate original 1980 artwork. The old-board photo-022 has unreadable lane numerals. Crosswise anchors 13 at Trigger.sw15/right and 15 at Trigger.sw13/left remain observed and cite photo-026 for orientation, the manual for identity/relative order, and table objects for coordinates.",
-        "- The table's lane switch/lamp pairing is internally consistent: switch 13 with lamp 24 (Light.l24, x 481.5) at left, switch 15 with lamp 56 (Light.l56, x 685.6491) at right. Both halves differ from the observed replacement-board/artwork orientation; this is not described as a factory-proven lane defect. Lamps 24/56 remain unplaced and no render-light center is adopted as a socket position.",
-        "- Switch 17 uses seven script-bound wall drag-point centroids as projections onto three drop-target and four rebound scoring assemblies; the slingshot switch locations likewise use wall centroids. Reset coils use the means of their bank targets; saucer, bumper, slingshot and flipper coils project onto their modeled mechanisms or pivots. None is a measured coil center.",
-        "- The schematic (SHA-256 `1a16295a490fb6b3b00c9a88e829dbe9ee0aa3577c3b050dd0159406e241c91c`) PDF 10 names the left, bottom and right thumper lamps. Lamps 25, 41 and 57 use the corresponding bumper centers as projections of hidden bulbs, not observed socket centers. The retained table script swaps left and right bindings for 25 and 57; physical labels determine placement.",
-        "- The table's Drain is a destroy/helper below the physical outhole, and BallRelease is a serve helper. Neither establishes the physical outhole center; switch 8 and coil 7 remain unplaced.",
-        f"- Of {seed['lamp_bulb_audit']['light_objects']} extracted Light objects, {seed['lamp_bulb_audit']['show_bulb_mesh_true']} show a bulb mesh; all are gi-prefixed. No controlled lamp light shows a bulb mesh. The playfield underside photograph contains sockets but does not supply a registered per-socket map with circuit identities. No other controlled lamp positions are inferred from insert or render-helper centers.",
-        f"- The related VPW 1.0 recreation (table SHA-256 `{seed['supplemental_vpw_audit']['table_sha256']}`, script `{seed['supplemental_vpw_audit']['script_sha256']}`, manifest `{seed['supplemental_vpw_audit']['extraction_manifest_sha256']}`; {seed['supplemental_vpw_audit']['extraction_file_count']} files and {seed['supplemental_vpw_audit']['extraction_total_bytes']} bytes) has {seed['supplemental_vpw_audit']['light_objects']} Light objects, none with a visible bulb mesh. It is based on a mod of the earlier table, so it is not independent geometry validation. Its combined `BM_Parts` mesh was exported to world-space OBJ `{seed['supplemental_vpw_audit']['world_obj_sha256']}` and welded at 0.1 VPU into {seed['supplemental_vpw_audit']['connected_pieces']} pieces (inventory `{seed['supplemental_vpw_audit']['component_inventory_sha256']}`). The three largest pieces align with top-lane inserts and have flat profiles; the investigation does not establish a reliable physical socket identity and wiring map. The later lamp 25 and 57 lighting arrays agree with the factory bumper sides.",
-        "- The table's always-on GI lights are not PinMAME-controlled GI outputs. The 5.9 VAC factory GI circuit is physical illumination; the table lights do not establish its complete socket count or wiring membership.", "",
-        "- Continuous outputs 17/20 are physically unfitted according to the game's own wiring, but their published startup burst is unexplained. All 17-20 rising/falling edges are retained in continuous-startup-observations.md. Inversion and timing alone do not prove the PIA/ROM cause; availability remains unknown and output_semantics stays missing. Their spatial N/A records refer only to physical non-fitment.", "",
-        "## Unplaced used devices", "",
-        *[f"- `{item['id']}` — {item['label']}" for item in unplaced], "",
-        "## Projection and evidence inventory", "",
+        f"The seed holds {len(seed['objects'])} raw object anchors with their file hashes and drag points where applicable, and every derivation of a table position. There are {sum(status_counts.values())} placements: " + ", ".join(f"{v} {k}" for k, v in sorted(status_counts.items())) + ". Every used device on the playfield has one.", "",
+        *register.report_lines(board, REGISTER_SEED),
+        "## The spinner, above the board", "",
+        f"`{CAMERA_SEED}` solves the cameras of three photographs of two original boards from flat inserts and lane slots. The caps of the three bumpers, which also stand above the board, are the check: they land "
+        + ", ".join(f"{raised['parts'][name]['offset']}" for name in ("cap-left", "cap-right", "cap-bottom")) + f" from the bumpers. The middle of the spinner's plate lands at ({raised['parts']['spinner-plate']['x']}, {raised['parts']['spinner-plate']['y']}), {raised['parts']['spinner-plate']['height']} table units above the wood and {raised['parts']['spinner-plate']['offset']} from the table's Spinner object, whose place is kept.", "",
+        "## Decisions", "",
+        "- **Replaced table positions**: " + ", ".join(f"`{name}`" for name in sorted(replaced)) + ". The table has only the middle of a wall there. The three contacts of switch 17 at the drop-target banks stand in the stubs of the slots; the slingshot switches and kicker arms in their own slots and holes.",
+        "- **Drop targets and bank resets**: the plates divide a bank's slot evenly. The register reads the two ends of each slot on the playfield picture and on both sides of the reproduction board and works out the middle of each plate; the feet of standing targets on two photographs from above agree. Each reset coil is under its bank and is placed at the bank's middle target.",
+        "- **Coils**: bumper and saucer coils are placed at the bumper and the saucer's hole, the slingshot coils at the slot of the kicker's arm, the outhole kicker at the outhole, each flipper at the bushing of its shaft.",
+        "- **Lower flippers**: the ends of their shafts stand above the wood in the collars of the cranks, so an oblique view moves them. Those of original board A lie 0.013 and 0.017 from the bushings and are used; those of board B lie 0.022 and 0.024 away and are not.",
+        "- **Rear lanes**: " + seed["lane_orientation"]["basis"] + ". " + seed["lane_orientation"]["placement_decision"] + ".",
+        "- **Lamps**: each controlled playfield lamp is one socket under its insert, measured on the drawn opening of the insert and on the boards. The schematic (SHA-256 `1a16295a490fb6b3b00c9a88e829dbe9ee0aa3577c3b050dd0159406e241c91c`) PDF 10 names the left, bottom and right thumper lamps; the retained table script swaps left and right for 25 and 57.",
+        f"- **General illumination**: 29 sockets belong to no lamp circuit. The census of the register names what fills each of the {len(register.load(GAME)['open_holes'])} openings of the playfield picture. The table shows {seed['lamp_bulb_audit']['show_bulb_mesh_true']} lights with a bulb mesh, all of its general illumination, and no measured position comes from them.",
+        f"- The VPW 1.0 recreation (table SHA-256 `{seed['supplemental_vpw_audit']['table_sha256']}`) is based on a mod of the same table and is not used for any position.", "",
+        "## Derivation of the table positions", "",
         *[f"- `{kind}`: {', '.join(f'`{key}`' for key in sorted(keys))}." for kind, keys in sorted(classes.items())], "",
-        "Retained evidence: `manuals/by-machine/bally.skateball.1980/` for the originals, rendered pages and OCR; `vpx-sources/bally/skateball-1980/` for the original table, extraction and candidates; `review-artifacts/skateball-1980/photos/` for old-board photos 022/036, replacement-board photo 026 and their download manifest. Photo excerpts are `evidence/excerpts/bally.skateball.1980/playfield-photo-observations.md` and `replacement-playfield-lanes.md`; exact unexplained callback edges are in `continuous-startup-observations.md`.", "",
+        "Retained evidence: `manuals/by-machine/bally.skateball.1980/` for the originals, rendered pages, OCR and the photographs in `pinside/`; `vpx-sources/bally/skateball-1980/` for the table and its extraction; `review-artifacts/skateball-1980/photo-reads/` for the complete readings of the photographs with the readers' instructions.", "",
     ]
     return report, "\n".join(lines)
 

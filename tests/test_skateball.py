@@ -17,23 +17,31 @@ import jsonschema
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
+import bally_board_register as register  # noqa: E402
 import build_external_evidence_manifest as manifest  # noqa: E402
 import curate_skateball  # noqa: E402
+import skateball_option_switches  # noqa: E402
 import skateball_spatial_report  # noqa: E402
 import skateball_runtime_summary  # noqa: E402
 from pinmame_game_defs.jsonio import canonical_bytes  # noqa: E402
 
 MACHINE = "bally.skateball.1980"
-DEFINITION = ROOT / "machines/partial/bally/skateball-1980.json"
-AUTHOR_READY = ROOT / "machines/author-ready/bally/skateball-1980.json"
+DEFINITION = ROOT / "machines/author-ready/bally/skateball-1980.json"
+PARTIAL = ROOT / "machines/partial/bally/skateball-1980.json"
 SPATIAL = ROOT / "tools/seeds/bally/skateball-1980-spatial.json"
 SUMMARY = ROOT / "evidence/runtime/by35/skateball-1980-solenoid-tests.json"
 READINGS = ROOT / "tools/seeds/bally/skateball-1980-display-readings.json"
 CURATOR = ROOT / "tools/curate_skateball.py"
 DRIVERS = {"skatebll", "skatebla", "skateblb"}
 TEST_TO_PUBLIC = {1: 7, 2: 6, 3: 2, 4: 14, 5: 15, 6: 11, 7: 12, 8: 13, 9: 8, 10: 9, 11: 10, 12: 18, 13: 19}
+# The table names its outer rear lanes the wrong way round: its sw15 trigger is the right lane, #3.
 ANCHORS = {("switch", 13): "Trigger.sw15", ("switch", 15): "Trigger.sw13", ("lamp", 25): "Bumper.Bumper2", ("lamp", 57): "Bumper.Bumper1", ("lamp", 41): "Bumper.Bumper3"}
 LANE_PHOTO = "human-review.skateball.photo-026"
+LIT_REAR = "photo.skateball.original-b-rear"
+OLD_REAR = "photo.skateball.original-a-rear"
+# Positions for which the table has only the middle of a wall; the photographs give the contact or the arm.
+MEASURED_INSTEAD = {"solenoid.14.position-1", "solenoid.15.position-1", "switch.17.position-3", "switch.17.position-4",
+                    "switch.17.position-7", "switch.36.position-1", "switch.37.position-1"}
 LANE_PHOTO_SHA256 = "8703e7d2fee918fb5838ccc7fd36a0b1a9563d019c0c4e984bce390049032a40"
 
 
@@ -104,8 +112,10 @@ class SkateballTests(unittest.TestCase):
             self.assertEqual(positions, derivation["normalized_positions"], key)
             seed_spatial = seed["device_spatial"][key]
             self.assertEqual(positions, [{k: p[k] for k in ("x", "y")} for p in seed_spatial["placements"]], key)
-            self.assertEqual(seed_spatial, devices[family][int(address)]["spatial"], key)
-            self.assertTrue(all(p["provenance"]["status"] == "observed" for p in seed_spatial["placements"]), key)
+            placed = {p["id"]: (p["x"], p["y"]) for p in devices[family][int(address)]["spatial"]["placements"]}
+            for point in seed_spatial["placements"]:
+                same = placed[point["id"]] == (point["x"], point["y"])
+                self.assertEqual(point["id"] not in MEASURED_INSTEAD, same, point["id"])
 
     def test_every_spatial_derivation_and_mutation_guard(self) -> None:
         raw = {name: (obj["raw_x"], obj["raw_y"]) for name, obj in self.spatial["objects"].items()}
@@ -130,15 +140,38 @@ class SkateballTests(unittest.TestCase):
         self.assertEqual(set(range(1, 16)) | set(range(17, 21)) | {45, 46, 47, 48}, set(self.coils))
         self.assertEqual({n for n in range(1, 64) if n % 16}, set(self.lamps))
         self.assertEqual(6, len(self.definition["displays"]))
-        self.assertFalse(AUTHOR_READY.exists())
+        self.assertFalse(PARTIAL.exists())
 
-    def test_partial_coverage_and_undocumented_options(self) -> None:
+    def test_complete_coverage_and_the_unused_option_switches(self) -> None:
         coverage = self.definition["coverage"]
-        self.assertEqual("partial", coverage["status"])
-        self.assertEqual({"input_semantics", "output_semantics", "spatial_placement"}, set(coverage["missing"]))
-        self.assertEqual({6, 21, 22, 29}, {n for n, d in self.dips.items() if d["availability"] == "unknown"})
-        self.assertEqual("partial", self.definition["knowledge"]["status"])
+        self.assertEqual(("author_ready", []), (coverage["status"], coverage["missing"]))
+        self.assertEqual({"validated"}, set(coverage["dimensions"].values()))
+        self.assertEqual({6, 21, 22, 29}, {n for n, d in self.dips.items() if d["availability"] == "unused"})
+        self.assertEqual({"used", "unused"}, {d["availability"] for d in self.dips.values()})
+        self.assertEqual("complete", self.definition["knowledge"]["status"])
         self.assertEqual([], self.definition["conflicts"])
+        for device in self.definition["inputs"] + self.definition["outputs"]:
+            self.assertEqual("validated", device["provenance"]["status"], device["id"])
+            self.assertIn("spatial", device, device["id"])
+
+    def test_option_switch_evidence(self) -> None:
+        """No program reads S6, S21, S22 or S29, no game changes with them, and the controls show that a game can."""
+        seed = load(skateball_option_switches.SEED_PATH)
+        source = next(s for s in self.definition["sources"] if s["id"] == "rom-static.skateball.option-switches")
+        self.assertEqual(sha(skateball_option_switches.SEED_PATH), source["sha256"])
+        self.assertEqual(DRIVERS, set(seed["roms"]))
+        runs = seed["runs"]
+        for driver, rom in seed["roms"].items():
+            self.assertEqual([6, 21, 22, 29], rom["never_tested"], driver)
+        for name in ("none-again", "s6", "s21", "s22", "s29", "s6-s21-s22-s29"):
+            self.assertFalse(any(runs[name]["differences"].values()), name)
+        for name in ("control-s7", "control-s24", "control-s30"):
+            self.assertTrue(any(runs[name]["differences"].values()), name)
+        roots = configured("PINMAME_REVIEW_ARTIFACTS_ROOT"), configured("PINMAME_ROM_LIBRARY_ROOT")
+        if all(roots):
+            result = subprocess.run([sys.executable, "-B", str(ROOT / "tools/skateball_option_switches.py"), "--check", "--roms", str(roots[1]),
+                                     "--runs", str(roots[0] / "skateball-1980/option-switches")], capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(0, result.returncode, result.stderr + result.stdout)
 
     def test_core_and_catalog_licensing_preserves_per_file_scope(self) -> None:
         sources = {source["id"]: source for source in self.definition["sources"]}
@@ -205,13 +238,9 @@ class SkateballTests(unittest.TestCase):
 
     def test_unfitted_continuous_outputs_and_synthetic_flippers(self) -> None:
         for n in (17, 20):
-            self.assertEqual("unknown", self.coils[n]["availability"])
+            self.assertEqual("unused", self.coils[n]["availability"])
             self.assertEqual(f"output.unfitted-continuous-{n}", self.coils[n]["id"])
-            self.assertEqual(f"Unfitted continuous output {n}", self.coils[n]["label"])
-            self.assertEqual("observed", self.coils[n]["provenance"]["status"])
             self.assertEqual("unused", self.coils[n]["spatial"]["reason"])
-            self.assertIn("marks the physical load", self.coils[n]["physical"]["notes"])
-            self.assertIn("have not been established", self.coils[n]["physical"]["notes"])
             for driver in DRIVERS:
                 note = self.summary["runtime"]["observations"]["runs"][driver + "-solenoid-test"]["note"]
                 pulses = json.loads(note.split("Continuous startup output pulses: ", 1)[1].split(". The schematic", 1)[0])
@@ -242,56 +271,100 @@ class SkateballTests(unittest.TestCase):
             self.assertEqual([self.coils[coil]["id"]], mechanism["actuators"])
             self.assertEqual({self.switches[n]["id"] for n in switches}, set(mechanism["sensors"]))
 
-    def test_observed_lane_layout_and_factory_bumper_placements(self) -> None:
+    def test_lane_layout_and_factory_bumper_placements(self) -> None:
         for (group, address), object_name in ANCHORS.items():
             device = (self.switches if group == "switch" else self.lamps)[address]
             obj = self.spatial["objects"][object_name]
             p = device["spatial"]["placements"][0]
             self.assertEqual((obj["x"], obj["y"]), (p["x"], p["y"]), (group, address))
-            self.assertEqual("observed", p["provenance"]["status"])
+            self.assertEqual("validated", p["provenance"]["status"])
         self.assertGreater(self.switches[13]["spatial"]["placements"][0]["x"], self.switches[15]["spatial"]["placements"][0]["x"])
         self.assertGreater(self.lamps[25]["spatial"]["placements"][0]["x"], self.lamps[57]["spatial"]["placements"][0]["x"])
+        self.assertGreater(self.lamps[24]["spatial"]["placements"][0]["x"], self.lamps[56]["spatial"]["placements"][0]["x"])
         for n in (13, 15):
-            self.assertIn("observed layout mismatch", self.switches[n]["physical"]["notes"].lower())
-            self.assertIn("original 1980 artwork orientation remains unverified", self.switches[n]["physical"]["notes"].lower())
-            self.assertIn(LANE_PHOTO, self.switches[n]["spatial"]["placements"][0]["provenance"]["source_refs"])
+            self.assertIn(LIT_REAR, self.switches[n]["spatial"]["placements"][0]["provenance"]["source_refs"])
+        # The lit side lanes: A is the left one, B the right one.
+        self.assertLess(self.switches[19]["spatial"]["placements"][0]["x"], self.switches[18]["spatial"]["placements"][0]["x"])
         for n in (25, 57):
             self.assertIn("swap", self.lamps[n]["physical"]["notes"].lower())
         for device in self.definition["inputs"] + self.definition["outputs"]:
             for p in device.get("spatial", {}).get("placements", []):
-                self.assertEqual("observed", p["provenance"]["status"], device["id"])
+                self.assertEqual("validated", p["provenance"]["status"], device["id"])
                 self.assertTrue(0 <= p["x"] <= 1 and 0 <= p["y"] <= 1, device["id"])
 
-    def test_replacement_board_scope_and_matching_lane_lamp_mismatch(self) -> None:
+    def test_two_original_boards_settle_the_rear_lanes(self) -> None:
         sources = {source["id"]: source for source in self.definition["sources"]}
         photo = sources[LANE_PHOTO]
         self.assertEqual(("human_review", LANE_PHOTO_SHA256), (photo["kind"], photo["sha256"]))
         self.assertTrue(photo["uri"].startswith("https://imgproxy.pinside.com/"))
         self.assertIn("https://pinside.com/pinball/forum/topic/bally-skateball-playfield-swap", photo["locator"])
         self.assertIn("replacement reproduction", photo["rights"])
-        self.assertIn("does not independently authenticate original 1980 artwork", photo["rights"])
-        self.assertEqual("observed", self.spatial["lane_orientation"]["status"])
-        self.assertFalse(self.spatial["lane_orientation"]["original_1980_artwork_authenticated"])
-        self.assertEqual({"left": 1, "middle": 2, "right": 3}, self.spatial["lane_orientation"]["replacement_labels"])
+        orientation = self.spatial["lane_orientation"]
+        self.assertEqual(("validated", {"left": 1, "middle": 2, "right": 3}), (orientation["status"], orientation["printed_labels"]))
+        self.assertEqual([LIT_REAR, OLD_REAR, LANE_PHOTO], orientation["source_refs"])
+        for name in (LIT_REAR, OLD_REAR):
+            self.assertIn("rear lane inserts print 1", sources[name]["locator"])
         self.assertEqual({"left": {"switch": 13, "lamp": 24}, "middle": {"switch": 14, "lamp": 40},
                           "right": {"switch": 15, "lamp": 56}}, self.spatial["lane_orientation"]["table_pairing"])
         manual = sources["manual.bally.skateball.1980"]
         relative_order = next(e for e in manual["excerpts"] if e["id"] == "excerpt.skateball.manual-lane-relative-order")
         self.assertEqual("980467aa90c5971db50c228be52c94c53b5790494f4b1dc07090558ef2ebbf01", relative_order["image_sha256"])
         self.assertIn("left-to-right 15, 14, 13", self.spatial["lane_orientation"]["manual_role"])
-        for number, lane in ((13, 3), (15, 1)):
+        for number, lane, side in ((13, 3, "right"), (15, 1, "left")):
             self.assertEqual(f"switch.number-{lane}-lane", self.switches[number]["id"])
             self.assertEqual(f"Number {lane} lane", self.switches[number]["label"])
-            self.assertEqual(f"Rear rollover lane #{lane}", self.switches[number]["physical"]["location"])
-            self.assertFalse(self.spatial["derivations"][f"switch:{number}"]["original_artwork_authenticated"])
+            self.assertEqual(f"Rear rollover lane #{lane}, {side}", self.switches[number]["physical"]["location"])
         for number in (24, 56):
-            self.assertNotIn("spatial", self.lamps[number], "render-light centers are not adopted as sockets")
-            self.assertIn("lamp 24 through Light.l24 on the left", self.lamps[number]["physical"]["notes"])
-            self.assertIn("lamp 56 through Light.l56 on the right", self.lamps[number]["physical"]["notes"])
-            self.assertIn("observed mismatch", self.lamps[number]["physical"]["notes"])
-            self.assertIn(LANE_PHOTO, self.lamps[number]["provenance"]["source_refs"])
+            self.assertIn(LIT_REAR, self.lamps[number]["provenance"]["source_refs"])
         for device in self.switches.values():
             self.assertNotIn("asserts a closure at public 1.", device.get("physical", {}).get("notes", ""))
+
+    def test_general_illumination_strings(self) -> None:
+        strings = self.groups["physical.output.gi"]
+        self.assertEqual([29, None, None, 3], [strings[n]["physical"].get("quantity") for n in sorted(strings)])
+        names = {point["id"] for point in strings[min(strings)]["spatial"]["placements"]}
+        self.assertEqual({name for name in register.load("skateball-1980")["positions"] if name.startswith("gi.")}, names)
+        self.assertEqual(29, len(names))
+        for n in sorted(strings)[1:]:
+            self.assertEqual("cabinet_or_service", strings[n]["spatial"]["reason"])
+
+    def test_every_position_has_a_photograph_and_every_opening_a_use(self) -> None:
+        seed = register.load("skateball-1980")
+        placed = set(register.placements(self.definition))
+        self.assertEqual({"switch.33.position-1"}, placed - set(seed["positions"]))
+        self.assertEqual(set(), set(seed["positions"]) - placed)
+        self.assertEqual(MEASURED_INSTEAD, set(load(ROOT / "reports/spatial/bally/skateball-1980.json")["replaced_table_positions"]))
+        self.assertEqual(115, len(seed["open_holes"]))
+
+    def test_drop_target_plates_follow_from_the_ends_of_their_slots(self) -> None:
+        """A bank of n plates divides its slot evenly: plate i stands at (2i + 1) / 2n between the slot's ends."""
+        banks = {"skate": (20, 21, 22, 23, 24), "top": (26, 27, 28), "middle": (4, 3, 2)}
+        checked = 0
+        for page in register.load("skateball-1980")["pages"].values():
+            reads = page["reads"]
+            for bank, switches in banks.items():
+                ends = [reads.get(f"slot-{bank}-{end}") for end in (1, 2)]
+                if not all(ends):
+                    continue
+                (x1, y1), (x2, y2) = (end["pixel"] for end in ends)
+                plates = [reads[f"plate-{n}"]["pixel"] for n in switches]
+                expected = [((x1 + (x2 - x1) * (2 * i + 1) / (2 * len(switches))), (y1 + (y2 - y1) * (2 * i + 1) / (2 * len(switches)))) for i in range(len(switches))]
+                if abs(plates[0][0] - expected[0][0]) + abs(plates[0][1] - expected[0][1]) > abs(plates[0][0] - expected[-1][0]) + abs(plates[0][1] - expected[-1][1]):
+                    expected.reverse()
+                for plate, point in zip(plates, expected):
+                    self.assertAlmostEqual(plate[0], point[0], delta=1)
+                    self.assertAlmostEqual(plate[1], point[1], delta=1)
+                    checked += 1
+        self.assertEqual(33, checked)
+
+    def test_the_spinner_and_a_displaced_position(self) -> None:
+        raised = skateball_spatial_report.cameras(self.definition)["parts"]
+        for name in ("cap-left", "cap-right", "cap-bottom", "spinner-plate"):
+            self.assertLessEqual(raised[name]["offset"], 0.02, name)
+        altered = copy.deepcopy(self.definition)
+        next(d for d in altered["inputs"] if d["id"] == self.switches[33]["id"])["spatial"]["placements"][0]["x"] -= 0.05
+        with self.assertRaises(ValueError):
+            skateball_spatial_report.cameras(altered)
 
     def test_game_text_is_utf8_without_replacement_characters(self) -> None:
         def check(content: bytes) -> None:
@@ -333,24 +406,24 @@ class SkateballTests(unittest.TestCase):
         del broken["runtime"]["game"]
         self.assertTrue(list(validator.iter_errors(broken)), "schema check must reject a missing required field")
 
-    def test_curator_refuses_drift_and_an_existing_author_ready_record(self) -> None:
+    def test_curator_refuses_drift_and_a_partial_record_beside_the_promoted_one(self) -> None:
         built = curate_skateball.build_definition()
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
-            definition, knowledge, promoted = base / "partial.json", base / "knowledge.md", base / "promoted.json"
+            definition, knowledge, partial = base / "promoted.json", base / "knowledge.md", base / "partial.json"
             definition.write_bytes(DEFINITION.read_bytes())
             knowledge.write_bytes(curate_skateball.KNOWLEDGE.read_bytes())
             errors = io.StringIO()
-            with mock.patch.object(curate_skateball, "ROOT", base), mock.patch.object(curate_skateball, "build_definition", return_value=built), mock.patch.object(curate_skateball, "DEFINITION", definition), mock.patch.object(curate_skateball, "KNOWLEDGE", knowledge), mock.patch.object(curate_skateball, "AUTHOR_READY", promoted), mock.patch.object(sys, "argv", ["curate_skateball.py", "--check"]), redirect_stderr(errors):
+            with mock.patch.object(curate_skateball, "ROOT", base), mock.patch.object(curate_skateball, "build_definition", return_value=built), mock.patch.object(curate_skateball, "DEFINITION", definition), mock.patch.object(curate_skateball, "KNOWLEDGE", knowledge), mock.patch.object(curate_skateball, "PARTIAL", partial), mock.patch.object(sys, "argv", ["curate_skateball.py", "--check"]), redirect_stderr(errors):
                 self.assertEqual(0, curate_skateball.main())
                 definition.write_bytes(definition.read_bytes() + b" ")
                 self.assertNotEqual(0, curate_skateball.main())
                 self.assertIn("Curated artifact drift", errors.getvalue())
-            promoted.write_bytes(b"existing author-ready data")
-            before = (definition.read_bytes(), knowledge.read_bytes(), promoted.read_bytes())
-            with mock.patch.object(curate_skateball, "DEFINITION", definition), mock.patch.object(curate_skateball, "KNOWLEDGE", knowledge), mock.patch.object(curate_skateball, "AUTHOR_READY", promoted), mock.patch.object(sys, "argv", ["curate_skateball.py", "--regenerate"]), redirect_stderr(io.StringIO()):
+            partial.write_bytes(b"stale partial data")
+            before = (definition.read_bytes(), knowledge.read_bytes(), partial.read_bytes())
+            with mock.patch.object(curate_skateball, "DEFINITION", definition), mock.patch.object(curate_skateball, "KNOWLEDGE", knowledge), mock.patch.object(curate_skateball, "PARTIAL", partial), mock.patch.object(sys, "argv", ["curate_skateball.py", "--regenerate"]), redirect_stderr(io.StringIO()):
                 self.assertNotEqual(0, curate_skateball.main())
-            self.assertEqual(before, (definition.read_bytes(), knowledge.read_bytes(), promoted.read_bytes()))
+            self.assertEqual(before, (definition.read_bytes(), knowledge.read_bytes(), partial.read_bytes()))
 
     def test_extraction_refuses_an_unconfigured_root(self) -> None:
         env = {k: v for k, v in os.environ.items() if k != "PINMAME_VPX_SOURCES_ROOT"}
@@ -362,14 +435,14 @@ class SkateballTests(unittest.TestCase):
         report_path = ROOT / "reports/spatial/bally/skateball-1980.json"
         markdown_path = ROOT / "reports/spatial/bally/skateball-1980.md"
         report = load(report_path)
-        self.assertEqual("pinmame-spatial-blockers", report["format"])
+        self.assertEqual("pinmame-spatial-audit", report["format"])
         self.assertEqual(sha(DEFINITION), report["definition_sha256"])
         self.assertEqual(sha(SPATIAL), report["source_hashes"]["spatial_seed_sha256"])
-        unplaced = sorted(d["id"] for group in ("inputs", "outputs") for d in self.definition[group] if d.get("availability") == "used" and "spatial" not in d)
-        self.assertEqual(unplaced, [d["id"] for d in report["unplaced_physical_devices"]])
+        self.assertEqual(([], []), (report["unplaced_physical_devices"], report["unvalidated_placements"]))
+        self.assertEqual({"validated": 135}, report["placement_status_counts"])
         altered = copy.deepcopy(self.definition)
         next(d for d in altered["inputs"] if d["binding"] == {"group": "pinmame.input.switch", "device": 13})["spatial"]["placements"][0]["x"] = 0.1
-        with self.assertRaisesRegex(ValueError, "spatial data differs"):
+        with self.assertRaises(ValueError):
             skateball_spatial_report.build_report(altered, self.spatial, "definition-hash", "seed-hash")
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
@@ -458,7 +531,7 @@ class SkateballTests(unittest.TestCase):
         if root is None:
             self.skipTest("PINMAME_REVIEW_ARTIFACTS_ROOT is not configured")
         sources = {source["id"]: source for source in self.spatial["sources"]}
-        for number in ("022", "026", "036"):
+        for number in ("022", "026"):
             self.assertEqual(sources[f"human-review.skateball.photo-{number}"]["sha256"], sha(root / f"skateball-1980/photos/photo-{number}.jpg"))
         audit = self.spatial["supplemental_vpw_audit"]
         for stem in ("component_inventory", "component_map", "isolated_profiles"):
