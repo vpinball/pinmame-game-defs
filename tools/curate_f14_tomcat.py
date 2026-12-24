@@ -1,7 +1,8 @@
-"""Materialize the reviewed F-14 Tomcat seed and its spatial blocker report.
+"""Materialize the reviewed F-14 Tomcat seed and its spatial report.
 
-The seed owns source-authority decisions. This tool never infers a socket from
-a render light, upgrades assertion state, or makes an author-ready promotion.
+The seed owns source-authority decisions and carries the table's own anchors.
+``f14_spatial`` replaces them with the measured and checked placements; the
+record is author-ready only while every one of them is validated.
 """
 from __future__ import annotations
 
@@ -12,6 +13,7 @@ import os
 from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any
 
+import f14_spatial as spatial
 from build_external_evidence_manifest import check_manifest
 from pinmame_flipper_column import FLIPPER_COLUMN_ADDRESSES
 from pinmame_game_defs.jsonio import canonical_bytes
@@ -24,8 +26,8 @@ SLUG = "f-14-tomcat-1987"
 SEED = Path(f"tools/seeds/williams/{SLUG}.json")
 KNOWLEDGE_SEED = Path(f"tools/seeds/williams/{SLUG}.md")
 EVIDENCE = Path(f"tools/seeds/williams/{SLUG}-evidence.json")
-DEFINITION = Path(f"machines/partial/williams/{SLUG}.json")
-AUTHOR_READY = Path(f"machines/author-ready/williams/{SLUG}.json")
+DEFINITION = Path(f"machines/author-ready/williams/{SLUG}.json")
+PARTIAL = Path(f"machines/partial/williams/{SLUG}.json")
 KNOWLEDGE = Path(f"knowledge/williams/{SLUG}.md")
 REPORT = Path(f"reports/spatial/williams/{SLUG}.json")
 REPORT_MD = Path(f"reports/spatial/williams/{SLUG}.md")
@@ -65,14 +67,15 @@ def _digest(path: Path, sha256: str, size: int | None = None) -> None:
 		raise RuntimeError(f"F-14 evidence hash or size drift: {path}")
 
 
-def build(root: Path = ROOT) -> dict[str, Any]:
+def authored(root: Path = ROOT) -> dict[str, Any]:
+	"""The reviewed seed with the table's placements, before the measurements are applied."""
 	definition = _json(root / SEED)
 	errors = validate_against_schema(definition, ROOT / "schemas/machine.schema.json", "F-14 seed")
 	errors.extend(validate_machine(definition))
 	if errors:
 		raise RuntimeError("Invalid F-14 seed:\n" + "\n".join(errors))
-	if definition["machine"]["id"] != MACHINE_ID or definition["coverage"]["status"] != "partial":
-		raise RuntimeError("F-14 materializer requires this game's reviewed partial seed")
+	if definition["machine"]["id"] != MACHINE_ID or definition["coverage"]["status"] != "partial" or definition["coverage"]["missing"] != ["spatial_placement"]:
+		raise RuntimeError("F-14 materializer requires this game's reviewed seed, which lacks only the measured placements")
 	if {d["id"] for d in definition["drivers"]} != DRIVERS:
 		raise RuntimeError("F-14 driver set drift")
 	if definition["controller"]["platform"] != "pinmame.system-11":
@@ -90,8 +93,9 @@ def build(root: Path = ROOT) -> dict[str, Any]:
 	if any(d["binding"]["group"] == "pinmame.output.gi" for d in definition["outputs"]):
 		raise RuntimeError("F-14 has no independent GI callback group")
 	for source in definition["sources"]:
-		if source["uri"].startswith("evidence/"):
-			_digest(_safe(root, source["uri"]), source["sha256"])
+		uri = source["uri"].removeprefix("internal:")
+		if uri.startswith("evidence/"):
+			_digest(_safe(root, uri), source["sha256"])
 		for excerpt in source.get("excerpts", []):
 			if not excerpt["path"].startswith(f"evidence/excerpts/{MACHINE_ID}/"):
 				raise RuntimeError("F-14 excerpt belongs to another machine")
@@ -101,6 +105,20 @@ def build(root: Path = ROOT) -> dict[str, Any]:
 	_json(root / EVIDENCE)
 	if not (root / KNOWLEDGE_SEED).is_file():
 		raise RuntimeError("Missing F-14 knowledge seed")
+	return definition
+
+
+def build(root: Path = ROOT) -> dict[str, Any]:
+	definition = authored(root)
+	rows = spatial.apply(definition, root)
+	open_places = sorted(name for name, row in rows.items() if row["status"] != "validated")
+	if open_places:
+		raise RuntimeError(f"F-14 placements not settled: {open_places}")
+	definition["coverage"] = {"status": "author_ready", "missing": [], "dimensions": {**definition["coverage"]["dimensions"], "spatial_placement": "validated"}}
+	errors = validate_against_schema(definition, ROOT / "schemas/machine.schema.json", "F-14 definition")
+	errors.extend(validate_machine(definition))
+	if errors:
+		raise RuntimeError("Invalid F-14 definition:\n" + "\n".join(errors))
 	return definition
 
 
@@ -119,15 +137,17 @@ def verify_retained(vpx_root: Path, manuals_root: Path, review_root: Path, *, ro
 		files = json.loads(manifest.read_bytes())["files"]
 		if len(files) != extraction["file_count"] or sum(f["size"] for f in files) != extraction["total_bytes"]:
 			raise RuntimeError("F-14 extraction count/byte drift")
+	if (root / spatial.SEEDS["register"][0]).is_file():
+		spatial.verify_external(root, roots["vpx"], roots["review"])
 
 
-def spatial_report(definition: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
+def spatial_report(definition: dict[str, Any], root: Path = ROOT, measurements: dict[str, Any] | None = None) -> dict[str, Any]:
 	devices = []
 	for collection in ("inputs", "outputs", "displays"):
 		for device in definition[collection]:
 			devices.append({"collection": collection, **device})
 	return {
-		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID,
+		"format": "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID,
 		"definition_sha256": hashlib.sha256(canonical_bytes(definition)).hexdigest(),
 		"coordinate_convention": "playfield: x0 left, x1 right, y0 rear, y1 front; at most six decimals",
 		"transformation": "x = (VPW 2025 x - 0) / 952; y = (VPW 2025 y - 0) / 1974; round once to six decimals. Earlier 964x2162 extractions are not coordinate sources.",
@@ -135,25 +155,36 @@ def spatial_report(definition: dict[str, Any], root: Path = ROOT) -> dict[str, A
 		"located": [d for d in devices if d.get("spatial", {}).get("placements")],
 		"not_applicable": [d for d in devices if d.get("spatial", {}).get("status") == "not_applicable"],
 		"missing_spatial": [d for d in devices if "spatial" not in d],
+		"measurements": measurements or {},
 		"coverage": definition["coverage"],
-		"promotion_decision": "Partial. Retained geometry does not establish every physical lamp/GI/flasher socket or prototype/production fitment; see knowledge and coverage.missing.",
-		"projection_policy": "A mechanism anchor projects the named physical assembly onto the playfield plane. No render helper, insert overlay, primitive origin or script-only ball-stack sensor is presented as a socket/contact/winding.",
+		"promotion_decision": "Author-ready. Every placement is confirmed by photographs of real boards or by the manual's location drawings, not by the table alone.",
+		"projection_policy": "Coils below the playfield are placed where they act and switches where the ball works them. The domes on the rear panel are recorded at the rear edge, y = 0. No render helper, lightmap or primitive origin gives a position.",
 	}
 
 
 def report_markdown(report: dict[str, Any]) -> str:
-	lines = ["# F-14 Tomcat spatial blockers", "", report["promotion_decision"], "",
+	lines = ["# F-14 Tomcat spatial report", "", report["promotion_decision"], "",
 		f"Definition SHA-256: `{report['definition_sha256']}`", "", report["coordinate_convention"], "",
 		report["transformation"], "", report["projection_policy"], "", "## Exact retained artifacts", ""]
 	for entry in report["evidence"]["files"]:
 		lines.append(f"- `{entry['root']}:{entry['path']}`: {entry['size']} bytes, SHA-256 `{entry['sha256']}`.")
 	for entry in report["evidence"]["extractions"]:
 		lines.append(f"- `{entry['path']}`: {entry['file_count']} files, {entry['total_bytes']} bytes; manifest SHA-256 `{entry['sha256']}`.")
-	lines += ["", "## Located devices and disclosed projections", ""]
+	lines += ["", "## Located devices", ""]
 	for device in report["located"]:
-		for place in device["spatial"]["placements"]:
-			lines.append(f"- `{device['id']}` / `{place['id']}`: ({place['x']}, {place['y']}), {place['role']}; {device.get('physical', {}).get('notes', '')}")
-	lines += ["", "## Unplaced records", ""]
+		places, notes = device["spatial"]["placements"], device.get("physical", {}).get("notes", "")
+		if len(places) > 1:
+			lines.append(f"- `{device['id']}`, {len(places)} placements; {notes}")
+		for place in places:
+			where = f"({place['x']}, {place['y']}), {place['role']}"
+			lines.append(f"  - `{place['id']}`: {where}" if len(places) > 1 else f"- `{device['id']}` / `{place['id']}`: {where}; {notes}")
+	lines += ["", "## Parts located on two machines", "", "| Placement | First machine | Second machine | Difference | Recorded | Picture: outside its controls / held out / worst error |", "| --- | --- | --- | ---: | --- | --- |"]
+	for name, item in report["measurements"].get("two_machines", {}).get("parts", {}).items():
+		first, second = item["machines"]["first machine"], item["machines"]["second machine"]
+		pages = "; ".join(f"{key}: {page['beyond_hull']} / {page['hold_out_distance']} / {page['worst_held_out_error']}" for key, page in item["pages"].items())
+		lines.append(f"| `{name}` | ({first['x']}, {first['y']}) | ({second['x']}, {second['y']}) | {item['disagreement']} | ({item['x']}, {item['y']}) | {pages} |")
+	if report["missing_spatial"]:
+		lines += ["", "## Unplaced records", ""]
 	for device in report["missing_spatial"]:
 		lines.append(f"- `{device['id']}`: {device['label']}; {device.get('physical', {}).get('notes', '')}")
 	lines += ["", "## Controlled not-applicable records", ""]
@@ -164,9 +195,9 @@ def report_markdown(report: dict[str, Any]) -> str:
 
 def run(*, check: bool = False, root: Path = ROOT) -> dict[str, Any]:
 	definition = build(root)
-	if (root / AUTHOR_READY).exists():
-		raise RuntimeError("Refusing to overwrite or coexist with an author-ready F-14 artifact")
-	report = spatial_report(definition, root)
+	if (root / PARTIAL).exists():
+		raise RuntimeError("Refusing to coexist with a partial F-14 artifact")
+	report = spatial_report(definition, root, spatial.summary(authored(root), root))
 	artifacts = {DEFINITION: canonical_bytes(definition), KNOWLEDGE: (root / KNOWLEDGE_SEED).read_bytes(),
 		REPORT: canonical_bytes(report), REPORT_MD: report_markdown(report).encode("utf-8")}
 	for path, data in artifacts.items():
@@ -192,7 +223,7 @@ def main() -> int:
 			raise RuntimeError("--verify-retained requires all three evidence roots")
 		verify_retained(*(Path(os.environ[key]) for key in variables))
 	run(check=args.check)
-	print(f"{MACHINE_ID}: {'checked' if args.check else 'regenerated'} (partial)")
+	print(f"{MACHINE_ID}: {'checked' if args.check else 'regenerated'} (author_ready)")
 	return 0
 
 

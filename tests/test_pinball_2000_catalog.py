@@ -93,14 +93,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Viking's likewise.
 		# Gorgar's too.
 		# Galaxy's too.
+		# F-14 Tomcat's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 99,
+				"author_ready_count": 100,
 				"driver_count": 2981,
 				"game_count": 820,
 				"machine_count": 843,
 				"non_game_count": 23,
-				"partial_count": 718,
+				"partial_count": 717,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

@@ -4,6 +4,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import shutil
@@ -14,6 +15,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import curate_f14_tomcat as curator
+import f14_rom_evidence as rom
+import f14_spatial as spatial
 import build_external_evidence_manifest as manifests
 from pinmame_game_defs.jsonio import canonical_bytes
 
@@ -54,7 +57,7 @@ def geometry_rows(root):
 
 
 def assert_exact_geometry(case, definition, rows):
-    """Compare every authored placement with the pinned raw-coordinate read."""
+    """Compare every table anchor of the authored seed with the pinned raw-coordinate read."""
     keyed = {f"{r['device']}.{r['object'].casefold()}": r for r in rows}
     case.assertEqual(len(rows), len(keyed), "duplicate raw geometry identity")
     expected = {key: row for key, row in keyed.items() if not row.get("excluded")}
@@ -68,7 +71,7 @@ def assert_exact_geometry(case, definition, rows):
                 key = placement["id"]
                 case.assertNotIn(key, actual, "duplicate canonical placement identity")
                 actual[key] = (collection, device, placement)
-    case.assertFalse(excluded.intersection(actual), "excluded rear domes must remain unplaced")
+    case.assertFalse(excluded.intersection(actual), "the table's rear domes lie outside the playfield and are no anchors")
     case.assertEqual(set(expected), set(actual), "complete physical placement identity set")
     for key, row in expected.items():
         collection, device, placement = actual[key]
@@ -210,7 +213,7 @@ class AuthoredSeedTests(TempCase):
     """Use precisely the authored inputs, copied into an isolated temporary tree."""
     def setUp(self):
         super().setUp()
-        required = (curator.SEED, curator.KNOWLEDGE_SEED, curator.EVIDENCE)
+        required = (curator.SEED, curator.KNOWLEDGE_SEED, curator.EVIDENCE, *(path for path, _ in spatial.SEEDS.values()))
         absent = [str(p) for p in required if not (curator.ROOT / p).is_file()]
         if absent:
             self.fail("required authored seed inputs are missing: " + ", ".join(absent))
@@ -222,23 +225,24 @@ class AuthoredSeedTests(TempCase):
         if (curator.ROOT / excerpt_dir).is_dir():
             shutil.copytree(curator.ROOT / excerpt_dir, self.root / excerpt_dir)
         for source in json.loads((self.root / curator.SEED).read_bytes())["sources"]:
-            uri = source["uri"]
+            uri = source["uri"].removeprefix("internal:")
             if uri.startswith("evidence/") and not (self.root / uri).exists():
                 target = self.root / uri
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(curator.ROOT / uri, target)
+        self.seed = curator.authored(self.root)
         self.definition = curator.build(self.root)
 
     def save_seed(self, definition):
         write_json(self.root / curator.SEED, definition)
 
-    def test_identity_address_enumeration_and_partial_status(self):
+    def test_identity_address_enumeration_and_author_ready_status(self):
         d = self.definition
         self.assertEqual("williams.f-14-tomcat.1987", d["machine"]["id"])
         self.assertEqual({"f14_l1", "f14_p3", "f14_p4", "f14_p5"}, {x["id"] for x in d["drivers"]})
         self.assertEqual(4, len(d["drivers"]))
-        self.assertEqual("partial", d["coverage"]["status"])
-        self.assertTrue({"spatial_placement", "variant_differences"}.issubset(d["coverage"]["missing"]))
+        self.assertEqual(("author_ready", []), (d["coverage"]["status"], d["coverage"]["missing"]))
+        self.assertEqual({"validated"}, set(d["coverage"]["dimensions"].values()))
         self.assertEqual(
             [("display.player-1", 0, 1, 7), ("display.player-2", 1, 9, 7),
              ("display.player-3", 2, 21, 7), ("display.player-4", 3, 29, 7)],
@@ -275,17 +279,17 @@ class AuthoredSeedTests(TempCase):
         self.assertEqual(expected_ids, {n: lamps[n]["id"] for n in expected_ids})
 
     def test_exact_sources_geometry_and_placements(self):
+        assert_exact_geometry(self, self.seed, geometry_rows(self.root))
         d = self.definition
-        assert_exact_geometry(self, d, geometry_rows(self.root))
         self.assertIn(MANUAL_SHA, {s.get("sha256") for s in d["sources"] if s["kind"] == "manual"})
         tables = [s for s in d["sources"] if s["kind"] == "vpx_table" and s.get("sha256") == TABLE_SHA]
         self.assertTrue(tables, "newest VPW geometry source must be recorded")
-        table_ids = {s["id"] for s in tables}
         self.assertEqual((952, 1974), (d["machine"]["playfield"]["width"], d["machine"]["playfield"]["height"]))
         for collection in ("inputs", "outputs", "displays"):
             for device in d[collection]:
                 for p in device.get("spatial", {}).get("placements", []):
-                    self.assertTrue(table_ids.intersection(p["provenance"]["source_refs"]), device["id"])
+                    self.assertTrue({spatial.PHOTOS, spatial.MANUAL}.intersection(p["provenance"]["source_refs"]), p["id"])
+                    self.assertEqual("validated", p["provenance"]["status"], p["id"])
                     for axis in ("x", "y"):
                         self.assertGreaterEqual(p[axis], 0)
                         self.assertLessEqual(p[axis], 1)
@@ -298,16 +302,16 @@ class AuthoredSeedTests(TempCase):
     def test_exact_geometry_guard_rejects_legal_coordinate_and_role_drift(self):
         rows = geometry_rows(self.root)
         for field, replacement in (("x", 0.500156), ("role", "emitter")):
-            changed = copy.deepcopy(self.definition)
+            changed = copy.deepcopy(self.seed)
             device = next(d for d in changed["inputs"] if d["id"] == "switch.outhole")
             device["spatial"]["placements"][0][field] = replacement
             self.save_seed(changed)
-            curator.build(self.root)  # Both mutations remain legal schema/semantic values.
+            curator.authored(self.root)  # Both mutations remain legal schema/semantic values.
             with self.subTest(field=field), self.assertRaisesRegex(AssertionError, "coordinate drift|role drift"):
                 assert_exact_geometry(self, changed, rows)
 
     def test_mutated_seed_is_rejected(self):
-        original = self.definition
+        original = self.seed
         mutations = {}
         wrong = copy.deepcopy(original); wrong["machine"]["id"] = "williams.wrong.1987"; mutations["machine"] = wrong
         wrong = copy.deepcopy(original); wrong["drivers"][0]["id"] = "f14_wrong"; mutations["drivers"] = wrong
@@ -369,18 +373,125 @@ class AuthoredSeedTests(TempCase):
             self.assertEqual(before, {q: (self.root / q).read_bytes() for q in paths})
             path.write_bytes(first[p])
 
-    def test_author_ready_existing_artifact_blocks_both_modes_without_writes(self):
+    def test_a_partial_artifact_blocks_both_modes_without_writes(self):
         curator.run(root=self.root)
         paths = (curator.DEFINITION, curator.KNOWLEDGE, curator.REPORT, curator.REPORT_MD)
-        ready = self.root / curator.AUTHOR_READY
+        ready = self.root / curator.PARTIAL
         ready.parent.mkdir(parents=True, exist_ok=True)
-        ready.write_bytes(b"existing author-ready artifact")
+        ready.write_bytes(b"existing partial artifact")
         before = {p: (self.root / p).read_bytes() for p in paths}
         for check in (True, False):
-            with self.subTest(check=check), self.assertRaisesRegex(RuntimeError, "author-ready"):
+            with self.subTest(check=check), self.assertRaisesRegex(RuntimeError, "partial"):
                 curator.run(check=check, root=self.root)
-            self.assertEqual(b"existing author-ready artifact", ready.read_bytes())
+            self.assertEqual(b"existing partial artifact", ready.read_bytes())
             self.assertEqual(before, {p: (self.root / p).read_bytes() for p in paths})
+
+
+class MeasuredPlacementTests(unittest.TestCase):
+    """What the photographs and the drawings settle."""
+    @classmethod
+    def setUpClass(cls):
+        cls.seed = curator.authored()
+        cls.seeds = spatial.read_seeds(curator.ROOT)
+        cls.table = spatial.table_points(cls.seed)
+        cls.rows, cls.results = spatial.resolve(cls.seeds, cls.table)
+        cls.definition = curator.build()
+        cls.solenoids = by_address(cls.definition, "outputs", "pinmame.output.solenoid")
+        cls.lamps = by_address(cls.definition, "outputs", "pinmame.output.lamp")
+
+    def places(self, device):
+        return {p["id"].removeprefix(device["id"] + "."): (p["x"], p["y"]) for p in device["spatial"]["placements"]}
+
+    def test_every_placement_has_a_check_besides_the_table(self):
+        self.assertEqual(171, len(self.rows))
+        for name, row in self.rows.items():
+            self.assertEqual("validated", row["status"], name)
+            self.assertTrue(row.get("callout", {}).get("agrees") or {"measurement", "cameras", "apart"} & set(row), name)
+
+    def test_bulb_populations(self):
+        self.assertEqual({address: 2 if address in (24, 39) else 1 for address in range(1, 65)}, {address: len(self.places(lamp)) for address, lamp in self.lamps.items()})
+        self.assertEqual({9: 1, 15: 1, 25: 2, 26: 2, 27: 2, 28: 2, 29: 2, 30: 2, 31: 2, 32: 4},
+                         {address: len(self.places(device)) for address, device in self.solenoids.items() if device["kind"] == "flasher"})
+        for address in (*range(25, 31), 32):
+            self.assertEqual(len(self.places(self.solenoids[address])), self.solenoids[address]["physical"]["quantity"])
+
+    def test_general_illumination_keeps_ids_and_retires_lights_without_a_socket(self):
+        gi = self.solenoids[11]
+        names = set(self.places(gi))
+        self.assertEqual((26, 26), (len(names), gi["physical"]["quantity"]))
+        self.assertFalse({"pbulb005", "pbulb007", "pbulb024"} & names)
+        self.assertEqual({"emitter.27", "emitter.28", "emitter.29"}, {name for name in names if name.startswith("emitter")})
+
+    def test_rear_domes_read_6_to_1_from_left_to_right_on_both_machines(self):
+        domes = {25: "flasherbase10", 26: "flasherbase8", 27: "flasherbase7", 28: "flasherbase6", 29: "flasherbase5", 30: "flasherbase11"}
+        places = {address: self.places(self.solenoids[address])[name] for address, name in domes.items()}
+        self.assertEqual([30, 29, 28, 27, 26, 25], sorted(places, key=lambda address: places[address][0]))
+        self.assertEqual({0.0}, {y for _, y in places.values()})
+        for name, item in self.results["apart"].items():
+            self.assertLessEqual(item["disagreement"], spatial.MACHINES_LIMIT, name)
+            self.assertEqual({"first machine", "second machine"}, set(item["machines"]))
+            for key, page in item["pages"].items():
+                self.assertGreaterEqual(page["hold_out_distance"], 2 * page["beyond_hull"], (name, key))
+                self.assertLessEqual(page["worst_held_out_error"], spatial.MACHINES_LIMIT, (name, key))
+
+    def test_devices_the_table_misplaces_or_lacks(self):
+        self.assertEqual({"laserkick": (0.063, 0.832)}, self.places(self.solenoids[13]))
+        self.assertGreater(self.rows["device.rescue-kickback-left-outlane.laserkick"]["table_offset"], spatial.TABLE_AGREEMENT)
+        tilt = next(d for d in self.definition["inputs"] if d["id"] == "switch.playfield-tilt")
+        ((x, y),) = self.places(tilt).values()
+        self.assertLess(math.dist((x, y), (0.208, 0.902)), 0.005)
+
+    def test_positions_outside_their_controls_state_the_four_values(self):
+        outside = [name for name, row in self.rows.items() if "extrapolation" in row.get("measurement", {})]
+        self.assertEqual(19, len(outside))
+        devices = {d["id"]: d for key in ("inputs", "outputs") for d in self.definition[key]}
+        for name in outside:
+            self.assertIn(spatial.extrapolation(self.rows[name]["measurement"]), spatial.owner(name, devices)["physical"]["notes"], name)
+
+    def test_checks_refuse_a_moved_reading_a_swapped_dome_and_a_changed_seed(self):
+        moved = copy.deepcopy(self.seeds)
+        moved["cameras"]["photos"]["D2"]["reads"]["rear 3C"][0] += 60
+        with self.assertRaises(ValueError):
+            spatial.resolve(moved, self.table)
+        swapped = copy.deepcopy(self.seeds)
+        parts = swapped["cameras"]["two_machines"]
+        first, second = "device.flasher-1c-yagov-white.flasherbase10", "device.flasher-2c-left-lane.flasherbase8"
+        parts[first], parts[second] = parts[second], parts[first]
+        with self.assertRaisesRegex(ValueError, "order"):
+            spatial.resolve(swapped, self.table)
+        alone = copy.deepcopy(self.seeds)
+        for photo in alone["cameras"]["photos"].values():
+            photo["machine"] = "first machine"
+        with self.assertRaisesRegex(ValueError, "two machines"):
+            spatial.resolve(alone, self.table)
+        table = {**self.table, "switch.spinner.sw48": (0.5, 0.5)}
+        rows, _ = spatial.resolve(self.seeds, table)
+        self.assertEqual("observed", rows["switch.spinner.sw48"]["status"])
+        original = spatial.SEEDS
+        spatial.SEEDS = {**original, "callouts": (original["callouts"][0], "f" * 64)}
+        self.addCleanup(setattr, spatial, "SEEDS", original)
+        with self.assertRaisesRegex(RuntimeError, "spatial evidence absent or changed"):
+            spatial.read_seeds(curator.ROOT)
+
+
+class PrototypeComparisonTests(unittest.TestCase):
+    def test_the_four_sets_share_their_names_except_switch_55(self):
+        text = (curator.ROOT / rom.EXCERPT).read_text(encoding="utf-8")
+        rows = [[cell.strip() for cell in line.strip("|").split("|")] for line in text.splitlines() if line[2:3].isdigit()]
+        self.assertEqual(45 + 64 + 21, len(rows))
+        self.assertEqual([["55", "KILLGEN YAGOV", "KILLGEN YAGOV", "LINE OF DEATH", "KILLGEN YAGOV"]], [row for row in rows if len(set(row[1:])) > 1])
+
+    def test_every_coil_test_walks_the_same_addresses(self):
+        records = [json.loads((curator.ROOT / rom.evidence_path(game)).read_bytes()) for game in rom.SETS]
+        sequences = [next(iter(r["runtime"]["observations"]["runs"].values()))["ordered_solenoid_on_sequence"] for r in records]
+        expected = [address for step in range(1, 23) for address in ((step, step + 24) if step <= 8 else (step,))]
+        self.assertEqual([expected] * 4, sequences)
+        frames = json.loads((curator.ROOT / rom.FRAMES).read_bytes())["runs"]
+        self.assertEqual(1, len({json.dumps([row[:3] for row in rows]) for rows in frames.values()}))
+
+    def test_prototype_sets_are_compatible(self):
+        drivers = {d["id"]: d["physical_compatibility"] for d in curator.build()["drivers"]}
+        self.assertEqual({"f14_l1": "identical", "f14_p3": "compatible", "f14_p4": "compatible", "f14_p5": "compatible"}, drivers)
 
 
 ROOT_NAMES = ("PINMAME_VPX_SOURCES_ROOT", "PINMAME_MANUALS_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT")
@@ -390,6 +501,12 @@ ROOT_NAMES = ("PINMAME_VPX_SOURCES_ROOT", "PINMAME_MANUALS_ROOT", "PINMAME_REVIE
 class ActualRetainedEvidenceTests(unittest.TestCase):
     def test_actual_retained_evidence(self):
         curator.verify_retained(*(Path(os.environ[name]) for name in ROOT_NAMES))
+
+    def test_raw_coil_tests_rebuild_the_evidence_and_the_frame_pins(self):
+        evidence, pins = rom.build(Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]))
+        self.assertEqual(json.loads((curator.ROOT / rom.FRAMES).read_bytes()), pins)
+        for game, record in evidence.items():
+            self.assertEqual((curator.ROOT / rom.evidence_path(game)).read_bytes(), canonical_bytes(record), game)
 
     def test_representative_geometry_recomputed_from_retained_sources(self):
         vpx_root = Path(os.environ["PINMAME_VPX_SOURCES_ROOT"])

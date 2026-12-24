@@ -1,0 +1,202 @@
+{
+  "driver_ids": [
+    "f14_p4"
+  ],
+  "extractor": {
+    "id": "f14-coil-tests",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "williams.f-14-tomcat.1987"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python -B tools/run_pinmame_harness.py --library <pinned-pinmame64.dll> --game <set> --rom-path <vpinmame-roms> --work-dir <set>/state --scenario tools/harness-scenarios/system-11/f14-coil-test-init.json --output <set>/init.json, then the same command with f14-coil-test.json and --output <set>/run.json in the same, newly created state directory.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "f14_p4",
+    "observations": {
+      "named_output_addresses": {
+        "coil-01-flasher-1": 25,
+        "coil-01-outhole": 1,
+        "coil-02-ball-release": 2,
+        "coil-02-flasher-2": 26,
+        "coil-03-ball-popper": 3,
+        "coil-03-flasher-3": 27,
+        "coil-04-flasher-4": 28,
+        "coil-04-spare": 4,
+        "coil-05-flasher-s": 29,
+        "coil-05-r-cent-eject": 5,
+        "coil-06-flasher-6": 30,
+        "coil-06-knocker": 6,
+        "coil-07-flasher-7": 31,
+        "coil-07-right-eject": 7,
+        "coil-08-flasher-8": 32,
+        "coil-08-spare": 8,
+        "coil-09-flasher-9": 9,
+        "coil-10-l-cent-eject": 10,
+        "coil-11-general-illum": 11,
+        "coil-12-up-left-kickbak": 12,
+        "coil-13-rescue-kickbak": 13,
+        "coil-14-ac-sel-relay": 14,
+        "coil-15-flasher-1o": 15,
+        "coil-16-dome-lights": 16,
+        "coil-17-left-sling": 17,
+        "coil-18-right-sling": 18,
+        "coil-19-spare": 19,
+        "coil-20-pop-bumper": 20,
+        "coil-21-top-divertr": 21,
+        "coil-22-lower-divertr": 22
+      },
+      "runs": {
+        "f14-p4": {
+          "diagnostic_checkpoints": [
+            {
+              "after_service_pulses": 4,
+              "matched_text": "COIL"
+            }
+          ],
+          "limitation": "A pulsed address is ROM activity, not proof that a load is fitted: steps 04, 08 (A side) and 19 pulse drives the ROM names SPARE.",
+          "note": "Two identical cycles of 30 pulses. Step:address = player 1 and 2 displays: 01:1 = OUTHOLE; 01:25 = FLASHER 1; 02:2 = BALL RELEASE; 02:26 = FLASHER 2; 03:3 = BALL POPPER; 03:27 = FLASHER 3; 04:4 = SPARE; 04:28 = FLASHER 4; 05:5 = R CENT EJECT; 05:29 = FLASHER S; 06:6 = KNOCKER; 06:30 = FLASHER 6; 07:7 = RIGHT EJECT; 07:31 = FLASHER 7; 08:8 = SPARE; 08:32 = FLASHER 8; 09:9 = FLASHER 9; 10:10 = L CENT EJECT; 11:11 = GENERAL ILLUM; 12:12 = UP LEFT KICKBAK; 13:13 = RESCUE KICKBAK; 14:14 = AC SEL RELAY; 15:15 = FLASHER 1O; 16:16 = DOME LIGHTS; 17:17 = LEFT SLING; 18:18 = RIGHT SLING; 19:19 = SPARE; 20:20 = POP BUMPER; 21:21 = TOP DIVERTR; 22:22 = LOWER DIVERTR. Steps 01-08 pulse the A-side address n with the A/C select relay (14) released and then, with it energized, the C-side address n+24. The display draws 5 as S and 0 as O.",
+          "ordered_solenoid_on_sequence": [
+            1,
+            25,
+            2,
+            26,
+            3,
+            27,
+            4,
+            28,
+            5,
+            29,
+            6,
+            30,
+            7,
+            31,
+            8,
+            32,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "solenoid_addresses_seen": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        }
+      },
+      "service_language": "English",
+      "solenoid_addresses_seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 6,
+        "boot_wait_s": 0,
+        "name": "f14-p4",
+        "nvram_initialization": "Newly created state directory: the run f14_p4/init.json (scenario f14-coil-test-init.json, SHA-256 of its record caf20ba8f7d2c27a496c2dcc33a01172c207df9b2ff209e5d77153d4fb25ff05) booted f14_p4 from empty NVRAM, which this run inherited and no other run shares.",
+        "scenario_path": "tools/harness-scenarios/system-11/f14-coil-test.json",
+        "scenario_sha256": "db24cec0128fd0c8490900fa0895da5f00cd4c437abe089f9f84039e0fc91db0",
+        "self_test_pulses": 5,
+        "sha256": "98ce4ca8c3cd2e142641d8b090d2a318a51918158833e4c9cd0c8550bbe5306c",
+        "snapshot_count": 7,
+        "watch_switches": [
+          -7,
+          -6
+        ]
+      }
+    ],
+    "rom_archive_sha256": "f6db1e34dcab69d069a86e9acddb14cd5c0f08dd6792bca50076a94a9d68e7f2"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes and NVRAM remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "source.sha256 is the SHA-256 of manifest.json, which tools/build_external_evidence_manifest.py writes and checks over every file of the folder.",
+    "path": "external:pinmame-review-artifacts/williams.f-14-tomcat.1987/coil-tests",
+    "quality": "observed",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "f4a7c052e7b52ecce4d1b7755ebd175a146fa873713845dc158af2756e08320c"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

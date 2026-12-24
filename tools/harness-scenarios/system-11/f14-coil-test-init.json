@@ -1,0 +1,21 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Fresh-state initialization of any F-14 Tomcat set before its Coil Test. Hold service AUTO-UP and allow the factory CMOS initialization to settle.",
+  "initial_switches": [
+    {
+      "switch": -6,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    -6
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 30,
+      "label": "allow factory initialization to write NVRAM"
+    }
+  ]
+}

@@ -10,14 +10,13 @@
       "address_enumeration": "validated",
       "catalog_identity": "validated",
       "mechanisms": "validated",
-      "physical_wiring": "observed",
+      "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
       "spatial_placement": "observed",
-      "variant_coverage": "candidate"
+      "variant_coverage": "validated"
     },
     "missing": [
-      "variant_differences",
       "spatial_placement"
     ],
     "status": "partial"
@@ -147,7 +146,7 @@
       "id": "f14_l1",
       "manufacturer": "Williams",
       "physical_compatibility": "identical",
-      "variant_notes": "Production L-1 used by retained VPW release; standard factory System 11A routing and display.",
+      "variant_notes": "Production L-1, the ROM selected by the retained VPW release; standard factory System 11A routing and display.",
       "year": "1987"
     },
     {
@@ -156,8 +155,8 @@
       "flags": 0,
       "id": "f14_p3",
       "manufacturer": "Williams",
-      "physical_compatibility": "unknown",
-      "variant_notes": "Pinned clone shares init_f14, GEN_S11A, display, mux 14 and sound routing. Prototype label does not prove production playfield fitment, beacon/dome population, or service updates; no retained evidence associates this exact ROM revision with a unique hardware population. The 18 March preliminary manual prints four FL11630 coils before SS41 changes the upper pair, but does not identify this exact prototype ROM revision.",
+      "physical_compatibility": "compatible",
+      "variant_notes": "Same init_f14, GEN_S11A, display, A/C relay 14 and sound routing as L-1. Its U26 lamp, switch and coil name tables decode to the L-1 text at the same offsets, and its Coil Test steps the same 30 pulses with the same names, so it addresses the documented playfield. Owners report prototype ROMs in production games. What varied in the early games varies between machines, not with this ROM: clear or red domes, the two flashers that bulletin SS41 removes and FL11630 upper flipper coils.",
       "year": "1987"
     },
     {
@@ -166,8 +165,8 @@
       "flags": 0,
       "id": "f14_p4",
       "manufacturer": "Williams",
-      "physical_compatibility": "unknown",
-      "variant_notes": "Pinned clone shares init_f14, GEN_S11A, display, mux 14 and sound routing. Prototype label does not prove production playfield fitment, beacon/dome population, or service updates; no retained evidence associates this exact ROM revision with a unique hardware population. The 18 March preliminary manual prints four FL11630 coils before SS41 changes the upper pair, but does not identify this exact prototype ROM revision.",
+      "physical_compatibility": "compatible",
+      "variant_notes": "Same init_f14, GEN_S11A, display, A/C relay 14 and sound routing as L-1. Its U26 lamp, switch and coil name tables decode to the L-1 text at the same offsets, except that switch 55 is named LINE OF DEATH instead of KILLGEN YAGOV, and its Coil Test steps the same 30 pulses with the same names, so it addresses the documented playfield. Owners report prototype ROMs in production games. What varied in the early games varies between machines, not with this ROM: clear or red domes, the two flashers that bulletin SS41 removes and FL11630 upper flipper coils.",
       "year": "1987"
     },
     {
@@ -176,8 +175,8 @@
       "flags": 0,
       "id": "f14_p5",
       "manufacturer": "Williams",
-      "physical_compatibility": "unknown",
-      "variant_notes": "Pinned clone shares init_f14, GEN_S11A, display, mux 14 and sound routing. Prototype label does not prove production playfield fitment, beacon/dome population, or service updates; no retained evidence associates this exact ROM revision with a unique hardware population. The 18 March preliminary manual prints four FL11630 coils before SS41 changes the upper pair, but does not identify this exact prototype ROM revision.",
+      "physical_compatibility": "compatible",
+      "variant_notes": "Same init_f14, GEN_S11A, display, A/C relay 14 and sound routing as L-1. Its U26 lamp, switch and coil name tables decode to the L-1 text at the same offsets, and its Coil Test steps the same 30 pulses with the same names, so it addresses the documented playfield. Owners report prototype ROMs in production games. What varied in the early games varies between machines, not with this ROM: clear or red domes, the two flashers that bulletin SS41 removes and FL11630 upper flipper coils.",
       "year": "1987"
     }
   ],
@@ -219,6 +218,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.advance"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -267,6 +269,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.updown"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -315,6 +320,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.cpu-diag"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -363,6 +371,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.sound-diag"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -428,6 +439,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -500,6 +514,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -572,6 +589,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.start"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -644,6 +664,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin.right"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -716,6 +739,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin.center"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -788,6 +814,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin.left"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -860,6 +889,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.slam-tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -932,6 +964,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.service"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -989,7 +1024,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Fitted SW-1A-117 Playfield Tilt in own switch parts list; omitted by retained table. No defensible exact contact coordinate was retained. The ROM Switch Levels probe names PLAYFLD TILT at level 1 twice and clears at 0, with same-run Plumb Bob control; combined with the uninverted read, normally_closed=false is proved.",
+        "notes": "Fitted SW-1A-117 Playfield Tilt in own switch parts list; omitted by retained table. The ROM Switch Levels probe names PLAYFLD TILT at level 1 twice and clears at 0, with same-run Plumb Bob control; combined with the uninverted read, normally_closed=false is proved.",
         "switch_type": "tilt"
       },
       "provenance": {
@@ -1039,7 +1074,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -1110,7 +1145,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -1181,7 +1216,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -1252,7 +1287,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -1323,7 +1358,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -1449,7 +1484,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -1514,7 +1549,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unused-17",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Not Used",
       "physical": {
         "notes": "The complete factory switch matrix and switch parts list print Not Used."
@@ -1571,7 +1606,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unused-18",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Not Used",
       "physical": {
         "notes": "The complete factory switch matrix and switch parts list print Not Used."
@@ -1628,7 +1663,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unused-19",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Not Used",
       "physical": {
         "notes": "The complete factory switch matrix and switch parts list print Not Used."
@@ -1690,7 +1725,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -1760,7 +1795,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -1830,7 +1865,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -1900,7 +1935,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -1970,7 +2005,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2040,7 +2075,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2110,7 +2145,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2175,7 +2210,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unused-27",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Not Used",
       "physical": {
         "notes": "The complete factory switch matrix and switch parts list print Not Used."
@@ -2237,7 +2272,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2302,7 +2337,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unused-29",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Not Used",
       "physical": {
         "notes": "The complete factory switch matrix and switch parts list print Not Used."
@@ -2364,7 +2399,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -2434,7 +2469,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -2504,7 +2539,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -2574,7 +2609,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed physical standup target center from the script-bound HitTarget; its leaf contact lies behind the target.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is the face of the target; its contact lies behind it.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2644,7 +2679,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed physical standup target center from the script-bound HitTarget; its leaf contact lies behind the target.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is the face of the target; its contact lies behind it.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2714,7 +2749,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed physical standup target center from the script-bound HitTarget; its leaf contact lies behind the target.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is the face of the target; its contact lies behind it.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2784,7 +2819,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed physical standup target center from the script-bound HitTarget; its leaf contact lies behind the target.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is the face of the target; its contact lies behind it.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2854,7 +2889,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed physical standup target center from the script-bound HitTarget; its leaf contact lies behind the target.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is the face of the target; its contact lies behind it.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2924,7 +2959,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed physical standup target center from the script-bound HitTarget; its leaf contact lies behind the target.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is the face of the target; its contact lies behind it.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2989,7 +3024,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unused-39",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Not Used",
       "physical": {
         "notes": "The complete factory switch matrix and switch parts list print Not Used."
@@ -3046,7 +3081,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unused-40",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Not Used",
       "physical": {
         "notes": "The complete factory switch matrix and switch parts list print Not Used."
@@ -3108,7 +3143,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed physical standup target center from the script-bound HitTarget; its leaf contact lies behind the target.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is the face of the target; its contact lies behind it.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -3178,7 +3213,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed physical standup target center from the script-bound HitTarget; its leaf contact lies behind the target.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is the face of the target; its contact lies behind it.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -3248,7 +3283,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed physical standup target center from the script-bound HitTarget; its leaf contact lies behind the target.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is the face of the target; its contact lies behind it.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -3318,7 +3353,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed physical standup target center from the script-bound HitTarget; its leaf contact lies behind the target.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is the face of the target; its contact lies behind it.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -3388,7 +3423,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed physical standup target center from the script-bound HitTarget; its leaf contact lies behind the target.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is the face of the target; its contact lies behind it.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -3458,7 +3493,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed physical standup target center from the script-bound HitTarget; its leaf contact lies behind the target.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is the face of the target; its contact lies behind it.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -3528,7 +3563,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed physical standup target center from the script-bound HitTarget; its leaf contact lies behind the target.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is the gate wire that the ball works, not the blades.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -3598,7 +3633,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed physical standup target center from the script-bound HitTarget; its leaf contact lies behind the target.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is the spinner itself.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -3668,7 +3703,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed physical standup target center from the script-bound HitTarget; its leaf contact lies behind the target.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is the face of the target; its contact lies behind it.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -3738,7 +3773,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed physical standup target center from the script-bound HitTarget; its leaf contact lies behind the target.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is the face of the target; its contact lies behind it.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -3808,7 +3843,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed physical standup target center from the script-bound HitTarget; its leaf contact lies behind the target.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is the face of the target; its contact lies behind it.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -3878,7 +3913,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed physical standup target center from the script-bound HitTarget; its leaf contact lies behind the target.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is the face of the target; its contact lies behind it.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -3948,7 +3983,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed physical standup target center from the script-bound HitTarget; its leaf contact lies behind the target.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is the face of the target; its contact lies behind it.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -4018,7 +4053,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed physical standup target center from the script-bound HitTarget; its leaf contact lies behind the target.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is the face of the target; its contact lies behind it.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -4088,7 +4123,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -4158,7 +4193,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -4228,7 +4263,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -4298,7 +4333,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -4368,7 +4403,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -4438,7 +4473,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -4508,7 +4543,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -4578,7 +4613,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
-        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. Observed table contact/event anchor, projected onto the playfield plane; not a measured leaf-blade or under-playfield contact center.",
+        "notes": "Mechanical matrix contact; retained script asserts level 1 on actuation and releases to 0. System 11 uninverted row read and zero game inversion agree with normally-open construction. The placement is where the ball works the switch, not the blades below the playfield.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -4699,7 +4734,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unused-64",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Not Used",
       "physical": {
         "notes": "The complete factory switch matrix and switch parts list print Not Used."
@@ -5096,7 +5131,7 @@
           ],
           "status": "validated"
         },
-        "reason": "cabinet_or_service",
+        "reason": "dip_switch",
         "status": "not_applicable"
       }
     }
@@ -5455,7 +5490,7 @@
       "kind": "coil",
       "label": "Outhole Kicker",
       "physical": {
-        "notes": "Factory printed circuit 01A; exact wiring and complete original quantities are retained in manual-tables.md. Disclosed assembly projection: the coil is below the named kicker, bumper or slingshot; this is a physical mechanism anchor, not a measured winding center.",
+        "notes": "Factory printed circuit 01A; exact wiring and complete original quantities are retained in manual-tables.md. The coil is below the named kicker, bumper or slingshot; the placement is where it acts, not its winding.",
         "part_number": "AE-23-800-01",
         "quantity": 1
       },
@@ -5546,7 +5581,7 @@
       "kind": "coil",
       "label": "Ball Shooter Lane Feeder",
       "physical": {
-        "notes": "Factory printed circuit 02A; exact wiring and complete original quantities are retained in manual-tables.md. Disclosed assembly projection: the coil is below the named kicker, bumper or slingshot; this is a physical mechanism anchor, not a measured winding center.",
+        "notes": "Factory printed circuit 02A; exact wiring and complete original quantities are retained in manual-tables.md. The coil is below the named kicker, bumper or slingshot; the placement is where it acts, not its winding.",
         "part_number": "AE-23-800-03",
         "quantity": 1
       },
@@ -5637,7 +5672,7 @@
       "kind": "coil",
       "label": "Ball Popper (Launch)",
       "physical": {
-        "notes": "Factory printed circuit 03A; exact wiring and complete original quantities are retained in manual-tables.md. Disclosed assembly projection: the coil is below the named kicker, bumper or slingshot; this is a physical mechanism anchor, not a measured winding center.",
+        "notes": "Factory printed circuit 03A; exact wiring and complete original quantities are retained in manual-tables.md. The coil is below the named kicker, bumper or slingshot; the placement is where it acts, not its winding.",
         "part_number": "AE-23-800-12",
         "quantity": 1
       },
@@ -5790,7 +5825,7 @@
       "kind": "coil",
       "label": "Center Right Eject",
       "physical": {
-        "notes": "Factory printed circuit 05A; exact wiring and complete original quantities are retained in manual-tables.md. Disclosed assembly projection: the coil is below the named kicker, bumper or slingshot; this is a physical mechanism anchor, not a measured winding center.",
+        "notes": "Factory printed circuit 05A; exact wiring and complete original quantities are retained in manual-tables.md. The coil is below the named kicker, bumper or slingshot; the placement is where it acts, not its winding.",
         "part_number": "AE-23-800-11",
         "quantity": 1
       },
@@ -5893,6 +5928,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5961,7 +5999,7 @@
       "kind": "coil",
       "label": "Right Eject",
       "physical": {
-        "notes": "Factory printed circuit 07A; exact wiring and complete original quantities are retained in manual-tables.md. Disclosed assembly projection: the coil is below the named kicker, bumper or slingshot; this is a physical mechanism anchor, not a measured winding center. The parts page prints AE-24-900-02 while wiring table prints AE-23-800-11; preserve this part-number discrepancy without opening a physical-identity conflict.",
+        "notes": "Factory printed circuit 07A; exact wiring and complete original quantities are retained in manual-tables.md. The coil is below the named kicker, bumper or slingshot; the placement is where it acts, not its winding. The parts page prints AE-24-900-02 while wiring table prints AE-23-800-11; preserve this part-number discrepancy without opening a physical-identity conflict.",
         "part_number": "AE-23-800-11",
         "quantity": 1
       },
@@ -6114,7 +6152,7 @@
       "kind": "flasher",
       "label": "Flasher 9",
       "physical": {
-        "notes": "Factory printed circuit 09; exact wiring and complete original quantities are retained in manual-tables.md. Population depends on factory/service state. Printed pre-SS41: 2 backbox + 1 blue playfield bulb; completed SS41 also moves CLEAR onto this circuit. Observed socket/dome of the retained pre-SS41 four-dome geometry. The post-update circuit population differs as disclosed; no backbox bulb is projected here.",
+        "notes": "Factory printed circuit 09; exact wiring and complete original quantities are retained in manual-tables.md. Population depends on factory/service state. Printed pre-SS41: 2 backbox + 1 blue playfield bulb; completed SS41 also moves CLEAR onto this circuit. The placements are those of the four domes before SS41; backbox bulbs are not placed.",
         "part_number": "#89 flashlamps"
       },
       "provenance": {
@@ -6193,7 +6231,7 @@
       "kind": "coil",
       "label": "Center Left Eject",
       "physical": {
-        "notes": "Factory printed circuit 10; exact wiring and complete original quantities are retained in manual-tables.md. Disclosed assembly projection: the coil is below the named kicker, bumper or slingshot; this is a physical mechanism anchor, not a measured winding center.",
+        "notes": "Factory printed circuit 10; exact wiring and complete original quantities are retained in manual-tables.md. The coil is below the named kicker, bumper or slingshot; the placement is where it acts, not its winding.",
         "part_number": "AE-23-800-11",
         "quantity": 1
       },
@@ -6273,7 +6311,7 @@
       "label": "General Illumination Relay",
       "physical": {
         "location": "Playfield and cabinet/backbox GI; relay on backbox power supply",
-        "notes": "Factory printed circuit 11; exact wiring and complete original quantities are retained in manual-tables.md. Physical relay 11 energizes to open the normally closed GI supply contacts (full schematic PDF 10 K1). Binary output is raw relay state; VPW physical-output mode consumes integrated inverse bulb brightness. No separate GI 0 channel exists. The table GI collection includes render helpers and six matrix bulbs for ambient shading, so neither collection count is a physical socket count. Exact complete GI quantity and string-member placement remain unproved. Observed individual modelled GI bulb envelope; a subset, not a complete hardware socket census. No helper count is promoted to quantity.",
+        "notes": "Factory printed circuit 11; exact wiring and complete original quantities are retained in manual-tables.md. Physical relay 11 energizes to open the normally closed GI supply contacts (full schematic PDF 10 K1). Binary output is raw relay state; VPW physical-output mode consumes integrated inverse bulb brightness. No separate GI 0 channel exists. The one relay switches every G.I. string of the game; the quantity counts the bulbs on the playfield, not those in the cabinet or backbox.",
         "part_number": "5580-09555-01"
       },
       "provenance": {
@@ -6281,7 +6319,8 @@
           "manual.f14.factory",
           "manual.f14.schematics",
           "pinmame.f14.core",
-          "vpx-script.f14.vpw2025"
+          "vpx-script.f14.vpw2025",
+          "photographs.f14.owners"
         ],
         "status": "validated"
       },
@@ -6752,7 +6791,7 @@
       "kind": "coil",
       "label": "Line Of Death Kickback",
       "physical": {
-        "notes": "Factory printed circuit 12; exact wiring and complete original quantities are retained in manual-tables.md. Disclosed assembly projection: the coil is below the named kicker, bumper or slingshot; this is a physical mechanism anchor, not a measured winding center.",
+        "notes": "Factory printed circuit 12; exact wiring and complete original quantities are retained in manual-tables.md. The coil is below the named kicker, bumper or slingshot; the placement is where it acts, not its winding.",
         "part_number": "AE-23-800-11",
         "quantity": 1
       },
@@ -6831,7 +6870,7 @@
       "kind": "coil",
       "label": "Rescue Kickback (left outlane)",
       "physical": {
-        "notes": "Factory printed circuit 13; exact wiring and complete original quantities are retained in manual-tables.md. Disclosed assembly projection: the coil is below the named kicker, bumper or slingshot; this is a physical mechanism anchor, not a measured winding center.",
+        "notes": "Factory printed circuit 13; exact wiring and complete original quantities are retained in manual-tables.md. The coil lies on top of the board in the lower left corner, under the apron.",
         "part_number": "AE-23-800-11",
         "quantity": 1
       },
@@ -6922,6 +6961,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "internal.ac-select-relay"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -6930,7 +6972,7 @@
           ],
           "status": "validated"
         },
-        "reason": "cabinet_or_service",
+        "reason": "internal_nonvisual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -6979,7 +7021,7 @@
       "kind": "flasher",
       "label": "Flasher 10",
       "physical": {
-        "notes": "Factory printed circuit 15; exact wiring and complete original quantities are retained in manual-tables.md. Population depends on factory/service state. Printed pre-SS41: 2 backbox + 1 RED2 playfield bulb; SS41 removes RED2 and preserves the backbox branch. Observed socket/dome of the retained pre-SS41 four-dome geometry. The post-update circuit population differs as disclosed; no backbox bulb is projected here.",
+        "notes": "Factory printed circuit 15; exact wiring and complete original quantities are retained in manual-tables.md. Population depends on factory/service state. Printed pre-SS41: 2 backbox + 1 RED2 playfield bulb; SS41 removes RED2 and preserves the backbox branch. The placements are those of the four domes before SS41; backbox bulbs are not placed.",
         "part_number": "#89 flashlamps"
       },
       "provenance": {
@@ -7071,6 +7113,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.topper"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7127,7 +7172,7 @@
       "kind": "coil",
       "label": "Left Kicker",
       "physical": {
-        "notes": "Factory printed circuit 17; exact wiring and complete original quantities are retained in manual-tables.md. Disclosed assembly projection: the coil is below the named kicker, bumper or slingshot; this is a physical mechanism anchor, not a measured winding center.",
+        "notes": "Factory printed circuit 17; exact wiring and complete original quantities are retained in manual-tables.md. The coil is below the named kicker, bumper or slingshot; the placement is where it acts, not its winding.",
         "part_number": "AE-23-800-03",
         "quantity": 1
       },
@@ -7206,7 +7251,7 @@
       "kind": "coil",
       "label": "Right Kicker",
       "physical": {
-        "notes": "Factory printed circuit 18; exact wiring and complete original quantities are retained in manual-tables.md. Disclosed assembly projection: the coil is below the named kicker, bumper or slingshot; this is a physical mechanism anchor, not a measured winding center.",
+        "notes": "Factory printed circuit 18; exact wiring and complete original quantities are retained in manual-tables.md. The coil is below the named kicker, bumper or slingshot; the placement is where it acts, not its winding.",
         "part_number": "AE-23-800-03",
         "quantity": 1
       },
@@ -7339,7 +7384,7 @@
       "kind": "coil",
       "label": "Jet Bumper",
       "physical": {
-        "notes": "Factory printed circuit 20; exact wiring and complete original quantities are retained in manual-tables.md. Disclosed assembly projection: the coil is below the named kicker, bumper or slingshot; this is a physical mechanism anchor, not a measured winding center.",
+        "notes": "Factory printed circuit 20; exact wiring and complete original quantities are retained in manual-tables.md. The coil is below the named kicker, bumper or slingshot; the placement is where it acts, not its winding.",
         "part_number": "AE-23-800-03",
         "quantity": 1
       },
@@ -7420,7 +7465,7 @@
       "physical": {
         "assembly_part_number": "D-11352",
         "location": "Upper-left launch-ramp diverter assembly",
-        "notes": "Factory printed circuit 21; exact wiring and complete original quantities are retained in manual-tables.md. Two spring-return gate drives share the chassis. The script helper flipper origins lie outside the playfield and are not physical pivots. World-mesh positions are observed assembly projections; exact coil winding centers have not been measured. Parts page prints AE-26-1500-02 where the solenoid table prints AL-26-1500-02. Physical gate-arm world-mesh bounds provide an observed assembly projection; no off-playfield animation pivot is used.",
+        "notes": "Factory printed circuit 21; exact wiring and complete original quantities are retained in manual-tables.md. Two spring-return gate drives share the chassis. The script helper flipper origins lie outside the playfield and are not physical pivots. Parts page prints AE-26-1500-02 where the solenoid table prints AL-26-1500-02. The placement is the gate arm, not the winding of its coil.",
         "part_number": "AL-26-1500-02"
       },
       "provenance": {
@@ -7501,7 +7546,7 @@
       "physical": {
         "assembly_part_number": "D-11352",
         "location": "Upper-left launch-ramp diverter assembly",
-        "notes": "Factory printed circuit 22; exact wiring and complete original quantities are retained in manual-tables.md. Two spring-return gate drives share the chassis. The script helper flipper origins lie outside the playfield and are not physical pivots. World-mesh positions are observed assembly projections; exact coil winding centers have not been measured. Parts page prints AE-26-1500-02 where the solenoid table prints AL-26-1500-02. Physical gate-arm world-mesh bounds provide an observed assembly projection; no off-playfield animation pivot is used.",
+        "notes": "Factory printed circuit 22; exact wiring and complete original quantities are retained in manual-tables.md. Two spring-return gate drives share the chassis. The script helper flipper origins lie outside the playfield and are not physical pivots. Parts page prints AE-26-1500-02 where the solenoid table prints AL-26-1500-02. The placement is the gate arm, not the winding of its coil.",
         "part_number": "AL-26-1500-02"
       },
       "provenance": {
@@ -7650,7 +7695,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7695,7 +7740,7 @@
       "label": "Flasher 1",
       "physical": {
         "location": "Playfield (including rear panel)",
-        "notes": "Factory printed circuit 01C; exact wiring and complete original quantities are retained in manual-tables.md. Observed physical socket/dome in the retained geometry. SS41 does not change this circuit; no backbox bulb is projected here. Flasherbase10 lies outside the playfield frame and is not placed or clamped; complete emitter set remains partial.",
+        "notes": "Factory printed circuit 01C; exact wiring and complete original quantities are retained in manual-tables.md. One flashlamp is on the playfield and one under a dome on the panel behind it; none is in the backbox. SS41 does not change this circuit.",
         "part_number": "#89 flashlamps",
         "quantity": 2
       },
@@ -7703,7 +7748,8 @@
         "source_refs": [
           "manual.f14.factory",
           "pinmame.f14.core",
-          "vpx-script.f14.vpw2025"
+          "vpx-script.f14.vpw2025",
+          "photographs.f14.owners"
         ],
         "status": "validated"
       },
@@ -7775,7 +7821,7 @@
       "label": "Flasher 2",
       "physical": {
         "location": "Playfield (including rear panel)",
-        "notes": "Factory printed circuit 02C; exact wiring and complete original quantities are retained in manual-tables.md. Flasherbase8 lies outside the playfield frame and is not placed or clamped; complete emitter set remains partial. Observed physical socket/dome in the retained geometry. SS41 does not change this circuit; no backbox bulb is projected here.",
+        "notes": "Factory printed circuit 02C; exact wiring and complete original quantities are retained in manual-tables.md. One flashlamp is on the playfield and one under a dome on the panel behind it; none is in the backbox. SS41 does not change this circuit.",
         "part_number": "#89 flashlamps",
         "quantity": 2
       },
@@ -7783,7 +7829,8 @@
         "source_refs": [
           "manual.f14.factory",
           "pinmame.f14.core",
-          "vpx-script.f14.vpw2025"
+          "vpx-script.f14.vpw2025",
+          "photographs.f14.owners"
         ],
         "status": "validated"
       },
@@ -7855,7 +7902,7 @@
       "label": "Flasher 3",
       "physical": {
         "location": "Playfield (including rear panel)",
-        "notes": "Factory printed circuit 03C; exact wiring and complete original quantities are retained in manual-tables.md. Flasherbase7 lies outside the playfield frame and is not placed or clamped; complete emitter set remains partial. Observed physical socket/dome in the retained geometry. SS41 does not change this circuit; no backbox bulb is projected here.",
+        "notes": "Factory printed circuit 03C; exact wiring and complete original quantities are retained in manual-tables.md. One flashlamp is on the playfield and one under a dome on the panel behind it; none is in the backbox. SS41 does not change this circuit.",
         "part_number": "#89 flashlamps",
         "quantity": 2
       },
@@ -7863,7 +7910,8 @@
         "source_refs": [
           "manual.f14.factory",
           "pinmame.f14.core",
-          "vpx-script.f14.vpw2025"
+          "vpx-script.f14.vpw2025",
+          "photographs.f14.owners"
         ],
         "status": "validated"
       },
@@ -7935,7 +7983,7 @@
       "label": "Flasher 4",
       "physical": {
         "location": "Playfield (including rear panel)",
-        "notes": "Factory printed circuit 04C; exact wiring and complete original quantities are retained in manual-tables.md. Flasherbase6 lies outside the playfield frame and is not placed or clamped; complete emitter set remains partial. Observed physical socket/dome in the retained geometry. SS41 does not change this circuit; no backbox bulb is projected here.",
+        "notes": "Factory printed circuit 04C; exact wiring and complete original quantities are retained in manual-tables.md. One flashlamp is on the playfield and one under a dome on the panel behind it; none is in the backbox. SS41 does not change this circuit.",
         "part_number": "#89 flashlamps",
         "quantity": 2
       },
@@ -7943,7 +7991,8 @@
         "source_refs": [
           "manual.f14.factory",
           "pinmame.f14.core",
-          "vpx-script.f14.vpw2025"
+          "vpx-script.f14.vpw2025",
+          "photographs.f14.owners"
         ],
         "status": "validated"
       },
@@ -8015,7 +8064,7 @@
       "label": "Flasher 5",
       "physical": {
         "location": "Playfield (including rear panel)",
-        "notes": "Factory printed circuit 05C; exact wiring and complete original quantities are retained in manual-tables.md. Flasherbase5 lies outside the playfield frame and is not placed or clamped; complete emitter set remains partial. Observed physical socket/dome in the retained geometry. SS41 does not change this circuit; no backbox bulb is projected here.",
+        "notes": "Factory printed circuit 05C; exact wiring and complete original quantities are retained in manual-tables.md. One flashlamp is on the playfield and one under a dome on the panel behind it; none is in the backbox. SS41 does not change this circuit.",
         "part_number": "#89 flashlamps",
         "quantity": 2
       },
@@ -8023,7 +8072,8 @@
         "source_refs": [
           "manual.f14.factory",
           "pinmame.f14.core",
-          "vpx-script.f14.vpw2025"
+          "vpx-script.f14.vpw2025",
+          "photographs.f14.owners"
         ],
         "status": "validated"
       },
@@ -8095,7 +8145,7 @@
       "label": "Flasher 6",
       "physical": {
         "location": "Playfield (including rear panel)",
-        "notes": "Factory printed circuit 06C; exact wiring and complete original quantities are retained in manual-tables.md. Flasherbase11 lies outside the playfield frame and is not placed or clamped; complete emitter set remains partial. Observed physical socket/dome in the retained geometry. SS41 does not change this circuit; no backbox bulb is projected here.",
+        "notes": "Factory printed circuit 06C; exact wiring and complete original quantities are retained in manual-tables.md. One flashlamp is on the playfield and one under a dome on the panel behind it; none is in the backbox. SS41 does not change this circuit.",
         "part_number": "#89 flashlamps",
         "quantity": 2
       },
@@ -8103,7 +8153,8 @@
         "source_refs": [
           "manual.f14.factory",
           "pinmame.f14.core",
-          "vpx-script.f14.vpw2025"
+          "vpx-script.f14.vpw2025",
+          "photographs.f14.owners"
         ],
         "status": "validated"
       },
@@ -8174,7 +8225,7 @@
       "kind": "flasher",
       "label": "Flasher 7",
       "physical": {
-        "notes": "Factory printed circuit 07C; exact wiring and complete original quantities are retained in manual-tables.md. Population depends on factory/service state. Printed pre-SS41: 2 playfield bulbs (RED1 and CLEAR); SS41 removes RED1 and rewires CLEAR away, leaving this playfield circuit unfitted. ROM revision does not identify which update a physical machine received. Observed socket/dome of the retained pre-SS41 four-dome geometry. The post-update circuit population differs as disclosed; no backbox bulb is projected here.",
+        "notes": "Factory printed circuit 07C; exact wiring and complete original quantities are retained in manual-tables.md. Population depends on factory/service state. Printed pre-SS41: 2 playfield bulbs (RED1 and CLEAR); SS41 removes RED1 and rewires CLEAR away, leaving this playfield circuit unfitted. ROM revision does not identify which update a physical machine received. The placements are those of the four domes before SS41; backbox bulbs are not placed.",
         "part_number": "#89 flashlamps"
       },
       "provenance": {
@@ -8269,16 +8320,17 @@
       "kind": "flasher",
       "label": "Flasher 8",
       "physical": {
-        "location": "Playfield radar fixture",
-        "notes": "Factory printed circuit 08C; exact wiring and complete original quantities are retained in manual-tables.md. Three physical flashlamps are printed, but the script-bound radar lightmap objects do not establish three sockets; no fabricated coordinates are supplied.",
+        "location": "Playfield, three around the radar window and one above the two centre targets",
+        "notes": "Factory printed circuit 08C; exact wiring and complete original quantities are retained in manual-tables.md. The solenoid table prints three flashlamps. Two owners report four in the flasher test of early production games (Pinside posts 1513842, 1513916, 1514128 and 1515700): three under the radar window and one above the two centre targets, which shines through the hole there. The boards of two photographed machines have the opening of the fourth. The window's fourth bulb is G.I., not a flasher.",
         "part_number": "#89 flashlamps",
-        "quantity": 3
+        "quantity": 4
       },
       "provenance": {
         "source_refs": [
           "manual.f14.factory",
           "pinmame.f14.core",
-          "vpx-script.f14.vpw2025"
+          "vpx-script.f14.vpw2025",
+          "photographs.f14.owners"
         ],
         "status": "validated"
       },
@@ -8333,7 +8385,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8398,7 +8450,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8447,7 +8499,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8512,7 +8564,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8561,7 +8613,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8610,7 +8662,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8659,7 +8711,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8708,7 +8760,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8757,7 +8809,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8806,7 +8858,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8855,7 +8907,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8904,7 +8956,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -9181,7 +9233,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -9230,7 +9282,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -9279,7 +9331,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -9328,7 +9380,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -9377,7 +9429,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -9426,7 +9478,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -9475,7 +9527,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -9524,7 +9576,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -9573,7 +9625,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -9622,7 +9674,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -9671,7 +9723,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -9720,7 +9772,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -9769,7 +9821,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -9818,7 +9870,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -9867,7 +9919,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -9916,7 +9968,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -9969,7 +10021,7 @@
       "label": "LITES LOCK ON",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -10038,7 +10090,7 @@
       "label": "LITES RELEASE",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -10107,7 +10159,7 @@
       "label": "BLUE LITE SPECIAL",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -10176,7 +10228,7 @@
       "label": "FLY AGAIN",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -10245,7 +10297,7 @@
       "label": "RESCUE (left center)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -10314,7 +10366,7 @@
       "label": "KILL (center)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -10383,7 +10435,7 @@
       "label": "RESCUE (right center)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -10452,7 +10504,7 @@
       "label": "RESCUE (left outlane)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -10521,7 +10573,7 @@
       "label": "ALPHA KILL",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -10578,7 +10630,7 @@
       "label": "BRAVO KILL",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -10635,7 +10687,7 @@
       "label": "CHARLIE KILL",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -10692,7 +10744,7 @@
       "label": "DELTA KILL",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -10749,7 +10801,7 @@
       "label": "ECHO KILL",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -10806,7 +10858,7 @@
       "label": "FOX KILL",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -10863,7 +10915,7 @@
       "label": "GOLF KILL",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -10920,7 +10972,7 @@
       "label": "FLIGHT INSURANCE",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -10977,7 +11029,7 @@
       "label": "1000",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -11034,7 +11086,7 @@
       "label": "2000",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -11091,7 +11143,7 @@
       "label": "4000",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -11148,7 +11200,7 @@
       "label": "8000",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -11205,7 +11257,7 @@
       "label": "16000",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -11262,7 +11314,7 @@
       "label": "32000",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -11319,7 +11371,7 @@
       "label": "64000",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -11376,7 +11428,7 @@
       "label": "SPECIAL (left & right drain lanes)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 2
       },
@@ -11433,7 +11485,7 @@
       "label": "2X",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -11490,7 +11542,7 @@
       "label": "3X",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -11547,7 +11599,7 @@
       "label": "4X",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -11604,7 +11656,7 @@
       "label": "5X",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -11661,7 +11713,7 @@
       "label": "6X",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -11718,7 +11770,7 @@
       "label": "7X",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -11775,7 +11827,7 @@
       "label": "8X",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -11832,7 +11884,7 @@
       "label": "BONUS X (Left Loop)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -11889,7 +11941,7 @@
       "label": "T (lower left)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -11946,7 +11998,7 @@
       "label": "O (lower left)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -12003,7 +12055,7 @@
       "label": "M (lower left)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -12060,7 +12112,7 @@
       "label": "T (lower right)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -12117,7 +12169,7 @@
       "label": "A (lower right)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -12174,7 +12226,7 @@
       "label": "C (lower right)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -12231,7 +12283,7 @@
       "label": "Flipper Lanes",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 2
       },
@@ -12288,7 +12340,7 @@
       "label": "LANDING (Ball Popper)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -12345,7 +12397,7 @@
       "label": "3 Target",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -12402,7 +12454,7 @@
       "label": "2 Target",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -12459,7 +12511,7 @@
       "label": "1 Target",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -12516,7 +12568,7 @@
       "label": "4 Target",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -12573,7 +12625,7 @@
       "label": "5 Target",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -12630,7 +12682,7 @@
       "label": "6 Target",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -12687,7 +12739,7 @@
       "label": "RELEASE (Ball Popper)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -12744,7 +12796,7 @@
       "label": "LOCK ON (Ball Popper)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -12801,7 +12853,7 @@
       "label": "T (upper left)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -12858,7 +12910,7 @@
       "label": "O (upper left)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -12915,7 +12967,7 @@
       "label": "M (upper left)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -12972,7 +13024,7 @@
       "label": "T (upper right)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -13029,7 +13081,7 @@
       "label": "A (upper right)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -13086,7 +13138,7 @@
       "label": "C (upper right)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -13143,7 +13195,7 @@
       "label": "BONUS X (Right Loop)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -13200,7 +13252,7 @@
       "label": "Spinner 2000",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -13257,7 +13309,7 @@
       "label": "LOCK Top Ramp (red)",
       "physical": {
         "location": "Playfield ramp sign",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates. One separately modelled filament inside the own ramp-sign bulb; source drawing establishes red lock/blue landing position and quantity. Projection removes height only; this is not a backbox lamp. World-space filament bounds checked against the independently positioned light and bulb envelope; not the primitive origin.",
+        "notes": "Own lamp matrix and location drawing establish this population. One separately modelled filament inside the own ramp-sign bulb; source drawing establishes red lock/blue landing position and quantity. Projection removes height only; this is not a backbox lamp. World-space filament bounds checked against the independently positioned light and bulb envelope; not the primitive origin.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -13335,7 +13387,7 @@
       "label": "LOCK Middle Ramp (red)",
       "physical": {
         "location": "Playfield ramp sign",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates. One separately modelled filament inside the own ramp-sign bulb; source drawing establishes red lock/blue landing position and quantity. Projection removes height only; this is not a backbox lamp. World-space filament bounds checked against the independently positioned light and bulb envelope; not the primitive origin.",
+        "notes": "Own lamp matrix and location drawing establish this population. One separately modelled filament inside the own ramp-sign bulb; source drawing establishes red lock/blue landing position and quantity. Projection removes height only; this is not a backbox lamp. World-space filament bounds checked against the independently positioned light and bulb envelope; not the primitive origin.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -13413,7 +13465,7 @@
       "label": "LOCK Low Ramp (red)",
       "physical": {
         "location": "Playfield ramp sign",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates. One separately modelled filament inside the own ramp-sign bulb; source drawing establishes red lock/blue landing position and quantity. Projection removes height only; this is not a backbox lamp. World-space filament bounds checked against the independently positioned light and bulb envelope; not the primitive origin.",
+        "notes": "Own lamp matrix and location drawing establish this population. One separately modelled filament inside the own ramp-sign bulb; source drawing establishes red lock/blue landing position and quantity. Projection removes height only; this is not a backbox lamp. World-space filament bounds checked against the independently positioned light and bulb envelope; not the primitive origin.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -13491,7 +13543,7 @@
       "label": "LANDING Top Ramp (blue)",
       "physical": {
         "location": "Playfield ramp sign",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates. One separately modelled filament inside the own ramp-sign bulb; source drawing establishes red lock/blue landing position and quantity. Projection removes height only; this is not a backbox lamp. World-space filament bounds checked against the independently positioned light and bulb envelope; not the primitive origin.",
+        "notes": "Own lamp matrix and location drawing establish this population. One separately modelled filament inside the own ramp-sign bulb; source drawing establishes red lock/blue landing position and quantity. Projection removes height only; this is not a backbox lamp. World-space filament bounds checked against the independently positioned light and bulb envelope; not the primitive origin.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -13569,7 +13621,7 @@
       "label": "LANDING Mid. Ramp (blue)",
       "physical": {
         "location": "Playfield ramp sign",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates. One separately modelled filament inside the own ramp-sign bulb; source drawing establishes red lock/blue landing position and quantity. Projection removes height only; this is not a backbox lamp. World-space filament bounds checked against the independently positioned light and bulb envelope; not the primitive origin.",
+        "notes": "Own lamp matrix and location drawing establish this population. One separately modelled filament inside the own ramp-sign bulb; source drawing establishes red lock/blue landing position and quantity. Projection removes height only; this is not a backbox lamp. World-space filament bounds checked against the independently positioned light and bulb envelope; not the primitive origin.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -13647,7 +13699,7 @@
       "label": "LANDING Low Ramp (blue)",
       "physical": {
         "location": "Playfield ramp sign",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates. One separately modelled filament inside the own ramp-sign bulb; source drawing establishes red lock/blue landing position and quantity. Projection removes height only; this is not a backbox lamp. World-space filament bounds checked against the independently positioned light and bulb envelope; not the primitive origin.",
+        "notes": "Own lamp matrix and location drawing establish this population. One separately modelled filament inside the own ramp-sign bulb; source drawing establishes red lock/blue landing position and quantity. Projection removes height only; this is not a backbox lamp. World-space filament bounds checked against the independently positioned light and bulb envelope; not the primitive origin.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -13725,7 +13777,7 @@
       "label": "RIPOFF (Line of Death)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -13782,7 +13834,7 @@
       "label": "EX. BALL (Line of Death)",
       "physical": {
         "location": "Playfield insert",
-        "notes": "Own lamp matrix and location drawing establish this population. Insert overlay/render centers are not promoted to bulb/socket coordinates.",
+        "notes": "Own lamp matrix and location drawing establish this population.",
         "part_number": "24-6549 (#44)",
         "quantity": 1
       },
@@ -14063,7 +14115,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/williams.f-14-tomcat.1987/geometry-anchors.md",
           "reviewed": true,
-          "sha256": "f2b78ad9f8862f0c8a988eeabf8cea1feae2a3da2b23e0ffec84cb5aacdaf678",
+          "sha256": "b3355878748dc0e73e1d6f2e5daec1c9ed79594aaa4af96c47e0b9be1db25bc4",
           "transcribed_by": "Curator; extraction inventory, world-mesh bounds recomputation and source checks"
         },
         {
@@ -14217,6 +14269,97 @@
       "locator": "Preliminary 16-549-101 P, 18 March 1987; all six pages inspected; PDF 2 / printed 1 solenoid table",
       "sha256": "eefef0ea864ac8b9a613e05b0b59a8143c083081392a9a41bb447564a0edccb7",
       "uri": "https://www.ipdb.org/files/804/Williams_1987_F_14_Tomcat_Preliminary_manual_for_prototype_machines.pdf"
+    },
+    {
+      "acquired_at": "2026-12-24T21:04:21Z",
+      "attribution": "Pinside members; each post id is in its file name. The scan of the bare playfield is from a user-supplied resource collection",
+      "excerpts": [
+        {
+          "id": "placement-method",
+          "locator": "The photo register, the callout check, the cameras and what the photographs show",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.f-14-tomcat.1987/placement-method.md",
+          "reviewed": true,
+          "sha256": "c602dae4165019670c90474e9e014e377dae468072e55b1c6daa35169608660a",
+          "transcribed_by": "Curator, summarizing the measurements in the spatial seeds"
+        },
+        {
+          "id": "prototype-comparison",
+          "locator": "Owners' statements on prototype ROMs, clear domes and extra flashers in production games",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.f-14-tomcat.1987/prototype-comparison.md",
+          "reviewed": true,
+          "sha256": "c907c581a044d9486938d1ed047efadcdc5068ccc3dd7000daa571de300a3509",
+          "transcribed_by": "Curator, from the retained forum posts"
+        }
+      ],
+      "id": "photographs.f14.owners",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Owners' photographs of two machines and three boards from Pinside: the first machine (posts 4602497, 4753308, 4762132, 4808788, 4878342, 4878370) and the second machine with its replacement board (posts 7326860, 7326873, 7326879, 7337719, 7353756, 7373415, 7375496, 7376640), a merged scan of a bare playfield, and forum posts on Flasher 8 and on games with prototype ROMs. Retained under external:pinmame-review-artifacts/williams.f-14-tomcat.1987/photos/ with sources.json, which gives every picture's address and digest, and forum-posts.json; manifest SHA-256 1ab628202fc93359e8f778895e1c5e660c6d10eb532405c81f6d01371fc13033. The readings are retained beside them in placement-reads/, manifest SHA-256 242cf2df06b4adab0054a36578dd76111d6f4ead78605f11714bcfa7f5ef6f8e.",
+      "rights": "NOASSERTION; retained for local research, not redistributed",
+      "sha256": "1ab628202fc93359e8f778895e1c5e660c6d10eb532405c81f6d01371fc13033",
+      "uri": "https://pinside.com/pinball/forum/topic/f-14-tomcat-playfield-swap-this-is-your-captain-speaking-#post-7326879"
+    },
+    {
+      "attribution": "Decoded locally from the user-authorized ROM corpus; ROM bytes remain external",
+      "excerpts": [
+        {
+          "id": "rom-name-tables",
+          "locator": "Every lamp, switch and coil record of the four sets",
+          "method": "mixed",
+          "path": "evidence/excerpts/williams.f-14-tomcat.1987/rom-name-tables.md",
+          "reviewed": true,
+          "sha256": "739f4b6981f44d58eb3782d069bc4b15812c8d1466672ab1ca9a28730f0dbae4",
+          "transcribed_by": "tools/f14_rom_evidence.py, checked against the Coil Test displays"
+        }
+      ],
+      "id": "rom-static.f14.u26-name-tables",
+      "kind": "rom_static_analysis",
+      "license": "NOASSERTION",
+      "locator": "The lamp, switch and coil name tables of the U26 ROMs of f14_l1, f14_p3, f14_p4 and f14_p5, decoded by tools/f14_rom_evidence.py --names: 14-byte records at the same offsets in every set. The four sets decode to identical text except switch record 55.",
+      "sha256": "739f4b6981f44d58eb3782d069bc4b15812c8d1466672ab1ca9a28730f0dbae4",
+      "uri": "internal:tools/f14_rom_evidence.py"
+    },
+    {
+      "attribution": "pinmame-game-defs curation; ROM bytes and NVRAM excluded",
+      "id": "runtime.f14.l1-coil-test",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "The f14_l1 Coil Test run from a newly created state directory with its own NVRAM initialization (library SHA-256 8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5, ROM archive 3be6ca9ececeed410af9b03784c1aa916c5a9b7927e88b626184c4afdcddc1f9), recomputed by tools/f14_rom_evidence.py from the raw runs under external:pinmame-review-artifacts/williams.f-14-tomcat.1987/coil-tests, manifest SHA-256 f4a7c052e7b52ecce4d1b7755ebd175a146fa873713845dc158af2756e08320c; every cited display frame is pinned in tools/seeds/williams/f-14-tomcat-1987-coil-test-frames.json.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "94ba55c0328237a48b5e3c31195127ba33614a57206fbdcc1eebce43d09c0a4a",
+      "uri": "internal:evidence/runtime/system-11/f14-l1-coil-test.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation; ROM bytes and NVRAM excluded",
+      "id": "runtime.f14.p3-coil-test",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "The f14_p3 Coil Test run from a newly created state directory with its own NVRAM initialization (library SHA-256 8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5, ROM archive 3a34876d7a01e5fd9a3431c9f986ff20d1d4c488fa87ffdcf3d85f959b4defc9), recomputed by tools/f14_rom_evidence.py from the raw runs under external:pinmame-review-artifacts/williams.f-14-tomcat.1987/coil-tests, manifest SHA-256 f4a7c052e7b52ecce4d1b7755ebd175a146fa873713845dc158af2756e08320c; every cited display frame is pinned in tools/seeds/williams/f-14-tomcat-1987-coil-test-frames.json.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "c7087ad8f58615f740f489cfdd4e43d22cc3ab409e8ead611da02fe3fbda0704",
+      "uri": "internal:evidence/runtime/system-11/f14-p3-coil-test.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation; ROM bytes and NVRAM excluded",
+      "id": "runtime.f14.p4-coil-test",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "The f14_p4 Coil Test run from a newly created state directory with its own NVRAM initialization (library SHA-256 8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5, ROM archive f6db1e34dcab69d069a86e9acddb14cd5c0f08dd6792bca50076a94a9d68e7f2), recomputed by tools/f14_rom_evidence.py from the raw runs under external:pinmame-review-artifacts/williams.f-14-tomcat.1987/coil-tests, manifest SHA-256 f4a7c052e7b52ecce4d1b7755ebd175a146fa873713845dc158af2756e08320c; every cited display frame is pinned in tools/seeds/williams/f-14-tomcat-1987-coil-test-frames.json.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "0ee5e4617c4b8b9c748dd2cb36082aab87e4aa973cd7273d291fec7ee7ee2545",
+      "uri": "internal:evidence/runtime/system-11/f14-p4-coil-test.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation; ROM bytes and NVRAM excluded",
+      "id": "runtime.f14.p5-coil-test",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "The f14_p5 Coil Test run from a newly created state directory with its own NVRAM initialization (library SHA-256 8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5, ROM archive eaeeaeb4aabbdeda96c0362ee8b6c7db66ae06ff3e4e8f64501cc2436267b82d), recomputed by tools/f14_rom_evidence.py from the raw runs under external:pinmame-review-artifacts/williams.f-14-tomcat.1987/coil-tests, manifest SHA-256 f4a7c052e7b52ecce4d1b7755ebd175a146fa873713845dc158af2756e08320c; every cited display frame is pinned in tools/seeds/williams/f-14-tomcat-1987-coil-test-frames.json.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "36c192737c775a297971e1dfeb649b958f5541288db559822848dd35fbf36ef5",
+      "uri": "internal:evidence/runtime/system-11/f14-p5-coil-test.json"
     }
   ]
 }
