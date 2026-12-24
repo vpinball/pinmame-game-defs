@@ -35,6 +35,9 @@ RUNTIME_ROOT = ROOT / "evidence/runtime/sam"
 MACHINE_ID = "stern.family-guy.2007"
 PINNED_LIBRARY_SHA256 = "deb2c99f44af3ae669a716943e737aca4b6b5126d5a786544206d0e7bd77e83c"
 PINMAME_REVISION = "8371478a7640f1896dcdf565aed340dc5df989ba"
+# The latch-gate probe of 2026-12-24 ran on the pinned build of that date.
+LATCH_LIBRARY_SHA256 = "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+LATCH_REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
 SCENARIOS = {
 	"switch": ROOT / "tools/harness-scenarios/stern/bbh-switch-test-sweep.json",
 	"dedicated": ROOT / "tools/harness-scenarios/stern/family-guy-2007-dedicated-switch-sweep.json",
@@ -42,9 +45,11 @@ SCENARIOS = {
 	"lamp": ROOT / "tools/harness-scenarios/stern/family-guy-2007-lamp-sweep.json",
 	"closed": ROOT / "tools/harness-scenarios/stern/family-guy-2007-evil-monkey-probe.json",
 	"open": ROOT / "tools/harness-scenarios/stern/family-guy-2007-evil-monkey-probe-open.json",
+	"latch": ROOT / "tools/harness-scenarios/stern/family-guy-2007-latch-gate-probe.json",
 }
 SWEEP_DRIVERS = ("fg_1200ag", "fg_300ai", "fg_400a", "fg_800al", "fg_1100al")
 HARNESS_RELATIVE = "family-guy-2007/harness"
+FART_LAMPS = {35, 36, 37, 38}
 
 # The ROM prints "#n" for lamp/coil numbers it names; the dedicated-switch test prints "D-n".
 DEDICATED_ADDRESSES = list(range(65, 73)) + list(range(81, 89)) + [-7, -6, -5, -4]
@@ -146,6 +151,8 @@ def seal(directory: Path, driver: str, scenario: Path | None) -> str:
 
 
 def run_directory(kind: str, driver: str) -> str:
+	if kind == "latch":
+		return f"latch-gate-probe-{driver}"
 	return f"evil-monkey-probe-{kind}-{driver}" if kind in {"closed", "open"} else f"{kind}-sweep-{driver}"
 
 
@@ -156,7 +163,7 @@ def load_run(root: Path, kind: str, driver: str) -> tuple[Path, dict[str, Any]]:
 	run = json.loads(path.read_text(encoding="utf-8"))
 	if run.get("failure"):
 		raise SystemExit(f"{path}: the run failed")
-	if run["library_sha256"] != PINNED_LIBRARY_SHA256:
+	if run["library_sha256"] != (LATCH_LIBRARY_SHA256 if kind == "latch" else PINNED_LIBRARY_SHA256):
 		raise SystemExit(f"{path}: unexpected library")
 	if run["game"] != driver:
 		raise SystemExit(f"{path}: driver {run['game']!r}")
@@ -286,6 +293,33 @@ def probe_summary(root: Path, variant: str, driver: str = "fg_1200ag") -> dict[s
 	return evidence_shell(f"evil-monkey-probe-{state}", driver, run, path, digest, f"python tools/run_pinmame_harness.py --library <libpinmame> --game {driver} --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 90 --scenario {SCENARIOS[variant].relative_to(ROOT).as_posix()} --dmd-dir <external-dmd-dir> --output <external-run.json>. Every public switch write is a host stimulus, never a ROM observation; the observations are the public solenoids that changed during each step. Evil Monkey switch 35 starts "+variant+". Public solenoid 20 (the Stewie stepper homing) and 24 (the credit-sound output) change during most steps and are listed in each label but not counted as responses.", observations, SCENARIOS[variant], {"watch_switches": run["watch_switches"]})
 
 
+def latch_summary(root: Path, driver: str = "fg_1200ag") -> dict[str, Any]:
+	path, run = load_run(root, "latch", driver)
+	digest = seal(path.parent, driver, SCENARIOS["latch"])
+	actions = []
+	for step in run["steps"]:
+		if step["step"] < 16 or "switch" not in step:
+			continue
+		transitions = step.get("transitions", {})
+		solenoids = {item["number"]: len(item["states"]) for item in transitions.get("solenoids", [])}
+		letters = {item["number"]: item["states"][-1] for item in transitions.get("lamps", []) if item["number"] in FART_LAMPS}
+		fired = sorted(number for number in solenoids if number not in {20, 24})
+		detail = ", ".join([f"public solenoid {number} changed {count} times" for number, count in sorted(solenoids.items())] + [f"public lamp {number} ended at {state}" for number, state in sorted(letters.items())])
+		actions.append(action(f"{step['label']}: {detail or 'no public solenoid and none of the lamps 35-38 changed'}", "switch", [step["switch"]], fired, address=step["switch"]))
+	command = (
+		f"python tools/run_pinmame_harness.py --library <libpinmame> --game {driver} --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 90 "
+		f"--scenario {SCENARIOS['latch'].relative_to(ROOT).as_posix()} --output <external-run.json>. Every public switch write is a host stimulus, never a ROM observation; the observations are the public solenoids and the F-A-R-T lamps 35-38 that changed during each step. "
+		"Public solenoids 20 (the Stewie stepper homing) and 24 (the credit-sound output) are listed in each label but not counted as responses."
+	)
+	summary = evidence_shell("latch-gate-probe", driver, run, path, digest, command, {"named_action_observations": actions}, SCENARIOS["latch"], {"watch_switches": run["watch_switches"]})
+	summary["runtime"]["emulator"]["built_from_revision"] = summary["source"]["revision"] = LATCH_REVISION
+	summary["source"]["attribution"] = (
+		"Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. "
+		f"Exact external directory manifest {path.parent.name}/manifest.json SHA-256 {digest} (built by tools/build_external_evidence_manifest.py); it lists the raw trace, the copied scenario and the isolated mutable state, with no ROM bytes."
+	)
+	return summary
+
+
 def boot_summary(root: Path) -> dict[str, Any]:
 	path = root / HARNESS_RELATIVE / "boot-start-fg_1200ag" / "run.json"
 	run = json.loads(path.read_text(encoding="utf-8"))
@@ -314,7 +348,7 @@ def boot_summary(root: Path) -> dict[str, Any]:
 def write_all() -> None:
 	root = artifacts_root()
 	RUNTIME_ROOT.mkdir(parents=True, exist_ok=True)
-	outputs: dict[str, dict[str, Any]] = {"family-guy-fg_1200ag-boot-start.json": boot_summary(root), "family-guy-fg_1200ag-dedicated-switch-sweep.json": dedicated_summary(root, "fg_1200ag"), "family-guy-fg_1200ag-evil-monkey-probe-closed.json": probe_summary(root, "closed"), "family-guy-fg_1200ag-evil-monkey-probe-open.json": probe_summary(root, "open")}
+	outputs: dict[str, dict[str, Any]] = {"family-guy-fg_1200ag-boot-start.json": boot_summary(root), "family-guy-fg_1200ag-dedicated-switch-sweep.json": dedicated_summary(root, "fg_1200ag"), "family-guy-fg_1200ag-evil-monkey-probe-closed.json": probe_summary(root, "closed"), "family-guy-fg_1200ag-evil-monkey-probe-open.json": probe_summary(root, "open"), "family-guy-fg_1200ag-latch-gate-probe.json": latch_summary(root)}
 	for driver in SWEEP_DRIVERS:
 		if not (root / HARNESS_RELATIVE / f"lamp-sweep-{driver}" / "run.json").is_file():
 			continue

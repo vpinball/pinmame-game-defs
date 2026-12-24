@@ -31,8 +31,9 @@ if str(TOOLS) not in sys.path:
 
 import drawing_callouts  # noqa: E402
 import family_guy_devices as dev  # noqa: E402
+import family_guy_register as register  # noqa: E402
 import family_guy_spatial as spatial  # noqa: E402
-from family_guy_devices import CATALOG, CORE, IPDB, MANUAL, ROM, RT_BOOT, RT_COIL, RT_DEDICATED, RT_EM_CLOSED, RT_EM_OPEN, RT_LAMP, RT_SWITCH, SCRIPT, TABLE, provenance  # noqa: E402
+from family_guy_devices import CATALOG, CORE, IPDB, MANUAL, ROM, RT_BOOT, RT_COIL, RT_DEDICATED, RT_EM_CLOSED, RT_EM_OPEN, RT_LAMP, RT_LATCH, RT_SWITCH, SCRIPT, TABLE, provenance  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,6 +49,7 @@ RUNTIME_ROOT = ROOT / "evidence/runtime/sam"
 BULLETIN = "bulletin.stern-family-guy-170"
 SCRIPT_CORPUS = "vpx.script.family-guy-1.0-corpus"
 PINMAME_REVISION = "8371478a7640f1896dcdf565aed340dc5df989ba"
+EVIDENCE_ROOT = "external:pinmame-review-artifacts/stern/family-guy-2007/placement-2026-12-24"
 
 MANUAL_SHA256 = "2bbcfa34ad70ab90c0fadabaf825850cecae58c8028af9aaabf8be1ad01979cd"
 BULLETIN_SHA256 = "b26b97f9117513b44b78dbfc1c6e32aa7cb762313a7e6b836a512fbbf629ece0"
@@ -84,7 +86,7 @@ def runtime_source(identifier: str, filename: str, locator: str, excerpts: list[
 	raw = summary["runtime"]["raw_runs"][0]
 	source = {
 		"id": identifier, "kind": "runtime_scenario", "uri": f"internal:evidence/runtime/sam/{filename}",
-		"revision": PINMAME_REVISION, "sha256": raw["sha256"], "locator": locator, "license": "NOASSERTION",
+		"revision": summary["runtime"]["emulator"]["built_from_revision"], "sha256": raw["sha256"], "locator": locator, "license": "NOASSERTION",
 		"attribution": "Generated locally with LibPinMAME from the user-authorized ROM corpus; ROM bytes remain external",
 	}
 	if excerpts:
@@ -140,7 +142,7 @@ def sources() -> list[dict[str, Any]]:
 	]
 	result.append({
 		"id": CALLOUTS, "kind": "human_review", "uri": "internal:" + CALLOUT_PATH.relative_to(ROOT).as_posix(), "sha256": sha256_file(CALLOUT_PATH),
-		"locator": "2026-10-02 factory location-drawing callout check of DR.5 (switches) and DR.7 (lamps), PDF pages 7 and 9: every numbered box transcribed independently on the retained 200 dpi renders, verifier corrections recorded with their reasons, per-page control and callout fits; a table placement whose own box lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). The DR.9 coil page was transcribed too but cannot be fitted (its only top-down view is an inset cut off at the page edge showing three bumpers), so no coil or flasher placement is checked. Reads, overlays and generator are retained under review-artifacts with a pinned manifest.",
+		"locator": "2026-10-02 factory location-drawing callout check of DR.5 (switches) and DR.7 (lamps), PDF pages 7 and 9: every numbered box transcribed independently on the retained 200 dpi renders, verifier corrections recorded with their reasons, per-page control and callout fits; a table placement whose own box lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). The coil page (DR.9) was transcribed too; the register below fits it, because it is the drawing of DR.5 shifted and cut off. Reads, overlays and generator are retained under review-artifacts with a pinned manifest.",
 		"license": "NOASSERTION", "attribution": "PinMAME game definitions contributors",
 	})
 	result.append(runtime_source(RT_SWITCH, "family-guy-fg_1200ag-switch-test-sweep.json", "Fresh-NVRAM fg_1200ag switch test: every matrix switch 1-64 held for 1.2 s; the ROM prints its own name and wire colours for the switch it reads closed. Names are transcribed in the ROM service-test excerpt.", [excerpt("excerpt.family-guy.rom-service-tests", "rom-service-tests.md", "ROM switch, dedicated-switch, coil and lamp test names transcribed from the retained DMD frames", transcribed_by="curator, 2026-10-02; frames read visually and re-read by the runtime builder's OCR cross-check")]))
@@ -150,6 +152,22 @@ def sources() -> list[dict[str, Any]]:
 	result.append(runtime_source(RT_BOOT, "family-guy-fg_1200ag-boot-start.json", "fg_1200ag boot, six coins and Start with trough switches 18-21 and mini-trough 55 closed: observes the 128x32 DMD, GI 0, the Stewie homing pulses on solenoid 20, the synthetic game-on solenoid 33 and the LED-board lamp channels 81-125."))
 	result.append(runtime_source(RT_EM_CLOSED, "family-guy-fg_1200ag-evil-monkey-probe-closed.json", "fg_1200ag probe with Evil Monkey switch 35 closed by the scenario after the ROM has booted (the booted snapshot still reads 0) and before the coins and Start: six coins, Start, a modelled ball in and out of the shooter lane, the Chris target (switch 3) hit, switch 35 opened and closed. Q19 (public solenoid 19) never changes."))
 	result.append(runtime_source(RT_EM_OPEN, "family-guy-fg_1200ag-evil-monkey-probe-open.json", "The same probe with Evil Monkey switch 35 left open from the scenario's start through the coins and Start: Q19 changes repeatedly from Start until switch 35 is closed, and not afterwards."))
+	result.append(runtime_source(RT_LATCH, "family-guy-fg_1200ag-latch-gate-probe.json", "fg_1200ag probe of the Evil Monkey latch gate, 2026-12-24: a game started with switch 35 closed, two rounds of the F-A-R-T targets, then five times switch 35 opened, a control target hit, the Chris target hit and switch 35 closed. The observations are the public solenoids and lamps 35-38 that changed in each step."))
+	result.append({
+		"id": register.REGISTER_SOURCE, "kind": "human_review", "uri": f"internal:{register.REGISTER_SEED}", "sha256": sha256_file(ROOT / register.REGISTER_SEED),
+		"locator": (
+			"2026-12-24 register of the playfield: the drilled holes of the table's picture of the playfield, photographs of two bare playfields (IPDB 5219 images 56 and 57), the drawings of PDF 7, 11, 70 and 126, and the table's picture and a photograph of the mini playfield. "
+			+ " and ".join(f"{path} (SHA-256 {sha256_file(ROOT / path)})" for path in register.CAMERA_SEEDS) + " add photographs from above that check the parts above the playfield. "
+			"tools/family_guy_register.py fits every page and refuses a position that no page of other art, table object or photograph confirms. "
+			f"The pictures and the raw reads are retained under {EVIDENCE_ROOT} with a pinned manifest."
+		),
+		"license": "NOASSERTION", "attribution": "PinMAME game definitions contributors",
+	})
+	result.append({
+		"id": register.PHOTO_SOURCE, "kind": "human_review", "uri": "https://www.ipdb.org/machine.cgi?id=5219", "acquired_at": "2026-12-24T19:35:00Z",
+		"locator": f"Photographs of IPDB 5219 (images 9, 25, 40, 49, 50, 54, 56 and 57) and of the Pinside topic https://pinside.com/pinball/forum/topic/family-guy-victory-shall-be-mine (posts 2987341 and 8993968), retained under {EVIDENCE_ROOT}/pictures/; sources.json there gives the address of each and manifest.json its SHA-256.",
+		"license": "NOASSERTION", "attribution": "The photographers credited on the IPDB page and the owners who posted in the Pinside topic",
+	})
 	for driver in SWEEP_DRIVERS:
 		for kind, filename in (("switch", f"family-guy-{driver}-switch-test-sweep.json"), ("coil", f"family-guy-{driver}-coil-test-sweep.json"), ("lamp", f"family-guy-{driver}-lamp-test-sweep.json")):
 			if (RUNTIME_ROOT / filename).is_file():
@@ -199,7 +217,7 @@ def mechanisms() -> list[dict[str, Any]]:
 		mechanism("mechanism.ball-saver-post", "Ball saver (Death) up/down post", "gate", [o(12), o(4)], [s(1), s(2)],
 			"An up/down post between the lower flippers. The manual states that when energized the post prevents the ball draining between the lower flippers. Q12 raises it and Q4 (the 32-1800 mini-coil of the post's latch assembly) lowers it; blade switches 1 (up) and 2 (down) report its two positions, and lamp 69 shows the post. The instruction card says hitting the Death 1-bank drop target raises the post. The retained script asserts switch 1 when it raises the post and switch 2 when it lowers it but runs a three-second timer of its own that the manual does not describe.", script, [{"id": "position.up", "label": "Post up", "sensors": [s(1)]}, {"id": "position.down", "label": "Post down", "sensors": [s(2)]}], assembly="500-7022-00"),
 		mechanism("mechanism.fart-drop-targets", "F-A-R-T 4-bank drop target", "drop_target_bank", [o(3)], [s(n) for n in (44, 45, 46, 47)],
-			"Four drop targets F, A, R, T with one OPTO interrupter each (PCB 520-5252-04, switches 44-47). A target interrupts its beam while down; Q3 raises the whole bank (24-940 coil). Lamps 35-38 spell the same letters; the instruction card says hitting the F-A-R-T targets advances Fart Multiball.", script, [{"id": "position.up", "label": "Bank up", "sensors": []}, {"id": "position.down", "label": "Target down", "sensors": [s(n) for n in (44, 45, 46, 47)]}], assembly="500-7029-04"),
+			"Four drop targets F, A, R, T with one OPTO interrupter each (PCB 520-5252-04, switches 44-47). A target interrupts its beam while down; Q3 raises the whole bank (24-940 coil). The letters read F, A, R, T from the front of the machine to the rear. The inserts beside them, lamps 38, 37, 36 and 35, light with the targets in the same order, and when all four are down the ROM turns the lamps off and pulses Q3. In the retained run a second round of the four, a few seconds later, neither lit a letter nor pulsed Q3; the instruction card says hitting the F-A-R-T targets advances Fart Multiball.", script, [{"id": "position.up", "label": "Bank up", "sensors": []}, {"id": "position.down", "label": "Target down", "sensors": [s(n) for n in (44, 45, 46, 47)]}], assembly="500-7029-04"),
 		mechanism("mechanism.death-drop-target", "Death 1-bank drop target", "drop_target_bank", [o(6)], [s(9)],
 			"One drop target with an OPTO interrupter (PCB 520-5252-01, switch 9); Q6 resets it. Lamp 41 marks it. The instruction card says hitting it raises the ball saver post.", script, [{"id": "position.up", "label": "Target up", "sensors": []}, {"id": "position.down", "label": "Target down", "sensors": [s(9)]}], assembly="500-7029-01"),
 		mechanism("mechanism.tv-eject", "TV eject scoop", "kicker", [o(13)], [s(13)],
@@ -207,7 +225,10 @@ def mechanisms() -> list[dict[str, Any]]:
 		mechanism("mechanism.clam-eject", "Clam eject (vertical up-kicker)", "kicker", [o(5)], [s(64)],
 			"An eject hole whose ball closes switch 64 and is kicked out by the vertical up-kicker Q5 (27-1500). Lamp 62 (Drunken Clam / mystery) is its feature.", script, assembly="500-6846-01"),
 		mechanism("mechanism.evil-monkey-gate", "Evil Monkey latch gate (left ramp)", "gate", [o(19)], [s(35), s(33)],
-			"The left plastic ramp carries a latch gate with a trip coil (Q19, 32-1250) and a roller microswitch (35). The instruction card says shooting the Chris target (switch 3, upper left) lowers the Evil Monkey target and advances the Evil Monkey award, and collecting all five awards starts Crazy Chris. Switch 33 (Left ramp made) is the roll-under switch of the ramp's exit gate. Harness probes of fg_1200ag show the ROM re-firing Q19 from game start for as long as public 35 reads open and never firing it when 35 starts closed, so a closed switch 35 is the state the ROM drives Q19 toward; opening switch 35 after the game had started did not make it fire Q19 again within four seconds, and hitting the Chris target (switch 3) fired the back-panel flasher Q27 rather than Q19 in that state. What Q19 does to the physical target and what the Chris-target award does to the latch are not documented or observed, so the latch geometry stays unproven.", script + (RT_EM_CLOSED, RT_EM_OPEN), status="observed", assembly="500-6590-01-ND"),
+			"A flap with the Evil Monkey picture hangs across the entrance of the left plastic ramp and blocks it. A ball that strikes the flap swings it up on its hinge wire, and a bracket under the housing (535-9168-00) latches it there, so the ramp is open. Trip coil Q19 (32-1250) under the top of the housing pulls that bracket, and the flap falls back. Roller microswitch 35 sits beside the bracket: closed means the flap is down, open means it is up. Switch 33 is the switch of the wire gate at the ramp's exit and counts a ball that has gone round. "
+			"In the retained runs of fg_1200ag the ROM pulses Q19 at game start until 35 reads closed, and never when 35 starts closed. With 35 open during play it stops pulsing Q19 as soon as 35 closes. After the first three times 35 opened, hitting another target left Q19 alone and hitting the Chris target (switch 3) pulsed it, which is what the instruction card says: shooting Chris lowers the Evil Monkey. After the fourth and fifth time the ROM pulsed Q19 at once, without the Chris target. A Chris hit while 35 is closed only flashes the back panel (Q27). The card says that collecting all five Evil Monkey awards starts Crazy Chris. "
+			"For a recreation: start with the flap down and 35 closed; on a hit raise the flap and open 35; on a Q19 pulse drop the flap and close 35.",
+			script + (RT_EM_CLOSED, RT_EM_OPEN, RT_LATCH), [{"id": "position.down", "label": "Flap down, ramp blocked", "sensors": [s(35)]}, {"id": "position.up", "label": "Flap up and latched, ramp open", "sensors": []}], assembly="500-6590-01-ND"),
 		mechanism("mechanism.stewie-figure", "Stewie rotating figure", "toy", [o(20)], [],
 			"A stepper motor (511-5043-00) on controller PCB 511-5045-00, driven by Q20 through the ROM, turns the Stewie figure to face the Stewie mini-pinball machine (IPDB). The motor has no position switch: the ROM's Stewie Motor Test (F.G. icon) homes it against the raised stop of the motor mounting bracket by pulsing enough steps in one direction and then the opposite direction, and the retained boot-start run shows the ROM pulsing Q20 during power-up.", common + (RT_BOOT,), assembly="500-7030-00"),
 		mechanism("mechanism.meg-popper", "Meg shake", "toy", [o(22)], [],
@@ -225,18 +246,18 @@ def mechanisms() -> list[dict[str, Any]]:
 		mechanism("mechanism.orbits-and-lanes", "Orbits, lanes, spinner and fixed targets", "other", [], [s(n) for n in (3, 4, 5, 6, 7, 8, 10, 15, 16, 24, 25, 28, 29, 39, 40, 41, 42, 43, 48, 57)],
 			"The remaining playfield switches at their enumerated addresses: the Newton ball rollovers 6 and 7, the left orbit stand-up 3, right 2-bank stand-ups 4 and 5, the Pirate and Meg stand-ups, the 3-bank stand-ups 41-43, outlanes and return lanes 24, 25, 28 and 29, the death return 40, the right orbit 57 and its spinner 39, and the sneak ramp 48. Their contacts are momentary: use the pulse flag recorded on each switch.", common + (SCRIPT,)),
 		mechanism("mechanism.optional-devices", "Optional coin meter, token dispenser or knocker", "other", [o(24)], [d(5), d(19)],
-			"Coil Q24 (5 V) is optional: the manual says a coin meter, token dispenser or knocker is wired there when required, and the optional ticket dispenser reports a notch on dedicated switch D-19. The retained boot-start run observes public solenoid 24 pulsing as coins are credited, which is consistent with a credit-sound knocker or meter output.", common + (RT_BOOT, RT_DEDICATED), status="observed"),
+			"Coil Q24 (5 V) is optional: the manual says a coin meter, token dispenser or knocker is wired there when required, and the optional ticket dispenser reports a notch on dedicated switch D-19. The retained boot-start run observes public solenoid 24 pulsing as coins are credited, so a meter or knocker wired there works once for each credit.", common + (RT_BOOT, RT_DEDICATED)),
 	]
 
 
-def build() -> dict[str, Any]:
+def build(measured: dict[str, Any] | None = None) -> dict[str, Any]:
 	definition = {
 		"format": "pinmame-machine-definition", "schema_version": 2,
 		"machine": {"id": MACHINE_ID, "name": "Family Guy", "manufacturer": "Stern", "year": 2007, "kind": "physical_pinball", "ipdb_id": 5219, "opdb_id": "G5LW9-MQ6N5"},
 		"coverage": {
 			"status": "partial",
-			"missing": ["mechanism_behavior", "spatial_placement"],
-			"dimensions": {"address_enumeration": "validated", "catalog_identity": "validated", "mechanisms": "observed", "physical_wiring": "validated", "recreation_knowledge": "validated", "semantic_naming": "validated", "spatial_placement": "observed", "variant_coverage": "validated"},
+			"missing": ["spatial_placement"],
+			"dimensions": {"address_enumeration": "validated", "catalog_identity": "validated", "mechanisms": "validated", "physical_wiring": "validated", "recreation_knowledge": "validated", "semantic_naming": "validated", "spatial_placement": "observed", "variant_coverage": "validated"},
 		},
 		"controller": {"platform": "pinmame.sam", "inversion_applied_by_emulator": True},
 		"drivers": driver_records(), "inputs": dev.inputs(), "outputs": dev.outputs(),
@@ -246,6 +267,7 @@ def build() -> dict[str, Any]:
 	}
 	spatial.attach(definition, spatial.load_seed())
 	drawing_callouts.apply_to_definition(definition, json.loads(CALLOUT_PATH.read_text(encoding="utf-8")), CALLOUTS)
+	register.apply(definition, measured or register.measure())
 	return definition
 
 
@@ -271,34 +293,61 @@ def callout_sentence(check: dict[str, Any]) -> str:
 	        f"(`{check['seed']}`).{left}")
 
 
-def audit(definition: dict[str, Any]) -> dict[str, Any]:
+def audit(definition: dict[str, Any], measured: dict[str, Any]) -> dict[str, Any]:
 	seed = spatial.load_seed()
-	groups = ("inputs", "outputs", "displays")
-	missing = [x["id"] for group in groups for x in definition[group] if x.get("availability", "used") in {"used", "optional"} and "spatial" not in x]
-	placements = [pl for group in groups for x in definition[group] for pl in (x.get("spatial") or {}).get("placements", [])]
+	devices = [*definition["inputs"], *definition["outputs"], *definition["displays"]]
+	placed = [device for device in devices if (device.get("spatial") or {}).get("placements")]
 	return {
-		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID, "promotion": "partial",
-		"table_sha256": seed["table_sha256"], "extraction_manifest_sha256": seed["table_manifest_sha256"],
-		"coordinates": "x=raw_x/952, y=raw_y/2115; six-decimal repository helper values; player view, y rear to apron",
-		"source_seed_sha256": sha256_file(spatial.SEED_PATH), "manual_sha256": MANUAL_SHA256, "embedded_script_sha256": SCRIPT_SHA256,
-		"located_observations": len(placements),
-		"validated_placements": sum(pl["provenance"]["status"] == "validated" for pl in placements),
-		"missing_spatial_ids": missing,
-		"unresolved_conflict_ids": [x["id"] for x in definition["conflicts"]],
-		"projection_classes": {
-			"exact_named_vpx_object_center": "observed, and validated where drawing_callout_check agrees: the table's swN triggers, walls, targets and kickers, the Bumper1-3 pop bumpers and the lN lights",
-			"coil_mechanism_anchor": "observed effect anchor on the mechanism object the coil drives (flipper pivots, kickers, drop-target banks, the death post wall); the coil body is not modelled and the DR.9 page is not fitted",
-			"flasher_bulb_light": "observed emitter on the table's F23 and F29-F32 lights; Q25-Q28 have no retained table object",
-			"led_board_letter": "observed emitter on the table's LEDn object lying on the same printed letter of the mini-playfield art; the table binds some of them under the wrong names (device notes)",
-			"manual_drawing_projection": "not used for coordinates; the factory DR.5 and DR.7 boxes validate table placements (drawing_callout_check)",
-			"cabinet_or_service": "not applicable", "virtual_or_unused": "not applicable"},
+		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID,
+		"coordinate_convention": {
+			"space": "playfield", "source_bounds": seed["bounds"],
+			"x": "x/952; 0=left, 1=right", "y": "y/2115; 0=rear/backglass, 1=apron/player",
+		},
+		"source_hashes": {
+			"table_sha256": seed["table_sha256"], "embedded_script_sha256": SCRIPT_SHA256, "manual_sha256": MANUAL_SHA256, "extraction_manifest_sha256": seed["table_manifest_sha256"],
+			"spatial_seed_sha256": sha256_file(spatial.SEED_PATH), "callout_seed_sha256": sha256_file(CALLOUT_PATH),
+		},
+		"placed_device_count": len(placed), "placement_count": sum(len(device["spatial"]["placements"]) for device in placed),
+		"not_applicable_device_count": len(devices) - len(placed),
 		"drawing_callout_check": callout_check(definition),
-		"reason": "The retained table is a defective reconstruction (reversed pop-bumper bindings, swapped BRIAN/CHRIS LEDs, no objects for the trough sensors 18-22 or the back-panel flashers Q25-Q28, no GI) and the DR.9 coil/flash page could not be fitted; the Evil Monkey latch gate is also unresolved. A second, correct table or measured placements are needed before author readiness.",
+		"register": register.report(measured),
+		"projections": {
+			"trough up-kicker (coil 1, switches 21 and 22)": "The centre of the ball that rests against the upper end of the trough's slot. Both opto beams cross it, one above the other, and the up-kicker lifts it.",
+			"auto launch (coil 2)": "Shooter-lane switch 23, where the ball the autoplunger strikes rests.",
+			"up/down post (coils 4 and 12, switches 1 and 2, lamp 69)": "The post between the flippers; its two coils and two switches hang below it.",
+			"drop targets (3, 6), scoop and eject (5, 13), slingshots (7, 8), bumpers (9-11), flippers (14-18), latch gate (19), Stewie (20), mini shooter (21), Meg (22)": "The part the coil moves or clears, not the coil body.",
+			"flipper end-of-stroke switches (81, 83)": "The flipper's shaft; the contacts sit on the flipper assembly below the board.",
+			"mini playfield optos (52-54)": "The middle between the two boards of the pair.",
+			"beer can flasher (28)": "The insert at the middle of the beer-can feature, where the coil location drawing ends the callout.",
+		},
+		"disclosures": [
+			"The drop targets stand F, A, R, T from the front to the rear, 44 to 47. The boxes 44-47 of the switch location drawing (DR. 5) run the other way, and the retained table follows them. A photograph of the machine shows the letters on the targets, and the ROM lights the insert of the same letter for each switch, so the drawing's numbering is wrong and its four boxes are no checks.",
+			"The bare boards' photographs do not show the apron end enclosed by controls. The trough's slot, the hole of the post between the flippers and the front holes lie beyond the controls of both; both photographs pass the hold-out for that distance and agree within 0.012.",
+			"The up-kicker's box lies 0.010 beyond the controls of the drawing of the underside, which passes the hold-out for that distance.",
+			"The back panel stands upright at the rear edge, so its ten lamps and three domes differ in height rather than in y.",
+			"Lamps 5 and 6 of the back panel are hidden behind a dome on the assembly drawing. Their x is interpolated between lamps 4 and 7, and the photograph of the panel, which shows all ten, puts them within 0.006 of the panel's width.",
+			"The drawings are pages of one manual and count as one drawing, so none of them checks another.",
+			"The spot light at the rear of the mini playfield is placed by three photographs alone, whose sight lines meet within 2.3 pixels; the retained table's light stands 0.03 away.",
+			"On one picture of post 2987341 the reader marked the lamp beside the drop targets as doubtful, and the picture's read of the Meg spot light differs from four others by 23 pixels. Neither read is used.",
+			"The Lois spot light is not on the general illumination page. The assembly page counts it and draws it, and photographs show it.",
+			"The two coin-door G.I. bulbs are counted, not placed.",
+		],
+		"unresolved_geometry": [
+			{"id": f"placement.gi-{number}.emitter", "reason": f"{measured['positions'][name]['text']}; the sight lines of {measured['figures']['panel_sight'][name]['photos']} photographs meet {measured['figures']['panel_sight'][name]['offset']:.3f} away, outside the limit, so it stays observed"}
+			for number, name in register.GI.items() if measured["positions"][name].get("status") == "observed"
+		],
+		"promotion_decision": (
+			"partial: the ten general illumination lamps on top of the back panel are only observed. The assembly drawing (PDF 70) places them, and a photograph shows them in the same order and spacing along the panel. "
+			"How far the panel stands from the rear edge, and where its sides are on the playfield, rests on that drawing alone. Photographs of two machines show every lamp, but their cameras are fitted to inserts far in front of the panel and below it, and miss the drawn places by up to 0.087. "
+			"Resolution path: a photograph straight down on the rear of an opened machine that shows the lamps beside the playfield's rear corners, or one from above of a playfield lifted out with its back panel. An owner of the machine can take either. "
+			"Every other used or optional device has a placement that a bare board, a factory drawing or a photograph confirms, or a disclosed projection onto a confirmed part, or a controlled not-applicable record."
+		),
 	}
 
 
 def verify_external() -> None:
 	manuals, reviews = os.environ.get("PINMAME_MANUALS_ROOT"), os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+	register.verify_external(ROOT)
 	drawing_callouts.verify_retained(json.loads(CALLOUT_PATH.read_text(encoding="utf-8")), ROOT, Path(manuals) if manuals else None, Path(reviews) if reviews else None)
 
 
@@ -313,11 +362,12 @@ def main() -> None:
 	group.add_argument("--write", action="store_true")
 	args = parser.parse_args()
 	verify_external()
-	definition = build()
+	measured = register.measure()
+	definition = build(measured)
 	artifacts = {
 		DEFINITION_PATH: canonical_bytes(definition),
 		KNOWLEDGE_PATH: knowledge_text(definition).encode("utf-8"),
-		AUDIT_PATH: canonical_bytes(audit(definition)),
+		AUDIT_PATH: canonical_bytes(audit(definition, measured)),
 	}
 	if args.write:
 		for path, wanted in artifacts.items():

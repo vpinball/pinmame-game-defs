@@ -1,0 +1,417 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 18 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 19 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 20 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 21 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 55,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 55 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 83,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 83 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 81,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 81 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 35 closed"
+    },
+    {
+      "type": "wait",
+      "seconds": 30,
+      "label": "boot stabilization"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 500,
+      "settle_s": 4,
+      "label": "Start button (switch 35 closed)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "ball in shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 300,
+      "settle_s": 3,
+      "label": "control: a stand-up target (switch 8) hit while 35 is closed"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 300,
+      "settle_s": 3,
+      "label": "Chris target hit while 35 is closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "F-A-R-T target F (switch 44) down, round 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "F-A-R-T target A (switch 45) down, round 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "F-A-R-T target R (switch 46) down, round 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "F-A-R-T target T (switch 47) down, round 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "F-A-R-T target F (switch 44) up again, round 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "F-A-R-T target A (switch 45) up again, round 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "F-A-R-T target R (switch 46) up again, round 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "F-A-R-T target T (switch 47) up again, round 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "bank reset, round 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "F-A-R-T target F (switch 44) down, round 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "F-A-R-T target A (switch 45) down, round 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "F-A-R-T target R (switch 46) down, round 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "F-A-R-T target T (switch 47) down, round 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 44,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "F-A-R-T target F (switch 44) up again, round 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 45,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "F-A-R-T target A (switch 45) up again, round 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 46,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "F-A-R-T target R (switch 46) up again, round 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 47,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "F-A-R-T target T (switch 47) up again, round 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 2,
+      "label": "bank reset, round 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 6,
+      "label": "35 opens, strike 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 300,
+      "settle_s": 3,
+      "label": "control target 8 hit after strike 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 300,
+      "settle_s": 5,
+      "label": "Chris target hit after strike 1, 35 still open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 5,
+      "label": "35 closes, 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 6,
+      "label": "35 opens, strike 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 300,
+      "settle_s": 3,
+      "label": "control target 8 hit after strike 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 300,
+      "settle_s": 5,
+      "label": "Chris target hit after strike 2, 35 still open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 5,
+      "label": "35 closes, 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 6,
+      "label": "35 opens, strike 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 300,
+      "settle_s": 3,
+      "label": "control target 8 hit after strike 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 300,
+      "settle_s": 5,
+      "label": "Chris target hit after strike 3, 35 still open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 5,
+      "label": "35 closes, 3"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 6,
+      "label": "35 opens, strike 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 300,
+      "settle_s": 3,
+      "label": "control target 8 hit after strike 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 300,
+      "settle_s": 5,
+      "label": "Chris target hit after strike 4, 35 still open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 5,
+      "label": "35 closes, 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 6,
+      "label": "35 opens, strike 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 300,
+      "settle_s": 3,
+      "label": "control target 8 hit after strike 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 300,
+      "settle_s": 5,
+      "label": "Chris target hit after strike 5, 35 still open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 5,
+      "label": "35 closes, 5"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "end"
+    }
+  ],
+  "watch_switches": [
+    3,
+    8,
+    35
+  ],
+  "notes": "Evil Monkey latch gate and F-A-R-T bank. The trough, mini-trough and both flipper end-of-stroke switches start closed, as does the latch gate's roller switch 35. After six coins, Start and one ball in and out of the shooter lane, each F-A-R-T target is put down in turn, twice, to show which lamp answers it. Then switch 35 opens and closes five times, as the flap does when a ball strikes it up and the trip coil lets it fall; while it is open, a control target (switch 8) and the Chris target (switch 3) are hit."
+}

@@ -3,23 +3,27 @@
 The load-bearing assertions are the ones that survive every schema check but would not survive a
 wrong derivation: the public-address contract the ROM's own service tests prove, the matrix
 polarity rule, the manual-derived mini-playfield LED mapping, the firmware-version differences, and
-the Evil Monkey probes that keep the latch gate's behavior open.
+the measured places and the probes that settle the Evil Monkey latch gate.
 """
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
+import curate_family_guy as curator  # noqa: E402
 import drawing_callouts  # noqa: E402
+import family_guy_register as register  # noqa: E402
 
 DEFINITION_PATH = ROOT / "machines" / "partial" / "stern" / "family-guy-2007.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "stern" / "family-guy-2007.md"
@@ -32,6 +36,9 @@ AUDIT = ROOT / "reports" / "spatial" / "stern" / "family-guy-2007.json"
 CALLOUT_SOURCE = "review.family-guy-drawing-callouts-2026-10-02"
 PINNED_LIBRARY_SHA256 = "deb2c99f44af3ae669a716943e737aca4b6b5126d5a786544206d0e7bd77e83c"
 FIRMWARE_WITH_AUX_COILS = {"fg_300ai", "fg_400a", "fg_800al", "fg_1100al"}
+PANEL_LAMPS = {f"placement.gi-{number}.emitter" for number in range(28, 38)}
+LATCH_LIBRARY_SHA256 = "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+LATCH_SUMMARY = "family-guy-fg_1200ag-latch-gate-probe.json"
 SWEEP_DRIVERS = ["fg_1200ag", "fg_300ai", "fg_400a", "fg_800al", "fg_1100al"]
 
 USED_MATRIX_SWITCHES = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 35, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 57, 64}
@@ -87,14 +94,15 @@ class FamilyGuyDefinitionTests(unittest.TestCase):
 		machine = self.definition["machine"]
 		self.assertEqual((MACHINE_ID, 5219, 2007, "G5LW9-MQ6N5"), (machine["id"], machine["ipdb_id"], machine["year"], machine["opdb_id"]))
 		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["mechanism_behavior", "spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertEqual({"spatial_placement"}, {name for name, status in self.definition["coverage"]["dimensions"].items() if status != "validated"})
 		self.assertEqual({"platform": "pinmame.sam", "inversion_applied_by_emulator": True}, self.definition["controller"])
 		self.assertEqual([], self.definition["conflicts"])
 		self.assertFalse((ROOT / "machines" / "stubs" / "fg_1200ag.json").exists())
-		import curate_family_guy
-
-		self.assertEqual(self.definition, json.loads(json.dumps(curate_family_guy.build())))
-		self.assertEqual(self.knowledge, curate_family_guy.knowledge_text(self.definition))
+		measured = register.measure()
+		self.assertEqual(self.definition, json.loads(json.dumps(curator.build(measured))))
+		self.assertEqual(self.knowledge, curator.knowledge_text(self.definition))
+		self.assertEqual(load_json(AUDIT), json.loads(json.dumps(curator.audit(self.definition, measured))))
 
 	def test_driver_family_is_exhaustive_and_firmware_only(self) -> None:
 		drivers = {driver["id"]: driver for driver in self.definition["drivers"]}
@@ -124,7 +132,7 @@ class FamilyGuyDefinitionTests(unittest.TestCase):
 		for number in OPTO_SWITCHES:
 			self.assertEqual("opto", self.inputs[number]["physical"]["switch_type"])
 		self.assertEqual({"ball.position"}, {role for number in (18, 19, 20, 21, 22) for role in self.inputs[number]["roles"]})
-		self.assertEqual({18, 19, 20, 21, 55}, {number for number in range(1, 65) if self.inputs[number].get("initial_active")})
+		self.assertEqual({18, 19, 20, 21, 35, 55}, {number for number in range(1, 65) if self.inputs[number].get("initial_active")})
 		self.assertEqual("Start button", self.inputs[16]["label"])
 		self.assertEqual("Tournament Start", self.inputs[15]["label"])
 
@@ -198,6 +206,7 @@ class FamilyGuyDefinitionTests(unittest.TestCase):
 			self.assertIn(fragment, peter_row)
 		gi = by_binding(self.definition, "outputs", "pinmame.output.gi")
 		self.assertEqual({0}, set(gi))
+		self.assertIn("circuit 4 (F4, VIOLET to WHT-VIO) feeds 8 #44 and 2 #555", gi[0]["physical"]["notes"])
 		for circuit in ("F1", "F2", "F3", "F4"):
 			self.assertIn(circuit, gi[0]["physical"]["notes"])
 
@@ -208,15 +217,17 @@ class FamilyGuyDefinitionTests(unittest.TestCase):
 		self.assertFalse(table["known_working"])
 		self.assertIn("Shrek (Stern 2008)", table["locator"])
 
-	def test_mechanisms_reference_declared_devices_and_keep_the_open_item(self) -> None:
+	def test_mechanisms_reference_declared_devices(self) -> None:
 		ids = {device["id"] for device in self.definition["inputs"] + self.definition["outputs"]}
 		for mechanism in self.definition["mechanisms"]:
+			self.assertEqual("validated", mechanism["provenance"]["status"], mechanism["id"])
 			self.assertLessEqual(set(mechanism["actuators"] + mechanism["sensors"]), ids, mechanism["id"])
 			for position in mechanism.get("positions", []):
 				self.assertLessEqual(set(position["sensors"]), ids, mechanism["id"])
 		monkey = next(mechanism for mechanism in self.definition["mechanisms"] if mechanism["id"] == "mechanism.evil-monkey-gate")
-		self.assertEqual("observed", monkey["provenance"]["status"])
-		self.assertIn("not documented or observed", monkey["behavior"])
+		self.assertIn("closed means the flap is down", monkey["behavior"])
+		self.assertEqual({"position.down": [35], "position.up": []}, {position["id"]: [self.inputs_by_id(sensor) for sensor in position["sensors"]] for position in monkey["positions"]})
+		self.assertIn("runtime.family-guy.fg-1200ag.latch-gate-probe", monkey["provenance"]["source_refs"])
 		self.assertEqual(16, len(self.definition["mechanisms"]))
 		fart = next(mechanism for mechanism in self.definition["mechanisms"] if mechanism["id"] == "mechanism.fart-drop-targets")
 		self.assertEqual({44, 45, 46, 47}, {self.inputs_by_id(sensor) for sensor in fart["sensors"]})
@@ -272,35 +283,31 @@ class FamilyGuyDefinitionTests(unittest.TestCase):
 			expected = seed[name][:2]
 			self.assertEqual(expected, [self.placement_of(self.inputs[switch])["x"], self.placement_of(self.inputs[switch])["y"]], switch)
 			self.assertEqual(expected, [self.placement_of(self.solenoids[coil])["x"], self.placement_of(self.solenoids[coil])["y"]], coil)
-			self.assertIn("table", (self.inputs[switch].get("physical") or {}).get("notes", "") + (self.solenoids[coil].get("physical") or {}).get("notes", ""))
+			self.assertIn("table", self.inputs[switch]["physical"]["notes"])
 		self.assertLess(self.placement_of(self.inputs[30])["y"], self.placement_of(self.inputs[32])["y"])
 		# The retained table lights the BRIAN and CHRIS letters under each other's names; the placements follow the printed letters.
 		for lamp in LED_LAMPS:
 			self.assertIn("lamp", self.lamps[lamp]["id"])
-			self.assertEqual("observed", self.lamps[lamp]["spatial"]["status"], lamp)
+			self.assertEqual("validated", self.lamps[lamp]["spatial"]["status"], lamp)
 			self.assertIn("LED", self.lamps[lamp]["physical"]["notes"], lamp)
-		# Placements that cannot be supplied stay absent rather than guessed.
-		for address in (18, 19, 20, 21, 22):
-			self.assertNotIn("placements", self.inputs[address].get("spatial") or {}, address)
-		for address in (25, 26, 27, 28):
-			self.assertNotIn("placements", self.solenoids[address].get("spatial") or {}, address)
+		letters = {name: sorted((self.placement_of(self.lamps[lamp])["y"], letter) for letter, lamp in lamps.items()) for name, lamps in LED_NAMES.items()}
+		self.assertEqual({"Brian": "BRIAN", "Chris": "CHRIS", "Lois": "LOIS", "Meg": "MEG"}, {name: "".join(letter for _, letter in rows) for name, rows in letters.items()})
 		ids = [pl["id"] for group in ("inputs", "outputs") for item in self.definition[group] for pl in (item.get("spatial") or {}).get("placements", [])]
 		self.assertEqual(len(ids), len(set(ids)))
 		for group in ("inputs", "outputs"):
 			for item in self.definition[group]:
 				for pl in (item.get("spatial") or {}).get("placements", []):
 					self.assertTrue(0 <= pl["x"] <= 1 and 0 <= pl["y"] <= 1, pl["id"])
-		self.assertIn("spatial_placement", self.definition["coverage"]["missing"])
 
 	def test_spatial_seed_and_audit_are_pinned(self) -> None:
 		seed = load_json(SPATIAL_SEED)
 		audit = load_json(AUDIT)
 		self.assertEqual("pinmame-spatial-blockers", audit["format"])
 		self.assertEqual(MACHINE_ID, audit["machine_id"])
-		self.assertEqual(hashlib.sha256(SPATIAL_SEED.read_bytes()).hexdigest(), audit["source_seed_sha256"])
-		self.assertEqual(seed["table_sha256"], audit["table_sha256"])
+		self.assertEqual(hashlib.sha256(SPATIAL_SEED.read_bytes()).hexdigest(), audit["source_hashes"]["spatial_seed_sha256"])
+		self.assertEqual(seed["table_sha256"], audit["source_hashes"]["table_sha256"])
 		self.assertEqual("159558a39efd5a784bf0e587e9f07563e4fcd92765eeda02c9abc8bad015e2ff", seed["table_sha256"])
-		self.assertEqual(sum(1 for group in ("inputs", "outputs", "displays") for item in self.definition[group] for _ in (item.get("spatial") or {}).get("placements", [])), audit["located_observations"])
+		self.assertEqual(sum(1 for group in ("inputs", "outputs", "displays") for item in self.definition[group] for _ in (item.get("spatial") or {}).get("placements", [])), audit["placement_count"])
 
 	def test_drawing_callout_check_decides_every_placement_status(self) -> None:
 		seed = load_json(CALLOUTS)
@@ -312,19 +319,22 @@ class FamilyGuyDefinitionTests(unittest.TestCase):
 				decision = decisions["placements"].get(placement["id"])
 				status = placement["provenance"]["status"]
 				if decision is None:
-					self.assertEqual("observed", status, placement["id"])
+					self.assertEqual("observed" if placement["id"] in PANEL_LAMPS else "validated", status, placement["id"])
+					if (device["binding"]["group"], device["binding"]["device"]) not in {("pinmame.output.solenoid", address) for address in register.SHARED}:
+						self.assertIn(register.REGISTER_SOURCE, placement["provenance"]["source_refs"], placement["id"])
 					continue
 				checked += 1
-				self.assertEqual("validated" if decision["agrees"] else "observed", status, placement["id"])
+				self.assertEqual("validated", status, placement["id"])
 				self.assertEqual(decision["agrees"], CALLOUT_SOURCE in placement["provenance"]["source_refs"], placement["id"])
 				notes = (device.get("physical") or {}).get("notes") or ""
 				self.assertEqual(not decision["agrees"], f"draws callout {decision['label']}" in notes, placement["id"])
 		self.assertEqual(len(seed["checks"]), checked)
 		self.assertEqual(drawing_callouts.summary(seed, decisions, "tools/seeds/stern/family-guy-2007-callouts.json", hashlib.sha256(CALLOUTS.read_bytes()).hexdigest()),
 		                 load_json(AUDIT)["drawing_callout_check"])
-		# Mini-playfield inset devices and the unfitted coil page are never checked against a drawing.
-		for pid in [f"placement.switch-{n}.sensor" for n in range(50, 56)] + ["placement.lamp-68.emitter"]:
-			self.assertNotIn(pid, seed["checks"], pid)
+		# The inset's devices, the slingshots' two switches and the drop targets the page numbers backwards are no callout checks.
+		excluded = [f"placement.switch-{n}.sensor" for n in (26, 27, *range(44, 48), *range(50, 56))] + ["placement.lamp-68.emitter"]
+		self.assertEqual(sorted(excluded), sorted(seed["excluded_checks"]))
+		self.assertFalse(set(excluded) & set(seed["checks"]))
 		self.assertEqual({"pdf-7", "pdf-9"}, set(seed["pages"]))
 		for page in seed["pages"].values():
 			self.assertGreaterEqual(len(page["controls"]), 5)
@@ -365,7 +375,7 @@ class FamilyGuyRuntimeEvidenceTests(unittest.TestCase):
 		self.assertIn(f"{path.parent.name}/manifest.json SHA-256 {digest}", evidence["source"]["attribution"], label)
 		run = json.loads(path.read_text(encoding="utf-8"))
 		self.assertIsNone(run["failure"])
-		self.assertEqual(PINNED_LIBRARY_SHA256, run["library_sha256"])
+		self.assertIn(run["library_sha256"], {PINNED_LIBRARY_SHA256, LATCH_LIBRARY_SHA256})
 		self.assertEqual(evidence["runtime"]["emulator"]["sha256"], run["library_sha256"])
 		self.assertEqual(evidence["runtime"]["game"], run["game"])
 		if run.get("scenario"):
@@ -383,7 +393,8 @@ class FamilyGuyRuntimeEvidenceTests(unittest.TestCase):
 			evidence = load_json(ROOT / source["uri"][len("internal:"):])
 			self.assertEqual(source["sha256"], evidence["runtime"]["raw_runs"][0]["sha256"])
 			self.assertEqual([MACHINE_ID], evidence["machine_ids"])
-			self.assertEqual(PINNED_LIBRARY_SHA256, evidence["runtime"]["emulator"]["sha256"])
+			self.assertEqual(LATCH_LIBRARY_SHA256 if source["uri"].endswith(LATCH_SUMMARY) else PINNED_LIBRARY_SHA256, evidence["runtime"]["emulator"]["sha256"])
+			self.assertEqual(source["revision"], evidence["runtime"]["emulator"]["built_from_revision"])
 			self.retained(evidence, source["id"])
 
 	def test_switch_sweeps_name_every_matrix_switch_only_while_held(self) -> None:
@@ -511,7 +522,7 @@ class FamilyGuyRuntimeEvidenceTests(unittest.TestCase):
 		if run is not None:
 			self.assertEqual({18, 19, 20, 21, 55, 83, 81}, {item["switch"] for item in run["initial_switches"]})
 
-	def test_evil_monkey_probes_keep_the_latch_gate_open(self) -> None:
+	def test_evil_monkey_probes_fire_the_trip_coil_only_while_35_is_open(self) -> None:
 		closed = self.summary("family-guy-fg_1200ag-evil-monkey-probe-closed.json")["runtime"]["observations"]["named_action_observations"]
 		opened = self.summary("family-guy-fg_1200ag-evil-monkey-probe-open.json")["runtime"]["observations"]["named_action_observations"]
 		self.assertEqual([], [item["label"] for item in closed if 19 in item["transitioned_solenoid_addresses"]])
@@ -523,6 +534,106 @@ class FamilyGuyRuntimeEvidenceTests(unittest.TestCase):
 			evidence = self.summary(f"family-guy-fg_1200ag-evil-monkey-probe-{name}.json")
 			self.retained(evidence, name)
 
+	def test_the_latch_gate_probe_ties_the_chris_target_to_the_trip_coil(self) -> None:
+		evidence = self.summary(LATCH_SUMMARY)
+		steps = {item["label"].split(":")[0] if not item["label"].startswith("control:") else "control": item for item in evidence["runtime"]["observations"]["named_action_observations"]}
+		fires = {label for label, item in steps.items() if 19 in item["transitioned_solenoid_addresses"]}
+		self.assertEqual({f"Chris target hit after strike {n}, 35 still open" for n in range(1, 6)} | {f"35 opens, strike {n}" for n in (4, 5)} | {f"control target 8 hit after strike {n}" for n in (4, 5)}, fires)
+		self.assertEqual([27], steps["Chris target hit while 35 is closed"]["transitioned_solenoid_addresses"])
+		# Each target answers with the insert of its own letter; the fourth clears them and resets the bank.
+		for letter, switch, lamp in (("F", 44, 38), ("A", 45, 37), ("R", 46, 36)):
+			self.assertIn(f"public lamp {lamp} ended at 1", steps[f"F-A-R-T target {letter} (switch {switch}) down, round 1"]["label"])
+		self.assertIn(3, steps["F-A-R-T target T (switch 47) down, round 1"]["transitioned_solenoid_addresses"])
+		run = self.retained(evidence, "latch")
+		if run is not None:
+			lamps = {(step["switch"], item["number"]): item["states"] for step in run["steps"] if step["label"].endswith("down, round 1") for item in step["transitions"]["lamps"] if item["number"] in (35, 36, 37, 38)}
+			self.assertEqual([1], lamps[44, 38])
+			self.assertEqual([1, 0], lamps[47, 35])
+
+
+class FamilyGuyRegisterTests(unittest.TestCase):
+	@classmethod
+	def setUpClass(cls) -> None:
+		cls.definition = load_json(DEFINITION_PATH)
+		cls.seed = load_json(ROOT / register.REGISTER_SEED)
+		cls.places = {(device["binding"]["group"], device["binding"]["device"]): [(p["x"], p["y"]) for p in (device.get("spatial") or {}).get("placements", [])] for device in cls.definition["inputs"] + cls.definition["outputs"]}
+
+	def at(self, kind: str, address: int) -> tuple[float, float]:
+		return self.places[register.GROUPS[kind], address][0]
+
+	def test_the_register_places_each_device_where_its_checks_put_it(self) -> None:
+		trough = [self.at("switch", number) for number in (18, 19, 20, 21)]
+		self.assertEqual([(0.7, 0.899), (0.739, 0.889), (0.778, 0.879), (0.852, 0.858)], trough)
+		self.assertEqual(trough[-1], self.at("switch", 22))
+		self.assertEqual(trough[-1], self.at("solenoid", 1))
+		self.assertEqual([(0.305, 0.741), (0.27, 0.699)], self.places["pinmame.input.switch", 26])
+		self.assertEqual([(0.704, 0.74), (0.738, 0.698)], self.places["pinmame.input.switch", 27])
+		self.assertEqual([(0.694, 0.08), (0.921, 0.081), (0.775, 0.061)], [self.at("switch", number) for number in (53, 52, 54)])
+		self.assertEqual([(0.098, 0.006), (0.189, 0.007), (0.278, 0.008)], [self.at("solenoid", number) for number in (25, 26, 27)])
+		self.assertEqual(self.at("switch", 23), self.at("solenoid", 2))
+		self.assertEqual({self.at("switch", 1)}, {self.at("solenoid", 4), self.at("solenoid", 12), self.at("switch", 2)})
+
+	def test_each_drop_target_stands_beside_the_insert_of_its_letter(self) -> None:
+		depths = []
+		for switch, lamp in ((44, 38), (45, 37), (46, 36), (47, 35)):
+			target = self.at("switch", switch)
+			nearest = min((35, 36, 37, 38), key=lambda number: abs(self.at("lamp", number)[1] - target[1]))
+			self.assertEqual(lamp, nearest, switch)
+			depths.append(target[1])
+		self.assertEqual(sorted(depths, reverse=True), depths)
+
+	def test_general_illumination_has_a_place_for_every_bulb_on_the_playfield(self) -> None:
+		places = self.places["pinmame.output.gi", 0]
+		self.assertEqual(13 + 8 + 6 + 10, len(places))
+		self.assertEqual(len(places), len(set(places)))
+		panel = places[27:]
+		self.assertEqual(sorted(panel), panel)
+		self.assertLess(max(y for _, y in panel), 0.02)
+
+	def test_only_the_lamps_on_the_back_panel_stay_observed(self) -> None:
+		placements = {item["id"]: item["provenance"]["status"] for device in self.definition["inputs"] + self.definition["outputs"] for item in (device.get("spatial") or {}).get("placements", [])}
+		self.assertEqual(PANEL_LAMPS, {name for name, status in placements.items() if status != "validated"})
+		audit = load_json(AUDIT)
+		self.assertEqual(PANEL_LAMPS, {item["id"] for item in audit["unresolved_geometry"]})
+		sight = audit["register"]["panel_sight"]
+		self.assertEqual(10, len(sight))
+		# Two machines show every lamp, and no lamp's sight lines meet within the limit of its drawn place.
+		self.assertTrue(all(item["photos"] >= 2 and item["offset"] > audit["register"]["limit"] for item in sight.values()))
+
+	def test_a_moved_read_stops_the_build(self) -> None:
+		def pixel(page: str, read: str, dx: float, dy: float):
+			def change(seed: dict) -> None:
+				point = seed["pages"][page]["reads"][read]["pixel"]
+				point[0] += dx
+				point[1] += dy
+			return change
+
+		def swap_targets(seed: dict) -> None:
+			seed["drop_targets"]["targets"].reverse()
+
+		def swap_trough(seed: dict) -> None:
+			seed["trough"]["reads"].reverse()
+
+		def same_art(seed: dict) -> None:
+			seed["positions"]["mini-exit"]["checks"] = [{"page": "mini-print", "read": "exit hole"}]
+
+		changes = {
+			"a G.I. hole": pixel("bare-1", "hole-113", 40, 0), "a trough switch": pixel("wiring", "trough switch 2", 0, 120), "the up-kicker": pixel("wiring", "end box centre", 60, 0),
+			"the clam hole": pixel("bare-2", "rear pocket", 30, 0), "the Lois spot": pixel("assembly", "reflector mid right neck", 30, 0), "a back-panel dome": pixel("assembly", "back dome 1", 40, 0),
+			"the targets' order": swap_targets, "the trough's order": swap_trough, "a check on the same art": same_art,
+		}
+		load = register.load_json
+		for name, change in changes.items():
+			with self.subTest(change=name):
+				seed = copy.deepcopy(self.seed)
+				change(seed)
+				with mock.patch.object(register, "load_json", side_effect=lambda path: seed if Path(path).name == "family-guy-2007-register.json" else load(path)):
+					with self.assertRaises(ValueError):
+						register.measure()
+
+	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review artifacts not configured")
+	def test_the_retained_pictures_match_the_register(self) -> None:
+		register.verify_external()
 
 
 if __name__ == "__main__":

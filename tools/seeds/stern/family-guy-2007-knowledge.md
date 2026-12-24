@@ -1,6 +1,6 @@
 # Family Guy (Stern, 2007)
 
-Coverage: **partial - the complete public I/O inventory, factory wiring and parts and firmware family are recorded from the Stern service manual, the ROM's own service tests and pinned PinMAME; the Evil Monkey latch gate's behavior and the spatial placements the retained table cannot supply are still open.**
+Coverage: **partial - the public I/O inventory, factory wiring, parts and firmware family come from the Stern service manual, the ROM's own service tests and pinned PinMAME; every device has a place that a bare board, a factory drawing or a photograph confirms, except the ten general illumination lamps on top of the back panel, whose places rest on one drawing. A photograph straight down on the rear of an opened machine would settle them.**
 
 ## Identity and evidence precedence
 
@@ -27,9 +27,9 @@ Four balls are required; they rest on trough switches 18-21 (21 is a dual-OPTO "
 The mechanisms and their addresses are enumerated in the definition. Their behavior as the factory documents it:
 
 - **Ball saver (Death) post.** An up/down post between the lower flippers (assembly 500-7022-00) that keeps the ball from draining when energized. Q12 raises it, Q4 (the 32-1800 mini-coil of the latch assembly) lowers it, and blade switches 1 and 2 report up and down. The Death 1-bank drop target (OPTO switch 9, reset by Q6) raises the post per the instruction card. Lamp 69 is the post, lamp 18 "Raise Death".
-- **Drop targets.** F-A-R-T 4-bank (OPTO switches 44-47, reset by Q3) and the Death 1-bank (switch 9, reset by Q6). A target holds its OPTO beam interrupted while down.
+- **Drop targets.** F-A-R-T 4-bank (OPTO switches 44-47, reset by Q3) and the Death 1-bank (switch 9, reset by Q6). A target holds its OPTO beam interrupted while down. The bank reads F, A, R, T from the front of the machine to the rear, switches 44, 45, 46 and 47 with inserts 38, 37, 36 and 35; the switch location drawing prints its four boxes in the reverse order.
 - **Ejects.** TV scoop (switch 13, Q13) and Clam eject (switch 64, Q5), both vertical up-kickers that kick the held ball out; the diodes of switches 13 and 64 are on playfield terminal strips (DOTS).
-- **Evil Monkey latch gate.** The left ramp's latch gate has a trip coil (Q19, 32-1250) and a roller microswitch (35); switch 33 is the ramp exit's roll-under gate switch. The instruction card says the Chris target (switch 3) lowers the Evil Monkey target and that collecting five Evil Monkey awards starts Crazy Chris. In the harness the ROM fires Q19 repeatedly from game start while public 35 reads open and stops once it reads closed (it never fires Q19 when 35 starts closed), so closed is the state the ROM drives it toward; a Chris-target hit on the first ball fired the back-panel flasher Q27 and not Q19, and opening switch 35 afterwards did not make the ROM fire Q19 again within four seconds. The physical action of Q19 on the target and the release path the instruction card describes are not documented or observed.
+- **Evil Monkey latch gate.** A flap with the Evil Monkey picture hangs across the left ramp and blocks it. A ball that strikes it swings it up, a bracket in the housing latches it there, and the ramp is open. Trip coil Q19 pulls the bracket and lets the flap fall. Switch 35 is closed while the flap is down and open while it is up; switch 33 is the switch of the wire gate at the ramp's exit. At game start the ROM pulses Q19 until 35 reads closed. During play the Chris target (switch 3) brings the flap down again: in the retained run, after each of the first three times 35 opened, a hit on another target did nothing and a hit on Chris pulsed Q19. After the fourth and fifth time the ROM pulsed Q19 at once. With 35 closed a Chris hit only flashes the back panel (Q27). Five Evil Monkey awards start Crazy Chris (instruction card). Start a recreation with the flap down and 35 closed.
 - **Figures.** Stewie turns on a stepper motor (Q20, controller PCB 511-5045-00, no position switch; homed against a raised stop by the ROM's Stewie Motor Test) to face his mini-pinball machine; Meg bobs on a mini-coil (Q22); Brian's beer can is a spring-returned target (switch 49). Peter, Chris and Lois are fixed figures.
 - **Stewie mini-playfield.** Mini-shooter Q21 serves the ball from mini-trough 55; mini orbits 52 and 53 and mini ramp 54 are OPTO pairs, stand-ups 50 (Meg) and 51 (Peter) are mechanical switches (earlier machines had piezo sensors), and Q17/Q18 are the mini-flippers, operated with the lower flipper buttons. Per the instruction card, spelling P-I-N-B-A-L-L with the captive-ball (Newton) rollovers 6 and 7 and then shooting the TV scoop starts Stewie Pinball on this playfield.
 - **Flippers.** Lower flippers Q15/Q16 with EOS D-10/D-12 and buttons D-9/D-11; upper-left flipper Q14 on D-13 (a full press of the double-stacked left button). No upper-right flipper is fitted. The manual specifies a 40 ms kick at 50 VDC and then 1 ms pulses every 12 ms while the button is held.
@@ -39,7 +39,7 @@ The mechanisms and their addresses are enumerated in the definition. Their behav
 
 Lamp matrix 1-80 as the manual prints it (lamps 1 and 2 are the cabinet start and tournament-start buttons; 59, 60 and 71-80 are NOT USED; 61, 68 and 70 are above the playfield; 61 is a white LED module). Eight flashers are #89 bulbs on Q23 and Q25-Q32; Q25-Q27 are the back-panel flashers behind blue, red and clear covers.
 
-General illumination is one aggregate public GI 0 (the G.I. relay), over four fused 5.7 VAC circuits: circuit 1 unused, circuit 2 (left-side spot lights), circuit 3 (back panel and coin door) and circuit 4 (right-side spot lights); bulb counts are production-dependent.
+General illumination is one public output, GI 0 (the G.I. relay), over four fused 5.7 VAC circuits. Circuit 1 is unused. Circuit 2 feeds 13 sockets on the left side and the spot lights at Meg, Peter and Brian; circuit 3 feeds ten yellow bulbs in a row on the back panel and two on the coin door; circuit 4 feeds eight sockets on the right side and the two spot lights of the mini playfield. The manual prints ten #555 bulbs for circuit 4, but its own callout and its total say two. A sixth spot light stands beside the Lois figure: the assembly page counts and draws it and photographs show it, but no page names its circuit. The manual says that bulb quantities may change during production.
 
 The mini-playfield LED board 520-5264-00 is separate from the lamp matrix: 22 LEDs spell BRIAN, CHRIS, LOIS, MEG and PETER. PinMAME publishes them as lamp outputs 81-128, six groups of eight of which 22 are fitted. The mapping below was read from the board schematic and agrees with the 22 addresses every swept firmware drives (V3.00, V4.00, V8.00, V11.0 and V12.0 publish exactly this set and nothing else above lamp 80):
 
@@ -53,7 +53,14 @@ The mini-playfield LED board 520-5264-00 is separate from the lamp matrix: 22 LE
 
 ## Spatial placement
 
-Placements are the stored centres of the retained table's objects, normalized by the table's 952×2115 bounds. Where the table's script binds an object to a device in the wrong place, the device takes the object the manual's location drawings put it at (the pop bumpers: switch 30 and coil Q11 are the rear bumper, 31 and Q10 the right one, 32 and Q9 the front one that carries the white lamp-61 LED module). {CALLOUT_CHECK} Mini-playfield switches 50-55 and lamp 68 are drawn on the DR.5 and DR.7 insets, which the page fits do not cover, so they keep their table status. The coil and flasher page (DR.9, PDF page 11) was transcribed too, but its only top-down view is an inset cut off at the page edge that shows the three bumpers and nothing else a fit could use, so no coil or flasher placement is checked against a drawing. Missing: the trough sensors 18-22 and the back-panel flashers Q25-Q28 (no table objects), GI and the coil bodies (anchors are the mechanisms the coils drive).
+The switches and lamps of the main playfield sit at the retained table's objects, normalized by its 952 by 2115 bounds. Where the table's script binds an object to the wrong device, the device takes the object the manual's drawings put it at (the pop bumpers: switch 30 and coil Q11 are the rear bumper, 31 and Q10 the right one, 32 and Q9 the front one that carries the white lamp-61 LED module). {CALLOUT_CHECK}
+
+Everything else is measured (`tools/family_guy_register.py`): on the drilled holes of the table's picture of the playfield, photographs of two bare playfields, the drawings on PDF pages 7, 11, 70 and 126, the picture of the bare mini playfield, and photographs of whole machines. Each position is found again on a page of other art. A few things to know when using them:
+
+- The mini playfield stands over the right rear of the main playfield, and its devices are given in the main playfield's coordinates. The places of optos 52-54 are the middles between the two boards of each pair.
+- The trough lies under the apron and rises to the right. Switches 18, 19 and 20 are microswitches along it, 21 and 22 the two beams at the up-kicker.
+- Each slingshot has two leaf switches in parallel, so 26 and 27 have two places each.
+- The end-of-stroke contacts take their flipper's shaft as place, and coils the part they move.
 
 ## Retained table defects (not machine facts)
 
@@ -63,14 +70,10 @@ The retained VPX table (`Family Guy (Stern 2007).vpx`) is a reconstruction. Its 
 
 Firmware versions V3.00, V4.00, V8.00 and V11.0 were run against the same switch, coil and lamp sweeps as V12.0; every name and public address matches, except for the two optional auxiliary ticket coils that all four list and V12.0 drops (see above). `fg_200a` has no retained ROM and `fg_1200af`'s retained zip holds a different dump from the pinned CRC, so neither was run. The 2008-and-later production run replaced the mini-playfield stand-up piezo sensor PCB on switches 50 and 51 with mechanical switches (manual note, PDF page 115); the public addresses are the same.
 
-## What remains
-
-- Spatial placement (`spatial_placement`) is incomplete: see the section below. No GI string, the trough sensors 18-22 or the back-panel flashers Q25-Q28 have a placement.
-- The Evil Monkey latch gate: what Q19 does to the target physically and which game event releases it. A harness run that reaches the Evil Monkey award on a modelled ball, or a photograph or teardown of the assembly, would settle it (`mechanism_behavior`).
-
 ## Sources
 
 - Service manual `FG_FIND_IT_IN_FRONT.pdf`, SHA-256 `2bbcfa34ad70ab90c0fadabaf825850cecae58c8028af9aaabf8be1ad01979cd`; transcribed excerpts under `evidence/excerpts/stern.family-guy.2007/`.
 - Service Bulletin 170, SHA-256 `b26b97f9117513b44b78dbfc1c6e32aa7cb762313a7e6b836a512fbbf629ece0`.
 - Retained table `Family Guy (Stern 2007).vpx`, SHA-256 `159558a39efd5a784bf0e587e9f07563e4fcd92765eeda02c9abc8bad015e2ff`, embedded script SHA-256 `c7b201acb74a329913b159db88315c422b8dcead0ba4bb30b61785ed1785f8db`.
 - Runtime summaries `evidence/runtime/sam/family-guy-*.json`, each tied to its sealed raw run and the pinned native library.
+- Register and camera seeds `tools/seeds/stern/family-guy-2007-{register,cameras,mini-cameras}.json`; the pictures and raw reads are retained under `review-artifacts/stern/family-guy-2007/placement-2026-12-24/` with a pinned manifest.

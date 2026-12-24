@@ -27,6 +27,7 @@ RT_LAMP = "runtime.family-guy.fg-1200ag.lamp-test-sweep"
 RT_BOOT = "runtime.family-guy.fg-1200ag.boot-start"
 RT_EM_CLOSED = "runtime.family-guy.fg-1200ag.evil-monkey-probe-closed"
 RT_EM_OPEN = "runtime.family-guy.fg-1200ag.evil-monkey-probe-open"
+RT_LATCH = "runtime.family-guy.fg-1200ag.latch-gate-probe"
 TICKET_SOURCES = (MANUAL,) + tuple(f"runtime.family-guy.{driver}.coil-test-sweep" for driver in ("fg_300ai", "fg_400a", "fg_800al", "fg_1100al"))
 
 
@@ -91,7 +92,7 @@ SWITCHES: dict[int, tuple[str, bool, tuple[str, ...], str, str, str, str, str]] 
 	31: ("Right pop bumper", True, (), "leaf", "180-5015-04", "Right pop bumper, below playfield", "RIGHT BUMPER", "Stack (blade) switch with spoon actuator in switch assembly 515-6459-09."),
 	32: ("Bottom pop bumper", True, (), "leaf", "180-5015-04", "Bottom pop bumper, below playfield", "BOTTOM BUMPER", "Stack (blade) switch with spoon actuator in switch assembly 515-6459-09."),
 	33: ("Left ramp made", True, (), "unknown", "180-5087-00", "Left ramp exit gate, above and below playfield", "LEFT RAMP MADE", "Roll-under wire-gate switch (180-5087-00). The retained script pulses it from the left gate's hit event."),
-	35: ("Evil Monkey", False, (), "microswitch", "180-5119-02", "Latch gate housing and trip coil assembly 500-6590-01-ND on the left ramp, above playfield", "EVIL MONKEY", "Roller-actuator Lite-Force microswitch in the latch-gate housing whose trip coil is Q19. In the retained harness probes the ROM fires Q19 repeatedly from game start while public 35 reads open and never fires it when 35 reads closed, so a closed switch 35 is the state Q19 is driving toward; what happens physically on the target when Q19 is energized is not documented. The retained script likewise asserts 35 from its Q19 callback and clears it on the ball's hit."),
+	35: ("Evil Monkey", False, (), "microswitch", "180-5119-02", "Latch gate housing and trip coil assembly 500-6590-01-ND on the left ramp, above playfield", "EVIL MONKEY", "Roller-actuator Lite-Force microswitch in the latch-gate housing whose trip coil is Q19. It reads closed while the Evil Monkey flap hangs down across the left ramp and open once a ball has knocked the flap up and the latch holds it: in the retained harness probes the ROM pulses Q19, the coil that lets the flap fall, only while public 35 reads open. The retained script agrees; it asserts 35 from its Q19 callback and clears it on the ball's hit."),
 	39: ("Right orbit spinner", True, (), "leaf", "180-5010-04", "Right orbit spinner assembly, above playfield", "RIGHT ORBIT SPINNER", "Switch with a 1-1/4 in. actuator blade."),
 	40: ("Death return (inner lane)", False, (), "leaf", "500-6227-02", "Left inner lane, below playfield", "DEATH RETURN", "Rollover switch, right-mount style."),
 	41: ("3-bank stand-up bottom", True, (), "leaf", "515-5162-08", "Below playfield", "3 BANK BOT", ""),
@@ -116,7 +117,7 @@ DOTS_SWITCHES = {13, 64}
 ROM_UNUSED_SWITCH_NAMES = "the ROM's switch test prints its generic name \"SWITCH #{n}\""
 # Matrix cells the manual prints as NOT USED (the ROM names each one generically).
 UNUSED_SWITCHES = [n for n in range(1, 65) if n not in SWITCHES]
-INITIAL_ACTIVE = {18, 19, 20, 21, 55}
+INITIAL_ACTIVE = {18, 19, 20, 21, 35, 55}
 
 
 def switch_id(number: int) -> str:
@@ -134,7 +135,7 @@ def matrix_switch(number: int) -> dict[str, Any]:
 	if spec and number not in {15, 16}:
 		sources.append(SCRIPT)
 	if number == 35:
-		sources.extend([RT_EM_CLOSED, RT_EM_OPEN])
+		sources.extend([RT_EM_CLOSED, RT_EM_OPEN, RT_LATCH])
 	physical: dict[str, Any] = {"switch_type": spec[3] if spec else "unknown"}
 	if spec:
 		physical["part_number"] = spec[4]
@@ -303,7 +304,7 @@ COILS: dict[int, tuple[str, str, str, str, str]] = {
 	16: ("Right flipper", "coil", "used", "23-1100 (090-5030-ND)", "Fused 3 A on the playfield (BLU-YEL feed)."),
 	17: ("Left mini-flipper", "coil", "used", "27-950 (090-5046-01-ND)", "Left flipper of the Stewie mini-playfield; operates with the lower flipper buttons."),
 	18: ("Right mini-flipper", "coil", "used", "27-950 (090-5046-01-ND)", "Right flipper of the Stewie mini-playfield."),
-	19: ("Evil Monkey gate trip coil", "coil", "used", "32-1250 (515-6916-01-ND)", "Trip coil of the latch gate housing 500-6590-01-ND on the left ramp (manual name \"EVIL MONKEY (LEFT RAMP GATE)\"). The retained probes show the ROM re-firing it from game start until switch 35 reads closed (about forty transitions in the first seconds of play) and not firing it at all when 35 starts closed."),
+	19: ("Evil Monkey gate trip coil", "coil", "used", "32-1250 (515-6916-01-ND)", "Trip coil of the latch gate housing 500-6590-01-ND on the left ramp (manual name \"EVIL MONKEY (LEFT RAMP GATE)\"). It pulls the latch that holds the Evil Monkey flap up, so the flap falls across the ramp and closes switch 35. The retained probes show the ROM pulsing it at game start until switch 35 reads closed and not at all when 35 starts closed; later the Chris target (switch 3) makes it pulse the coil when the flap is up."),
 	20: ("Stewie motor drive", "motor", "used", "Stepper motor 511-5043-00", "5 V stepper motor and controller PCB 511-5045-00 that turns the Stewie figure; absent from the Single and Cycling Coil Tests and exercised by the ROM's own Stewie Motor Test (F.G. icon)."),
 	21: ("Mini-trough (mini-playfield shooter)", "coil", "used", "27-950 (090-5046-01-ND)", "Mini-playfield shooter and mini-kicker assembly 500-7023-00 that serves the mini-pinball."),
 	22: ("Meg shake", "coil", "used", "27-950 (090-5046-01-ND)", "Meg popper assembly: a mini-coil that moves the Meg figurine."),
@@ -379,7 +380,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		physical["notes"] = " ".join(sentences) if sentences else "Coil as listed in the manual's coils chart."
 		sources = (MANUAL, RT_COIL, CORE, SCRIPT) if address in SCRIPT_COILS else (MANUAL, RT_COIL, CORE)
 		if address == 19:
-			sources = sources + (RT_EM_CLOSED, RT_EM_OPEN)
+			sources = sources + (RT_EM_CLOSED, RT_EM_OPEN, RT_LATCH)
 		items.append(make_output(address, label, kind, availability, sources, manual_address=f"Q{address}", physical=physical, wiring=coil_wiring(address), stable_id=output_id(address)))
 	items.append(make_output(33, "PinMAME S.A.M. game-on state", "virtual", "used", (CORE, RT_BOOT), physical={"notes": "Synthetic S.A.M. fast-flip game-on state that pinned PinMAME publishes on public solenoid 33 (sam.c SAM_FASTFLIPSOL) for the fg_1200 family: the retained boot-start run observes it asserted at game start. It is not a driver-board transistor."}, stable_id="virtual.game-on"))
 	for address, label, test_name in ((33, "Ticket advance", "AUX 1: TICKET ADVANCE"), (35, "Ticket enable", "AUX 3: TICKET ENABLE")):
@@ -536,10 +537,13 @@ def gi_outputs() -> list[dict[str, Any]]:
 	notes = (
 		"PinMAME publishes one aggregate GI channel (public GI 0), the on/off state of the G.I. relay RLY1 that switches the 5.7 VAC feed of all four general-illumination circuits. "
 		"The manual lists four fused circuits on connector J15: circuit 1 (F1, BRN-WHT to WHT-BRN) is NOT USED and carries no bulbs; circuit 2 (F2, YELLOW to WHT-YEL) feeds 13 #44 and 3 #555 spot lights on the left side above the playfield; "
-		"circuit 3 (F3, GREEN to WHT-GRN) feeds 10 #44 yellow bulbs on the back panel plus 2 #555 bulbs on the coin door; circuit 4 (F4, VIOLET to WHT-VIO) feeds 8 #44 and 10 #555 spot lights above the playfield. "
-		"The manual notes G.I. bulb quantities may change during production. The retained boot-start run shows GI 0 on at power-up."
+		"circuit 3 (F3, GREEN to WHT-GRN) feeds 10 #44 yellow bulbs on the back panel plus 2 #555 bulbs on the coin door; circuit 4 (F4, VIOLET to WHT-VIO) feeds 8 #44 and 2 #555 spot lights above the mini playfield. The page prints \"10 each #555 Bulb\" for circuit 4, but 10 is the total it gives beside the circuit, and its callout names \"X2 G.I. in Light Reflector on Stewie Mini-Pinball Spots\". "
+		"The manual notes G.I. bulb quantities may change during production: the playfield assembly page (PDF 70) counts six reflectors, \"4/2\", and draws the sixth beside the Lois figure, where photographs show it too; the circuit that feeds it is not printed. "
+		"The 37 placements are 1-13 the sockets of circuit 2, 14-21 the sockets of circuit 4, 22-27 the spot lights at Meg, Peter, Brian, Lois and the front and rear of the mini playfield, and 28-37 the back-panel bulbs from left to right. The back-panel bulbs are observed: the assembly drawing places them and a photograph confirms their order and spacing, but nothing else confirms where the panel stands. "
+		"The sockets lie at their drilled holes in the table's picture of the bare playfield, each found again on photographs of two bare playfields. The two coin-door bulbs are counted here, not placed. "
+		"The retained boot-start run shows GI 0 on at power-up."
 	)
-	return [make_output(0, "General illumination", "gi", "used", (MANUAL, CORE, RT_BOOT), group="pinmame.output.gi", manual_address="GI-0", physical={"location": "Playfield spot lights, back panel and coin door", "notes": notes}, stable_id="gi.master")]
+	return [make_output(0, "General illumination", "gi", "used", (MANUAL, CORE, RT_BOOT), group="pinmame.output.gi", manual_address="GI-0", physical={"location": "Playfield sockets, spot lights above the playfield, back panel and coin door", "notes": notes}, stable_id="gi.master")]
 
 
 def outputs() -> list[dict[str, Any]]:

@@ -24,6 +24,8 @@ The page shows the I/O Power Driver PCB (520-5249-00) partial view: connector J1
 
 Printed footnote: "* G.I. Bulb quantities may change during production." The drawing on the left of the page marks circuit 2 (Y) mostly on the left half of the playfield and circuit 4 (V) mostly on the right half; ten circuit-3 (G) marks sit in a row at "the top of the P/F, rear view of the Back Panel". Four boxed callouts read: "Above Playfield: G.I. in Light Reflector Meg Spotlight" (Y), "Above Playfield: G.I. in Light Reflector Left Ramp @ Peter Spot" (Y), "Above Playfield: G.I. in Light Reflector Brian Spotlight" (Y), and "Above Playfield: X2 G.I. in Light Reflector on Stewie Mini-Pinball Spots" (V).
 
+PDF page 70 (printed Section 4, Chapter 1, Page 48, "Main Playfield Top - Miscellaneous Parts and Brackets"), item 6: "Light Reflector (Silver)", quantity "4/2", part 545-5409-01, "Ordering Note : #555 Wedge Base Bulb (165-5002-00) (Qty. 1/per); Wedge Base Socket (Laydown) (077-5026-01) (Qty. 1/per)". Its drawing marks four of them on the main playfield: on the latch gate housing, in front of the ramp beside the drop targets, at the lower left, and at the right beside the Lois figure.
+
 ## Flipper circuit (PDF page 127)
 
 Title: "3- Flipper Circuit Wiring Diagram (Upper Mini-Playfield Flippers operate with lower button presses if programming allows.)" Partial view of the CPU/Sound PCB (520-5246-00) connector J3 "DEDICATED SWITCHES": pins 1, 2, 4, 5, 6, 7, 8, 9 are GRY-BRN, GRY-RED, GRY-ORG, GRY-YEL, GRY-GRN, GRY-BLU, GRY-VIO, GRY-BLK and pin 10 is BLACK ground (dedicated switch IC source number LVC245A).
