@@ -1,0 +1,179 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 25.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 10 coin chute I",
+      "settle_s": 1.5,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 6 credit button",
+      "settle_s": 5.0,
+      "switch": 6,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 19 C target",
+      "settle_s": 1.5,
+      "switch": 19,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 18 L target",
+      "settle_s": 1.5,
+      "switch": 18,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 17 E target",
+      "settle_s": 1.5,
+      "switch": 17,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 40 top thumper bumper after C-L-E",
+      "settle_s": 1.5,
+      "switch": 40,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 39 middle thumper bumper after C-L-E",
+      "settle_s": 1.5,
+      "switch": 39,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 38 bottom thumper bumper after C-L-E",
+      "settle_s": 1.5,
+      "switch": 38,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 37 left slingshot, first",
+      "settle_s": 1.5,
+      "switch": 37,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 24 left outlane, first",
+      "settle_s": 1.5,
+      "switch": 24,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 23 right outlane, first",
+      "settle_s": 1.5,
+      "switch": 23,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 37 left slingshot, second",
+      "settle_s": 1.5,
+      "switch": 37,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 24 left outlane, second",
+      "settle_s": 1.5,
+      "switch": 24,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 23 right outlane, second",
+      "settle_s": 1.5,
+      "switch": 23,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 21 top C lane",
+      "settle_s": 1.5,
+      "switch": 21,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 40 top thumper bumper after the top C lane",
+      "settle_s": 1.5,
+      "switch": 40,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 39 middle thumper bumper after the top C lane",
+      "settle_s": 1.5,
+      "switch": 39,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 20 top Y lane",
+      "settle_s": 1.5,
+      "switch": 20,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 40 top thumper bumper after the top Y lane",
+      "settle_s": 1.5,
+      "switch": 40,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 39 middle thumper bumper after the top Y lane",
+      "settle_s": 1.5,
+      "switch": 39,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball drains to the outhole",
+      "settle_s": 20.0,
+      "state": 1,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 8 next ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "initial_switches": [
+    {
+      "state": 1,
+      "switch": 8
+    }
+  ],
+  "notes": "Order probe from empty NVRAM: the C, L and E targets first, then every thumper bumper and both outlanes with a 10-point closure between them, then the top C and Y lanes with the upper thumper bumpers after each, and a drain.",
+  "version": 1
+}

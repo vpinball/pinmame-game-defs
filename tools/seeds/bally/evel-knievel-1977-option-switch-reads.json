@@ -1,0 +1,602 @@
+{
+ "format": "pinmame-option-switch-reads",
+ "machine_id": "bally.evel-knievel.1977",
+ "note": "Every load of the four RAM bytes the ROM's start-up copies the option-switch banks into, found by decoding the program at every byte alignment, with the bits the following instructions keep. No other instruction names those bytes. Under indexed, every path from the vectors was followed with the index register bounded: apart from the self-test's check of the memory, which runs before the copy, no indexed read reaches those bytes. The listed ranges are the indexed reads below $0100 and include both bytes of a 16-bit read. One call leaves the program for an address where no ROM is fitted, and only when S33 is pressed during the first four self-tests. The manual uses S33 only in the bookkeeping entries, so this is no documented operation of the machine, and nothing is claimed about what a processor does from there.",
+ "roms": {
+  "evelknib": {
+   "archive_sha256": "4bb41947e4f7ec46cf93ebc3aa623a00f636fab55b7b5131c695ef6eabe39ed5",
+   "indexed": {
+    "calls_leaving_the_program": [
+     {
+      "address": "$1B88",
+      "target": "$2000",
+      "when": "S33 on the MPU is pressed during the lamp, display, solenoid or switch test"
+     }
+    ],
+    "indexed_accesses": 71,
+    "instructions_followed": 1581,
+    "page_zero_reads": [
+     {
+      "address": "$187F",
+      "reads": "$000A-$004C"
+     },
+     {
+      "address": "$1881",
+      "reads": "$0005-$0047"
+     },
+     {
+      "address": "$1883",
+      "reads": "$0005-$0047"
+     },
+     {
+      "address": "$1885",
+      "reads": "$0005-$0047"
+     },
+     {
+      "address": "$1892",
+      "reads": "$0005-$0047"
+     },
+     {
+      "address": "$1894",
+      "reads": "$0000-$0042"
+     },
+     {
+      "address": "$19B6",
+      "reads": "$0000-$007F",
+      "when": "self-test, before the start-up copies the switches"
+     },
+     {
+      "address": "$1A28",
+      "reads": "$0089-$0093"
+     },
+     {
+      "address": "$1A38",
+      "reads": "$0088-$0092"
+     },
+     {
+      "address": "$1BC4",
+      "reads": "$0043-$0047"
+     },
+     {
+      "address": "$1E18",
+      "reads": "$0001-$0003"
+     },
+     {
+      "address": "$1E1A",
+      "reads": "$0004-$0006"
+     },
+     {
+      "address": "$1E28",
+      "reads": "$0004-$0006"
+     }
+    ]
+   },
+   "never_tested": [
+    7
+   ],
+   "reads": [
+    {
+     "address": "$1251",
+     "bank_byte": "$4E",
+     "mask": "0x80",
+     "switches": [
+      16
+     ]
+    },
+    {
+     "address": "$12B5",
+     "bank_byte": "$4E",
+     "mask": "0x60",
+     "switches": [
+      14,
+      15
+     ]
+    },
+    {
+     "address": "$14B5",
+     "bank_byte": "$50",
+     "mask": "0x0C",
+     "switches": [
+      27,
+      28
+     ]
+    },
+    {
+     "address": "$14C9",
+     "bank_byte": "$50",
+     "mask": "0x30",
+     "switches": [
+      29,
+      30
+     ]
+    },
+    {
+     "address": "$1512",
+     "bank_byte": "$4D",
+     "mask": "0x20",
+     "switches": [
+      6
+     ]
+    },
+    {
+     "address": "$1573",
+     "bank_byte": "$4F",
+     "mask": "0x60",
+     "switches": [
+      22,
+      23
+     ]
+    },
+    {
+     "address": "$1639",
+     "bank_byte": "$4E",
+     "mask": "0x80",
+     "switches": [
+      16
+     ]
+    },
+    {
+     "address": "$1700",
+     "bank_byte": "$50",
+     "mask": "0xC0",
+     "switches": [
+      31,
+      32
+     ]
+    },
+    {
+     "address": "$1735",
+     "bank_byte": "$4F",
+     "mask": "0x80",
+     "switches": [
+      24
+     ]
+    },
+    {
+     "address": "$1797",
+     "bank_byte": "$50",
+     "mask": "0x03",
+     "switches": [
+      25,
+      26
+     ]
+    },
+    {
+     "address": "$56C1",
+     "bank_byte": "$4D",
+     "mask": "0x1F",
+     "switches": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "address": "$56CC",
+     "bank_byte": "$4E",
+     "mask": "0x1F",
+     "switches": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ]
+    },
+    {
+     "address": "$5701",
+     "bank_byte": "$4D",
+     "mask": "0x80",
+     "switches": [
+      8
+     ]
+    },
+    {
+     "address": "$5724",
+     "bank_byte": "$4D",
+     "mask": "0x80",
+     "switches": [
+      8
+     ]
+    },
+    {
+     "address": "$574B",
+     "bank_byte": "$4F",
+     "mask": "0x07",
+     "switches": [
+      17,
+      18,
+      19
+     ]
+    },
+    {
+     "address": "$575E",
+     "bank_byte": "$4F",
+     "mask": "0x08",
+     "switches": [
+      20
+     ]
+    },
+    {
+     "address": "$578A",
+     "bank_byte": "$4F",
+     "mask": "0x10",
+     "switches": [
+      21
+     ]
+    },
+    {
+     "address": "$1EC1",
+     "bank_byte": "$4D",
+     "mask": "0x1F",
+     "switches": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "address": "$1ECC",
+     "bank_byte": "$4E",
+     "mask": "0x1F",
+     "switches": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ]
+    },
+    {
+     "address": "$1F01",
+     "bank_byte": "$4D",
+     "mask": "0x80",
+     "switches": [
+      8
+     ]
+    },
+    {
+     "address": "$1F24",
+     "bank_byte": "$4D",
+     "mask": "0x80",
+     "switches": [
+      8
+     ]
+    },
+    {
+     "address": "$1F4B",
+     "bank_byte": "$4F",
+     "mask": "0x07",
+     "switches": [
+      17,
+      18,
+      19
+     ]
+    },
+    {
+     "address": "$1F5E",
+     "bank_byte": "$4F",
+     "mask": "0x08",
+     "switches": [
+      20
+     ]
+    },
+    {
+     "address": "$1F8A",
+     "bank_byte": "$4F",
+     "mask": "0x10",
+     "switches": [
+      21
+     ]
+    },
+    {
+     "address": "$580E",
+     "bank_byte": "$4F",
+     "mask": "0x07",
+     "switches": [
+      17,
+      18,
+      19
+     ]
+    }
+   ],
+   "tested": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ]
+  },
+  "evelknie": {
+   "archive_sha256": "966f0209859f1ed095c8f9b15b126adc3d816c41e8e9e6e2fadde595cb2c18fe",
+   "indexed": {
+    "calls_leaving_the_program": [
+     {
+      "address": "$1B88",
+      "target": "$2000",
+      "when": "S33 on the MPU is pressed during the lamp, display, solenoid or switch test"
+     }
+    ],
+    "indexed_accesses": 71,
+    "instructions_followed": 1563,
+    "page_zero_reads": [
+     {
+      "address": "$187F",
+      "reads": "$000A-$004C"
+     },
+     {
+      "address": "$1881",
+      "reads": "$0005-$0047"
+     },
+     {
+      "address": "$1883",
+      "reads": "$0005-$0047"
+     },
+     {
+      "address": "$1885",
+      "reads": "$0005-$0047"
+     },
+     {
+      "address": "$1892",
+      "reads": "$0005-$0047"
+     },
+     {
+      "address": "$1894",
+      "reads": "$0000-$0042"
+     },
+     {
+      "address": "$19B6",
+      "reads": "$0000-$007F",
+      "when": "self-test, before the start-up copies the switches"
+     },
+     {
+      "address": "$1A28",
+      "reads": "$0089-$0093"
+     },
+     {
+      "address": "$1A38",
+      "reads": "$0088-$0092"
+     },
+     {
+      "address": "$1BC4",
+      "reads": "$0043-$0047"
+     },
+     {
+      "address": "$1E18",
+      "reads": "$0001-$0003"
+     },
+     {
+      "address": "$1E1A",
+      "reads": "$0004-$0006"
+     },
+     {
+      "address": "$1E28",
+      "reads": "$0004-$0006"
+     }
+    ]
+   },
+   "never_tested": [
+    7
+   ],
+   "reads": [
+    {
+     "address": "$1251",
+     "bank_byte": "$4E",
+     "mask": "0x80",
+     "switches": [
+      16
+     ]
+    },
+    {
+     "address": "$12B5",
+     "bank_byte": "$4E",
+     "mask": "0x60",
+     "switches": [
+      14,
+      15
+     ]
+    },
+    {
+     "address": "$14B5",
+     "bank_byte": "$50",
+     "mask": "0x0C",
+     "switches": [
+      27,
+      28
+     ]
+    },
+    {
+     "address": "$14C9",
+     "bank_byte": "$50",
+     "mask": "0x30",
+     "switches": [
+      29,
+      30
+     ]
+    },
+    {
+     "address": "$1512",
+     "bank_byte": "$4D",
+     "mask": "0x20",
+     "switches": [
+      6
+     ]
+    },
+    {
+     "address": "$1573",
+     "bank_byte": "$4F",
+     "mask": "0x60",
+     "switches": [
+      22,
+      23
+     ]
+    },
+    {
+     "address": "$1639",
+     "bank_byte": "$4E",
+     "mask": "0x80",
+     "switches": [
+      16
+     ]
+    },
+    {
+     "address": "$1700",
+     "bank_byte": "$50",
+     "mask": "0xC0",
+     "switches": [
+      31,
+      32
+     ]
+    },
+    {
+     "address": "$1735",
+     "bank_byte": "$4F",
+     "mask": "0x80",
+     "switches": [
+      24
+     ]
+    },
+    {
+     "address": "$1797",
+     "bank_byte": "$50",
+     "mask": "0x03",
+     "switches": [
+      25,
+      26
+     ]
+    },
+    {
+     "address": "$1EC1",
+     "bank_byte": "$4D",
+     "mask": "0x1F",
+     "switches": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "address": "$1ECC",
+     "bank_byte": "$4E",
+     "mask": "0x1F",
+     "switches": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ]
+    },
+    {
+     "address": "$1F01",
+     "bank_byte": "$4D",
+     "mask": "0x80",
+     "switches": [
+      8
+     ]
+    },
+    {
+     "address": "$1F24",
+     "bank_byte": "$4D",
+     "mask": "0x80",
+     "switches": [
+      8
+     ]
+    },
+    {
+     "address": "$1F4B",
+     "bank_byte": "$4F",
+     "mask": "0x07",
+     "switches": [
+      17,
+      18,
+      19
+     ]
+    },
+    {
+     "address": "$1F5E",
+     "bank_byte": "$4F",
+     "mask": "0x08",
+     "switches": [
+      20
+     ]
+    },
+    {
+     "address": "$1F8A",
+     "bank_byte": "$4F",
+     "mask": "0x10",
+     "switches": [
+      21
+     ]
+    }
+   ],
+   "tested": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ]
+  }
+ },
+ "version": 1
+}

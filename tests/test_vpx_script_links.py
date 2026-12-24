@@ -18,6 +18,7 @@ STANDALONE_REVISION = "15d112648a1b94b9f59eb8b3c335d57283653c50"
 # revision, repository, or path requires an evidence review rather than a
 # silent link rewrite.
 PINNED_SCRIPTS = {
+	"ba11b0567da8d91afb9fe6bf2bc75d42ca914abf2cc6d3a602dc5d10b3fff8f3": (VPXTABLE_REPOSITORY, VPXTABLE_REVISION, "Evel Knievel (Bally 1977) HF 32A v4.0.1.vbs"),
 	"b98dfc917b41aadd21ede94ef1ffae263d7974b944476c66dafca2e3153d829b": (VPXTABLE_REPOSITORY, VPXTABLE_REVISION, "Strikes And Spares (Bally 1978) 2.0.vbs"),
 	"e1250852097204134e816ff803abf14fd8666633d082bc8682ca75c0545fd129": (STANDALONE_REPOSITORY, STANDALONE_REVISION, "Indiana Jones (Stern 2008)-Hanibal-2.6/Indiana Jones (Stern 2008)-Hanibal-2.6.vbs.original"),
 	"566edd01d8fccba8f94b6bee9a27c9e7a12b44b89deae31faa9c3ef469283a33": (STANDALONE_REPOSITORY, STANDALONE_REVISION, "Atlantis (Bally 1989) w VR Room v2.0/Atlantis (Bally 1989) w VR Room v2.0.vbs"),

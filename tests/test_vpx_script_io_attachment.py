@@ -74,9 +74,10 @@ CORPUS_REPOSITORIES = (
 # Comet replaces its 107 imported candidate devices from two scripts.
 # Eight Ball's curation replaces its 83 imported candidate devices from two corpus scripts.
 # Strikes and Spares' curation replaces its 74 imported candidate devices from two corpus scripts.
-EXPECTED_ATTACHED_MACHINES = 218
-EXPECTED_ATTACHED_DEVICES = 9540
-EXPECTED_ATTACHED_SCRIPTS = 259
+# Evel Knievel's curation replaces its 19 imported candidate devices from two corpus scripts.
+EXPECTED_ATTACHED_MACHINES = 217
+EXPECTED_ATTACHED_DEVICES = 9521
+EXPECTED_ATTACHED_SCRIPTS = 257
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:
@@ -114,6 +115,7 @@ class VpxScriptIoAttachmentTests(unittest.TestCase):
 		self.assertNotIn("stern.nascar.2005", {definition["machine"]["id"] for definition in self.attached})
 		self.assertNotIn("gottlieb.spirit.1982", {definition["machine"]["id"] for definition in self.attached})
 		self.assertNotIn("bally.eight-ball.1977", {definition["machine"]["id"] for definition in self.attached})
+		self.assertNotIn("bally.evel-knievel.1977", {definition["machine"]["id"] for definition in self.attached})
 		self.assertNotIn("bally.strikes-and-spares.1978", {definition["machine"]["id"] for definition in self.attached})
 		self.assertNotIn("gottlieb.genesis.1986", {definition["machine"]["id"] for definition in self.attached})
 		self.assertEqual(EXPECTED_ATTACHED_MACHINES, len(self.attached))

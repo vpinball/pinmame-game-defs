@@ -759,7 +759,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 753 | 1977 | Black Jack | Bally | partial | 13% |
 | 754 | 1977 | Bobby Orr's Power Play | Bally | partial | 13% |
 | 755 | 1977 | Eight Ball | Bally | author_ready | 100% |
-| 756 | 1977 | Evel Knievel | Bally | partial | 13% |
+| 756 | 1977 | Evel Knievel | Bally | author_ready | 100% |
 | 757 | 1977 | Six Million Dollar Man | Bally | partial | 19% |
 | 758 | 1977 | Roy Clark 'The' Entertainer | Fascination Int. | partial | 13% |
 | 759 | 1977 | Cleopatra | Gottlieb | partial | 13% |

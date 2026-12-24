@@ -1,0 +1,123 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 25.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 10 coin chute I",
+      "settle_s": 1.5,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 6 credit button",
+      "settle_s": 5.0,
+      "switch": 6,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 1 drop target A falls",
+      "settle_s": 1.5,
+      "state": 1,
+      "switch": 1,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 2 drop target B falls",
+      "settle_s": 1.5,
+      "state": 1,
+      "switch": 2,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 8 ball drains with two targets down",
+      "settle_s": 10.0,
+      "state": 1,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 1 drop target A stands",
+      "settle_s": 0.1,
+      "state": 0,
+      "switch": 1,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 2 drop target B stands",
+      "settle_s": 1.0,
+      "state": 0,
+      "switch": 2,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 8 next ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 21 top C lane, ball 2",
+      "settle_s": 1.5,
+      "switch": 21,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 22 center target, ball 2",
+      "settle_s": 2.5,
+      "switch": 22,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball 2 drains",
+      "settle_s": 10.0,
+      "state": 1,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 8 ball 3 leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 37 left slingshot, ball 3",
+      "settle_s": 1.5,
+      "switch": 37,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball 3 drains and the game ends",
+      "settle_s": 25.0,
+      "state": 1,
+      "switch": 8,
+      "type": "set_switch"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "initial_switches": [
+    {
+      "state": 1,
+      "switch": 8
+    }
+  ],
+  "notes": "End-of-game probe from empty NVRAM: ball 1 drains with two drop targets down, ball 2 makes one C-Y-C-L-E letter and one S-U-P-E-R letter, and ball 3 ends the game; the game-over, match and high-score-to-date displays are observed.",
+  "version": 1
+}

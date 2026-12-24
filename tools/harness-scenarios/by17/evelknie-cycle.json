@@ -1,0 +1,193 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 25.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 10 coin chute I",
+      "settle_s": 1.5,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 6 credit button",
+      "settle_s": 5.0,
+      "switch": 6,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 21 top C lane, set 1",
+      "settle_s": 1.5,
+      "switch": 21,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 38 bottom thumper bumper after the top C lane, set 1",
+      "settle_s": 1.5,
+      "switch": 38,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 20 top Y lane, set 1",
+      "settle_s": 1.5,
+      "switch": 20,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 19 C target, set 1",
+      "settle_s": 1.5,
+      "switch": 19,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 18 L target, set 1",
+      "settle_s": 1.5,
+      "switch": 18,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 17 E target, set 1",
+      "settle_s": 2.5,
+      "switch": 17,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 38 bottom thumper bumper after C-Y-C-L-E, set 1",
+      "settle_s": 1.5,
+      "switch": 38,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 37 left slingshot after C-Y-C-L-E, set 1",
+      "settle_s": 1.5,
+      "switch": 37,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 24 left outlane after C-Y-C-L-E, set 1",
+      "settle_s": 2.5,
+      "switch": 24,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 23 right outlane after C-Y-C-L-E, set 1",
+      "settle_s": 2.5,
+      "switch": 23,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 21 top C lane, set 2",
+      "settle_s": 1.5,
+      "switch": 21,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 38 bottom thumper bumper after the top C lane, set 2",
+      "settle_s": 1.5,
+      "switch": 38,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 20 top Y lane, set 2",
+      "settle_s": 1.5,
+      "switch": 20,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 19 C target, set 2",
+      "settle_s": 1.5,
+      "switch": 19,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 18 L target, set 2",
+      "settle_s": 1.5,
+      "switch": 18,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 17 E target, set 2",
+      "settle_s": 2.5,
+      "switch": 17,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 38 bottom thumper bumper after C-Y-C-L-E, set 2",
+      "settle_s": 1.5,
+      "switch": 38,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 37 left slingshot after C-Y-C-L-E, set 2",
+      "settle_s": 1.5,
+      "switch": 37,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 24 left outlane after C-Y-C-L-E, set 2",
+      "settle_s": 2.5,
+      "switch": 24,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 23 right outlane after C-Y-C-L-E, set 2",
+      "settle_s": 2.5,
+      "switch": 23,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball drains to the outhole",
+      "settle_s": 20.0,
+      "state": 1,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 8 next ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "initial_switches": [
+    {
+      "state": 1,
+      "switch": 8
+    }
+  ],
+  "notes": "C-Y-C-L-E probe from empty NVRAM: the top C and Y lanes and the C, L and E targets in order, twice, with the bottom thumper bumper, a slingshot and both outlanes between them, then a drain through the bonus count.",
+  "version": 1
+}

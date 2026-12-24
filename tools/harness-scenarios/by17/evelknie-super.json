@@ -1,0 +1,144 @@
+{
+  "actions": [
+    {
+      "label": "boot",
+      "seconds": 25.0,
+      "type": "wait"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 10 coin chute I",
+      "settle_s": 1.5,
+      "switch": 10,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 150,
+      "label": "public 6 credit button",
+      "settle_s": 5.0,
+      "switch": 6,
+      "type": "pulse"
+    },
+    {
+      "label": "public 8 ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 22 center target, hit 1",
+      "settle_s": 2.5,
+      "switch": 22,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 22 center target, hit 2",
+      "settle_s": 2.5,
+      "switch": 22,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 22 center target, hit 3",
+      "settle_s": 2.5,
+      "switch": 22,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 22 center target, hit 4",
+      "settle_s": 2.5,
+      "switch": 22,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 22 center target, hit 5",
+      "settle_s": 2.5,
+      "switch": 22,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 22 center target, hit 6",
+      "settle_s": 2.5,
+      "switch": 22,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 22 center target, hit 7",
+      "settle_s": 2.5,
+      "switch": 22,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 37 left slingshot moves the arrow",
+      "settle_s": 1.5,
+      "switch": 37,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 26 top red target",
+      "settle_s": 1.5,
+      "switch": 26,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 40 top thumper bumper",
+      "settle_s": 1.5,
+      "switch": 40,
+      "type": "pulse"
+    },
+    {
+      "hold_ms": 200,
+      "label": "public 25 E.K. scoring bumper",
+      "settle_s": 1.5,
+      "switch": 25,
+      "type": "pulse"
+    },
+    {
+      "label": "public 29 saucer: ball enters",
+      "settle_s": 5.0,
+      "state": 1,
+      "switch": 29,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 29 saucer: ball leaves",
+      "settle_s": 2.0,
+      "state": 0,
+      "switch": 29,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 8 ball drains to the outhole",
+      "settle_s": 10.0,
+      "state": 1,
+      "switch": 8,
+      "type": "set_switch"
+    },
+    {
+      "label": "public 8 next ball leaves the outhole",
+      "settle_s": 3.0,
+      "state": 0,
+      "switch": 8,
+      "type": "set_switch"
+    }
+  ],
+  "format": "pinmame-harness-scenario",
+  "initial_switches": [
+    {
+      "state": 1,
+      "switch": 8
+    }
+  ],
+  "notes": "S-U-P-E-R probe from empty NVRAM: the center target seven times, then the closures that could move the arrow, the saucer, and a drain that shows what the next ball keeps.",
+  "version": 1
+}
