@@ -1,7 +1,8 @@
 # What the playfield photographs show
 
 All positions read from the photographs are pinned, with their pixel coordinates, in
-`tools/seeds/gottlieb/count-down-1979-photos.json`. The photographs stay outside the repository.
+`tools/seeds/gottlieb/count-down-1979-photos.json`. The photographs stay outside the repository. Read 2026-12-23; the
+bare board, the lamps of the general illumination and the hard-wired contacts 2026-12-24.
 
 ## From above
 
@@ -20,6 +21,11 @@ game, serial number 01007 (IPDB picture 74413). Legends printed on the playfield
 - Bonus ladder 1,000 to 9,000, 10,000 and 20,000. SAME PLAYER SHOOTS AGAIN WHEN LIT between the lower
   flippers, with a peg below it.
 - Four flippers: a long lower pair and a short upper pair.
+
+The same board bare and unrestored, whole (same topic, photograph 018), shows sixteen round holes for lamps that have no
+insert, `gi1` to `gi16` in the seed: one in each lower triangle, three along each side, one at each upper side lane and
+three under each top plate. The ten openings of the 10-point contacts are smaller holes (a, b, c, d, i, j)
+or notches in the slots of the drop targets (e, f, g, h).
 
 ## From below
 
@@ -47,3 +53,28 @@ right exchanged). Read there:
   could have one red lead at most, the return.
 - One reset solenoid beside each bank, one solenoid at the hole, one at the bumper, one at the outhole.
 - The two relays, two power transistors and two fuses are fixed under the rear edge.
+- Each flipper has its own yellow coil, marked A-17875 on the lower right one, and beside its crank a stack of two
+  leaves with a two-wire lead: the end-of-stroke contact.
+- One stack with several leads stands behind the bumper's coil, on the right. It holds the bumper's contacts.
+- The outhole kicker is one long bracket: the leaf switch and the kicker's arm lie under the outhole, the coil stands at
+  its right end.
+- The weighted tilt switch hangs beside the left lower flipper: a long leaf with a weight and a short one.
+
+## Lamps of the general illumination
+
+- In picture 74416 twelve of the sixteen holes have a socket on a bracket behind them, with a pair of dark twisted
+  leads. The other four, `gi12` to `gi15`, are hidden by the plates of the green and the yellow bank.
+- One more socket with the same pair of leads stands on an angled bracket just behind the hole. The controlled lamps
+  beside it have single, plain leads. Photograph 022 of RightNut's topic shows the same bracket in his machine.
+- RightNut's machine, lit between games (photographs 187 and 188, post 8402409): the cap of the bumper glows, and the
+  hole glows from inside while the inserts to its left and right are dark.
+
+## Fuse card
+
+IPDB picture 74417, the open cabinet of the same sample game, photographed by Jody Dugan, `image-46.png`, SHA-256
+`d49c4bcdf82cc082920a10087da622ef00beea224682ee16224103bbe51684ad`. Read 2026-12-24. A printed card lies below the row of
+five fuses on the bottom board:
+
+| LIGHTBOX LAMP FUSE | PLAYBOARD LAMP FUSE | 8V | 25V | 69V |
+| --- | --- | --- | --- | --- |
+| 10 AMP | 7½ AMP | 5 AMP SLO-BLO | 5 AMP SLO-BLO | ¼ AMP SLO-BLO |

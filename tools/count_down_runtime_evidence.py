@@ -30,6 +30,7 @@ COINS_PER_SETTING = {0: (1,), 1: (9,), 2: (5,), 3: (0, 4), 4: (3,), 5: (0, 2), 6
 TARGET_SCORE, BANK_AWARD, LANE_LAMPS, SHOOT_AGAIN_LAMP = 500, 5000, {14, 16}, 4
 FIVE_BALLS = "-s9-off"
 CREDIT_LIMIT = 15
+RESET_OUTPUTS = {("solenoid", 7), ("solenoid", 8), ("lamp", 17), ("lamp", 18)}
 
 
 def digest(path: Path) -> str:
@@ -210,6 +211,20 @@ def preset_nvram(option_bytes: list[int]) -> bytes:
 	return bytes(296) + bytes(option_bytes) + bytes(3)
 
 
+def reset_pulses(name: str, events: list[dict[str, Any]]) -> int:
+	"""Counts the bank resets. Their supply passes the contacts of T and Q, so each has to come and go with lamp 1 on and lamp 2 off."""
+	on: set[tuple[str, int]] = set()
+	count = 0
+	for event in events:
+		if event["event"] not in ("lamp", "solenoid"):
+			continue
+		output = (event["event"], event["number"])
+		(on.add if event["state"] else on.discard)(output)
+		count += output in RESET_OUTPUTS and bool(event["state"])
+		require(not on & RESET_OUTPUTS or ("lamp", 1) in on and ("lamp", 2) not in on, f"{name}: a bank is reset without power")
+	return count
+
+
 def derive(runtime_root: Path) -> dict[str, Any]:
 	seed = load_json(SEED)
 	require(check_manifest(runtime_root, "countdwn") == seed["manifest_sha256"], "retained run folder differs from its pinned manifest")
@@ -266,6 +281,8 @@ def derive(runtime_root: Path) -> dict[str, Any]:
 	for setting, added in COINS_PER_SETTING.items():
 		require(coin_tables[1][setting] == expected_credits(added), f"price setting {setting} does not give {describe_price(added)}: {coin_tables[1][setting]}")
 	check_high_score_award(finals)
+	resets = sum(reset_pulses(name, run["events"]) for name, run in loaded.items())
+	require(resets > 0, "no bank reset is seen")
 	return {
 		"format": "pinmame-machine-evidence", "version": 1,
 		"extractor": {"id": Path(__file__).name, "version": 1},
@@ -276,6 +293,7 @@ def derive(runtime_root: Path) -> dict[str, Any]:
 		"recreation_notes": [{"line_start": 1, "line_end": 1, "status": "candidate", "text": text} for text in (
 			seed["rom_note"],
 			"Credits per coin by the option value S1 + 2*S2 + 4*S3 + 8*S4 for chute 1 and S5 + 2*S6 + 4*S7 + 8*S8 for chute 2: " + "; ".join(f"{value}: {describe_price(added)}" for value, added in COINS_PER_SETTING.items()) + ".",
+			f"The four bank resets, solenoids 7 and 8 and lamp outputs 17 and 18, come on {resets} times in the {len(loaded)} runs, every time with lamp 1 on and lamp 2 off for as long as they are recorded on.",
 			"Host-written switch states are stimulus. Only the lamps, solenoids and displays that changed afterwards are ROM output.",
 		)],
 		"runtime": {"game": "countdwn", "rom_archive_sha256": seed["rom_archive_sha256"],

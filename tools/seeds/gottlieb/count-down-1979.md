@@ -20,6 +20,8 @@ tested against something else:
   board schematic, which has one more for the tilt strobe;
 - the ROM's own switch test shows every fitted matrix switch under the chart's number, except the test button (00)
   and the tilt (04), which the runs show by what they do; its solenoid test fires outputs 1-12 in order;
+- Gottlieb's common System 1 drawings of the bottom board and the light box give the same wire numbers as the chart
+  for the coils' supply, the flippers, the lighting and the backglass legends, and add the connector pins;
 - 91 harness runs show what each switch scores, which lamps the ROM lights for it and which coil it fires;
 - photographs of the underside show the chart's wire colours on the drop targets and on lamps 35 and 36;
 - two known-working tables use the same addresses (one descends from the other, so they count once).
@@ -36,21 +38,26 @@ corrected to the image PinMAME pins, as the runtime evidence states.
   slam.
 - **Outhole (66)** must read 1 while the ball lies there, also at power-up. The ROM does not check it before
   a start: with the outhole empty the game starts anyway and pulses the kicker once.
-- **Flippers**: write the buttons at 84 (left) and 82 (right). PinMAME answers with solenoids 47 and 48 for
-  the left pair and 45 and 46 for the right pair while solenoid 17 is on. Both flippers of a side move
-  together. The ROM never sees the buttons.
+- **Flippers**: write the buttons at 84 (left) and 82 (right). PinMAME answers with solenoid 48 for the left pair
+  and 46 for the right pair while solenoid 17 is on. Both flippers of a side move together. 47 and 45 are copies.
+  The ROM never sees the buttons.
 - **Solenoid 17** is computed by PinMAME from the two relays: a game is on and not tilted. Gate the flippers
   and the bumper with it.
-- **Pop bumper**: fire it from the table when the ball touches it, and pulse switch 51. No output reports it.
+- **Pop bumper**: fire it from the table when the ball touches it while solenoid 17 is on, and pulse switch 51. No
+  output reports it.
 - **Lamps 1, 2, 17 and 18 are not lamps.** 1 and 2 are the Q and T relays; 17 and 18 raise the yellow and the
   blue bank. The other two banks are on solenoids 7 (green) and 8 (red). In play all four resets are short
-  pulses of 0.1 to 0.3 s, while the lamp test holds 17 and 18 for five seconds: act on the rising edge.
+  pulses of 0.1 to 0.3 s, while the lamp test holds 17 and 18 for five seconds: act on the rising edge. In the
+  runs the ROM fired them only while solenoid 17 was on; at any other time they would have no power.
 - **Solenoids 3, 4 and 5** are the 10, 100 and 1,000 point tones.
 - **Lamp 37** is on while the multiplier is 1X. It has no bulb and no driver.
 - **During a tilt** the T relay cuts the supply of all controlled playfield lamps, but PinMAME goes on
-  publishing the lamps the ROM wants lit. Darken them all while lamp 2 is on.
-- **General illumination** has no address. The playfield circuit goes out with the T relay (lamp 2) as well;
-  the backbox circuit stays on.
+  publishing the lamps the ROM wants lit. Darken them all while lamp 2 is on. The two controlled legends of the
+  backglass, High Game to Date (3) and Shoot Again (4), keep their supply.
+- **General illumination** has no address. The playfield circuit, 18 lamps, goes out with the T relay (lamp 2) as well.
+  The backbox circuit and the two lamps of the coin chutes stay on.
+- **Four legends of the backglass** have no address either. Ball in Play is lit while lamp 1 is on, Game Over and
+  Number to Match while it is off, Tilt while lamp 2 is on.
 - **Displays**: 0-3 are the players' six digits, 4 the ball in play and the match number, 5 the credits.
 
 ## Rules in the ROM
@@ -97,7 +104,8 @@ for completing a bank.
 ## Mechanisms
 
 - **Drop targets.** Numbering follows the wires: red front to rear, blue rear to front, green and yellow left
-  to right. Each bank has one reset coil (A-18318) that lifts all four. The yellow and blue coils are switched
+  to right. Each bank has one reset coil (A-18318) that lifts all four. All four coils hang on the pop bumper's supply
+  wire, behind the contacts of the T and Q relays. The yellow and blue coils are switched
   by 2N5875 transistors under the rear of the playfield, which the lamp drivers Q17 and Q18 control. A switch
   stays closed until its target is up again.
 - **Hole.** Top centre, between the green and the yellow bank. The kicker (A-16570, solenoid 6) fires after
@@ -107,9 +115,13 @@ for completing a bank.
   each ball it serves and is pulsed again while the switch stays closed. After the last ball of a game it stays
   quiet until the next game starts. The plunger is manual and the lane has no
   switch.
-- **Pop bumper.** A-1496 coil, fired by its own switch.
-- **Flippers.** Four A-17875 coils, 2.8 ohms to pull and 40 ohms to hold. The short upper flippers stand at
-  the lower ends of the upper side lanes.
+- **Pop bumper.** A-1496 coil. One stack of contacts stands behind it: the skirt closes the contact that fires the
+  coil, and the moving coil closes the one that scores (switch 51).
+- **Flippers.** Four A-17875 coils, 2.8 ohms to pull and 40 ohms to hold. A normally closed contact at each flipper
+  bridges the hold winding until the end of the stroke. The short upper flippers stand at the lower ends of the upper
+  side lanes.
+- **Playfield lighting.** Sixteen lamps under the plastics, one in the bumper's cap, and one behind the hole that lights
+  it from inside. Neither of the two retained tables has the last one.
 - **10-point contacts.** Ten leaf switches in parallel, behind rubber: two at each top bank, one next to each
   upper side lane, one behind each side bank, one in each lower triangle.
 - **Tilt.** A pendulum in the cabinet and a weighted contact under the playfield beside the left lower

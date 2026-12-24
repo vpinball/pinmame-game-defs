@@ -278,6 +278,12 @@ class DeviceAssemblyCoLocationTests(unittest.TestCase):
 				"(0.505, 0.910), beside the kicker's arm; the coil that drives the arm stands at the "
 				"other end of the same mechanism, at (0.645, 0.910).",
 		},
+		"gottlieb.count-down.1979": {
+			("switch.pop-bumper", "device.pop-bumper"):
+				"CORRECT: verified 2026-12-24. The coil sits around the bumper's axis, which the photograph "
+				"from above confirms. The scoring contact is in the stack behind it, measured in the photograph of "
+				"the underside (IPDB 74416) at (0.479, 0.242), inside the points that hold it.",
+		},
 		"gottlieb.sinbad.1978": {
 			("switch.outhole", "coil.outhole"):
 				"CORRECT: verified 2026-12-24. The same mechanism as on Joker Poker, measured in the photograph "

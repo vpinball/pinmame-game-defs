@@ -2,7 +2,7 @@
 
 "Gottlieb System1 Pinball Repair", http://www.pinrepair.com/sys1/ (retained page SHA-256
 `d0ac75c13c9ffefe23e2a8e5bcaaef5acbda126d600d57d2bf47cb596bf6181a`). Facts taken from the guide,
-paraphrased, 2026-12-23. It is a repairer's guide to the whole platform; where it names Count-Down that is
+paraphrased, 2026-12-23 and 2026-12-24. It is a repairer's guide to the whole platform; where it names Count-Down that is
 said.
 
 - **Driver board.** J2: Q25-Q28 solenoids; J3: Q19-Q44 lamps; J4: Q29-Q32 and Q45 solenoids; J5: Q1-Q4 and
@@ -42,6 +42,13 @@ said.
   | return 6 | - | 11 | brn/blu/blu |
   | return 7 | - | 10 | org/blu/blu |
 
+- **Bumpers and kicking rubbers** are not controlled by the CPU. The ball closes a playfield switch, which
+  powers the coil directly. "a secondary switch that was closed by the moving coil mechanics" tells the CPU to
+  score.
+- **End-of-stroke switches.** Each flipper coil is two coils in one package. A normally closed EOS switch shorts
+  the 40 ohm hold side; the crank opens it at the end of the stroke, which puts both windings in series. Flipper
+  EOS, cabinet and bumper activation switches are 24 V tungsten contacts outside the switch matrix.
+- **Flippers.** Joker Poker, Count-Down and Genie also have 2-inch flippers.
 - **Matrix.** Every matrix switch has a diode. Strobe 5 is not used by any System 1 game.
 - **Coin lockout.** Always energized while the game is on; not under CPU control.
 - **Sound.** Count-Down has the first-generation 3-tone board, in the lower cabinet.

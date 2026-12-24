@@ -61,8 +61,9 @@ class CountDownTests(unittest.TestCase):
 		self.assertEqual("virtual", self.lamps[37]["kind"])
 		self.assertEqual(set(), {item["availability"] for item in self.definition["inputs"] + self.definition["outputs"]} - {"used", "unused"})
 
-	def test_only_the_slam_circuit_is_normally_closed(self):
+	def test_only_the_slam_circuit_and_the_end_of_stroke_contacts_are_normally_closed(self):
 		self.assertEqual([76], [address for address, item in self.switches.items() if item.get("normally_closed")])
+		self.assertEqual({1: False, 2: True, 3: True}, {number: item["normally_closed"] for number, item in addressed(self.definition["inputs"], curator.CONTACT).items()})
 		self.assertEqual(2, self.switches[76]["physical"]["quantity"])
 
 	def test_relays_and_reset_coils_on_lamp_drivers(self):
@@ -90,7 +91,7 @@ class CountDownTests(unittest.TestCase):
 				self.assertEqual(expected, tuple(item["wiring"][key][-4:-1] for key in ("drive_wire", "return_wire")), address)
 		self.assertEqual(("A3J3-2", "Blu-Blu-Blu (666)", "Q43 (MPS-A13)"), tuple(self.lamps[35]["wiring"][key] for key in ("control_connection", "control_wire", "driver_transistor")))
 		self.assertEqual(("A3J4-2", "Orn-Brn-Brn (311)", "Q29 - Q45 (MPS-U45 - 2N3055)", "Orn-Red-Red (322)"), tuple(self.solenoids[8]["wiring"][key] for key in ("control_connection", "control_wire", "driver_transistor", "power_wire")))
-		self.assertEqual({"A-16570", "A-5195", "A-18318"}, {item["physical"]["part_number"] for item in self.solenoids.values() if "part_number" in item["physical"]})
+		self.assertEqual({"A-16570", "A-5195", "A-18318", "A-17875"}, {item["physical"]["part_number"] for item in self.solenoids.values() if "part_number" in item["physical"]})
 
 	def test_a_chart_that_differs_from_the_factory_drawings_is_rejected(self):
 		with tempfile.TemporaryDirectory() as folder:
@@ -173,11 +174,14 @@ class CountDownTests(unittest.TestCase):
 		self.assertIn(curator.BACKBOX, lamp["provenance"]["source_refs"])
 
 	def test_placements_stay_inside_the_checked_photographs(self):
-		devices = copy.deepcopy(self.definition["inputs"])
-		curator.check_placements_enclosed(devices, ROOT)
-		next(item for item in devices if item["id"] == "switch.tilt")["spatial"]["placements"][0]["y"] = 0.98
-		with self.assertRaisesRegex(RuntimeError, "outside the checked part"):
-			curator.check_placements_enclosed(devices, ROOT)
+		measured = curator.Measurements()
+		devices = copy.deepcopy(self.definition["inputs"] + self.definition["outputs"])
+		curator.check_placements_enclosed(devices, measured)
+		for identifier, axis, value in (("switch.tilt", "y", 0.99), ("lamp.extra-ball", "x", 0.001)):
+			broken = copy.deepcopy(devices)
+			next(item for item in broken if item["id"] == identifier)["spatial"]["placements"][0][axis] = value
+			with self.subTest(identifier), self.assertRaisesRegex(RuntimeError, "outside the checked part"):
+				curator.check_placements_enclosed(broken, measured)
 
 	def test_high_score_award_needs_both_options(self):
 		good = {"option-flags-default": 3, "option-flags-s21-off": 0, "option-flags-s22-off": 0}
@@ -212,32 +216,105 @@ class CountDownTests(unittest.TestCase):
 		for lamp, switch in ((35, 14), (36, 13), (5, 10), (6, 11)):
 			self.assertLess(curator.photo_fit.distance(point(self.lamps[lamp]), point(self.switches[switch])), 0.07)
 		self.assertGreater(curator.photo_fit.distance(point(self.lamps[7]), point(self.switches[14])), 0.2)
-		x, y = point(self.solenoids[8])
-		self.assertAlmostEqual(x, sum(point(self.switches[address])[0] for address in (20, 21, 23, 24)) / 4, places=6)
-		self.assertAlmostEqual(y, sum(point(self.switches[address])[1] for address in (20, 21, 23, 24)) / 4, places=6)
 
-	def test_every_table_placement_is_checked_against_a_photograph(self):
+	def test_parts_under_the_board_are_placed_where_they_are_seen(self):
 		report = load_json(ROOT / curator.REPORT_PATH)
-		checked = report["photo_check"]["placements"]
+		parts, devices = report["under_playfield_parts"], {item["id"]: item for item in self.definition["inputs"] + self.definition["outputs"]}
+		for identifier, names in curator.FROM_BELOW.items():
+			placements = devices[identifier]["spatial"]["placements"]
+			self.assertEqual([parts[name] for name in names], [[placement["x"], placement["y"]] for placement in placements], identifier)
+			self.assertEqual([[curator.BELOW]] * len(names), [placement["provenance"]["source_refs"] for placement in placements], identifier)
+		# Each reset coil hangs beside its own bank.
+		for color, bank in curator.BANKS.items():
+			coil = parts[f"{color} bank reset coil"]
+			distances = {other: min(curator.photo_fit.distance(coil, [self.switches[address]["spatial"]["placements"][0][axis] for axis in "xy"]) for address in row["switches"]) for other, row in curator.BANKS.items()}
+			self.assertEqual(color, min(distances, key=distances.get))
+			self.assertLess(distances[color], 0.16)
+		# The flipper hubs stand off the board and show how far such a part is seen shifted.
+		offsets = {name: row["hub_offset"] for name, row in report["flipper_pivots"].items()}
+		self.assertEqual({"LeftFlipper1": (-1, -1), "LeftFlipper2": (-1, 1), "RightFlipper1": (1, -1), "RightFlipper2": (1, 1)}, {name: tuple(1 if value > 0 else -1 for value in offset) for name, offset in offsets.items()})
+
+	def test_flippers_and_bumper_have_their_coils(self):
+		coils = addressed(self.definition["outputs"], curator.DIRECT)
+		self.assertEqual({1: ("device.pop-bumper", "A-1496"), 2: ("device.coin-lockout", "A-16890")}, {number: (item["id"], item["physical"]["part_number"]) for number, item in coils.items()})
+		objects = load_json(ROOT / curator.OBJECTS_PATH)["objects"]
+		pivots = {46: ("virtual.right-flippers-hold-synthetic", "A6J5-5", ["RightFlipper2", "RightFlipper1"]), 48: ("virtual.left-flippers-hold-synthetic", "A6J5-4", ["LeftFlipper2", "LeftFlipper1"])}
+		for address, (identifier, connection, names) in pivots.items():
+			item = self.solenoids[address]
+			self.assertEqual((identifier, "coil", 2, connection), (item["id"], item["kind"], item["physical"]["quantity"], item["wiring"]["power_connection"]))
+			placements = [[placement["x"], placement["y"]] for placement in item["spatial"]["placements"]]
+			self.assertEqual([f"{identifier}.effect-1", f"{identifier}.effect-2"], [placement["id"] for placement in item["spatial"]["placements"]])
+			for name, coil in zip(names, placements, strict=True):
+				# Each coil hangs beside its own flipper, nearer to it than to the other three.
+				self.assertEqual(name, min((other for _, _, row in pivots.values() for other in row), key=lambda other: curator.photo_fit.distance(coil, objects[other])))
+				self.assertIn(f"x {objects[name][0]}, y {objects[name][1]}", item["physical"]["notes"])
+			self.assertEqual("virtual", self.solenoids[address - 1]["kind"])
+		mechanisms = {item["id"]: item for item in self.definition["mechanisms"]}
+		self.assertEqual((["device.pop-bumper"], ["switch.pop-bumper-firing", "switch.pop-bumper"]), tuple(mechanisms["mechanism.pop-bumper"][key] for key in ("actuators", "sensors")))
+		self.assertEqual((["virtual.left-flippers-hold-synthetic"], ["switch.left-flipper-button", "switch.left-flippers-end-of-stroke"]), tuple(mechanisms["mechanism.left-flippers"][key] for key in ("actuators", "sensors")))
+
+	def test_lighting_without_an_address(self):
+		circuits = addressed(self.definition["outputs"], curator.ILLUMINATION)
+		self.assertEqual({1: "gi.playfield", 2: "gi.backbox", 3: "gi.coin-chutes"}, {number: item["id"] for number, item in circuits.items()})
+		placements = circuits[1]["spatial"]["placements"]
+		self.assertEqual((18, 18), (circuits[1]["physical"]["quantity"], len(placements)))
+		self.assertEqual([f"gi.playfield.emitter-{number}" for number in range(1, 19)], [placement["id"] for placement in placements])
+		# The last two are the lamps in the bumper and behind the hole.
+		self.assertLess(curator.photo_fit.distance(*([placement[axis] for axis in "xy"] for placement in (placements[16], addressed(self.definition["outputs"], curator.DIRECT)[1]["spatial"]["placements"][0]))), 0.002)
+		hole = self.switches[41]["spatial"]["placements"][0]
+		self.assertLess(abs(placements[17]["x"] - hole["x"]), 0.01)
+		self.assertLess(placements[17]["y"], hole["y"])
+		self.assertEqual({1: "Red-Orn-Orn (233)", 2: "Red-Red-Red (222)", 3: "Red-Orn-Orn (233)"}, {number: item["wiring"]["power_wire"] for number, item in circuits.items()})
+		self.assertEqual({1: 18, 2: 34, 3: 2}, {number: item["physical"]["quantity"] for number, item in circuits.items()})
+		legends = addressed(self.definition["outputs"], curator.LEGEND)
+		self.assertEqual({1: ("A6J3-15", "Red-Grn-Grn (255)"), 2: ("A6J3-1", "Orn-Blu-Blu (366)"), 3: ("A6J3-1", "Orn-Blu-Blu (366)"), 4: ("A6J3-10", "Slt-Red-Red (822)")},
+			{number: (item["wiring"]["power_connection"], item["wiring"]["power_wire"]) for number, item in legends.items()})
+
+	def test_chart_and_common_drawings_name_the_same_wires(self):
+		"""The connector pins come from drawings of System 1 in general, so their wires have to be the chart's."""
+		drawn = {row["Pin"]: row for heading in ("Light box and cabinet",) for row in curator.chart_table(ROOT, heading, curator.FACTORY_EXCERPT)}
+		for item in self.definition["outputs"]:
+			wiring = item.get("wiring", {})
+			if item["binding"]["group"] in (curator.LEGEND, curator.DIRECT, curator.ILLUMINATION) and wiring.get("power_connection", "").startswith(("A6J1", "A6J3")):
+				row = next(row for pins, row in drawn.items() if wiring["power_connection"] in pins.split(", "))
+				self.assertEqual(row["Wire"].split(", ")[0], wiring["power_wire"][-4:-1], item["id"])
+		self.assertEqual(("433", "422"), (drawn["A6J3-3"]["Wire"], drawn["A6J3-2"]["Wire"]))
+		self.assertEqual(("433", "422"), tuple(self.lamps[address]["wiring"]["control_wire"][-4:-1] for address in (4, 3)))
+		self.assertEqual({"322"}, {coil["wiring"]["power_wire"][-4:-1] for coil in (self.solenoids[7], self.solenoids[8], self.lamps[17], self.lamps[18], addressed(self.definition["outputs"], curator.DIRECT)[1])})
+
+	def test_banks_are_reset_only_with_power(self):
+		self.assertTrue(any("come on 413 times in the 91 runs, every time with lamp 1 on and lamp 2 off" in note["text"] for note in self.evidence["recreation_notes"]))
+		event = lambda kind, number, state: {"event": kind, "number": number, "state": state}
+		good = [event("lamp", 1, 1), event("solenoid", 7, 1), event("solenoid", 7, 0), event("lamp", 17, 1), event("lamp", 17, 0), event("lamp", 1, 0)]
+		self.assertEqual(2, runtime.reset_pulses("good", good))
+		for name, broken in (("no game", good[1:]), ("tilt", [event("lamp", 2, 1), *good]), ("power lost early", [*good[:4], event("lamp", 1, 0), good[4]])):
+			with self.subTest(name), self.assertRaisesRegex(RuntimeError, "without power"):
+				runtime.reset_pulses(name, broken)
+
+	def test_every_placement_is_checked_against_or_measured_in_a_photograph(self):
+		report = load_json(ROOT / curator.REPORT_PATH)
+		checked, read = report["photo_check"]["placements"], report["photograph_placements"]
 		placements = {placement["id"] for item in self.definition["inputs"] + self.definition["outputs"] if item["spatial"]["status"] == "validated" for placement in item["spatial"]["placements"]}
-		banks = {f"{bank['reset']}.effect" for bank in curator.BANKS.values()}
-		self.assertEqual(placements - banks - {"switch.tilt.sensor"}, set(checked))
-		self.assertLessEqual(banks, set(report["table_projections"]))
+		self.assertEqual((placements, set()), (set(checked) | set(read), set(checked) & set(read)))
 		self.assertEqual(len(placements), report["placement_count"])
-		self.assertEqual([f"gi{number}" for number in range(1, 18)], sorted(report["uncontrolled_parts"]["general_illumination"], key=lambda name: int(name[2:])))
+		# Only the bumper's lamp has no distance of its own; it is named as a projection.
+		self.assertEqual(["gi.playfield.emitter-17"], [identifier for identifier, row in checked.items() if set(row) == {"table_object"}])
+		self.assertLessEqual({"gi.playfield.emitter-17", "device.pop-bumper.effect"}, set(report["table_projections"]))
 
 	def test_tilt_places_only_its_playfield_contact(self):
 		tilt = self.switches[4]
 		self.assertEqual((2, "validated"), (tilt["physical"]["quantity"], tilt["spatial"]["status"]))
-		self.assertEqual([(0.374, 0.832)], [(placement["x"], placement["y"]) for placement in tilt["spatial"]["placements"]])
+		self.assertEqual([(0.366, 0.837)], [(placement["x"], placement["y"]) for placement in tilt["spatial"]["placements"]])
 
-	def test_photographs_bound_the_outhole(self):
-		frame = curator.outhole_opening()
-		opening = [frame["above"][name] for name in curator.OUTHOLE_CORNERS]
-		drain = self.switches[66]["spatial"]["placements"][0]
-		self.assertTrue(curator.photo_fit.inside((drain["x"], drain["y"]), opening))
-		self.assertFalse(curator.photo_fit.inside(curator.VPW_DRAIN, opening))
-		self.assertEqual(5, len(frame["below"]))
+	def test_outhole_switch_lies_at_the_resting_ball(self):
+		outhole = load_json(ROOT / curator.REPORT_PATH)["outhole"]
+		self.assertTrue(curator.photo_fit.inside(outhole["table_ball_position"], [outhole["corners"][name] for name in curator.OUTHOLE_CORNERS]))
+		self.assertLessEqual(outhole["distance_to_switch"], curator.LIMITS["below"])
+
+	def test_edges_of_the_board_meet_in_its_corners(self):
+		self.assertEqual((2.0, 3.0), curator.crossing(((2, 0), (2, 1)), ((0, 3), (5, 3))))
+		x, y = curator.crossing(((0, 0), (4, 4)), ((0, 4), (4, 0)))
+		self.assertEqual((2.0, 2.0), (x, y))
 
 	def test_output_34_has_nothing_left_to_light(self):
 		inserts = {int(name[2:]) for name in load_json(ROOT / curator.PHOTOS_PATH)["above"]["insert_centres"]} | {11, 12}
@@ -258,20 +335,50 @@ class CountDownTests(unittest.TestCase):
 		notes = load_json(ROOT / "controllers/pinmame/gts1.json")["groups"][0]["notes"]
 		self.assertIn("8, 18, 28, 38, 48, 58, 68, 78, 79, 80, 1079 and 1080..1084", notes)
 
-	def test_a_moved_object_or_swapped_target_is_rejected(self):
+	def test_a_moved_object_or_reading_is_rejected(self):
+		def moved(seed, *path):
+			for key in path[:-1]:
+				seed = seed[key]
+			seed[path[-1]] = [seed[path[-1]][0] + 90, *seed[path[-1]][1:]]
+
+		def swapped(seed):
+			points = seed["objects"]
+			points["sw30"], points["sw34"] = points["sw34"], points["sw30"]
+
+		def shifted(name):
+			def change(seed):
+				seed["objects"][name][0] += 0.05
+			return change
+
+		changes = {
+			"moved insert": (curator.OBJECTS_PATH, shifted("li15")), "swapped targets": (curator.OBJECTS_PATH, swapped), "moved lamp hole": (curator.OBJECTS_PATH, shifted("gi13")), "moved rubber": (curator.OBJECTS_PATH, shifted("sw53c")),
+			"moved bumper lamp": (curator.OBJECTS_PATH, shifted("gi17")), "moved ball": (curator.OBJECTS_PATH, shifted("Drain")),
+			"print corner": (curator.PHOTOS_PATH, lambda seed: moved(seed, "above", "artwork_points", "print, left front")),
+			"bare board": (curator.PHOTOS_PATH, lambda seed: moved(seed, "board", "scoring_contact_openings", "sw53g")),
+			"board outline": (curator.PHOTOS_PATH, lambda seed: moved(seed, "below", "outline", "right notch")),
+			"socket": (curator.PHOTOS_PATH, lambda seed: moved(seed, "below", "general_illumination_sockets", "gi4")),
+			"contact from below": (curator.PHOTOS_PATH, lambda seed: moved(seed, "below", "scoring_contacts", "sw53i")),
+			"flipper hub": (curator.PHOTOS_PATH, lambda seed: moved(seed, "below", "flipper_hubs", "LeftFlipper2")),
+			"part off the board": (curator.PHOTOS_PATH, lambda seed: seed["below"]["parts"].update({"yellow bank reset coil": [1190, 1654]})),
+			"another photograph": (curator.PHOTOS_PATH, lambda seed: seed["board"].update(path="gottlieb.count-down.1979/photos/other.jpeg")),
+			"another digest": (curator.PHOTOS_PATH, lambda seed: seed["below"].update(sha256="ab" * 32)),
+			"another picture size": (curator.PHOTOS_PATH, lambda seed: seed["artwork"].update(pixels=[1984, 4096])),
+			"missing socket": (curator.PHOTOS_PATH, lambda seed: seed["below"]["general_illumination_sockets"].pop("gi4")),
+			"another picture": (curator.PHOTOS_PATH, lambda seed: seed["artwork"].update(sha256="ab" * 32)),
+			"missing opening": (curator.PHOTOS_PATH, lambda seed: seed["board"]["scoring_contact_openings"].pop("sw53a")),
+		}
 		with tempfile.TemporaryDirectory() as folder:
 			target = Path(folder)
 			self.copy_inputs(target)
-			original = load_json(ROOT / curator.OBJECTS_PATH)
-			for change in ("moved", "swapped"):
-				changed = copy.deepcopy(original)
-				if change == "moved":
-					changed["objects"]["li15"][0] += 0.05
-				else:
-					changed["objects"]["sw30"], changed["objects"]["sw34"] = changed["objects"]["sw34"], changed["objects"]["sw30"]
-				(target / curator.OBJECTS_PATH).write_bytes(canonical_bytes(changed))
-				with self.subTest(change), self.assertRaises(RuntimeError):
-					curator.photo_measurements(target)
+			curator.Measurements(target)
+			for name, (path, change) in changes.items():
+				original = (target / path).read_bytes()
+				seed = load_json(target / path)
+				change(seed)
+				(target / path).write_bytes(canonical_bytes(seed))
+				with self.subTest(name), self.assertRaises(RuntimeError):
+					curator.Measurements(target)
+				(target / path).write_bytes(original)
 
 	def test_rom_runs_carry_the_documented_rules(self):
 		observations = self.evidence["runtime"]["observations"]

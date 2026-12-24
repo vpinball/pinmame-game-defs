@@ -786,7 +786,7 @@
       "normally_closed": false,
       "physical": {
         "location": "cabinet and under the playfield",
-        "notes": "Normally open contacts in parallel: the pendulum tilt in the cabinet and a weighted tilt under the lower playfield beside the left lower flipper, to which the placement belongs. Option S12 decides whether a tilt loses the ball or the game. The CPU board has strobe 4 on A1J6-7 beside the coin-door strobes and on A1J7-6; the chart lists only A1J7-6. Which pins the tilt circuit uses is not recorded. Chart: \"Tilt\", the switch's own wire Brn-Blu-Blu (166).",
+        "notes": "Normally open contacts in parallel: the pendulum tilt in the cabinet and a weighted tilt under the lower playfield beside the left lower flipper, to which the placement belongs. Option S12 decides whether a tilt loses the ball or the game. The CPU board has strobe 4 on A1J6-7 beside the coin-door strobes and on A1J7-6; the chart lists only A1J7-6. The common factory drawing of the cabinet has its tilt switch on A6J1-6, wire 155, against return 0, but not where that wire comes from. Chart: \"Tilt\", the switch's own wire Brn-Blu-Blu (166).",
         "quantity": 2,
         "switch_type": "tilt"
       },
@@ -795,6 +795,7 @@
           "technical-chart.count-down",
           "pinmame.core.gts1",
           "schematic.gottlieb-control-board-switches",
+          "schematic.system-1-light-box",
           "vpm-library.gts1",
           "repair-guide.system-1",
           "runtime.count-down.service-tests-and-gameplay",
@@ -811,15 +812,14 @@
             "id": "switch.tilt.sensor",
             "provenance": {
               "source_refs": [
-                "photo.count-down.under-playfield",
-                "vpx-table.count-down-jpsalas"
+                "photo.count-down.under-playfield"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.374,
-            "y": 0.832
+            "x": 0.366,
+            "y": 0.837
           }
         ],
         "status": "validated"
@@ -2413,8 +2413,7 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.count-down-jpsalas",
-                "photo.count-down.stripped-playfield",
-                "photo.count-down.under-playfield"
+                "photo.count-down.stripped-playfield"
               ],
               "status": "validated"
             },
@@ -2838,7 +2837,7 @@
       "label": "Pop Bumper",
       "normally_closed": false,
       "physical": {
-        "notes": "The bumper's scoring contact, 1,000 points. The coil is fired by the bumper's own switch and not by the CPU. Chart: \"Pop Bumper\", the switch's own wire Red-Grn-Grn (255)."
+        "notes": "The scoring contact in the pop bumper's stack, 1,000 points. The coil is fired by the other contact and not by the CPU. Chart: \"Pop Bumper\", the switch's own wire Red-Grn-Grn (255)."
       },
       "provenance": {
         "source_refs": [
@@ -2847,7 +2846,8 @@
           "runtime.count-down.service-tests-and-gameplay",
           "vpx-script.count-down-jpsalas",
           "pinmame.core.gts1",
-          "photo.count-down.stripped-playfield"
+          "photo.count-down.stripped-playfield",
+          "photo.count-down.under-playfield"
         ],
         "status": "validated"
       },
@@ -2857,15 +2857,14 @@
             "id": "switch.pop-bumper.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.count-down-jpsalas",
-                "photo.count-down.stripped-playfield"
+                "photo.count-down.under-playfield"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.453633,
-            "y": 0.321073
+            "x": 0.479,
+            "y": 0.242
           }
         ],
         "status": "validated"
@@ -2957,7 +2956,7 @@
       "label": "10-Point Contacts (Ten in Parallel)",
       "normally_closed": false,
       "physical": {
-        "notes": "Ten leaf contacts behind rubber, all on this one address: four at the outer ends of the top banks (a, b, e, f), one beside each upper side lane (c, d), one behind each side bank (g, h) and one in each triangle above the lower flippers (i, j). 10 points; every hit swaps the lit star button and turns the hole's 5,000 on or off. None of them kicks the ball. Chart: \"10 Point Switches (10)\", the switch's own wire Orn-Blk.",
+        "notes": "Ten leaf contacts behind rubber, all on this one address: four at the outer ends of the top banks (a, b, e, f), one beside each upper side lane (c, d), one behind each side bank (g, h) and one in each triangle above the lower flippers (i, j). 10 points; every hit swaps the lit star button and turns the hole's 5,000 on or off. None of them kicks the ball. Each is placed at its opening in the board, just behind the rubber the table marks. Chart: \"10 Point Switches (10)\", the switch's own wire Orn-Blk.",
         "quantity": 10
       },
       "provenance": {
@@ -2967,7 +2966,8 @@
           "runtime.count-down.service-tests-and-gameplay",
           "vpx-script.count-down-jpsalas",
           "pinmame.core.gts1",
-          "photo.count-down.stripped-playfield"
+          "photo.count-down.stripped-playfield",
+          "photo.count-down.bare-board"
         ],
         "status": "validated"
       },
@@ -2977,141 +2977,153 @@
             "id": "switch.ten-point-contacts.sensor-1",
             "provenance": {
               "source_refs": [
-                "vpx-table.count-down-jpsalas",
-                "photo.count-down.stripped-playfield"
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
+                "vpx-table.count-down-jpsalas"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.286488,
-            "y": 0.149428
+            "x": 0.282,
+            "y": 0.154
           },
           {
             "id": "switch.ten-point-contacts.sensor-2",
             "provenance": {
               "source_refs": [
-                "vpx-table.count-down-jpsalas",
-                "photo.count-down.stripped-playfield"
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
+                "vpx-table.count-down-jpsalas"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.649752,
-            "y": 0.137506
+            "x": 0.65,
+            "y": 0.143
           },
           {
             "id": "switch.ten-point-contacts.sensor-3",
             "provenance": {
               "source_refs": [
-                "vpx-table.count-down-jpsalas",
-                "photo.count-down.stripped-playfield"
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
+                "vpx-table.count-down-jpsalas"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.120124,
-            "y": 0.315113
+            "x": 0.107,
+            "y": 0.317
           },
           {
             "id": "switch.ten-point-contacts.sensor-4",
             "provenance": {
               "source_refs": [
-                "vpx-table.count-down-jpsalas",
-                "photo.count-down.stripped-playfield"
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
+                "vpx-table.count-down-jpsalas"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.78928,
-            "y": 0.311337
+            "x": 0.793,
+            "y": 0.314
           },
           {
             "id": "switch.ten-point-contacts.sensor-5",
             "provenance": {
               "source_refs": [
-                "vpx-table.count-down-jpsalas",
-                "photo.count-down.stripped-playfield"
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
+                "vpx-table.count-down-jpsalas"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.654403,
-            "y": 0.193191
+            "x": 0.654,
+            "y": 0.194
           },
           {
             "id": "switch.ten-point-contacts.sensor-6",
             "provenance": {
               "source_refs": [
-                "vpx-table.count-down-jpsalas",
-                "photo.count-down.stripped-playfield"
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
+                "vpx-table.count-down-jpsalas"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.252668,
-            "y": 0.195117
+            "x": 0.252,
+            "y": 0.193
           },
           {
             "id": "switch.ten-point-contacts.sensor-7",
             "provenance": {
               "source_refs": [
-                "vpx-table.count-down-jpsalas",
-                "photo.count-down.stripped-playfield"
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
+                "vpx-table.count-down-jpsalas"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.739988,
-            "y": 0.530295
+            "x": 0.744,
+            "y": 0.528
           },
           {
             "id": "switch.ten-point-contacts.sensor-8",
             "provenance": {
               "source_refs": [
-                "vpx-table.count-down-jpsalas",
-                "photo.count-down.stripped-playfield"
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
+                "vpx-table.count-down-jpsalas"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.164809,
-            "y": 0.52938
+            "x": 0.156,
+            "y": 0.528
           },
           {
             "id": "switch.ten-point-contacts.sensor-9",
             "provenance": {
               "source_refs": [
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
                 "vpx-table.count-down-jpsalas",
-                "photo.count-down.stripped-playfield"
+                "photo.count-down.under-playfield"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.222441,
-            "y": 0.687121
+            "x": 0.222,
+            "y": 0.687
           },
           {
             "id": "switch.ten-point-contacts.sensor-10",
             "provenance": {
               "source_refs": [
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
                 "vpx-table.count-down-jpsalas",
-                "photo.count-down.stripped-playfield"
+                "photo.count-down.under-playfield"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.679472,
-            "y": 0.688005
+            "x": 0.681,
+            "y": 0.685
           }
         ],
         "status": "validated"
@@ -3699,7 +3711,7 @@
       "label": "Outhole",
       "normally_closed": false,
       "physical": {
-        "notes": "Closed while the ball waits in the outhole. The factory drawing has it as the OUTHOLE SW INPUT. Not part of the matrix: the ball grounds CPU connector A1J7 pin 1, so the chart does not list it. It ends the ball in play."
+        "notes": "Closed while the ball waits in the outhole. The factory drawing has it as the OUTHOLE SW INPUT. Not part of the matrix: the ball grounds CPU connector A1J7 pin 1, so the chart does not list it. It ends the ball in play. Placed at the leaf switch, seen from below; the ball lies just in front of it."
       },
       "provenance": {
         "source_refs": [
@@ -3719,16 +3731,14 @@
             "id": "switch.outhole.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.count-down-jpsalas",
-                "photo.count-down.stripped-playfield",
                 "photo.count-down.under-playfield"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.455454,
-            "y": 0.953002
+            "x": 0.456,
+            "y": 0.935
           }
         ],
         "status": "validated"
@@ -4173,6 +4183,7 @@
         "source_refs": [
           "pinmame.core.gts1",
           "schematic.gottlieb-control-board-inputs",
+          "schematic.system-1-light-box",
           "vpm-library.gts1",
           "repair-guide.system-1",
           "runtime.count-down.service-tests-and-gameplay"
@@ -4187,6 +4198,7 @@
           "source_refs": [
             "pinmame.core.gts1",
             "schematic.gottlieb-control-board-inputs",
+            "schematic.system-1-light-box",
             "vpm-library.gts1",
             "repair-guide.system-1",
             "runtime.count-down.service-tests-and-gameplay"
@@ -5718,6 +5730,159 @@
         "reason": "dip_switch",
         "status": "not_applicable"
       }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 1,
+        "group": "physical.input.direct"
+      },
+      "id": "switch.pop-bumper-firing",
+      "kind": "switch",
+      "label": "Pop Bumper Firing Contact",
+      "normally_closed": false,
+      "physical": {
+        "notes": "Closes when the ball presses the bumper's skirt and fires the coil, if the T and Q relays supply it. The other contact in the same stack is closed by the moving coil and scores, on switch 51. Placed at the stack, seen from below, behind the bumper's axis. A 24 V contact in the coil's own circuit. The CPU does not read it and PinMAME has no address for it; the binding is this record's own.",
+        "quantity": 1,
+        "switch_type": "leaf"
+      },
+      "provenance": {
+        "source_refs": [
+          "repair-guide.system-1",
+          "schematic.system-1-uncontrolled-coils",
+          "photo.count-down.under-playfield"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.pop-bumper-firing.sensor",
+            "provenance": {
+              "source_refs": [
+                "photo.count-down.under-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.479,
+            "y": 0.242
+          }
+        ],
+        "status": "validated"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 2,
+        "group": "physical.input.direct"
+      },
+      "id": "switch.left-flippers-end-of-stroke",
+      "kind": "switch",
+      "label": "Left Flippers End-of-Stroke Contacts",
+      "normally_closed": true,
+      "physical": {
+        "notes": "One at each of the two flippers. Normally closed: it bridges the 40 ohm winding, so the coil pulls with the 2.8 ohm winding alone. The crank opens it at the end of the stroke, which puts both windings in series to hold. Nothing reports it; a recreation needs it only as a description. Placed at the contacts, seen from below. A 24 V contact in the coil's own circuit. The CPU does not read it and PinMAME has no address for it; the binding is this record's own.",
+        "quantity": 2,
+        "switch_type": "leaf"
+      },
+      "provenance": {
+        "source_refs": [
+          "repair-guide.system-1",
+          "photo.count-down.under-playfield"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.left-flippers-end-of-stroke.sensor-1",
+            "provenance": {
+              "source_refs": [
+                "photo.count-down.under-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.148,
+            "y": 0.807
+          },
+          {
+            "id": "switch.left-flippers-end-of-stroke.sensor-2",
+            "provenance": {
+              "source_refs": [
+                "photo.count-down.under-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.139,
+            "y": 0.353
+          }
+        ],
+        "status": "validated"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 3,
+        "group": "physical.input.direct"
+      },
+      "id": "switch.right-flippers-end-of-stroke",
+      "kind": "switch",
+      "label": "Right Flippers End-of-Stroke Contacts",
+      "normally_closed": true,
+      "physical": {
+        "notes": "One at each of the two flippers. Normally closed: it bridges the 40 ohm winding, so the coil pulls with the 2.8 ohm winding alone. The crank opens it at the end of the stroke, which puts both windings in series to hold. Nothing reports it; a recreation needs it only as a description. Placed at the contacts, seen from below. A 24 V contact in the coil's own circuit. The CPU does not read it and PinMAME has no address for it; the binding is this record's own.",
+        "quantity": 2,
+        "switch_type": "leaf"
+      },
+      "provenance": {
+        "source_refs": [
+          "repair-guide.system-1",
+          "photo.count-down.under-playfield"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.right-flippers-end-of-stroke.sensor-1",
+            "provenance": {
+              "source_refs": [
+                "photo.count-down.under-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.759,
+            "y": 0.806
+          },
+          {
+            "id": "switch.right-flippers-end-of-stroke.sensor-2",
+            "provenance": {
+              "source_refs": [
+                "photo.count-down.under-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.775,
+            "y": 0.349
+          }
+        ],
+        "status": "validated"
+      }
     }
   ],
   "knowledge": {
@@ -5750,7 +5915,7 @@
       "actuators": [
         "device.red-drop-target-reset"
       ],
-      "behavior": "Four targets in line, numbered front to rear along the left side. At rest all four stand. A struck target drops, closes its switch and stays down. When the fourth is down the ROM fires the common reset coil and lights the bank's 5,000 insert and its bottom lane. With three balls a game (S9 on) it also scores 5,000; with five it adds nothing. The reset also fires at the start of every ball. It is the third link of the multiplier chain (4X with green and yellow). The ROM cannot drop a target and has no other sign that the reset worked than the four switches opening.",
+      "behavior": "Four targets in line, numbered front to rear along the left side. At rest all four stand. A struck target drops, closes its switch and stays down. When the fourth is down the ROM fires the common reset coil and lights the bank's 5,000 insert and its bottom lane. With three balls a game (S9 on) it also scores 5,000; with five it adds nothing. The reset also fires at the start of every ball. It is the third link of the multiplier chain (4X with green and yellow). The ROM cannot drop a target and has no other sign that the reset worked than the four switches opening. The coil shares the pop bumper's supply through the contacts of the T and Q relays, so it can only pull while solenoid 17 is on. In the harness runs the ROM never fired it at another time.",
       "id": "mechanism.red-drop-targets",
       "kind": "drop_target_bank",
       "label": "Red Four-Target Drop Bank",
@@ -5760,6 +5925,7 @@
           "runtime.count-down.service-tests-and-gameplay",
           "technical-chart.count-down",
           "photo.count-down.instruction-card",
+          "schematic.system-1-uncontrolled-coils",
           "photo.count-down.under-playfield"
         ],
         "status": "validated"
@@ -5775,7 +5941,7 @@
       "actuators": [
         "device.green-drop-target-reset"
       ],
-      "behavior": "Four targets in line, numbered left to right across the upper left. At rest all four stand. A struck target drops, closes its switch and stays down. When the fourth is down the ROM fires the common reset coil and lights the bank's 5,000 insert and its bottom lane. With three balls a game (S9 on) it also scores 5,000; with five it adds nothing. The reset also fires at the start of every ball. It is the first link of the multiplier chain (2X). The ROM cannot drop a target and has no other sign that the reset worked than the four switches opening.",
+      "behavior": "Four targets in line, numbered left to right across the upper left. At rest all four stand. A struck target drops, closes its switch and stays down. When the fourth is down the ROM fires the common reset coil and lights the bank's 5,000 insert and its bottom lane. With three balls a game (S9 on) it also scores 5,000; with five it adds nothing. The reset also fires at the start of every ball. It is the first link of the multiplier chain (2X). The ROM cannot drop a target and has no other sign that the reset worked than the four switches opening. The coil shares the pop bumper's supply through the contacts of the T and Q relays, so it can only pull while solenoid 17 is on. In the harness runs the ROM never fired it at another time.",
       "id": "mechanism.green-drop-targets",
       "kind": "drop_target_bank",
       "label": "Green Four-Target Drop Bank",
@@ -5785,6 +5951,7 @@
           "runtime.count-down.service-tests-and-gameplay",
           "technical-chart.count-down",
           "photo.count-down.instruction-card",
+          "schematic.system-1-uncontrolled-coils",
           "photo.count-down.under-playfield"
         ],
         "status": "validated"
@@ -5800,7 +5967,7 @@
       "actuators": [
         "device.yellow-drop-target-reset"
       ],
-      "behavior": "Four targets in line, numbered left to right across the upper right. At rest all four stand. A struck target drops, closes its switch and stays down. When the fourth is down the ROM fires the common reset coil and lights the bank's 5,000 insert and its bottom lane. With three balls a game (S9 on) it also scores 5,000; with five it adds nothing. The reset also fires at the start of every ball. It is the second link of the multiplier chain (3X with green). The ROM cannot drop a target and has no other sign that the reset worked than the four switches opening.",
+      "behavior": "Four targets in line, numbered left to right across the upper right. At rest all four stand. A struck target drops, closes its switch and stays down. When the fourth is down the ROM fires the common reset coil and lights the bank's 5,000 insert and its bottom lane. With three balls a game (S9 on) it also scores 5,000; with five it adds nothing. The reset also fires at the start of every ball. It is the second link of the multiplier chain (3X with green). The ROM cannot drop a target and has no other sign that the reset worked than the four switches opening. The coil shares the pop bumper's supply through the contacts of the T and Q relays, so it can only pull while solenoid 17 is on. In the harness runs the ROM never fired it at another time.",
       "id": "mechanism.yellow-drop-targets",
       "kind": "drop_target_bank",
       "label": "Yellow Four-Target Drop Bank",
@@ -5810,6 +5977,7 @@
           "runtime.count-down.service-tests-and-gameplay",
           "technical-chart.count-down",
           "photo.count-down.instruction-card",
+          "schematic.system-1-uncontrolled-coils",
           "photo.count-down.under-playfield"
         ],
         "status": "validated"
@@ -5825,7 +5993,7 @@
       "actuators": [
         "device.blue-drop-target-reset"
       ],
-      "behavior": "Four targets in line, numbered rear to front along the right side. At rest all four stand. A struck target drops, closes its switch and stays down. When the fourth is down the ROM fires the common reset coil and lights the bank's 5,000 insert and its bottom lane. With three balls a game (S9 on) it also scores 5,000; with five it adds nothing. The reset also fires at the start of every ball. It is the last link of the multiplier chain (5X with the other three). The ROM cannot drop a target and has no other sign that the reset worked than the four switches opening.",
+      "behavior": "Four targets in line, numbered rear to front along the right side. At rest all four stand. A struck target drops, closes its switch and stays down. When the fourth is down the ROM fires the common reset coil and lights the bank's 5,000 insert and its bottom lane. With three balls a game (S9 on) it also scores 5,000; with five it adds nothing. The reset also fires at the start of every ball. It is the last link of the multiplier chain (5X with the other three). The ROM cannot drop a target and has no other sign that the reset worked than the four switches opening. The coil shares the pop bumper's supply through the contacts of the T and Q relays, so it can only pull while solenoid 17 is on. In the harness runs the ROM never fired it at another time.",
       "id": "mechanism.blue-drop-targets",
       "kind": "drop_target_bank",
       "label": "Blue Four-Target Drop Bank",
@@ -5835,6 +6003,7 @@
           "runtime.count-down.service-tests-and-gameplay",
           "technical-chart.count-down",
           "photo.count-down.instruction-card",
+          "schematic.system-1-uncontrolled-coils",
           "photo.count-down.under-playfield"
         ],
         "status": "validated"
@@ -5891,7 +6060,9 @@
       ]
     },
     {
-      "actuators": [],
+      "actuators": [
+        "device.pop-bumper"
+      ],
       "behavior": "One bumper in the upper middle. Its skirt closes a contact that fires the A-1496 coil directly, powered through the contacts of the T and Q relays, so it is dead between games and after a tilt. A second contact tells the ROM, which scores 1,000. No PinMAME output reports the coil: a recreation fires the bumper itself while solenoid 17 is on.",
       "id": "mechanism.pop-bumper",
       "kind": "other",
@@ -5906,15 +6077,15 @@
         "status": "validated"
       },
       "sensors": [
+        "switch.pop-bumper-firing",
         "switch.pop-bumper"
       ]
     },
     {
       "actuators": [
-        "virtual.left-flippers-power-synthetic",
         "virtual.left-flippers-hold-synthetic"
       ],
-      "behavior": "A long lower flipper and a short upper one at the front end of the upper left side lane, moved together by the left button. Two-winding A-17875 coils, fed directly by the button and live only while the Q relay is on and the T relay is off.",
+      "behavior": "A long lower flipper and a short upper one at the front end of the upper left side lane, moved together by the left button. Two-winding A-17875 coils, fed directly by the button and live only while the Q relay is on and the T relay is off. At the end of the stroke each flipper opens its own contact, which puts the hold winding in series.",
       "id": "mechanism.left-flippers",
       "kind": "other",
       "label": "Left Flippers (Lower and Upper)",
@@ -5929,15 +6100,15 @@
         "status": "validated"
       },
       "sensors": [
-        "switch.left-flipper-button"
+        "switch.left-flipper-button",
+        "switch.left-flippers-end-of-stroke"
       ]
     },
     {
       "actuators": [
-        "virtual.right-flippers-power-synthetic",
         "virtual.right-flippers-hold-synthetic"
       ],
-      "behavior": "The mirror image of the left pair, moved together by the right button.",
+      "behavior": "The mirror image of the left pair, moved together by the right button, with the same coils and contacts.",
       "id": "mechanism.right-flippers",
       "kind": "other",
       "label": "Right Flippers (Lower and Upper)",
@@ -5952,7 +6123,8 @@
         "status": "validated"
       },
       "sensors": [
-        "switch.right-flipper-button"
+        "switch.right-flipper-button",
+        "switch.right-flippers-end-of-stroke"
       ]
     },
     {
@@ -5960,7 +6132,7 @@
         "relay.game-over-q",
         "relay.tilt-t"
       ],
-      "behavior": "Q pulls in at the start of a game and stays in to its end: it gives the flippers and the bumper their power and switches the backglass legends. A tilt pulls T in. T's contacts cut the flippers, the bumper, the controlled lamps and the playfield's general illumination, and nothing scores. With option S12 on the outhole kicker keeps its supply: the ROM pulses it while the tilted ball lies in the outhole, and lets T go when the outhole switch opens, a tenth of a second before it raises the banks. With S12 off the game ends at once: T and Q both drop within a few hundredths of a second, and the ball that then reaches the outhole is not kicked. Opening a slam contact ends the game: the knocker sounds four times and Q drops about a second and a half later. The ROM goes on publishing the lamps it wants lit during a tilt, so a recreation must darken all playfield lamps itself while lamp 2 is on.",
+      "behavior": "Q pulls in at the start of a game and stays in to its end: it gives the flippers, the bumper and the bank resets their power and switches the backglass legends. A tilt pulls T in. T's contacts cut the flippers, the bumper, the bank resets, the controlled lamps of the playfield and its general illumination, and nothing scores. With option S12 on the outhole kicker keeps its supply: the ROM pulses it while the tilted ball lies in the outhole, and lets T go when the outhole switch opens, a tenth of a second before it raises the banks. With S12 off the game ends at once: T and Q both drop within a few hundredths of a second, and the ball that then reaches the outhole is not kicked. Opening a slam contact ends the game: the knocker sounds four times and Q drops about a second and a half later. The ROM goes on publishing the lamps it wants lit during a tilt, so a recreation must darken all playfield lamps itself while lamp 2 is on.",
       "id": "mechanism.game-and-tilt-relays",
       "kind": "other",
       "label": "Game Over (Q) and Tilt (T) Relays",
@@ -5972,7 +6144,9 @@
           "technical-chart.count-down",
           "schematic.count-down-playfield-coils",
           "schematic.system-1-uncontrolled-coils",
-          "schematic.system-1-controlled-lamps"
+          "schematic.system-1-controlled-lamps",
+          "schematic.system-1-bottom-board",
+          "schematic.system-1-light-box"
         ],
         "status": "validated"
       },
@@ -6015,7 +6189,7 @@
       "kind": "coil",
       "label": "Outhole Kicker",
       "physical": {
-        "notes": "Kicks the ball from the outhole into the shooter lane, at the start of a game and after each ball that is followed by another. After the last ball it stays quiet until the next game starts.",
+        "notes": "Kicks the ball from the outhole into the shooter lane, at the start of a game and after each ball that is followed by another. After the last ball it stays quiet until the next game starts. Placed at the coil, seen from below, which stands to the right of the outhole.",
         "part_number": "A-16570"
       },
       "provenance": {
@@ -6037,16 +6211,14 @@
             "id": "device.outhole-kicker.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.count-down-jpsalas",
-                "photo.count-down.stripped-playfield",
                 "photo.count-down.under-playfield"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.455454,
-            "y": 0.953002
+            "x": 0.606,
+            "y": 0.941
           }
         ],
         "status": "validated"
@@ -6361,7 +6533,7 @@
       "kind": "coil",
       "label": "Hole Kicker",
       "physical": {
-        "notes": "Kicks the ball out of the top centre hole after its score has been counted.",
+        "notes": "Kicks the ball out of the top centre hole after its score has been counted. Placed at the coil, seen from below, just behind the hole.",
         "part_number": "A-16570"
       },
       "provenance": {
@@ -6383,16 +6555,14 @@
             "id": "device.hole-kicker.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.count-down-jpsalas",
-                "photo.count-down.stripped-playfield",
                 "photo.count-down.under-playfield"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.450263,
-            "y": 0.149342
+            "x": 0.448,
+            "y": 0.169
           }
         ],
         "status": "validated"
@@ -6437,7 +6607,7 @@
       "kind": "coil",
       "label": "Green Drop Target Bank Reset",
       "physical": {
-        "notes": "Raises all four green targets at once. It fires when the bank has been completed and at the start of every ball. Placed at the centre of the four targets it lifts, a projection; the coil itself hangs under the playfield beside the bank. Power through a 2 A slow-blow fuse on the playfield.",
+        "notes": "Raises all four green targets at once. It fires when the bank has been completed and at the start of every ball. Its power wire, 322, is the pop bumper's and the flipper buttons', which passes the contacts of the T and Q relays, so the coil can only pull while solenoid 17 is on. In the harness runs the ROM never fired it at another time. Placed at the coil, seen from below, which hangs under the playfield beside the bank. Power through a 2 A slow-blow fuse on the playfield.",
         "part_number": "A-18318"
       },
       "provenance": {
@@ -6449,7 +6619,9 @@
           "pinmame.core.gts1",
           "repair-guide.system-1",
           "schematic.count-down-playfield-coils",
-          "photo.count-down.under-playfield"
+          "photo.count-down.under-playfield",
+          "schematic.system-1-uncontrolled-coils",
+          "schematic.system-1-bottom-board"
         ],
         "status": "validated"
       },
@@ -6459,16 +6631,14 @@
             "id": "device.green-drop-target-reset.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.count-down-jpsalas",
-                "photo.count-down.stripped-playfield",
                 "photo.count-down.under-playfield"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.254167,
-            "y": 0.206195
+            "x": 0.091,
+            "y": 0.244
           }
         ],
         "status": "validated"
@@ -6513,7 +6683,7 @@
       "kind": "coil",
       "label": "Red Drop Target Bank Reset",
       "physical": {
-        "notes": "Raises all four red targets at once. It fires when the bank has been completed and at the start of every ball. Placed at the centre of the four targets it lifts, a projection; the coil itself hangs under the playfield beside the bank. Power through a 2 A slow-blow fuse on the playfield.",
+        "notes": "Raises all four red targets at once. It fires when the bank has been completed and at the start of every ball. Its power wire, 322, is the pop bumper's and the flipper buttons', which passes the contacts of the T and Q relays, so the coil can only pull while solenoid 17 is on. In the harness runs the ROM never fired it at another time. Placed at the coil, seen from below, which hangs under the playfield beside the bank. Power through a 2 A slow-blow fuse on the playfield.",
         "part_number": "A-18318"
       },
       "provenance": {
@@ -6525,7 +6695,9 @@
           "pinmame.core.gts1",
           "repair-guide.system-1",
           "schematic.count-down-playfield-coils",
-          "photo.count-down.under-playfield"
+          "photo.count-down.under-playfield",
+          "schematic.system-1-uncontrolled-coils",
+          "schematic.system-1-bottom-board"
         ],
         "status": "validated"
       },
@@ -6535,16 +6707,14 @@
             "id": "device.red-drop-target-reset.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.count-down-jpsalas",
-                "photo.count-down.stripped-playfield",
                 "photo.count-down.under-playfield"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.189694,
-            "y": 0.532827
+            "x": 0.329,
+            "y": 0.604
           }
         ],
         "status": "validated"
@@ -7991,14 +8161,15 @@
       },
       "id": "virtual.right-flippers-power-synthetic",
       "kind": "virtual",
-      "label": "Right Flippers Power (Synthetic)",
+      "label": "Right Flippers, Second Output",
       "physical": {
-        "notes": "PinMAME raises 45/46 and 47/48 in pairs; this pair follows button 82 while solenoid 17 is on. It stands for both right flippers, whose A-17875 coils the cabinet button feeds directly through the Q relay. There is no driver behind it and nothing to tell the two windings apart."
+        "notes": "PinMAME raises it together with 46, the output of the right flippers, from the cabinet button. It is a copy, not a second coil or a winding of its own."
       },
       "provenance": {
         "source_refs": [
           "pinmame.core.common",
           "pinmame.core.gts1",
+          "vpm-library.core",
           "vpx-script.count-down-jpsalas",
           "runtime.count-down.service-tests-and-gameplay"
         ],
@@ -8009,6 +8180,7 @@
           "source_refs": [
             "pinmame.core.common",
             "pinmame.core.gts1",
+            "vpm-library.core",
             "vpx-script.count-down-jpsalas",
             "runtime.count-down.service-tests-and-gameplay"
           ],
@@ -8031,32 +8203,67 @@
         "group": "pinmame.output.solenoid"
       },
       "id": "virtual.right-flippers-hold-synthetic",
-      "kind": "virtual",
-      "label": "Right Flippers Hold (Synthetic)",
+      "kind": "coil",
+      "label": "Right Flippers (Lower and Upper)",
       "physical": {
-        "notes": "PinMAME raises 45/46 and 47/48 in pairs; this pair follows button 82 while solenoid 17 is on. It stands for both right flippers, whose A-17875 coils the cabinet button feeds directly through the Q relay. There is no driver behind it and nothing to tell the two windings apart."
+        "notes": "Two coils, one for the lower and one for the short upper flipper, on the same button line. Each has a 2.8 ohm winding to pull and a 40 ohm winding to hold. No transistor drives them: the right button (82) closes the circuit, whose power comes through the contacts of the T and Q relays, so the flippers are dead between games and after a tilt. PinMAME raises 45 and 46 together while the button is held and solenoid 17 is on, and JPSalas's table moves both flippers from 46. VPW's moves the lower one from it and gives the upper one a callback of its own, run through the script library's FastFlips. Neither number reports one winding. Placed at the coils, which hang under the playfield beside the flippers, the lower one first. The pivot of the lower flipper is at x 0.633751, y 0.797927, that of the upper one at x 0.809882, y 0.418534. The ID dates from the time when the output was taken for a synthetic one and stays, because tables bind to it.",
+        "part_number": "A-17875",
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
+          "technical-chart.count-down",
+          "schematic.count-down-playfield-coils",
+          "schematic.system-1-uncontrolled-coils",
+          "schematic.system-1-bottom-board",
+          "repair-guide.system-1",
           "pinmame.core.common",
           "pinmame.core.gts1",
+          "vpm-library.core",
           "vpx-script.count-down-jpsalas",
-          "runtime.count-down.service-tests-and-gameplay"
+          "runtime.count-down.service-tests-and-gameplay",
+          "vpx-table.count-down-jpsalas",
+          "photo.count-down.stripped-playfield",
+          "photo.count-down.under-playfield",
+          "vpx-script.count-down-vpw"
         ],
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "pinmame.core.common",
-            "pinmame.core.gts1",
-            "vpx-script.count-down-jpsalas",
-            "runtime.count-down.service-tests-and-gameplay"
-          ],
-          "status": "validated"
-        },
-        "reason": "virtual",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "virtual.right-flippers-hold-synthetic.effect-1",
+            "provenance": {
+              "source_refs": [
+                "photo.count-down.under-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.747,
+            "y": 0.778
+          },
+          {
+            "id": "virtual.right-flippers-hold-synthetic.effect-2",
+            "provenance": {
+              "source_refs": [
+                "photo.count-down.under-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.701,
+            "y": 0.322
+          }
+        ],
+        "status": "validated"
+      },
+      "wiring": {
+        "board": "Uncontrolled, bottom board harness",
+        "power_connection": "A6J5-5",
+        "power_wire": "Orn-Grn-Grn (355)"
       }
     },
     {
@@ -8073,14 +8280,15 @@
       },
       "id": "virtual.left-flippers-power-synthetic",
       "kind": "virtual",
-      "label": "Left Flippers Power (Synthetic)",
+      "label": "Left Flippers, Second Output",
       "physical": {
-        "notes": "PinMAME raises 45/46 and 47/48 in pairs; this pair follows button 84 while solenoid 17 is on. It stands for both left flippers, whose A-17875 coils the cabinet button feeds directly through the Q relay. There is no driver behind it and nothing to tell the two windings apart."
+        "notes": "PinMAME raises it together with 48, the output of the left flippers, from the cabinet button. It is a copy, not a second coil or a winding of its own."
       },
       "provenance": {
         "source_refs": [
           "pinmame.core.common",
           "pinmame.core.gts1",
+          "vpm-library.core",
           "vpx-script.count-down-jpsalas",
           "runtime.count-down.service-tests-and-gameplay"
         ],
@@ -8091,6 +8299,7 @@
           "source_refs": [
             "pinmame.core.common",
             "pinmame.core.gts1",
+            "vpm-library.core",
             "vpx-script.count-down-jpsalas",
             "runtime.count-down.service-tests-and-gameplay"
           ],
@@ -8113,32 +8322,68 @@
         "group": "pinmame.output.solenoid"
       },
       "id": "virtual.left-flippers-hold-synthetic",
-      "kind": "virtual",
-      "label": "Left Flippers Hold (Synthetic)",
+      "kind": "coil",
+      "label": "Left Flippers (Lower and Upper)",
       "physical": {
-        "notes": "PinMAME raises 45/46 and 47/48 in pairs; this pair follows button 84 while solenoid 17 is on. It stands for both left flippers, whose A-17875 coils the cabinet button feeds directly through the Q relay. There is no driver behind it and nothing to tell the two windings apart."
+        "notes": "Two coils, one for the lower and one for the short upper flipper, on the same button line. Each has a 2.8 ohm winding to pull and a 40 ohm winding to hold. No transistor drives them: the left button (84) closes the circuit, whose power comes through the contacts of the T and Q relays, so the flippers are dead between games and after a tilt. PinMAME raises 47 and 48 together while the button is held and solenoid 17 is on, and JPSalas's table moves both flippers from 48. VPW's moves the lower one from it and gives the upper one a callback of its own, run through the script library's FastFlips. Neither number reports one winding. Placed at the coils, which hang under the playfield beside the flippers, the lower one first. The pivot of the lower flipper is at x 0.270078, y 0.797601, that of the upper one at x 0.097223, y 0.420413. The ID dates from the time when the output was taken for a synthetic one and stays, because tables bind to it.",
+        "part_number": "A-17875",
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
+          "technical-chart.count-down",
+          "schematic.count-down-playfield-coils",
+          "schematic.system-1-uncontrolled-coils",
+          "schematic.system-1-bottom-board",
+          "schematic.system-1-light-box",
+          "repair-guide.system-1",
           "pinmame.core.common",
           "pinmame.core.gts1",
+          "vpm-library.core",
           "vpx-script.count-down-jpsalas",
-          "runtime.count-down.service-tests-and-gameplay"
+          "runtime.count-down.service-tests-and-gameplay",
+          "vpx-table.count-down-jpsalas",
+          "photo.count-down.stripped-playfield",
+          "photo.count-down.under-playfield",
+          "vpx-script.count-down-vpw"
         ],
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "pinmame.core.common",
-            "pinmame.core.gts1",
-            "vpx-script.count-down-jpsalas",
-            "runtime.count-down.service-tests-and-gameplay"
-          ],
-          "status": "validated"
-        },
-        "reason": "virtual",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "virtual.left-flippers-hold-synthetic.effect-1",
+            "provenance": {
+              "source_refs": [
+                "photo.count-down.under-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.161,
+            "y": 0.78
+          },
+          {
+            "id": "virtual.left-flippers-hold-synthetic.effect-2",
+            "provenance": {
+              "source_refs": [
+                "photo.count-down.under-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.227,
+            "y": 0.332
+          }
+        ],
+        "status": "validated"
+      },
+      "wiring": {
+        "board": "Uncontrolled, bottom board harness",
+        "power_connection": "A6J5-4",
+        "power_wire": "Orn-Yel-Yel (344)"
       }
     },
     {
@@ -8173,7 +8418,7 @@
       "kind": "relay",
       "label": "Game Over Relay (Q)",
       "physical": {
-        "notes": "Under the rear of the playfield. On for the whole game and in bookkeeping: its contact feeds the flippers and the pop bumper, lights the ball-in-play legend and puts out the match and game-over legends.",
+        "notes": "Under the rear of the playfield. On for the whole game and in bookkeeping: its contact feeds the flippers, the pop bumper and the four bank resets, lights the ball-in-play legend and puts out the match and game-over legends.",
         "part_number": "A-16890"
       },
       "provenance": {
@@ -8187,7 +8432,9 @@
           "vpx-script.count-down-jpsalas",
           "photo.count-down.under-playfield",
           "schematic.system-1-uncontrolled-coils",
-          "schematic.system-1-controlled-lamps"
+          "schematic.system-1-controlled-lamps",
+          "schematic.system-1-bottom-board",
+          "schematic.system-1-light-box"
         ],
         "status": "validated"
       },
@@ -8245,7 +8492,7 @@
       "kind": "relay",
       "label": "Tilt Relay (T)",
       "physical": {
-        "notes": "Under the rear of the playfield. Pulls in on a tilt. If the tilt costs the ball (S12 on), it lets go when that ball has been kicked out of the outhole, just before the banks are raised. If it costs the game (S12 off), it drops together with the Q relay after a few hundredths of a second. Its contacts cut the supply of the flippers and the bumper, of all controlled lamps and of the playfield's general illumination, and light the Tilt legend. The outhole and hole kickers and both relays stay powered.",
+        "notes": "Under the rear of the playfield. Pulls in on a tilt. If the tilt costs the ball (S12 on), it lets go when that ball has been kicked out of the outhole, just before the banks are raised. If it costs the game (S12 off), it drops together with the Q relay after a few hundredths of a second. Its contacts cut the supply of the flippers, the bumper and the four bank resets, of the controlled lamps on the playfield and of its general illumination, and light the Tilt legend. The lamps of the light box keep theirs. The outhole and hole kickers and both relays stay powered.",
         "part_number": "A-16890"
       },
       "provenance": {
@@ -8259,7 +8506,9 @@
           "vpx-script.count-down-jpsalas",
           "photo.count-down.under-playfield",
           "schematic.system-1-uncontrolled-coils",
-          "schematic.system-1-controlled-lamps"
+          "schematic.system-1-controlled-lamps",
+          "schematic.system-1-bottom-board",
+          "schematic.system-1-light-box"
         ],
         "status": "validated"
       },
@@ -8318,15 +8567,18 @@
       "label": "High Game to Date",
       "physical": {
         "location": "backbox",
-        "notes": "Backglass legend, lit while the displays show the high score between games."
+        "notes": "Backglass legend, lit while the displays show the high score between games. Its 6 V DC does not pass the T relay, so a tilt does not darken it."
       },
       "provenance": {
         "source_refs": [
           "technical-chart.count-down",
           "schematic.gottlieb-master-driver",
+          "schematic.system-1-light-box",
+          "schematic.system-1-bottom-board",
           "runtime.count-down.service-tests-and-gameplay",
           "vpx-script.count-down-jpsalas",
-          "photo.count-down.backglass-reverse"
+          "photo.count-down.backglass-reverse",
+          "photo.count-down.lit-machine"
         ],
         "status": "validated"
       },
@@ -8383,7 +8635,7 @@
       "kind": "lamp",
       "label": "Same Player Shoots Again",
       "physical": {
-        "notes": "Lit while an extra ball is due. Two bulbs: the placed playfield insert, and one in its own cup behind the SHOOT AGAIN legend of the backglass. That both hang on this output is inferred, not traced: both retained tables light the legend from here, the driver is one of the four MPS-U45, which can carry two lamps, and no other output is left for the legend.",
+        "notes": "Lit while an extra ball is due. Two bulbs: the placed playfield insert, and one in its own cup behind the SHOOT AGAIN legend of the backglass. The common factory drawing of the light box has the SHOOT AGAIN lamp on A6J3-3, wire 433, which is the wire the chart gives this output. The backglass bulb does not pass the T relay, so a tilt darkens only the insert.",
         "quantity": 2
       },
       "provenance": {
@@ -8396,7 +8648,9 @@
           "photo.count-down.sample-playfield",
           "vpx-script.count-down-vpw",
           "photo.count-down.backglass-reverse",
-          "photo.count-down.open-backbox"
+          "photo.count-down.open-backbox",
+          "schematic.system-1-light-box",
+          "schematic.system-1-bottom-board"
         ],
         "status": "validated"
       },
@@ -9288,7 +9542,7 @@
       "kind": "coil",
       "label": "Yellow Drop Target Bank Reset",
       "physical": {
-        "notes": "Raises all four yellow targets at once. It fires when the bank has been completed and at the start of every ball. Placed at the centre of the four targets it lifts, a projection; the coil itself hangs under the playfield beside the bank. Driven from a lamp output: the lamp transistor is the pre-driver of a 2N5875 power transistor under the rear of the playfield. The chart prints the pre-driver as MPS-U45 in one table and MPS-A13 in the other; the factory's driver board drawing has MPS-A13. Power through a 2 A slow-blow fuse on the playfield.",
+        "notes": "Raises all four yellow targets at once. It fires when the bank has been completed and at the start of every ball. Its power wire, 322, is the pop bumper's and the flipper buttons', which passes the contacts of the T and Q relays, so the coil can only pull while solenoid 17 is on. In the harness runs the ROM never fired it at another time. Placed at the coil, seen from below, which hangs under the playfield beside the bank. Driven from a lamp output: the lamp transistor is the pre-driver of a 2N5875 power transistor under the rear of the playfield. The chart prints the pre-driver as MPS-U45 in one table and MPS-A13 in the other; the factory's driver board drawing has MPS-A13. Power through a 2 A slow-blow fuse on the playfield.",
         "part_number": "A-18318"
       },
       "provenance": {
@@ -9300,7 +9554,9 @@
           "runtime.count-down.service-tests-and-gameplay",
           "pinmame.core.gts1",
           "vpx-script.count-down-jpsalas",
-          "photo.count-down.under-playfield"
+          "photo.count-down.under-playfield",
+          "schematic.system-1-uncontrolled-coils",
+          "schematic.system-1-bottom-board"
         ],
         "status": "validated"
       },
@@ -9310,16 +9566,14 @@
             "id": "device.yellow-drop-target-reset.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.count-down-jpsalas",
-                "photo.count-down.stripped-playfield",
                 "photo.count-down.under-playfield"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.647118,
-            "y": 0.203655
+            "x": 0.806,
+            "y": 0.244
           }
         ],
         "status": "validated"
@@ -9360,7 +9614,7 @@
       "kind": "coil",
       "label": "Blue Drop Target Bank Reset",
       "physical": {
-        "notes": "Raises all four blue targets at once. It fires when the bank has been completed and at the start of every ball. Placed at the centre of the four targets it lifts, a projection; the coil itself hangs under the playfield beside the bank. Driven from a lamp output: the lamp transistor is the pre-driver of a 2N5875 power transistor under the rear of the playfield. The chart prints the pre-driver as MPS-U45 in one table and MPS-A13 in the other; the factory's driver board drawing has MPS-A13. Power through a 2 A slow-blow fuse on the playfield.",
+        "notes": "Raises all four blue targets at once. It fires when the bank has been completed and at the start of every ball. Its power wire, 322, is the pop bumper's and the flipper buttons', which passes the contacts of the T and Q relays, so the coil can only pull while solenoid 17 is on. In the harness runs the ROM never fired it at another time. Placed at the coil, seen from below, which hangs under the playfield beside the bank. Driven from a lamp output: the lamp transistor is the pre-driver of a 2N5875 power transistor under the rear of the playfield. The chart prints the pre-driver as MPS-U45 in one table and MPS-A13 in the other; the factory's driver board drawing has MPS-A13. Power through a 2 A slow-blow fuse on the playfield.",
         "part_number": "A-18318"
       },
       "provenance": {
@@ -9372,7 +9626,9 @@
           "runtime.count-down.service-tests-and-gameplay",
           "pinmame.core.gts1",
           "vpx-script.count-down-jpsalas",
-          "photo.count-down.under-playfield"
+          "photo.count-down.under-playfield",
+          "schematic.system-1-uncontrolled-coils",
+          "schematic.system-1-bottom-board"
         ],
         "status": "validated"
       },
@@ -9382,16 +9638,14 @@
             "id": "device.blue-drop-target-reset.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.count-down-jpsalas",
-                "photo.count-down.stripped-playfield",
                 "photo.count-down.under-playfield"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.713067,
-            "y": 0.533923
+            "x": 0.578,
+            "y": 0.604
           }
         ],
         "status": "validated"
@@ -11682,6 +11936,723 @@
         "reason": "virtual",
         "status": "not_applicable"
       }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 1,
+        "group": "physical.output.direct"
+      },
+      "id": "device.pop-bumper",
+      "kind": "coil",
+      "label": "Pop Bumper Coil",
+      "physical": {
+        "notes": "The bumper's skirt closes a contact that fires the coil. Dead between games and after a tilt: its supply passes the contacts of the T and Q relays. A recreation fires it itself while solenoid 17 is on. Placed at the bumper, around whose axis it sits. No driver and no PinMAME address belong to it; the binding is this record's own.",
+        "part_number": "A-1496",
+        "quantity": 1
+      },
+      "provenance": {
+        "source_refs": [
+          "technical-chart.count-down",
+          "schematic.count-down-playfield-coils",
+          "repair-guide.system-1",
+          "schematic.system-1-uncontrolled-coils",
+          "vpx-table.count-down-jpsalas",
+          "photo.count-down.stripped-playfield",
+          "photo.count-down.under-playfield"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.pop-bumper.effect",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.count-down-jpsalas",
+                "photo.count-down.stripped-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.453633,
+            "y": 0.321073
+          }
+        ],
+        "status": "validated"
+      },
+      "wiring": {
+        "board": "Uncontrolled, playfield harness",
+        "power_wire": "Orn-Red-Red (322)"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 2,
+        "group": "physical.output.direct"
+      },
+      "id": "device.coin-lockout",
+      "kind": "coil",
+      "label": "Coin Lockout",
+      "physical": {
+        "location": "coin door",
+        "notes": "Wired straight to ground, so it is powered whenever the machine is on, a tilt included. No driver and no PinMAME address belong to it; the binding is this record's own.",
+        "part_number": "A-16890",
+        "quantity": 1
+      },
+      "provenance": {
+        "source_refs": [
+          "technical-chart.count-down",
+          "schematic.system-1-light-box",
+          "schematic.system-1-bottom-board",
+          "repair-guide.system-1"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.coin-door"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "technical-chart.count-down",
+            "schematic.system-1-light-box"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "Uncontrolled, bottom board harness",
+        "power_connection": "A6J1-11",
+        "power_wire": "Red-Pur-Pur (277)",
+        "return_component": "ground",
+        "return_connection": "A6J1-15",
+        "return_wire": "54"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 1,
+        "group": "physical.output.direct-lamp"
+      },
+      "id": "lamp.ball-in-play-legend",
+      "kind": "lamp",
+      "label": "Ball in Play Legend",
+      "physical": {
+        "location": "backbox",
+        "notes": "Lit during a game, while the Q relay is on (lamp output 1). One bulb in a cup of its own behind the glass. No driver and no PinMAME address belong to it; the binding is this record's own."
+      },
+      "provenance": {
+        "source_refs": [
+          "technical-chart.count-down",
+          "schematic.system-1-light-box",
+          "repair-guide.system-1",
+          "photo.count-down.backglass-reverse",
+          "photo.count-down.open-backbox"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.backglass"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "technical-chart.count-down",
+            "schematic.system-1-light-box"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "Bottom board transformer, through a contact of the Q relay",
+        "nominal_voltage_v": 6.3,
+        "power_connection": "A6J3-15",
+        "power_wire": "Red-Grn-Grn (255)",
+        "return_connection": "A6J3-13",
+        "return_wire": "Black (000)",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 2,
+        "group": "physical.output.direct-lamp"
+      },
+      "id": "lamp.game-over-legend",
+      "kind": "lamp",
+      "label": "Game Over Legend",
+      "physical": {
+        "location": "backbox",
+        "notes": "Lit between games, while the Q relay is off (lamp output 1), together with the match legend on the same wire. The common factory drawing of the light box gives it a #455 bulb, which blinks by itself; whether this game left the factory with one is not known. One bulb in a cup of its own behind the glass. No driver and no PinMAME address belong to it; the binding is this record's own."
+      },
+      "provenance": {
+        "source_refs": [
+          "technical-chart.count-down",
+          "schematic.system-1-light-box",
+          "repair-guide.system-1",
+          "photo.count-down.backglass-reverse",
+          "photo.count-down.open-backbox",
+          "photo.count-down.lit-machine"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.backglass"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "technical-chart.count-down",
+            "schematic.system-1-light-box"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "Bottom board transformer, through a contact of the Q relay",
+        "nominal_voltage_v": 6.3,
+        "power_connection": "A6J3-1",
+        "power_wire": "Orn-Blu-Blu (366)",
+        "return_connection": "A6J3-13",
+        "return_wire": "Black (000)",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 3,
+        "group": "physical.output.direct-lamp"
+      },
+      "id": "lamp.match-legend",
+      "kind": "lamp",
+      "label": "Match Legend",
+      "physical": {
+        "location": "backbox",
+        "notes": "The glass reads NUMBER TO MATCH. Lit between games, while the Q relay is off (lamp output 1), together with the game over legend on the same wire. One bulb in a cup of its own behind the glass. No driver and no PinMAME address belong to it; the binding is this record's own."
+      },
+      "provenance": {
+        "source_refs": [
+          "technical-chart.count-down",
+          "schematic.system-1-light-box",
+          "repair-guide.system-1",
+          "photo.count-down.backglass-reverse",
+          "photo.count-down.open-backbox",
+          "photo.count-down.lit-machine"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.backglass"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "technical-chart.count-down",
+            "schematic.system-1-light-box"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "Bottom board transformer, through a contact of the Q relay",
+        "nominal_voltage_v": 6.3,
+        "power_connection": "A6J3-1",
+        "power_wire": "Orn-Blu-Blu (366)",
+        "return_connection": "A6J3-13",
+        "return_wire": "Black (000)",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 4,
+        "group": "physical.output.direct-lamp"
+      },
+      "id": "lamp.tilt-legend",
+      "kind": "lamp",
+      "label": "Tilt Legend",
+      "physical": {
+        "location": "backbox",
+        "notes": "Lit while the T relay is on (lamp output 2). One bulb in a cup of its own behind the glass. No driver and no PinMAME address belong to it; the binding is this record's own."
+      },
+      "provenance": {
+        "source_refs": [
+          "technical-chart.count-down",
+          "schematic.system-1-light-box",
+          "repair-guide.system-1",
+          "photo.count-down.backglass-reverse",
+          "photo.count-down.open-backbox"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.backglass"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "technical-chart.count-down",
+            "schematic.system-1-light-box"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "Bottom board transformer, through a contact of the T relay",
+        "nominal_voltage_v": 6.3,
+        "power_connection": "A6J3-10",
+        "power_wire": "Slt-Red-Red (822)",
+        "return_connection": "A6J3-13",
+        "return_wire": "Black (000)",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 1,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.playfield",
+      "kind": "gi",
+      "label": "Playfield General Illumination",
+      "physical": {
+        "location": "playfield",
+        "notes": "On whenever the machine is on, except during a tilt: its current passes a contact of the T relay, so it is dark while lamp output 2 is on. The 18 sockets are counted on photographs. Sixteen stand in round holes of the board; twelve of them can be seen from below and the other four are hidden by the green and yellow banks. One stands in the bumper: a lit machine shows its cap glowing, and no controlled lamp belongs to it. One stands on a bracket behind the count-down hole and lights the hole from inside: it glows in a lit machine while the inserts beside it are dark, and its leads are the twisted pair of the other sockets, not the single wires of the controlled lamps. Bulbs #44 or #47. The connector pins are those of the common factory drawing C-19393, whose wire for the circuit is the chart's. The sources differ on its fuse: 10 A in the chart and on the drawing, 7½ A on the card in the sample game's cabinet. It has no driver and no PinMAME address; the binding is this record's own.",
+        "quantity": 18
+      },
+      "provenance": {
+        "source_refs": [
+          "technical-chart.count-down",
+          "repair-guide.system-1",
+          "schematic.system-1-bottom-board",
+          "vpx-table.count-down-jpsalas",
+          "photo.count-down.stripped-playfield",
+          "photo.count-down.bare-board",
+          "photo.count-down.under-playfield",
+          "photo.count-down.lit-machine",
+          "photo.count-down.lit-playfield-rear",
+          "photo.count-down.open-cabinet"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.playfield.emitter-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.count-down-jpsalas",
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
+                "photo.count-down.under-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.719076,
+            "y": 0.684633
+          },
+          {
+            "id": "gi.playfield.emitter-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.count-down-jpsalas",
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
+                "photo.count-down.under-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.180209,
+            "y": 0.685133
+          },
+          {
+            "id": "gi.playfield.emitter-3",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.count-down-jpsalas",
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
+                "photo.count-down.under-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.089487,
+            "y": 0.575933
+          },
+          {
+            "id": "gi.playfield.emitter-4",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.count-down-jpsalas",
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
+                "photo.count-down.under-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.086378,
+            "y": 0.51646
+          },
+          {
+            "id": "gi.playfield.emitter-5",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.count-down-jpsalas",
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
+                "photo.count-down.under-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.045963,
+            "y": 0.437497
+          },
+          {
+            "id": "gi.playfield.emitter-6",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.count-down-jpsalas",
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
+                "photo.count-down.under-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.811775,
+            "y": 0.577432
+          },
+          {
+            "id": "gi.playfield.emitter-7",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.count-down-jpsalas",
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
+                "photo.count-down.under-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.819029,
+            "y": 0.518459
+          },
+          {
+            "id": "gi.playfield.emitter-8",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.count-down-jpsalas",
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
+                "photo.count-down.under-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.857372,
+            "y": 0.437497
+          },
+          {
+            "id": "gi.playfield.emitter-9",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.count-down-jpsalas",
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
+                "photo.count-down.under-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.802449,
+            "y": 0.326049
+          },
+          {
+            "id": "gi.playfield.emitter-10",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.count-down-jpsalas",
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
+                "photo.count-down.under-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.103995,
+            "y": 0.328548
+          },
+          {
+            "id": "gi.playfield.emitter-11",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.count-down-jpsalas",
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
+                "photo.count-down.under-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.074979,
+            "y": 0.190112
+          },
+          {
+            "id": "gi.playfield.emitter-12",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.count-down-jpsalas",
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.137156,
+            "y": 0.15263
+          },
+          {
+            "id": "gi.playfield.emitter-13",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.count-down-jpsalas",
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.239748,
+            "y": 0.162125
+          },
+          {
+            "id": "gi.playfield.emitter-14",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.count-down-jpsalas",
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.634571,
+            "y": 0.166623
+          },
+          {
+            "id": "gi.playfield.emitter-15",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.count-down-jpsalas",
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.738199,
+            "y": 0.135638
+          },
+          {
+            "id": "gi.playfield.emitter-16",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.count-down-jpsalas",
+                "photo.count-down.stripped-playfield",
+                "photo.count-down.bare-board",
+                "photo.count-down.under-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.834573,
+            "y": 0.178618
+          },
+          {
+            "id": "gi.playfield.emitter-17",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.count-down-jpsalas",
+                "photo.count-down.lit-machine",
+                "photo.count-down.lit-playfield-rear"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.452768,
+            "y": 0.32165
+          },
+          {
+            "id": "gi.playfield.emitter-18",
+            "provenance": {
+              "source_refs": [
+                "photo.count-down.under-playfield",
+                "photo.count-down.lit-playfield-rear"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.445,
+            "y": 0.103
+          }
+        ],
+        "status": "validated"
+      },
+      "wiring": {
+        "board": "Bottom board transformer, uncontrolled",
+        "nominal_voltage_v": 6.3,
+        "power_connection": "A6P5-1",
+        "power_wire": "Red-Orn-Orn (233)",
+        "return_connection": "A6P4-7",
+        "return_wire": "Black (000)",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 2,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.backbox",
+      "kind": "gi",
+      "label": "Backbox General Illumination (Name and Scene Lights)",
+      "physical": {
+        "location": "backbox",
+        "notes": "The lamps that light the name and the scene on the backglass: 34 in the one lit machine whose lamp board was photographed, eleven in a row at the top and 23 below. No factory document gives their number. On whenever the machine is on, a tilt included: no relay contact lies in the circuit. The legends Ball in Play, Game Over, Match and Tilt share its return but are switched by the Q and T relays. It has no driver and no PinMAME address; the binding is this record's own.",
+        "quantity": 34
+      },
+      "provenance": {
+        "source_refs": [
+          "technical-chart.count-down",
+          "repair-guide.system-1",
+          "schematic.system-1-bottom-board",
+          "schematic.system-1-light-box",
+          "photo.count-down.open-backbox",
+          "photo.count-down.lit-machine",
+          "photo.count-down.open-cabinet"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.backglass"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "technical-chart.count-down",
+            "schematic.system-1-light-box"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "Bottom board transformer, uncontrolled",
+        "nominal_voltage_v": 6.3,
+        "power_connection": "A6J3-12",
+        "power_wire": "Red-Red-Red (222)",
+        "return_connection": "A6J3-13",
+        "return_wire": "Black (000)",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 3,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.coin-chutes",
+      "kind": "gi",
+      "label": "Coin Chute Lights",
+      "physical": {
+        "location": "coin door",
+        "notes": "Two lamps behind the coin chutes. They hang on the fuse of the playfield circuit but branch off on the bottom board, before the T relay, so a tilt leaves them on. It has no driver and no PinMAME address; the binding is this record's own.",
+        "quantity": 2
+      },
+      "provenance": {
+        "source_refs": [
+          "technical-chart.count-down",
+          "schematic.system-1-bottom-board",
+          "schematic.system-1-light-box"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.coin-door"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "technical-chart.count-down",
+            "schematic.system-1-light-box"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "Bottom board transformer, uncontrolled",
+        "nominal_voltage_v": 6.3,
+        "power_connection": "A6J1-7",
+        "power_wire": "Red-Orn-Orn (233)",
+        "return_connection": "A6J1-14",
+        "return_wire": "Black (000)",
+        "voltage_type": "ac"
+      }
     }
   ],
   "relationships": [],
@@ -11778,8 +12749,8 @@
           "method": "manual",
           "path": "evidence/excerpts/gottlieb.count-down.1979/pinrepair-system-1.md",
           "reviewed": true,
-          "sha256": "12057ef1887710af452b376c4404186fd8a8d5cadaf8dc6acc6eb8d3901a8a8c",
-          "transcribed_by": "curator, 2026-12-23"
+          "sha256": "7cc3c18b4aea294c8bcdbef2e17a509fefd16ff94e8a5aba205cd9d235215a91",
+          "transcribed_by": "curator, 2026-12-23 and 2026-12-24"
         }
       ],
       "id": "repair-guide.system-1",
@@ -11795,12 +12766,12 @@
       "excerpts": [
         {
           "id": "factory-drawings",
-          "locator": "All six drawings",
+          "locator": "All eight drawings",
           "method": "manual",
           "path": "evidence/excerpts/gottlieb.count-down.1979/factory-drawings.md",
           "reviewed": true,
-          "sha256": "653cbba341baeab77db83f7c63896741f0758f620a74ec96c9560e520030ef1c",
-          "transcribed_by": "curator, 2026-12-23"
+          "sha256": "11d5a4dd3e78212aefa4fd1c54c2d31031207aaac34ca0a67ee3ec71460e3c73",
+          "transcribed_by": "curator, 2026-12-23 and 2026-12-24"
         }
       ],
       "id": "schematic.count-down-playfield-coils",
@@ -11871,6 +12842,52 @@
       "rights": "NOASSERTION; retained locally, not redistributed",
       "sha256": "edb96d8322cac69c4f48dfaad5574fcb4e12bbd0764cd2dec3f74e8a107737fe",
       "uri": "http://www.pinrepair.com/sys1/s1lamps.gif"
+    },
+    {
+      "acquired_at": "2026-12-23T15:45:00Z",
+      "attribution": "D. Gottlieb & Co., reproduced by PinRepair",
+      "excerpts": [
+        {
+          "id": "factory-drawings",
+          "locator": "Section Bottom board",
+          "method": "manual",
+          "path": "evidence/excerpts/gottlieb.count-down.1979/factory-drawings.md",
+          "reviewed": true,
+          "sha256": "11d5a4dd3e78212aefa4fd1c54c2d31031207aaac34ca0a67ee3ec71460e3c73",
+          "transcribed_by": "curator, 2026-12-23 and 2026-12-24"
+        }
+      ],
+      "id": "schematic.system-1-bottom-board",
+      "kind": "manual",
+      "license": "NOASSERTION",
+      "locator": "Bottom board schematic C-19393, common to System 1: 6 V DC, 25 V DC and 6.3 V AC with their fuses and pins. Retained as external:pinmame-review-artifacts/gottlieb.count-down.1979/web/pinrepair-bottom1.gif.",
+      "original_filename": "bottom1.gif",
+      "rights": "NOASSERTION; retained locally, not redistributed",
+      "sha256": "76d21b21fff25a02616ef426809625e627265d6b18675ca4ac06d821e9e06cb6",
+      "uri": "http://www.pinrepair.com/sys1/bottom1.gif"
+    },
+    {
+      "acquired_at": "2026-12-23T15:45:00Z",
+      "attribution": "D. Gottlieb & Co., reproduced by PinRepair",
+      "excerpts": [
+        {
+          "id": "factory-drawings",
+          "locator": "Section Light box and cabinet",
+          "method": "manual",
+          "path": "evidence/excerpts/gottlieb.count-down.1979/factory-drawings.md",
+          "reviewed": true,
+          "sha256": "11d5a4dd3e78212aefa4fd1c54c2d31031207aaac34ca0a67ee3ec71460e3c73",
+          "transcribed_by": "curator, 2026-12-23 and 2026-12-24"
+        }
+      ],
+      "id": "schematic.system-1-light-box",
+      "kind": "manual",
+      "license": "NOASSERTION",
+      "locator": "Bottom board and light box schematic C-19410, common to System 1: backglass legends, name and scene lights, coin chute lights. Retained as external:pinmame-review-artifacts/gottlieb.count-down.1979/web/pinrepair-bottom2.gif.",
+      "original_filename": "bottom2.gif",
+      "rights": "NOASSERTION; retained locally, not redistributed",
+      "sha256": "23d85cd042fd9f06d4d1e3cb2739e8220c734c542f329236b9830128dbd07b96",
+      "uri": "http://www.pinrepair.com/sys1/bottom2.gif"
     },
     {
       "acquired_at": "2026-12-23T14:16:57Z",
@@ -11958,7 +12975,7 @@
       "license": "MIT",
       "locator": "91 harness runs of countdwn, listed with their digests in tools/seeds/gottlieb/count-down-1979-runs.json beside that of the folder's manifest.json, and retained under external:runtime-evidence/gottlieb.count-down.1979: switch, lamp and solenoid tests, scoring, bank orders, option switches and coin settings. The game PROM 422.cpu is the pinned catalog's image (CRC 51bc2df0). The authorized library holds no correct copy of the shared System 1 chip A1752CF: its only dump (CRC e0d4b405) differs from the pinned image in one bit, byte 0x9a reading 0x09 for 0x08. The run archive carries that byte corrected, which gives the pinned CRC 614a3bd9 and SHA-1 febca18fb6f96037ca82e515dd161dfcb0e4c776. A1753CE is the pinned image as found (CRC 4cd312dd).",
       "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
-      "sha256": "008e5fd93cb652ba523da5fd1774215610431cd74189ed9011fc150bca247f9a",
+      "sha256": "2754a4d1492100d9439813eaf002eef08a4acdb08460f5816ca8d032737cd2bb",
       "uri": "internal:evidence/runtime/gts1/count-down-1979.json"
     },
     {
@@ -12005,8 +13022,8 @@
           "method": "manual",
           "path": "evidence/excerpts/gottlieb.count-down.1979/backbox-photos.md",
           "reviewed": true,
-          "sha256": "f6f465dcf805e2c61da1560d0483c4529bebbf61645592ae5d31ea607394ec4e",
-          "transcribed_by": "curator, 2026-12-23"
+          "sha256": "b72edbf6126b92fcd23c4a6f354c1f74799a110d11ff33d69ae6f0c1610b64f9",
+          "transcribed_by": "curator, 2026-12-23 and 2026-12-24"
         }
       ],
       "id": "photo.count-down.backglass-reverse",
@@ -12028,8 +13045,8 @@
           "method": "manual",
           "path": "evidence/excerpts/gottlieb.count-down.1979/backbox-photos.md",
           "reviewed": true,
-          "sha256": "f6f465dcf805e2c61da1560d0483c4529bebbf61645592ae5d31ea607394ec4e",
-          "transcribed_by": "curator, 2026-12-23"
+          "sha256": "b72edbf6126b92fcd23c4a6f354c1f74799a110d11ff33d69ae6f0c1610b64f9",
+          "transcribed_by": "curator, 2026-12-23 and 2026-12-24"
         }
       ],
       "id": "photo.count-down.open-backbox",
@@ -12039,6 +13056,52 @@
       "original_filename": "169_pinside_forum_8336799_24_a45a7efa0113.jpeg",
       "rights": "NOASSERTION; retained locally, not redistributed",
       "sha256": "6154eb58e90751698a0658da6db8feeb24856cad948d37daea26efbb8c5e5afe",
+      "uri": "https://pinside.com/pinball/forum/topic/countdown-is-dirty-"
+    },
+    {
+      "acquired_at": "2026-12-23T14:28:06Z",
+      "attribution": "RightNut (Pinside)",
+      "excerpts": [
+        {
+          "id": "backbox-photos",
+          "locator": "Which lamps are lit between games",
+          "method": "manual",
+          "path": "evidence/excerpts/gottlieb.count-down.1979/backbox-photos.md",
+          "reviewed": true,
+          "sha256": "b72edbf6126b92fcd23c4a6f354c1f74799a110d11ff33d69ae6f0c1610b64f9",
+          "transcribed_by": "curator, 2026-12-23 and 2026-12-24"
+        }
+      ],
+      "id": "photo.count-down.lit-machine",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside topic 349467, post 8402409: the restored machine lit between games, with the backglass open. Retained as external:pinmame-review-artifacts/gottlieb.count-down.1979/photos/pinside-349467/188_pinside_forum_8402409_2_32b223e0aceb.jpeg.",
+      "original_filename": "188_pinside_forum_8402409_2_32b223e0aceb.jpeg",
+      "rights": "NOASSERTION; retained locally, not redistributed",
+      "sha256": "f2dcc8afb7f98f34a171c45f6289195a37868c9500b8dc107588c8f2e391507a",
+      "uri": "https://pinside.com/pinball/forum/topic/countdown-is-dirty-"
+    },
+    {
+      "acquired_at": "2026-12-23T14:28:06Z",
+      "attribution": "RightNut (Pinside)",
+      "excerpts": [
+        {
+          "id": "playfield-photos",
+          "locator": "Lamps of the general illumination",
+          "method": "manual",
+          "path": "evidence/excerpts/gottlieb.count-down.1979/playfield-photos.md",
+          "reviewed": true,
+          "sha256": "7d2f13afb31ce3a86fdefae3aac5ab491cf0f70d823d7b057517c4adce8ba4ba",
+          "transcribed_by": "curator, 2026-12-23 and 2026-12-24"
+        }
+      ],
+      "id": "photo.count-down.lit-playfield-rear",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "The same post: the lit rear of the playfield with the bumper and the hole. Retained as external:pinmame-review-artifacts/gottlieb.count-down.1979/photos/pinside-349467/187_pinside_forum_8402409_1_ad1293bbd917.jpeg.",
+      "original_filename": "187_pinside_forum_8402409_1_ad1293bbd917.jpeg",
+      "rights": "NOASSERTION; retained locally, not redistributed",
+      "sha256": "5eb19a5b357dc31d314e10dfbd9bc641473fa7a6d1d7420ae9cc53b2a08ca97c",
       "uri": "https://pinside.com/pinball/forum/topic/countdown-is-dirty-"
     },
     {
@@ -12066,6 +13129,29 @@
       "uri": "https://www.ipdb.org/images/573/image-45.png"
     },
     {
+      "acquired_at": "2026-12-23T14:20:31Z",
+      "attribution": "Jody Dugan, hosted by the Internet Pinball Database",
+      "excerpts": [
+        {
+          "id": "playfield-photos",
+          "locator": "Section Fuse card",
+          "method": "manual",
+          "path": "evidence/excerpts/gottlieb.count-down.1979/playfield-photos.md",
+          "reviewed": true,
+          "sha256": "7d2f13afb31ce3a86fdefae3aac5ab491cf0f70d823d7b057517c4adce8ba4ba",
+          "transcribed_by": "curator, 2026-12-23 and 2026-12-24"
+        }
+      ],
+      "id": "photo.count-down.open-cabinet",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "IPDB picture 74417, open cabinet of the same game with the fuse card on its bottom board. Retained as external:pinmame-review-artifacts/gottlieb.count-down.1979/photos/image-46.png.",
+      "original_filename": "image-46.png",
+      "rights": "NOASSERTION; retained locally, not redistributed",
+      "sha256": "d49c4bcdf82cc082920a10087da622ef00beea224682ee16224103bbe51684ad",
+      "uri": "https://www.ipdb.org/images/573/image-46.png"
+    },
+    {
       "acquired_at": "2026-12-23T14:27:27Z",
       "attribution": "RightNut (Pinside)",
       "id": "photo.count-down.under-playfield-restoration",
@@ -12078,6 +13164,18 @@
       "uri": "https://pinside.com/pinball/forum/topic/countdown-is-dirty-"
     },
     {
+      "acquired_at": "2026-12-23T14:27:26Z",
+      "attribution": "RightNut (Pinside)",
+      "id": "photo.count-down.bare-board",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside topic 349467, post 7950019: the bare board of the same playfield before its restoration, whole and from above. Retained as external:pinmame-review-artifacts/gottlieb.count-down.1979/photos/pinside-349467/018_pinside_forum_7950019_19_f85d4f60eda3.jpeg.",
+      "original_filename": "018_pinside_forum_7950019_19_f85d4f60eda3.jpeg",
+      "rights": "NOASSERTION; retained locally, not redistributed",
+      "sha256": "d5f7f6a3f319ec7d3d7525c30fb3933548a6a2c6c0bd1d280c5b2d6226137938",
+      "uri": "https://pinside.com/pinball/forum/topic/countdown-is-dirty-"
+    },
+    {
       "acquired_at": "2026-12-23T14:27:46Z",
       "attribution": "RightNut (Pinside)",
       "excerpts": [
@@ -12087,8 +13185,8 @@
           "method": "manual",
           "path": "evidence/excerpts/gottlieb.count-down.1979/playfield-photos.md",
           "reviewed": true,
-          "sha256": "86f0bc5325397b8aa7e54a0711f0a92d7c2ff2e72d000eba2fda41f9eb2860ee",
-          "transcribed_by": "curator, 2026-12-23"
+          "sha256": "7d2f13afb31ce3a86fdefae3aac5ab491cf0f70d823d7b057517c4adce8ba4ba",
+          "transcribed_by": "curator, 2026-12-23 and 2026-12-24"
         }
       ],
       "id": "photo.count-down.stripped-playfield",
