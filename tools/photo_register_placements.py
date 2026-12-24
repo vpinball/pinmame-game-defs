@@ -7,8 +7,10 @@ placements, a spatial report and the check of the retained files.
 A position that bears a table object's name takes the object's coordinate, and only when the register checks
 that object. Every other position is the register's own measurement. A placement is ``validated`` when the
 position was measured on the table's playfield picture or inside a page's controls, and a page whose controls
-enclose the recorded coordinate confirms that coordinate within the seed's limit; otherwise it is ``observed``.
-A recorded coordinate farther than the limit from any page's read of the part stops the build.
+enclose the recorded coordinate confirms that coordinate within the seed's limit, or when the register accepts
+it as extrapolated from two boards' photographs; otherwise it is ``observed``. A placement of the second kind
+says so in the device's notes and in the report. A recorded coordinate farther than the limit from any page's
+read of the part stops the build.
 """
 from __future__ import annotations
 
@@ -140,10 +142,18 @@ def positions(game: Game, root: Path) -> dict[str, Any]:
 			x, y, basis = *objects[name], "table object, confirmed by the photo register"
 		else:
 			x, y, basis = item["x"], item["y"], "measured in the photo register"
-		enclosed = item["enclosed"] and confirmed_inside(seed, objects, name, item["checks"], (x, y))
-		out[name] = {"x": x, "y": y, "basis": basis, "status": "validated" if enclosed else "observed", "measured": {"page": item["page"], "x": item["x"], "y": item["y"]},
+		# Asked for every position: it also stops the build when a page's read lies too far from the coordinate.
+		confirmed = confirmed_inside(seed, objects, name, item["checks"], (x, y))
+		enclosed = item["enclosed"] and confirmed
+		out[name] = {"x": x, "y": y, "basis": basis, "status": "validated" if enclosed or "extrapolation" in item else "observed", "measured": {"page": item["page"], "x": item["x"], "y": item["y"]},
 			"checks": item["checks"], "sources": [game.table.source, *sorted(refs - {game.table.source})]}
+		if "extrapolation" in item:
+			out[name]["extrapolation"] = item["extrapolation"]
 	return {"register": measured, "positions": out}
+
+
+def extrapolation_note(data: dict[str, Any]) -> str:
+	return f"extrapolated from photographs of two boards that agree within {data['disagreement']} ({register.extrapolation_figures(data)})"
 
 
 def devices_by_key(definition: dict[str, Any]) -> dict[Key, dict[str, Any]]:
@@ -160,6 +170,8 @@ def rows(game: Game, definition: dict[str, Any], root: Path) -> list[dict[str, A
 			"role": ROLES[group], "x": position["x"], "y": position["y"], "status": position["status"], "basis": position["basis"], "source_refs": [*position["sources"], *extra]}
 		if (group, address) in game.projections:
 			row["projection"] = game.projections[group, address]
+		if "extrapolation" in position:
+			row["extrapolation"] = position["extrapolation"]
 		out.append(row)
 	return out
 
@@ -176,6 +188,9 @@ def apply(game: Game, definition: dict[str, Any], root: Path) -> dict[str, Any]:
 		if "projection" in row:
 			physical = device.setdefault("physical", {})
 			physical["notes"] = (physical.get("notes", "") + f" Position: {row['projection']}.").strip()
+		if "extrapolation" in row:
+			physical = device.setdefault("physical", {})
+			physical["notes"] = (physical.get("notes", "") + f" Position {extrapolation_note(row['extrapolation'])}.").strip()
 	missing = [d["id"] for kind in ("inputs", "outputs") for d in definition[kind] if "spatial" not in d]
 	if missing:
 		raise RuntimeError(f"devices without a spatial disposition: {missing}")
@@ -193,6 +208,7 @@ def report(game: Game, definition: dict[str, Any], root: Path) -> dict[str, Any]
 	if open_rows:
 		raise RuntimeError(f"placements without an enclosed confirmation: {open_rows}")
 	table = game.table
+	extrapolated = [{"placement_id": r["placement_id"], **r["extrapolation"]} for r in placed if "extrapolation" in r]
 	return {
 		"format": "pinmame-spatial-audit", "version": 1, "machine_id": game.machine_id, "status": f"validated and promoted to {game.definition.as_posix()}",
 		"coordinate_convention": {"space": "playfield", "source_bounds": geometry["bounds"], "x": f"x/{geometry['bounds']['right']}; 0=left, 1=right",
@@ -210,6 +226,7 @@ def report(game: Game, definition: dict[str, Any], root: Path) -> dict[str, Any]
 		"projections": [{"placement_id": r["placement_id"], "projection": r["projection"]} for r in placed if "projection" in r],
 		"not_applicable": {d["id"]: d["spatial"]["reason"] for kind in ("inputs", "outputs", "displays") for d in definition[kind] if d["spatial"]["status"] == "not_applicable"},
 		"unresolved": [],
+		**({"extrapolations": extrapolated} if extrapolated else {}),
 	}
 
 
@@ -227,6 +244,8 @@ def report_markdown(game: Game, data: dict[str, Any]) -> str:
 	for key, page in data["register"]["pages"].items():
 		lines.append(f"| `{key}` | {page['locator']} | {page['controls'] or 'frame'} | {page.get('residual_max', '-')} | {page.get('leave_one_out_max', '-')} |")
 	lines += ["", "## Projections", "", *(f"- `{p['placement_id']}`: {p['projection']}." for p in data["projections"]), ""]
+	if "extrapolations" in data:
+		lines += ["## Extrapolated placements", "", *(f"- `{p['placement_id']}`: {extrapolation_note(p)}." for p in data["extrapolations"]), ""]
 	return "\n".join(lines)
 
 

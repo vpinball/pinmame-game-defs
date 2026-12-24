@@ -75,14 +75,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Eight Ball Deluxe's too.
 		# X-Men Pro's likewise.
 		# Flash Gordon's moves one more, and splits the prototype on the 6801-family board into a partial record of its own.
+		# Frontier's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 72,
+				"author_ready_count": 73,
 				"driver_count": 2981,
 				"game_count": 819,
 				"machine_count": 842,
 				"non_game_count": 23,
-				"partial_count": 744,
+				"partial_count": 743,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

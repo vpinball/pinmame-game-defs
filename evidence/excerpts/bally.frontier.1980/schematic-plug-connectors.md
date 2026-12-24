@@ -281,3 +281,70 @@ J3 (cabinet switches):
 | 16 | 30 | I7 (CAB. SW. RET.) |
 
 The cabinet connector brings out strobes ST0 and ST1 only, so cabinet switches sit in matrix columns 1 and 2 (public 1-16); the playfield connector brings out ST0-ST4, five columns (public 1-40).
+
+## A2 transformer
+
+J3:
+
+| pin | wire | name |
+| --- | --- | --- |
+| 1 | 40 | GEN.ILL.RET.(BACKBOX) |
+| 2 | 50 | GEN.ILL.RET.(BACKBOX) |
+| 3 | 18 | A5J4-2 |
+| 4 | 51 | A5J4-1 |
+| 5 | 92 | A3J3-6 |
+| 6 | 20 | SW. ILL. BUSS |
+| 7 | (none) | KEY |
+| 8 | 70 | A3J3-12, A8J1-10 |
+| 9 | 30 | A3J3-5, A8J1-9 |
+| 10 | 70 | GEN. ILL. BUSS |
+| 11 | 10 | GEN.ILL. BUSS |
+| 12 | 90 | A4J4-15 |
+| 13 | 53 | SOL. BUSS |
+| 14 | 58 | A5J4-11 |
+| 15 | 52 | A3J3-21 |
+| 16 | 82 | A3J3-22 |
+| 17 | 56 | A3J3-10 |
+| 18 | 50 | A3J3-3 |
+| 19 | 13 | A3J3-23 |
+| 20 | 57 | A3J3-24 |
+
+J1, headed PLAYFIELD:
+
+| pin | wire | name |
+| --- | --- | --- |
+| 1 | 50 | GEN.ILL.RET.(PLAYFIELD) |
+| 2 | 40 | GEN.ILL.RET. |
+| 3 | (none) | SPARE |
+| 4 | (none) | KEY |
+| 5 | 70 | GEN.ILL. BUSS |
+| 6 | 60 | SOL.BUSS (PLAYFIELD |
+| 7 | 20 | SW.ILL. BUSS |
+| 8 | 10 | GEN.ILL. BUSS |
+
+Pin 1's name is printed on two lines ("GEN.ILL.RET.(PLAY-" / "FIELD)"); pin 6 prints no closing bracket.
+
+J2, headed CABINET:
+
+| pin | wire | name |
+| --- | --- | --- |
+| 1 | 38 | GEN.ILL. BUSS |
+| 2 | 40 | SOL. BUSS |
+| 3 | (none) | SPARE |
+| 4 | (none) | SPARE GRND. |
+| 5 | 41 | GEN.ILL. RET. |
+| 6 | 30 | SW.AC POWER |
+| 7 | 20 | AC RET. |
+| 8 | (none) | KEY |
+| 9 | 70 | FLIP. SW. RET. |
+| 10 | 40 | PWR.LINE GND. |
+
+## A1 insert - illumination lamps
+
+| printed | drawn between |
+| --- | --- |
+| SWITCHED ILL. BUS 5.4 V.D.C., the common side of the twenty lamp lines above | A2J3-6 (wire 20) |
+| GEN ILL. LAMPS (   ), 5.9 V.A.C., one lamp symbol | A2J3-11 (wire 10) and A2J3-2 (wire 50) |
+| GEN ILL. (   ) LAMPS, one lamp symbol | A2J3-10 (wire 70) and A2J3-1 (wire 40) |
+
+The count parentheses of both general-illumination strings are blank. A junction dot joins the wires 10 and 70, and another the wires 50 and 40, so the two strings are drawn in parallel.

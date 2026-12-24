@@ -1,68 +1,5322 @@
 {
+  "callout_check": {
+    "beyond_limit": {
+      "device.gate.effect": {
+        "callout_offset": 0.0753,
+        "control_offset": 0.0634,
+        "decided_by": "the photo register"
+      },
+      "device.right-slingshot.effect": {
+        "callout_offset": 0.0874,
+        "control_offset": 0.0535,
+        "decided_by": "the photo register"
+      },
+      "switch.30-point-rebound.upper-left-rebound-lower": {
+        "callout_offset": 0.1316,
+        "control_offset": 0.101,
+        "decided_by": "the photo register"
+      },
+      "switch.bottom-thumper-bumper.sensor": {
+        "callout_offset": 0.065,
+        "control_offset": 0.0818,
+        "decided_by": "the photo register"
+      },
+      "switch.right-flipper-feed-lane.sensor": {
+        "callout_offset": 0.0769,
+        "control_offset": 0.0174,
+        "decided_by": "the photo register"
+      },
+      "switch.right-outlane.sensor": {
+        "callout_offset": 0.087,
+        "control_offset": 0.017,
+        "decided_by": "the photo register"
+      },
+      "switch.right-slingshot.sensor": {
+        "callout_offset": 0.1177,
+        "control_offset": 0.0573,
+        "decided_by": "the photo register"
+      },
+      "switch.saucer-rollover-button.sensor": {
+        "callout_offset": 0.0744,
+        "control_offset": 0.053,
+        "decided_by": "the photo register"
+      }
+    },
+    "checked": 38,
+    "excluded": {
+      "device.in-line-drop-target-reset.effect": "a documented projection of a hidden coil onto the mean of its three targets; projections are exempt from the callout limit",
+      "device.left-flipper.effect": "Figure V prints 13, the number of the K1 relay that switches the coil, beside and not on each flipper; the photographs confirm the pivot",
+      "device.right-drop-target-reset.effect": "a documented projection of a hidden coil onto its bank's middle target; projections are exempt from the callout limit",
+      "device.right-flipper.effect": "Figure V prints 13, the number of the K1 relay that switches the coil, beside and not on each flipper; the photographs confirm the pivot",
+      "switch.left-slingshot.sensor-front": "Figure V prints 37 once for the two contacts, and one callout can check only one of them; the photographs confirm this one",
+      "switch.right-slingshot.sensor-front": "Figure V prints 36 once for the two contacts, and one callout can check only one of them; the photographs confirm this one",
+      "switch.tilt-panel-plumb-bob-and-ball-tilts.panel": "Figure V prints a circled 07 beside the front right corner of the playfield and another among the cabinet numbers at the front left, and does not say which contact of the three each one means; the photographs place the panel tilt"
+    },
+    "limit": 0.07,
+    "pages": {
+      "figure-v-solenoids": {
+        "image_sha256": "5e1d3f51e682d9b96c1937f2d2722e7646b1ed76a5b9e141e57bea6dadc59602",
+        "locator": "Bally_1980_Frontier_Manual.pdf PDF 22: Figure V, solenoid self-test numbers (squares); rendered at 300 dpi"
+      },
+      "figure-v-switches": {
+        "image_sha256": "5e1d3f51e682d9b96c1937f2d2722e7646b1ed76a5b9e141e57bea6dadc59602",
+        "locator": "Bally_1980_Frontier_Manual.pdf PDF 22: Figure V, switch assembly numbers (circles); rendered at 300 dpi"
+      }
+    },
+    "validated": 30
+  },
   "coordinate_convention": {
     "space": "playfield",
     "x": "0=left, 1=right in player view",
     "y": "0=rear/backglass end, 1=apron end in player view"
   },
   "coverage": {
-    "missing": [
-      "input_semantics",
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
-  "definition_sha256": "f129220316f6fde18e9ebfc6d9158b4864dd60a6a1e7ac50b1f008496032e4c8",
-  "format": "pinmame-spatial-blockers",
-  "lamp_bulb_audit": {
-    "bulb_mode_lamp_lights": [
-      "L10",
-      "L26",
-      "L42"
+  "definition_sha256": "5d61687f071caf968fcbbdce8db70fd8ebbef8b6fe05b4bbab57d318d55d8c42",
+  "format": "pinmame-spatial-audit",
+  "general_illumination": {
+    "device": "gi.general-illumination",
+    "open_holes": [
+      {
+        "offset": 0.0018,
+        "page": "board-b",
+        "position": "gi.rear-right",
+        "x": 0.817,
+        "y": 0.033
+      },
+      {
+        "offset": 0.0033,
+        "page": "board-b",
+        "position": "gi.rear-left",
+        "x": 0.177,
+        "y": 0.031
+      },
+      {
+        "offset": 0.0022,
+        "page": "board-b",
+        "position": "gi.rear-right-corner",
+        "x": 0.899,
+        "y": 0.07
+      },
+      {
+        "offset": 0.0034,
+        "page": "board-b",
+        "position": "gi.rear-left-corner",
+        "x": 0.066,
+        "y": 0.068
+      },
+      {
+        "offset": 0.0014,
+        "page": "board-b",
+        "position": "gi.left-guide-rear",
+        "x": 0.237,
+        "y": 0.136
+      },
+      {
+        "page": "board-b",
+        "part": "the hole beside the gate where its coil bracket is fixed from below",
+        "x": 0.64,
+        "y": 0.139
+      },
+      {
+        "offset": 0.0011,
+        "page": "board-b",
+        "position": "gi.c-lane-outer",
+        "x": 0.609,
+        "y": 0.162
+      },
+      {
+        "offset": 0.0007,
+        "page": "board-b",
+        "position": "gi.a-lane-outer",
+        "x": 0.294,
+        "y": 0.162
+      },
+      {
+        "offset": 0.0007,
+        "page": "board-b",
+        "position": "gi.b-c-lane-divider",
+        "x": 0.504,
+        "y": 0.162
+      },
+      {
+        "offset": 0.0008,
+        "page": "board-b",
+        "position": "gi.a-b-lane-divider",
+        "x": 0.399,
+        "y": 0.162
+      },
+      {
+        "offset": 0.0007,
+        "page": "board-b",
+        "position": "gi.right-guide",
+        "x": 0.663,
+        "y": 0.175
+      },
+      {
+        "offset": 0.0005,
+        "page": "board-b",
+        "position": "gi.left-guide-front",
+        "x": 0.195,
+        "y": 0.186
+      },
+      {
+        "offset": 0.0004,
+        "page": "board-b",
+        "position": "rebound.top-right",
+        "x": 0.676,
+        "y": 0.217
+      },
+      {
+        "offset": 0.0005,
+        "page": "board-b",
+        "position": "rebound.upper-left-upper",
+        "x": 0.21,
+        "y": 0.221
+      },
+      {
+        "page": "board-b",
+        "part": "one of the two holes beside the left thumper bumper that its wires and hardware pass through",
+        "x": 0.363,
+        "y": 0.274
+      },
+      {
+        "page": "board-b",
+        "part": "one of the two holes beside the left thumper bumper that its wires and hardware pass through",
+        "x": 0.295,
+        "y": 0.274
+      },
+      {
+        "page": "board-b",
+        "part": "one of the two holes beside the right thumper bumper that its wires and hardware pass through",
+        "x": 0.593,
+        "y": 0.274
+      },
+      {
+        "page": "board-b",
+        "part": "one of the two holes beside the right thumper bumper that its wires and hardware pass through",
+        "x": 0.525,
+        "y": 0.274
+      },
+      {
+        "offset": 0.0006,
+        "page": "board-b",
+        "position": "rebound.upper-left-lower",
+        "x": 0.181,
+        "y": 0.29
+      },
+      {
+        "offset": 0.0006,
+        "page": "board-b",
+        "position": "gi.in-line-targets",
+        "x": 0.168,
+        "y": 0.305
+      },
+      {
+        "offset": 0.0006,
+        "page": "board-b",
+        "position": "gi.saucer-lane",
+        "x": 0.734,
+        "y": 0.307
+      },
+      {
+        "page": "board-b",
+        "part": "a hole beside the spinner that carries no lamp",
+        "x": 0.752,
+        "y": 0.357
+      },
+      {
+        "page": "board-b",
+        "part": "one of the two holes beside the bottom thumper bumper that its wires and hardware pass through",
+        "x": 0.42,
+        "y": 0.375
+      },
+      {
+        "page": "board-b",
+        "part": "one of the two holes beside the bottom thumper bumper that its wires and hardware pass through",
+        "x": 0.488,
+        "y": 0.375
+      },
+      {
+        "offset": 0.0018,
+        "page": "board-b",
+        "position": "gi.left-wall",
+        "x": 0.046,
+        "y": 0.416
+      },
+      {
+        "offset": 0.0007,
+        "page": "board-b",
+        "position": "gi.side-targets-rear",
+        "x": 0.858,
+        "y": 0.454
+      },
+      {
+        "offset": 0.0008,
+        "page": "board-b",
+        "position": "gi.side-targets-front",
+        "x": 0.874,
+        "y": 0.49
+      },
+      {
+        "offset": 0.0021,
+        "page": "board-b",
+        "position": "gi.left-side-rear",
+        "x": 0.069,
+        "y": 0.491
+      },
+      {
+        "offset": 0.0023,
+        "page": "board-b",
+        "position": "rebound.left-side",
+        "x": 0.093,
+        "y": 0.506
+      },
+      {
+        "offset": 0.0025,
+        "page": "board-b",
+        "position": "gi.left-side-front",
+        "x": 0.052,
+        "y": 0.548
+      },
+      {
+        "offset": 0.0006,
+        "page": "board-b",
+        "position": "gi.right-side",
+        "x": 0.853,
+        "y": 0.57
+      },
+      {
+        "offset": 0.0015,
+        "page": "board-b",
+        "position": "gi.left-slingshot-rear",
+        "x": 0.176,
+        "y": 0.685
+      },
+      {
+        "offset": 0.0012,
+        "page": "board-b",
+        "position": "gi.right-slingshot-rear",
+        "x": 0.731,
+        "y": 0.686
+      },
+      {
+        "offset": 0.0016,
+        "page": "board-b",
+        "position": "slingshot-switch.left-rear",
+        "x": 0.211,
+        "y": 0.691
+      },
+      {
+        "offset": 0.0014,
+        "page": "board-b",
+        "position": "slingshot-switch.right-rear",
+        "x": 0.694,
+        "y": 0.693
+      },
+      {
+        "offset": 0.0012,
+        "page": "board-b",
+        "position": "slingshot-switch.left-front",
+        "x": 0.255,
+        "y": 0.742
+      },
+      {
+        "offset": 0.0011,
+        "page": "board-b",
+        "position": "slingshot-switch.right-front",
+        "x": 0.651,
+        "y": 0.744
+      },
+      {
+        "offset": 0.0014,
+        "page": "board-b",
+        "position": "gi.left-slingshot-front",
+        "x": 0.228,
+        "y": 0.76
+      },
+      {
+        "offset": 0.0009,
+        "page": "board-b",
+        "position": "gi.right-slingshot-front",
+        "x": 0.676,
+        "y": 0.761
+      },
+      {
+        "offset": 0.0007,
+        "page": "board-b",
+        "position": "flipper.left",
+        "x": 0.286,
+        "y": 0.832
+      },
+      {
+        "offset": 0.0007,
+        "page": "board-b",
+        "position": "flipper.right",
+        "x": 0.623,
+        "y": 0.832
+      },
+      {
+        "offset": 0.0012,
+        "page": "board-b",
+        "position": "lamp.59",
+        "x": 0.169,
+        "y": 0.883
+      },
+      {
+        "page": "board-b",
+        "part": "a large hole at the front left, under the apron",
+        "x": 0.099,
+        "y": 0.932
+      },
+      {
+        "page": "board-b",
+        "part": "a hole in the bare wood at the front, under the apron",
+        "x": 0.325,
+        "y": 0.96
+      }
     ],
-    "bulb_primitive_nearest_lights": [
-      "GI_1",
-      "GI_10",
-      "GI_11",
-      "GI_12a",
-      "GI_13a",
-      "GI_14a",
-      "GI_15",
-      "GI_16",
-      "GI_17",
-      "GI_18",
-      "GI_19",
-      "GI_2",
-      "GI_20",
-      "GI_21",
-      "GI_22",
-      "GI_23",
-      "GI_3",
-      "GI_4",
-      "GI_5",
-      "GI_6",
-      "GI_7",
-      "GI_8",
-      "GI_9",
-      "Light8"
-    ],
-    "bulb_primitives": 54,
-    "lamp_lights": 55,
-    "lamp_lights_showing_bulb_mesh": [],
-    "max_bulb_primitive_to_nearest_light": 6.427,
-    "nearest_lamp_light_to_any_bulb_primitive": {
-      "distance": 64.6,
-      "light": "L9"
+    "socket_evidence": {
+      "gi.a-b-lane-divider": {
+        "under-a": "a lamp socket over the hole",
+        "under-d": "a lamp socket over the hole",
+        "under-e": "a lamp socket over the hole",
+        "under-j": "a lamp socket over the hole"
+      },
+      "gi.a-lane-outer": {
+        "under-a": "a lamp socket over the hole",
+        "under-c": "a lamp socket over the hole",
+        "under-d": "a lamp socket over the hole",
+        "under-e": "a lamp socket over the hole",
+        "under-j": "a lamp socket over the hole"
+      },
+      "gi.b-c-lane-divider": {
+        "under-a": "a lamp socket over the hole",
+        "under-d": "a lamp socket over the hole",
+        "under-e": "a lamp socket over the hole",
+        "under-j": "a lamp socket over the hole"
+      },
+      "gi.c-lane-outer": {
+        "under-a": "a lamp socket over the hole",
+        "under-d": "a lamp socket over the hole",
+        "under-e": "a lamp socket over the hole",
+        "under-j": "a lamp socket over the hole"
+      },
+      "gi.in-line-targets": {
+        "under-a": "a lamp socket over the hole",
+        "under-j": "a lamp socket over the hole"
+      },
+      "gi.left-guide-front": {
+        "under-a": "a lamp socket over the hole",
+        "under-d": "a lamp socket over the hole",
+        "under-e": "a lamp socket over the hole",
+        "under-j": "a lamp socket over the hole"
+      },
+      "gi.left-guide-rear": {
+        "under-a": "a lamp socket over the hole",
+        "under-c": "a lamp socket over the hole",
+        "under-d": "a lamp socket over the hole",
+        "under-e": "a lamp socket over the hole",
+        "under-j": "a lamp socket over the hole"
+      },
+      "gi.left-side-front": {
+        "under-a": "a lamp socket over the hole"
+      },
+      "gi.left-side-rear": {
+        "under-a": "a lamp socket over the hole"
+      },
+      "gi.left-slingshot-front": {
+        "under-a": "a lamp socket over the hole",
+        "under-c": "a lamp socket over the hole"
+      },
+      "gi.left-slingshot-rear": {
+        "under-a": "a lamp socket over the hole",
+        "under-c": "a lamp socket over the hole"
+      },
+      "gi.left-target": {
+        "under-j": "a lamp socket standing in the rear end of the slot"
+      },
+      "gi.left-wall": {
+        "under-a": "a lamp socket over the hole",
+        "under-j": "a lamp socket over the hole"
+      },
+      "gi.rear-left": {
+        "under-a": "a lamp socket over the hole",
+        "under-c": "a lamp socket over the hole",
+        "under-d": "a lamp socket over the hole",
+        "under-e": "a lamp socket over the hole",
+        "under-j": "a lamp socket over the hole"
+      },
+      "gi.rear-left-corner": {
+        "under-a": "a lamp socket over the hole",
+        "under-d": "a lamp socket over the hole",
+        "under-e": "a lamp socket over the hole",
+        "under-j": "a lamp socket over the hole"
+      },
+      "gi.rear-right": {
+        "under-a": "a lamp socket over the hole",
+        "under-j": "a lamp socket over the hole"
+      },
+      "gi.rear-right-corner": {
+        "under-j": "a lamp socket over the hole"
+      },
+      "gi.right-guide": {
+        "under-a": "a lamp socket over the hole",
+        "under-d": "a lamp socket over the hole",
+        "under-e": "a lamp socket over the hole",
+        "under-j": "a lamp socket over the hole"
+      },
+      "gi.right-side": {
+        "under-a": "a lamp socket over the hole"
+      },
+      "gi.right-slingshot-front": {
+        "under-a": "a lamp socket over the hole",
+        "under-c": "a lamp socket over the hole"
+      },
+      "gi.right-slingshot-rear": {
+        "under-a": "a lamp socket over the hole",
+        "under-c": "a lamp socket over the hole"
+      },
+      "gi.saucer-lane": {
+        "under-c": "a lamp socket over the hole",
+        "under-j": "a lamp socket over the hole"
+      },
+      "gi.saucer-rollover-button": {
+        "under-a": "a lamp socket on a bracket pointing into the hole",
+        "under-d": "a lamp socket on a bracket pointing into the hole",
+        "under-j": "a lamp socket on a bracket pointing into the hole, with its bulb"
+      },
+      "gi.side-targets-front": {
+        "under-a": "a lamp socket over the hole",
+        "under-j": "a lamp socket over the hole"
+      },
+      "gi.side-targets-rear": {
+        "under-a": "a lamp socket over the hole",
+        "under-j": "a lamp socket over the hole"
+      }
+    },
+    "sockets": {
+      "gi.a-b-lane-divider": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "under-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "under-e"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "under-j"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-10",
+        "x": 0.399,
+        "y": 0.163
+      },
+      "gi.a-lane-outer": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "under-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "under-e"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "under-j"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-08",
+        "x": 0.294,
+        "y": 0.163
+      },
+      "gi.b-c-lane-divider": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "under-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "under-e"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "under-j"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-09",
+        "x": 0.504,
+        "y": 0.163
+      },
+      "gi.c-lane-outer": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "under-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "under-e"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "under-j"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-07",
+        "x": 0.608,
+        "y": 0.162
+      },
+      "gi.in-line-targets": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-j"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-20",
+        "x": 0.168,
+        "y": 0.304
+      },
+      "gi.left-guide-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "under-a"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "under-d"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0033,
+            "page": "under-e"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "under-j"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-12",
+        "x": 0.195,
+        "y": 0.186
+      },
+      "gi.left-guide-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "under-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "under-e"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "under-j"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-05",
+        "x": 0.238,
+        "y": 0.137
+      },
+      "gi.left-side-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "under-a"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0026,
+            "page": "under-k"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-30",
+        "x": 0.05,
+        "y": 0.547
+      },
+      "gi.left-side-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "under-a"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-28",
+        "x": 0.068,
+        "y": 0.49
+      },
+      "gi.left-slingshot-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "under-c"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-38",
+        "x": 0.227,
+        "y": 0.761
+      },
+      "gi.left-slingshot-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0073,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0065,
+            "page": "under-c"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-32",
+        "x": 0.174,
+        "y": 0.686
+      },
+      "gi.left-target": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0079,
+            "page": "under-j"
+          }
+        ],
+        "enclosed": true,
+        "page": "under-a",
+        "read": "left-target-socket",
+        "x": 0.073,
+        "y": 0.433
+      },
+      "gi.left-wall": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-b"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0018,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "board-d"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0009,
+            "page": "under-a"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0023,
+            "page": "under-j"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-25",
+        "x": 0.045,
+        "y": 0.414
+      },
+      "gi.rear-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "board-b"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0031,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0051,
+            "page": "board-d"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0042,
+            "page": "under-a"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0075,
+            "page": "under-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0033,
+            "page": "under-d"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0084,
+            "page": "under-e"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0034,
+            "page": "under-j"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-02",
+        "x": 0.179,
+        "y": 0.034
+      },
+      "gi.rear-left-corner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "board-b"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0037,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "board-d"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0063,
+            "page": "under-a"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0026,
+            "page": "under-d"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0076,
+            "page": "under-e"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0036,
+            "page": "under-j"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-04",
+        "x": 0.069,
+        "y": 0.071
+      },
+      "gi.rear-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "board-b"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0026,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "board-d"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0066,
+            "page": "under-a"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0021,
+            "page": "under-j"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-01",
+        "x": 0.816,
+        "y": 0.034
+      },
+      "gi.rear-right-corner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "board-b"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0038,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "board-d"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0123,
+            "page": "under-j"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-03",
+        "x": 0.896,
+        "y": 0.07
+      },
+      "gi.right-guide": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "under-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "under-e"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "under-j"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-11",
+        "x": 0.662,
+        "y": 0.176
+      },
+      "gi.right-side": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "under-a"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0039,
+            "page": "under-k"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-31",
+        "x": 0.853,
+        "y": 0.57
+      },
+      "gi.right-slingshot-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "under-c"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-39",
+        "x": 0.676,
+        "y": 0.762
+      },
+      "gi.right-slingshot-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "under-c"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-33",
+        "x": 0.732,
+        "y": 0.687
+      },
+      "gi.saucer-lane": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0111,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "under-j"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-21",
+        "x": 0.734,
+        "y": 0.307
+      },
+      "gi.saucer-rollover-button": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "under-a"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0112,
+            "page": "under-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.004,
+            "page": "under-d"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0105,
+            "page": "under-e"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "under-j"
+          },
+          {
+            "object": "sw25",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "star",
+        "x": 0.759,
+        "y": 0.2
+      },
+      "gi.side-targets-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-d"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "under-a"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0081,
+            "page": "under-j"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-27",
+        "x": 0.875,
+        "y": 0.489
+      },
+      "gi.side-targets-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "under-j"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-26",
+        "x": 0.859,
+        "y": 0.453
+      }
+    },
+    "table_bulb_primitives": {
+      "count": 54,
+      "largest_distance_to_a_socket": 0.0027,
+      "sockets_without_one": [
+        "gi.left-target",
+        "gi.saucer-rollover-button"
+      ]
     }
   },
+  "lamp_validation": "Every playfield lamp but the three bumper cap lamps and the credit window is the centre of the insert whose printed art names the lamp's function, measured on the table's scan of a bare playfield; photographs of two bare boards confirm the insert and photographs of wired undersides its socket. The animal inserts are told apart by the scan's own pictures. The table's light of the same number lies on the same insert except for 12, 28, 44 and 60, which the table draws on the opposite side, and 43, which it lacks. Lamp 59 is the socket hole under the apron's credit window. Lamps 10, 26 and 42 light the bumper caps and are placed at the bumper centres.",
   "machine_id": "bally.frontier.1980",
   "not_applicable_counts": {
-    "cabinet_or_service": 20,
+    "cabinet_or_service": 22,
     "dip_switch": 32,
     "unused": 27,
     "virtual": 2
   },
+  "photo_register": {
+    "limit": 0.02,
+    "not_used_as_checks": [
+      {
+        "offset": 0.0207,
+        "page": "under-j",
+        "position": "lamp.15",
+        "read": "gate-arrow"
+      },
+      {
+        "offset": 0.0388,
+        "page": "under-e",
+        "position": "gi.rear-right",
+        "read": "hole-01"
+      }
+    ],
+    "pages": {
+      "board-a": {
+        "controls": 121,
+        "leave_one_out_max": 0.0054,
+        "residual_max": 0.004
+      },
+      "board-b": {
+        "controls": 132,
+        "leave_one_out_max": 0.0052,
+        "residual_max": 0.0047
+      },
+      "board-c": {
+        "controls": 130,
+        "leave_one_out_max": 0.004,
+        "residual_max": 0.0038
+      },
+      "board-d": {
+        "controls": 130,
+        "leave_one_out_max": 0.0092,
+        "residual_max": 0.0074
+      },
+      "playfield-scan": {
+        "controls": 0
+      },
+      "under-a": {
+        "controls": 77,
+        "leave_one_out_max": 0.0085,
+        "residual_max": 0.0071
+      },
+      "under-c": {
+        "controls": 51,
+        "leave_one_out_max": 0.0122,
+        "residual_max": 0.0117
+      },
+      "under-d": {
+        "controls": 14,
+        "leave_one_out_max": 0.0048,
+        "residual_max": 0.004
+      },
+      "under-e": {
+        "controls": 15,
+        "leave_one_out_max": 0.0388,
+        "residual_max": 0.01
+      },
+      "under-j": {
+        "controls": 47,
+        "leave_one_out_max": 0.0123,
+        "residual_max": 0.0083
+      },
+      "under-k": {
+        "controls": 44,
+        "leave_one_out_max": 0.0039,
+        "residual_max": 0.003
+      }
+    },
+    "positions": {
+      "bumper.bottom": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "under-j"
+          },
+          {
+            "object": "sw38",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "bumper-bottom",
+        "x": 0.453,
+        "y": 0.374
+      },
+      "bumper.left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "under-j"
+          },
+          {
+            "object": "sw40",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "bumper-left",
+        "x": 0.329,
+        "y": 0.274
+      },
+      "bumper.right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-d"
+          },
+          {
+            "object": "sw39",
+            "offset": 0.0004
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "bumper-right",
+        "x": 0.559,
+        "y": 0.274
+      },
+      "flipper.left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-d"
+          },
+          {
+            "object": "LeftFlipper",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-40",
+        "x": 0.286,
+        "y": 0.833
+      },
+      "flipper.right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-d"
+          },
+          {
+            "object": "RightFlipper",
+            "offset": 0.0007
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-41",
+        "x": 0.622,
+        "y": 0.833
+      },
+      "gate-post.front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-c"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "gate-post-front",
+        "x": 0.651,
+        "y": 0.157
+      },
+      "gate-post.rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "board-d"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "gate-post-rear",
+        "x": 0.731,
+        "y": 0.101
+      },
+      "lamp.1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "under-k"
+          },
+          {
+            "object": "L1",
+            "offset": 0.0014
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "grid-r5c1",
+        "x": 0.381,
+        "y": 0.777
+      },
+      "lamp.12": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-k"
+          },
+          {
+            "object": "L28",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "right-lane-15000",
+        "x": 0.783,
+        "y": 0.652
+      },
+      "lamp.14": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "under-a"
+          },
+          {
+            "object": "L14",
+            "offset": 0.0019
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "drop-2x",
+        "x": 0.741,
+        "y": 0.532
+      },
+      "lamp.15": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0127,
+            "page": "under-e"
+          },
+          {
+            "object": "L15",
+            "offset": 0.0056
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "gate-arrow",
+        "x": 0.569,
+        "y": 0.079
+      },
+      "lamp.17": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0122,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "under-k"
+          },
+          {
+            "object": "L17",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "grid-r5c2",
+        "x": 0.455,
+        "y": 0.777
+      },
+      "lamp.18": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "under-k"
+          },
+          {
+            "object": "L18",
+            "offset": 0.0018
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "grid-r4c2",
+        "x": 0.455,
+        "y": 0.741
+      },
+      "lamp.19": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "under-k"
+          },
+          {
+            "object": "L19",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "grid-r3c2",
+        "x": 0.454,
+        "y": 0.705
+      },
+      "lamp.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "under-k"
+          },
+          {
+            "object": "L2",
+            "offset": 0.0018
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "grid-r4c1",
+        "x": 0.38,
+        "y": 0.741
+      },
+      "lamp.20": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "under-k"
+          },
+          {
+            "object": "L20",
+            "offset": 0.002
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "grid-r2c2",
+        "x": 0.453,
+        "y": 0.67
+      },
+      "lamp.21": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "under-k"
+          },
+          {
+            "object": "L21",
+            "offset": 0.0018
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "grid-r1c2",
+        "x": 0.454,
+        "y": 0.634
+      },
+      "lamp.22": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "under-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "under-e"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "under-j"
+          },
+          {
+            "object": "L22",
+            "offset": 0.0018
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "b-lane",
+        "x": 0.452,
+        "y": 0.104
+      },
+      "lamp.23": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "under-j"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "under-k"
+          },
+          {
+            "object": "L23",
+            "offset": 0.0007
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "bonus-20000",
+        "x": 0.299,
+        "y": 0.527
+      },
+      "lamp.24": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "under-k"
+          },
+          {
+            "object": "L24",
+            "offset": 0.0022
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "bonus-60000",
+        "x": 0.607,
+        "y": 0.526
+      },
+      "lamp.25": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "under-j"
+          },
+          {
+            "object": "L25",
+            "offset": 0.0033
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "target-center-arrow",
+        "x": 0.453,
+        "y": 0.46
+      },
+      "lamp.28": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "under-k"
+          },
+          {
+            "object": "L12",
+            "offset": 0.0008
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "left-lane-15000",
+        "x": 0.121,
+        "y": 0.651
+      },
+      "lamp.3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-k"
+          },
+          {
+            "object": "L3",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "grid-r3c1",
+        "x": 0.38,
+        "y": 0.705
+      },
+      "lamp.30": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "under-c"
+          },
+          {
+            "object": "L30",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "drop-3x",
+        "x": 0.729,
+        "y": 0.502
+      },
+      "lamp.31": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "under-k"
+          },
+          {
+            "object": "L31",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "predators-2x",
+        "x": 0.379,
+        "y": 0.814
+      },
+      "lamp.33": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "under-k"
+          },
+          {
+            "object": "L33",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "grid-r5c3",
+        "x": 0.529,
+        "y": 0.777
+      },
+      "lamp.34": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "under-k"
+          },
+          {
+            "object": "L34",
+            "offset": 0.0009
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "grid-r4c3",
+        "x": 0.529,
+        "y": 0.741
+      },
+      "lamp.35": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0062,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "under-k"
+          },
+          {
+            "object": "L35",
+            "offset": 0.0009
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "grid-r3c3",
+        "x": 0.528,
+        "y": 0.706
+      },
+      "lamp.36": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "under-k"
+          },
+          {
+            "object": "L36",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "grid-r2c3",
+        "x": 0.528,
+        "y": 0.669
+      },
+      "lamp.37": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "under-k"
+          },
+          {
+            "object": "L37",
+            "offset": 0.0007
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "grid-r1c3",
+        "x": 0.528,
+        "y": 0.634
+      },
+      "lamp.38": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "under-a"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0061,
+            "page": "under-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0018,
+            "page": "under-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "under-e"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "under-j"
+          },
+          {
+            "object": "L38",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "c-lane",
+        "x": 0.557,
+        "y": 0.104
+      },
+      "lamp.39": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "under-j"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "under-k"
+          },
+          {
+            "object": "L39",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "bonus-30000",
+        "x": 0.373,
+        "y": 0.513
+      },
+      "lamp.4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-k"
+          },
+          {
+            "object": "L4",
+            "offset": 0.0018
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "grid-r2c1",
+        "x": 0.379,
+        "y": 0.67
+      },
+      "lamp.40": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "under-j"
+          },
+          {
+            "object": "L40",
+            "offset": 0.0026
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "spinner-1000",
+        "x": 0.768,
+        "y": 0.4
+      },
+      "lamp.41": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "under-j"
+          },
+          {
+            "object": "L41",
+            "offset": 0.0044
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "target-right-arrow",
+        "x": 0.658,
+        "y": 0.407
+      },
+      "lamp.43": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "under-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0009,
+            "page": "under-k"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "shoot-again",
+        "x": 0.455,
+        "y": 0.86
+      },
+      "lamp.44": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "under-k"
+          },
+          {
+            "object": "L60",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "right-outlane-special",
+        "x": 0.852,
+        "y": 0.652
+      },
+      "lamp.46": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0051,
+            "page": "under-a"
+          },
+          {
+            "object": "L46",
+            "offset": 0.0028
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "drop-4x",
+        "x": 0.716,
+        "y": 0.473
+      },
+      "lamp.47": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-k"
+          },
+          {
+            "object": "L47",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "predators-3x",
+        "x": 0.455,
+        "y": 0.815
+      },
+      "lamp.49": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "under-k"
+          },
+          {
+            "object": "L49",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "abc-extra-ball",
+        "x": 0.261,
+        "y": 0.619
+      },
+      "lamp.5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "under-k"
+          },
+          {
+            "object": "L5",
+            "offset": 0.0027
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "grid-r1c1",
+        "x": 0.379,
+        "y": 0.634
+      },
+      "lamp.50": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "under-k"
+          },
+          {
+            "object": "L50",
+            "offset": 0.0015
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "abc-special",
+        "x": 0.646,
+        "y": 0.62
+      },
+      "lamp.51": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "under-k"
+          },
+          {
+            "object": "L51",
+            "offset": 0.0015
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "predators-45000",
+        "x": 0.453,
+        "y": 0.596
+      },
+      "lamp.52": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "under-k"
+          },
+          {
+            "object": "L52",
+            "offset": 0.0014
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "frontier-4x",
+        "x": 0.522,
+        "y": 0.551
+      },
+      "lamp.53": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-k"
+          },
+          {
+            "object": "L53",
+            "offset": 0.0016
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "bonus-special",
+        "x": 0.674,
+        "y": 0.549
+      },
+      "lamp.54": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-j"
+          },
+          {
+            "object": "L54",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "grizzly-4x",
+        "x": 0.077,
+        "y": 0.217
+      },
+      "lamp.55": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "under-j"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "under-k"
+          },
+          {
+            "object": "L55",
+            "offset": 0.0015
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "bonus-40000",
+        "x": 0.453,
+        "y": 0.508
+      },
+      "lamp.56": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "under-j"
+          },
+          {
+            "object": "L56",
+            "offset": 0.0007
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "grizzly-30000",
+        "x": 0.094,
+        "y": 0.183
+      },
+      "lamp.57": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "under-k"
+          },
+          {
+            "object": "L57",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "frontier-2x",
+        "x": 0.386,
+        "y": 0.551
+      },
+      "lamp.58": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "under-k"
+          },
+          {
+            "object": "L58",
+            "offset": 0.0016
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "frontier-3x",
+        "x": 0.452,
+        "y": 0.551
+      },
+      "lamp.59": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0039,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0106,
+            "page": "under-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.001,
+            "page": "under-k"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-42",
+        "x": 0.17,
+        "y": 0.883
+      },
+      "lamp.6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "under-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "under-e"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "under-j"
+          },
+          {
+            "object": "L6",
+            "offset": 0.0026
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "a-lane",
+        "x": 0.345,
+        "y": 0.104
+      },
+      "lamp.60": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "under-a"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "under-k"
+          },
+          {
+            "object": "L44",
+            "offset": 0.0014
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "left-outlane-special",
+        "x": 0.059,
+        "y": 0.65
+      },
+      "lamp.62": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "under-c"
+          },
+          {
+            "object": "L62",
+            "offset": 0.0022
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "drop-special",
+        "x": 0.703,
+        "y": 0.443
+      },
+      "lamp.63": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "under-k"
+          },
+          {
+            "object": "L63",
+            "offset": 0.0013
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "predators-4x",
+        "x": 0.529,
+        "y": 0.815
+      },
+      "lamp.7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "under-c"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0044,
+            "page": "under-j"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "under-k"
+          },
+          {
+            "object": "L7",
+            "offset": 0.0004
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "bonus-10000",
+        "x": 0.233,
+        "y": 0.548
+      },
+      "lamp.8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0067,
+            "page": "under-j"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "under-k"
+          },
+          {
+            "object": "L8",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "bonus-50000",
+        "x": 0.533,
+        "y": 0.513
+      },
+      "lamp.9": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0128,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0141,
+            "page": "under-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "under-j"
+          },
+          {
+            "object": "L9",
+            "offset": 0.004
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "target-left-arrow",
+        "x": 0.131,
+        "y": 0.482
+      },
+      "outhole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-d"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-19",
+        "x": 0.466,
+        "y": 0.962
+      },
+      "panel-tilt": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0006,
+            "page": "under-k"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0006,
+          "pages": {
+            "under-c": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0122
+            },
+            "under-k": {
+              "beyond_hull": 0.0712,
+              "held_out": 10,
+              "hold_out_distance": 0.1457,
+              "worst_held_out_error": 0.004
+            }
+          }
+        },
+        "page": "under-c",
+        "read": "panel-tilt",
+        "x": 0.793,
+        "y": 0.809
+      },
+      "rebound.left-side": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "under-a"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0032,
+            "page": "under-j"
+          },
+          {
+            "object": "sw1a3",
+            "offset": 0.003
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-29",
+        "x": 0.091,
+        "y": 0.505
+      },
+      "rebound.top-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "under-j"
+          },
+          {
+            "object": "sw1a4",
+            "offset": 0.004
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-13",
+        "x": 0.676,
+        "y": 0.217
+      },
+      "rebound.upper-left-lower": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0062,
+            "page": "under-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "under-j"
+          },
+          {
+            "object": "sw1a2",
+            "offset": 0.0037
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-19",
+        "x": 0.181,
+        "y": 0.29
+      },
+      "rebound.upper-left-upper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "under-j"
+          },
+          {
+            "object": "sw1a1",
+            "offset": 0.003
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-14",
+        "x": 0.21,
+        "y": 0.221
+      },
+      "rollover.a-lane": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "board-d"
+          },
+          {
+            "object": "sw13",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-02",
+        "x": 0.348,
+        "y": 0.167
+      },
+      "rollover.b-lane": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "board-d"
+          },
+          {
+            "object": "sw14",
+            "offset": 0.0004
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-03",
+        "x": 0.453,
+        "y": 0.167
+      },
+      "rollover.c-lane": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-d"
+          },
+          {
+            "object": "sw15",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-04",
+        "x": 0.558,
+        "y": 0.167
+      },
+      "rollover.left-feed-lane": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "under-k"
+          },
+          {
+            "object": "sw4",
+            "offset": 0.0016
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-13",
+        "x": 0.122,
+        "y": 0.711
+      },
+      "rollover.left-outlane": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0018,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-d"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0024,
+            "page": "under-k"
+          },
+          {
+            "object": "sw5",
+            "offset": 0.0019
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-12",
+        "x": 0.054,
+        "y": 0.711
+      },
+      "rollover.right-feed-lane": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "under-k"
+          },
+          {
+            "object": "sw3",
+            "offset": 0.0023
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-14",
+        "x": 0.783,
+        "y": 0.712
+      },
+      "rollover.right-outlane": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-d"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0024,
+            "page": "under-k"
+          },
+          {
+            "object": "sw2",
+            "offset": 0.0023
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-15",
+        "x": 0.851,
+        "y": 0.712
+      },
+      "saucer": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "board-d"
+          },
+          {
+            "object": "sw12",
+            "offset": 0.0016
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "saucer",
+        "x": 0.785,
+        "y": 0.261
+      },
+      "slingshot-coil.left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-d"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-16",
+        "x": 0.224,
+        "y": 0.719
+      },
+      "slingshot-coil.right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-d"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-17",
+        "x": 0.677,
+        "y": 0.723
+      },
+      "slingshot-switch.left-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "under-a"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-36",
+        "x": 0.255,
+        "y": 0.743
+      },
+      "slingshot-switch.left-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "under-a"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-34",
+        "x": 0.209,
+        "y": 0.692
+      },
+      "slingshot-switch.right-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "under-a"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-37",
+        "x": 0.651,
+        "y": 0.745
+      },
+      "slingshot-switch.right-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "under-a"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "hole-35",
+        "x": 0.696,
+        "y": 0.694
+      },
+      "spinner-post.left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "board-d"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "spinner-post-left",
+        "x": 0.718,
+        "y": 0.349
+      },
+      "spinner-post.right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "board-c"
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "spinner-post-right",
+        "x": 0.871,
+        "y": 0.382
+      },
+      "target.center": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "under-j"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.002,
+            "page": "under-k"
+          },
+          {
+            "object": "sw30",
+            "offset": 0.0059
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-09",
+        "x": 0.452,
+        "y": 0.419
+      },
+      "target.grizzly": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "board-d"
+          },
+          {
+            "object": "sw24",
+            "offset": 0.0131
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-01",
+        "x": 0.189,
+        "y": 0.103
+      },
+      "target.in-line-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "under-j"
+          },
+          {
+            "object": "sw23",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-07",
+        "x": 0.132,
+        "y": 0.361
+      },
+      "target.in-line-middle": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "under-j"
+          },
+          {
+            "object": "sw22",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-06",
+        "x": 0.11,
+        "y": 0.327
+      },
+      "target.in-line-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "board-d"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "under-j"
+          },
+          {
+            "object": "sw21",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-05",
+        "x": 0.087,
+        "y": 0.293
+      },
+      "target.left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "board-d"
+          },
+          {
+            "object": "sw29",
+            "offset": 0.0099
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-10",
+        "x": 0.08,
+        "y": 0.436
+      },
+      "target.right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "board-d"
+          },
+          {
+            "object": "sw31",
+            "offset": 0.0063
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-08",
+        "x": 0.699,
+        "y": 0.364
+      },
+      "target.side-middle": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "board-a"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "board-b"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "board-c"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "board-d"
+          },
+          {
+            "object": "sw34",
+            "offset": 0.0029
+          }
+        ],
+        "enclosed": true,
+        "page": "playfield-scan",
+        "read": "slot-11",
+        "x": 0.831,
+        "y": 0.476
+      }
+    },
+    "read_by": {
+      "method": "Pixel reads by independent readers who saw only the images, never table or definition data. The scan of the bare playfield served them only to name the parts.",
+      "verification": "The readers fitted their reads to the scan and looked again at every read that was off; the curator projected every read through the fits and looked at the parts there. Reads marked low control and check no fit, except the two front notch corners of the scan: they are rounded there, and three board photographs agree with them within 0.007. A control farther than 0.012 from its part is left out. The two checks listed in not_used_as_checks were tried and miss by more than the limit; each of these positions keeps other checks. On two undersides a reader had mirrored the left and right lane inserts; their colours, red for the outlanes and clear for the feed lanes, settle which is which, and the read was repeated."
+    },
+    "retained_artifacts": {
+      "directory": "frontier-1980/photo-register",
+      "manifest_sha256": "4a3849b3286b7e98783fbc4f34ed0158c4c0c7434fa30560a16577aa1a7fbabb"
+    },
+    "rule": "The retained table's playfield image is a flat scan of a bare playfield, drawn edge to edge, so its pixels are table coordinates and need no fit. Each photograph is fitted to that frame with a least-squares homography over at least 6 controls. Every check of a position must lie within 0.02 normalized, or generation fails, and a fit leaves out all controls within 0.02 of the position it measures or checks. A position is enclosed when the remaining controls surround it both where it is measured and in at least one photograph that checks it; only enclosed positions validate a placement.",
+    "spinner": {
+      "distance_from_its_middle": 0.0018,
+      "distance_from_the_line_between_the_posts": 0.0001
+    }
+  },
   "placement_status_counts": {
-    "observed": 42
+    "validated": 124
   },
   "projection_disclosures": [
     {
@@ -82,116 +5336,47 @@
       "devices": [
         "switch.30-point-rebound"
       ]
+    },
+    {
+      "class": "two parallel contacts on one address, one placement per contact at the hole its blade comes through",
+      "devices": [
+        "switch.right-slingshot",
+        "switch.left-slingshot"
+      ]
+    },
+    {
+      "class": "the panel tilt alone, the one of its three contacts that sits under the playfield",
+      "devices": [
+        "switch.tilt-panel-plumb-bob-and-ball-tilts"
+      ]
+    },
+    {
+      "class": "bumper cap lamps, placed at the bumper's centre",
+      "devices": [
+        "lamp.left-thumper-bumper",
+        "lamp.bottom-thumper-bumper",
+        "lamp.right-thumper-bumper"
+      ]
+    },
+    {
+      "class": "the middle between the two posts that carry the gate's housing",
+      "devices": [
+        "device.gate"
+      ]
     }
   ],
-  "promotion_decision": "Not promotable: no lamp light of the retained table marks a bulb (the bulb primitives all sit on general-illumination lights), so the 54 playfield lamps are unplaced, and the switch, coil and flipper placements are observed table objects that no factory-drawing check has validated.",
+  "promotion_decision": "Promoted: every placement is validated by the photo register or the factory drawing, apart from the two disclosed bank reset projections, and no used playfield device is unplaced.",
   "source_hashes": {
+    "callout_seed_sha256": "00902c6d00b9699a530869d5e9064aa127b4a38ba21855924e3fd8aee260a041",
     "extraction_manifest_sha256": "a463dacd3606d3ecc9920adb64223b9c2b9d2d5a79f76209a7571efbad7950ec",
     "manual_sha256": "e45e64c4e5946fe30b7b9edf9deabb581ea283263e6c20adf8643f54148c8b26",
+    "photo_register_seed_sha256": "028704c59f086963d0da73773f67e15d8d100361540742efc3066d6a183e6049",
     "schematic_sha256": "4f8e723eba888c5c17b2ebc8694bc47759097d459212949565d8ce9c5f8e2ce8",
     "spatial_seed_sha256": "6ecdb5ff3d4b94bceab46650cfdcd687ecc075e539ddb4ea5a7e78fa71193e72",
     "vpx_table_sha256": "39a399a28bff018efc10e91109bf455f2702516c10b10c18764ac31a12a8dbf2"
   },
   "transformation": "x = raw_x / 952.0, y = raw_y / 1974.0, rounded to six places. Wall objects use the mean of their drag points; Trigger, Bumper, Flipper, Spinner, Gate and Kicker objects their stored centre; HitTarget objects their stored position. Lamp lights and bulb primitives are recorded raw: the lights with their is_bulb_light and show_bulb_mesh flags, the BulbFil/BulbTop primitives at their stored position with the nearest Light object by Euclidean distance in table units. Objects are frozen in tools/seeds/bally/frontier-1980-spatial.json.",
-  "unplaced_physical_devices": [
-    "lamp.snake-left",
-    "lamp.hawk-left",
-    "lamp.lion-left",
-    "lamp.wolf-left",
-    "lamp.bear-left",
-    "lamp.a-rollover-lane",
-    "lamp.10k-frontier",
-    "lamp.50k-frontier",
-    "lamp.left-target-arrow",
-    "lamp.left-thumper-bumper",
-    "lamp.right-flipper-feed-lane",
-    "lamp.2x-drop-target",
-    "lamp.gate-arrow",
-    "lamp.snake-center",
-    "lamp.hawk-center",
-    "lamp.lion-center",
-    "lamp.wolf-center",
-    "lamp.bear-center",
-    "lamp.b-rollover-lane",
-    "lamp.20k-frontier",
-    "lamp.60k-frontier",
-    "lamp.center-target-arrow",
-    "lamp.bottom-thumper-bumper",
-    "lamp.left-flipper-feed-lane",
-    "lamp.3x-drop-target",
-    "lamp.2x-predators",
-    "lamp.snake-right",
-    "lamp.hawk-right",
-    "lamp.lion-right",
-    "lamp.wolf-right",
-    "lamp.bear-right",
-    "lamp.c-rollover-lane",
-    "lamp.30k-frontier",
-    "lamp.spinner-1000",
-    "lamp.right-target-arrow",
-    "lamp.right-thumper-bumper",
-    "lamp.same-player-shoots-again",
-    "lamp.right-out-special",
-    "lamp.4x-drop-target",
-    "lamp.3x-predators",
-    "lamp.a-b-c-extra-ball",
-    "lamp.a-b-c-special",
-    "lamp.45k-predators",
-    "lamp.4x-frontier",
-    "lamp.predators-special",
-    "lamp.4x-grizzly-target",
-    "lamp.40k-frontier",
-    "lamp.30k-grizzly-target",
-    "lamp.2x-frontier",
-    "lamp.3x-frontier",
-    "lamp.credit-indicator",
-    "lamp.left-out-special",
-    "lamp.special-drop-target",
-    "lamp.4x-predators"
-  ],
-  "unvalidated_placements": [
-    "device.bottom-thumper-bumper.effect",
-    "device.gate.effect",
-    "device.in-line-drop-target-reset.effect",
-    "device.left-flipper.effect",
-    "device.left-slingshot.effect",
-    "device.left-thumper-bumper.effect",
-    "device.outhole-kicker.effect",
-    "device.right-drop-target-reset.effect",
-    "device.right-flipper.effect",
-    "device.right-slingshot.effect",
-    "device.right-thumper-bumper.effect",
-    "device.saucer-kicker.effect",
-    "switch.1st-in-line-drop-target.sensor",
-    "switch.2nd-in-line-drop-target.sensor",
-    "switch.30-point-rebound.left-side-rebound",
-    "switch.30-point-rebound.top-right-rebound",
-    "switch.30-point-rebound.upper-left-rebound-lower",
-    "switch.30-point-rebound.upper-left-rebound-upper",
-    "switch.3rd-in-line-drop-target.sensor",
-    "switch.a-rollover-lane.sensor",
-    "switch.b-rollover-lane.sensor",
-    "switch.bottom-side-drop-target.sensor",
-    "switch.bottom-thumper-bumper.sensor",
-    "switch.c-rollover-lane.sensor",
-    "switch.center-target.sensor",
-    "switch.grizzly-target.sensor",
-    "switch.left-flipper-feed-lane.sensor",
-    "switch.left-outlane.sensor",
-    "switch.left-slingshot.sensor",
-    "switch.left-target.sensor",
-    "switch.left-thumper-bumper.sensor",
-    "switch.middle-side-drop-target.sensor",
-    "switch.outhole.sensor",
-    "switch.right-flipper-feed-lane.sensor",
-    "switch.right-outlane.sensor",
-    "switch.right-slingshot.sensor",
-    "switch.right-target.sensor",
-    "switch.right-thumper-bumper.sensor",
-    "switch.saucer-rollover-button.sensor",
-    "switch.saucer.sensor",
-    "switch.spinner.sensor",
-    "switch.top-side-drop-target.sensor"
-  ],
+  "unplaced_physical_devices": [],
+  "unvalidated_placements": [],
   "version": 1
 }

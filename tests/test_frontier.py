@@ -1,7 +1,8 @@
 """Fail-closed tests for the Bally Frontier (1980) definition.
 
 Frontier's printed solenoid numbers are test order, its lamp functions come from the board chain plus
-its own lamp sheets, and no lamp can be placed because the only retained table models no lamp bulb.
+its own lamp sheets, three option switches do nothing, and photographs of bare boards and of wired
+undersides decide the lamp sockets, the slingshot contacts, the panel tilt and the general illumination.
 Each of those is asserted separately, against the retained runtime summary where the ROM decided
 it, so a regression names the fact that broke. The external-evidence checks skip cleanly when their
 root is not configured.
@@ -9,6 +10,7 @@ root is not configured.
 
 from __future__ import annotations
 
+import contextlib
 import copy
 import hashlib
 import io
@@ -20,7 +22,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
-from contextlib import ExitStack, redirect_stderr
+from contextlib import redirect_stderr
 from pathlib import Path
 from unittest import mock
 
@@ -28,19 +30,26 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
+import curate_frontier as curator  # noqa: E402
+import drawing_callouts  # noqa: E402
 import frontier_runtime_summary  # noqa: E402
+import playfield_register  # noqa: E402
 
 MACHINE_ID = "bally.frontier.1980"
-DEFINITION_PATH = ROOT / "machines" / "partial" / "bally" / "frontier-1980.json"
-AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "bally" / "frontier-1980.json"
+DEFINITION_PATH = ROOT / "machines" / "author-ready" / "bally" / "frontier-1980.json"
+PARTIAL_PATH = ROOT / "machines" / "partial" / "bally" / "frontier-1980.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "bally" / "frontier-1980.md"
 SUMMARY_PATH = ROOT / "evidence" / "runtime" / "by35" / "frontier-1980-harness.json"
 SPATIAL_SEED = ROOT / "tools" / "seeds" / "bally" / "frontier-1980-spatial.json"
+PHOTO_SEED = ROOT / "tools" / "seeds" / "bally" / "frontier-1980-photo-register.json"
+CALLOUT_SEED = ROOT / "tools" / "seeds" / "bally" / "frontier-1980-callouts.json"
+OPTION_SEED = ROOT / "tools" / "seeds" / "bally" / "frontier-1980-option-switches.json"
 READINGS_SEED = ROOT / "tools" / "seeds" / "bally" / "frontier-1980-display-readings.json"
 REPORT_JSON = ROOT / "reports" / "spatial" / "bally" / "frontier-1980.json"
 REPORT_MD = ROOT / "reports" / "spatial" / "bally" / "frontier-1980.md"
 CURATOR = ROOT / "tools" / "curate_frontier.py"
-SCENARIOS = sorted((ROOT / "tools" / "harness-scenarios" / "by35").glob("frontier-*.json"))
+OPTION_SCENARIO = ROOT / "tools" / "harness-scenarios" / "by35" / "frontier-option-switches.json"
+SCENARIOS = sorted(path for path in OPTION_SCENARIO.parent.glob("frontier-*.json") if path != OPTION_SCENARIO)
 
 # Printed solenoid self-test number -> (public address, device id), as paired by the ROM's own test.
 TEST_TO_PUBLIC = {
@@ -52,7 +61,9 @@ TEST_TO_PUBLIC = {
 # Playfield switch -> the coil its closure fires in gameplay.
 SWITCH_TO_COIL = {37: 14, 36: 15, 40: 11, 39: 12, 38: 13, 12: 10, 8: 7}
 UNUSED_SWITCHES = {17, 18, 19, 20, 26, 28, 32, *range(41, 49)}
-UNDOCUMENTED_DIPS = {21, 22, 29}
+IDLE_DIPS = {21, 22, 29}
+# The retained runs with chosen option switches.
+OPTION_RUNS_MANIFEST = "4c6e8eb899969d78a479ce6d53e127b620e3e1516662ebd283ceb7616a91430b"
 BACKBOX_LAMPS = {11: "Shoot again", 13: "Ball in play", 27: "Match", 29: "High score to date", 45: "Game over", 61: "Tilt"}
 # The plug-connector sheet's Table B: the A5 J2 pins routed on to the playfield, and their lamps.
 TABLE_B = {"A5J2-14": 15, "A5J2-2": 47, "A5J2-15": 31, "A5J2-16": 14, "A5J2-20": 30, "A5J2-1": 63, "A5J2-6": 46, "A5J2-7": 62}
@@ -69,6 +80,7 @@ ACQUIRED_AT = {
 	"vpx-script.frontier.2-0": "2026-07-07T06:37:05Z",
 	"vpx-table.frontier.2-0": "2026-10-31T09:33:20Z",
 	"runtime.frontier.harness": "2026-10-31T10:34:14Z",
+	"rom-static.frontier.option-switches": "2026-12-24T14:32:39Z",
 }
 ROM_ARCHIVES = {
 	"frontier": "6c8b4de20bb7a2d923f2dada33c6452001a2d78c9e48c35b91d3e370641f8606",
@@ -96,6 +108,8 @@ class FrontierDefinitionTests(unittest.TestCase):
 		cls.definition = load(DEFINITION_PATH)
 		cls.summary = load(SUMMARY_PATH)
 		cls.seed = load(SPATIAL_SEED)
+		cls.photo = load(PHOTO_SEED)
+		cls.positions = curator.REGISTER["positions"]
 		cls.inputs = cls.definition["inputs"]
 		cls.outputs = cls.definition["outputs"]
 		cls.switches = {d["binding"]["device"]: d for d in cls.inputs if d["binding"]["group"] == "pinmame.input.switch"}
@@ -108,13 +122,16 @@ class FrontierDefinitionTests(unittest.TestCase):
 		item = device["spatial"]["placements"][index]
 		return item["x"], item["y"]
 
+	def measured(self, name: str) -> tuple[float, float]:
+		return self.positions[name]["x"], self.positions[name]["y"]
+
 	# ------------------------------------------------------------- identity --
 	def test_identity(self) -> None:
 		machine = self.definition["machine"]
 		self.assertEqual((MACHINE_ID, "Frontier", "Bally", 1980, 959, "GRwjq-MJwrd"), (machine["id"], machine["name"], machine["manufacturer"], machine["year"], machine["ipdb_id"], machine["opdb_id"]))
 		self.assertEqual({"width": 952.0, "height": 1974.0}, {k: machine["playfield"][k] for k in ("width", "height")})
 		self.assertEqual("pinmame.by35", self.definition["controller"]["platform"])
-		self.assertFalse(AUTHOR_READY_PATH.exists())
+		self.assertFalse(PARTIAL_PATH.exists())
 
 	def test_three_drivers_one_machine(self) -> None:
 		drivers = {d["id"]: d for d in self.definition["drivers"]}
@@ -128,23 +145,24 @@ class FrontierDefinitionTests(unittest.TestCase):
 		catalog = load(ROOT / "catalog" / "pinmame.json")
 		self.assertEqual({"frontier", "frontiea", "frontieg"}, {d["id"] for d in catalog["drivers"] if d["machine_id"] == MACHINE_ID})
 
-	def test_coverage_is_honestly_partial(self) -> None:
+	def test_coverage_is_author_ready(self) -> None:
 		coverage = self.definition["coverage"]
-		self.assertEqual("partial", coverage["status"])
-		self.assertEqual(["input_semantics", "spatial_placement"], coverage["missing"])
-		self.assertEqual("candidate", coverage["dimensions"]["semantic_naming"])
-		self.assertEqual("observed", coverage["dimensions"]["spatial_placement"])
-		self.assertEqual("partial", self.definition["knowledge"]["status"])
+		self.assertEqual(("author_ready", []), (coverage["status"], coverage["missing"]))
+		self.assertEqual({"validated"}, set(coverage["dimensions"].values()))
+		self.assertEqual("complete", self.definition["knowledge"]["status"])
 		self.assertEqual([], self.definition["conflicts"])
-		self.assertIn("**partial**", KNOWLEDGE_PATH.read_text(encoding="utf-8"))
+		self.assertIn("**author_ready**", KNOWLEDGE_PATH.read_text(encoding="utf-8"))
 		catalog = load(ROOT / "catalog" / "pinmame.json")
-		record = next(m for m in catalog["machines"] if m["id"] == MACHINE_ID)
-		self.assertEqual((88, ["input_semantics", "spatial_placement"]), (record["completion_score"], record["missing"]))
+		(entry,) = [m for m in catalog["machines"] if m["id"] == MACHINE_ID]
+		self.assertEqual(100, entry["completion_score"])
 
 	def test_every_source_records_when_it_was_acquired(self) -> None:
-		self.assertEqual(ACQUIRED_AT, {source_id: source.get("acquired_at") for source_id, source in self.sources.items()})
-		for value in ACQUIRED_AT.values():
+		photographs = {source_id: record[1] for source_id, record in curator.PHOTO_RECORDS.items()}
+		self.assertEqual(ACQUIRED_AT | photographs | {curator.S_CALLOUTS: None}, {source_id: source.get("acquired_at") for source_id, source in self.sources.items()})
+		for value in (ACQUIRED_AT | photographs).values():
 			self.assertRegex(value, r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+		callouts = self.sources[curator.S_CALLOUTS]
+		self.assertEqual(file_digest(ROOT / callouts["uri"].removeprefix("internal:")), callouts["sha256"])
 
 	# ----------------------------------------------------------- solenoids --
 	def test_printed_test_numbers_are_paired_by_the_rom(self) -> None:
@@ -188,7 +206,10 @@ class FrontierDefinitionTests(unittest.TestCase):
 		notes = self.summary["runtime"]["observations"]["runs"]
 		self.assertIn("the saucer rollover (25) dropped 17 once the gate was open", notes["gameplay-frontier"]["note"])
 		self.assertIn("adding a second player with the credit button left 17 raised", notes["gate-frontier"]["note"])
-		self.assertEqual((self.seed["objects"]["Gate2"]["x"], self.seed["objects"]["Gate2"]["y"]), self.placement(gate))
+		ends = [self.measured(name) for name in ("gate-post.front", "gate-post.rear")]
+		self.assertEqual(tuple(round(sum(axis) / 2, 3) for axis in zip(*ends)), self.placement(gate))
+		table = self.seed["objects"]["Gate2"]
+		self.assertGreater(playfield_register.distance(self.placement(gate), (table["x"], table["y"])), self.photo["limit"])
 
 	def test_flippers(self) -> None:
 		for address, side, button in ((46, "right", 82), (48, "left", 84)):
@@ -247,15 +268,31 @@ class FrontierDefinitionTests(unittest.TestCase):
 			if device["availability"] == "used":
 				self.assertIs(False, device["normally_closed"], address)
 
-	def test_option_switches_and_the_three_undocumented_ones(self) -> None:
+	def test_option_switches_and_the_three_idle_ones(self) -> None:
 		self.assertEqual(set(range(1, 33)), set(self.dips))
-		self.assertEqual(UNDOCUMENTED_DIPS, {a for a, d in self.dips.items() if d["availability"] == "unknown"})
-		self.assertEqual(set(range(1, 33)) - UNDOCUMENTED_DIPS, {a for a, d in self.dips.items() if d["availability"] == "used"})
-		for address in UNDOCUMENTED_DIPS:
-			self.assertEqual(f"Undocumented option switch S{address}", self.dips[address]["label"])
+		self.assertEqual(IDLE_DIPS, {a for a, d in self.dips.items() if d["availability"] == "unused"})
+		self.assertEqual(set(range(1, 33)) - IDLE_DIPS, {a for a, d in self.dips.items() if d["availability"] == "used"})
+		for address in IDLE_DIPS:
+			self.assertEqual(f"MPU option switch S{address}", self.dips[address]["label"])
+			self.assertEqual("validated", self.dips[address]["provenance"]["status"])
+			self.assertIn("The program does not use it", self.dips[address]["physical"]["notes"])
 		self.assertIn("default it on", self.dips[21]["physical"]["notes"])
 		self.assertIn("default it off", self.dips[22]["physical"]["notes"])
 		self.assertIn("free play", self.dips[25]["physical"]["notes"])
+
+	def test_the_rom_and_the_runs_leave_the_three_switches_idle(self) -> None:
+		seed = load(OPTION_SEED)
+		self.assertEqual({"frontier", "frontiea"}, set(seed["roms"]))
+		for driver, program in seed["roms"].items():
+			self.assertEqual(IDLE_DIPS, set(program["never_tested"]), driver)
+			self.assertEqual(set(range(17, 33)) - IDLE_DIPS, {n for read in program["reads"] for n in read["switches"] if n > 16}, driver)
+		idle = {"lamps": [], "scores": [], "solenoids": []}
+		for name in ("s21", "s22", "s29", "s21-s22-s29"):
+			self.assertEqual(idle, seed["runs"][name]["differences"], name)
+		self.assertEqual([20, 21, 22, 29], seed["runs"]["s21-s22-s29"]["switches_on"])
+		for name in ("control-s24", "control-s30"):
+			self.assertNotEqual(idle, seed["runs"][name]["differences"], name)
+		self.assertNotIn(b"\r", OPTION_SCENARIO.read_bytes())
 
 	def test_option_form_disagreements_are_table_defects(self) -> None:
 		form = (ROOT / "evidence" / "excerpts" / MACHINE_ID / "vpx-script.md").read_text(encoding="utf-8")
@@ -279,11 +316,14 @@ class FrontierDefinitionTests(unittest.TestCase):
 		self.assertIn("S20 and S21 on, every other switch off", self.summary["runtime"]["command_template"])
 
 	def test_parallel_contacts(self) -> None:
-		for address, quantity in {1: 4, 7: 3, 16: 2}.items():
+		for address, quantity in {1: 4, 7: 3, 16: 2, 36: 2, 37: 2}.items():
 			self.assertEqual(quantity, self.switches[address]["physical"]["quantity"], address)
 		self.assertEqual(4, len(self.switches[1]["spatial"]["placements"]))
 		objects = self.seed["objects"]
 		self.assertEqual([(objects[f"sw1a{n}"]["x"], objects[f"sw1a{n}"]["y"]) for n in range(1, 5)], [self.placement(self.switches[1], i) for i in range(4)])
+		for address, side in ((36, "right"), (37, "left")):
+			self.assertEqual([self.measured(f"slingshot-switch.{side}-{end}") for end in ("rear", "front")], [self.placement(self.switches[address], i) for i in range(2)], address)
+		self.assertEqual(["switch.tilt-panel-plumb-bob-and-ball-tilts.panel"], [p["id"] for p in self.switches[7]["spatial"]["placements"]])
 
 	def test_switch_test_showed_every_address(self) -> None:
 		note = self.summary["runtime"]["observations"]["runs"]["switch-test-frontier"]["note"]
@@ -308,7 +348,7 @@ class FrontierDefinitionTests(unittest.TestCase):
 		self.assertEqual(LAMP_ADDRESSES, self.summary["runtime"]["observations"]["lamp_addresses_seen"])
 
 	def test_backbox_lamps(self) -> None:
-		backbox = {a for a, d in self.lamps.items() if "spatial" in d}
+		backbox = {a for a, d in self.lamps.items() if d["spatial"]["status"] == "not_applicable"}
 		self.assertEqual(set(BACKBOX_LAMPS), backbox)
 		for address, label in BACKBOX_LAMPS.items():
 			self.assertEqual(label, self.lamps[address]["label"])
@@ -334,25 +374,50 @@ class FrontierDefinitionTests(unittest.TestCase):
 		self.assertIn("The first in-line target (23) raised the gate output 17 and lit 15 and 40", note)
 
 	# --------------------------------------------------------------- spatial --
-	def test_no_lamp_is_placed_because_no_table_light_marks_a_bulb(self) -> None:
-		playfield = sorted(d["id"] for a, d in self.lamps.items() if a not in BACKBOX_LAMPS)
+	def test_every_playfield_lamp_sits_on_its_insert(self) -> None:
+		caps = {10: "sw40", 26: "sw38", 42: "sw39"}
+		playfield = {a: d for a, d in self.lamps.items() if a not in BACKBOX_LAMPS}
 		self.assertEqual(54, len(playfield))
-		self.assertTrue(all("spatial" not in self.lamps[a] for a in self.lamps if a not in BACKBOX_LAMPS))
+		for address, device in playfield.items():
+			table = self.seed["objects"].get(caps.get(address, ""))
+			expected = (table["x"], table["y"]) if table else self.measured(f"lamp.{address}")
+			self.assertEqual([expected], [self.placement(device, i) for i in range(len(device["spatial"]["placements"]))], address)
+			self.assertEqual("validated", device["spatial"]["status"], address)
+			self.assertEqual(1, device["physical"]["quantity"], address)
+		# The credit window is under the apron, in front of every insert.
+		self.assertGreater(self.placement(self.lamps[59])[1], max(self.placement(d)[1] for a, d in playfield.items() if a != 59))
+
+	def test_every_insert_shows_its_socket_on_a_wired_underside(self) -> None:
+		for address in set(LAMP_ADDRESSES) - set(BACKBOX_LAMPS) - {10, 26, 42}:
+			self.assertGreaterEqual(curator.playfields_below(f"lamp.{address}"), 1, address)
+		photo = copy.deepcopy(self.photo)
+		photo["positions"]["lamp.41"]["checks"] = [c for c in photo["positions"]["lamp.41"]["checks"] if not c.get("page", "").startswith("under-")]
+		with mock.patch.object(curator, "PHOTO_SEED", photo), self.assertRaisesRegex(SystemExit, "no photograph shows the socket of lamp.41"):
+			curator.build_definition()
+
+	def test_the_four_lights_on_the_wrong_side_check_the_insert_they_lie_on(self) -> None:
 		lights = self.seed["lamp_lights"]
-		self.assertEqual([], [name for name, item in lights.items() if item["show_bulb_mesh"]])
-		self.assertEqual({"L10", "L26", "L42"}, {name for name, item in lights.items() if item["is_bulb_light"]})
-		for name, bulb in self.seed["bulb_meshes"].items():
-			self.assertIsNone(re.fullmatch(r"L\d+", bulb["nearest_light"]), name)
-		report = load(REPORT_JSON)
-		self.assertEqual(playfield, sorted(report["unplaced_physical_devices"]))
-		self.assertEqual({"light": "L9", "distance": 64.6}, report["lamp_bulb_audit"]["nearest_lamp_light_to_any_bulb_primitive"])
+		for address, other in {12: 28, 28: 12, 44: 60, 60: 44}.items():
+			light = lights[f"L{address}"]
+			point = (light["raw_x"] / self.seed["bounds"]["right"], light["raw_y"] / self.seed["bounds"]["bottom"])
+			self.assertLess(playfield_register.distance(point, self.measured(f"lamp.{other}")), self.photo["limit"], address)
+			self.assertGreater(playfield_register.distance(point, self.placement(self.lamps[address])), 0.5, address)
+			self.assertIn("defect in the table", self.lamps[address]["physical"]["notes"])
+			self.assertIn({"object": f"L{address}"}, self.photo["positions"][f"lamp.{other}"]["checks"])
+		# Right side for the right feed lane and outlane, whose switches are 3 and 2.
+		for lamp, switch in ((12, 3), (28, 4), (44, 2), (60, 5)):
+			self.assertLess(abs(self.placement(self.lamps[lamp])[0] - self.placement(self.switches[switch])[0]), 0.02, lamp)
 
 	def test_placements_match_the_frozen_table_objects(self) -> None:
 		objects = self.seed["objects"]
-		for name, address in (("sw38", 38), ("sw39", 39), ("sw40", 40), ("Drain", 8), ("sw12", 12), ("sw33", 33), ("sw25", 25), ("RightSlingShot", 36)):
+		for name, address in (("sw38", 38), ("sw39", 39), ("sw40", 40), ("sw12", 12), ("sw33", 33), ("sw25", 25), ("sw27", 27), ("sw24", 24)):
 			self.assertEqual((objects[name]["x"], objects[name]["y"]), self.placement(self.switches[address]), address)
-		for name, address in (("Drain", 7), ("sw12", 10), ("sw34", 9), ("LeftFlipper", 48), ("RightFlipper", 46)):
+		for name, address in (("sw12", 10), ("sw34", 9), ("LeftFlipper", 48), ("RightFlipper", 46)):
 			self.assertEqual((objects[name]["x"], objects[name]["y"]), self.placement(self.solenoids[address]), address)
+		for device in (self.switches[8], self.solenoids[7]):
+			self.assertEqual(self.measured("outhole"), self.placement(device), device["id"])
+		for address, side in ((14, "left"), (15, "right")):
+			self.assertEqual(self.measured(f"slingshot-coil.{side}"), self.placement(self.solenoids[address]), address)
 		mean = tuple(round(sum(objects[n][k] for n in ("sw21", "sw22", "sw23")) / 3, 6) for k in ("raw_x", "raw_y"))
 		x, y = self.placement(self.solenoids[8])
 		self.assertAlmostEqual(mean[0] / self.seed["bounds"]["right"], x, places=5)
@@ -361,17 +426,171 @@ class FrontierDefinitionTests(unittest.TestCase):
 			self.assertAlmostEqual(item["raw_x"] / self.seed["bounds"]["right"], item["x"], places=5, msg=name)
 			self.assertAlmostEqual(item["raw_y"] / self.seed["bounds"]["bottom"], item["y"], places=5, msg=name)
 		statuses = {p["provenance"]["status"] for d in self.inputs + self.outputs for p in (d.get("spatial") or {}).get("placements", [])}
-		self.assertEqual({"observed"}, statuses)
+		self.assertEqual({"validated"}, statuses)
+
+	def test_the_spinner_hangs_between_its_posts(self) -> None:
+		self.assertLess(max(curator.spinner_offset()), 0.01)
+
+	def test_the_photographs_decide_what_figure_v_cannot(self) -> None:
+		seed = load(CALLOUT_SEED)
+		decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(self.definition))
+		failing = {pid for pid, d in decisions["placements"].items() if not d["agrees"]}
+		self.assertEqual((38, 8), (len(decisions["placements"]), len(failing)))
+		self.assertEqual(failing, set(load(REPORT_JSON)["callout_check"]["beyond_limit"]))
+		placed = {p["id"]: (d, p) for d in self.inputs + self.outputs for p in (d.get("spatial") or {}).get("placements", [])}
+		for pid in failing:
+			device, item = placed[pid]
+			self.assertTrue(any(ref.startswith("photo.") for ref in item["provenance"]["source_refs"]), pid)
+			self.assertNotIn(curator.S_CALLOUTS, item["provenance"]["source_refs"])
+			self.assertIn("the drawing therefore does not confirm", device["physical"]["notes"])
+		# Only the outer two side drop targets rest on the drawing.
+		self.assertEqual({"switch.bottom-side-drop-target.sensor", "switch.top-side-drop-target.sensor"}, {pid for pid, (_, p) in placed.items() if curator.S_CALLOUTS in p["provenance"]["source_refs"]})
+
+	def test_a_placement_only_the_drawing_could_confirm_needs_the_drawing(self) -> None:
+		definition = curator._build_definition()
+		decisions = drawing_callouts.apply_to_definition(definition, load(CALLOUT_SEED), curator.S_CALLOUTS)
+		item = next(p for d in definition["outputs"] for p in (d.get("spatial") or {}).get("placements", []) if p["id"] == "device.gate.effect")
+		item["provenance"]["source_refs"] = [curator.S_TABLE]
+		with self.assertRaisesRegex(SystemExit, "neither the drawing nor a photograph"):
+			curator.name_the_photographs(definition, decisions)
+
+	# ------------------------------------------------------- photo register --
+	def test_general_illumination_has_a_device_for_each_string(self) -> None:
+		strings = {d["binding"]["device"]: d for d in self.outputs if d["binding"]["group"] == "physical.output.gi"}
+		self.assertEqual({1: 25, 2: None, 3: None, 4: 3}, {number: d["physical"].get("quantity") for number, d in strings.items()})
+		self.assertEqual({"gi"}, {d["kind"] for d in strings.values()})
+		sockets = {key for key in self.positions if key.startswith("gi.")}
+		self.assertEqual({key.replace("gi.", "gi.general-illumination."): self.measured(key) for key in sockets}, {p["id"]: (p["x"], p["y"]) for p in strings[1]["spatial"]["placements"]})
+		self.assertEqual({"not_applicable"}, {strings[number]["spatial"]["status"] for number in (2, 3, 4)})
+		self.assertIn("25 bulbs", KNOWLEDGE_PATH.read_text(encoding="utf-8"))
+		# The table models a bulb at every socket that has a hole of its own, and nowhere else.
+		bounds = self.seed["bounds"]
+		nearest = {}
+		for name, bulb in self.seed["bulb_meshes"].items():
+			point = (bulb["raw_x"] / bounds["right"], bulb["raw_y"] / bounds["bottom"])
+			key = min(sockets, key=lambda key: playfield_register.distance(point, self.measured(key)))
+			self.assertLess(playfield_register.distance(point, self.measured(key)), 0.005, name)
+			nearest[key] = name
+		self.assertEqual({"gi.left-target", "gi.saucer-rollover-button"}, sockets - set(nearest))
+
+	def test_every_socket_is_seen_on_a_photograph_that_checks_it(self) -> None:
+		strings = next(d for d in self.outputs if d["id"] == "gi.general-illumination")
+		placements = {p["id"].replace("gi.general-illumination.", "gi."): p["provenance"] for p in strings["spatial"]["placements"]}
+		self.assertEqual(set(placements), set(curator.SOCKET_EVIDENCE))
+		for name, seen in curator.SOCKET_EVIDENCE.items():
+			self.assertTrue(seen, name)
+			self.assertLessEqual({curator.PHOTO_SOURCES[page] for page in seen}, set(placements[name]["source_refs"]), name)
+
+	def test_a_hole_without_socket_evidence_is_not_validated(self) -> None:
+		for name in ("gi.rear-right-corner", "gi.left-target"):
+			with self.subTest(name), mock.patch.dict(curator.SOCKET_EVIDENCE):
+				del curator.SOCKET_EVIDENCE[name]
+				definition = curator.build_definition()
+				self.assertEqual(("partial", ["spatial_placement"]), (definition["coverage"]["status"], definition["coverage"]["missing"]))
+		with mock.patch.dict(curator.SOCKET_EVIDENCE, {"gi.rear-right-corner": {"under-c": "a socket nobody read"}}), self.assertRaisesRegex(SystemExit, "gi.rear-right-corner: its socket evidence"):
+			curator.build_definition()
+
+	def test_every_register_position_is_used(self) -> None:
+		points = {(p["x"], p["y"]) for d in self.inputs + self.outputs for p in (d.get("spatial") or {}).get("placements", [])}
+		table = {name: (item["x"], item["y"]) for name, item in self.seed["objects"].items()}
+		for key in self.positions:
+			if key.startswith(("gate-post.", "spinner-post.")):
+				continue
+			objects = [table[check["object"]] for check in self.photo["positions"][key]["checks"] if check.get("object") in table]
+			self.assertTrue(self.measured(key) in points or points & set(objects), key)
+
+	def test_every_position_but_the_panel_tilt_is_enclosed(self) -> None:
+		for key, item in self.positions.items():
+			self.assertEqual(key != "panel-tilt", item["enclosed"], key)
+			self.assertEqual(key == "panel-tilt", "extrapolation" in item, key)
+			seeded = self.photo["positions"][key]
+			pages = {seeded["page"], *(check["page"] for check in seeded["checks"] if "page" in check)}
+			self.assertGreaterEqual(len(pages - {"playfield-scan"}), 1, key)
+
+	def test_the_panel_tilt_states_its_extrapolation(self) -> None:
+		"""The device note and the report give every figure of the rule that carries the placement."""
+		claim = self.positions["panel-tilt"]["extrapolation"]
+		self.assertEqual({"under-c", "under-k"}, set(claim["pages"]))
+		outside = claim["pages"]["under-k"]
+		self.assertEqual({"beyond_hull": 0.0, "leave_one_out_max": curator.REGISTER["pages"]["under-c"]["leave_one_out_max"]}, claim["pages"]["under-c"])
+		self.assertGreater(outside["beyond_hull"], 0)
+		self.assertGreaterEqual(outside["hold_out_distance"], 2 * outside["beyond_hull"])
+		self.assertLess(outside["worst_held_out_error"], self.photo["limit"])
+		self.assertLess(claim["disagreement"], self.photo["limit"])
+		figures = [claim["disagreement"], claim["pages"]["under-c"]["leave_one_out_max"], *(outside[key] for key in ("beyond_hull", "held_out", "hold_out_distance", "worst_held_out_error"))]
+		note = self.switches[7]["physical"]["notes"]
+		markdown = REPORT_MD.read_text(encoding="utf-8")
+		section = markdown[markdown.index("### The panel tilt"):].split("\n\n")[1]
+		for text in (note, section):
+			for figure in figures:
+				self.assertIn(str(figure), text)
+			self.assertIn(playfield_register.extrapolation_figures(claim), text)
+		self.assertIn("extrapolated", note)
+		self.assertIn("extrapolation rule", section)
+		self.assertEqual(claim, load(REPORT_JSON)["photo_register"]["positions"]["panel-tilt"]["extrapolation"])
+		self.assertEqual(self.measured("panel-tilt"), self.placement(self.switches[7]))
+		boards = {self.photo["pages"][page]["board"] for page in claim["pages"]}
+		self.assertEqual(2, len(boards))
+
+	def test_the_panel_tilt_without_its_claim_downgrades_the_record(self) -> None:
+		seed = copy.deepcopy(self.photo)
+		del seed["positions"]["panel-tilt"]["extrapolation"]
+		with mock.patch.object(curator, "REGISTER", playfield_register.evaluate(seed, curator.POINTS)):
+			definition = curator.build_definition()
+		self.assertEqual(("partial", ["spatial_placement"]), (definition["coverage"]["status"], definition["coverage"]["missing"]))
+		self.assertEqual(["switch.tilt-panel-plumb-bob-and-ball-tilts.panel"], curator.unvalidated_placements(definition))
+
+	def test_an_unenclosed_position_downgrades_or_stops_the_build(self) -> None:
+		register = copy.deepcopy(curator.REGISTER)
+		register["positions"]["gi.rear-left-corner"]["enclosed"] = False
+		with mock.patch.object(curator, "REGISTER", register):
+			definition = curator.build_definition()
+		self.assertEqual(("partial", ["spatial_placement"]), (definition["coverage"]["status"], definition["coverage"]["missing"]))
+		register = copy.deepcopy(curator.REGISTER)
+		register["positions"]["bumper.left"]["enclosed"] = False
+		with mock.patch.object(curator, "REGISTER", register), self.assertRaisesRegex(SystemExit, "sw40"):
+			curator.build_definition()
+
+	def test_the_photo_register_refuses_a_moved_read_and_a_missing_check(self) -> None:
+		self.assertEqual(curator.REGISTER, playfield_register.evaluate(self.photo, curator.POINTS))
+		moved = copy.deepcopy(self.photo)
+		position = moved["positions"]["panel-tilt"]
+		moved["pages"][position["page"]]["reads"][position["read"]]["pixel"][0] += 200
+		with self.assertRaisesRegex(ValueError, "panel-tilt"):
+			playfield_register.evaluate(moved, curator.POINTS)
+		unchecked = copy.deepcopy(self.photo)
+		unchecked["positions"]["outhole"]["checks"] = []
+		with self.assertRaisesRegex(ValueError, "outhole"):
+			playfield_register.evaluate(unchecked, curator.POINTS)
+
+	def test_every_open_hole_of_the_bare_playfield_is_explained(self) -> None:
+		holes = self.photo["open_holes"]
+		self.assertEqual(44, len(holes))
+		self.assertTrue(all(("position" in hole) != ("part" in hole) for hole in holes))
+		illumination = {key for key in self.photo["positions"] if key.startswith("gi.")}
+		self.assertEqual(illumination - {"gi.left-target", "gi.saucer-rollover-button"}, {hole["position"] for hole in holes if hole.get("position", "").startswith("gi.")})
+		moved = copy.deepcopy(self.photo)
+		next(hole for hole in moved["open_holes"] if hole.get("position") == "gi.side-targets-rear")["position"] = "gi.side-targets-front"
+		with self.assertRaisesRegex(ValueError, "gi.side-targets-front: the open hole"):
+			playfield_register.evaluate(moved, curator.POINTS)
+
+	def test_photograph_sources_carry_the_register_digests(self) -> None:
+		sources = {s["id"]: s for s in self.definition["sources"] if s["id"].startswith("photo.")}
+		self.assertEqual(set(curator.PHOTO_RECORDS), set(sources))
+		for page, source_id in curator.PHOTO_SOURCES.items():
+			self.assertEqual(self.photo["pages"][page]["image"]["sha256"], sources[source_id]["sha256"], page)
 
 	def test_spatial_report_matches_the_definition(self) -> None:
 		report = load(REPORT_JSON)
-		self.assertEqual("pinmame-spatial-blockers", report["format"])
+		self.assertEqual("pinmame-spatial-audit", report["format"])
 		self.assertEqual(file_digest(DEFINITION_PATH), report["definition_sha256"])
 		self.assertEqual(file_digest(SPATIAL_SEED), report["source_hashes"]["spatial_seed_sha256"])
+		self.assertEqual(file_digest(PHOTO_SEED), report["source_hashes"]["photo_register_seed_sha256"])
 		ids = {d["id"] for d in self.inputs + self.outputs}
 		for disclosure in report["projection_disclosures"]:
 			self.assertTrue(set(disclosure["devices"]) <= ids, disclosure["devices"])
-		self.assertEqual(42, len(report["unvalidated_placements"]))
+		self.assertEqual([], report["unplaced_physical_devices"])
+		self.assertEqual([], report["unvalidated_placements"])
 
 	# ----------------------------------------------------------- determinism --
 	def test_curator_reproduces_the_artifacts(self) -> None:
@@ -396,64 +615,108 @@ class FrontierDefinitionTests(unittest.TestCase):
 			self.assertNotEqual(0, tampered.returncode)
 			self.assertIn("canonical content mismatch", tampered.stderr)
 
-	def regenerate_in_isolation(self, base: Path, arguments: list[str]) -> tuple[int, str]:
-		"""Run the curator's --regenerate in-process with every path it could write or remove under base.
+	def run_curator(self, base: Path, *arguments: str) -> tuple[int, str]:
+		"""Run the curator with every output below ``base`` and return its exit code and errors."""
+		command = ["curate", *arguments]
+		for option, name in {"--knowledge": "k.md", "--report-json": "r.json", "--report-md": "r.md"}.items():
+			if option not in arguments:
+				command += [option, str(base / name)]
+		with (
+			mock.patch.object(curator, "PARTIAL_PATH", base / "partial.json"), mock.patch.object(curator, "AUTHOR_READY_DIR", base / "ready"), mock.patch.object(curator, "AUTHOR_READY_PATH", base / "ready" / "d.json"),
+			mock.patch.object(sys, "argv", command), contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as stderr,
+		):
+			return curator.main(), stderr.getvalue()
 
-		Path's writers are mocks as well, so a broken guard fails this test instead of touching any
-		tree; the caller asserts that nothing appeared under base either.
-		"""
-		import curate_frontier
+	def test_a_partial_build_touches_nothing(self) -> None:
+		register = copy.deepcopy(curator.REGISTER)
+		register["positions"]["gi.rear-left-corner"]["enclosed"] = False
+		for present in ("partial.json", "ready/d.json"):
+			for mode in ("--check", "--regenerate"):
+				with self.subTest(present=present, mode=mode), tempfile.TemporaryDirectory() as temporary, mock.patch.object(curator, "REGISTER", register):
+					base = Path(temporary)
+					(base / present).parent.mkdir(exist_ok=True)
+					(base / present).write_bytes(b"{}\n")
+					code, errors = self.run_curator(base, mode)
+					self.assertEqual(2, code)
+					self.assertIn("refusing: this build is partial (gi.general-illumination.rear-left-corner)", errors)
+					self.assertEqual([base / present], [path for path in base.rglob("*") if path.is_file()])
+					self.assertEqual(b"{}\n", (base / present).read_bytes())
 
-		author_ready = base / "machines" / "author-ready"
-		paths = {
-			"PARTIAL_PATH": base / "machines" / "partial" / "bally" / "frontier-1980.json",
-			"AUTHOR_READY_DIR": author_ready,
-			"AUTHOR_READY_PATH": author_ready / "bally" / "frontier-1980.json",
-			"KNOWLEDGE_PATH": base / "knowledge.md",
-			"REPORT_JSON_PATH": base / "report.json",
-			"REPORT_MD_PATH": base / "report.md",
-		}
-		stderr = io.StringIO()
-		with ExitStack() as stack:
-			for name, value in paths.items():
-				stack.enter_context(mock.patch.object(curate_frontier, name, value))
-			writers = [stack.enter_context(mock.patch.object(Path, name, autospec=True)) for name in ("write_bytes", "write_text", "unlink", "mkdir")]
-			stack.enter_context(mock.patch.object(sys, "argv", ["curate_frontier.py", "--regenerate", *arguments]))
-			stack.enter_context(redirect_stderr(stderr))
-			status = curate_frontier.main()
-		self.assertEqual({"write_bytes": 0, "write_text": 0, "unlink": 0, "mkdir": 0}, {name: writer.call_count for name, writer in zip(("write_bytes", "write_text", "unlink", "mkdir"), writers)})
-		return status, stderr.getvalue()
-
-	def test_regenerate_refuses_to_remove_an_author_ready_definition(self) -> None:
-		import curate_frontier
-
-		self.assertEqual(ROOT / "machines" / "author-ready", curate_frontier.AUTHOR_READY_DIR)
-		self.assertEqual(AUTHOR_READY_PATH, curate_frontier.AUTHOR_READY_PATH)
+	def test_regeneration_neither_deletes_nor_overwrites_a_definition(self) -> None:
 		with tempfile.TemporaryDirectory() as temporary:
 			base = Path(temporary)
-			promoted = base / "machines" / "author-ready" / "bally" / "frontier-1980.json"
-			promoted.parent.mkdir(parents=True)
-			promoted.write_bytes(b"{}\n")
-			status, message = self.regenerate_in_isolation(base, [])
-			self.assertEqual(1, status)
-			self.assertIn("builds a partial record, which would remove the existing author-ready definition", message)
-			self.assertEqual(b"{}\n", promoted.read_bytes())
-			self.assertEqual([promoted], [path for path in base.rglob("*") if path.is_file()])
+			(base / "partial.json").write_bytes(b"{}\n")
+			code, errors = self.run_curator(base, "--regenerate")
+			self.assertEqual((2, ["partial.json"]), (code, [path.name for path in base.iterdir()]))
+			self.assertIn("a partial definition of the machine exists", errors)
+			(base / "partial.json").unlink()
+			self.assertEqual((0, ""), self.run_curator(base, "--regenerate"))
+			self.assertEqual((0, ""), self.run_curator(base, "--check"))
+			with mock.patch.object(Path, "write_bytes", side_effect=AssertionError("write")), mock.patch.object(curator, "write_bytes", side_effect=AssertionError("write")):
+				self.assertEqual((0, ""), self.run_curator(base, "--regenerate"))
+			(base / "ready" / "d.json").write_bytes(b"{}\n")
+			code, errors = self.run_curator(base, "--regenerate")
+			self.assertEqual(2, code)
+			self.assertIn("refusing to overwrite", errors)
+			self.assertEqual(b"{}\n", (base / "ready" / "d.json").read_bytes())
+			for appears in (True, False):
+				# The definition changes between the refusal check and the write: once it already existed, once it did not.
+				(base / "ready" / "d.json").unlink()
+				self.assertEqual((0, ""), self.run_curator(base, "--regenerate"))
+				if appears:
+					(base / "ready" / "d.json").unlink()
 
-	def test_regenerate_refuses_a_definition_path_in_the_author_ready_tree(self) -> None:
-		import curate_frontier
+				def changed_meanwhile(*_: object) -> None:
+					(base / "ready" / "d.json").write_bytes(b"{}\n")
 
+				with self.subTest(appears=appears), mock.patch.object(curator, "output_refusal", side_effect=changed_meanwhile):
+					code, errors = self.run_curator(base, "--regenerate")
+					self.assertEqual(2, code)
+					self.assertIn("changed during this run", errors)
+					self.assertEqual(b"{}\n", (base / "ready" / "d.json").read_bytes())
+			for arguments in (("--definition", str(base / "ready" / "other.json")), ("--definition", str(base / "partial.json")), ("--knowledge", str(base / "ready" / "k.md")), ("--report-md", str(base / "r.json"))):
+				with self.subTest(arguments):
+					code, errors = self.run_curator(base, "--regenerate", *arguments)
+					self.assertEqual(2, code)
+					self.assertIn("refusing", errors)
+
+	def test_an_interrupted_write_leaves_no_definition(self) -> None:
 		with tempfile.TemporaryDirectory() as temporary:
-			base = Path(temporary)
-			inside = base / "machines" / "author-ready" / "bally" / "copy.json"
-			status, message = self.regenerate_in_isolation(base, ["--definition", str(inside)])
-			self.assertEqual(1, status)
-			self.assertIn("points into", message)
-			self.assertEqual([], list(base.rglob("*")))
-			# The guard is not a blanket refusal: a copy outside that tree, with no promoted file, is allowed.
-			with mock.patch.object(curate_frontier, "AUTHOR_READY_DIR", base / "machines" / "author-ready"), mock.patch.object(curate_frontier, "AUTHOR_READY_PATH", base / "machines" / "author-ready" / "bally" / "frontier-1980.json"):
-				self.assertIsNone(curate_frontier.regenerate_refusal("partial", base / "copy.json", True))
-				self.assertIsNotNone(curate_frontier.regenerate_refusal("partial", inside, True))
+			path = Path(temporary) / "ready" / "d.json"
+			real = os.fdopen
+
+			def disk_full(handle: int, mode: str) -> object:
+				stream = real(handle, mode)
+				write = stream.write
+
+				class Full:
+					def __enter__(self) -> "Full":
+						return self
+
+					def __exit__(self, *_: object) -> None:
+						stream.close()
+
+					def write(self, data: bytes) -> None:
+						write(data[:8])
+						raise OSError(28, "No space left on device")
+
+				return Full()
+
+			with mock.patch.object(curator.os, "fdopen", side_effect=disk_full), self.assertRaises(OSError):
+				curator.create_definition(path, b"a complete definition")
+			self.assertEqual([], list(path.parent.iterdir()))
+
+			def appears(source: str, target: Path) -> None:
+				Path(target).write_bytes(b"theirs")
+				raise FileExistsError(target)
+
+			with mock.patch.object(curator.os, "link", side_effect=appears):
+				self.assertFalse(curator.create_definition(path, b"a complete definition"))
+			self.assertEqual((["d.json"], b"theirs"), ([item.name for item in path.parent.iterdir()], path.read_bytes()))
+			path.unlink()
+			self.assertTrue(curator.create_definition(path, b"a complete definition"))
+			self.assertFalse(curator.create_definition(path, b"another"))
+			self.assertEqual((["d.json"], b"a complete definition"), ([item.name for item in path.parent.iterdir()], path.read_bytes()))
 
 	def test_extraction_commands_fail_closed_without_their_root(self) -> None:
 		environment = {k: v for k, v in os.environ.items() if k != "PINMAME_VPX_SOURCES_ROOT"}
@@ -473,7 +736,10 @@ class FrontierDefinitionTests(unittest.TestCase):
 				if "image" in excerpt:
 					self.assertEqual(excerpt["image_sha256"], file_digest(ROOT / excerpt["image"]), excerpt["id"])
 					self.assertLess((ROOT / excerpt["image"]).stat().st_size, 100_000, excerpt["id"])
-		self.assertEqual(13, count)
+		self.assertEqual(14, count)
+		on_disk = sorted(p.name for p in (ROOT / curator.EXCERPT_DIR).glob("*.md"))
+		cited = sorted(Path(e["path"]).name for s in self.definition["sources"] for e in s.get("excerpts", []))
+		self.assertEqual(on_disk, cited)
 
 	def test_scenarios_are_lf_and_match_the_summary(self) -> None:
 		self.assertEqual(4, len(SCENARIOS))
@@ -537,6 +803,26 @@ class FrontierDefinitionTests(unittest.TestCase):
 		self.assertEqual(self.summary["source"]["sha256"], check_manifest(runs, "frontier"))
 		self.assertEqual(self.sources["runtime.frontier.harness"]["sha256"], file_digest(SUMMARY_PATH))
 
+	def test_the_option_switch_evidence_is_reproduced_from_the_retained_runs(self) -> None:
+		artifacts = configured("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if artifacts is None:
+			self.skipTest("PINMAME_REVIEW_ARTIFACTS_ROOT is not configured")
+		from build_external_evidence_manifest import check_manifest
+
+		runs = artifacts / "frontier-1980" / "option-switches"
+		self.assertEqual(OPTION_RUNS_MANIFEST, check_manifest(runs, "frontier"))
+		for name, run in load(OPTION_SEED)["runs"].items():
+			(path,) = (runs / name).rglob("run.json")
+			self.assertEqual(run["run_sha256"], file_digest(path), name)
+		roms = configured("PINMAME_ROM_LIBRARY_ROOT")
+		if roms is None:
+			self.skipTest("PINMAME_ROM_LIBRARY_ROOT is not configured")
+		result = subprocess.run(
+			[sys.executable, "-B", str(ROOT / "tools" / "frontier_option_switches.py"), "--roms", str(roms), "--runs", str(runs), "--check"],
+			capture_output=True, text=True, encoding="utf-8",
+		)
+		self.assertEqual(0, result.returncode, result.stderr)
+
 	def test_a_substituted_display_frame_in_a_retained_run_is_refused(self) -> None:
 		root = configured("PINMAME_REVIEW_ARTIFACTS_ROOT")
 		if root is None:
@@ -572,6 +858,8 @@ class FrontierDefinitionTests(unittest.TestCase):
 		verified = subprocess.run([sys.executable, "-B", str(CURATOR), "--verify-extraction"], capture_output=True, text=True, encoding="utf-8")
 		self.assertEqual(0, verified.returncode, verified.stderr)
 		self.assertIn(self.seed["extraction_manifest_sha256"], verified.stdout)
+		scan = self.photo["pages"]["playfield-scan"]["image"]
+		self.assertEqual(scan["sha256"], file_digest(root / scan["path"]))
 		self.assertEqual("570e36792ab44bb4e9baf1245e5f5be49036ea1595d72802fe83c79aff9cce17", file_digest(base / "source" / "Frontier (Bally 1980).directb2s"))
 		self.assertEqual("bb0e1773227f75632558b8c42431e1b87d92cf5c38255d8df3179a1aa959b769", file_digest(base / "extracted-vpxtool" / "script.vbs"))
 		for name, digest in {"Bally.vbs": "d3ff448412b07a97722f7c34ad36e4364955d09595c381133eb24eabfaf7c18c", "core.vbs": "a228644ec9714e32c5c6764254b151dc3ec9df2c438dd5a7ce9e9f324cc56f69"}.items():
@@ -592,6 +880,16 @@ class FrontierDefinitionTests(unittest.TestCase):
 			("ipdb.959", "ipdb959.html"),
 		):
 			self.assertEqual(self.sources[source_id]["sha256"], file_digest(base / name), name)
+		for source_id, record in curator.PHOTO_RECORDS.items():
+			self.assertEqual(self.sources[source_id]["sha256"], file_digest(base / record[2]), source_id)
+		artifacts = configured("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		self.assertGreaterEqual(drawing_callouts.verify_retained(load(CALLOUT_SEED), ROOT, root, artifacts), 1)
+		if artifacts:
+			from build_external_evidence_manifest import check_manifest
+
+			for seed in (self.photo, load(CALLOUT_SEED)):
+				retained = seed["retained_artifacts"]
+				self.assertEqual(retained["manifest_sha256"], check_manifest(artifacts / retained["directory"], "frontier"))
 
 	def test_rom_archives_and_the_static_variant_readings(self) -> None:
 		root = configured("PINMAME_ROM_LIBRARY_ROOT")

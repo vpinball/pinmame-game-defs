@@ -11,14 +11,17 @@ under ``PINMAME_VPX_SOURCES_ROOT``. Generation never reads the external evidence
 The tables are the curated result of the evidence in the priority the runbook sets out: the
 retained ROM's own self tests and gameplay for the public-address translation and runtime
 semantics, the IPDB manual and schematics for construction, wiring and the printed identification
-numbers, the known-working table for runtime bindings and coordinates, and pinned PinMAME for
-emulator topology. Facts here that look like tidy-ups and are not:
+numbers, photographs registered to the table's scan of a bare playfield for the lamp sockets, the
+slingshot contacts, the outhole, the panel tilt and the general illumination, the known-working table
+for runtime bindings and coordinates, and pinned PinMAME for emulator topology. Facts here that look
+like tidy-ups and are not:
 
 - the printed solenoid numbers are self-test numbers, not public addresses (the ROM pairs them);
 - public lamp 43 is the playfield SAME PLAYER S.A. insert, not the backglass Shoot Again (public 11);
 - the wiring sheet's names for the eight A5 J2 playfield lamps are stale; the lamp driver and
   plug-connector sheets and the ROM agree on the names used here;
-- no lamp is placed, because no light of the retained table marks a bulb.
+- the table draws the lights of public lamps 12, 28, 44 and 60 on the opposite side of the machine;
+- the lamp under the saucer rollover button belongs to the general illumination, not to the matrix.
 """
 
 from __future__ import annotations
@@ -30,14 +33,17 @@ import math
 import os
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tools"))
 
-from pinmame_game_defs.jsonio import canonical_bytes, file_sha256  # noqa: E402
+from pinmame_game_defs.jsonio import canonical_bytes, file_sha256, write_bytes  # noqa: E402
 import build_external_evidence_manifest as evidence_manifest  # noqa: E402
+import drawing_callouts  # noqa: E402
+import playfield_register  # noqa: E402
 
 MACHINE_ID = "bally.frontier.1980"
 PARTIAL_PATH = ROOT / "machines" / "partial" / "bally" / "frontier-1980.json"
@@ -48,6 +54,9 @@ REPORT_JSON_PATH = ROOT / "reports" / "spatial" / "bally" / "frontier-1980.json"
 REPORT_MD_PATH = ROOT / "reports" / "spatial" / "bally" / "frontier-1980.md"
 SPATIAL_SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "frontier-1980-spatial.json"
 EXCERPT_SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "frontier-1980-excerpts.json"
+CALLOUT_SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "frontier-1980-callouts.json"
+PHOTO_SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "frontier-1980-photo-register.json"
+OPTION_SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "frontier-1980-option-switches.json"
 KNOWLEDGE_SOURCE_PATH = ROOT / "tools" / "seeds" / "bally" / "frontier-1980-knowledge.md"
 RUNTIME_SUMMARY = "evidence/runtime/by35/frontier-1980-harness.json"
 EXCERPT_DIR = "evidence/excerpts/bally.frontier.1980"
@@ -90,12 +99,30 @@ S_LIBRARY = "vpinmame-library.bally-vbs"
 S_SCRIPT = "vpx-script.frontier.2-0"
 S_TABLE = "vpx-table.frontier.2-0"
 S_RUNTIME = "runtime.frontier.harness"
+S_OPTIONS = "rom-static.frontier.option-switches"
+S_CALLOUTS = "drawing-callouts.frontier.2026-12-24"
 
 SEED = json.loads(SPATIAL_SEED_PATH.read_text(encoding="utf-8"))
 OBJECTS = SEED["objects"]
 BOUNDS = SEED["bounds"]
 LAMP_LIGHTS = SEED["lamp_lights"]
 BULB_MESHES = SEED["bulb_meshes"]
+# Every table object a photo-register position may be checked against, normalized.
+POINTS = {name: (item["x"], item["y"]) for name, item in OBJECTS.items()} | {
+	name: (round(item["raw_x"] / BOUNDS["right"], 6), round(item["raw_y"] / BOUNDS["bottom"], 6)) for name, item in LAMP_LIGHTS.items()
+}
+PHOTO_SEED = json.loads(PHOTO_SEED_PATH.read_text(encoding="utf-8"))
+REGISTER = playfield_register.evaluate(PHOTO_SEED, POINTS)
+# the figures of the one position accepted outside the controls of a photograph
+TILT_CLAIM = REGISTER["positions"]["panel-tilt"].get("extrapolation")
+# table object -> the photo-register position that checks it
+CHECKED = {check["object"]: name for name, item in PHOTO_SEED["positions"].items() for check in item["checks"] if "object" in check}
+# photo-register page -> source record
+PHOTO_SOURCES = {page: f"photo.frontier.{page}" for page in PHOTO_SEED["pages"] if page != "playfield-scan"}
+S_LIT = "photo.frontier.lit-lamps"
+S_LIT_STAR = "photo.frontier.lit-star"
+S_BACK_BOX = "photo.frontier.back-box"
+S_ASSEMBLED = "photo.frontier.assembled"
 
 
 def slug(value: str) -> str:
@@ -117,6 +144,58 @@ def at(name: str) -> tuple[float, float]:
 
 def placement(placement_id: str, role: str, point: tuple[float, float], status: str, *refs: str) -> dict:
 	return {"id": placement_id, "role": role, "space": "playfield", "x": point[0], "y": point[1], "provenance": prov(status, *refs)}
+
+
+def photo_refs(name: str) -> list[str]:
+	"""The photographs that measure or check photo-register position ``name``."""
+	seeded = PHOTO_SEED["positions"][name]
+	pages = [seeded["page"], *(check["page"] for check in seeded["checks"] if "page" in check)]
+	return [PHOTO_SOURCES[page] for page in pages if page in PHOTO_SOURCES]
+
+
+def usable(item: dict) -> bool:
+	"""Whether the photo register confirms a position: controls enclose it, or two boards' photographs carry it past them."""
+	return item["enclosed"] or "extrapolation" in item
+
+
+def measured(placement_id: str, role: str, name: str) -> dict:
+	"""A placement from the photo register: validated only when the register confirms the position."""
+	item = REGISTER["positions"][name]
+	return placement(placement_id, role, (item["x"], item["y"]), "validated" if usable(item) else "observed", *photo_refs(name), S_TABLE)
+
+
+def confirmed(placement_id: str, role: str, obj: str, *refs: str) -> dict:
+	"""The point of table object ``obj``, which a photo-register position must check on a photograph that encloses it."""
+	if obj not in CHECKED or not REGISTER["positions"][CHECKED[obj]]["enclosed"]:
+		raise SystemExit(f"the photo register no longer checks {obj}")
+	return placement(placement_id, role, at(obj), "validated", S_TABLE, *refs, *photo_refs(CHECKED[obj]))
+
+
+GATE_POSTS = ("gate-post.front", "gate-post.rear")
+SPINNER_POSTS = ("spinner-post.left", "spinner-post.right")
+
+
+def between(placement_id: str, role: str, posts: tuple[str, str]) -> dict:
+	"""The middle between two measured posts, for a part that hangs between them."""
+	ends = [REGISTER["positions"][post] for post in posts]
+	point = tuple(round(sum(end[axis] for end in ends) / 2, 3) for axis in ("x", "y"))
+	refs = list(dict.fromkeys(ref for post in posts for ref in photo_refs(post)))
+	return placement(placement_id, role, point, "validated" if all(end["enclosed"] for end in ends) else "observed", *refs, S_TABLE, S_ASSEMBLED)
+
+
+def spinner_offset() -> tuple[float, float]:
+	"""How far the table's spinner lies from the line between its two measured posts, and from that line's middle."""
+	(ax, ay), (bx, by) = [(item["x"], item["y"]) for item in (REGISTER["positions"][post] for post in SPINNER_POSTS)]
+	px, py = at("sw27")
+	length = playfield_register.distance((ax, ay), (bx, by))
+	return abs((bx - ax) * (py - ay) - (by - ay) * (px - ax)) / length, playfield_register.distance(((ax + bx) / 2, (ay + by) / 2), (px, py))
+
+
+def spinner_placement(placement_id: str) -> dict:
+	"""The table's spinner, which must hang between the two posts that carry it."""
+	if max(spinner_offset()) > PHOTO_SEED["limit"] or not all(REGISTER["positions"][post]["enclosed"] for post in SPINNER_POSTS):
+		raise SystemExit("the photo register no longer puts the spinner between its posts")
+	return placement(placement_id, "sensor", at("sw27"), "validated", S_TABLE, S_SCRIPT, *dict.fromkeys(ref for post in SPINNER_POSTS for ref in photo_refs(post)), S_ASSEMBLED)
 
 
 def located(status: str, *placements: dict) -> dict:
@@ -182,7 +261,7 @@ SWITCHES = {
 	39: ("Right thumper bumper", "leaf", True, [], "Upper-right thumper bumper", "RIGHT THUMPER BUMPER", ["sw39"]),
 	40: ("Left thumper bumper", "leaf", True, [], "Upper-left thumper bumper", "LEFT THUMPER BUMPER", ["sw40"]),
 }
-QUANTITY = {1: 4, 7: 3, 16: 2}
+QUANTITY = {1: 4, 7: 3, 16: 2, 36: 2, 37: 2}
 CABINET = {6, 7, 9, 10, 11, 16}
 BLANK = (17, 18, 19, 20, 26, 28, 32)
 CAPACITOR = {24, 29, 30, 31, 38, 39, 40}
@@ -202,8 +281,12 @@ WIRING_SHEET_NAMES = {
 	38: "BOTTOM THUMPER BUMPER", 39: "RIGHT THUMPER BUMPER", 40: "LEFT THUMPER BUMPER",
 }
 
+SLINGSHOT_NOTE = (
+	"The playfield wiring sheet draws one contact here and no count, but two separate leaf switches are fitted, one at each hole behind the rubber: photographs of a wired underside show a switch stack at both, and photographs of two bare boards the two holes. The placements are the two holes."
+)
+TILT_NOTE = f"Its position is extrapolated from photographs of two boards that agree within {TILT_CLAIM['disagreement']} ({playfield_register.extrapolation_figures(TILT_CLAIM)}). " if TILT_CLAIM else ""
 SWITCH_NOTES = {
-	1: "The switch table prints (4): four rebound contacts on one address, each scoring 30. The retained table binds the four rubbers sw1a1-sw1a4 to it, and Figure V prints 01 at the same four places.",
+	1: "The switch table prints (4): four rebound contacts on one address, each scoring 30. The retained table binds the four rubbers sw1a1-sw1a4 to it, each beside the drilled hole its blade comes through, and Figure V prints 01 at the same four places.",
 	2: "The VPinMAME Bally library's generic constant swBallRollTilt also names public 2; it is a Bally-wide default the Frontier table does not use, and the game's own manual and ROM make public 2 the right outlane (the ball tilt is one of the three contacts on public 7). "
 	"In play it scored 1,000 with its special unlit. " + I1_WIRE_NOTE,
 	3: "In play, with the right feed lane lamp (12) lit, it scored 15,000.",
@@ -211,8 +294,8 @@ SWITCH_NOTES = {
 	5: "In play, with the left outlane special lamp (60) lit, it scored 1,000 and the special: the ROM fired the knocker (6) and lit the credit lamp (59).",
 	6: "Pressing it with credits and the ball in the outhole starts a game: the ROM kicks the outhole (7), fires both drop-target resets (8, 9) and the saucer kicker (10) and raises the flipper-enable relay (19). Pressing it again on ball 1 adds a player.",
 	7: "The manual's installation page lists three normally open tilt switches on this address: the panel tilt on the bottom of the playfield panel, the plumb bob on the left side of the cabinet near the front door, and the ball tilt above the plumb bob. "
-	"The playfield wiring sheet draws the panel tilt as TILT in the playfield matrix (ST0/I6, A4J2-1 and A4J2-14); the other two are cabinet switches on A4J3. Closing it in play made the ROM drop the flipper-enable relay (19) and light the TILT lamp (61).",
-	8: "The ball drains into the outhole and closes this switch; the ROM scores the bonus and fires the outhole kicker (7) and both drop-target resets (8, 9). Figure V prints 08 beside the outhole and 01 (the kicker) at it.",
+	"The playfield wiring sheet draws the panel tilt as TILT in the playfield matrix (ST0/I6, A4J2-1 and A4J2-14); the other two are cabinet switches on A4J3. The placement is the panel tilt; the other two contacts are in the cabinet. A photograph of a wired underside shows it with its weight on the end of a leaf, and the two screw holes of another owner's removed switch lie at the same place. " + TILT_NOTE + "Closing it in play made the ROM drop the flipper-enable relay (19) and light the TILT lamp (61).",
+	8: "The ball drains into the outhole and closes this switch; the ROM scores the bonus and fires the outhole kicker (7) and both drop-target resets (8, 9). Figure V prints 08 beside the outhole and 01 (the kicker) at it. The placement is the centre of the outhole's cut-out in the wood; the table's Drain kicker, which the script uses, lies in front of it.",
 	9: "Figure V's legend puts 09 on the door. The manual's adjustment and bookkeeping pages say that pressing the coin chute #3 switch, like button S33 on the MPU, sets a displayed score level or bookkeeping register to zero.",
 	10: "Figure V's legend puts 10 on the door. The VPinMAME Bally library calls public 10 swCoin2 and public 11 swCoin1; the game's own manual calls 10 Coin I (left), and its coin options call the left chute #1 (hinge side). A coin here gave a credit in play.",
 	11: "Figure V's legend puts 11 on the door.",
@@ -223,18 +306,18 @@ SWITCH_NOTES = {
 	16: "The manual says two slam switches are factory installed, one on the front door and one on the left side of the cabinet, and that operators may add more; Figure V's legend puts 16 on both the cabinet and the door, and the switch table prints (2).",
 	21: "The rearmost in-line target; the ball reaches it only once 23 and 22 are down. Knocked down in play it scored 15,000 and lit the Frontier 3X (58) and the grizzly target lamps (54, 56). The script raises 21-23 together from output 8.",
 	22: "The middle in-line target. Knocked down in play it scored 10,000 and lit the Frontier 2X (57).",
-	23: "The frontmost in-line target. Knocked down in play it scored 5,000, raised the gate output (17) and lit the gate arrow (15) and the spinner value (40). The manual's feature page says the first target scores 1,000; the runs used PinMAME's default option switches, which turn on the undocumented S21.",
+	23: "The frontmost in-line target. Knocked down in play it scored 5,000, raised the gate output (17) and lit the gate arrow (15) and the spinner value (40). The manual's feature page says the first target scores 1,000, but the playfield prints \"5,000 OPENS GATE & LIGHTS SPINNER\" beside it, so that line of the manual is wrong; no option switch sets the value.",
 	24: "Beyond the in-line targets at the end of the left orbit. It scored 30,000 in play and lit the Frontier 4X (52). The manual says hitting it also opens the gate.",
 	25: "With the gate open (17 on), rolling over it made the ROM drop 17; with the gate closed it did nothing. The retained script comments it 'Falls'.",
-	27: "It scored 10 a closure until the first in-line target lit the spinner lamp (40), then 1,000.",
+	27: "The placement is the table's spinner, which hangs between the two posts that carry it. It scored 10 a closure until the first in-line target lit the spinner lamp (40), then 1,000.",
 	29: "Each hit lights the next animal of the left Den of Predators column; it scored 500 in play. Figure V marks it with an arrow.",
 	30: "Each hit lights the next animal of the centre Den of Predators column; it scored 500 in play. Figure V marks it with an arrow.",
 	31: "Each hit lights the next animal of the right Den of Predators column; it scored 500 in play. Figure V marks it with an arrow.",
 	33: "Each of the three side targets scored 500 in play. The script raises 33-35 together from output 9, which the ROM fires as soon as all three are down.",
 	34: "Each of the three side targets scored 500 in play. " + I1_WIRE_NOTE,
 	35: "Each of the three side targets scored 500 in play. Knocking it down last completed the bank and made the ROM fire the reset (9).",
-	36: "The ROM fires the right slingshot coil (15) for a closure; it scored 30 in play.",
-	37: "The ROM fires the left slingshot coil (14) for a closure; it scored 30 in play.",
+	36: "The ROM fires the right slingshot coil (15) for a closure; it scored 30 in play. " + SLINGSHOT_NOTE,
+	37: "The ROM fires the left slingshot coil (14) for a closure; it scored 30 in play. " + SLINGSHOT_NOTE,
 	38: "The ROM fires the bottom thumper bumper coil (13) for a closure; it scored 100 unlit in play.",
 	39: "The ROM fires the right thumper bumper coil (12) for a closure; it scored 100 unlit in play.",
 	40: "The ROM fires the left thumper bumper coil (11) for a closure; it scored 100 unlit in play.",
@@ -265,12 +348,22 @@ def switch_sources(number: int) -> list[str]:
 
 def switch_placements(number: int) -> dict:
 	label, _, _, roles, _, _, objects = SWITCHES[number]
-	if not objects or "internal.trough" not in roles and roles:
-		return not_applicable("cabinet_or_service", S_MANUAL, S_SCHEMATIC)
 	base = f"switch.{slug(label)}"
+	if number == 7:
+		return located("observed", measured(f"{base}.panel", "sensor", "panel-tilt"))
+	if number == 8:
+		return located("observed", measured(f"{base}.sensor", "sensor", "outhole"))
+	if number == 27:
+		return located("observed", spinner_placement(f"{base}.sensor"))
+	if number in (36, 37):
+		side = "right" if number == 36 else "left"
+		return located("observed", measured(f"{base}.sensor", "sensor", f"slingshot-switch.{side}-rear"), measured(f"{base}.sensor-front", "sensor", f"slingshot-switch.{side}-front"))
+	if not objects:
+		return not_applicable("cabinet_or_service", S_MANUAL, S_SCHEMATIC)
 	suffixes = PLACEMENT_SUFFIX.get(number, ("sensor",))
 	points = [
-		placement(f"{base}.{suffix}" if len(objects) > 1 else f"{base}.sensor", "sensor", at(name), "observed", S_TABLE, S_SCRIPT, S_MANUAL)
+		confirmed(f"{base}.{suffix}", "sensor", name, S_SCRIPT, S_MANUAL) if name in CHECKED
+		else placement(f"{base}.{suffix}", "sensor", at(name), "observed", S_TABLE, S_SCRIPT, S_MANUAL)
 		for suffix, name in zip(suffixes, objects)
 	]
 	return located("observed", *points)
@@ -370,7 +463,7 @@ def flipper_button(number: int, label: str, availability: str, side: str) -> dic
 		pin, wire, printed = ("A3J2-1", "10", "R. FLIP. SW.") if side == "right" else ("A3J2-2", "20", "L. FLIP SW.")
 		item["normally_closed"] = False
 		item["pulse"] = False
-		item["roles"] = [f"flipper.button.{side}"]
+		item["roles"] = [f"flipper.lower.{side}.button"]
 		item["physical"]["notes"] = (
 			f"Public {number} is the {side} cabinet flipper button. Frontier's buttons are not in the switch matrix: the plug-connector sheet wires them to the solenoid driver ({pin} \"{printed}\", wire {wire}) "
 			f"so each switches its side's flipper coil through the K1 flipper-enable relay. The driver declares FLIP_SW(FLIP_L) without FLIP_SOL, so PinMAME reads this position of its own flipper column "
@@ -454,22 +547,24 @@ DIP_DEFAULT_ON = (20, 21)
 
 def dip_switch(number: int) -> dict:
 	default = (
-		f" PinMAME's BY35 input ports default it {'on' if number in DIP_DEFAULT_ON else 'off'} (src/wpc/by35.h BY35_COMPORTS), and the harness never changes it, so every retained run had it {'on' if number in DIP_DEFAULT_ON else 'off'}."
+		f" PinMAME's BY35 input ports default it {'on' if number in DIP_DEFAULT_ON else 'off'} (src/wpc/by35.h BY35_COMPORTS), and every run of the runtime summary used that default."
 	)
 	if number in UNDOCUMENTED_DIPS:
 		notes = (
-			f"The manual's game adjustment pages (PDF 9-12) assign S1-S20, S23-S28 and S30-S32 and never mention S{number}; no other page of the manual, no sheet and the retained table's option form name it either, "
-			f"so its function is unknown and no function is asserted.{default}"
+			f"The manual's game adjustment pages (PDF 9-12) assign S1-S20, S23-S28 and S30-S32 and never mention S{number}, and no other page of the manual, no sheet and the retained table's option form name it. "
+			f"The program does not use it: of the four RAM bytes that hold the option switches, frontier and frontiea never test this bit in any instruction that addresses them directly, while they do test every other switch of S17-S32. "
+			f"Whole-game runs of frontier with S{number} on and off gave the same scores, lamps and solenoids at every step, and so did a run with S21, S22 and S29 on together, while control runs with S24 and with S30 changed did differ. "
+			f"The runs, not the static reading, cover reads through an index register.{default}"
 		)
 		return {
 			"id": f"dip.option-switch-{number}",
-			"label": f"Undocumented option switch S{number}",
+			"label": f"MPU option switch S{number}",
 			"kind": "dip_switch",
 			"binding": {"group": "pinmame.input.dip", "device": number},
 			"aliases": aliases(("pinmame.dip", number), ("manual.address", f"S{number}")),
-			"availability": "unknown",
+			"availability": "unused",
 			"physical": {"switch_type": "dip", "location": "MPU module A4, back box", "notes": notes},
-			"provenance": prov("validated", S_MANUAL, S_CORE, S_SCRIPT),
+			"provenance": prov("validated", S_OPTIONS, S_MANUAL, S_CORE, S_SCRIPT),
 			"spatial": not_applicable("dip_switch", S_MANUAL),
 		}
 	notes = f"Printed function: {DIP_FUNCTIONS[number]}. The manual's game-adjustment pages assign it; their tables are transcribed in the game-adjustment excerpt.{default}"
@@ -532,8 +627,8 @@ def all_inputs() -> list[dict]:
 COILS = {
 	6: (2, "Knocker", "coil", "A3J2-5", "85", "KNOCKER", "AR-26-1200", None, ["cabinet.knocker"],
 		"Figure V's legend puts solenoid 02 in the cabinet, and the drawing prints 02 on the cabinet side right of the shooter lane. The ROM fired it when the left outlane scored its lit special; the known-working script's SolKnocker only plays a sound."),
-	7: (1, "Outhole kicker", "coil", "A3J1-5", "95", "OUTHOLE", "AN-26-1200", "Drain", ["internal.trough"],
-		"Kicks the ball from the outhole to the shooter lane. The ROM fires it when a credit starts a game and after each drain while switch 8 is closed."),
+	7: (1, "Outhole kicker", "coil", "A3J1-5", "95", "OUTHOLE", "AN-26-1200", "outhole", ["internal.trough"],
+		"Kicks the ball from the outhole to the shooter lane; the placement is the outhole's cut-out in the wood. The ROM fires it when a credit starts a game and after each drain while switch 8 is closed."),
 	8: (5, "In-line drop target reset", "coil", "A3J5-10", "85", "DROP TARGET(IN LINE)", "NO-26-1900", "inline-bank", [],
 		"Raises the three in-line targets 21-23 together. The ROM fires it at power-on, at game start and at each drain, not when the bank is completed. It is placed at the bank's centre (the mean of the three target positions) because the coil is a hidden assembly under the bank; Figure V prints 05 below the bank."),
 	9: (3, "Right drop target reset", "coil", "A3J5-12", "80", "3 DROP TARGET", "NO-26-1900", "sw34", [],
@@ -543,11 +638,11 @@ COILS = {
 	11: (6, "Left thumper bumper", "coil", "A3J5-9", "71", "LEFT THUMPER BUMPER", "AN-26-1200", "sw40", [], "Fired by switch 40."),
 	12: (7, "Right thumper bumper", "coil", "A3J5-15", "74", "RIGHT THUMPER BUMPER", "AN-26-1200", "sw39", [], "Fired by switch 39."),
 	13: (8, "Bottom thumper bumper", "coil", "A3J5-13", "67", "BOTTOM THUMPER BUMPER", "AN-26-1200", "sw38", [], "Fired by switch 38."),
-	14: (9, "Left slingshot", "coil", "A3J5-14", "83", "LEFT SLINGSHOT", "AO-26-1200", "LeftSlingShot", [], "Fired by switch 37."),
-	15: (10, "Right slingshot", "coil", "A3J5-8", "18", "RIGHT SLINGSHOT", "AO-26-1200", "RightSlingShot", [], "Fired by switch 36."),
-	17: (11, "Gate", "coil", "A3J5-7", "81", "GATE", "GO-36-6900", "Gate2", [],
+	14: (9, "Left slingshot", "coil", "A3J5-14", "83", "LEFT SLINGSHOT", "AO-26-1200", "slingshot-coil.left", [], "Fired by switch 37. The placement is the slot its kicker arm comes through."),
+	15: (10, "Right slingshot", "coil", "A3J5-8", "18", "RIGHT SLINGSHOT", "AO-26-1200", "slingshot-coil.right", [], "Fired by switch 36. The placement is the slot its kicker arm comes through."),
+	17: (11, "Gate", "coil", "A3J5-7", "81", "GATE", "GO-36-6900", "gate-posts", [],
 		"A continuous output (PIA1 port B bit 4, published at 17). The ROM holds it on to open the gate at the top of the saucer lane: in play from the first in-line target (the manual says any in-line target or the grizzly target) until the ball rolled over the saucer rollover (25), or until the drain; option S24 keeps it open for the next ball. Adding a player left it on. "
-		"The known-working script holds its invisible one-way gate Gate2 open while 17 is on, and the placement is that gate; Figure V prints 11 on the gate with an arrow."),
+		"The known-working script holds its invisible one-way gate Gate2 open while 17 is on. The placement is the middle between the two posts that carry the gate's housing, measured on bare boards; the table's Gate2 stands 0.05 away, towards the rear left. Figure V prints 11 on the housing with an arrow, and undersides show the coil on a bracket under the wood beside it."),
 	18: (12, "Coin lockout door", "coil", "A3J2-8", "36", "COIN LOCKOUT", "FO-36-7000", None, ["cabinet.coin-door"],
 		"A continuous output. Figure V's legend puts solenoid 12 on the door. The ROM energizes it shortly after power-on; in the gameplay probe it dropped briefly while the saucer collected its bonus and while the drained ball's bonus was counted, and came back on afterwards."),
 	19: (13, "K1 relay (flipper enable)", "relay", None, None, None, None, None, ["cabinet.relay"],
@@ -556,6 +651,11 @@ COILS = {
 UNUSED_MOMENTARY = (1, 2, 3, 4, 5)
 SCRIPT_COILS = (6, 7, 8, 9, 10, 17, 19)
 INLINE_BANK_CENTRE = mean_point("sw21", "sw22", "sw23")
+# hidden coils that stand for their whole bank: placement -> the bank's targets and the point they are projected onto
+PROJECTIONS = {
+	"device.in-line-drop-target-reset.effect": (("sw21", "sw22", "sw23"), "the centre of the three in-line targets"),
+	"device.right-drop-target-reset.effect": (("sw34",), "the middle one of the three side targets"),
+}
 
 
 def coil_output(address: int) -> dict:
@@ -589,8 +689,16 @@ def coil_output(address: int) -> dict:
 	if obj is None:
 		item["spatial"] = not_applicable("cabinet_or_service", S_MANUAL)
 	else:
-		point = INLINE_BANK_CENTRE if obj == "inline-bank" else at(obj)
-		item["spatial"] = located("observed", placement(f"{device_id}.effect", "effect", point, "observed", S_TABLE, S_MANUAL))
+		effect = f"{device_id}.effect"
+		if obj == "gate-posts":
+			spot = between(effect, "effect", GATE_POSTS)
+		elif obj in REGISTER["positions"]:
+			spot = measured(effect, "effect", obj)
+		elif obj in CHECKED and effect not in PROJECTIONS:
+			spot = confirmed(effect, "effect", obj, S_MANUAL)
+		else:
+			spot = placement(effect, "effect", INLINE_BANK_CENTRE if obj == "inline-bank" else at(obj), "observed", S_TABLE, S_MANUAL)
+		item["spatial"] = located("observed", spot)
 	return item
 
 
@@ -643,7 +751,7 @@ def flipper_output(address: int, side: str) -> dict:
 			"control_connection": "A3J2-1" if side == "right" else "A3J2-2", "control_wire": "10" if side == "right" else "20",
 		},
 		"provenance": prov("validated", S_MANUAL, S_SCHEMATIC, S_SCRIPT, S_CORE, S_RUNTIME),
-		"spatial": located("observed", placement(f"device.{side}-flipper.effect", "effect", at(obj), "observed", S_TABLE, S_MANUAL)),
+		"spatial": located("observed", confirmed(f"device.{side}-flipper.effect", "effect", obj, S_MANUAL)),
 	}
 
 
@@ -743,13 +851,28 @@ LAMPS = {
 BACKBOX_LAMPS = {11, 13, 27, 29, 45, 61}
 # The playfield wiring sheet's stale names for the eight A5 J2 playfield lamp pins.
 J2_PLAYFIELD = {63: 'CENTER "B"', 47: 'CENTER "O"', 15: 'CENTER "G"', 31: 'CENTER "L"', 14: "10K BONUS", 30: "20K BONUS", 46: "30K BONUS", 62: "40K BONUS"}
-BUMPER_COLLECTIONS = {10: ("BumperLeft", "BumperLight2"), 26: ("BumperCenter", "BumperLight3"), 42: ("BumperRight", "BumperLight1")}
-SWAPPED_SIDE = {
-	12: ("left feed lane", "LightLeftReturnLane"),
-	28: ("right feed lane", "LightRightReturnLane"),
-	44: ("left outlane", "LightLeftLaneSpecial"),
-	60: ("right outlane", "LightRightLaneSpecial"),
+# public -> (the table's bumper, where it stands); the cap lamps stand in the bumpers
+BUMPER_LAMPS = {10: ("sw40", "left"), 26: ("sw38", "bottom"), 42: ("sw39", "right")}
+# public -> (the lamp whose insert the table's light L<public> really lies on, the script's comment)
+SWAPPED_SIDE = {12: (28, "LightLeftReturnLane"), 28: (12, "LightRightReturnLane"), 44: (60, "LightLeftLaneSpecial"), 60: (44, "LightRightLaneSpecial")}
+ANIMALS = {1: "snake", 2: "hawk", 3: "lion", 4: "wolf", 5: "bear"}
+# what the playfield prints on or beside each insert
+LAMP_ART = {
+	**{public + 16 * column: f"the {animal} of the {name} column of the Den of Predators" for column, name in enumerate(("left", "centre", "right")) for public, animal in ANIMALS.items()},
+	6: 'the insert lettered "A" above the left top lane', 22: 'the insert lettered "B" above the centre top lane', 38: 'the insert lettered "C" above the right top lane',
+	7: 'the "10,000" insert of the bonus arc', 23: 'the "20,000" insert of the bonus arc', 39: 'the "30,000" insert of the bonus arc', 55: 'the "40,000" insert of the bonus arc',
+	8: 'the "50,000" insert of the bonus arc', 24: 'the "60,000" insert of the bonus arc', 53: 'the red "SPECIAL" insert at the right end of the bonus arc',
+	57: 'the "2X" insert under "Bonus"', 58: 'the "3X" insert under "Bonus"', 52: 'the "4X" insert under "Bonus"',
+	9: "the arrow in front of the left target", 25: "the arrow in front of the centre target", 41: "the arrow in front of the right target",
+	15: 'the red arrow under "GATE OPEN"', 40: 'the "1000 WHEN LIT" insert beside the spinner',
+	14: 'the "2X" insert beside the right drop targets', 30: 'the "3X" insert beside the right drop targets', 46: 'the "4X" insert beside the right drop targets', 62: 'the red "SPECIAL" insert beside the right drop targets',
+	12: "the white insert in the right return lane", 28: "the white insert in the left return lane", 44: "the red insert in the right outlane", 60: "the red insert in the left outlane",
+	49: 'the "WHEN LIT" insert on the eagle, "MAKING A-B-C SCORES EXTRA BALL"', 50: 'the "WHEN LIT" insert on the cougar, "MAKING A-B-C SCORES SPECIAL"',
+	51: 'the "45,000 WHEN LIT" insert on the Den of Predators banner', 31: 'the "2X" insert under the Den of Predators', 47: 'the "3X" insert under the Den of Predators', 63: 'the "4X" insert under the Den of Predators',
+	54: 'the "4X" insert of the grizzly target', 56: 'the "30,000" insert of the grizzly target', 43: 'the "SHOOT AGAIN" insert between the flippers',
 }
+# underside photograph -> the playfield it shows
+MACHINES = {"under-a": "first restored board", "under-d": "first restored board", "under-e": "first restored board", "under-j": "the same owner's old playfield", "under-k": "the same owner's old playfield", "under-c": "another machine"}
 RUNTIME_LAMP_NOTES = {
 	1: "In play the A lane lit it first in the left column.",
 	2: "In play the left target lit it second in the left column.",
@@ -794,6 +917,7 @@ RUNTIME_LAMP_NOTES = {
 	63: "In play the third completion of the right bank lit it.",
 }
 
+CAPTION_NOTE = "A photograph of an open back box shows eleven bulbs in the six caption shields, but not which shield is which caption, so this record gives the caption no bulb count."
 LAMP_CHAIN = (
 	"PinMAME publishes the main lamp board as public = 16 * d + a + 1 (d the lamp-data line PD0-PD3, a the latched decoder address 0-14), and the AS-2518-23 board takes each decoder output "
 	"through its own SCR to a fixed connector pin; this record takes that board chain from the Kiss record, which carries the same board and derived it from its own sheets. "
@@ -801,30 +925,36 @@ LAMP_CHAIN = (
 )
 
 
+def playfields_below(name: str) -> int:
+	"""On how many playfields' wired undersides the socket of position ``name`` is seen; at least one, or the lamp is unproven."""
+	seen = {MACHINES[check["page"]] for check in PHOTO_SEED["positions"][name]["checks"] if check.get("page") in MACHINES}
+	if not seen:
+		raise SystemExit(f"no photograph shows the socket of {name}")
+	return len(seen)
+
+
 def light_note(public: int) -> str:
-	if public in BUMPER_COLLECTIONS:
-		collection, bumper_light = BUMPER_COLLECTIONS[public]
-		flags = LAMP_LIGHTS[f"L{public}"]
-		assert flags["is_bulb_light"] and not flags["show_bulb_mesh"]
+	if public in BUMPER_LAMPS:
 		return (
-			f"The retained table binds Lights({public}) to its collection {collection}, which holds {bumper_light} and L{public}; both are bulb-mode lights that show no bulb mesh, "
-			"and no bulb primitive of the table sits on either, so neither marks a socket and the lamp is not placed."
+			f"Its placement is the centre of the {BUMPER_LAMPS[public][1]} thumper bumper, whose cap it lights: a photograph of a machine in its lamp test shows all three caps lit from inside, and photographs of two bare boards confirm the bumper's centre."
 		)
-	if public == 43:
-		return "The retained table has no light L43 and its binding for 43 is commented out; it binds the back box SHOOT AGAIN (11) to a playfield light L11 instead. The lamp is not placed."
-	flags = LAMP_LIGHTS[f"L{public}"]
-	assert not flags["is_bulb_light"] and not flags["show_bulb_mesh"]
-	text = f"The retained table binds Lights({public}) to its light L{public}, a classic light drawn over the insert, not a bulb-mode light and showing no bulb mesh, so it marks no socket and the lamp is not placed."
-	if public in SWAPPED_SIDE:
-		lane, comment = SWAPPED_SIDE[public]
-		text += (
-			f" That light sits over the {lane}, at raw x {flags['raw_x']:.0f}, and the script comments the binding {comment}: the opposite side to the factory sheets and the ROM, "
-			"a defect in the table that this record does not follow."
-		)
+	below = playfields_below(f"lamp.{public}")
+	seen = f"the wired underside{'s' if below > 1 else ''} of {('one playfield', 'two playfields', 'three playfields')[below - 1]} show{'' if below > 1 else 's'}"
 	if public == 59:
-		raw = LAMP_LIGHTS["L59"]
-		text += f" L59 lies outside the playfield, at raw ({raw['raw_x']}, {raw['raw_y']})."
-	return text
+		return (
+			f"It is the apron's credit window. It has no insert: its socket stands in a drilled hole of the wood under the apron, which {seen}, and a photograph of a machine in its lamp test shows it burning there. The placement is that hole. "
+			f"The retained table's light L59 lies outside the playfield, at raw ({LAMP_LIGHTS['L59']['raw_x']}, {LAMP_LIGHTS['L59']['raw_y']})."
+		)
+	text = f"Its placement is the centre of {LAMP_ART[public]}, measured on the table's scan of a bare playfield; photographs of two bare boards confirm the insert, and {seen} its lamp socket there."
+	if public == 43:
+		return text + " The retained table has no light L43 and its binding for 43 is commented out; it binds the back box SHOOT AGAIN (11) to a playfield light L11 instead."
+	if public in SWAPPED_SIDE:
+		other, comment = SWAPPED_SIDE[public]
+		return text + (
+			f" The retained table binds Lights({public}) to its light L{public}, which lies on the insert of lamp {other}, on the opposite side, and the script comments the binding {comment}. "
+			"That contradicts the factory sheets and the ROM and is a defect in the table that this record does not follow."
+		)
+	return text + f" The retained table's light L{public} lies on the same insert."
 
 
 def lamp_output(public: int) -> dict:
@@ -834,7 +964,7 @@ def lamp_output(public: int) -> dict:
 	physical: dict = {}
 	if public in BACKBOX_LAMPS:
 		physical["location"] = "backglass"
-		notes.append("The A5 J2 connector goes to the back box, and the plug-connector sheet's A1 insert lamp column labels this line, so it is a back box lamp with no playfield position.")
+		notes.append("The A5 J2 connector goes to the back box, and the plug-connector sheet's A1 insert lamp column labels this line, so it is a back box lamp with no playfield position. " + CAPTION_NOTE)
 		if public == 11:
 			notes.append("It is the backglass Shoot Again; the playfield SAME PLAYER S.A. insert is public 43. The retained script binds Lights(11) to a playfield light L11 above the apron, a defect in the table.")
 		if public in (13, 27, 29, 45, 61):
@@ -862,8 +992,9 @@ def lamp_output(public: int) -> dict:
 	if wire:
 		wiring["drive_wire"] = wire
 	sources = [S_SCHEMATIC, S_RUNTIME]
-	if public not in BACKBOX_LAMPS and public != 43:
-		sources.extend([S_SCRIPT, S_TABLE])
+	if public not in BACKBOX_LAMPS:
+		physical["quantity"] = 1
+		sources.extend([S_TABLE] if public in (43, 59) else [S_SCRIPT, S_TABLE])
 	item = {
 		"id": device_id,
 		"label": label,
@@ -880,11 +1011,127 @@ def lamp_output(public: int) -> dict:
 		item["spatial"] = not_applicable("cabinet_or_service", S_SCHEMATIC, S_MANUAL)
 		return item
 	item["provenance"] = prov("validated", *sources)
+	spot = f"{device_id}.emitter"
+	if public in BUMPER_LAMPS:
+		place = confirmed(spot, "emitter", BUMPER_LAMPS[public][0], S_MANUAL, S_LIT)
+	else:
+		place = measured(spot, "emitter", f"lamp.{public}")
+		if public == 59:
+			place["provenance"]["source_refs"].append(S_LIT)
+	item["spatial"] = located("observed", place)
 	return item
+
+
+ILLUMINATION_NOTE = "It is on whenever the machine is on; no driver and no PinMAME output switches it, so its binding is the controller profile's own identity for the string and not an output address."
+
+
+# What proves that each illumination position holds a socket, and is not only a hole: the photograph, which
+# must be one that checks the position, and what stands there on it.
+SOCKET_EVIDENCE = {
+	"gi.rear-left": {"under-a": "a lamp socket over the hole", "under-c": "a lamp socket over the hole", "under-d": "a lamp socket over the hole", "under-e": "a lamp socket over the hole", "under-j": "a lamp socket over the hole"},
+	"gi.rear-right": {"under-a": "a lamp socket over the hole", "under-j": "a lamp socket over the hole"},
+	"gi.rear-left-corner": {"under-a": "a lamp socket over the hole", "under-d": "a lamp socket over the hole", "under-e": "a lamp socket over the hole", "under-j": "a lamp socket over the hole"},
+	"gi.rear-right-corner": {"under-j": "a lamp socket over the hole"},
+	"gi.left-guide-rear": {"under-a": "a lamp socket over the hole", "under-c": "a lamp socket over the hole", "under-d": "a lamp socket over the hole", "under-e": "a lamp socket over the hole", "under-j": "a lamp socket over the hole"},
+	"gi.left-guide-front": {"under-a": "a lamp socket over the hole", "under-d": "a lamp socket over the hole", "under-e": "a lamp socket over the hole", "under-j": "a lamp socket over the hole"},
+	"gi.a-lane-outer": {"under-a": "a lamp socket over the hole", "under-c": "a lamp socket over the hole", "under-d": "a lamp socket over the hole", "under-e": "a lamp socket over the hole", "under-j": "a lamp socket over the hole"},
+	"gi.a-b-lane-divider": {"under-a": "a lamp socket over the hole", "under-d": "a lamp socket over the hole", "under-e": "a lamp socket over the hole", "under-j": "a lamp socket over the hole"},
+	"gi.b-c-lane-divider": {"under-a": "a lamp socket over the hole", "under-d": "a lamp socket over the hole", "under-e": "a lamp socket over the hole", "under-j": "a lamp socket over the hole"},
+	"gi.c-lane-outer": {"under-a": "a lamp socket over the hole", "under-d": "a lamp socket over the hole", "under-e": "a lamp socket over the hole", "under-j": "a lamp socket over the hole"},
+	"gi.right-guide": {"under-a": "a lamp socket over the hole", "under-d": "a lamp socket over the hole", "under-e": "a lamp socket over the hole", "under-j": "a lamp socket over the hole"},
+	"gi.in-line-targets": {"under-a": "a lamp socket over the hole", "under-j": "a lamp socket over the hole"},
+	"gi.saucer-lane": {"under-c": "a lamp socket over the hole", "under-j": "a lamp socket over the hole"},
+	"gi.left-wall": {"under-a": "a lamp socket over the hole", "under-j": "a lamp socket over the hole"},
+	"gi.side-targets-rear": {"under-a": "a lamp socket over the hole", "under-j": "a lamp socket over the hole"},
+	"gi.side-targets-front": {"under-a": "a lamp socket over the hole", "under-j": "a lamp socket over the hole"},
+	"gi.left-side-rear": {"under-a": "a lamp socket over the hole"},
+	"gi.left-side-front": {"under-a": "a lamp socket over the hole"},
+	"gi.right-side": {"under-a": "a lamp socket over the hole"},
+	"gi.left-slingshot-rear": {"under-a": "a lamp socket over the hole", "under-c": "a lamp socket over the hole"},
+	"gi.left-slingshot-front": {"under-a": "a lamp socket over the hole", "under-c": "a lamp socket over the hole"},
+	"gi.right-slingshot-rear": {"under-a": "a lamp socket over the hole", "under-c": "a lamp socket over the hole"},
+	"gi.right-slingshot-front": {"under-a": "a lamp socket over the hole", "under-c": "a lamp socket over the hole"},
+	"gi.left-target": {"under-j": "a lamp socket standing in the rear end of the slot"},
+	"gi.saucer-rollover-button": {"under-a": "a lamp socket on a bracket pointing into the hole", "under-d": "a lamp socket on a bracket pointing into the hole", "under-j": "a lamp socket on a bracket pointing into the hole, with its bulb"},
+}
+
+
+def socket(name: str) -> dict:
+	"""The placement of illumination position ``name``: a measured hole counts as a socket only when a photograph that checks it shows one there."""
+	seen = SOCKET_EVIDENCE.get(name, {})
+	checks = {check.get("page") for check in PHOTO_SEED["positions"][name]["checks"]}
+	if not set(seen) <= checks:
+		raise SystemExit(f"{name}: its socket evidence names photographs that do not check it: {sorted(set(seen) - checks)}")
+	item = measured(f"gi.general-illumination.{name.removeprefix('gi.')}", "emitter", name)
+	if not seen:
+		item["provenance"]["status"] = "observed"
+	return item
+
+
+def general_illumination() -> dict:
+	sockets = [socket(name) for name in sorted(PHOTO_SEED["positions"]) if name.startswith("gi.")]
+	return {
+		"id": "gi.general-illumination",
+		"label": "General illumination",
+		"kind": "gi",
+		"binding": {"group": "physical.output.gi", "device": 1},
+		"aliases": [],
+		"availability": "used",
+		"physical": {
+			"part_number": "E-125-22", "location": "Playfield", "quantity": len(sockets),
+			"notes": (
+				f"The playfield's #44 bulbs outside the lamp matrix. {ILLUMINATION_NOTE} The playfield wiring sheet draws one \"GEN. ILLUM.\" lamp symbol for the whole string and prints no count, so the {len(sockets)} bulbs are counted on photographs of wired undersides. "
+				f"{len(sockets) - 2} of them stand in drilled holes, and the retained table models a bulb at each of these. The other two have no hole of their own: one stands in the rear end of the left target's slot, and one on a bracket points into the hole of the saucer rollover button, which it lights. "
+				"The matrix has no lamp for either place: every one of its circuits has its own insert, bumper or window. The table has an unbound light, L48, on the button and nothing at the left target's slot. The thumper bumper caps have their own lamp circuits, 10, 26 and 42."
+			),
+		},
+		"wiring": {
+			"board": "Transformer and rectifier A2, uncontrolled", "power_connection": "A2J1-8, A2J1-5", "power_wire": "10 (A2J1-8), 70 (A2J1-5)",
+			"return_connection": "A2J1-2, A2J1-1", "return_wire": "40 (A2J1-2), 50 (A2J1-1)", "nominal_voltage_v": 5.9, "voltage_type": "ac",
+		},
+		"provenance": prov("validated", S_SCHEMATIC, *PHOTO_SOURCES.values(), S_LIT, S_LIT_STAR, S_TABLE, S_PROFILE),
+		"spatial": located("validated" if all(item["provenance"]["status"] == "validated" for item in sockets) else "observed", *sockets),
+	}
+
+
+# The sheet leaves the count of each back box string blank and only one photograph shows bulbs, so neither carries a quantity.
+BACKBOX_COUNT = (
+	"The A1 insert block of the plug-connector sheet draws each of the two back box strings as one lamp symbol with blank count parentheses, and joins the two feeds and the two returns at junction dots, so the strings are in parallel. "
+	"One photograph of an open back box shows fourteen burning bulbs outside the caption shields and seven dark places that may be missing or dead bulbs, so no count is recorded. Both strings are on together whenever the machine is on, and how the bulbs divide between them changes nothing a player sees."
+)
+GI_STRINGS = (
+	("back-box-first", "Back box general illumination, first string", 2, None, "Back box insert A1", "cabinet.backglass", "A2J3-11", "10", "A2J3-2", "50", BACKBOX_COUNT),
+	("back-box-second", "Back box general illumination, second string", 3, None, "Back box insert A1", "cabinet.backglass", "A2J3-10", "70", "A2J3-1", "40", BACKBOX_COUNT),
+	("coin-door", "Coin door general illumination", 4, 3, "Coin door", "cabinet.coin-door", "A2J2-1", "38", "A2J2-5", "41",
+		"The cabinet wiring sheet W-1186-6c, which Bally bound into Frontier's schematics, draws three lamps in parallel between these two pins, on the GEN. ILL. BUS, and Frontier's own plug-connector sheet names the two pins GEN. ILL. BUSS and GEN. ILL. RET."),
+)
+
+
+def illumination_string(name: str, label: str, device: int, quantity: int | None, location: str, role: str, feed: str, feed_wire: str, back: str, back_wire: str, drawn: str) -> dict:
+	physical: dict = {"location": location, "notes": f"{drawn} {ILLUMINATION_NOTE}"}
+	if quantity:
+		physical["quantity"] = quantity
+	return {
+		"id": f"gi.{name}",
+		"label": label,
+		"kind": "gi",
+		"binding": {"group": "physical.output.gi", "device": device},
+		"aliases": [],
+		"availability": "used",
+		"roles": [role],
+		"physical": physical,
+		"wiring": {
+			"board": "Transformer and rectifier A2, uncontrolled", "power_connection": feed, "power_wire": feed_wire, "return_connection": back, "return_wire": back_wire, "nominal_voltage_v": 5.9, "voltage_type": "ac",
+		},
+		"provenance": prov("validated", S_SCHEMATIC, *((S_BACK_BOX,) if role == "cabinet.backglass" else ()), S_PROFILE),
+		"spatial": not_applicable("cabinet_or_service", S_SCHEMATIC),
+	}
 
 
 def all_outputs() -> list[dict]:
 	items = [coil_output(address) for address in sorted(COILS)]
+	items.append(general_illumination())
+	items.extend(illumination_string(*row) for row in GI_STRINGS)
 	items.extend(unused_coil(address) for address in (*UNUSED_MOMENTARY, 20))
 	items.extend([flipper_state_output(45, "right"), flipper_output(46, "right"), flipper_state_output(47, "left"), flipper_output(48, "left")])
 	items.extend(lamp_output(public) for public in sorted(LAMPS))
@@ -1026,6 +1273,57 @@ def excerpt_entries(source_id: str) -> list[dict]:
 	return entries
 
 
+PHOTO_FOLDER = "by-machine/bally.frontier.1980"
+TOPICS = "https://pinside.com/pinball/forum/topic/"
+# topic -> who posted the photographs
+CUSTOM, ORIGINAL, LED = (
+	("bally-frontier-restoration-and-custom-artwork", "Pinside user Tbgolfen"),
+	("bally-frontier-full-restoration-playfield-backglass-and-others", "Pinside user pabloshootagain"),
+	("bally-frontier-fully-populated-playfield-with-leds", "Pinside user bigdaddy1"),
+)
+
+
+def pinside(topic: tuple[str, str], post: int, acquired: str, name: str, digest: str | None, size: str, locator: str) -> tuple:
+	return f"{TOPICS}{topic[0]}#post-{post}", acquired, f"pinside/{name}.jpg", topic[1], digest, f"Pinside forum photo of {size}: {locator}"
+
+
+# source record -> (page, download time, file, attribution, digest unless a seed carries it, what it shows)
+PHOTO_RECORDS = {
+	PHOTO_SOURCES["board-a"]: pinside(CUSTOM, 3132465, "2026-12-24T14:15:48Z", "pinside_forum_3132465_6f8f60152af2", None, "1537x2048", "a new, bare playfield board from above, after its clear coat was sanded, with every cut-out, insert and drilled hole and no parts."),
+	PHOTO_SOURCES["board-b"]: pinside(CUSTOM, 3112850, "2026-12-24T14:15:36Z", "pinside_forum_3112850_f38aac41b60b", None, "1537x2048", "the same bare board from its rear."),
+	PHOTO_SOURCES["board-c"]: pinside(CUSTOM, 3112850, "2026-12-24T14:15:34Z", "pinside_forum_3112850_cc8b8f54eca1", None, "1537x2048", "the same bare board from its front."),
+	PHOTO_SOURCES["board-d"]: pinside(ORIGINAL, 3111724, "2026-12-24T14:55:28Z", "pinside_forum_3111724_9d747d8ffa09", None, "1536x2048", "the bare board of another owner's restoration, from above."),
+	PHOTO_SOURCES["under-a"]: pinside(CUSTOM, 3151676, "2026-12-24T14:15:59Z", "pinside_forum_3151676_281f44b1a099", None, "1537x2048", "the first restored board from below, with its lamp sockets and wire harness fitted."),
+	PHOTO_SOURCES["under-d"]: pinside(CUSTOM, 3150226, "2026-12-24T14:15:55Z", "pinside_forum_3150226_6012b0de21c2", None, "1537x2048", "the rear of the same underside while its sockets were being fitted."),
+	PHOTO_SOURCES["under-e"]: pinside(CUSTOM, 3150226, "2026-12-24T14:15:57Z", "pinside_forum_3150226_7e62bf4f6da4", None, "1537x2048", "the rear right part of the same underside at that stage."),
+	PHOTO_SOURCES["under-j"]: pinside(CUSTOM, 3112497, "2026-12-24T14:15:32Z", "pinside_forum_3112497_ac791ec3b1ee", None, "1537x2048", "the rear of the same owner's old playfield from below, wired as it came out of the machine."),
+	PHOTO_SOURCES["under-k"]: pinside(CUSTOM, 3112497, "2026-12-24T14:15:29Z", "pinside_forum_3112497_64a97615debe", None, "1537x2048", "the same old playfield from below, whole and partly stripped, its panel tilt taken off."),
+	PHOTO_SOURCES["under-c"]: pinside(LED, 5044541, "2026-12-24T14:17:18Z", "pinside_market_78913_5_ee54b9642af7", None, "1050x1400", "the whole wired underside of another machine's playfield, its front at the top."),
+	S_LIT: pinside(LED, 5044541, "2026-12-24T14:17:20Z", "pinside_market_78913_6_43ee140b2cf4", "dffe4ab9073fd4018d1563458b6b9fc67b9ca1da19cbb19403670820c92716ec", "1050x1400", "the same machine in the dark with every controlled lamp lit: all inserts, the three thumper bumper caps and the apron's credit window."),
+	S_LIT_STAR: pinside(LED, 5044541, "2026-12-24T14:17:12Z", "pinside_market_78913_1_2a3d71d26077", "02fa265381e570b325bfc5e719f0c4bd9fe92c8e286d7b4e84e8dcc92ef6ec55", "1400x1050", "the rear of the same machine with its general illumination on: the saucer rollover button glows while the matrix lamps are off."),
+	S_ASSEMBLED: pinside(ORIGINAL, 3111724, "2026-12-24T14:55:31Z", "pinside_forum_3111724_1e289385bf97", "81457fd28d06c6bd3287bc134577091d7954f01eba583522eb401b6af1c3afe6", "1536x2048", "the other owner's playfield from above, lamps off, with the spinner on its bracket between two posts and the gate's housing between two more."),
+	S_BACK_BOX: ("https://www.ipdb.org/images/959/image-12.jpg", "2026-12-24T12:41:00Z", "ipdb/image-12.jpg", "Contributor to the Internet Pinball Database", "8f39261df7ef24191fafa5e4877eb4422d3031b1c7de89492cf993f8fb8372ff",
+		"IPDB photo of a machine's open back box with its light board lit."),
+}
+
+
+def photo_sources() -> list[dict]:
+	register = {PHOTO_SOURCES[page]: PHOTO_SEED["pages"][page]["image"] for page in PHOTO_SOURCES}
+	items = []
+	for source_id, (uri, acquired, path, attribution, digest, locator) in PHOTO_RECORDS.items():
+		if source_id in register:
+			if register[source_id]["path"] != f"{PHOTO_FOLDER}/{path}":
+				raise SystemExit(f"{source_id}: the source record and the photo register name different files")
+			digest = register[source_id]["sha256"]
+			locator += " The pixel reads and the fit are in tools/seeds/bally/frontier-1980-photo-register.json."
+		items.append({
+			"id": source_id, "kind": "human_review", "uri": uri, "acquired_at": acquired, "sha256": digest, "original_filename": path.rsplit("/", 1)[-1],
+			"locator": f"{locator} Retained as external:pinmame-manuals/{PHOTO_FOLDER}/{path}.",
+			"license": "NOASSERTION", "rights": "Rights not asserted; retained locally for curation and not redistributed", "attribution": attribution,
+		})
+	return items
+
+
 def sources() -> list[dict]:
 	return [
 		{"id": S_CATALOG, "kind": "pinmame_catalog", "uri": "https://github.com/vpinball/pinmame", "revision": PINMAME_REVISION, "acquired_at": PINMAME_COMMITTED_AT,
@@ -1048,7 +1346,7 @@ def sources() -> list[dict]:
 		{"id": S_SCHEMATIC, "kind": "manual", "uri": "external:pinmame-manuals/by-machine/bally.frontier.1980/Bally_1980_Frontier_Schematic_Diagrams_paginated.pdf",
 		 "sha256": SCHEMATIC_SHA, "original_filename": "Bally_1980_Frontier_Schematic_Diagrams_paginated.pdf", "source_id": "ipdb.959", "acquired_at": SCHEMATIC_ACQUIRED_AT,
 		 "rights": "Copyright Bally Manufacturing Corporation; retained locally for curation and not redistributed",
-		 "locator": "Ten scanned schematic sheets (IPDB file Bally_1980_Frontier_Schematic_Diagrams_paginated.pdf, fetched through https://web.archive.org/web/20180815004959id_/https://www.ipdb.org/files/959/Bally_1980_Frontier_Schematic_Diagrams_paginated.pdf). PDF page 7: A5 lamp driver schematic W-1182-29c; page 8: plug connectors W-1187-25c marked FRONTIER; page 10: playfield wiring sheet SWITCH MATRIX W-1192-25c (PLAYFIELD A6).",
+		 "locator": "Ten scanned schematic sheets (IPDB file Bally_1980_Frontier_Schematic_Diagrams_paginated.pdf, fetched through https://web.archive.org/web/20180815004959id_/https://www.ipdb.org/files/959/Bally_1980_Frontier_Schematic_Diagrams_paginated.pdf). PDF page 1: cabinet wiring W-1186-6c; page 7: A5 lamp driver schematic W-1182-29c; page 8: plug connectors W-1187-25c marked FRONTIER; page 10: playfield wiring sheet SWITCH MATRIX W-1192-25c (PLAYFIELD A6).",
 		 "license": "NOASSERTION", "attribution": "Bally Manufacturing Corporation; hosted by IPDB", "excerpts": excerpt_entries(S_SCHEMATIC)},
 		{"id": S_LIBRARY, "kind": "vpx_script", "uri": "external:pinmame-vpx-sources/bally/frontier-1980/library/Bally.vbs",
 		 "sha256": LIBRARY_SHA, "acquired_at": LIBRARY_ACQUIRED_AT,
@@ -1060,15 +1358,70 @@ def sources() -> list[dict]:
 		 "license": "NOASSERTION", "attribution": "bord, Thalamus and vpxtable_scripts contributors", "excerpts": excerpt_entries(S_SCRIPT)},
 		{"id": S_TABLE, "kind": "vpx_table", "uri": "external:pinmame-vpx-sources/bally/frontier-1980/source/Frontier (Bally 1980).vpx",
 		 "sha256": SEED["table_sha256"], "original_filename": "Frontier (Bally 1980).vpx", "known_working": True, "acquired_at": TABLE_ACQUIRED_AT,
-		 "locator": f"bord's table (\"Sept 2016\", \"Update to 2.0 March 2017\", saved by VP 10.2), retained with its backglass Frontier (Bally 1980).directb2s (SHA-256 {DIRECTB2S_SHA}). vpxtool git:v0.33.3 extraction, canonical manifest {SEED['extraction_manifest_sha256']} ({EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES} bytes); playfield bounds left=0 top=0 right={BOUNDS['right']:g} bottom={BOUNDS['bottom']:g}, so normalized coordinates are x/{BOUNDS['right']:g} and y/{BOUNDS['bottom']:g}. Switch, coil and flipper positions are the objects the script binds, and every lamp light and bulb primitive is listed with its bulb flags (see the geometry excerpt), frozen in tools/seeds/bally/frontier-1980-spatial.json.",
+		 "locator": f"bord's table (\"Sept 2016\", \"Update to 2.0 March 2017\", saved by VP 10.2), retained with its backglass Frontier (Bally 1980).directb2s (SHA-256 {DIRECTB2S_SHA}). vpxtool git:v0.33.3 extraction, canonical manifest {SEED['extraction_manifest_sha256']} ({EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES} bytes); playfield bounds left=0 top=0 right={BOUNDS['right']:g} bottom={BOUNDS['bottom']:g}, so normalized coordinates are x/{BOUNDS['right']:g} and y/{BOUNDS['bottom']:g}. Switch, coil and flipper positions are the objects the script binds, and every lamp light and bulb primitive is listed with its bulb flags (see the geometry excerpt), frozen in tools/seeds/bally/frontier-1980-spatial.json. Its playfield image, Frontier PF.png, is a flat scan of a bare playfield that the table draws edge to edge, and is the frame of the photo register.",
 		 "license": "NOASSERTION", "rights": "NOASSERTION", "attribution": "bord, Thalamus and VPX contributors", "excerpts": excerpt_entries(S_TABLE)},
 		{"id": S_RUNTIME, "kind": "runtime_scenario", "uri": f"internal:{RUNTIME_SUMMARY}", "revision": PINMAME_REVISION, "sha256": file_sha256(ROOT / RUNTIME_SUMMARY), "acquired_at": RUNTIME_ACQUIRED_AT,
 		 "locator": "Pinned LibPinMAME harness runs from empty NVRAM with PinMAME's default option switches: the solenoid test of frontier and frontiea paired with its displayed numbers, the switch test over all forty matrix addresses, and gameplay, tilt and gate probes of frontier. Raw runs, scenarios, pinned display readings and hashes are listed in the summary; the frontiea ROM archive's info.txt is quoted in the knowledge note.",
 		 "license": "NOASSERTION", "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external"},
+		{"id": S_OPTIONS, "kind": "rom_static_analysis", "uri": "internal:tools/seeds/bally/frontier-1980-option-switches.json", "revision": PINMAME_REVISION, "sha256": file_sha256(OPTION_SEED_PATH), "acquired_at": "2026-12-24T14:32:39Z",
+		 "locator": "tools/frontier_option_switches.py over the frontier and frontiea ROM archives, whose SHA-256 it checks: every instruction that reads the RAM bytes holding option switches S17-S32 by address, with the bits it keeps, and none keeps S21, S22 or S29; and seven LibPinMAME runs of one whole game on frontier with chosen option switches (tools/harness-scenarios/by35/frontier-option-switches.json), compared step by step in scores, lamps and solenoids. acquired_at is when the result was generated.",
+		 "license": "NOASSERTION", "attribution": "Local analysis and runs of the user-authorized ROM corpus; ROM bytes remain external"},
+		{"id": S_CALLOUTS, "kind": "human_review", "uri": "internal:tools/seeds/bally/frontier-1980-callouts.json", "sha256": file_sha256(CALLOUT_SEED_PATH),
+		 "locator": "2026-12-24 factory location-drawing callout check of the manual's Figure V (PDF 22), switch circles and solenoid squares checked as two pages: every number transcribed independently on tiles of the retained page render, per-page control and callout fits; a placement whose own callout lands within 0.07 normalized under both fits agrees with the drawing (tools/drawing_callouts.py). Reads and overlays are retained under review-artifacts with a pinned manifest.",
+		 "license": "NOASSERTION", "attribution": "pinmame-game-defs contributors", "rights": "NOASSERTION"},
+		*photo_sources(),
 	]
 
 
+def name_the_photographs(definition: dict, decisions: dict) -> None:
+	"""Say what validates a placement whose callout lands beyond the limit."""
+	failing = {pid for pid, decision in decisions["placements"].items() if not decision["agrees"]}
+	for collection in ("inputs", "outputs"):
+		for device in definition[collection]:
+			placements = (device.get("spatial") or {}).get("placements") or []
+			for item in placements:
+				if item["id"] not in failing or item["provenance"]["status"] != "validated":
+					continue
+				target = "this placement" if len(placements) == 1 else f"placement {item['id']}"
+				old = f", so {target} stays validated."
+				if old not in device["physical"]["notes"] or not any(ref in PHOTO_SOURCES.values() for ref in item["provenance"]["source_refs"]):
+					raise SystemExit(f"{item['id']}: neither the drawing nor a photograph validates it")
+				device["physical"]["notes"] = device["physical"]["notes"].replace(old, f"; the drawing therefore does not confirm {target}, which the photographs validate.")
+
+
+def decide_projections(definition: dict) -> None:
+	"""The two bank resets are disclosed projections of hidden coils, which the callout limit exempts."""
+	for device in definition["outputs"]:
+		for item in (device.get("spatial") or {}).get("placements") or []:
+			if item["id"] in PROJECTIONS:
+				targets, place = PROJECTIONS[item["id"]]
+				if (item["x"], item["y"]) != mean_point(*targets) or not all(REGISTER["positions"][CHECKED[name]]["enclosed"] for name in targets):
+					raise SystemExit(f"{item['id']} no longer stands on its checked targets")
+				item["provenance"]["status"] = "validated"
+				device["physical"]["notes"] += f" The placement is a documented projection onto {place}, which the photographs confirm."
+
+
 def build_definition() -> dict:
+	definition = _build_definition()
+	seed = json.loads(CALLOUT_SEED_PATH.read_text(encoding="utf-8"))
+	decisions = drawing_callouts.apply_to_definition(definition, seed, S_CALLOUTS)
+	name_the_photographs(definition, decisions)
+	decide_projections(definition)
+	unvalidated = unvalidated_placements(definition)
+	for collection in ("inputs", "outputs"):
+		for device in definition[collection]:
+			spatial = device.get("spatial")
+			if spatial and spatial["status"] != "not_applicable":
+				spatial["status"] = "validated" if all(p["provenance"]["status"] == "validated" for p in spatial["placements"]) else "observed"
+	if unvalidated:
+		definition["coverage"]["status"] = "partial"
+		definition["coverage"]["missing"] = ["spatial_placement"]
+		definition["coverage"]["dimensions"]["spatial_placement"] = "observed"
+		definition["knowledge"]["status"] = "partial"
+	return definition
+
+
+def _build_definition() -> dict:
 	return {
 		"format": "pinmame-machine-definition",
 		"schema_version": 2,
@@ -1078,12 +1431,12 @@ def build_definition() -> dict:
 			"playfield": {"width": BOUNDS["right"], "height": BOUNDS["bottom"], "units": "vpx", "provenance": prov("validated", S_TABLE)},
 		},
 		"coverage": {
-			"status": "partial",
-			"missing": ["input_semantics", "spatial_placement"],
+			"status": "author_ready",
+			"missing": [],
 			"dimensions": {
-				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "candidate", "physical_wiring": "validated",
+				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
 				"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "display_inventory": "validated",
-				"spatial_placement": "observed",
+				"spatial_placement": "validated",
 			},
 		},
 		"controller": {"platform": "pinmame.by35", "inversion_applied_by_emulator": True},
@@ -1094,21 +1447,22 @@ def build_definition() -> dict:
 		"mechanisms": mechanisms(),
 		"relationships": relationships(),
 		"sources": sources(),
-		"knowledge": {"path": "knowledge/bally/frontier-1980.md", "status": "partial"},
+		"knowledge": {"path": "knowledge/bally/frontier-1980.md", "status": "complete"},
 		"conflicts": [],
 	}
 
 
-def nearest_lamp_light_to_bulbs() -> tuple[str, float]:
-	"""The lamp light nearest to any bulb primitive, and its distance in table units."""
-	best = min(
-		(math.dist((bulb["raw_x"], bulb["raw_y"]), (light["raw_x"], light["raw_y"])), name)
-		for bulb in BULB_MESHES.values() for name, light in LAMP_LIGHTS.items()
+def unvalidated_placements(definition: dict) -> list[str]:
+	return sorted(
+		item["id"]
+		for collection in ("inputs", "outputs") for device in definition[collection]
+		for item in (device.get("spatial") or {}).get("placements", []) if item["provenance"]["status"] != "validated"
 	)
-	return best[1], round(best[0], 1)
 
 
 def build_report(definition: dict) -> tuple[dict, str]:
+	seed = json.loads(CALLOUT_SEED_PATH.read_text(encoding="utf-8"))
+	decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition))
 	by_status: dict[str, int] = {}
 	not_applicable_counts: dict[str, int] = {}
 	unplaced = []
@@ -1124,16 +1478,21 @@ def build_report(definition: dict) -> tuple[dict, str]:
 				continue
 			for item in spatial["placements"]:
 				by_status[item["provenance"]["status"]] = by_status.get(item["provenance"]["status"], 0) + 1
-	unvalidated = sorted(
-		item["id"]
-		for collection in ("inputs", "outputs") for device in definition[collection]
-		for item in (device.get("spatial") or {}).get("placements", []) if item["provenance"]["status"] != "validated"
-	)
-	nearest_light, nearest_distance = nearest_lamp_light_to_bulbs()
-	bulb_gi_distance = max(item["distance"] for item in BULB_MESHES.values())
-	bulb_lights = sorted({item["nearest_light"] for item in BULB_MESHES.values()})
+	unvalidated = unvalidated_placements(definition)
+	promoted = definition["coverage"]["status"] == "author_ready"
+	illumination = {key: item for key, item in sorted(REGISTER["positions"].items()) if key.startswith("gi.")}
+	if set(illumination) != set(SOCKET_EVIDENCE):
+		raise SystemExit("every illumination socket needs its evidence")
+	offsets = lambda item: [check["offset"] for check in item["checks"]]
+	largest = max(max(offsets(item)) for item in REGISTER["positions"].values())
+	bulbs = {}
+	for name, item in BULB_MESHES.items():
+		point = (item["raw_x"] / BOUNDS["right"], item["raw_y"] / BOUNDS["bottom"])
+		key = min(illumination, key=lambda key: playfield_register.distance(point, (illumination[key]["x"], illumination[key]["y"])))
+		bulbs[key] = max(bulbs.get(key, 0.0), playfield_register.distance(point, (illumination[key]["x"], illumination[key]["y"])))
+	unmodelled = sorted(set(illumination) - set(bulbs))
 	report = {
-		"format": "pinmame-spatial-blockers",
+		"format": "pinmame-spatial-audit" if promoted else "pinmame-spatial-blockers",
 		"version": 1,
 		"machine_id": MACHINE_ID,
 		"coordinate_convention": {"space": "playfield", "x": "0=left, 1=right in player view", "y": "0=rear/backglass end, 1=apron end in player view"},
@@ -1144,68 +1503,141 @@ def build_report(definition: dict) -> tuple[dict, str]:
 			"vpx_table_sha256": SEED["table_sha256"],
 			"extraction_manifest_sha256": SEED["extraction_manifest_sha256"],
 			"spatial_seed_sha256": file_sha256(SPATIAL_SEED_PATH),
+			"photo_register_seed_sha256": file_sha256(PHOTO_SEED_PATH),
+			"callout_seed_sha256": file_sha256(CALLOUT_SEED_PATH),
 			"manual_sha256": MANUAL_SHA,
 			"schematic_sha256": SCHEMATIC_SHA,
 		},
 		"placement_status_counts": dict(sorted(by_status.items())),
 		"not_applicable_counts": dict(sorted(not_applicable_counts.items())),
-		"lamp_bulb_audit": {
-			"lamp_lights": len(LAMP_LIGHTS),
-			"bulb_mode_lamp_lights": sorted((name for name, item in LAMP_LIGHTS.items() if item["is_bulb_light"]), key=lambda name: int(name[1:])),
-			"lamp_lights_showing_bulb_mesh": sorted((name for name, item in LAMP_LIGHTS.items() if item["show_bulb_mesh"]), key=lambda name: int(name[1:])),
-			"bulb_primitives": len(BULB_MESHES),
-			"bulb_primitive_nearest_lights": bulb_lights,
-			"max_bulb_primitive_to_nearest_light": bulb_gi_distance,
-			"nearest_lamp_light_to_any_bulb_primitive": {"light": nearest_light, "distance": nearest_distance},
+		"callout_check": {
+			"pages": {key: {"locator": seed["pages"][key]["locator"], "image_sha256": seed["pages"][key]["image"]["sha256"]} for key in sorted(seed["pages"])},
+			"checked": len(decisions["placements"]),
+			"validated": sum(1 for d in decisions["placements"].values() if d["agrees"]),
+			"limit": decisions["limit"],
+			"beyond_limit": {
+				key: {"control_offset": decision["control_offset"], "callout_offset": decision["callout_offset"], "decided_by": "the photo register"}
+				for key, decision in sorted(decisions["placements"].items()) if not decision["agrees"]
+			},
+			"excluded": seed["excluded_checks"],
 		},
+		"photo_register": {
+			"rule": (
+				"The retained table's playfield image is a flat scan of a bare playfield, drawn edge to edge, so its pixels are table coordinates and need no fit. Each photograph is fitted to that frame with a least-squares homography over at least "
+				f"{playfield_register.MIN_CONTROLS} controls. Every check of a position must lie within {PHOTO_SEED['limit']} normalized, or generation fails, and a fit leaves out all controls within {playfield_register.HOLD_OUT} of the position it measures or checks. "
+				"A position is enclosed when the remaining controls surround it both where it is measured and in at least one photograph that checks it; only enclosed positions validate a placement."
+			),
+			"limit": PHOTO_SEED["limit"], "read_by": PHOTO_SEED["read_by"], "retained_artifacts": PHOTO_SEED["retained_artifacts"], "pages": REGISTER["pages"],
+			"not_used_as_checks": PHOTO_SEED["not_used_as_checks"],
+			"positions": {key: item for key, item in REGISTER["positions"].items() if not key.startswith("gi.")},
+			"spinner": dict(zip(("distance_from_the_line_between_the_posts", "distance_from_its_middle"), (round(value, 4) for value in spinner_offset()))),
+		},
+		"general_illumination": {
+			"device": "gi.general-illumination", "sockets": illumination, "socket_evidence": SOCKET_EVIDENCE, "open_holes": REGISTER["open_holes"],
+			"table_bulb_primitives": {"count": len(BULB_MESHES), "largest_distance_to_a_socket": round(max(bulbs.values()), 4), "sockets_without_one": unmodelled},
+		},
+		"lamp_validation": (
+			"Every playfield lamp but the three bumper cap lamps and the credit window is the centre of the insert whose printed art names the lamp's function, measured on the table's scan of a bare playfield; photographs of two bare boards confirm the insert and photographs of wired undersides its socket. "
+			"The animal inserts are told apart by the scan's own pictures. The table's light of the same number lies on the same insert except for 12, 28, 44 and 60, which the table draws on the opposite side, and 43, which it lacks. Lamp 59 is the socket hole under the apron's credit window. Lamps 10, 26 and 42 light the bumper caps and are placed at the bumper centres."
+		),
 		"projection_disclosures": [
 			{"devices": ["device.in-line-drop-target-reset"], "class": "hidden assembly projected onto the mean of the three in-line target positions sw21-sw23"},
 			{"devices": ["device.right-drop-target-reset"], "class": "hidden assembly projected onto the right bank's middle target sw34"},
 			{"devices": ["switch.30-point-rebound"], "class": "four parallel contacts on one address, one placement per rebound rubber wall"},
+			{"devices": ["switch.right-slingshot", "switch.left-slingshot"], "class": "two parallel contacts on one address, one placement per contact at the hole its blade comes through"},
+			{"devices": ["switch.tilt-panel-plumb-bob-and-ball-tilts"], "class": "the panel tilt alone, the one of its three contacts that sits under the playfield"},
+			{"devices": [f"lamp.{slug(LAMPS[public][0])}" for public in sorted(BUMPER_LAMPS)], "class": "bumper cap lamps, placed at the bumper's centre"},
+			{"devices": ["device.gate"], "class": "the middle between the two posts that carry the gate's housing"},
 		],
 		"unplaced_physical_devices": unplaced,
 		"unvalidated_placements": unvalidated,
 		"promotion_decision": (
-			"Not promotable: no lamp light of the retained table marks a bulb (the bulb primitives all sit on general-illumination lights), so the 54 playfield lamps are unplaced, "
-			"and the switch, coil and flipper placements are observed table objects that no factory-drawing check has validated."
+			"Promoted: every placement is validated by the photo register or the factory drawing, apart from the two disclosed bank reset projections, and no used playfield device is unplaced."
+			if promoted else
+			"Not promotable: neither the factory drawing nor the photo register confirms the placements listed as unvalidated."
 		),
 	}
+	check = report["callout_check"]
+	table = lambda keys: [f"| `{key}` | {REGISTER['positions'][key]['x']} | {REGISTER['positions'][key]['y']} | {', '.join(str(value) for value in offsets(REGISTER['positions'][key]))} |" for key in keys]
+	holes = REGISTER["open_holes"]
 	lines = [
-		"# Frontier (Bally 1980) spatial blockers",
+		"# Frontier (Bally 1980) spatial audit",
 		"",
-		f"Coverage: **{definition['coverage']['status']}**; missing {', '.join(f'`{m}`' for m in definition['coverage']['missing'])}.",
+		f"Coverage: **{definition['coverage']['status']}**" + (f"; missing {', '.join(f'`{m}`' for m in definition['coverage']['missing'])}." if definition["coverage"]["missing"] else "."),
 		"",
-		f"The coordinate source is the retained `Frontier (Bally 1980).vpx` (bord v2.0) at SHA-256 `{SEED['table_sha256']}`, bounds `left=0 top=0 right={BOUNDS['right']:g} bottom={BOUNDS['bottom']:g}`, so every coordinate is x/{BOUNDS['right']:g} and y/{BOUNDS['bottom']:g} rounded to six places. "
-		"The flipper pivots land at y 0.832 and the drain at 0.927.",
+		f"The coordinate source is the retained `Frontier (Bally 1980).vpx` (bord v2.0) at SHA-256 `{SEED['table_sha256']}`, extracted with vpxtool git:v0.33.3 "
+		f"({EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES:,} bytes, canonical manifest `{SEED['extraction_manifest_sha256']}`). Its bounds are `left=0 top=0 right={BOUNDS['right']:g} bottom={BOUNDS['bottom']:g}`, "
+		f"so a coordinate taken from a table object is x/{BOUNDS['right']:g} and y/{BOUNDS['bottom']:g} rounded to six places. One measured on the table's playfield scan or on a photograph is rounded to three.",
 		"",
-		f"Placements by status: {', '.join(f'{count} {status}' for status, count in sorted(by_status.items()))}. Cabinet, backglass, option-switch, unused and virtual devices carry controlled `not_applicable` records ({', '.join(f'{count} {reason}' for reason, count in sorted(not_applicable_counts.items()))}). {len(unplaced)} used devices are unplaced.",
+		f"Placements by status: {', '.join(f'{count} {status}' for status, count in sorted(by_status.items()))}. Cabinet, back box, option-switch, virtual and unused devices carry controlled `not_applicable` records "
+		f"({', '.join(f'{count} {reason}' for reason, count in sorted(not_applicable_counts.items()))}).",
 		"",
 		"## Evidence decisions",
 		"",
-		"- Switch, coil and flipper placements are the objects the script binds (the switch handlers, the drop-target banks, the Drain and sw12 kickers, Gate2, the flippers). Each sits where the manual's Figure V draws the part, but no callout check was made, so they stay `observed`.",
-		"- Switch 1 has four rebound contacts; each rubber wall sw1a1-sw1a4 has its own placement, at the four places Figure V prints 01.",
-		"- Switch 8 and the outhole kicker take the table's Drain kicker, the outhole Figure V marks; the BallRelease kicker in the shooter lane is a table helper.",
+		"- Switch, coil and flipper placements are the objects the script binds, confirmed on photographs of bare boards by the register below, except the outhole and its kicker, the slingshot coils and contacts, the panel tilt and the gate, which are measured there, and the outer two side drop targets, which the factory drawing confirms.",
+		f"- They were also compared with the manual's Figure V with `tools/drawing_callouts.py`: {check['validated']} of {check['checked']} checked placements land within {check['limit']} normalized of their own callout under both the control fit and the leave-one-out callout fit. Figure V prints solenoid self-test numbers in squares and switch numbers in circles, so the two are checked as separate pages of one image."
+		+ (" The rest miss by more than the limit under one fit or the other, so the drawing does not confirm them (" + "; ".join(f"`{key}`, {max(item['control_offset'], item['callout_offset']):.3f}" for key, item in check["beyond_limit"].items()) + "); the photographs decide those." if check["beyond_limit"] else ""),
+		"- Switch 1 has four parallel contacts; each has its own placement on its rubber wall (sw1a1-sw1a4), beside the hole its blade comes through.",
+		"- Each slingshot has two leaf switches on one address, placed at the two holes behind the rubber. The panel tilt is placed; the plumb bob and ball tilt on the same address are in the cabinet.",
+		f"- The spinner is the table's object, checked against the two posts that carry it: it lies {spinner_offset()[0]:.4f} from the line between them and {spinner_offset()[1]:.4f} from that line's middle.",
 		"- The in-line drop-target reset is projected onto the mean of its three targets and the right-bank reset onto its middle target; both coils are hidden assemblies under their banks.",
-		"- The gate (17) takes the table's invisible gate Gate2 at the top of the saucer lane, where Figure V prints 11.",
-		"- Back box lamps 11, 13, 27, 29, 45 and 61, the knocker, the coin lockout, the K1 relay, all cabinet and service switches, the option switches, the displays and the synthetic flipper states 45 and 47 (virtual) take controlled `not_applicable` records.",
+		"- The gate (17) is placed in the middle between the two posts that carry its housing at the top of the saucer lane, where Figure V prints 11 with an arrow. The table's invisible gate Gate2 stands 0.05 away.",
+		"- The thumper bumper lamps 10, 26 and 42 are placed at the bumpers' centres.",
+		"- Back box lamps 11, 13, 27, 29, 45 and 61, the knocker, the coin lockout, the K1 relay, all other cabinet and service switches, the option switches, the displays and the synthetic flipper states 45 and 47 (virtual) take controlled `not_applicable` records.",
 		"",
-		"## Why no lamp is placed",
+		"## Positions measured on photographs",
 		"",
-		f"- The table has {len(LAMP_LIGHTS)} lamp lights `L<n>`. Only {', '.join(f'`{name}`' for name in report['lamp_bulb_audit']['bulb_mode_lamp_lights'])} are bulb-mode lights (the bumper lamps, bound through the BumperLeft, BumperCenter and BumperRight collections with BumperLight1-3), and none of the lamp lights shows a bulb mesh; the rest are classic lights drawn over the inserts.",
-		f"- The table models bulbs as {len(BULB_MESHES)} `BulbFil`/`BulbTop` primitives. Every one sits on a general-illumination light, a `GI_<n>` or `Light8` of the table's `GI` collection or `GI_12a`, `GI_13a` or `GI_14a` of its drop-target light collections ({', '.join(f'`{name}`' for name in bulb_lights)}), at most {bulb_gi_distance:g} units away; the nearest lamp light to any of them is `{nearest_light}`, {nearest_distance:g} units away.",
-		"- A light that marks no bulb marks no socket, so the 54 playfield lamps are unplaced. A table that models the lamp bulbs, or a registered playfield photograph, would settle them.",
+		f"The frame is the table's own playfield image, `Frontier PF.png`, a flat scan of a real bare playfield that the table draws edge to edge, apron wood included. Every position read on it must be confirmed on a photograph. {len(PHOTO_SOURCES)} photographs are fitted to it through the inserts, cut-outs and holes they share with it, and independent readers took the pixels without seeing any table or definition data.",
+		"",
+		"| Page | Photograph | Controls | Largest residual | Largest leave-one-out |",
+		"| --- | --- | ---: | ---: | ---: |",
+		*(f"| `{key}` | {PHOTO_SEED['pages'][key]['locator']} | {page['controls'] or 'the frame itself'} | {page.get('residual_max', '-')} | {page.get('leave_one_out_max', '-')} |" for key, page in REGISTER["pages"].items()),
+		"",
+		f"The largest offset between a measured position and any of its checks is {largest}, against a limit of {PHOTO_SEED['limit']} normalized; generation fails beyond it. "
+		+ ("Controls enclose every position but the panel tilt, both where it is measured and in a photograph that checks it." if all(usable(item) for item in REGISTER["positions"].values()) else "Controls do not enclose every position, which keeps the record partial."),
+		"",
+		"### The panel tilt",
+		"",
+		f"The panel tilt is accepted by the extrapolation rule of `docs/SPATIAL.md`. Photographs of two owners' playfields show the two screws of the switch, or their holes, {TILT_CLAIM['disagreement']} apart ({playfield_register.extrapolation_figures(TILT_CLAIM)}). "
+		"The front right corner of the board, the only control in front of the switch, is outside the second photograph. Figure V prints its 07 there a little farther away than the callout limit, so the drawing does not decide it." if TILT_CLAIM else "The panel tilt is not confirmed.",
+		"",
+		"| Position | x | y | Check offsets |",
+		"| --- | ---: | ---: | --- |",
+		*table(sorted(key for key in REGISTER["positions"] if not key.startswith(("gi.", "lamp.")))),
+		"",
+		"The lamps' inserts and sockets:",
+		"",
+		"| Position | x | y | Check offsets |",
+		"| --- | ---: | ---: | --- |",
+		*table(sorted((key for key in REGISTER["positions"] if key.startswith("lamp.")), key=lambda key: int(key[5:]))),
+		"",
+		*([f"{len(PHOTO_SEED['not_used_as_checks'])} reads were tried as checks and left out because they miss by more than the limit; each of these positions keeps other checks: "
+		   + "; ".join(f"`{item['position']}` on `{item['page']}`, {item['offset']}" for item in PHOTO_SEED["not_used_as_checks"]) + ".", ""] if PHOTO_SEED["not_used_as_checks"] else []),
+		"## General illumination",
+		"",
+		f"The playfield string `gi.general-illumination` has {len(illumination)} bulbs. The back box and coin door strings have their own devices and no playfield position.",
+		"",
+		"| Socket | x | y | Check offsets | What shows a socket there |",
+		"| --- | ---: | ---: | --- | --- |",
+		*(f"| `{key}` | {item['x']} | {item['y']} | {', '.join(str(value) for value in offsets(item))} | {'; '.join(f'{what} (`{page}`)' for page, what in SOCKET_EVIDENCE[key].items())} |" for key, item in illumination.items()),
+		"",
+		f"The table was not used to find these sockets, but it agrees: it models its illumination bulbs as {len(BULB_MESHES)} `BulbFil` and `BulbTop` primitives, and every one lies within {max(bulbs.values()):.4f} of one of {len(bulbs)} sockets. The {len(unmodelled)} it does not model are {' and '.join(f'`{key}`' for key in unmodelled)}, the two that have no hole of their own.",
+		"",
+		f"The inventory is closed from the wood's side. A reader listed the bare board's {len(holes)} round holes that are not inserts. {sum(1 for hole in holes if hole.get('position', '').startswith('gi.'))} are illumination sockets and "
+		f"{sum(1 for hole in holes if not hole.get('position', 'gi.').startswith('gi.'))} are other positions of the register. The rest:",
+		"",
+		*(f"- {hole['part']}." for hole in holes if "part" in hole),
 		"",
 		"## Excluded objects",
 		"",
-		"- L48: a light beside the saucer rollover that the script leaves unbound; 48 is a lamp decoder hole.",
-		"- The `GI_<n>` and `Light8` lights of the `GI` collection, and the `GI_12a`-`GI_14c` drop-target lights of the `DTLeftLights`/`DTRightLights` collections that the drop-target handlers and resets switch: table-side lights bound to no lamp output. Frontier has no general-illumination output; the wiring sheet feeds the G.I. from the transformer's 5.9 VAC.",
-		"- BallRelease: the kicker that throws the ball into the shooter lane, a table helper.",
-		"",
-		"## Unplaced used devices",
-		"",
-		*(f"- `{item}`" for item in unplaced),
+		"- `L12`, `L28`, `L44` and `L60`: the table's lights for these lamps lie on the opposite side of the machine to the sheets and the ROM, so each checks the insert it really lies on and not its own lamp's.",
+		"- `L11`: a playfield light the script binds to the back box SHOOT AGAIN. `L59` lies outside the playfield. `L48` is a light on the saucer rollover button that the script leaves unbound.",
+		"- The `GI_<n>` and `Light8` lights and the bulb primitives: the table's general illumination, compared with the measured sockets above.",
+		"- `Drain`, which the script uses for the outhole, lies in front of the outhole's cut-out in the wood, so switch 8 and the outhole kicker take the measured cut-out instead. `BallRelease` is a table helper in the shooter lane.",
 		"",
 	]
+	if unvalidated:
+		lines += ["## Unvalidated placements", "", *(f"- `{item}`" for item in unvalidated), ""]
 	return report, chr(10).join(lines)
 
 
@@ -1234,19 +1666,61 @@ def shown(path: Path) -> str:
 	return path.resolve().relative_to(ROOT).as_posix() if path.resolve().is_relative_to(ROOT) else str(path)
 
 
-def regenerate_refusal(status: str, target: Path, explicit: bool) -> str | None:
-	"""Why --regenerate must not write anything, or None. It is decided before any file is touched.
+def inside(path: Path, directory: Path) -> bool:
+	try:
+		path.resolve().relative_to(directory.resolve())
+	except ValueError:
+		return False
+	return True
 
-	An existing author-ready definition is never overwritten or removed: a partial build would
-	delete it, and an author-ready build would replace a promoted artifact without review. An
-	explicit --definition never points into the author-ready tree.
+
+def author_ready_refusal(explicit: Path | None, target: Path, definition: bytes, writing: bool) -> str | None:
+	"""Why this run must not touch the author-ready tree, or None.
+
+	Checked before anything is written or removed. A build that is not author ready is refused before
+	this: demoting a definition is a reviewed change, never a side effect of regeneration. An explicit
+	``--definition`` exists for test copies and may never point into ``machines/author-ready/``, and an
+	author-ready definition whose bytes differ from the build is never overwritten.
 	"""
-	if explicit and target.resolve().is_relative_to(AUTHOR_READY_DIR.resolve()):
-		return f"refusing to regenerate: --definition {target} points into {AUTHOR_READY_DIR}"
-	if AUTHOR_READY_PATH.exists():
-		if status != "author_ready":
-			return f"refusing to regenerate: the curator builds a {status} record, which would remove the existing author-ready definition {AUTHOR_READY_PATH}"
-		return f"refusing to overwrite the existing author-ready definition {AUTHOR_READY_PATH}"
+	if explicit is not None and inside(explicit, AUTHOR_READY_DIR):
+		return f"refusing: --definition {shown(explicit)} points into {shown(AUTHOR_READY_DIR)}; use a copy outside the author-ready tree"
+	if explicit is not None and explicit.resolve() == PARTIAL_PATH.resolve():
+		return f"refusing: --definition {shown(explicit)} is the path of the retired partial definition"
+	if writing and target.exists() and target.read_bytes() != definition:
+		return f"refusing to overwrite a changed author-ready definition: {shown(target)}"
+	return None
+
+
+def create_definition(path: Path, definition: bytes) -> bool:
+	"""Publish a complete definition that does not exist yet, and return False if one does, even if it appeared since it was checked.
+
+	The bytes go to a sibling file first. A hard link then gives them the final name in one step that fails
+	when the name is taken, so an interrupted write leaves no definition and an existing one is untouched.
+	"""
+	if path.exists():
+		return False
+	path.parent.mkdir(parents=True, exist_ok=True)
+	handle, name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.")
+	try:
+		with os.fdopen(handle, "wb") as stream:
+			stream.write(definition)
+		os.link(name, path)
+	except FileExistsError:
+		return False
+	finally:
+		os.unlink(name)
+	return True
+
+
+def output_refusal(target: Path, others: dict[str, Path]) -> str | None:
+	"""Why the note and report paths are unsafe, or None: they may not meet each other, the definition or the author-ready tree."""
+	seen = {PARTIAL_PATH.resolve(): "the retired partial definition", AUTHOR_READY_PATH.resolve(): "the author-ready definition", target.resolve(): "the definition"}
+	for option, path in others.items():
+		if path.resolve() in seen:
+			return f"refusing: {option} {shown(path)} is also the path of {seen[path.resolve()]}"
+		if inside(path, AUTHOR_READY_DIR):
+			return f"refusing: {option} {shown(path)} points into {shown(AUTHOR_READY_DIR)}, which holds definitions only"
+		seen[path.resolve()] = option
 	return None
 
 
@@ -1259,50 +1733,59 @@ def main() -> int:
 	mode = parser.add_mutually_exclusive_group(required=True)
 	mode.add_argument("--check", action="store_true", help="fail on drift; never write")
 	mode.add_argument("--regenerate", action="store_true", help="rewrite the artifacts")
-	mode.add_argument("--write-extraction-manifest", action="store_true", help="write the canonical manifest of the retained table extraction")
-	mode.add_argument("--verify-extraction", action="store_true", help="verify the retained table extraction against its pinned manifest identity")
+	mode.add_argument("--write-extraction-manifest", action="store_true", help="write the retained full-file VPX extraction manifest")
+	mode.add_argument("--verify-extraction", action="store_true", help="verify the retained extraction against its pinned manifest identity")
 	args = parser.parse_args()
 	if args.write_extraction_manifest:
-		extraction = configured_vpx_sources_root() / EXTRACTION_RELATIVE_PATH
-		print(f"Frontier extraction manifest written: {evidence_manifest.write_manifest(extraction, 'frontier')}")
+		digest = evidence_manifest.write_manifest(configured_vpx_sources_root() / EXTRACTION_RELATIVE_PATH, "frontier")
+		print(f"Frontier extraction manifest written: {digest}")
 		return 0
 	if args.verify_extraction:
 		print(f"Frontier retained extraction matches its pinned manifest identity: {verify_extraction(configured_vpx_sources_root())}")
 		return 0
 	built = build_definition()
-	named = AUTHOR_READY_PATH if built["coverage"]["status"] == "author_ready" else PARTIAL_PATH
-	stale = PARTIAL_PATH if named == AUTHOR_READY_PATH else AUTHOR_READY_PATH
-	target = args.definition or named
+	status = built["coverage"]["status"]
+	target = args.definition or AUTHOR_READY_PATH
 	definition = canonical_bytes(built)
+	if status != "author_ready":
+		print(f"refusing: this build is {status} ({', '.join(unvalidated_placements(built))}), and the knowledge note describes an author-ready record; demote it through a reviewed change that revises the note", file=sys.stderr)
+		return 2
+	refusal = author_ready_refusal(args.definition, target, definition, writing=args.regenerate)
+	if refusal:
+		print(refusal, file=sys.stderr)
+		return 2
+	if PARTIAL_PATH.exists():
+		print(f"refusing: a partial definition of the machine exists at {shown(PARTIAL_PATH)}; this tool never deletes a definition, so remove it by hand", file=sys.stderr)
+		return 2
+	collision = output_refusal(target, {"--knowledge": args.knowledge, "--report-json": args.report_json, "--report-md": args.report_md})
+	if collision:
+		print(collision, file=sys.stderr)
+		return 2
 	note = build_knowledge().encode("utf-8")
 	report, report_md = build_report(built)
-	outputs = ((target, definition), (args.knowledge, note), (args.report_json, canonical_bytes(report)), (args.report_md, report_md.encode("utf-8")))
+	outputs = ((args.knowledge, note), (args.report_json, canonical_bytes(report)), (args.report_md, report_md.encode("utf-8")), (target, definition))
 	if args.check:
-		drifted = stale.exists()
-		if drifted:
-			print(f"stale artifact for the other coverage status: {stale}", file=sys.stderr)
+		drifted = False
 		for path, want in outputs:
 			if not path.exists() or path.read_bytes() != want:
 				print(f"canonical content mismatch: {path}", file=sys.stderr)
 				drifted = True
 		if drifted:
 			return 1
-		print("Frontier definition, knowledge note and spatial report match the deterministic curator.")
+		print("Frontier definition, knowledge note and spatial audit match the deterministic curator.")
 		return 0
-	refusal = regenerate_refusal(built["coverage"]["status"], target, args.definition is not None)
-	if refusal:
-		print(refusal, file=sys.stderr)
-		return 1
-	if args.definition is None and stale.exists():
-		# Only a promotion reaches here with a stale file: the guard above refuses whenever an
-		# author-ready definition exists, so the file removed is always the partial one.
-		if stale != PARTIAL_PATH:
-			raise SystemExit(f"refusing to remove {stale}")
-		stale.unlink()
-		print(f"removed {shown(stale)}")
-	for path, want in outputs:
-		path.parent.mkdir(parents=True, exist_ok=True)
-		path.write_bytes(want)
+	if create_definition(target, definition):
+		print(f"wrote {shown(target)}")
+	elif target.read_bytes() != definition:
+		print(f"refusing to overwrite an author-ready definition that changed during this run: {shown(target)}", file=sys.stderr)
+		return 2
+	else:
+		print(f"unchanged {shown(target)}")
+	for path, want in outputs[:-1]:
+		if path.exists() and path.read_bytes() == want:
+			print(f"unchanged {shown(path)}")
+			continue
+		write_bytes(path, want)
 		print(f"wrote {shown(path)}")
 	return 0
 

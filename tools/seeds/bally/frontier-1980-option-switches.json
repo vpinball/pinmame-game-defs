@@ -1,0 +1,543 @@
+{
+ "format": "pinmame-option-switch-use",
+ "machine_id": "bally.frontier.1980",
+ "roms": {
+  "frontiea": {
+   "archive_sha256": "65c890dabfc3a818ce850a16b10041d10372223aefedbc497a2a1dad6efc8e80",
+   "never_tested": [
+    21,
+    22,
+    29
+   ],
+   "reads": [
+    {
+     "address": "$1153",
+     "bank_byte": "$47",
+     "mask": "0x20",
+     "switches": [
+      30
+     ]
+    },
+    {
+     "address": "$1288",
+     "bank_byte": "$46",
+     "mask": "0x40",
+     "switches": [
+      23
+     ]
+    },
+    {
+     "address": "$578A",
+     "bank_byte": "$46",
+     "mask": "0x80",
+     "switches": [
+      24
+     ]
+    },
+    {
+     "address": "$1875",
+     "bank_byte": "$46",
+     "mask": "0x0F",
+     "switches": [
+      17,
+      18,
+      19,
+      20
+     ]
+    },
+    {
+     "address": "$1940",
+     "bank_byte": "$47",
+     "mask": "0x04",
+     "switches": [
+      27
+     ]
+    },
+    {
+     "address": "$1952",
+     "bank_byte": "$47",
+     "mask": "0x03",
+     "switches": [
+      25,
+      26
+     ]
+    },
+    {
+     "address": "$1984",
+     "bank_byte": "$47",
+     "mask": "0x08",
+     "switches": [
+      28
+     ]
+    },
+    {
+     "address": "$1AED",
+     "bank_byte": "$47",
+     "mask": "0xC0",
+     "switches": [
+      31,
+      32
+     ]
+    },
+    {
+     "address": "$1D21",
+     "bank_byte": "$47",
+     "mask": "0x03",
+     "switches": [
+      25,
+      26
+     ]
+    }
+   ],
+   "tested": [
+    17,
+    18,
+    19,
+    20,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    30,
+    31,
+    32
+   ]
+  },
+  "frontier": {
+   "archive_sha256": "6c8b4de20bb7a2d923f2dada33c6452001a2d78c9e48c35b91d3e370641f8606",
+   "never_tested": [
+    21,
+    22,
+    29
+   ],
+   "reads": [
+    {
+     "address": "$1153",
+     "bank_byte": "$47",
+     "mask": "0x20",
+     "switches": [
+      30
+     ]
+    },
+    {
+     "address": "$1288",
+     "bank_byte": "$46",
+     "mask": "0x40",
+     "switches": [
+      23
+     ]
+    },
+    {
+     "address": "$578A",
+     "bank_byte": "$46",
+     "mask": "0x80",
+     "switches": [
+      24
+     ]
+    },
+    {
+     "address": "$1875",
+     "bank_byte": "$46",
+     "mask": "0x0F",
+     "switches": [
+      17,
+      18,
+      19,
+      20
+     ]
+    },
+    {
+     "address": "$1940",
+     "bank_byte": "$47",
+     "mask": "0x04",
+     "switches": [
+      27
+     ]
+    },
+    {
+     "address": "$1952",
+     "bank_byte": "$47",
+     "mask": "0x03",
+     "switches": [
+      25,
+      26
+     ]
+    },
+    {
+     "address": "$1984",
+     "bank_byte": "$47",
+     "mask": "0x08",
+     "switches": [
+      28
+     ]
+    },
+    {
+     "address": "$1AED",
+     "bank_byte": "$47",
+     "mask": "0xC0",
+     "switches": [
+      31,
+      32
+     ]
+    }
+   ],
+   "tested": [
+    17,
+    18,
+    19,
+    20,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    30,
+    31,
+    32
+   ]
+  }
+ },
+ "runs": {
+  "control-s24": {
+   "differences": {
+    "lamps": [],
+    "scores": [],
+    "solenoids": [
+     "ball 2 drains and its bonus is counted",
+     "ball 3 drains and its bonus is counted"
+    ]
+   },
+   "final_score": "367940",
+   "run_sha256": "2c62b73c4cbc19ad664524daae82730ff3295b1ebf764605bdbff3105589088b",
+   "switches_on": [
+    20,
+    24
+   ]
+  },
+  "control-s30": {
+   "differences": {
+    "lamps": [
+     {
+      "lamps": [
+       28
+      ],
+      "step": "public 15 C rollover lane"
+     },
+     {
+      "lamps": [
+       28
+      ],
+      "step": "public 29 left target"
+     },
+     {
+      "lamps": [
+       28
+      ],
+      "step": "public 30 center target"
+     },
+     {
+      "lamps": [
+       28
+      ],
+      "step": "public 31 right target"
+     },
+     {
+      "lamps": [
+       28
+      ],
+      "step": "public 4 left flipper feed lane"
+     },
+     {
+      "lamps": [
+       28
+      ],
+      "step": "public 3 right flipper feed lane"
+     },
+     {
+      "lamps": [
+       28
+      ],
+      "step": "public 13 A rollover lane, second round"
+     },
+     {
+      "lamps": [
+       28
+      ],
+      "step": "public 14 B rollover lane, second round"
+     },
+     {
+      "lamps": [
+       28
+      ],
+      "step": "public 15 C rollover lane, second round"
+     },
+     {
+      "lamps": [
+       28
+      ],
+      "step": "public 2 right out lane"
+     },
+     {
+      "lamps": [
+       28
+      ],
+      "step": "public 5 left out lane"
+     },
+     {
+      "lamps": [
+       28
+      ],
+      "step": "ball 3: public 15 C rollover lane"
+     },
+     {
+      "lamps": [
+       28
+      ],
+      "step": "ball 3: public 12 saucer: ball enters"
+     },
+     {
+      "lamps": [
+       28
+      ],
+      "step": "ball 3: public 12 saucer: ball leaves"
+     }
+    ],
+    "scores": [
+     {
+      "scores": [
+       "92930",
+       "107430"
+      ],
+      "step": "public 4 left flipper feed lane"
+     },
+     {
+      "scores": [
+       "107930",
+       "122430"
+      ],
+      "step": "public 3 right flipper feed lane"
+     },
+     {
+      "scores": [
+       "112930",
+       "127430"
+      ],
+      "step": "public 13 A rollover lane, second round"
+     },
+     {
+      "scores": [
+       "117930",
+       "132430"
+      ],
+      "step": "public 14 B rollover lane, second round"
+     },
+     {
+      "scores": [
+       "122930",
+       "137430"
+      ],
+      "step": "public 15 C rollover lane, second round"
+     },
+     {
+      "scores": [
+       "123930",
+       "138430"
+      ],
+      "step": "public 2 right out lane"
+     },
+     {
+      "scores": [
+       "124930",
+       "139430"
+      ],
+      "step": "public 5 left out lane"
+     },
+     {
+      "scores": [
+       "232930",
+       "247430"
+      ],
+      "step": "ball 1 drains and its bonus is counted"
+     },
+     {
+      "scores": [
+       "232930",
+       "247430"
+      ],
+      "step": "ball 2 leaves the outhole"
+     },
+     {
+      "scores": [
+       "237930",
+       "252430"
+      ],
+      "step": "ball 2: public 23 1st in-line drop target down"
+     },
+     {
+      "scores": [
+       "237930",
+       "252430"
+      ],
+      "step": "ball 2: public 23 raised"
+     },
+     {
+      "scores": [
+       "238430",
+       "252930"
+      ],
+      "step": "ball 2: public 4 left flipper feed lane"
+     },
+     {
+      "scores": [
+       "238930",
+       "253430"
+      ],
+      "step": "ball 2: public 3 right flipper feed lane"
+     },
+     {
+      "scores": [
+       "239930",
+       "254430"
+      ],
+      "step": "ball 2: public 5 left out lane"
+     },
+     {
+      "scores": [
+       "266930",
+       "281430"
+      ],
+      "step": "ball 2 drains and its bonus is counted"
+     },
+     {
+      "scores": [
+       "266930",
+       "281430"
+      ],
+      "step": "ball 3 leaves the outhole"
+     },
+     {
+      "scores": [
+       "266940",
+       "281440"
+      ],
+      "step": "ball 3: public 27 spinner"
+     },
+     {
+      "scores": [
+       "271940",
+       "286440"
+      ],
+      "step": "ball 3: public 13 A rollover lane"
+     },
+     {
+      "scores": [
+       "276940",
+       "291440"
+      ],
+      "step": "ball 3: public 14 B rollover lane"
+     },
+     {
+      "scores": [
+       "281940",
+       "296440"
+      ],
+      "step": "ball 3: public 15 C rollover lane"
+     },
+     {
+      "scores": [
+       "331940",
+       "346440"
+      ],
+      "step": "ball 3: public 12 saucer: ball enters"
+     },
+     {
+      "scores": [
+       "331940",
+       "346440"
+      ],
+      "step": "ball 3: public 12 saucer: ball leaves"
+     },
+     {
+      "scores": [
+       "367940",
+       "382440"
+      ],
+      "step": "ball 3 drains and its bonus is counted"
+     }
+    ],
+    "solenoids": []
+   },
+   "final_score": "382440",
+   "run_sha256": "633609e3223b090ae2d4ff77bc5894ac6a6f4d32f4fce12b45144b829f024e47",
+   "switches_on": [
+    20,
+    30
+   ]
+  },
+  "none": {
+   "final_score": "367940",
+   "run_sha256": "10644a2ac4ea0381dea072b0c622a6289867fa640f1adf9d5ab22790b4ba8db9",
+   "switches_on": [
+    20
+   ]
+  },
+  "s21": {
+   "differences": {
+    "lamps": [],
+    "scores": [],
+    "solenoids": []
+   },
+   "final_score": "367940",
+   "run_sha256": "86155f0fe54817a71a8c2e897556197134efba8126e8b03147bad6e4c5add884",
+   "switches_on": [
+    20,
+    21
+   ]
+  },
+  "s21-s22-s29": {
+   "differences": {
+    "lamps": [],
+    "scores": [],
+    "solenoids": []
+   },
+   "final_score": "367940",
+   "run_sha256": "8d4f6db8edc5bbbbc4e157fef46cc4849d4da770e655fcebcba79f24e2b3239a",
+   "switches_on": [
+    20,
+    21,
+    22,
+    29
+   ]
+  },
+  "s22": {
+   "differences": {
+    "lamps": [],
+    "scores": [],
+    "solenoids": []
+   },
+   "final_score": "367940",
+   "run_sha256": "e5bdabab11c47ef746fea8aee7be20ae042008239716d8ab0371d802728fbfe0",
+   "switches_on": [
+    20,
+    22
+   ]
+  },
+  "s29": {
+   "differences": {
+    "lamps": [],
+    "scores": [],
+    "solenoids": []
+   },
+   "final_score": "367940",
+   "run_sha256": "1cddfe8265aa57a9e37b34ac4861590e15d8fab6b573143d1477d55bcdde35d3",
+   "switches_on": [
+    20,
+    29
+   ]
+  }
+ },
+ "version": 1
+}

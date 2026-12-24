@@ -587,7 +587,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 581 | 1981 | Locomotion | Zaccaria | partial | 13% |
 | 582 | 1980 | Continental (Bingo) | Bally | partial | 6% |
 | 583 | 1980 | Fireball II | Bally | partial | 19% |
-| 584 | 1980 | Frontier | Bally | partial | 88% |
+| 584 | 1980 | Frontier | Bally | author_ready | 100% |
 | 585 | 1980 | Mystic | Bally | partial | 19% |
 | 586 | 1980 | Nitro Ground Shaker | Bally | partial | 19% |
 | 587 | 1980 | Skateball | Bally | partial | 81% |
