@@ -1,9 +1,9 @@
 # The Shadow (Bally 1994)
 
-Coverage: **author ready**. Every address is enumerated and named; construction, polarity, mechanism and
-variant facts come from the factory operations manual, pinned PinMAME and the retained VPW table, and every
-playfield device has a measured or checked position. No conflict is open. The spatial report lists the weaker
-points.
+Coverage: **partial**. Every address is enumerated and named; construction, polarity, mechanism and
+variant facts come from the factory operations manual, pinned PinMAME and the retained VPW table, and no conflict
+is open. Every playfield device has a position, but those of ramp ring 84, the four rear drop targets of the
+Battlefield (85-88) and their reset coil (24) are observed only. The spatial report says what would settle them.
 
 ## Identity and drivers
 

@@ -31,7 +31,7 @@ import playfield_register  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 PARTIAL_PATH = ROOT / "machines/partial/bally/the-shadow-1994.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/bally/the-shadow-1994.json"
-DEFINITION_PATH = AUTHOR_READY_PATH
+DEFINITION_PATH = PARTIAL_PATH
 SEED_PATH = ROOT / "tools/seeds/bally/the-shadow-1994.json"
 CALLOUT_SEED_RELATIVE = "tools/seeds/bally/the-shadow-1994-callouts.json"
 REGISTER_SEED_RELATIVE = "tools/seeds/bally/the-shadow-1994-photo-register.json"
@@ -218,6 +218,26 @@ DIP_COUNTRY_CHART = {
 	"German": ("Off", "Off", "On", "On", "On", "On", "On", "Off"),
 	"Spain": ("Off", "Off", "On", "On", "Off", "On", "On", "On"),
 }
+
+# Placements that nothing settles, and why. They keep the best position there is and stay ``observed``.
+MINI_DROP_TARGETS = (85, 86, 87, 88)
+UNSETTLED: dict[tuple[str, ...], str] = {
+	("lamp.matrix-84.emitter",): (
+		"The two groups of photographs put the jewel of ring 84 0.02 apart, but each group's place moves with the lens that is assumed for "
+		"its photographs. With every photograph at the lens that its controls allow and that moves the jewel most, the two places stand "
+		"0.029 apart, and 0.038 when the reads are off by one pixel as well; the limit is 0.03. The table's rings stand up to 0.06 from the real ones, and the "
+		"2-39 drawing shows the ring only in an inset that has no controls around it. Resolution path: two or more photographs of one machine "
+		"from above, taken with one lens, that show the ring's jewel and marks of the playfield on all sides of it."
+	),
+	(*(f"switch.matrix-{address}.sensor" for address in MINI_DROP_TARGETS), "device.mini-drop-bank.effect"): (
+		"The four rear drop targets come from the table's mini playfield, carried to its real place by the six side inserts, which all lie "
+		"in front of them. Three photographs show the targets within 0.018 of that place, but the photographs' own place moves with the "
+		"lens that is assumed: up to 0.047, 0.038, 0.031 and 0.025 for 85, 86, 87 and 88 with reads off by one pixel, against a limit of 0.03. 88 "
+		"alone stays inside it, but the four are one bank and are carried as one. The 2-41 inset draws the bank, but its ten controls, the inserts, do not surround it either. The reset coil 24 is placed from targets 86 and 87. Resolution "
+		"path: a bare mini playfield photographed square on that shows the slots of the four targets and the holes of the ten inserts."
+	),
+}
+UNSETTLED_PLACEMENTS = frozenset(name for names in UNSETTLED for name in names)
 
 # --- The Battlefield mini-playfield. The table models it as one flat piece with the right layout, but sets it about 0.07
 # too far left and front of where every photographed machine carries it. The six side inserts are measured on ten
@@ -444,7 +464,8 @@ SOLENOID_PROJECTIONS = {
 	20: _KICKER_HEAD_PROJECTION,
 	24: (
 		"Projection: the midpoint of the two middle Battlefield drop targets, the table's walls sw86 and sw87, carried with the mini "
-		"playfield to its real place; the reset coil sits under the bank. The 2-43 inset's callout ends on the same place."
+		"playfield to its real place; the reset coil sits under the bank. The 2-43 inset's callout ends on the same place, but the inserts "
+		"that scale the inset all lie in front of the bank, so the place is only observed."
 	),
 }
 # How each derived placement is recomputed from the retained extraction (checked by an evidence-gated test).
@@ -617,8 +638,9 @@ def provenance(*source_refs: str, status: str = "validated") -> dict[str, Any]:
 	return {"status": status, "source_refs": list(source_refs)}
 
 
-def located(identifier: str, role: str, positions: list[tuple[float, float]], *source_refs: str, status: str = "validated") -> dict[str, Any]:
+def located(identifier: str, role: str, positions: list[tuple[float, float]], *source_refs: str) -> dict[str, Any]:
 	placements = []
+	status = "observed" if f"{identifier}.{role}" in UNSETTLED_PLACEMENTS else "validated"
 	for index, (x, y) in enumerate(positions, start=1):
 		suffix = f".{index}" if len(positions) > 1 else ""
 		placements.append(
@@ -1207,13 +1229,15 @@ def _switch_notes(address: int, column: int, row: int) -> str:
 	if address in SWITCH_PROJECTIONS:
 		notes += " " + SWITCH_PROJECTIONS[address]
 	elif address in MINI_TARGETS:
-		notes += f" Placement: the table's Wall sw{address}, carried with the mini playfield to its real place, where photographs of four machines show the target."
+		notes += f" Placement: the table's Wall sw{address}, carried with the mini playfield to its real place, where photographs of {'three' if address in MINI_DROP_TARGETS else 'four'} machines show the target."
+		if address in MINI_DROP_TARGETS:
+			notes += " The place is only observed: the inserts that carry it all lie in front of the target, and the photographs' own place moves too far with the lens that is assumed for them."
 	elif address in {37, 38}:
 		notes += " Placement: the interrupter seen on two raised mini playfields from below, located from the lamp holders around it."
 	elif address in LOCKUP_SWITCHES:
 		notes += " Placement: the end of its callout on the 2-41 drawing, which lies on the slot that both bare boards have for the lockup. The table keeps the three balls virtually at one kicker."
 	elif address in RAMP_SWITCHES:
-		notes += f" Placement: measured on photographs of the ramps from above, between two groups of machines. The table's Trigger sw{address} stands {RAMP_TABLE_OFFSETS[address]} away."
+		notes += f" Placement: measured on photographs of the ramps from above, between two groups of machines; its callout on the 2-41 drawing agrees. The table's Trigger sw{address} stands {RAMP_TABLE_OFFSETS[address]} away."
 	elif address in SWITCH_OBJECTS:
 		notes += f" Placement: retained VPW table object {SWITCH_OBJECTS[address]}."
 	return notes
@@ -1637,6 +1661,8 @@ def lamp_outputs() -> list[dict[str, Any]]:
 						"because their holders can turn on the wire. The VPW table maps this address to an off-playfield helper light "
 						f"(l{address}, x < 0); the older Skitso script's Flash {address} drives F{100 + address}, a glow sprite."
 					)
+					if address == 84:
+						notes += " The place is only observed: the two groups can stand 0.038 apart with the lenses that the photographs' controls allow, more than the limit of 0.03."
 					extra["spatial"] = located(identifier, "emitter", [LAMP_POSITIONS[address]], *RAISED_PHOTO_SOURCES)
 				elif address in MINI_INSERTS:
 					notes += f" Placement: the insert, located on photographs from above, between two groups of machines. The VPW table's Light l{address} stands with its whole mini playfield about 0.07 away."
@@ -1914,7 +1940,7 @@ def drivers() -> list[dict[str, Any]]:
 	return items
 
 
-COVERAGE_MISSING: tuple[str, ...] = ()
+COVERAGE_MISSING = ("spatial_placement",)
 
 
 def build() -> dict[str, Any]:
@@ -1931,7 +1957,7 @@ def build() -> dict[str, Any]:
 			"opdb_id": "G4jPX-M85YZ",
 		},
 		"coverage": {
-			"status": "author_ready",
+			"status": "partial",
 			"missing": list(COVERAGE_MISSING),
 			"dimensions": {
 				"catalog_identity": "validated",
@@ -1941,7 +1967,7 @@ def build() -> dict[str, Any]:
 				"mechanisms": "validated",
 				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
-				"spatial_placement": "validated",
+				"spatial_placement": "observed",
 			},
 		},
 		"controller": {
@@ -1963,13 +1989,17 @@ def build() -> dict[str, Any]:
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
 	if duplicates:
 		raise RuntimeError(f"The Shadow device identifiers are not unique: {duplicates}")
-	placement_checks(drawing_callouts.placements_of(definition))
+	placements = drawing_callouts.placements_of(definition)
+	if not UNSETTLED_PLACEMENTS <= set(placements):
+		raise RuntimeError(f"Unsettled placements that do not exist: {sorted(UNSETTLED_PLACEMENTS - set(placements))}")
+	placement_checks(placements)
 	return definition
 
 
 def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 	checks = placement_checks(drawing_callouts.placements_of(definition))
 	located_inputs: list[int] = []
+	observed_inputs: list[int] = []
 	not_applicable_inputs: dict[str, list[int]] = {}
 	placement_count = 0
 	for device in definition["inputs"]:
@@ -1979,8 +2009,9 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			not_applicable_inputs.setdefault(spatial["reason"], []).append(address)
 			continue
 		placement_count += len(spatial["placements"])
-		located_inputs.append(address)
+		(located_inputs if spatial["status"] == "validated" else observed_inputs).append(address)
 	located_outputs: list[dict[str, Any]] = []
+	observed_outputs: list[dict[str, Any]] = []
 	not_applicable_outputs: dict[str, list[dict[str, Any]]] = {}
 	for device in definition["outputs"]:
 		binding = {"group": device["binding"]["group"], "address": int(device["binding"]["device"])}
@@ -1989,14 +2020,14 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			not_applicable_outputs.setdefault(spatial["reason"], []).append(binding)
 			continue
 		placement_count += len(spatial["placements"])
-		located_outputs.append(binding)
+		(located_outputs if spatial["status"] == "validated" else observed_outputs).append(binding)
 	order = lambda item: (item["group"], item["address"])  # noqa: E731
 	return {
-		"format": "pinmame-spatial-audit",
+		"format": "pinmame-spatial-blockers",
 		"version": 1,
 		"machine_id": definition["machine"]["id"],
-		"status": "validated",
-		"blockers": [],
+		"status": "partial",
+		"blockers": [{"placements": list(names), "reason": reason} for names, reason in UNSETTLED.items()],
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": 975.0, "bottom": 1974.0},
@@ -2036,6 +2067,8 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"placement_count": placement_count,
 		"resolved_input_addresses": sorted(located_inputs),
 		"resolved_output_bindings": sorted(located_outputs, key=order),
+		"observed_input_addresses": sorted(observed_inputs),
+		"observed_output_bindings": sorted(observed_outputs, key=order),
 		"not_applicable_inputs": {reason: sorted(addresses) for reason, addresses in sorted(not_applicable_inputs.items())},
 		"not_applicable_outputs": {reason: sorted(bindings, key=order) for reason, bindings in sorted(not_applicable_outputs.items())},
 		"projections": [
@@ -2076,14 +2109,15 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	insets = report["manual_reconciliation"]["mini_playfield_insets"]
 	largest_hole = max(check["offset"] for name, item in register["positions"].items() for check in item["checks"])
 	groups = {name: part["offset"] for name, part in cameras["parts"].items() if "agrees_with" in part}
+	unsettled = {name for blocker in report["blockers"] for name in blocker["placements"]}
 	controls = {name: part["offset"] for name, part in cameras["parts"].items() if "object" in part}
 	bulbs = {name: item["checks"][0]["offset"] for name, item in register["positions"].items() if not name.startswith("opening.")}
 	outside = [name for name in bulbs if not register["positions"][name]["enclosed"]]
 	lines = [
 		"# The Shadow (Bally, 1994) spatial review",
 		"",
-		f"Status: {report['status']}. Every switch, coil, motor, magnet, lamp, flasher and G.I. bulb of the playfield is placed; the other "
-		"devices carry a controlled `not_applicable` record.",
+		f"Status: {report['status']}. Every switch, coil, motor, magnet, lamp, flasher and G.I. bulb of the playfield is placed, {len(unsettled)} of them "
+		"`observed` only; the other devices carry a controlled `not_applicable` record.",
 		"",
 		f"The geometry source is `The Shadow (Bally 1994) VPW Mod v1.0.vpx` (SHA-256 `{TABLE_SHA256}`); its embedded script "
 		f"(SHA-256 `{SCRIPT_SHA256}`) is the runtime binding authority. Exact playfield bounds are `{TABLE_BOUNDS}`; every table "
@@ -2098,14 +2132,19 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		f"stripped original board; the largest disagreement is {largest_hole}. Wires on nine undersides decide the string of each bulb "
 		"(`gi-sockets-and-wires.md`). The table had eight of its bulbs in the wrong string.",
 		f"- **Parts above the playfield.** Ten photographs from above carry fitted cameras. Two groups of machines, which share no photograph, "
-		f"measured each ramp ring, dome and ramp switch and the mini playfield's side inserts; the published place lies between them. The groups differ by at most {max(groups.values())}.",
+		f"measured each ramp ring, dome and ramp switch and the mini playfield's side inserts; the published place lies between them. The groups differ by at most {max(groups.values())} "
+		"with the best lens of each photograph. Another lens moves them: where every photograph takes the lens that its controls allow and that moves the part most, and the reads "
+		"are off by one pixel, ring 84's two places stand 0.038 apart and those of switches 76 and 77 0.029 and 0.031. Ring 84 is therefore observed only; "
+		"the two switches rest on their callouts too, 0.009 and 0.018 from their places.",
 		"- **The table's picture is stretched.** Read as table units, the round lamp holes of the bare board are about four percent wider than "
 		"long, and one fit of all photographs is closest when the playfield is 975 by 2122. The cameras use that shape. Places on the "
 		"wood are normalized to the playfield's edges, so the stretch does not touch them.",
 		"- **The table's mini playfield stands in the wrong place**, about 0.07 too far left and front. Its layout is right: carried by the six "
-		f"measured side inserts, its rear inserts and targets lie within {max(offset for name, offset in controls.items() if name.startswith(('insert', 'target')))} of the places the photographs show.",
+		f"measured side inserts, its rear inserts and targets lie within {max(offset for name, offset in controls.items() if name.startswith(('insert', 'target')))} of the places the photographs show. "
+		"The four rear drop targets lie behind all six inserts, and the photographs' place for them moves by more than the limit with the lens, so they are observed only.",
 		f"- **Location drawings.** {drawings['checked']} callouts of 2-39, 2-41 and 2-43 agree with their placements. The mini playfield's insets, "
-		f"fitted on its ten inserts, agree within {max(insets['offsets'].values())} (limit {insets['limit']}).",
+		f"fitted on its ten inserts, agree within {max(insets['offsets'].values())} (limit {insets['limit']}). "
+		"The inserts do not surround the rear bank or the parts at the mini playfield's front, so the insets only check those places.",
 		"- **Lockup switches 63-65** are placed at their callouts, which lie on the slot that both bare boards have for the lockup.",
 		"- G.I. strings 3 and 4 (the insert strings) and the backbox bulbs of flashers 17, 18 and 26-28 are backbox devices and are not placed.",
 		"",
@@ -2138,14 +2177,18 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		f"- Placements: {report['placement_count']}",
 		f"- Validated input addresses: {len(report['resolved_input_addresses'])}",
 		f"- Validated output bindings: {len(report['resolved_output_bindings'])}",
+		f"- Observed input addresses: {', '.join(map(str, report['observed_input_addresses']))}",
+		f"- Observed output bindings: {', '.join(item['group'].rsplit('.', 1)[1] + ' ' + str(item['address']) for item in report['observed_output_bindings'])}",
 	]
 	lines += [f"- Inputs with a controlled `{reason}` record: {len(addresses)}" for reason, addresses in report["not_applicable_inputs"].items()]
 	lines += [f"- Outputs with a controlled `{reason}` record: {len(bindings)}" for reason, bindings in report["not_applicable_outputs"].items()]
 	lines += [
 		"",
-		"## Promotion decision",
+		"## Blockers",
 		"",
-		"Promoted. Every playfield device has a placement with a second measurement or a disclosed projection; the weaker ones are listed above.",
+	]
+	lines += [f"- {', '.join(f'`{name}`' for name in blocker['placements'])}: {blocker['reason']}" for blocker in report["blockers"]]
+	lines += [
 		"",
 		"## Retained evidence",
 		"",
@@ -2165,7 +2208,7 @@ def generate(root: Path = ROOT) -> Path:
 	report = build_spatial_report(definition)
 	write_json(root / SPATIAL_REPORT_PATH.relative_to(ROOT), report)
 	write_text(root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT), render_spatial_report(report))
-	stale = root / PARTIAL_PATH.relative_to(ROOT)
+	stale = root / AUTHOR_READY_PATH.relative_to(ROOT)
 	if stale.exists():
 		stale.unlink()
 	return root / DEFINITION_PATH.relative_to(ROOT)
@@ -2174,8 +2217,8 @@ def generate(root: Path = ROOT) -> Path:
 def check(root: Path = ROOT) -> None:
 	definition_path = root / DEFINITION_PATH.relative_to(ROOT)
 	seed_path = root / SEED_PATH.relative_to(ROOT)
-	if (root / PARTIAL_PATH.relative_to(ROOT)).exists():
-		raise RuntimeError("Stale The Shadow partial definition is still present")
+	if (root / AUTHOR_READY_PATH.relative_to(ROOT)).exists():
+		raise RuntimeError("Stale The Shadow author-ready definition is still present")
 	for path in (definition_path, seed_path):
 		if not path.is_file():
 			raise RuntimeError(f"The Shadow artifact is missing: {path}")

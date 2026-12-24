@@ -101,12 +101,12 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Nine Ball's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 100,
+				"author_ready_count": 99,
 				"driver_count": 2981,
 				"game_count": 820,
 				"machine_count": 843,
 				"non_game_count": 23,
-				"partial_count": 717,
+				"partial_count": 718,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

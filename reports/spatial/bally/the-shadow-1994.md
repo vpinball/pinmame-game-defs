@@ -1,6 +1,6 @@
 # The Shadow (Bally, 1994) spatial review
 
-Status: validated. Every switch, coil, motor, magnet, lamp, flasher and G.I. bulb of the playfield is placed; the other devices carry a controlled `not_applicable` record.
+Status: partial. Every switch, coil, motor, magnet, lamp, flasher and G.I. bulb of the playfield is placed, 6 of them `observed` only; the other devices carry a controlled `not_applicable` record.
 
 The geometry source is `The Shadow (Bally 1994) VPW Mod v1.0.vpx` (SHA-256 `f256caa5f7af3f17c5da3fa62b23ae49a6f4e9f80ab24acaac953db8d2cfe13e`); its embedded script (SHA-256 `973a9ad5b2ccbc31334dc3752e065f7a94265c69f9a89f3bcf58e2f3eec51f77`) is the runtime binding authority. Exact playfield bounds are `left=0 top=0 right=975 bottom=1974`; every table coordinate is x/975 and y/1974 rounded to six places. Measured places are rounded to three or four.
 
@@ -8,10 +8,10 @@ The geometry source is `The Shadow (Bally 1994) VPW Mod v1.0.vpx` (SHA-256 `f256
 
 - The VPW script is the runtime authority; the November 1994 operations manual is the physical inventory, construction and wiring authority; pinned PinMAME owns controller topology; the retained table supplies geometry where the drawings and the real boards agree with it.
 - **G.I. and playfield flash bulbs.** 66 holes and openings were measured on a bare reproduction board and checked on a stripped original board; the largest disagreement is 0.0087. Wires on nine undersides decide the string of each bulb (`gi-sockets-and-wires.md`). The table had eight of its bulbs in the wrong string.
-- **Parts above the playfield.** Ten photographs from above carry fitted cameras. Two groups of machines, which share no photograph, measured each ramp ring, dome and ramp switch and the mini playfield's side inserts; the published place lies between them. The groups differ by at most 0.02.
+- **Parts above the playfield.** Ten photographs from above carry fitted cameras. Two groups of machines, which share no photograph, measured each ramp ring, dome and ramp switch and the mini playfield's side inserts; the published place lies between them. The groups differ by at most 0.02 with the best lens of each photograph. Another lens moves them: where every photograph takes the lens that its controls allow and that moves the part most, and the reads are off by one pixel, ring 84's two places stand 0.038 apart and those of switches 76 and 77 0.029 and 0.031. Ring 84 is therefore observed only; the two switches rest on their callouts too, 0.009 and 0.018 from their places.
 - **The table's picture is stretched.** Read as table units, the round lamp holes of the bare board are about four percent wider than long, and one fit of all photographs is closest when the playfield is 975 by 2122. The cameras use that shape. Places on the wood are normalized to the playfield's edges, so the stretch does not touch them.
-- **The table's mini playfield stands in the wrong place**, about 0.07 too far left and front. Its layout is right: carried by the six measured side inserts, its rear inserts and targets lie within 0.018 of the places the photographs show.
-- **Location drawings.** 109 callouts of 2-39, 2-41 and 2-43 agree with their placements. The mini playfield's insets, fitted on its ten inserts, agree within 0.0249 (limit 0.04).
+- **The table's mini playfield stands in the wrong place**, about 0.07 too far left and front. Its layout is right: carried by the six measured side inserts, its rear inserts and targets lie within 0.018 of the places the photographs show. The four rear drop targets lie behind all six inserts, and the photographs' place for them moves by more than the limit with the lens, so they are observed only.
+- **Location drawings.** 109 callouts of 2-39, 2-41 and 2-43 agree with their placements. The mini playfield's insets, fitted on its ten inserts, agree within 0.0249 (limit 0.04). The inserts do not surround the rear bank or the parts at the mini playfield's front, so the insets only check those places.
 - **Lockup switches 63-65** are placed at their callouts, which lie on the slot that both bare boards have for the lockup.
 - G.I. strings 3 and 4 (the insert strings) and the backbox bulbs of flashers 17, 18 and 26-28 are backbox devices and are not placed.
 
@@ -152,13 +152,15 @@ Distance between each published place and an opening of the bare boards, an inte
 - pinmame.output.solenoid 15: Projection: the middle of the kicker head's travel between the two limit optos, where the table's head mesh SlingMiniPF lies (its vertex bounding-box center), carried with the mini playfield to its real place. The head moves, so this is no fixed socket; the 2-43 inset draws it about 0.03 further right.
 - pinmame.output.solenoid 19: Projection: the middle of the kicker head's travel between the two limit optos, where the table's head mesh SlingMiniPF lies (its vertex bounding-box center), carried with the mini playfield to its real place. The head moves, so this is no fixed socket; the 2-43 inset draws it about 0.03 further right.
 - pinmame.output.solenoid 20: Projection: the middle of the kicker head's travel between the two limit optos, where the table's head mesh SlingMiniPF lies (its vertex bounding-box center), carried with the mini playfield to its real place. The head moves, so this is no fixed socket; the 2-43 inset draws it about 0.03 further right.
-- pinmame.output.solenoid 24: Projection: the midpoint of the two middle Battlefield drop targets, the table's walls sw86 and sw87, carried with the mini playfield to its real place; the reset coil sits under the bank. The 2-43 inset's callout ends on the same place.
+- pinmame.output.solenoid 24: Projection: the midpoint of the two middle Battlefield drop targets, the table's walls sw86 and sw87, carried with the mini playfield to its real place; the reset coil sits under the bank. The 2-43 inset's callout ends on the same place, but the inserts that scale the inset all lie in front of the bank, so the place is only observed.
 
 ## Counts
 
 - Placements: 191
-- Validated input addresses: 54
-- Validated output bindings: 100
+- Validated input addresses: 50
+- Validated output bindings: 98
+- Observed input addresses: 85, 86, 87, 88
+- Observed output bindings: lamp 84, solenoid 24
 - Inputs with a controlled `cabinet_or_service` record: 19
 - Inputs with a controlled `constant` record: 1
 - Inputs with a controlled `dip_switch` record: 8
@@ -167,9 +169,10 @@ Distance between each published place and an opening of the bare boards, an inte
 - Outputs with a controlled `cabinet_or_service` record: 5
 - Outputs with a controlled `virtual` record: 15
 
-## Promotion decision
+## Blockers
 
-Promoted. Every playfield device has a placement with a second measurement or a disclosed projection; the weaker ones are listed above.
+- `lamp.matrix-84.emitter`: The two groups of photographs put the jewel of ring 84 0.02 apart, but each group's place moves with the lens that is assumed for its photographs. With every photograph at the lens that its controls allow and that moves the jewel most, the two places stand 0.029 apart, and 0.038 when the reads are off by one pixel as well; the limit is 0.03. The table's rings stand up to 0.06 from the real ones, and the 2-39 drawing shows the ring only in an inset that has no controls around it. Resolution path: two or more photographs of one machine from above, taken with one lens, that show the ring's jewel and marks of the playfield on all sides of it.
+- `switch.matrix-85.sensor`, `switch.matrix-86.sensor`, `switch.matrix-87.sensor`, `switch.matrix-88.sensor`, `device.mini-drop-bank.effect`: The four rear drop targets come from the table's mini playfield, carried to its real place by the six side inserts, which all lie in front of them. Three photographs show the targets within 0.018 of that place, but the photographs' own place moves with the lens that is assumed: up to 0.047, 0.038, 0.031 and 0.025 for 85, 86, 87 and 88 with reads off by one pixel, against a limit of 0.03. 88 alone stays inside it, but the four are one bank and are carried as one. The 2-41 inset draws the bank, but its ten controls, the inserts, do not surround it either. The reset coil 24 is placed from targets 86 and 87. Resolution path: a bare mini playfield photographed square on that shows the slots of the four targets and the holes of the ten inserts.
 
 ## Retained evidence
 

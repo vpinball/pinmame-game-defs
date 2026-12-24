@@ -1,5 +1,22 @@
 {
-  "blockers": [],
+  "blockers": [
+    {
+      "placements": [
+        "lamp.matrix-84.emitter"
+      ],
+      "reason": "The two groups of photographs put the jewel of ring 84 0.02 apart, but each group's place moves with the lens that is assumed for its photographs. With every photograph at the lens that its controls allow and that moves the jewel most, the two places stand 0.029 apart, and 0.038 when the reads are off by one pixel as well; the limit is 0.03. The table's rings stand up to 0.06 from the real ones, and the 2-39 drawing shows the ring only in an inset that has no controls around it. Resolution path: two or more photographs of one machine from above, taken with one lens, that show the ring's jewel and marks of the playfield on all sides of it."
+    },
+    {
+      "placements": [
+        "switch.matrix-85.sensor",
+        "switch.matrix-86.sensor",
+        "switch.matrix-87.sensor",
+        "switch.matrix-88.sensor",
+        "device.mini-drop-bank.effect"
+      ],
+      "reason": "The four rear drop targets come from the table's mini playfield, carried to its real place by the six side inserts, which all lie in front of them. Three photographs show the targets within 0.018 of that place, but the photographs' own place moves with the lens that is assumed: up to 0.047, 0.038, 0.031 and 0.025 for 85, 86, 87 and 88 with reads off by one pixel, against a limit of 0.03. 88 alone stays inside it, but the four are one bank and are carried as one. The 2-41 inset draws the bank, but its ten controls, the inserts, do not surround it either. The reset coil 24 is placed from targets 86 and 87. Resolution path: a bare mini playfield photographed square on that shows the slots of the four targets and the holes of the ten inserts."
+    }
+  ],
   "coordinate_convention": {
     "source_bounds": {
       "bottom": 1974.0,
@@ -39,7 +56,7 @@
     "total_bytes": 203264122,
     "vpxtool_version": "vpxtool git:v0.33.3"
   },
-  "format": "pinmame-spatial-audit",
+  "format": "pinmame-spatial-blockers",
   "machine_id": "bally.the-shadow.1994",
   "manual_reconciliation": {
     "drawings": {
@@ -259,6 +276,22 @@
       }
     ]
   },
+  "observed_input_addresses": [
+    85,
+    86,
+    87,
+    88
+  ],
+  "observed_output_bindings": [
+    {
+      "address": 84,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 24,
+      "group": "pinmame.output.solenoid"
+    }
+  ],
   "photo_cameras": {
     "limit": 0.03,
     "parts": {
@@ -2913,7 +2946,7 @@
     {
       "address": 24,
       "group": "pinmame.output.solenoid",
-      "reason": "Projection: the midpoint of the two middle Battlefield drop targets, the table's walls sw86 and sw87, carried with the mini playfield to its real place; the reset coil sits under the bank. The 2-43 inset's callout ends on the same place."
+      "reason": "Projection: the midpoint of the two middle Battlefield drop targets, the table's walls sw86 and sw87, carried with the mini playfield to its real place; the reset coil sits under the bank. The 2-43 inset's callout ends on the same place, but the inserts that scale the inset all lie in front of the bank, so the place is only observed."
     }
   ],
   "resolved_input_addresses": [
@@ -2966,11 +2999,7 @@
     78,
     81,
     82,
-    84,
-    85,
-    86,
-    87,
-    88
+    84
   ],
   "resolved_output_bindings": [
     {
@@ -3222,10 +3251,6 @@
       "group": "pinmame.output.lamp"
     },
     {
-      "address": 84,
-      "group": "pinmame.output.lamp"
-    },
-    {
       "address": 85,
       "group": "pinmame.output.lamp"
     },
@@ -3319,10 +3344,6 @@
     },
     {
       "address": 23,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 24,
       "group": "pinmame.output.solenoid"
     },
     {
@@ -3481,6 +3502,6 @@
     "photographs_manifest_sha256": "e3620106e2448dfd401d737ae3b707c89c3f5be1cc1cda8a0096f7424aa1d817",
     "table_sha256": "f256caa5f7af3f17c5da3fa62b23ae49a6f4e9f80ab24acaac953db8d2cfe13e"
   },
-  "status": "validated",
+  "status": "partial",
   "version": 1
 }

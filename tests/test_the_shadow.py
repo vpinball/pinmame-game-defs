@@ -16,13 +16,18 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
 MACHINE_ID = "bally.the-shadow.1994"
-DEFINITION_PATH = ROOT / "machines" / "author-ready" / "bally" / "the-shadow-1994.json"
+DEFINITION_PATH = ROOT / "machines" / "partial" / "bally" / "the-shadow-1994.json"
 SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "the-shadow-1994.json"
-PARTIAL_PATH = ROOT / "machines" / "partial" / "bally" / "the-shadow-1994.json"
+AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "bally" / "the-shadow-1994.json"
 SEEDS = {
 	"callout_seed_sha256": "the-shadow-1994-callouts.json",
 	"camera_seed_sha256": "the-shadow-1994-cameras.json",
 	"photo_register_seed_sha256": "the-shadow-1994-photo-register.json",
+}
+# The placements that nothing settles; the spatial report gives the reasons.
+OBSERVED = {
+	"lamp.matrix-84.emitter", "switch.matrix-85.sensor", "switch.matrix-86.sensor", "switch.matrix-87.sensor", "switch.matrix-88.sensor",
+	"device.mini-drop-bank.effect",
 }
 KNOWLEDGE_PATH = ROOT / "knowledge" / "bally" / "the-shadow-1994.md"
 SPATIAL_REPORT_PATH = ROOT / "reports" / "spatial" / "bally" / "the-shadow-1994.json"
@@ -68,17 +73,17 @@ class TheShadowTests(unittest.TestCase):
 		cls.gis = by_address(cls.definition, "outputs", "pinmame.output.gi")
 		cls.sources = {source["id"]: source for source in cls.definition["sources"]}
 
-	def test_identity_and_author_ready_coverage(self) -> None:
+	def test_identity_and_partial_coverage(self) -> None:
 		machine = self.definition["machine"]
 		self.assertEqual((MACHINE_ID, "The Shadow", "Bally", 1994), (machine["id"], machine["name"], machine["manufacturer"], machine["year"]))
 		self.assertEqual((2528, "G4jPX-M85YZ", "physical_pinball"), (machine["ipdb_id"], machine["opdb_id"], machine["kind"]))
 		coverage = self.definition["coverage"]
-		self.assertEqual("author_ready", coverage["status"])
-		self.assertEqual([], coverage["missing"])
-		self.assertEqual({"validated"}, set(coverage["dimensions"].values()))
+		self.assertEqual(("partial", ["spatial_placement"]), (coverage["status"], coverage["missing"]))
+		self.assertEqual("observed", coverage["dimensions"]["spatial_placement"])
+		self.assertEqual({"validated"}, {status for name, status in coverage["dimensions"].items() if name != "spatial_placement"})
 		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual("pinmame.wpc-security", self.definition["controller"]["platform"])
-		self.assertFalse(PARTIAL_PATH.exists())
+		self.assertFalse(AUTHOR_READY_PATH.exists())
 
 	def test_catalog_maps_all_twenty_drivers_here(self) -> None:
 		catalog = load_json(CATALOG_PATH)
@@ -184,15 +189,20 @@ class TheShadowTests(unittest.TestCase):
 		self.assertEqual("Mini Left Standup 2", self.lamps[63]["label"])
 		self.assertIn("misprints", self.lamps[62]["physical"]["notes"])
 
-	def test_every_placement_is_validated_and_in_range(self) -> None:
+	def test_every_placement_but_the_unsettled_ones_is_validated_and_in_range(self) -> None:
+		observed = set()
 		for device in self.definition["inputs"] + self.definition["outputs"]:
 			spatial = device["spatial"]
 			if spatial["status"] == "not_applicable":
 				continue
-			self.assertEqual("validated", spatial["status"], device["id"])
+			statuses = {placement["provenance"]["status"] for placement in spatial["placements"]}
+			self.assertEqual({spatial["status"]}, statuses, device["id"])
 			for placement in spatial["placements"]:
-				self.assertEqual("validated", placement["provenance"]["status"], placement["id"])
+				if placement["provenance"]["status"] != "validated":
+					self.assertEqual("observed", placement["provenance"]["status"], placement["id"])
+					observed.add(placement["id"])
 				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
+		self.assertEqual(OBSERVED, observed)
 
 	def test_gi_strings_hold_the_sockets_of_the_bare_boards(self) -> None:
 		self.assertEqual({0: 16, 1: 12, 4: 9}, {address: self.gis[address]["physical"]["quantity"] for address in (0, 1, 4)})
@@ -286,7 +296,11 @@ class TheShadowTests(unittest.TestCase):
 
 	def test_the_report_pins_the_seeds_and_names_the_weaker_points(self) -> None:
 		report = load_json(SPATIAL_REPORT_PATH)
-		self.assertEqual(("pinmame-spatial-audit", "validated", []), (report["format"], report["status"], report["blockers"]))
+		self.assertEqual(("pinmame-spatial-blockers", "partial"), (report["format"], report["status"]))
+		self.assertEqual(OBSERVED, {name for blocker in report["blockers"] for name in blocker["placements"]})
+		self.assertTrue(all("Resolution path: " in blocker["reason"] for blocker in report["blockers"]))
+		self.assertEqual([85, 86, 87, 88], report["observed_input_addresses"])
+		self.assertEqual({84, 24}, {item["address"] for item in report["observed_output_bindings"]})
 		for key, name in SEEDS.items():
 			path = ROOT / "tools/seeds/bally" / name
 			self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), report["source_hashes"][key])
