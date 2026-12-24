@@ -1,11 +1,9 @@
 # NASCAR (Stern, 2005)
 
 Coverage: **partial - every I/O address, controller binding, polarity, wiring detail, mechanism, variant and
-recreation note is source-reconciled; `spatial_placement` and `unresolved_conflicts` remain in `coverage.missing`
-because of the open lower accelerator magnet Q25/Q26 inversion between the factory documentation/scripts and the
-tested NASCAR ROMs (`nas301` V3.01, `nas400` V4.00 and `nascar` V4.50), mechanism projections, unlocated flasher
-bulbs (Q30 bulbs 2-3, Q31 bulbs 2-3 and Q32 x2), uncalibrated/unlocated G.I., and table placements that fall outside
-the factory drawings' 0.07 limit**
+recreation note is source-reconciled, and every device of the standard machine has a validated place;
+`spatial_placement` remains in `coverage.missing` because nothing shows where the centre post of the optional UK kit
+stands**
 
 ## Identity and evidence precedence
 
@@ -43,17 +41,16 @@ address topology.
   active alongside 46/48 until button release), not separate coils. Public 15 is PinMAME's
   fast-flip / game-on state (`sega.vbs`'s `GameOnSolenoid = 15`), driven from CPU address `0x04`. Public 33-35 are the
   UK 3X board's AUX 1-3 outputs (all three confirmed in Single Coil Test steps 33-35); 16, 36, 37-44, 49 and 50 are
-  unused. Note the open Q25/Q26 conflict below.
+  unused. Q25 and Q26 are the right and the left lower magnet, not the other way round; see below.
 - **Lamps.** All 80 cells (1-80, row-major: lamp = (row - 1) x 8 + column) are assigned: 1-78 sit on the playfield,
   79 is the optional Tournament Button lamp and 80 is the Start Button lamp. No matrix cell is unused, and the back
   panel has no controlled lamps (G.I. only). All 79 standard lamps were observed lit in the gameplay run.
 - **G.I.** One relay at public 0 switches four fused 5.7v AC circuits (F24-F27).
 
-## Open conflict: Lower Accelerator Magnets Q25 and Q26
+## Lower accelerator magnets: Q25 is the right one, Q26 the left one
 
-An unresolved contradiction exists between the factory documentation/VPX scripts and the three tested NASCAR builds
-(`nas301` V3.01, `nas400` V4.00 and `nascar` V4.50, three of the 12 cataloged variants)
-(`conflict.lower-accelerator-magnets-25-26-swap`):
+The manual, the ROM's test captions and both VPX scripts name the two magnets the other way round. The ROMs' behaviour and
+the wiring of production machines agree with each other and settle it:
 
 - **I/O Power Driver schematic & PinMAME core:** Sheet 1 of board `520-5137-01` (PDF 151-152) and `src/wpc/se.c`
   (`se_solenoid_w`, `offset = 3`, `solmaskno[3] = 24`, mapping bits 0..7 sequentially to public 25..32 with no per-game
@@ -72,19 +69,18 @@ An unresolved contradiction exists between the factory documentation/VPX scripts
   152) yet fires **public 26**, and step 26 displays `#26 LOWER ACCEL MAGNET RIGHT / VIO-RED ORG-RED` yet fires
   **public 25** (all selection and firing frames pinned in `tools/seeds/stern/nascar-2005-frame-readings.json`). In
   gameplay on all three ROMs, a counterclockwise ball passing `sw37 (L0) -> sw35 (L1)` fires **public 26**, and then
-  passing `sw34 (L2)` fires **public 25**. If a production machine fits Page 95's keyed 2-pin (`500-6915-00`) and 3-pin
-  (`500-6915-01`) plugs, accidental plug transposition at the magnets is ruled out; if it fits Page 153's identical
-  2-pin plugs, a plug swap is also possible. Consistency from launch V3.01 onward points toward either a factory-crossed
-  harness or a day-one firmware bit swap left unchanged across releases.
+  passing `sw34 (L2)` fires **public 25**.
+- **Production harness:** The owner of a Grand Prix, which has the same race track and driver board, replaced the burnt
+  right magnet and found `ORG/RED` (Q26) on the left one and `ORG/BRN` (Q25) on the right one, against the manual
+  (Pinside post #1971). A NASCAR owner answered with photographs of the underside: the plug at the left end, beside opto
+  board 1 (`SW. 37`), has an orange wire that looks red, the other plug one that looks brown. The stripes cannot be read
+  on them, so they agree without proving it. The Grand Prix owner wondered whether somebody had swapped the magnets. The
+  ROMs of three releases fire the outputs in exactly this crossed order, so the crossing is the machine's own. See the
+  excerpt `lower-magnet-harness`.
 
-Because a recreation running any tested NASCAR ROM must fire the left lower magnet when the ROM asserts public 26 and
-the right lower magnet when the ROM asserts public 25, this definition binds **public 26** to Lower Accelerator Magnet
-Left (`LeftMagnet`) and **public 25** to Lower Accelerator Magnet Right (`BottomMagnet`), records board-side
-transistor/lead wiring on each output (explicitly flagging the resulting wiring-vs-label disagreement on both devices),
-marks both outputs and `mechanism.race-track-accelerators` `conflicted`, leaves their placements `observed` (excluded
-from callout validation), and keeps `unresolved_conflicts` in `coverage.missing` until a production machine check
-verifies the actual fitted magnet plugs, continuity-traces `Q25 -> J6-P1 -> J1-3 -> J2-5 (ORG-BRN)` and
-`Q26 -> J6-P2 -> J1-2 -> J2-6 (ORG-RED)` to `6L`/`6R`, and confirms Single Coil Test #25 and #26.
+This definition therefore binds **public 26** (Q26, `ORG-RED`) to Lower Accelerator Magnet Left (`LeftMagnet`) and
+**public 25** (Q25, `ORG-BRN`) to Lower Accelerator Magnet Right (`BottomMagnet`). A table that follows the manual, as both
+retained ones do, pulses each magnet after the ball has passed the other one's opto.
 
 ## Switch polarity, initial state and quirks
 
@@ -127,11 +123,11 @@ Documented manual misprints and library/table quirks (none of which are open con
   24 as `Fule`; DR. 4's Opto footnote heading retains boilerplate `14, 15, 18, 23 & 24` while its body names the true
   ten optos `14, 15, 20, 21, 32, 34, 35, 37, 47 & 48`.
 - **Retained table defects (Zedonius 1.01 vs. ancestral JPSalas 1.2.0):** Zedonius 1.01 fixes the CHAMP #1 lamp strip
-  (`l31..l71`) vertically on the left matching DR. 5 and models `Rotor`, `Flag`, `FlasherT1/T2/T4` and 19 bulb-mesh
-  playfield GI lights (`gi2-gi20`, plus two bulb-less render lights `gi1` and `gi21` that lack socket evidence and are
-  withheld), but replaces `GICallback` with a `GetBalls` timer and maps `NFadeL 130/131/132` onto `l60b/l60a/l40`
+  (`l31..l71`) vertically on the left matching DR. 5 and models `Rotor`, `Flag`, `FlasherT1/T2/T4` and 21 playfield
+  G.I. lights, 18 of them near a socket, but replaces `GICallback` with a `GetBalls` timer and maps
+  `NFadeL 130/131/132` onto `l60b/l60a/l40`
   (colliding with matrix lamps 60 and 40). JPSalas 1.2.0 preserves `GICallback` and separate flasher objects. Both
-  scripts also swap Q25/Q26 relative to the 4.50 ROM.
+  scripts also swap Q25/Q26 against the ROM and the machine.
 
 ## Mechanisms and ball handling
 
@@ -180,7 +176,9 @@ Documented manual misprints and library/table quirks (none of which are open con
   at public 46, 23-1100 coils with N.C. EOS `83`/`81`).
 - **UK Post Save (optional):** Board `520-5068-01` drives AUX 1 (`33`, left outlane deflector `500-5788-02`), AUX 2
   (`34`, center up/down post `500-6293-00`) and AUX 3 (`35`, right outlane deflector `500-5788-02`), controlled by UK
-  cabinet buttons `1` and `8`. Optional `Q24` is the 5v DC coin meter (pulsed by coins on `sw5` in gameplay).
+  cabinet buttons `1` and `8`: the left button works the left deflector, the right button the right one, and both together
+  the center post (Page 114). A bare production board already has the slots of both outlane deflectors at their places, but no
+  hole for the center post. Optional `Q24` is the 5v DC coin meter (pulsed by coins on `sw5` in gameplay).
 
 ## Lamps, flashers and general illumination
 
@@ -203,32 +201,30 @@ Documented manual misprints and library/table quirks (none of which are open con
 
 ## Spatial status and why the record stays partial
 
-Placements come from the retained Zedonius 1.01 table's script-bound objects, normalized against its `952 x 2180`
-bounds, and checked against the three factory location drawings (DR. 4, DR. 5 and DR. 7). The drawings validate 122 of
-140 checked table placements (including all 80 playfield lamp placements, max leave-one-out error 0.035). The record
-remains `partial` with `missing: ["spatial_placement", "unresolved_conflicts"]` because:
+Places come from two checks. The lamps and the switches and coils that stand at a playfield part keep the coordinate of the
+table's object where the location drawings (DR. 4, DR. 5 and DR. 7) put the same part; that check covers all 80 playfield
+lamps. All other devices are measured on a flat scan of a bare production board and the manual's drawings
+(`tools/nascar_register.py`; every position and difference is in `reports/spatial/stern/nascar-2005.md`):
 
-- **Open conflict:** Lower accelerator magnets Q25 and Q26 remain `conflicted` and `observed`.
-- **Projections onto mechanism objects:** Trough switches 11-15, back-panel motor opto 20, Track Exit Popper switch 30
-  and coil Q7, Car Mech Down 39, EOS contacts 81/83, Garage Raise/Release coils Q14/Q5, drop-target reset Q12, and
-  Midway Sign Q29 (projected onto the transformed world-space mesh bounds center of `Primitive Flag` from the retained
-  `vpxtool export obj --units vpu` export) are projected onto mechanism objects and stay `observed`.
-- **Unlocated flasher bulbs (preserving documented quantities):** For Q30 and Q31, only the modelled Mini-Mars domes
-  (`FlasherT1`/`FlasherT2`) are placed: table lights `f30a` and `f31a` have `is_bulb_light=false` and
-  `show_bulb_mesh=false` (withheld for lack of socket geometry), and the third Q30 (upper-left), third Q31
-  (upper-right), and upper Q32 Test Car flasher callouts lie outside DR. 7's five-control bumper/flipper convex hull;
-  the lower Q32 callout lies inside the hull, but both Q32 bulbs are withheld together (omitting Q32's spatial record
-  rather than placing only half of an unmodelled pair), while preserving `quantity: 3, 3, 2`.
-- **Placements beyond 0.07 normalized:** Flipper coils (coil body vs. bat pivot), Auto Launch, Upper Accelerator Magnet,
-  diverging ramp/track diverter coil bodies vs. blades, lower accelerator optos 34/35/37 (shifted along the lower track
-  in the table vs. DR. 4) and other items listed in `reports/spatial/stern/nascar-2005.md` stay `observed`.
-- **General Illumination (33 standard US bulbs reconciled):** The 19 bulb-mesh playfield GI lights (`gi2-gi20`, with
-  `show_bulb_mesh=true`) stay `observed` because Page 109 is a mirrored bottom wiring sheet without calibrated controls;
-  table render lights `gi1` and `gi21` have `show_bulb_mesh=false` and lack socket evidence, leaving 2 of Page 109's 21
-  playfield sockets unlocated; 10 rear-panel GI bulbs on F27 (6 Clear + 4 Yellow `#44`) remain unlocated (no calibrated
-  back-panel elevation coordinates); and 2 US coin-door bulbs on F26 sit in the cabinet outside the playfield plane.
-- **Optional UK AUX posts (33-35):** Omitted from DR. 7 and the US table (only uncalibrated thumbnails appear on Page
-  104), so they carry no spatial record.
+- **On the bare board:** the 21 G.I. sockets of the playfield, the six flasher bulbs that the table does not model, the
+  three accelerator magnets, optos 34, 35, 37, 47 and 48, the Track Exit Popper (30, Q7) and the slots of the UK outlane
+  deflectors (33, 35). The wiring diagram on Page 109 or a location drawing shows each at the same place.
+- **Table objects that hold:** the flippers, slingshots, two bumpers, race-track diverters, drop-target bank, test car, garage targets,
+  windmill wheel, Hot Dog Sign and the two Mini-Mars domes stand where the board, a drawing or a photograph puts them.
+- **On one drawing alone:** trough switches 11-15 and up-kicker Q1, the Right Ramp Diverter Q13 and the end-of-stroke
+  contacts 81 and 83. The drawing draws the part itself, between points that other sources confirm. The trough rollers are
+  taken along the ball channel from the trough's side view on Page 83; the slot cut in the bare board ends within 0.01 of the
+  drawn channel.
+- **Back panel:** its ten bulbs stand upright at the rear edge. Photographs of one NASCAR and DR. 7 agree on each bulb's
+  place along the panel within 0.015, and no other lens or read moves a bulb along it by more than 0.02.
+- **Two bulbs** of the 33 light the coin door and have no place on the playfield.
+
+The record remains `partial` with `missing: ["spatial_placement"]` because of the **center post of the UK kit** (AUX 2,
+public 34). DR. 6, Page 104 and Page 114 list it. The bare board has no hole for it, the bottom view on Page 109 draws none,
+and the drain opening takes the room in front of the flipper tips. The small picture on Page 104 shows it there, but it puts
+the outlane deflectors 0.04 to 0.07 from their slots. UK boards may have been drilled differently, so the post stays
+`optional` without a coordinate. A photograph of the drain area or the underside of a NASCAR or Grand Prix sold in the
+United Kingdom, or Stern's installation sheet for the kit, would settle it.
 
 ## Author construction checklist
 
@@ -244,8 +240,7 @@ remains `partial` with `missing: ["spatial_placement", "unresolved_conflicts"]` 
   standups (43-45), orbits (25, 26), outlanes/inlanes (57, 58, 60, 61) and lower flippers (48/46, N.C. EOS 83/81).
 - **Initial state:** Initialize `-3`, `11-14` and `39` at 1; pulse `15` per trough kick.
 - **Bindings:** Bind Q15 at 48, Q16 at 46, public 26 to Left lower accelerator magnet and public 25 to Right lower
-  accelerator magnet (matching the 4.50 ROM's runtime outputs without assuming whether the physical harness crosses
-  Q25/Q26; see `conflict.lower-accelerator-magnets-25-26-swap`). Bind `GICallback` (not a ball-count timer) and keep
+  accelerator magnet, against the manual and the retained tables. Bind `GICallback` (not a ball-count timer) and keep
   flashers 30-32 separate from matrix lamps 60 and 40.
 
 ## Sources
@@ -262,3 +257,7 @@ remains `partial` with `missing: ["spatial_placement", "unresolved_conflicts"]` 
   `46e1a01a`), summarized under `evidence/runtime/whitestar/nascar-*.json` with DMD frames pinned in
   `tools/seeds/stern/nascar-2005-frame-readings.json`.
 - `drawing-callouts.nascar.2026-12-16`: `tools/seeds/stern/nascar-2005-callouts.json`.
+- `register.nascar.2026-12-24`: `tools/seeds/stern/nascar-2005-register.json` and `nascar-2005-cameras.json`, with the
+  bare-board scan `scan.nascar.bare-playfield`, the owners' photographs `photos.nascar.pinside` and the dealer's picture
+  `photo.grand-prix.uk-dealer`, all retained under `nascar-2005-positions-2026-12-24` with a pinned manifest.
+- `forum.pinside.nascar-lower-magnet-wires`: posts #1971 and #1972 of the owners' club.

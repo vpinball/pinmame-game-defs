@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -14,8 +15,10 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
 import curate_nascar as curator  # noqa: E402
+import nascar_register as register  # noqa: E402
 import nascar_runtime_evidence as evidence_tool  # noqa: E402
 import nascar_spatial_seed as seed_tool  # noqa: E402
+import wiring_drawing as wiring  # noqa: E402
 
 DEFINITION_PATH = ROOT / "machines" / "partial" / "stern" / "nascar-2005.json"
 AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "stern" / "nascar-2005.json"
@@ -64,9 +67,9 @@ class NascarTests(unittest.TestCase):
 		self.assertEqual(DRIVER_IDS, {driver["id"] for driver in self.definition["drivers"]})
 		self.assertTrue(all(driver["physical_compatibility"] == "identical" for driver in self.definition["drivers"]))
 		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["spatial_placement", "unresolved_conflicts"], self.definition["coverage"]["missing"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
 		self.assertFalse(AUTHOR_READY_PATH.exists())
-		self.assertEqual(["conflict.lower-accelerator-magnets-25-26-swap"], [c["id"] for c in self.definition["conflicts"]])
+		self.assertEqual([], self.definition["conflicts"])
 		catalog = load(ROOT / "catalog/pinmame.json")
 		claimed = {driver["id"] for driver in catalog["drivers"] if driver["machine_id"] == "stern.nascar.2005"}
 		self.assertEqual(DRIVER_IDS, claimed)
@@ -118,7 +121,7 @@ class NascarTests(unittest.TestCase):
 			self.assertIn("FLIP_SOL(FLIP_L)", notes, address)
 			self.assertNotIn("copied into lower-flipper outputs", notes, address)
 
-	def test_flipper_remap_flashers_magnets_and_open_conflict(self) -> None:
+	def test_flipper_remap_flashers_and_crossed_magnets(self) -> None:
 		left = self.device("output.solenoid", 48)
 		right = self.device("output.solenoid", 46)
 		self.assertEqual(("device.q15-left-flipper", "coil"), (left["id"], left["kind"]))
@@ -136,13 +139,14 @@ class NascarTests(unittest.TestCase):
 		self.assertEqual({19, 30, 31, 32}, flashers)
 		magnets = {address for address in range(1, 33) if self.device("output.solenoid", address)["kind"] == "magnet"}
 		self.assertEqual({20, 25, 26}, magnets)
-		# Lower accelerator magnets follow the ROM firing contract while staying conflicted and observed.
+		# Lower accelerator magnets follow the ROM firing contract and the production harness, against the manual.
 		mag_right = self.device("output.solenoid", 25)
 		mag_left = self.device("output.solenoid", 26)
-		self.assertEqual(("device.q25-lower-accelerator-magnet-right", "conflicted"), (mag_right["id"], mag_right["provenance"]["status"]))
-		self.assertEqual(("device.q26-lower-accelerator-magnet-left", "conflicted"), (mag_left["id"], mag_left["provenance"]["status"]))
-		self.assertEqual("observed", mag_right["spatial"]["status"])
-		self.assertEqual("observed", mag_left["spatial"]["status"])
+		self.assertEqual(("device.q25-lower-accelerator-magnet-right", "validated"), (mag_right["id"], mag_right["provenance"]["status"]))
+		self.assertEqual(("device.q26-lower-accelerator-magnet-left", "validated"), (mag_left["id"], mag_left["provenance"]["status"]))
+		self.assertEqual(["ORG-BRN", "ORG-RED"], [magnet["wiring"]["control_wire"].split("~")[0] for magnet in (mag_right, mag_left)])
+		for magnet in (mag_right, mag_left):
+			self.assertIn("forum.pinside.nascar-lower-magnet-wires", magnet["provenance"]["source_refs"])
 		self.assertLess(mag_left["spatial"]["placements"][0]["x"], mag_right["spatial"]["placements"][0]["x"])
 
 	def test_lamps_gi_and_wiring_follow_printed_tables(self) -> None:
@@ -153,7 +157,10 @@ class NascarTests(unittest.TestCase):
 		self.assertEqual("165-5053-06", self.device("output.lamp", 32)["physical"]["part_number"])
 		gi = self.device("output.gi", 0)
 		self.assertEqual(33, gi["physical"]["quantity"])
-		self.assertEqual(19, len(gi["spatial"]["placements"]))
+		places = gi["spatial"]["placements"]
+		# 21 sockets of the playfield and ten bulbs of the back panel; the other two light the coin door. Number 7 stood for a table light without a socket.
+		self.assertEqual([f"gi.relay.emitter.{number}" for number in range(1, 33) if number != 7], [place["id"] for place in places])
+		self.assertEqual(10, sum(place["y"] == 0 for place in places))
 		trough = self.device("output.solenoid", 1)["wiring"]
 		self.assertEqual(("Q1", "BRN-BLK", "J8-P1", "YEL-VIO", "J10-P4/5", 50), (trough["driver_transistor"], trough["control_wire"], trough["control_connection"], trough["power_wire"], trough["power_connection"], trough["nominal_voltage_v"]))
 		switch = self.device("input.switch", 54)["wiring"]
@@ -176,7 +183,7 @@ class NascarTests(unittest.TestCase):
 			"mechanism.drop-targets",
 			"mechanism.captive-newton-ball",
 		} <= set(by_id))
-		self.assertEqual("conflicted", by_id["mechanism.race-track-accelerators"]["provenance"]["status"])
+		self.assertEqual("validated", by_id["mechanism.race-track-accelerators"]["provenance"]["status"])
 		captive = by_id["mechanism.captive-newton-ball"]
 		self.assertEqual(([], ["switch.38-captive-ball-standup"]), (captive["actuators"], captive["sensors"]))
 		self.assertNotIn("assembly_part_number", captive)
@@ -212,7 +219,7 @@ class NascarTests(unittest.TestCase):
 		nascar_words = {"party", "victory"}
 		foreign = {driver["id"] for driver in catalog["drivers"] if driver["machine_id"] != "stern.nascar.2005" and len(driver["id"]) >= 5} - nascar_words
 		texts = [DEFINITION_PATH.read_text(encoding="utf-8"), (ROOT / "knowledge/stern/nascar-2005.md").read_text(encoding="utf-8")]
-		words = set(re.findall(r"[a-z0-9_]{5,}", "\n".join(texts)))
+		words = set(re.findall(r"[a-z0-9_]{5,}", re.sub(r"https?://\S+|\S+\.jpg", "", "\n".join(texts))))
 		self.assertEqual(set(), words & foreign)
 
 	def test_placements_are_in_range_unique_and_from_the_seeds(self) -> None:
@@ -227,25 +234,19 @@ class NascarTests(unittest.TestCase):
 				placement_ids.append(placement["id"])
 				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
 		self.assertEqual(len(placement_ids), len(set(placement_ids)))
-		# Optional UK AUX posts (33-35) and Q32 (Test Car Flashers x2, unmodelled as lights and extrapolating on DR. 7) omit spatial records.
+		# Nothing shows where the centre post of the optional UK kit stands.
 		missing = {item["id"] for item in self.definition["inputs"] + self.definition["outputs"] if item.get("availability") in {"used", "optional"} and "spatial" not in item}
-		self.assertEqual({
-			"device.aux1-uk-left-up-down-post-left-outlane-ball-deflector",
-			"device.aux2-uk-center-up-down-post",
-			"device.aux3-uk-right-up-down-post-right-outlane-ball-deflector",
-			"device.q32-test-car-flashers-x2",
-		}, missing)
+		self.assertEqual({"device.aux2-uk-center-up-down-post"}, missing)
 		self.assertEqual(3, self.device("output.solenoid", 30)["physical"]["quantity"])
 		self.assertEqual(3, self.device("output.solenoid", 31)["physical"]["quantity"])
 		self.assertEqual(2, self.device("output.solenoid", 32)["physical"]["quantity"])
-		# Only modelled Mini-Mars domes (FlasherT1/FlasherT2) are placed for Q30/Q31; bulb-less f30a/f31a are withheld.
-		self.assertEqual(1, len(self.device("output.solenoid", 30)["spatial"]["placements"]))
-		self.assertEqual(1, len(self.device("output.solenoid", 31)["spatial"]["placements"]))
+		for address, count in ((30, 3), (31, 3), (32, 2)):
+			self.assertEqual(count, len(self.device("output.solenoid", address)["spatial"]["placements"]), address)
 		candidates = {item["binding"]["device"] for item in self.definition["outputs"] if (item.get("spatial") or {}).get("status") == "candidate"}
 		self.assertEqual(set(), candidates)
 		# Q29 projects onto the transformed world-space mesh bounds center of Primitive Flag (not its raw origin).
 		q29_spatial = self.device("output.solenoid", 29)["spatial"]
-		self.assertEqual("observed", q29_spatial["status"])
+		self.assertEqual("validated", q29_spatial["status"])
 		self.assertEqual((0.076829, 0.408613), (q29_spatial["placements"][0]["x"], q29_spatial["placements"][0]["y"]))
 
 	def test_drawing_callout_check_decides_every_placement_status(self) -> None:
@@ -253,8 +254,12 @@ class NascarTests(unittest.TestCase):
 
 		seed = load(CALLOUT_SEED_PATH)
 		statuses = {placement["id"]: placement["provenance"]["status"] for item in self.definition["inputs"] + self.definition["outputs"] for placement in (item.get("spatial") or {}).get("placements") or []}
-		measured = set(seed["measurements"])
-		self.assertEqual(set(statuses) - measured, set(seed["checks"]) | set(seed["excluded_checks"]))
+		devices = {(item["binding"]["group"], item["binding"]["device"]): item for item in self.definition["inputs"] + self.definition["outputs"]}
+		placed = [devices[register.GROUPS[category], address] for category, address in (*register.PLAN, register.SHARED_KICKER)] + [self.device("output.gi", 0)]
+		registered = {placement["id"] for item in placed for placement in item["spatial"]["placements"]}
+		self.assertEqual({"validated"}, {statuses.pop(pid) for pid in registered})
+		self.assertFalse(seed["measurements"])
+		self.assertEqual(set(statuses), set(seed["checks"]) | set(seed["excluded_checks"]))
 		self.assertFalse(set(seed["checks"]) & set(seed["excluded_checks"]))
 		raw = {
 			placement["id"]: (placement["x"], placement["y"])
@@ -263,13 +268,63 @@ class NascarTests(unittest.TestCase):
 		}
 		decisions = drawing_callouts.evaluate(seed, raw, seed["limit"])
 		for pid, status in statuses.items():
-			if pid in measured:
-				self.assertEqual("candidate", status, pid)
-				self.assertEqual(tuple(raw[pid]), drawing_callouts.measured(seed, pid), pid)
-				continue
 			expected = "validated" if decisions["placements"].get(pid, {}).get("agrees") else "observed"
 			self.assertEqual(expected, status, pid)
-		self.assertEqual(122, sum(status == "validated" for status in statuses.values()))
+		self.assertEqual({"validated"}, set(statuses.values()))
+		self.assertEqual(115, len(statuses))
+
+	def test_the_register_needs_a_second_view_or_says_it_has_none(self) -> None:
+		seed, photos = load(ROOT / register.REGISTER_SEED), load(ROOT / register.CAMERA_SEED)
+		objects = register.table_objects(load(SEED_PATH))
+		measured = register.measure(ROOT)
+		for name, item in seed["positions"].items():
+			self.assertEqual("board", item["page"], name)
+			self.assertTrue(item["checks"], name)
+		# Only these parts rest on the manual's drawings alone, and each says so.
+		alone = {name for name, item in measured["positions"].items() if register.ONE_DRAWING in item["text"]}
+		self.assertEqual({"trough-1", "trough-2", "trough-3", "trough-up-kicker", "right-ramp-diverter", "left-flipper-contact", "right-flipper-contact"}, alone)
+		text = curator.KNOWLEDGE_PATH.read_text(encoding="utf-8")
+		self.assertIn("**On one drawing alone:**", text)
+		# A swapped read, a trough beyond its channel and a slot that does not fit are refused.
+		swapped = copy.deepcopy(seed)
+		swapped["confirmed"]["left-bumper"]["reads"][0]["read"] = "bottom-bumper"
+		with self.assertRaises(ValueError):
+			wiring.confirm(swapped, objects)
+		beyond = copy.deepcopy(seed)
+		beyond["trough"]["rollers"]["trough-1"] = 100
+		with self.assertRaisesRegex(ValueError, "beyond the channel"):
+			register.trough(beyond, objects)
+		shifted = copy.deepcopy(seed)
+		shifted["pages"]["board"]["reads"]["trough-slot-left"]["pixel"][0] += 200
+		with self.assertRaisesRegex(ValueError, "the board's slot ends"):
+			register.trough(shifted, objects)
+		outside = copy.deepcopy(seed)
+		outside["drawn"]["trough-up-kicker"]["read"] = "trough-left-end"
+		with self.assertRaisesRegex(ValueError, "do not enclose"):
+			register.drawn(outside, objects)
+		# The back panel: a bulb read at its neighbour, or a drawing that shows the neighbour, is refused.
+		wrong = copy.deepcopy(photos)
+		wrong["photos"]["c006"]["reads"]["bulb-8"] = wrong["photos"]["c006"]["reads"]["bulb-9"]
+		with self.assertRaisesRegex(ValueError, "bulb-8"):
+			register.panel(seed, wrong, objects)
+		# No other lens and no read error moves a bulb by more than the panel's limit; a careless second read does.
+		moves = [item["largest_move"] for item in measured["figures"]["panel"]["places"].values()]
+		self.assertLessEqual(max(moves), photos["panel"]["limit"])
+		wrong = copy.deepcopy(photos)
+		wrong["panel"]["second_reads"]["c006"]["bulb-5"][0] += 6
+		with self.assertRaisesRegex(ValueError, "bulb-5: with other lenses"):
+			register.panel(seed, wrong, objects)
+		wrong = copy.deepcopy(photos)
+		wrong["panel"]["drawing"]["reads"]["bulb-3"] = "panel-4"
+		with self.assertRaisesRegex(ValueError, "bulb-3: the drawing"):
+			register.panel(seed, wrong, objects)
+
+	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review artifacts are not configured")
+	def test_the_retained_pictures_give_the_recorded_points(self) -> None:
+		register.verify_external(ROOT)
+		directory = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]) / curator.POSITIONS_DIRECTORY
+		for name, digest in curator.POSITION_FILES.items():
+			self.assertEqual(digest, sha256(directory / name), name)
 
 	def test_the_curator_reproduces_every_artifact(self) -> None:
 		curator.check(ROOT)

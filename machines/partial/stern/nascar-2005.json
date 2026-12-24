@@ -1,20 +1,5 @@
 {
-  "conflicts": [
-    {
-      "description": "The I/O Power Driver Board 520-5137-01 schematic (PDF 151-152: U4 1Q->Q25->J6-P1, U4 2Q->Q26->J6-P2) and PinMAME's shared se.c (se_solenoid_w, offset=3, solmaskno[3]=24, mapping bits 0..7 sequentially to public 25..32 with no per-game remapping) are strictly sequential, ruling out emulator latch-order translation as the cause. The official NASCAR service manual (DR. 6, DR. 7, Page 95 2-Coil Ball Accelerator, Page 106, Page 107, and Playfield Triple Aux Driver Board Pages 152-153) together with both retained VPX tables (Zedonius 1.01 and ancestral JPSalas 1.2.0) assign Q25 / ORG-BRN to Lower Accelerator Magnet Left (immediately after sw35) and Q26 / ORG-RED to Lower Accelerator Magnet Right (immediately after sw34). However, harness runs across the three tested NASCAR builds—launch V3.01 (nas301), V4.00 (nas400) and final V4.50 (nascar), three of the 12 cataloged variants—all prove the exact same contradiction between the ROM's own diagnostic captions and its output bits: Single Coil Test step 25 displays '#25 LOWER ACCEL MAGNET LEFT / VIO-RED ORG-BRN' (matching DR. 6) yet fires public 26, and step 26 displays '#26 LOWER ACCEL MAGNET RIGHT / VIO-RED ORG-RED' yet fires public 25; in gameplay on all three ROMs, a counterclockwise ball traversing L0 (sw37) -> L1 (sw35) fires public 26, and then traversing L2 (sw34) fires public 25. Note that the manual itself disagrees on magnet connector keying: Page 95 specifies a 2-pin Left magnet assembly (500-6915-00) and a 3-pin Right magnet assembly (500-6915-01), whereas Page 153 lists 'Magnet Assembly (Qty. 3) (500-6915-00)' and draws all three connectors 2-pin, so plug-swap exclusion is conditional on whether production machines actually fit the distinct 2-pin/3-pin connectors from Page 95; either way, consistency from launch V3.01 onward points toward either a factory-crossed harness/plug convention or a day-one firmware bit swap left unchanged across releases. This definition binds public 26 to Lower Accelerator Magnet Left (LeftMagnet) and public 25 to Lower Accelerator Magnet Right (BottomMagnet) so recreations match every tested NASCAR ROM's runtime firing order, while keeping board-side transistor/lead wiring on each output (with the wiring-vs-label tension noted on both devices), marking both outputs and mechanism.race-track-accelerators conflicted, and keeping their placements observed. Resolution path: inspect a production NASCAR machine in Single Coil Test #25 and #26, verify which physical connectors are fitted on the lower magnets (Page 95 2-pin/3-pin vs. Page 153 all 2-pin), and continuity-trace both channels (Q25 -> J6-P1 -> Triple Aux J1-3 -> J2-5 ORG-BRN; Q26 -> J6-P2 -> Triple Aux J1-2 -> J2-6 ORG-RED) to each magnet coil to establish whether production harnesses physically crossed Q25 and Q26.",
-      "id": "conflict.lower-accelerator-magnets-25-26-swap",
-      "path": "outputs.device.q25-lower-accelerator-magnet-right",
-      "source_refs": [
-        "manual.stern.nascar.2005",
-        "pinmame.core.46e1a01a0f73",
-        "runtime.nascar.service-tests-and-gameplay",
-        "runtime.nascar.nas301-lower-magnets",
-        "runtime.nascar.nas400-lower-magnets",
-        "vpx-script.nascar-zedonius-1-01",
-        "vpx-table.nascar-jpsalas-1-2-0"
-      ]
-    }
-  ],
+  "conflicts": [],
   "controller": {
     "inversion_applied_by_emulator": true,
     "platform": "pinmame.whitestar"
@@ -31,8 +16,7 @@
       "variant_coverage": "validated"
     },
     "missing": [
-      "spatial_placement",
-      "unresolved_conflicts"
+      "spatial_placement"
     ],
     "status": "partial"
   },
@@ -993,7 +977,7 @@
       "label": "4-Ball Trough 1 (Left)",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 2, return row 3. The grid prints \"4-BALL TROUGH #1 (LEFT)\", mounting class \"Below P/F\", part cell \"180-5119-02\". The playfield switch parts page (PDF 85 / Page 66) lists it as Item L-# Switch (Roller Actuator, Lite-Force) 180-5119-02. Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 (line 83). Placement from the retained table's Kicker BallRelease (projection: cvpmBallStack bsTrough (InitSw 0, 14, 13, 12, 11) has no individual switch objects; projected onto its release kicker BallRelease).",
+        "notes": "Printed switch-matrix drive column 2, return row 3. The grid prints \"4-BALL TROUGH #1 (LEFT)\", mounting class \"Below P/F\", part cell \"180-5119-02\". The playfield switch parts page (PDF 85 / Page 66) lists it as Item L-# Switch (Roller Actuator, Lite-Force) 180-5119-02. Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 (line 83). The place is the roller of the microswitch under the ball channel. Placement: 0.61 of the way along the ball channel of the bottom view (PDF 136), as the trough's side view (PDF 102) draws it; it rests on one drawing alone, though the slot cut in the bare board ends 0.009 and 0.006 from the drawn one.",
         "part_number": "180-5119-02",
         "switch_type": "microswitch"
       },
@@ -1003,7 +987,8 @@
           "pinmame.core.46e1a01a0f73",
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -1017,18 +1002,19 @@
             "id": "switch.11-4-ball-trough-1-left.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "manual.stern.nascar.2005",
+                "scan.nascar.bare-playfield",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.879235,
-            "y": 0.879288
+            "x": 0.72,
+            "y": 0.928
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -1061,7 +1047,7 @@
       "label": "4-Ball Trough 2",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 2, return row 4. The grid prints \"4-BALL TROUGH #2\", mounting class \"Below P/F\", part cell \"180-5119-02\". The playfield switch parts page (PDF 85 / Page 66) lists it as Item L-# Switch (Roller Actuator, Lite-Force) 180-5119-02. Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 (line 83). Placement from the retained table's Kicker BallRelease (projection: cvpmBallStack bsTrough (InitSw 0, 14, 13, 12, 11) has no individual switch objects; projected onto its release kicker BallRelease).",
+        "notes": "Printed switch-matrix drive column 2, return row 4. The grid prints \"4-BALL TROUGH #2\", mounting class \"Below P/F\", part cell \"180-5119-02\". The playfield switch parts page (PDF 85 / Page 66) lists it as Item L-# Switch (Roller Actuator, Lite-Force) 180-5119-02. Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 (line 83). The place is the roller of the microswitch under the ball channel. Placement: 0.74 of the way along the ball channel of the bottom view (PDF 136), as the trough's side view (PDF 102) draws it; it rests on one drawing alone, though the slot cut in the bare board ends 0.009 and 0.006 from the drawn one.",
         "part_number": "180-5119-02",
         "switch_type": "microswitch"
       },
@@ -1071,7 +1057,8 @@
           "pinmame.core.46e1a01a0f73",
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -1085,18 +1072,19 @@
             "id": "switch.12-4-ball-trough-2.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "manual.stern.nascar.2005",
+                "scan.nascar.bare-playfield",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.879235,
-            "y": 0.879288
+            "x": 0.764,
+            "y": 0.916
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -1129,7 +1117,7 @@
       "label": "4-Ball Trough 3",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 2, return row 5. The grid prints \"4-BALL TROUGH #3\", mounting class \"Below P/F\", part cell \"180-5119-02\". The playfield switch parts page (PDF 85 / Page 66) lists it as Item L-# Switch (Roller Actuator, Lite-Force) 180-5119-02. Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 (line 83). Placement from the retained table's Kicker BallRelease (projection: cvpmBallStack bsTrough (InitSw 0, 14, 13, 12, 11) has no individual switch objects; projected onto its release kicker BallRelease).",
+        "notes": "Printed switch-matrix drive column 2, return row 5. The grid prints \"4-BALL TROUGH #3\", mounting class \"Below P/F\", part cell \"180-5119-02\". The playfield switch parts page (PDF 85 / Page 66) lists it as Item L-# Switch (Roller Actuator, Lite-Force) 180-5119-02. Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 (line 83). The place is the roller of the microswitch under the ball channel. Placement: 0.87 of the way along the ball channel of the bottom view (PDF 136), as the trough's side view (PDF 102) draws it; it rests on one drawing alone, though the slot cut in the bare board ends 0.009 and 0.006 from the drawn one.",
         "part_number": "180-5119-02",
         "switch_type": "microswitch"
       },
@@ -1139,7 +1127,8 @@
           "pinmame.core.46e1a01a0f73",
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -1153,18 +1142,19 @@
             "id": "switch.13-4-ball-trough-3.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "manual.stern.nascar.2005",
+                "scan.nascar.bare-playfield",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.879235,
-            "y": 0.879288
+            "x": 0.809,
+            "y": 0.904
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -1197,7 +1187,7 @@
       "label": "4-Ball Trough VUK Opto",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 2, return row 6. The grid prints \"4-BALL TROUGH VUK OPTO\", mounting class \"Below P/F\", part cell \"See Sw. 14 Note\". Trough Dual OPTO PCBs (515-0173-00 transmitter, 515-0174-00 receiver). Whitestar's switch_r hands the CPU ~core_getSwCol and invSw is zero, so public 1 is a closed contact. Page 115 theory of operation explicitly proves clear beam = OPEN SWITCH and blocked beam = CLOSED SWITCH (normally open). Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 (line 83). Placement from the retained table's Kicker BallRelease (projection: cvpmBallStack bsTrough (InitSw 0, 14, 13, 12, 11) has no individual switch objects; projected onto its release kicker BallRelease).",
+        "notes": "Printed switch-matrix drive column 2, return row 6. The grid prints \"4-BALL TROUGH VUK OPTO\", mounting class \"Below P/F\", part cell \"See Sw. 14 Note\". Trough Dual OPTO PCBs (515-0173-00 transmitter, 515-0174-00 receiver). Whitestar's switch_r hands the CPU ~core_getSwCol and invSw is zero, so public 1 is a closed contact. Page 115 theory of operation explicitly proves clear beam = OPEN SWITCH and blocked beam = CLOSED SWITCH (normally open). Retained table script: bsTrough.InitSw 0, 14, 13, 12, 11 (line 83). The place is the hole over the up-kicker, in which the ball stands. The table's BallRelease, about 0.03 away, only marks where its script releases the ball. Placement: measured on the bottom view (PDF 136); it rests on one drawing alone.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1207,7 +1197,7 @@
           "controller-profile.pinmame-whitestar",
           "runtime.nascar.service-tests-and-gameplay",
           "vpx-script.nascar-zedonius-1-01",
-          "vpx-table.nascar-zedonius-1-01"
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -1221,18 +1211,18 @@
             "id": "switch.14-4-ball-trough-vuk-opto.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.879235,
-            "y": 0.879288
+            "x": 0.853,
+            "y": 0.892
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -1264,7 +1254,7 @@
       "label": "4-Ball Stacking Opto",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 2, return row 7. The grid prints \"4-BALL STACKING OPTO\", mounting class \"Below P/F\", part cell \"See Sw. 15 Note\". Trough Dual OPTO PCBs (515-0173-00 transmitter, 515-0174-00 receiver). Whitestar's switch_r hands the CPU ~core_getSwCol and invSw is zero, so public 1 is a closed contact. Page 115 theory of operation explicitly proves clear beam = OPEN SWITCH and blocked beam = CLOSED SWITCH (normally open). Confirmed by nascar-stacking-opto and nascar-stacking-opto-boot-active: with four balls on 11-14, raising public 15 to 1 caused repeated Trough Up-Kicker (1) and Auto Launch (2) cycles while 0 remained quiet. Retained table script: SolTrough pulses 15 via vpmTimer.PulseSw 15 on each trough kick (line 320). Placement from the retained table's Kicker BallRelease (projection: SolTrough pulses switch 15 in code without a switch object; projected onto the trough release kicker BallRelease).",
+        "notes": "Printed switch-matrix drive column 2, return row 7. The grid prints \"4-BALL STACKING OPTO\", mounting class \"Below P/F\", part cell \"See Sw. 15 Note\". Trough Dual OPTO PCBs (515-0173-00 transmitter, 515-0174-00 receiver). Whitestar's switch_r hands the CPU ~core_getSwCol and invSw is zero, so public 1 is a closed contact. Page 115 theory of operation explicitly proves clear beam = OPEN SWITCH and blocked beam = CLOSED SWITCH (normally open). Confirmed by nascar-stacking-opto and nascar-stacking-opto-boot-active: with four balls on 11-14, raising public 15 to 1 caused repeated Trough Up-Kicker (1) and Auto Launch (2) cycles while 0 remained quiet. Retained table script: SolTrough pulses 15 via vpmTimer.PulseSw 15 on each trough kick (line 320). The place is the hole over the up-kicker, in which the ball stands. The table's BallRelease, about 0.03 away, only marks where its script releases the ball. Its beam runs above that of switch 14. Placement: measured on the bottom view (PDF 136); it rests on one drawing alone.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1274,7 +1264,7 @@
           "controller-profile.pinmame-whitestar",
           "runtime.nascar.service-tests-and-gameplay",
           "vpx-script.nascar-zedonius-1-01",
-          "vpx-table.nascar-zedonius-1-01"
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -1288,18 +1278,18 @@
             "id": "switch.15-4-ball-stacking-opto.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.879235,
-            "y": 0.879288
+            "x": 0.853,
+            "y": 0.892
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -1331,7 +1321,7 @@
       "label": "Shooter Lane",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 2, return row 8. The grid prints \"SHOOTER LANE\", mounting class \"Above P/F\", part cell \"180-5200-00\". The playfield switch parts page (PDF 85 / Page 66) lists it as Item F-16 Switch (for Shooter Lane) 180-5200-00. Retained table script: Trigger sw16 holds 16 while the ball sits on it (lines 604-605). The gameplay harness run stimulated this switch in sequence (L0/H0 arm the accelerator pair; shooter lane and standup drew no direct coil). Placement from the retained table's Trigger sw16. The factory drawing (PDF 6 (DR. 4)) draws part 16 0.096 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix drive column 2, return row 8. The grid prints \"SHOOTER LANE\", mounting class \"Above P/F\", part cell \"180-5200-00\". The playfield switch parts page (PDF 85 / Page 66) lists it as Item F-16 Switch (for Shooter Lane) 180-5200-00. Retained table script: Trigger sw16 holds 16 while the ball sits on it (lines 604-605). The gameplay harness run stimulated this switch in sequence (L0/H0 arm the accelerator pair; shooter lane and standup drew no direct coil). The place is that of the ball resting on the switch's lever, against the tip of the shooter. Placement: the retained table's sw16; the coil location drawing (PDF 9) puts the part 0.023 away.",
         "part_number": "180-5200-00",
         "switch_type": "microswitch"
       },
@@ -1342,7 +1332,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "vpx-table.nascar-zedonius-1-01",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -1356,10 +1347,12 @@
             "id": "switch.16-shooter-lane.sensor",
             "provenance": {
               "source_refs": [
+                "manual.stern.nascar.2005",
                 "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "vpx-script.nascar-zedonius-1-01",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1367,7 +1360,7 @@
             "y": 0.901204
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -1597,7 +1590,7 @@
       "label": "Windmill Motor Opto",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 3, return row 4. The grid prints \"WINDMILL MOTOR OPTO\", mounting class \"Above P/F\", part cell \"See Sw. 20 Note\". Playfield OPTO Transceiver pair (500-6775-00 Qty 2) wired through Playfield OPTO Amp PCB 520-5239-01 (Pages 148-151; LM339M comparator driving receiver signal into inverting inputs pins 4/8 against non-inverting reference divider + 2N3904 NPN output transistor): clear beam drives '-' above '+' so output is LOW and transistor is OFF (open switch); blocked beam drops '-' below '+' so output releases HIGH and transistor is ON (closed switch), making this opto normally open (public 1 when blocked). Note: DR. 4 prints mounting classes Above P/F on cell 20 and Backpanel on cell 21, while Page 66 and the location drawing place 20 on the back-panel motor and 21 on the left ramp; Page 151 Config #5 also swaps the WHT-YEL/WHT-GRN row labels between 20 and 21. Retained table script: RotorAnimation_Timer writes Controller.Switch(20) while rotating Rotor (lines 153, 310-312, 340-344). Placement from the retained table's Primitive Rotor (projection: RotorAnimation_Timer writes switch 20 while rotating Rotor (Trigger sw20 sits off-playfield and its handler is commented out); projected onto Primitive Rotor).",
+        "notes": "Printed switch-matrix drive column 3, return row 4. The grid prints \"WINDMILL MOTOR OPTO\", mounting class \"Above P/F\", part cell \"See Sw. 20 Note\". Playfield OPTO Transceiver pair (500-6775-00 Qty 2) wired through Playfield OPTO Amp PCB 520-5239-01 (Pages 148-151; LM339M comparator driving receiver signal into inverting inputs pins 4/8 against non-inverting reference divider + 2N3904 NPN output transistor): clear beam drives '-' above '+' so output is LOW and transistor is OFF (open switch); blocked beam drops '-' below '+' so output releases HIGH and transistor is ON (closed switch), making this opto normally open (public 1 when blocked). Note: DR. 4 prints mounting classes Above P/F on cell 20 and Backpanel on cell 21, while Page 66 and the location drawing place 20 on the back-panel motor and 21 on the left ramp; Page 151 Config #5 also swaps the WHT-YEL/WHT-GRN row labels between 20 and 21. Retained table script: RotorAnimation_Timer writes Controller.Switch(20) while rotating Rotor (lines 153, 310-312, 340-344). The place is the wheel whose position the opto reads. Placement: the retained table's Rotor; the switch location drawing (PDF 85) puts the part 0.005 away.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1606,7 +1599,8 @@
           "pinmame.core.46e1a01a0f73",
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
-          "vpx-table.nascar-zedonius-1-01"
+          "vpx-table.nascar-zedonius-1-01",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -1620,10 +1614,12 @@
             "id": "switch.20-windmill-motor-opto.sensor",
             "provenance": {
               "source_refs": [
+                "manual.stern.nascar.2005",
                 "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "vpx-script.nascar-zedonius-1-01",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1631,7 +1627,7 @@
             "y": 0.083486
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -1663,7 +1659,7 @@
       "label": "Left Ramp Make Opto",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 3, return row 5. The grid prints \"LEFT RAMP MAKE OPTO\", mounting class \"Backpanel\", part cell \"See Sw. 21 Note\". Playfield OPTO Transceiver pair (500-6775-00 Qty 2) wired through Playfield OPTO Amp PCB 520-5239-01 (Pages 148-151; LM339M comparator driving receiver signal into inverting inputs pins 4/8 against non-inverting reference divider + 2N3904 NPN output transistor): clear beam drives '-' above '+' so output is LOW and transistor is OFF (open switch); blocked beam drops '-' below '+' so output releases HIGH and transistor is ON (closed switch), making this opto normally open (public 1 when blocked). Note: DR. 4 prints mounting classes Above P/F on cell 20 and Backpanel on cell 21, while Page 66 and the location drawing place 20 on the back-panel motor and 21 on the left ramp; Page 151 Config #5 also swaps the WHT-YEL/WHT-GRN row labels between 20 and 21. Retained table script: Trigger sw21 holds 21 while the ball crosses it (lines 607-608). Placement from the retained table's Trigger sw21. The factory drawing (PDF 6 (DR. 4)) draws part 21 0.083 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix drive column 3, return row 5. The grid prints \"LEFT RAMP MAKE OPTO\", mounting class \"Backpanel\", part cell \"See Sw. 21 Note\". Playfield OPTO Transceiver pair (500-6775-00 Qty 2) wired through Playfield OPTO Amp PCB 520-5239-01 (Pages 148-151; LM339M comparator driving receiver signal into inverting inputs pins 4/8 against non-inverting reference divider + 2N3904 NPN output transistor): clear beam drives '-' above '+' so output is LOW and transistor is OFF (open switch); blocked beam drops '-' below '+' so output releases HIGH and transistor is ON (closed switch), making this opto normally open (public 1 when blocked). Note: DR. 4 prints mounting classes Above P/F on cell 20 and Backpanel on cell 21, while Page 66 and the location drawing place 20 on the back-panel motor and 21 on the left ramp; Page 151 Config #5 also swaps the WHT-YEL/WHT-GRN row labels between 20 and 21. Retained table script: Trigger sw21 holds 21 while the ball crosses it (lines 607-608). The place is the middle between the opto's two halves. Placement: the retained table's sw21; the switch location drawing (PDF 85) puts the part 0.007 away.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1672,7 +1668,8 @@
           "pinmame.core.46e1a01a0f73",
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
-          "vpx-table.nascar-zedonius-1-01"
+          "vpx-table.nascar-zedonius-1-01",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -1686,10 +1683,12 @@
             "id": "switch.21-left-ramp-make-opto.sensor",
             "provenance": {
               "source_refs": [
+                "manual.stern.nascar.2005",
                 "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "vpx-script.nascar-zedonius-1-01",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1697,7 +1696,7 @@
             "y": 0.107045
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -2257,7 +2256,7 @@
       "label": "Track Exit Popper",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 4, return row 6. The grid prints \"TRACK EXIT POPPER (DOTS)\", mounting class \"Below P/F\", part cell \"180-5116-01\". The playfield switch parts page (PDF 85 / Page 66) lists it as Item K-# Switch (Heavy Duty) Y-Actuator 180-5116-01. Retained table script: bsTE.InitSw 0, 30 fed by Drain and Drain1-Drain6 (lines 131, 641-647). In the gameplay harness run, holding a ball on it fired the Track Exit Popper (7) and Auto Launch (2). Placement from the retained table's Kicker Drain (projection: cvpmBallStack bsTE (InitSw 0, 30) collects balls from Drain and Drain1-Drain6; projected onto the center-drain kicker Drain at the lower trough popper).",
+        "notes": "Printed switch-matrix drive column 4, return row 6. The grid prints \"TRACK EXIT POPPER (DOTS)\", mounting class \"Below P/F\", part cell \"180-5116-01\". The playfield switch parts page (PDF 85 / Page 66) lists it as Item K-# Switch (Heavy Duty) Y-Actuator 180-5116-01. Retained table script: bsTE.InitSw 0, 30 fed by Drain and Drain1-Drain6 (lines 131, 641-647). In the gameplay harness run, holding a ball on it fired the Track Exit Popper (7) and Auto Launch (2). The switch stands beside the popper's coil below the board (PDF 103), so it shares the place of the popper. Placement: measured on the scan of a bare board; the bottom view (PDF 136) puts it 0.007 away.",
         "part_number": "180-5116-01",
         "switch_type": "microswitch"
       },
@@ -2268,7 +2267,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -2282,18 +2282,19 @@
             "id": "switch.30-track-exit-popper.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.472335,
-            "y": 0.961484
+            "x": 0.528,
+            "y": 0.941
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -2508,7 +2509,7 @@
       "label": "Lower Accelerator Right Opto",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 5, return row 2. The grid prints \"LOWER ACCELERATOR RIGHT (OPTO)\", mounting class \"Above P/F\", part cell \"See Sw. 34 Note\". Playfield OPTO Transceiver pair (500-6775-00 Qty 2) wired through Playfield OPTO Amp PCB 520-5239-01 (Pages 148-151; LM339M comparator driving receiver signal into inverting inputs pins 4/8 against non-inverting reference divider + 2N3904 NPN output transistor): clear beam drives '-' above '+' so output is LOW and transistor is OFF (open switch); blocked beam drops '-' below '+' so output releases HIGH and transistor is ON (closed switch), making this opto normally open (public 1 when blocked). Retained table script: Trigger sw34 pulses 34 (line 631). In the gameplay harness run, pulsing it after L1 (35) fired public 25 (15 ms later), the second lower accelerator magnet in ROM order. Placement from the retained table's Trigger sw34. The factory drawing (PDF 6 (DR. 4)) draws part 34 0.106 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix drive column 5, return row 2. The grid prints \"LOWER ACCELERATOR RIGHT (OPTO)\", mounting class \"Above P/F\", part cell \"See Sw. 34 Note\". Playfield OPTO Transceiver pair (500-6775-00 Qty 2) wired through Playfield OPTO Amp PCB 520-5239-01 (Pages 148-151; LM339M comparator driving receiver signal into inverting inputs pins 4/8 against non-inverting reference divider + 2N3904 NPN output transistor): clear beam drives '-' above '+' so output is LOW and transistor is OFF (open switch); blocked beam drops '-' below '+' so output releases HIGH and transistor is ON (closed switch), making this opto normally open (public 1 when blocked). Retained table script: Trigger sw34 pulses 34 (line 631). In the gameplay harness run, pulsing it after L1 (35) fired public 25 (15 ms later), the second lower accelerator magnet in ROM order. The place is the opto bracket between the two coils. Placement: measured on the scan of a bare board; the bottom view (PDF 136) puts it 0.004 away; the switch location drawing (PDF 85) puts it 0.001 away.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -2518,7 +2519,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -2532,18 +2534,19 @@
             "id": "switch.34-lower-accelerator-right-opto.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.098716,
-            "y": 0.809293
+            "x": 0.214,
+            "y": 0.846
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -2575,7 +2578,7 @@
       "label": "Lower Accelerator Middle Opto",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 5, return row 3. The grid prints \"LOWER ACCELERATOR MID. (OPTO)\", mounting class \"Above P/F\", part cell \"See Sw. 35 Note\". Playfield OPTO Transceiver pair (500-6775-00 Qty 2) wired through Playfield OPTO Amp PCB 520-5239-01 (Pages 148-151; LM339M comparator driving receiver signal into inverting inputs pins 4/8 against non-inverting reference divider + 2N3904 NPN output transistor): clear beam drives '-' above '+' so output is LOW and transistor is OFF (open switch); blocked beam drops '-' below '+' so output releases HIGH and transistor is ON (closed switch), making this opto normally open (public 1 when blocked). Retained table script: Trigger sw35 pulses 35 (line 632). In the gameplay harness run, pulsing it after L0 (37) fired public 26 (15 ms later), the first lower accelerator magnet in ROM order. Placement from the retained table's Trigger sw35. The factory drawing (PDF 6 (DR. 4)) draws part 35 0.146 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix drive column 5, return row 3. The grid prints \"LOWER ACCELERATOR MID. (OPTO)\", mounting class \"Above P/F\", part cell \"See Sw. 35 Note\". Playfield OPTO Transceiver pair (500-6775-00 Qty 2) wired through Playfield OPTO Amp PCB 520-5239-01 (Pages 148-151; LM339M comparator driving receiver signal into inverting inputs pins 4/8 against non-inverting reference divider + 2N3904 NPN output transistor): clear beam drives '-' above '+' so output is LOW and transistor is OFF (open switch); blocked beam drops '-' below '+' so output releases HIGH and transistor is ON (closed switch), making this opto normally open (public 1 when blocked). Retained table script: Trigger sw35 pulses 35 (line 632). In the gameplay harness run, pulsing it after L0 (37) fired public 26 (15 ms later), the first lower accelerator magnet in ROM order. The place is the middle between the opto's two halves. Placement: measured on the scan of a bare board; the switch location drawing (PDF 85) puts it 0.003 away.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -2585,7 +2588,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -2599,18 +2603,19 @@
             "id": "switch.35-lower-accelerator-middle-opto.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.03729,
-            "y": 0.703899
+            "x": 0.096,
+            "y": 0.809
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -2642,7 +2647,7 @@
       "label": "Test Car Standup (X2)",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 5, return row 4. The grid prints \"TEST CAR STANDUP X2\", mounting class \"Below P/F\", part cell \"515-5162-06\". The playfield switch parts page (PDF 85 / Page 66) lists it as Item D-36 Switch & Sq. Target (Yel.) Only Sub-Asm. 515-5162-06 (Qty 2; either target hit closes Switch 36). Two square yellow standup targets (515-5162-06) share this matrix address; either target hit closes switch 36. Retained table script: Walls sw36a and sw36b both pulse 36 (lines 662, 669). The gameplay harness run stimulated this switch in sequence (L0/H0 arm the accelerator pair; shooter lane and standup drew no direct coil). Placement from the retained table's Wall sw36a, Wall sw36b. The factory drawing (PDF 6 (DR. 4)) draws part 36 0.104 normalized from it, beyond the 0.07 limit, so placement switch.36-test-car-standup-x2.sensor.2 stays observed.",
+        "notes": "Printed switch-matrix drive column 5, return row 4. The grid prints \"TEST CAR STANDUP X2\", mounting class \"Below P/F\", part cell \"515-5162-06\". The playfield switch parts page (PDF 85 / Page 66) lists it as Item D-36 Switch & Sq. Target (Yel.) Only Sub-Asm. 515-5162-06 (Qty 2; either target hit closes Switch 36). Two square yellow standup targets (515-5162-06) share this matrix address; either target hit closes switch 36. Retained table script: Walls sw36a and sw36b both pulse 36 (lines 662, 669). The gameplay harness run stimulated this switch in sequence (L0/H0 arm the accelerator pair; shooter lane and standup drew no direct coil). Left target first. Placement 1: the retained table's sw36a; a photograph of the garage from above puts the part 0.001 away. Placement 2: the retained table's sw36b; a photograph of the garage from above puts the part 0.003 away.",
         "part_number": "515-5162-06",
         "quantity": 2,
         "switch_type": "leaf"
@@ -2654,7 +2659,9 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "photos.nascar.pinside",
+          "vpx-table.nascar-zedonius-1-01",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -2665,9 +2672,10 @@
             "id": "switch.36-test-car-standup-x2.sensor.1",
             "provenance": {
               "source_refs": [
+                "photos.nascar.pinside",
                 "vpx-table.nascar-zedonius-1-01",
                 "vpx-script.nascar-zedonius-1-01",
-                "drawing-callouts.nascar.2026-12-16"
+                "register.nascar.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2680,10 +2688,12 @@
             "id": "switch.36-test-car-standup-x2.sensor.2",
             "provenance": {
               "source_refs": [
+                "photos.nascar.pinside",
                 "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "vpx-script.nascar-zedonius-1-01",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2691,7 +2701,7 @@
             "y": 0.25525
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -2723,7 +2733,7 @@
       "label": "Lower Accelerator Left Opto",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 5, return row 5. The grid prints \"LOWER ACCELERATOR LEFT (OPTO)\", mounting class \"Above/Below\", part cell \"See Sw. 37 Note\". Playfield OPTO Transceiver pair (500-6775-00 Qty 2) wired through Playfield OPTO Amp PCB 520-5239-01 (Pages 148-151; LM339M comparator driving receiver signal into inverting inputs pins 4/8 against non-inverting reference divider + 2N3904 NPN output transistor): clear beam drives '-' above '+' so output is LOW and transistor is OFF (open switch); blocked beam drops '-' below '+' so output releases HIGH and transistor is ON (closed switch), making this opto normally open (public 1 when blocked). Retained table script: Trigger sw37 pulses 37 (line 633). The gameplay harness run stimulated this switch in sequence (L0/H0 arm the accelerator pair; shooter lane and standup drew no direct coil). Placement from the retained table's Trigger sw37. The factory drawing (PDF 6 (DR. 4)) draws part 37 0.121 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix drive column 5, return row 5. The grid prints \"LOWER ACCELERATOR LEFT (OPTO)\", mounting class \"Above/Below\", part cell \"See Sw. 37 Note\". Playfield OPTO Transceiver pair (500-6775-00 Qty 2) wired through Playfield OPTO Amp PCB 520-5239-01 (Pages 148-151; LM339M comparator driving receiver signal into inverting inputs pins 4/8 against non-inverting reference divider + 2N3904 NPN output transistor): clear beam drives '-' above '+' so output is LOW and transistor is OFF (open switch); blocked beam drops '-' below '+' so output releases HIGH and transistor is ON (closed switch), making this opto normally open (public 1 when blocked). Retained table script: Trigger sw37 pulses 37 (line 633). The gameplay harness run stimulated this switch in sequence (L0/H0 arm the accelerator pair; shooter lane and standup drew no direct coil). The place is the opto bracket at the entry of the lower accelerator. Placement: measured on the scan of a bare board; the bottom view (PDF 136) puts it 0.007 away; the switch location drawing (PDF 85) puts it 0.001 away.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -2733,7 +2743,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -2747,18 +2758,19 @@
             "id": "switch.37-lower-accelerator-left-opto.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.03729,
-            "y": 0.644266
+            "x": 0.069,
+            "y": 0.801
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -2856,7 +2868,7 @@
       "label": "Car Mech Down",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 5, return row 7. The grid prints \"CAR MECH DOWN\", mounting class \"Below P/F\", part cell \"180-5201-00\". Page 98 (Car Target Up-Down Scoop) states 'This part of the bracket closes Switch 39 when the mech drops down', so 39 is normally open in construction and initial_active at rest with the car down. Retained table script: SolGarageDown sets Controller.Switch(39) = 1 and SolGarageUp sets 0 (lines 358, 370). In the gameplay harness run, closing it while the Test Car was requested up caused the ROM to re-fire Garage Release (5) and Garage Raise (14). Placement from the retained table's Primitive TestCar (projection: SolGarageUp/SolGarageDown writes switch 39 while animating TestCar; no switch object, projected onto Primitive TestCar).",
+        "notes": "Printed switch-matrix drive column 5, return row 7. The grid prints \"CAR MECH DOWN\", mounting class \"Below P/F\", part cell \"180-5201-00\". Page 98 (Car Target Up-Down Scoop) states 'This part of the bracket closes Switch 39 when the mech drops down', so 39 is normally open in construction and initial_active at rest with the car down. Retained table script: SolGarageDown sets Controller.Switch(39) = 1 and SolGarageUp sets 0 (lines 358, 370). In the gameplay harness run, closing it while the Test Car was requested up caused the ROM to re-fire Garage Release (5) and Garage Raise (14). The switch closes when the car's bracket is down, so it shares the place of the car. Placement: the retained table's TestCar; the scan of a bare board puts the part 0.012 away.",
         "part_number": "180-5201-00",
         "switch_type": "microswitch"
       },
@@ -2867,7 +2879,9 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "vpx-table.nascar-zedonius-1-01",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -2881,10 +2895,12 @@
             "id": "switch.39-car-mech-down.sensor",
             "provenance": {
               "source_refs": [
+                "scan.nascar.bare-playfield",
                 "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "vpx-script.nascar-zedonius-1-01",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2892,7 +2908,7 @@
             "y": 0.233143
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -3350,7 +3366,7 @@
       "label": "Upper Accelerator Top Opto",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 6, return row 7. The grid prints \"UPPER ACCELERATOR TOP (OPTO)\", mounting class \"Above P/F\", part cell \"See Sw. 47 Note\". Playfield OPTO Transceiver pair (500-6775-00 Qty 2) wired through Playfield OPTO Amp PCB 520-5239-01 (Pages 148-151; LM339M comparator driving receiver signal into inverting inputs pins 4/8 against non-inverting reference divider + 2N3904 NPN output transistor): clear beam drives '-' above '+' so output is LOW and transistor is OFF (open switch); blocked beam drops '-' below '+' so output releases HIGH and transistor is ON (closed switch), making this opto normally open (public 1 when blocked). Retained table script: Trigger sw47 pulses 47 (line 634). In the gameplay harness run, pulsing it after H0 (48) fired the Upper Accelerator Magnet (20). Placement from the retained table's Trigger sw47. The factory drawing (PDF 6 (DR. 4)) draws part 47 0.073 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix drive column 6, return row 7. The grid prints \"UPPER ACCELERATOR TOP (OPTO)\", mounting class \"Above P/F\", part cell \"See Sw. 47 Note\". Playfield OPTO Transceiver pair (500-6775-00 Qty 2) wired through Playfield OPTO Amp PCB 520-5239-01 (Pages 148-151; LM339M comparator driving receiver signal into inverting inputs pins 4/8 against non-inverting reference divider + 2N3904 NPN output transistor): clear beam drives '-' above '+' so output is LOW and transistor is OFF (open switch); blocked beam drops '-' below '+' so output releases HIGH and transistor is ON (closed switch), making this opto normally open (public 1 when blocked). Retained table script: Trigger sw47 pulses 47 (line 634). In the gameplay harness run, pulsing it after H0 (48) fired the Upper Accelerator Magnet (20). The place is the middle between the opto's two halves. Placement: measured on the scan of a bare board; the switch location drawing (PDF 85) puts it 0.003 away.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -3360,7 +3376,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -3374,18 +3391,19 @@
             "id": "switch.47-upper-accelerator-top-opto.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.918067,
-            "y": 0.249369
+            "x": 0.916,
+            "y": 0.211
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -3417,7 +3435,7 @@
       "label": "Upper Accelerator Bottom Opto",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 6, return row 8. The grid prints \"UPPER ACCELERATOR BOT. (OPTO)\", mounting class \"Above/Below\", part cell \"See Sw. 48 Note\". Playfield OPTO Transceiver pair (500-6775-00 Qty 2) wired through Playfield OPTO Amp PCB 520-5239-01 (Pages 148-151; LM339M comparator driving receiver signal into inverting inputs pins 4/8 against non-inverting reference divider + 2N3904 NPN output transistor): clear beam drives '-' above '+' so output is LOW and transistor is OFF (open switch); blocked beam drops '-' below '+' so output releases HIGH and transistor is ON (closed switch), making this opto normally open (public 1 when blocked). Retained table script: Trigger sw48 pulses 48 (line 635). The gameplay harness run stimulated this switch in sequence (L0/H0 arm the accelerator pair; shooter lane and standup drew no direct coil). Placement from the retained table's Trigger sw48.",
+        "notes": "Printed switch-matrix drive column 6, return row 8. The grid prints \"UPPER ACCELERATOR BOT. (OPTO)\", mounting class \"Above/Below\", part cell \"See Sw. 48 Note\". Playfield OPTO Transceiver pair (500-6775-00 Qty 2) wired through Playfield OPTO Amp PCB 520-5239-01 (Pages 148-151; LM339M comparator driving receiver signal into inverting inputs pins 4/8 against non-inverting reference divider + 2N3904 NPN output transistor): clear beam drives '-' above '+' so output is LOW and transistor is OFF (open switch); blocked beam drops '-' below '+' so output releases HIGH and transistor is ON (closed switch), making this opto normally open (public 1 when blocked). Retained table script: Trigger sw48 pulses 48 (line 635). The gameplay harness run stimulated this switch in sequence (L0/H0 arm the accelerator pair; shooter lane and standup drew no direct coil). The place is the opto bracket at the entry of the upper accelerator. Placement: measured on the scan of a bare board; the bottom view (PDF 136) puts it 0.001 away; the switch location drawing (PDF 85) puts it 0.003 away.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -3427,7 +3445,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -3441,16 +3460,16 @@
             "id": "switch.48-upper-accelerator-bottom-opto.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01",
-                "drawing-callouts.nascar.2026-12-16"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.943803,
-            "y": 0.307856
+            "x": 0.922,
+            "y": 0.225
           }
         ],
         "status": "validated"
@@ -3485,7 +3504,7 @@
       "label": "Left Bumper",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 7, return row 1. The grid prints \"LEFT BUMPER\", mounting class \"Below P/F\", part cell \"180-5015-04\". The playfield switch parts page (PDF 85 / Page 66) lists it as Item J-# Switch Asm., Stack (Blade) (for Pops) 515-6459-09 (switch 180-5015-04). Retained table script: Bumper sw49 pulses 49 (line 588). In the gameplay harness run, closing it once fired Left Bumper (9). Placement from the retained table's Bumper sw49. The factory drawing (PDF 6 (DR. 4)) draws callout 49 without a leader beside a part 0.103 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix drive column 7, return row 1. The grid prints \"LEFT BUMPER\", mounting class \"Below P/F\", part cell \"180-5015-04\". The playfield switch parts page (PDF 85 / Page 66) lists it as Item J-# Switch Asm., Stack (Blade) (for Pops) 515-6459-09 (switch 180-5015-04). Retained table script: Bumper sw49 pulses 49 (line 588). In the gameplay harness run, closing it once fired Left Bumper (9). The place is the bumper's centre. Placement: the retained table's sw49; the wiring drawing (PDF 136) puts the part 0.005 away.",
         "part_number": "180-5015-04",
         "switch_type": "leaf"
       },
@@ -3496,7 +3515,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "vpx-table.nascar-zedonius-1-01",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -3507,10 +3527,12 @@
             "id": "switch.49-left-bumper.sensor",
             "provenance": {
               "source_refs": [
+                "manual.stern.nascar.2005",
                 "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "vpx-script.nascar-zedonius-1-01",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3518,7 +3540,7 @@
             "y": 0.141908
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -3616,7 +3638,7 @@
       "label": "Bottom Bumper",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 7, return row 3. The grid prints \"BOTTOM BUMPER\", mounting class \"Below P/F\", part cell \"180-5015-04\". The playfield switch parts page (PDF 85 / Page 66) lists it as Item J-# Switch Asm., Stack (Blade) (for Pops) 515-6459-09 (switch 180-5015-04). Retained table script: Bumper sw51 pulses 51 (line 590). In the gameplay harness run, closing it once fired Bottom Bumper (11). Placement from the retained table's Bumper sw51. The factory drawing (PDF 6 (DR. 4)) draws callout 51 without a leader beside a part 0.075 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix drive column 7, return row 3. The grid prints \"BOTTOM BUMPER\", mounting class \"Below P/F\", part cell \"180-5015-04\". The playfield switch parts page (PDF 85 / Page 66) lists it as Item J-# Switch Asm., Stack (Blade) (for Pops) 515-6459-09 (switch 180-5015-04). Retained table script: Bumper sw51 pulses 51 (line 590). In the gameplay harness run, closing it once fired Bottom Bumper (11). The place is the bumper's centre. Placement: the retained table's sw51; the wiring drawing (PDF 136) puts the part 0.001 away.",
         "part_number": "180-5015-04",
         "switch_type": "leaf"
       },
@@ -3627,7 +3649,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "vpx-table.nascar-zedonius-1-01",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -3638,10 +3661,12 @@
             "id": "switch.51-bottom-bumper.sensor",
             "provenance": {
               "source_refs": [
+                "manual.stern.nascar.2005",
                 "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "vpx-script.nascar-zedonius-1-01",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3649,7 +3674,7 @@
             "y": 0.182921
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board switch matrix",
@@ -4486,7 +4511,7 @@
       "normally_closed": true,
       "physical": {
         "location": "playfield",
-        "notes": "Printed dedicated switch DS-4 (#4 RIGHT FLIPPER E.O.S. (End-of-Stroke)), wired GRY-YEL to CN6-P6 on IC U206 and returned to ground (BLK, CN6-P1/-P11). The 2-Flipper Circuit Wiring Diagram (PDF 139 / Page 112) prints the physical E.O.S. as an N.C. leaf switch on the flipper assembly that rests closed and opens about 1/16\" at full stroke so the CPU re-pulses 40 ms if a shot forces the bat back (physical normally_closed is true). In PinMAME, dedswitch_r complements the flipper column into U206's order, and because FLIP_SOL(x) expands to (((x)<<24)|FLIP_EOS(x)) (src/wpc/core.h), init_nascar's FLIP_SW(FLIP_L) | FLIP_SOL(FLIP_L) enables lower-flipper EOS synthesis in core_updateSw: PinMAME ignores host writes and overwrites public 81/83 every VBLANK from the flipper drive timers, setting synthetic public 1 after CORE_FLIPSTROKETIME = 2 VBLANKs (simulated full stroke, where the physical N.C. contact is open) and 0 otherwise. sega.vbs names 81/83 swURFlip/swULFlip. Placement from the retained table's Flipper RightFlipper (projection: the end-of-stroke contact sits on the flipper assembly; projected onto the flipper the table animates).",
+        "notes": "Printed dedicated switch DS-4 (#4 RIGHT FLIPPER E.O.S. (End-of-Stroke)), wired GRY-YEL to CN6-P6 on IC U206 and returned to ground (BLK, CN6-P1/-P11). The 2-Flipper Circuit Wiring Diagram (PDF 139 / Page 112) prints the physical E.O.S. as an N.C. leaf switch on the flipper assembly that rests closed and opens about 1/16\" at full stroke so the CPU re-pulses 40 ms if a shot forces the bat back (physical normally_closed is true). In PinMAME, dedswitch_r complements the flipper column into U206's order, and because FLIP_SOL(x) expands to (((x)<<24)|FLIP_EOS(x)) (src/wpc/core.h), init_nascar's FLIP_SW(FLIP_L) | FLIP_SOL(FLIP_L) enables lower-flipper EOS synthesis in core_updateSw: PinMAME ignores host writes and overwrites public 81/83 every VBLANK from the flipper drive timers, setting synthetic public 1 after CORE_FLIPSTROKETIME = 2 VBLANKs (simulated full stroke, where the physical N.C. contact is open) and 0 otherwise. sega.vbs names 81/83 swURFlip/swULFlip. The place is the pair of contact points on the flipper assembly below the board. Placement: measured on the bottom view (PDF 136); it rests on one drawing alone.",
         "part_number": "180-5149-00",
         "switch_type": "leaf"
       },
@@ -4496,8 +4521,7 @@
           "pinmame.core.46e1a01a0f73",
           "controller-profile.pinmame-whitestar",
           "vpm-script-library.sega-vbs",
-          "vpx-table.nascar-zedonius-1-01",
-          "vpx-script.nascar-zedonius-1-01"
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -4511,18 +4535,18 @@
             "id": "switch.81-right-flipper-end-of-stroke.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.654412,
-            "y": 0.818349
+            "x": 0.708,
+            "y": 0.826
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board dedicated-switch input",
@@ -4614,7 +4638,7 @@
       "normally_closed": true,
       "physical": {
         "location": "playfield",
-        "notes": "Printed dedicated switch DS-2 (#2 LEFT FLIPPER E.O.S (End-of-Stroke)), wired GRY-RED to CN6-P3 on IC U206 and returned to ground (BLK, CN6-P1/-P11). The 2-Flipper Circuit Wiring Diagram (PDF 139 / Page 112) prints the physical E.O.S. as an N.C. leaf switch on the flipper assembly that rests closed and opens about 1/16\" at full stroke so the CPU re-pulses 40 ms if a shot forces the bat back (physical normally_closed is true). In PinMAME, dedswitch_r complements the flipper column into U206's order, and because FLIP_SOL(x) expands to (((x)<<24)|FLIP_EOS(x)) (src/wpc/core.h), init_nascar's FLIP_SW(FLIP_L) | FLIP_SOL(FLIP_L) enables lower-flipper EOS synthesis in core_updateSw: PinMAME ignores host writes and overwrites public 81/83 every VBLANK from the flipper drive timers, setting synthetic public 1 after CORE_FLIPSTROKETIME = 2 VBLANKs (simulated full stroke, where the physical N.C. contact is open) and 0 otherwise. sega.vbs names 81/83 swURFlip/swULFlip. Placement from the retained table's Flipper LeftFlipper (projection: the end-of-stroke contact sits on the flipper assembly; projected onto the flipper the table animates).",
+        "notes": "Printed dedicated switch DS-2 (#2 LEFT FLIPPER E.O.S (End-of-Stroke)), wired GRY-RED to CN6-P3 on IC U206 and returned to ground (BLK, CN6-P1/-P11). The 2-Flipper Circuit Wiring Diagram (PDF 139 / Page 112) prints the physical E.O.S. as an N.C. leaf switch on the flipper assembly that rests closed and opens about 1/16\" at full stroke so the CPU re-pulses 40 ms if a shot forces the bat back (physical normally_closed is true). In PinMAME, dedswitch_r complements the flipper column into U206's order, and because FLIP_SOL(x) expands to (((x)<<24)|FLIP_EOS(x)) (src/wpc/core.h), init_nascar's FLIP_SW(FLIP_L) | FLIP_SOL(FLIP_L) enables lower-flipper EOS synthesis in core_updateSw: PinMAME ignores host writes and overwrites public 81/83 every VBLANK from the flipper drive timers, setting synthetic public 1 after CORE_FLIPSTROKETIME = 2 VBLANKs (simulated full stroke, where the physical N.C. contact is open) and 0 otherwise. sega.vbs names 81/83 swURFlip/swULFlip. The place is the pair of contact points on the flipper assembly below the board. Placement: measured on the bottom view (PDF 136); it rests on one drawing alone.",
         "part_number": "180-5149-00",
         "switch_type": "leaf"
       },
@@ -4624,8 +4648,7 @@
           "pinmame.core.46e1a01a0f73",
           "controller-profile.pinmame-whitestar",
           "vpm-script-library.sega-vbs",
-          "vpx-table.nascar-zedonius-1-01",
-          "vpx-script.nascar-zedonius-1-01"
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -4639,18 +4662,18 @@
             "id": "switch.83-left-flipper-end-of-stroke.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.322479,
-            "y": 0.818349
+            "x": 0.34,
+            "y": 0.791
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar CPU/Sound board dedicated-switch input",
@@ -5275,7 +5298,7 @@
         "device.q25-lower-accelerator-magnet-right"
       ],
       "assembly_part_number": "500-6915-00",
-      "behavior": "Electromagnetic ball accelerators driven by Playfield Triple Aux Driver Board 520-5235-03 (coils 090-5071-00) and Playfield OPTO Amp boards 520-5239-01 (all optos normally open; ground harness noted in SB #158). Upper 1-coil accelerator (assembly 500-6915-00): ball crosses bottom opto H0 (48) then top opto H1 (47), triggering Q20. Lower 2-coil accelerator (Page 95 lists left 2-pin 500-6915-00 and right 3-pin 500-6915-01, while Page 153 lists Qty. 3 2-pin 500-6915-00): counterclockwise ball crosses L0 (37) -> L1 (35) -> left lower magnet (ROM public 26) -> L2 (34) -> right lower magnet (ROM public 25), verified identically across nas301 (3.01), nas400 (4.00) and nascar (4.50). Mechanism provenance stays conflicted while conflict.lower-accelerator-magnets-25-26-swap between the manual/scripts and the ROMs remains open.",
+      "behavior": "Electromagnetic ball accelerators driven by Playfield Triple Aux Driver Board 520-5235-03 (coils 090-5071-00) and Playfield OPTO Amp boards 520-5239-01 (all optos normally open; ground harness noted in SB #158). Upper 1-coil accelerator (assembly 500-6915-00): ball crosses bottom opto H0 (48) then top opto H1 (47), triggering Q20. Lower 2-coil accelerator (Page 95 lists left 2-pin 500-6915-00 and right 3-pin 500-6915-01, while Page 153 lists Qty. 3 2-pin 500-6915-00): counterclockwise ball crosses L0 (37) -> L1 (35) -> left lower magnet (ROM public 26) -> L2 (34) -> right lower magnet (ROM public 25), verified identically across nas301 (3.01), nas400 (4.00) and nascar (4.50). The manual and both scripts name the two lower coils the other way round; the production harness follows the ROM.",
       "id": "mechanism.race-track-accelerators",
       "kind": "other",
       "label": "Perimeter race track upper and lower ball accelerators",
@@ -5287,9 +5310,10 @@
           "runtime.nascar.service-tests-and-gameplay",
           "service-bulletins.stern.nascar.158-161",
           "runtime.nascar.nas301-lower-magnets",
-          "runtime.nascar.nas400-lower-magnets"
+          "runtime.nascar.nas400-lower-magnets",
+          "forum.pinside.nascar-lower-magnet-wires"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "sensors": [
         "switch.48-upper-accelerator-bottom-opto",
@@ -5562,7 +5586,7 @@
         "device.aux2-uk-center-up-down-post",
         "device.aux3-uk-right-up-down-post-right-outlane-ball-deflector"
       ],
-      "behavior": "UK only: board 520-5068-01 drives left and right outlane ball deflectors (AUX 1/AUX 3, 500-5788-02) and center up/down post (AUX 2, 500-6293-00) at public 33-35 (all three confirmed fired in nascar-single-coil-test steps 33-35). Controlled by UK cabinet buttons 1 and 8; omitted on standard machines.",
+      "behavior": "UK only: board 520-5068-01 drives left and right outlane ball deflectors (AUX 1/AUX 3, 500-5788-02) and center up/down post (AUX 2, 500-6293-00) at public 33-35 (all three confirmed fired in nascar-single-coil-test steps 33-35). UK cabinet button 1 works the left deflector, button 8 the right one, and both together the center post; omitted on standard machines.",
       "id": "mechanism.uk-post-save",
       "kind": "other",
       "label": "UK Post Save ball deflectors and center post",
@@ -5601,7 +5625,7 @@
       "kind": "coil",
       "label": "Trough Up-Kicker",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #1 \"TROUGH UP-KICKER\": drive transistor Q1, cell \"26-1200 / 090-5044-00T\". Retained table script: SolCallBack(1) = \"SolTrough\": bsTrough.ExitSol_On and vpmTimer.PulseSw 15 (lines 192, 318-320). Runtime evidence: Single Coil Test step 1 fired public 1; gameplay fired it on Start and the stacking-opto runs fired it repeatedly when public 15 was held at 1. Placement from the retained table's Kicker BallRelease.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #1 \"TROUGH UP-KICKER\": drive transistor Q1, cell \"26-1200 / 090-5044-00T\". Retained table script: SolCallBack(1) = \"SolTrough\": bsTrough.ExitSol_On and vpmTimer.PulseSw 15 (lines 192, 318-320). Runtime evidence: Single Coil Test step 1 fired public 1; gameplay fired it on Start and the stacking-opto runs fired it repeatedly when public 15 was held at 1. The place is the hole over the up-kicker, in which the ball stands. The table's BallRelease, about 0.03 away, only marks where its script releases the ball. Placement: measured on the bottom view (PDF 136); it rests on one drawing alone.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
@@ -5611,7 +5635,7 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -5621,16 +5645,15 @@
             "id": "device.q1-trough-up-kicker.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01",
-                "drawing-callouts.nascar.2026-12-16"
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.879235,
-            "y": 0.879288
+            "x": 0.853,
+            "y": 0.892
           }
         ],
         "status": "validated"
@@ -5666,7 +5689,7 @@
       "kind": "coil",
       "label": "Auto Launch",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #2 \"AUTO LAUNCH\": drive transistor Q2, cell \"24-940 / 090-5036-00B\". Retained table script: SolCallBack(2) = \"vpmSolAutoPlunger AutoPlunger,0,\" (line 193). Runtime evidence: Single Coil Test step 2 fired public 2; stacking-opto runs fired it after trough kick bursts and gameplay fired it on Track Exit Popper (30). Placement from the retained table's Plunger AutoPlunger. The factory drawing (PDF 9 (DR. 7)) draws part 2 0.129 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #2 \"AUTO LAUNCH\": drive transistor Q2, cell \"24-940 / 090-5036-00B\". Retained table script: SolCallBack(2) = \"vpmSolAutoPlunger AutoPlunger,0,\" (line 193). Runtime evidence: Single Coil Test step 2 fired public 2; stacking-opto runs fired it after trough kick bursts and gameplay fired it on Track Exit Popper (30). The coil strikes the ball that rests on shooter-lane switch 16, so the place is that switch. Placement: the retained table's sw16; the coil location drawing (PDF 9) puts the part 0.023 away.",
         "part_number": "090-5036-00B"
       },
       "provenance": {
@@ -5676,7 +5699,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "vpx-table.nascar-zedonius-1-01",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -5686,18 +5710,20 @@
             "id": "device.q2-auto-launch.effect",
             "provenance": {
               "source_refs": [
+                "manual.stern.nascar.2005",
                 "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "vpx-script.nascar-zedonius-1-01",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.945181,
-            "y": 0.971789
+            "x": 0.944853,
+            "y": 0.901204
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -5730,7 +5756,7 @@
       "kind": "coil",
       "label": "Truck Ramp Kicker",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #3 \"TRUCK RAMP KICKER\": drive transistor Q3, cell \"23-800 / 090-5001-00B\". Retained table script: SolCallBack(3) = \"TruckExit\": bsT.ExitSol_On on sw23 (lines 194, 326-327). Runtime evidence: Single Coil Test step 3 fired public 3; gameplay fired it when a ball rested on Truck Ramp Kicker (23). Placement from the retained table's Kicker sw23. The factory drawing (PDF 9 (DR. 7)) draws part 3 0.117 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #3 \"TRUCK RAMP KICKER\": drive transistor Q3, cell \"23-800 / 090-5001-00B\". Retained table script: SolCallBack(3) = \"TruckExit\": bsT.ExitSol_On on sw23 (lines 194, 326-327). Runtime evidence: Single Coil Test step 3 fired public 3; gameplay fired it when a ball rested on Truck Ramp Kicker (23). The coil strikes the ball that rests on switch 23, so the place is that switch.",
         "part_number": "090-5001-00B"
       },
       "provenance": {
@@ -5740,7 +5766,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "vpx-table.nascar-zedonius-1-01",
+          "drawing-callouts.nascar.2026-12-16"
         ],
         "status": "validated"
       },
@@ -5751,9 +5778,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "vpx-script.nascar-zedonius-1-01",
+                "drawing-callouts.nascar.2026-12-16"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5761,7 +5789,7 @@
             "y": 0.022816
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -5794,7 +5822,7 @@
       "kind": "motor",
       "label": "Truck Motor Drive",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #4 \"TRUCK MOTOR DRIVE (20V)\": drive transistor Q4, cell \"Motor 20v / 041-5093-00\". Retained table script: SolCallBack(4) = \"RotorRotate\": rotates Primitive Rotor and updates switch 20 (lines 195, 262-314). Runtime evidence: Single Coil Test step 4 fired public 4; gameplay fired it on Right Bumper (50). Placement from the retained table's Primitive Rotor. The factory drawing (PDF 9 (DR. 7)) draws part 4 0.103 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #4 \"TRUCK MOTOR DRIVE (20V)\": drive transistor Q4, cell \"Motor 20v / 041-5093-00\". Retained table script: SolCallBack(4) = \"RotorRotate\": rotates Primitive Rotor and updates switch 20 (lines 195, 262-314). Runtime evidence: Single Coil Test step 4 fired public 4; gameplay fired it on Right Bumper (50). The place is the wheel that the motor turns. Placement: the retained table's Rotor; the switch location drawing (PDF 85) puts the part 0.005 away.",
         "part_number": "041-5093-00"
       },
       "provenance": {
@@ -5804,7 +5832,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "vpx-table.nascar-zedonius-1-01",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -5814,10 +5843,12 @@
             "id": "device.q4-truck-motor-drive.effect",
             "provenance": {
               "source_refs": [
+                "manual.stern.nascar.2005",
                 "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "vpx-script.nascar-zedonius-1-01",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5825,7 +5856,7 @@
             "y": 0.083486
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -5858,7 +5889,7 @@
       "kind": "coil",
       "label": "Garage Release",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #5 \"GARAGE RELEASE\": drive transistor Q5, cell \"23-800 / 090-5001-00T\". Stern Service Bulletin #160 (Nov. 8, 2005) documents that CPU V3.40+ reduced Coil #5 pulse strength compared with V3.30 and earlier to prevent bending the coil stop. Retained table script: SolCallBack(5) = \"SolGarageDown\": animates TestCar down and sets switch 39 = 1 (lines 196, 358). Runtime evidence: Single Coil Test step 5 fired public 5; gameplay fired it on Test Car hit (40) and when Car Mech Down (39) reclosed. Placement from the retained table's Primitive TestCar (projection: the Garage Release coil actuates the Car Target Up-Down Scoop; projected onto Primitive TestCar).",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #5 \"GARAGE RELEASE\": drive transistor Q5, cell \"23-800 / 090-5001-00T\". Stern Service Bulletin #160 (Nov. 8, 2005) documents that CPU V3.40+ reduced Coil #5 pulse strength compared with V3.30 and earlier to prevent bending the coil stop. Retained table script: SolCallBack(5) = \"SolGarageDown\": animates TestCar down and sets switch 39 = 1 (lines 196, 358). Runtime evidence: Single Coil Test step 5 fired public 5; gameplay fired it on Test Car hit (40) and when Car Mech Down (39) reclosed. The place is the test car that the coil moves. Placement: the retained table's TestCar; the scan of a bare board puts the part 0.012 away.",
         "part_number": "090-5001-00T"
       },
       "provenance": {
@@ -5869,7 +5900,9 @@
           "service-bulletins.stern.nascar.158-161",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "vpx-table.nascar-zedonius-1-01",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -5879,10 +5912,12 @@
             "id": "device.q5-garage-release.effect",
             "provenance": {
               "source_refs": [
+                "scan.nascar.bare-playfield",
                 "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "vpx-script.nascar-zedonius-1-01",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5890,7 +5925,7 @@
             "y": 0.233143
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -5988,7 +6023,7 @@
       "kind": "coil",
       "label": "Track Exit Popper",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #7 \"TRACK EXIT POPPER\": drive transistor Q7, cell \"23-800 / 090-5001-00T\". Retained table script: SolCallBack(7) = \"SolTrackExit\": bsTE.ExitSol_On and bsTrough.AddBall 0 (lines 198, 401-403). Runtime evidence: Single Coil Test step 7 fired public 7; gameplay fired it when a ball drained onto Track Exit Popper (30). Placement from the retained table's Kicker Drain (projection: cvpmBallStack bsTE (InitSw 0, 30) collects balls from Drain and Drain1-Drain6; projected onto the center-drain kicker Drain at the lower trough popper).",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #7 \"TRACK EXIT POPPER\": drive transistor Q7, cell \"23-800 / 090-5001-00T\". Retained table script: SolCallBack(7) = \"SolTrackExit\": bsTE.ExitSol_On and bsTrough.AddBall 0 (lines 198, 401-403). Runtime evidence: Single Coil Test step 7 fired public 7; gameplay fired it when a ball drained onto Track Exit Popper (30). Placement: measured on the scan of a bare board; the bottom view (PDF 136) puts it 0.007 away.",
         "part_number": "090-5001-00T"
       },
       "provenance": {
@@ -5998,7 +6033,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -6008,18 +6044,19 @@
             "id": "device.q7-track-exit-popper.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.472335,
-            "y": 0.961484
+            "x": 0.528,
+            "y": 0.941
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -6312,7 +6349,7 @@
       "kind": "coil",
       "label": "3-Bank Drop Target Reset",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #12 \"3-BANK (DROP TARGET) RESET\": drive transistor Q12, cell \"25-1240 / 090-5034-00B\". Retained table script: SolCallBack(12) = \"SolResetDroptargets\": raises dtR drop targets sw17-sw19 (line 203). Runtime evidence: Single Coil Test step 12 fired public 12; gameplay fired it at boot, on Start, and when the 3-bank (17-19) completed. Placement from the retained table's Wall sw18 (projection: the 3-bank reset coil raises sw17, sw18 and sw19; projected onto the middle drop target sw18).",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #12 \"3-BANK (DROP TARGET) RESET\": drive transistor Q12, cell \"25-1240 / 090-5034-00B\". Retained table script: SolCallBack(12) = \"SolResetDroptargets\": raises dtR drop targets sw17-sw19 (line 203). Runtime evidence: Single Coil Test step 12 fired public 12; gameplay fired it at boot, on Start, and when the 3-bank (17-19) completed. The place is the middle one of the three targets the coil resets. Placement: the retained table's sw18; the scan of a bare board puts the part 0.010 away.",
         "part_number": "090-5034-00B"
       },
       "provenance": {
@@ -6322,7 +6359,9 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "vpx-table.nascar-zedonius-1-01",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -6332,10 +6371,12 @@
             "id": "device.q12-3-bank-drop-target-reset.effect",
             "provenance": {
               "source_refs": [
+                "scan.nascar.bare-playfield",
                 "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "vpx-script.nascar-zedonius-1-01",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6343,7 +6384,7 @@
             "y": 0.395302
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -6376,7 +6417,7 @@
       "kind": "coil",
       "label": "Right Ramp Diverter",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #13 \"RIGHT RAMP DIVERTER\": drive transistor Q13, cell \"32-1800 / 090-5031-00\". Note: assembly drawings on Pages 100-101 misprint Q21 on this diverter, whereas DR. 6, DR. 7, Page 106, Page 107 and Single Coil Test step 13 all confirm Q13. Retained table script: SolCallBack(13) = \"SolRightDivert\": rotates diverterRamp on the right ramp (line 204). Runtime evidence: Single Coil Test step 13 fired public 13; gameplay fired it while a ball sat on Truck Ramp Kicker (23). Placement from the retained table's Flipper diverterRamp. The factory drawing (PDF 9 (DR. 7)) draws part 13 0.075 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #13 \"RIGHT RAMP DIVERTER\": drive transistor Q13, cell \"32-1800 / 090-5031-00\". Note: assembly drawings on Pages 100-101 misprint Q21 on this diverter, whereas DR. 6, DR. 7, Page 106, Page 107 and Single Coil Test step 13 all confirm Q13. Retained table script: SolCallBack(13) = \"SolRightDivert\": rotates diverterRamp on the right ramp (line 204). Runtime evidence: Single Coil Test step 13 fired public 13; gameplay fired it while a ball sat on Truck Ramp Kicker (23). The place is the middle of the flap on the ramp. Placement: measured on the coil location drawing (PDF 9); it rests on one drawing alone.",
         "part_number": "090-5031-00"
       },
       "provenance": {
@@ -6386,7 +6427,7 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -6396,18 +6437,18 @@
             "id": "device.q13-right-ramp-diverter.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.977285,
-            "y": 0.283104
+            "x": 0.936,
+            "y": 0.301
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -6440,7 +6481,7 @@
       "kind": "coil",
       "label": "Garage Raise",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #14 \"GARAGE RAISE\": drive transistor Q14, cell \"22-1080 / 090-5032-00T\". Retained table script: SolCallBack(14) = \"SolGarageUp\": animates TestCar up and clears switch 39 = 0 (lines 205, 370). Runtime evidence: Single Coil Test step 14 fired public 14; gameplay fired it on Test Car hit (40) and when Car Mech Down (39) reclosed. Placement from the retained table's Primitive TestCar (projection: the Garage Raise coil actuates the Car Target Up-Down Scoop; projected onto Primitive TestCar).",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #14 \"GARAGE RAISE\": drive transistor Q14, cell \"22-1080 / 090-5032-00T\". Retained table script: SolCallBack(14) = \"SolGarageUp\": animates TestCar up and clears switch 39 = 0 (lines 205, 370). Runtime evidence: Single Coil Test step 14 fired public 14; gameplay fired it on Test Car hit (40) and when Car Mech Down (39) reclosed. The place is the test car that the coil moves. Placement: the retained table's TestCar; the scan of a bare board puts the part 0.012 away.",
         "part_number": "090-5032-00T"
       },
       "provenance": {
@@ -6450,7 +6491,9 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "vpx-table.nascar-zedonius-1-01",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -6460,10 +6503,12 @@
             "id": "device.q14-garage-raise.effect",
             "provenance": {
               "source_refs": [
+                "scan.nascar.bare-playfield",
                 "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "vpx-script.nascar-zedonius-1-01",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6471,7 +6516,7 @@
             "y": 0.233143
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -6578,7 +6623,7 @@
       "kind": "coil",
       "label": "Left Slingshot",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #17 \"LEFT SLINGSHOT\": drive transistor Q17, cell \"23-800 / 090-5001-00T\". Retained table script: LeftSlingShot wall fires itself in VPX; no SolCallback. Runtime evidence: Single Coil Test step 17 fired public 17; gameplay fired it on Left Slingshot (59). Placement from the retained table's Wall LeftSlingShot.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #17 \"LEFT SLINGSHOT\": drive transistor Q17, cell \"23-800 / 090-5001-00T\". Retained table script: LeftSlingShot wall fires itself in VPX; no SolCallback. Runtime evidence: Single Coil Test step 17 fired public 17; gameplay fired it on Left Slingshot (59). The place is the rubber that the kicker arm strikes. Placement: the retained table's LeftSlingShot; the scan of a bare board puts the part 0.012 away; the bottom view (PDF 136) puts the part 0.005 away.",
         "part_number": "090-5001-00T"
       },
       "provenance": {
@@ -6588,7 +6633,9 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "vpx-table.nascar-zedonius-1-01",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -6598,9 +6645,11 @@
             "id": "device.q17-left-slingshot.effect",
             "provenance": {
               "source_refs": [
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
                 "vpx-table.nascar-zedonius-1-01",
                 "vpx-script.nascar-zedonius-1-01",
-                "drawing-callouts.nascar.2026-12-16"
+                "register.nascar.2026-12-24"
               ],
               "status": "validated"
             },
@@ -6643,7 +6692,7 @@
       "kind": "coil",
       "label": "Right Slingshot",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #18 \"RIGHT SLINGSHOT\": drive transistor Q18, cell \"23-800 / 090-5001-00T\". Retained table script: RightSlingShot wall fires itself in VPX; no SolCallback. Runtime evidence: Single Coil Test step 18 fired public 18; gameplay fired it on Right Slingshot (62). Placement from the retained table's Wall RightSlingShot.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #18 \"RIGHT SLINGSHOT\": drive transistor Q18, cell \"23-800 / 090-5001-00T\". Retained table script: RightSlingShot wall fires itself in VPX; no SolCallback. Runtime evidence: Single Coil Test step 18 fired public 18; gameplay fired it on Right Slingshot (62). The place is the rubber that the kicker arm strikes. Placement: the retained table's RightSlingShot; the scan of a bare board puts the part 0.019 away; the bottom view (PDF 136) puts the part 0.017 away.",
         "part_number": "090-5001-00T"
       },
       "provenance": {
@@ -6653,7 +6702,9 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "vpx-table.nascar-zedonius-1-01",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -6663,9 +6714,11 @@
             "id": "device.q18-right-slingshot.effect",
             "provenance": {
               "source_refs": [
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
                 "vpx-table.nascar-zedonius-1-01",
                 "vpx-script.nascar-zedonius-1-01",
-                "drawing-callouts.nascar.2026-12-16"
+                "register.nascar.2026-12-24"
               ],
               "status": "validated"
             },
@@ -6774,7 +6827,7 @@
       "kind": "magnet",
       "label": "Upper Accelerator Magnet",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #20 \"UPR ACCELERATOR MAG (AUX)\": drive transistor Q20, cell \"22-700 / 090-5071-00\". Retained table script: SolCallback(20) = \"TMag\": fires Upper Accelerator Magnet TopMagnet (line 209). Runtime evidence: Single Coil Test step 20 fired public 20; gameplay fired it when Upper Accelerator Top Opto H1 (47) closed after H0 (48). Placement from the retained table's Trigger TopMagnet. The factory drawing (PDF 9 (DR. 7)) draws part 20 0.110 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #20 \"UPR ACCELERATOR MAG (AUX)\": drive transistor Q20, cell \"22-700 / 090-5071-00\". Retained table script: SolCallback(20) = \"TMag\": fires Upper Accelerator Magnet TopMagnet (line 209). Runtime evidence: Single Coil Test step 20 fired public 20; gameplay fired it when Upper Accelerator Top Opto H1 (47) closed after H0 (48). The place is the coil under the race track. Placement: measured on the scan of a bare board; the bottom view (PDF 136) puts it 0.001 away.",
         "part_number": "090-5071-00"
       },
       "provenance": {
@@ -6784,7 +6837,8 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -6794,18 +6848,19 @@
             "id": "device.q20-upper-accelerator-magnet.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.931985,
-            "y": 0.278326
+            "x": 0.896,
+            "y": 0.172
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 via Playfield Triple Aux Driver board 520-5235-03",
@@ -6838,7 +6893,7 @@
       "kind": "coil",
       "label": "Right Track Exit Diverter",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #21 \"RIGHT TRACK EXIT DIVERTER\": drive transistor Q21, cell \"26-1200 / 090-5044-00T\". Note: the inset on Page 93 misprints Q22 on the coil body, whereas the playfield callout on Page 93, DR. 6, DR. 7 and Single Coil Test step 21 confirm Q21. Retained table script: SolCallBack(21) = \"vpmSolDiverter RDiverter,True,\" (line 210). Runtime evidence: Single Coil Test step 21 fired public 21. Placement from the retained table's Flipper RDiverter. The factory drawing (PDF 9 (DR. 7)) draws part 21 0.089 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #21 \"RIGHT TRACK EXIT DIVERTER\": drive transistor Q21, cell \"26-1200 / 090-5044-00T\". Note: the inset on Page 93 misprints Q22 on the coil body, whereas the playfield callout on Page 93, DR. 6, DR. 7 and Single Coil Test step 21 confirm Q21. Retained table script: SolCallBack(21) = \"vpmSolDiverter RDiverter,True,\" (line 210). Runtime evidence: Single Coil Test step 21 fired public 21. The place is the diverter's shaft. Placement: the retained table's RDiverter; the scan of a bare board puts the part 0.003 away; the wiring drawing (PDF 136) puts the part 0.004 away.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
@@ -6848,7 +6903,9 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "vpx-table.nascar-zedonius-1-01",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -6858,10 +6915,13 @@
             "id": "device.q21-right-track-exit-diverter.effect",
             "provenance": {
               "source_refs": [
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
                 "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "vpx-script.nascar-zedonius-1-01",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6869,7 +6929,7 @@
             "y": 0.458378
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -6902,7 +6962,7 @@
       "kind": "coil",
       "label": "Left Track Exit Diverter",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #22 \"LEFT TRACK EXIT DIVERTER\": drive transistor Q22, cell \"26-1200 / 090-5044-00T\". Retained table script: SolCallBack(22) = \"vpmSolDiverter LDiverter,True,\" (line 211). Runtime evidence: Single Coil Test step 22 fired public 22. Placement from the retained table's Flipper LDiverter. The factory drawing (PDF 9 (DR. 7)) draws part 22 0.082 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #22 \"LEFT TRACK EXIT DIVERTER\": drive transistor Q22, cell \"26-1200 / 090-5044-00T\". Retained table script: SolCallBack(22) = \"vpmSolDiverter LDiverter,True,\" (line 211). Runtime evidence: Single Coil Test step 22 fired public 22. The place is the diverter's shaft. Placement: the retained table's LDiverter; the scan of a bare board puts the part 0.004 away; the wiring drawing (PDF 136) puts the part 0.001 away.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
@@ -6912,7 +6972,9 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "vpx-table.nascar-zedonius-1-01",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -6922,10 +6984,13 @@
             "id": "device.q22-left-track-exit-diverter.effect",
             "provenance": {
               "source_refs": [
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
                 "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "vpx-script.nascar-zedonius-1-01",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6933,7 +6998,7 @@
             "y": 0.256851
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -7088,7 +7153,7 @@
       "kind": "magnet",
       "label": "Lower Accelerator Magnet Right",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #25 \"LWR ACCLRTR MAG LT (AUX)\": drive transistor Q25, cell \"22-700 / 090-5071-00\". OPEN CONFLICT (conflict.lower-accelerator-magnets-25-26-swap): the ROM contradicts itself and the factory manual across every tested release from launch V3.01 (nas301) through V4.00 (nas400) and final V4.50 (nascar). I/O board 520-5137-01 Sheet 1 (U4 1Q->Q25->J6-P1, 2Q->Q26->J6-P2) and PinMAME se.c (se_solenoid_w offset=3, solmaskno[3]=24 mapping bits 0..7 sequentially to public 25..32 with no per-game remapping) are strictly sequential, and DR. 6, DR. 7, Pages 95/106/107/152/153 and both VPX scripts assign Q25/ORG-BRN to Left and Q26/ORG-RED to Right. Yet nas301, nas400 and nascar 4.50 all display '#25 LOWER ACCEL MAGNET LEFT / VIO-RED ORG-BRN' on step 25 while firing public 26, display '#26 LOWER ACCEL MAGNET RIGHT / VIO-RED ORG-RED' on step 26 while firing public 25, and in gameplay fire public 26 after sw35 (L1) and public 25 after sw34 (L2). Note that the manual itself disagrees on magnet plug keying: Page 95 specifies a 2-pin Left assembly (500-6915-00) and a 3-pin Right assembly (500-6915-01), whereas Page 153 lists Magnet Assembly (Qty. 3) (500-6915-00) with all three connectors drawn 2-pin, so plug-swap exclusion is conditional on whether production machines actually use the distinct 2-pin/3-pin plugs from Page 95. This definition binds public 25 to Lower Accelerator Magnet Right to match the ROM's runtime firing order; note that its wiring field records the board-side transistor/lead (Q25 / J6-P1 -> Triple Aux J2-P5 (ORG-BRN)), which both DR. 6 and the ROM's own DMD screen associate with the Left magnet. Both outputs stay conflicted and their placements stay observed. Retained table script: SolCallback(25) = \"LMag\" (LeftMagnet, line 214) — follows the manual's Q25=Left pairing, opposite to the 4.50 ROM which fires public 25 after sw34 for Right. Runtime evidence: Single Coil Test step 26 (DMD '#26 LOWER ACCEL MAGNET RIGHT / VIO-RED ORG-RED') fired public 25, and gameplay fired public 25 15 ms after sw34 (L2). Placement from the retained table's Trigger BottomMagnet.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #25 \"LWR ACCLRTR MAG LT (AUX)\": drive transistor Q25, cell \"22-700 / 090-5071-00\". This coil is the right lower magnet, although the manual calls Q25 the left one. DR. 6, DR. 7 and Pages 95, 106, 107, 152 and 153, the ROM's own test caption and both retained scripts name the wire ORG-BRN with the left magnet. The ROMs 3.01, 4.00 and 4.50 fire public 26 when the ball passes opto 35 before the left magnet and public 25 when it passes opto 34 before the right one, and they do the same in the coil test. The production harness agrees with the ROM: the owner of a Grand Prix, which has the same race track and board, found ORG-RED on the left magnet and ORG-BRN on the right one and asked about it because the manual says otherwise (excerpt lower-magnet-harness). On photographs of a NASCAR's underside the plug at the left end carries an orange wire that looks red and the plug at the other end one that looks brown; the stripes themselves are not sharp enough to read. PinMAME's se.c passes the board's outputs on in order, so nothing is exchanged there. Page 95 gives the two magnets plugs of 2 and 3 pins, Page 153 draws both with 2; the photographs show plugs with an empty position. Board lead: Q25 / J6-P1 -> Triple Aux J2-P5 (ORG-BRN). Retained table script: SolCallback(25) = \"LMag\" (LeftMagnet, line 214) — follows the manual's Q25=Left pairing, opposite to the 4.50 ROM which fires public 25 after sw34 for Right. Runtime evidence: Single Coil Test step 26 (DMD '#26 LOWER ACCEL MAGNET RIGHT / VIO-RED ORG-RED') fired public 25, and gameplay fired public 25 15 ms after sw34 (L2). The place is the coil under the race track. Placement: measured on the scan of a bare board; the bottom view (PDF 136) puts it 0.003 away; the switch location drawing (PDF 85) puts it 0.002 away.",
         "part_number": "090-5071-00"
       },
       "provenance": {
@@ -7099,11 +7164,13 @@
           "runtime.nascar.nas301-lower-magnets",
           "runtime.nascar.nas400-lower-magnets",
           "vpx-table.nascar-jpsalas-1-2-0",
+          "forum.pinside.nascar-lower-magnet-wires",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "register.nascar.2026-12-24"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "spatial": {
         "placements": [
@@ -7111,18 +7178,19 @@
             "id": "device.q25-lower-accelerator-magnet-right.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.122374,
-            "y": 0.80711
+            "x": 0.264,
+            "y": 0.862
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 via Playfield Triple Aux Driver board 520-5235-03",
@@ -7155,7 +7223,7 @@
       "kind": "magnet",
       "label": "Lower Accelerator Magnet Left",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #26 \"LWR ACCLRTR MAG RT (AUX)\": drive transistor Q26, cell \"22-700 / 090-5071-00\". OPEN CONFLICT (conflict.lower-accelerator-magnets-25-26-swap): the ROM contradicts itself and the factory manual across every tested release from launch V3.01 (nas301) through V4.00 (nas400) and final V4.50 (nascar). I/O board 520-5137-01 Sheet 1 (U4 1Q->Q25->J6-P1, 2Q->Q26->J6-P2) and PinMAME se.c (se_solenoid_w offset=3, solmaskno[3]=24 mapping bits 0..7 sequentially to public 25..32 with no per-game remapping) are strictly sequential, and DR. 6, DR. 7, Pages 95/106/107/152/153 and both VPX scripts assign Q25/ORG-BRN to Left and Q26/ORG-RED to Right. Yet nas301, nas400 and nascar 4.50 all display '#25 LOWER ACCEL MAGNET LEFT / VIO-RED ORG-BRN' on step 25 while firing public 26, display '#26 LOWER ACCEL MAGNET RIGHT / VIO-RED ORG-RED' on step 26 while firing public 25, and in gameplay fire public 26 after sw35 (L1) and public 25 after sw34 (L2). Note that the manual itself disagrees on magnet plug keying: Page 95 specifies a 2-pin Left assembly (500-6915-00) and a 3-pin Right assembly (500-6915-01), whereas Page 153 lists Magnet Assembly (Qty. 3) (500-6915-00) with all three connectors drawn 2-pin, so plug-swap exclusion is conditional on whether production machines actually use the distinct 2-pin/3-pin plugs from Page 95. This definition binds public 26 to Lower Accelerator Magnet Left to match the ROM's runtime firing order; note that its wiring field records the board-side transistor/lead (Q26 / J6-P2 -> Triple Aux J2-P6 (ORG-RED)), which both DR. 6 and the ROM's own DMD screen associate with the Right magnet. Both outputs stay conflicted and their placements stay observed. Retained table script: SolCallback(26) = \"BMag\" (BottomMagnet, line 215) — follows the manual's Q26=Right pairing, opposite to the 4.50 ROM which fires public 26 after sw35 for Left. Runtime evidence: Single Coil Test step 25 (DMD '#25 LOWER ACCEL MAGNET LEFT / VIO-RED ORG-BRN') fired public 26, and gameplay fired public 26 15 ms after sw35 (L1). Placement from the retained table's Trigger LeftMagnet.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #26 \"LWR ACCLRTR MAG RT (AUX)\": drive transistor Q26, cell \"22-700 / 090-5071-00\". This coil is the left lower magnet, although the manual calls Q26 the right one. DR. 6, DR. 7 and Pages 95, 106, 107, 152 and 153, the ROM's own test caption and both retained scripts name the wire ORG-RED with the right magnet. The ROMs 3.01, 4.00 and 4.50 fire public 26 when the ball passes opto 35 before the left magnet and public 25 when it passes opto 34 before the right one, and they do the same in the coil test. The production harness agrees with the ROM: the owner of a Grand Prix, which has the same race track and board, found ORG-RED on the left magnet and ORG-BRN on the right one and asked about it because the manual says otherwise (excerpt lower-magnet-harness). On photographs of a NASCAR's underside the plug at the left end carries an orange wire that looks red and the plug at the other end one that looks brown; the stripes themselves are not sharp enough to read. PinMAME's se.c passes the board's outputs on in order, so nothing is exchanged there. Page 95 gives the two magnets plugs of 2 and 3 pins, Page 153 draws both with 2; the photographs show plugs with an empty position. Board lead: Q26 / J6-P2 -> Triple Aux J2-P6 (ORG-RED). Retained table script: SolCallback(26) = \"BMag\" (BottomMagnet, line 215) — follows the manual's Q26=Right pairing, opposite to the 4.50 ROM which fires public 26 after sw35 for Left. Runtime evidence: Single Coil Test step 25 (DMD '#25 LOWER ACCEL MAGNET LEFT / VIO-RED ORG-BRN') fired public 26, and gameplay fired public 26 15 ms after sw35 (L1). The place is the coil under the race track. Placement: measured on the scan of a bare board; the bottom view (PDF 136) puts it 0.004 away; the switch location drawing (PDF 85) puts it 0.002 away.",
         "part_number": "090-5071-00"
       },
       "provenance": {
@@ -7166,11 +7234,13 @@
           "runtime.nascar.nas301-lower-magnets",
           "runtime.nascar.nas400-lower-magnets",
           "vpx-table.nascar-jpsalas-1-2-0",
+          "forum.pinside.nascar-lower-magnet-wires",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "register.nascar.2026-12-24"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "spatial": {
         "placements": [
@@ -7178,18 +7248,19 @@
             "id": "device.q26-lower-accelerator-magnet-left.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.033088,
-            "y": 0.712844
+            "x": 0.164,
+            "y": 0.831
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 via Playfield Triple Aux Driver board 520-5235-03",
@@ -7352,7 +7423,7 @@
       "kind": "coil",
       "label": "Midway Sign (Hot Dog)",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #29 \"MIDWAY SIGN (HOT DOG)\": drive transistor Q29, cell \"32-1800 / 090-5031-00\". Retained table script: SolCallBack(29) = \"FlagRotate\": oscillates Primitive Flag (lines 218, 230-254). Runtime evidence: Single Coil Test step 29 fired public 29. Placement from the retained table's Primitive Flag (projection: under-playfield mini-coil Q29 (500-6845-00) projected onto the transformed world-space mesh bounds center of oscillating Primitive Flag (vpxtool export obj --units vpu)).",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #29 \"MIDWAY SIGN (HOT DOG)\": drive transistor Q29, cell \"32-1800 / 090-5031-00\". Retained table script: SolCallBack(29) = \"FlagRotate\": oscillates Primitive Flag (lines 218, 230-254). Runtime evidence: Single Coil Test step 29 fired public 29. The place is the sign that the coil swings. Placement: the retained table's Flag; the scan of a bare board puts the part 0.016 away; the bottom view (PDF 136) puts the part 0.016 away.",
         "part_number": "090-5031-00"
       },
       "provenance": {
@@ -7362,7 +7433,9 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "vpx-table.nascar-zedonius-1-01",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -7372,10 +7445,13 @@
             "id": "device.q29-midway-sign-hot-dog.effect",
             "provenance": {
               "source_refs": [
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
                 "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "vpx-script.nascar-zedonius-1-01",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -7383,7 +7459,7 @@
             "y": 0.408613
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -7417,7 +7493,7 @@
       "label": "Left Flashers (X3)",
       "physical": {
         "location": "left playfield x3 (yellow Mini-Mars dome above left slingshot, center-left playfield, upper-left above left spinner)",
-        "notes": "Coils Detailed Chart Table (DR. 6) row #30 \"FLASH: LEFT X3\": drive transistor Q30, cell \"#89 Bulb / 165-5000-89\". DR. 6, Page 106, DR. 7, Page 79 (9 large bayonet sockets total: 1+3+3+2) and Single Coil Test DMD ('#30 FLASH: LEFT X3') confirm 3 bulbs; Page 21/107 misprint (X2) with the third bulb greyed out. Retained table script: SolCallBack(30) = \"SetLamp 130,\": NFadeL 130, l60b (defect: collides with lamp 60) driving f30a and left flasher sprites beside dome FlasherT1 (lines 219, 1005). Runtime evidence: Single Coil Test step 30 fired public 30; gameplay flashed it on coins, Start, drop targets, Test Car, Midway Eject and Pit Lock. Placement from the retained table's Primitive FlasherT1 (modelled Mini-Mars dome primitive (FlasherT1); the script's NFadeL 130/131 calls collide with l60b/l60a and also drive flasher sprites). Only the modelled Mini-Mars dome above the slingshot is placed here; table light f30a has is_bulb_light=false and show_bulb_mesh=false (lacking physical socket geometry) and the third bulb lies outside DR. 7's 5-control bumper/flipper convex hull, so bulbs 2 and 3 remain unlocated while physical.quantity remains 3.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #30 \"FLASH: LEFT X3\": drive transistor Q30, cell \"#89 Bulb / 165-5000-89\". DR. 6, Page 106, DR. 7, Page 79 (9 large bayonet sockets total: 1+3+3+2) and Single Coil Test DMD ('#30 FLASH: LEFT X3') confirm 3 bulbs; Page 21/107 misprint (X2) with the third bulb greyed out. Retained table script: SolCallBack(30) = \"SetLamp 130,\": NFadeL 130, l60b (defect: collides with lamp 60) driving f30a and left flasher sprites beside dome FlasherT1 (lines 219, 1005). Runtime evidence: Single Coil Test step 30 fired public 30; gameplay flashed it on coins, Start, drop targets, Test Car, Midway Eject and Pit Lock. The retained table models only the dome; the two inserts were found on the board and on the wiring drawing. The dome above the slingshot first, then the insert at the left spinner and the left one of the two yellow inserts in the middle. Placement 1: the retained table's FlasherT1; the scan of a bare board puts the part 0.013 away; the wiring drawing (PDF 136) puts the part 0.010 away. Placement 2: measured on the scan of a bare board; the wiring drawing (PDF 136) puts it 0.004 away. Placement 3: measured on the scan of a bare board; the wiring drawing (PDF 136) puts it 0.002 away.",
         "part_number": "165-5000-89",
         "quantity": 3
       },
@@ -7428,7 +7504,9 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "vpx-table.nascar-zedonius-1-01",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -7438,9 +7516,11 @@
             "id": "device.q30-left-flashers-x3.emitter",
             "provenance": {
               "source_refs": [
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
                 "vpx-table.nascar-zedonius-1-01",
                 "vpx-script.nascar-zedonius-1-01",
-                "drawing-callouts.nascar.2026-12-16"
+                "register.nascar.2026-12-24"
               ],
               "status": "validated"
             },
@@ -7448,6 +7528,36 @@
             "space": "playfield",
             "x": 0.097616,
             "y": 0.598624
+          },
+          {
+            "id": "device.q30-left-flashers-x3.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.173,
+            "y": 0.297
+          },
+          {
+            "id": "device.q30-left-flashers-x3.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.469,
+            "y": 0.627
           }
         ],
         "status": "validated"
@@ -7484,7 +7594,7 @@
       "label": "Right Flashers (X3)",
       "physical": {
         "location": "right playfield x3 (yellow Mini-Mars dome above right slingshot, center-right playfield, upper-right beside Test Car)",
-        "notes": "Coils Detailed Chart Table (DR. 6) row #31 \"FLASH: RIGHT X3\": drive transistor Q31, cell \"#89 Bulb / 165-5000-89\". DR. 6, Page 106, DR. 7, Page 79 (9 large bayonet sockets total: 1+3+3+2) and Single Coil Test DMD ('#31 FLASH: RIGHT X3') confirm 3 bulbs; Page 21/107 misprint (X2) with the third bulb greyed out. Retained table script: SolCallBack(31) = \"SetLamp 131,\": NFadeL 131, l60a (defect: collides with lamp 60) driving f31a and right flasher sprites beside dome FlasherT2 (lines 220, 1006). Runtime evidence: Single Coil Test step 31 fired public 31; gameplay flashed it on coins, Start, launch, drop targets, Test Car and Truck Ramp Kicker. Placement from the retained table's Primitive FlasherT2 (modelled Mini-Mars dome primitive (FlasherT2); the script's NFadeL 130/131 calls collide with l60b/l60a and also drive flasher sprites). Only the modelled Mini-Mars dome above the slingshot is placed here; table light f31a has is_bulb_light=false and show_bulb_mesh=false (lacking physical socket geometry) and the third bulb lies outside DR. 7's 5-control bumper/flipper convex hull, so bulbs 2 and 3 remain unlocated while physical.quantity remains 3.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #31 \"FLASH: RIGHT X3\": drive transistor Q31, cell \"#89 Bulb / 165-5000-89\". DR. 6, Page 106, DR. 7, Page 79 (9 large bayonet sockets total: 1+3+3+2) and Single Coil Test DMD ('#31 FLASH: RIGHT X3') confirm 3 bulbs; Page 21/107 misprint (X2) with the third bulb greyed out. Retained table script: SolCallBack(31) = \"SetLamp 131,\": NFadeL 131, l60a (defect: collides with lamp 60) driving f31a and right flasher sprites beside dome FlasherT2 (lines 220, 1006). Runtime evidence: Single Coil Test step 31 fired public 31; gameplay flashed it on coins, Start, launch, drop targets, Test Car and Truck Ramp Kicker. The retained table models only the dome; the two inserts were found on the board and on the wiring drawing. The dome above the slingshot first, then the insert at the right spinner and the right one of the two yellow inserts in the middle. Placement 1: the retained table's FlasherT2; the scan of a bare board puts the part 0.008 away; the wiring drawing (PDF 136) puts the part 0.005 away. Placement 2: measured on the scan of a bare board; the wiring drawing (PDF 136) puts it 0.002 away. Placement 3: measured on the scan of a bare board; the wiring drawing (PDF 136) puts it 0.003 away.",
         "part_number": "165-5000-89",
         "quantity": 3
       },
@@ -7495,7 +7605,9 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "vpx-table.nascar-zedonius-1-01",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -7505,9 +7617,11 @@
             "id": "device.q31-right-flashers-x3.emitter",
             "provenance": {
               "source_refs": [
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
                 "vpx-table.nascar-zedonius-1-01",
                 "vpx-script.nascar-zedonius-1-01",
-                "drawing-callouts.nascar.2026-12-16"
+                "register.nascar.2026-12-24"
               ],
               "status": "validated"
             },
@@ -7515,6 +7629,36 @@
             "space": "playfield",
             "x": 0.878184,
             "y": 0.600255
+          },
+          {
+            "id": "device.q31-right-flashers-x3.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.695,
+            "y": 0.218
+          },
+          {
+            "id": "device.q31-right-flashers-x3.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.51,
+            "y": 0.627
           }
         ],
         "status": "validated"
@@ -7551,7 +7695,7 @@
       "label": "Test Car Flashers (X2)",
       "physical": {
         "location": "Test Car x2 (upper-left above left pop bumper and lower-center below Test Car scoop)",
-        "notes": "Coils Detailed Chart Table (DR. 6) row #32 \"FLASH: TEST CAR X2\": drive transistor Q32, cell \"#89 Bulb / 165-5000-89\". Retained table script: SolCallBack(32) = \"SetLamp 132,\": NFadeL 132, l40 (defect: collides with lamp 40) driving Test Car flasher sprites (lines 221, 1007). Runtime evidence: Single Coil Test step 32 fired public 32; gameplay flashed it on coins, Start, Test Car, Garage VUK and Truck Ramp Kicker. Zedonius 1.01 models Q32 only as visual Flasher sprites and collides NFadeL 132 with lamp l40; on DR. 7 the upper Test Car flasher callout lies outside the 5-control bumper/flipper convex hull while the lower callout lies inside it, so both bulbs are withheld together and no playfield coordinates are assigned here (physical.quantity remains 2).",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #32 \"FLASH: TEST CAR X2\": drive transistor Q32, cell \"#89 Bulb / 165-5000-89\". Retained table script: SolCallBack(32) = \"SetLamp 132,\": NFadeL 132, l40 (defect: collides with lamp 40) driving Test Car flasher sprites (lines 221, 1007). Runtime evidence: Single Coil Test step 32 fired public 32; gameplay flashed it on coins, Start, Test Car, Garage VUK and Truck Ramp Kicker. The retained table draws both bulbs as flat sprites and lets their NFadeL 132 share lamp l40, so neither place comes from it. The socket behind the left bumper first, then the insert below the test car. Placement 1: measured on the scan of a bare board; the wiring drawing (PDF 136) puts it 0.002 away. Placement 2: measured on the scan of a bare board; the wiring drawing (PDF 136) puts it 0.020 away.",
         "part_number": "165-5000-89",
         "quantity": 2
       },
@@ -7561,7 +7705,44 @@
           "pinmame.core.46e1a01a0f73",
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
-          "runtime.nascar.service-tests-and-gameplay"
+          "runtime.nascar.service-tests-and-gameplay",
+          "scan.nascar.bare-playfield",
+          "register.nascar.2026-12-24"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.q32-test-car-flashers-x2.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.27,
+            "y": 0.123
+          },
+          {
+            "id": "device.q32-test-car-flashers-x2.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.564,
+            "y": 0.275
+          }
         ],
         "status": "validated"
       },
@@ -7597,7 +7778,7 @@
       "label": "UK Left Up/Down Post (Left Outlane Ball Deflector)",
       "physical": {
         "location": "UK Left Up/Down Post (Left Outlane Ball Deflector)",
-        "notes": "Coils Detailed Chart Table row \"AUX 1: LEFT UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board (520-5068-01) transistor Q1, cell \"26-1200 / 090-5044-00T\". segames.c registers SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35; nascar-single-coil-test step 33 confirmed the ROM fires public 33. Page 104 lists Ball Deflector Assemblies 500-5788-02 (Qty 2, AUX 1/3) and Up/Down Post Assembly 500-6293-00 (AUX 2). Standard machines omit all three, the US VPX tables model none, and DR. 7 omits AUX boxes (Page 104 contains only small uncalibrated thumbnails), so no playfield coordinates are assigned.",
+        "notes": "Coils Detailed Chart Table row \"AUX 1: LEFT UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board (520-5068-01) transistor Q1, cell \"26-1200 / 090-5044-00T\". segames.c registers SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35; nascar-single-coil-test step 33 confirmed the ROM fires public 33. Page 104 lists Ball Deflector Assemblies 500-5788-02 (Qty 2, AUX 1/3) and Up/Down Post Assembly 500-6293-00 (AUX 2). Standard machines omit all three, and neither the retained tables nor DR. 7 show them. The place is the slot in the board through which the post moves; the scanned board has it although it carries no UK part. Placement: measured on the scan of a bare board; the bottom view (PDF 136) puts it 0.005 away.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
@@ -7605,7 +7786,29 @@
           "manual.stern.nascar.2005",
           "pinmame.core.46e1a01a0f73",
           "controller-profile.pinmame-whitestar",
-          "runtime.nascar.service-tests-and-gameplay"
+          "runtime.nascar.service-tests-and-gameplay",
+          "scan.nascar.bare-playfield",
+          "register.nascar.2026-12-24"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.aux1-uk-left-up-down-post-left-outlane-ball-deflector.effect",
+            "provenance": {
+              "source_refs": [
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.1,
+            "y": 0.635
+          }
         ],
         "status": "validated"
       },
@@ -7641,7 +7844,7 @@
       "label": "UK Center Up/Down Post",
       "physical": {
         "location": "UK Center Up/Down Post",
-        "notes": "Coils Detailed Chart Table row \"AUX 2: CENTER UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board (520-5068-01) transistor Q2, cell \"23-1100 / 090-5030-00T\". segames.c registers SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35; nascar-single-coil-test step 34 confirmed the ROM fires public 34. Page 104 lists Ball Deflector Assemblies 500-5788-02 (Qty 2, AUX 1/3) and Up/Down Post Assembly 500-6293-00 (AUX 2). Standard machines omit all three, the US VPX tables model none, and DR. 7 omits AUX boxes (Page 104 contains only small uncalibrated thumbnails), so no playfield coordinates are assigned.",
+        "notes": "Coils Detailed Chart Table row \"AUX 2: CENTER UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board (520-5068-01) transistor Q2, cell \"23-1100 / 090-5030-00T\". segames.c registers SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35; nascar-single-coil-test step 34 confirmed the ROM fires public 34. Page 104 lists Ball Deflector Assemblies 500-5788-02 (Qty 2, AUX 1/3) and Up/Down Post Assembly 500-6293-00 (AUX 2). Standard machines omit all three, and neither the retained tables nor DR. 7 show them. It has no coordinate. The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list the post. The scanned board has the two slots of the UK outlane deflectors but no hole between the flippers, where the drain opening leaves no wood in front of the flipper tips, and the bottom view (PDF 136) draws none either. The small picture on PDF 131 shows the post in front of the drain opening, but puts the two outlane deflectors 0.04 to 0.07 from their slots, so its place cannot be used. A British dealer's stock picture of a Grand Prix shows no post there, but does not say whether that machine had the kit. Resolution path: a photograph of the drain area or of the underside of a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit.",
         "part_number": "090-5030-00T"
       },
       "provenance": {
@@ -7649,7 +7852,9 @@
           "manual.stern.nascar.2005",
           "pinmame.core.46e1a01a0f73",
           "controller-profile.pinmame-whitestar",
-          "runtime.nascar.service-tests-and-gameplay"
+          "runtime.nascar.service-tests-and-gameplay",
+          "scan.nascar.bare-playfield",
+          "photo.grand-prix.uk-dealer"
         ],
         "status": "validated"
       },
@@ -7685,7 +7890,7 @@
       "label": "UK Right Up/Down Post (Right Outlane Ball Deflector)",
       "physical": {
         "location": "UK Right Up/Down Post (Right Outlane Ball Deflector)",
-        "notes": "Coils Detailed Chart Table row \"AUX 3: RIGHT UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board (520-5068-01) transistor Q3, cell \"26-1200 / 090-5044-00T\". segames.c registers SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35; nascar-single-coil-test step 35 confirmed the ROM fires public 35. Page 104 lists Ball Deflector Assemblies 500-5788-02 (Qty 2, AUX 1/3) and Up/Down Post Assembly 500-6293-00 (AUX 2). Standard machines omit all three, the US VPX tables model none, and DR. 7 omits AUX boxes (Page 104 contains only small uncalibrated thumbnails), so no playfield coordinates are assigned.",
+        "notes": "Coils Detailed Chart Table row \"AUX 3: RIGHT UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board (520-5068-01) transistor Q3, cell \"26-1200 / 090-5044-00T\". segames.c registers SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35; nascar-single-coil-test step 35 confirmed the ROM fires public 35. Page 104 lists Ball Deflector Assemblies 500-5788-02 (Qty 2, AUX 1/3) and Up/Down Post Assembly 500-6293-00 (AUX 2). Standard machines omit all three, and neither the retained tables nor DR. 7 show them. The place is the slot in the board through which the post moves; the scanned board has it although it carries no UK part. Placement: measured on the scan of a bare board; the bottom view (PDF 136) puts it 0.004 away.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
@@ -7693,7 +7898,29 @@
           "manual.stern.nascar.2005",
           "pinmame.core.46e1a01a0f73",
           "controller-profile.pinmame-whitestar",
-          "runtime.nascar.service-tests-and-gameplay"
+          "runtime.nascar.service-tests-and-gameplay",
+          "scan.nascar.bare-playfield",
+          "register.nascar.2026-12-24"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.aux3-uk-right-up-down-post-right-outlane-ball-deflector.effect",
+            "provenance": {
+              "source_refs": [
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.89,
+            "y": 0.642
+          }
         ],
         "status": "validated"
       },
@@ -8089,7 +8316,7 @@
       "kind": "coil",
       "label": "Right Flipper",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #16 \"RIGHT FLIPPER (50v RED/YEL)\": drive transistor Q16, cell \"23-1100 / 090-5030-00T\". Physical Q16 is masked off public 16 by se.c's se_solenoid_w, OR-accumulated across each VBLANK (initial 40 ms pulse and 1 ms/12 ms hold pulses alike) into lower-right flipper drive bit 45, and synthesized by core.c as canonical callback 46. Bind this coil to public 46 (sLRFlipper); public 45 is its VBLANK-accumulated drive state, not a second coil. Page 112 describes the drive: 40 ms pulse on closure, then 1 ms every 12 ms while held. Runtime evidence: Single Coil Test step 16 fired public 45/46; gameplay fired 45/46 on Start and while holding Right Flipper Button (82). Placement from the retained table's Flipper RightFlipper. The factory drawing (PDF 9 (DR. 7)) draws part 16 0.136 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #16 \"RIGHT FLIPPER (50v RED/YEL)\": drive transistor Q16, cell \"23-1100 / 090-5030-00T\". Physical Q16 is masked off public 16 by se.c's se_solenoid_w, OR-accumulated across each VBLANK (initial 40 ms pulse and 1 ms/12 ms hold pulses alike) into lower-right flipper drive bit 45, and synthesized by core.c as canonical callback 46. Bind this coil to public 46 (sLRFlipper); public 45 is its VBLANK-accumulated drive state, not a second coil. Page 112 describes the drive: 40 ms pulse on closure, then 1 ms every 12 ms while held. Runtime evidence: Single Coil Test step 16 fired public 45/46; gameplay fired 45/46 on Start and while holding Right Flipper Button (82). The place is the flipper's shaft. Placement: the retained table's RightFlipper; the scan of a bare board puts the part 0.004 away; the wiring drawing (PDF 136) puts the part 0.005 away.",
         "part_number": "090-5030-00T"
       },
       "provenance": {
@@ -8099,7 +8326,9 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "vpx-table.nascar-zedonius-1-01",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -8109,10 +8338,13 @@
             "id": "device.q16-right-flipper.effect",
             "provenance": {
               "source_refs": [
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
                 "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "vpx-script.nascar-zedonius-1-01",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -8120,7 +8352,7 @@
             "y": 0.818349
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -8190,7 +8422,7 @@
       "kind": "coil",
       "label": "Left Flipper",
       "physical": {
-        "notes": "Coils Detailed Chart Table (DR. 6) row #15 \"LEFT FLIPPER (50v RED/YEL)\": drive transistor Q15, cell \"23-1100 / 090-5030-00T\". Physical Q15 is masked off public 15 by se.c's se_solenoid_w, OR-accumulated across each VBLANK (initial 40 ms pulse and 1 ms/12 ms hold pulses alike) into lower-left flipper drive bit 47, and synthesized by core.c as canonical callback 48. Bind this coil to public 48 (sLLFlipper); public 47 is its VBLANK-accumulated drive state, not a second coil. Page 112 describes the drive: 40 ms pulse on closure, then 1 ms every 12 ms while held. Runtime evidence: Single Coil Test step 15 fired public 47/48; gameplay fired 47/48 on Start and while holding Left Flipper Button (84). Placement from the retained table's Flipper LeftFlipper. The factory drawing (PDF 9 (DR. 7)) draws part 15 0.125 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #15 \"LEFT FLIPPER (50v RED/YEL)\": drive transistor Q15, cell \"23-1100 / 090-5030-00T\". Physical Q15 is masked off public 15 by se.c's se_solenoid_w, OR-accumulated across each VBLANK (initial 40 ms pulse and 1 ms/12 ms hold pulses alike) into lower-left flipper drive bit 47, and synthesized by core.c as canonical callback 48. Bind this coil to public 48 (sLLFlipper); public 47 is its VBLANK-accumulated drive state, not a second coil. Page 112 describes the drive: 40 ms pulse on closure, then 1 ms every 12 ms while held. Runtime evidence: Single Coil Test step 15 fired public 47/48; gameplay fired 47/48 on Start and while holding Left Flipper Button (84). The place is the flipper's shaft. Placement: the retained table's LeftFlipper; the scan of a bare board puts the part 0.004 away; the wiring drawing (PDF 136) puts the part 0.007 away.",
         "part_number": "090-5030-00T"
       },
       "provenance": {
@@ -8200,7 +8432,9 @@
           "controller-profile.pinmame-whitestar",
           "vpx-script.nascar-zedonius-1-01",
           "runtime.nascar.service-tests-and-gameplay",
-          "vpx-table.nascar-zedonius-1-01"
+          "scan.nascar.bare-playfield",
+          "vpx-table.nascar-zedonius-1-01",
+          "register.nascar.2026-12-24"
         ],
         "status": "validated"
       },
@@ -8210,10 +8444,13 @@
             "id": "device.q15-left-flipper.effect",
             "provenance": {
               "source_refs": [
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
                 "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "vpx-script.nascar-zedonius-1-01",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -8221,7 +8458,7 @@
             "y": 0.818349
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -13455,7 +13692,7 @@
       "label": "General Illumination Relay",
       "physical": {
         "location": "playfield, back panel and coin door",
-        "notes": "One G.I. relay on the I/O Power Driver board (U206 -> Q200) switches 5.7v AC to four fused 5A circuits (General Illumination Circuit Detailed Wiring Diagram, PDF 136 / Page 109): Circuit 1 (B, F24, BRN-WHT/WHT-BRN, Upper Playfield X9), Circuit 2 (Y, F25, YELLOW/WHT-YEL, Lower Playfield X6 including 2 #555), Circuit 3 (G, F26, GREEN/WHT-GRN, Left/Right/Upper Playfield X5 + US Coin Door X2, Euro X3), and Circuit 4 (V, F27, VIOLET/WHT-VIO, Upper Playfield X1 + Back Panel X10, 6 Clear + 4 Yellow #44). Standard US total is 33 bulbs (21 playfield + 10 back panel + 2 US coin door); the backbox uses a separate 24\" F20T9CW fluorescent tube. se.c publishes the relay at GI 0 (exercised in nascar-gameplay). Zedonius 1.01's aGILights contains 19 gi2-gi20 Lights with show_bulb_mesh=true (placed here as observed emitters) plus two bulb-less render lights gi1 and gi21 (show_bulb_mesh=false, withheld for lack of physical socket evidence so 2 of the 21 playfield sockets remain unlocated while physical.quantity stays 33) and Opto1 (a Pit Lock opto LED indicator, excluded); note Zedonius 1.01 drives aGILights from a GetBalls timer rather than GICallback, whereas ancestral JPSalas 1.2.0 properly binds GICallback. Note that Page 78's overall #44 parts summary (54 Clear + 7 Yellow #44 bulbs across 57 small bayonet sockets) exceeds the 16 controlled #44 plus 29-31 G.I. #44 bulbs reconciled from DR. 5 and Page 109, consistent with Page 109's footnote that G.I. bulb quantities may change during production. Placements stay observed because Page 109 is a mirrored bottom wiring sheet without calibrated controls.",
+        "notes": "One G.I. relay on the I/O Power Driver board (U206 -> Q200) switches 5.7v AC to four fused 5A circuits (General Illumination Circuit Detailed Wiring Diagram, PDF 136 / Page 109): Circuit 1 (B, F24, BRN-WHT/WHT-BRN, Upper Playfield X9), Circuit 2 (Y, F25, YELLOW/WHT-YEL, Lower Playfield X6 including 2 #555), Circuit 3 (G, F26, GREEN/WHT-GRN, Left/Right/Upper Playfield X5 + US Coin Door X2, Euro X3), and Circuit 4 (V, F27, VIOLET/WHT-VIO, Upper Playfield X1 + Back Panel X10, 6 Clear + 4 Yellow #44). Standard US total is 33 bulbs (21 playfield + 10 back panel + 2 US coin door); the backbox uses a separate 24\" F20T9CW fluorescent tube. se.c publishes the relay at GI 0 (exercised in nascar-gameplay). The 31 bulbs of the playfield and the back panel are placed: the bare board has a drilled hole for each of the 21 sockets that Page 109 draws, and photographs show the ten bulbs along the back panel. Of the table's 21 lights in aGILights, 18 stand near a socket, while gi8, gi1 and gi21 stand near none, so emitter 7, which stood for gi8, is retired. Emitters 20-22 are the sockets the table lacks, and 23-32 the back panel from left to right. The table drives the lights from a GetBalls timer rather than GICallback, which JPSalas 1.2.0 binds. Page 78's overall #44 parts summary (54 Clear + 7 Yellow #44 bulbs across 57 small bayonet sockets) exceeds the 16 controlled #44 plus 29-31 G.I. #44 bulbs reconciled from DR. 5 and Page 109, consistent with Page 109's footnote that G.I. bulb quantities may change during production.",
         "quantity": 33
       },
       "provenance": {
@@ -13466,7 +13703,10 @@
           "vpx-script.nascar-zedonius-1-01",
           "vpx-table.nascar-zedonius-1-01",
           "vpx-table.nascar-jpsalas-1-2-0",
-          "runtime.nascar.service-tests-and-gameplay"
+          "runtime.nascar.service-tests-and-gameplay",
+          "scan.nascar.bare-playfield",
+          "register.nascar.2026-12-24",
+          "photos.nascar.pinside"
         ],
         "status": "validated"
       },
@@ -13476,270 +13716,469 @@
             "id": "gi.relay.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.714785,
-            "y": 0.739508
+            "x": 0.713,
+            "y": 0.739
           },
           {
             "id": "gi.relay.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.237444,
-            "y": 0.788145
+            "x": 0.234,
+            "y": 0.785
           },
           {
             "id": "gi.relay.emitter.3",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.182472,
-            "y": 0.769109
+            "x": 0.182,
+            "y": 0.768
           },
           {
             "id": "gi.relay.emitter.4",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.721259,
-            "y": 0.794483
+            "x": 0.726,
+            "y": 0.793
           },
           {
             "id": "gi.relay.emitter.5",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.775531,
-            "y": 0.775293
+            "x": 0.773,
+            "y": 0.775
           },
           {
             "id": "gi.relay.emitter.6",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.084559,
-            "y": 0.605734
-          },
-          {
-            "id": "gi.relay.emitter.7",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.882405,
-            "y": 0.601679
+            "x": 0.084,
+            "y": 0.571
           },
           {
             "id": "gi.relay.emitter.8",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.8524,
-            "y": 0.570928
+            "x": 0.856,
+            "y": 0.574
           },
           {
             "id": "gi.relay.emitter.9",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.221371,
-            "y": 0.268631
+            "x": 0.216,
+            "y": 0.236
           },
           {
             "id": "gi.relay.emitter.10",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.338672,
-            "y": 0.186901
+            "x": 0.329,
+            "y": 0.177
           },
           {
             "id": "gi.relay.emitter.11",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.670905,
-            "y": 0.14234
+            "x": 0.668,
+            "y": 0.144
           },
           {
             "id": "gi.relay.emitter.12",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.142859,
-            "y": 0.472495
+            "x": 0.145,
+            "y": 0.472
           },
           {
             "id": "gi.relay.emitter.13",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.214732,
-            "y": 0.188622
+            "x": 0.214,
+            "y": 0.187
           },
           {
             "id": "gi.relay.emitter.14",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.898721,
-            "y": 0.350698
+            "x": 0.895,
+            "y": 0.344
           },
           {
             "id": "gi.relay.emitter.15",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.745492,
-            "y": 0.262458
+            "x": 0.746,
+            "y": 0.264
           },
           {
             "id": "gi.relay.emitter.16",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.177803,
-            "y": 0.095665
+            "x": 0.15,
+            "y": 0.112
           },
           {
             "id": "gi.relay.emitter.17",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.268655,
-            "y": 0.739871
+            "x": 0.268,
+            "y": 0.739
           },
           {
             "id": "gi.relay.emitter.18",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.769768,
-            "y": 0.183548
+            "x": 0.768,
+            "y": 0.183
           },
           {
             "id": "gi.relay.emitter.19",
             "provenance": {
               "source_refs": [
-                "vpx-table.nascar-zedonius-1-01",
-                "vpx-script.nascar-zedonius-1-01"
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.881709,
-            "y": 0.31516
+            "x": 0.885,
+            "y": 0.315
+          },
+          {
+            "id": "gi.relay.emitter.20",
+            "provenance": {
+              "source_refs": [
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.797,
+            "y": 0.085
+          },
+          {
+            "id": "gi.relay.emitter.21",
+            "provenance": {
+              "source_refs": [
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.392,
+            "y": 0.093
+          },
+          {
+            "id": "gi.relay.emitter.22",
+            "provenance": {
+              "source_refs": [
+                "scan.nascar.bare-playfield",
+                "manual.stern.nascar.2005",
+                "register.nascar.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.773,
+            "y": 0.166
+          },
+          {
+            "id": "gi.relay.emitter.23",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.nascar.2005",
+                "photos.nascar.pinside",
+                "register.nascar.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.093,
+            "y": 0.0
+          },
+          {
+            "id": "gi.relay.emitter.24",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.nascar.2005",
+                "photos.nascar.pinside",
+                "register.nascar.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.137,
+            "y": 0.0
+          },
+          {
+            "id": "gi.relay.emitter.25",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.nascar.2005",
+                "photos.nascar.pinside",
+                "register.nascar.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.431,
+            "y": 0.0
+          },
+          {
+            "id": "gi.relay.emitter.26",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.nascar.2005",
+                "photos.nascar.pinside",
+                "register.nascar.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.478,
+            "y": 0.0
+          },
+          {
+            "id": "gi.relay.emitter.27",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.nascar.2005",
+                "photos.nascar.pinside",
+                "register.nascar.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.53,
+            "y": 0.0
+          },
+          {
+            "id": "gi.relay.emitter.28",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.nascar.2005",
+                "photos.nascar.pinside",
+                "register.nascar.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.577,
+            "y": 0.0
+          },
+          {
+            "id": "gi.relay.emitter.29",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.nascar.2005",
+                "photos.nascar.pinside",
+                "register.nascar.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.636,
+            "y": 0.0
+          },
+          {
+            "id": "gi.relay.emitter.30",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.nascar.2005",
+                "photos.nascar.pinside",
+                "register.nascar.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.717,
+            "y": 0.0
+          },
+          {
+            "id": "gi.relay.emitter.31",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.nascar.2005",
+                "photos.nascar.pinside",
+                "register.nascar.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.794,
+            "y": 0.0
+          },
+          {
+            "id": "gi.relay.emitter.32",
+            "provenance": {
+              "source_refs": [
+                "manual.stern.nascar.2005",
+                "photos.nascar.pinside",
+                "register.nascar.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.867,
+            "y": 0.0
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01 G.I. relay",
@@ -13958,7 +14397,7 @@
       "kind": "vpx_table",
       "known_working": true,
       "license": "NOASSERTION",
-      "locator": "Retained Zedonius 1.01 / PMDsurround 1.02 VPX 10.4 recreation (derived from JPSalas VP10 1.0). Exact playfield bounds are left=0 top=0 right=952 bottom=2180; normalized coordinates are x/952 and y/2180. Chosen over ancestral JPSalas 1.2.0 for spatial geometry because it aligns CHAMP #1 lamps l31-l71 vertically matching DR. 5 and models Rotor, Flag, FlasherT1/T2/T4, Light l32 and 19 bulb-mesh playfield GI Lights (gi2-gi20; bulb-less render lights gi1 and gi21 are withheld). Placement seed: tools/seeds/stern/nascar-2005-spatial.json (transformed Primitive Flag world-space mesh bounds from retained vpxtool export obj --units vpu export, SHA-256 751b57e7b646add77d62fc182391eead4b55a622819f7c0542d418d38060ddbb).",
+      "locator": "Retained Zedonius 1.01 / PMDsurround 1.02 VPX 10.4 recreation (derived from JPSalas VP10 1.0). Exact playfield bounds are left=0 top=0 right=952 bottom=2180; normalized coordinates are x/952 and y/2180. Chosen over ancestral JPSalas 1.2.0 for spatial geometry because it aligns CHAMP #1 lamps l31-l71 vertically matching DR. 5 and models Rotor, Flag, FlasherT1/T2/T4, Light l32 and its G.I. as lights. Placement seed: tools/seeds/stern/nascar-2005-spatial.json (transformed Primitive Flag world-space mesh bounds from retained vpxtool export obj --units vpu export, SHA-256 751b57e7b646add77d62fc182391eead4b55a622819f7c0542d418d38060ddbb).",
       "original_filename": "Nascar (Stern 2005) 1.01_PMDsurround 1.02.vpx",
       "rights": "NOASSERTION",
       "sha256": "1bb18772126a5a64fc5e67eaca9d33a09c465485323271ecbde9ac802d8d41d3",
@@ -14103,9 +14542,74 @@
       "id": "drawing-callouts.nascar.2026-12-16",
       "kind": "human_review",
       "license": "NOASSERTION",
-      "locator": "2026-12-16 factory location-drawing callout check of PDF 6, 7 and 9 (DR. 4, DR. 5 and DR. 7): every control and callout read directly from 2x gridded renders of the committed excerpt crops and visually verified against overlay PNGs; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). Reads, overlays and the generator are retained under review-artifacts/nascar-2005/callout-check with a pinned manifest.",
-      "sha256": "23cc159174bddbf043a6d74492b1b61d3b1548e32270e479e738bdd89e70bb45",
+      "locator": "2026-12-16 factory location-drawing callout check of PDF 6, 7 and 9 (DR. 4, DR. 5 and DR. 7): every control and callout read directly from 2x gridded renders of the committed excerpt crops and visually verified against overlay PNGs; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). Devices placed by tools/nascar_register.py are not checked here. Reads, overlays and the generator are retained under review-artifacts/nascar-2005/callout-check with a pinned manifest.",
+      "sha256": "db90f68acf35d7443751254e37af7f611b5e9c0a24ca0092c32ecb30c7654d84",
       "uri": "internal:tools/seeds/stern/nascar-2005-callouts.json"
+    },
+    {
+      "attribution": "Unattributed community playfield scan",
+      "id": "scan.nascar.bare-playfield",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Flat scan of a bare production board from above, artwork off, every hole and cut-out open; from the contributor's resource library. The original has 12689 by 27915 pixels at 600 dpi (SHA-256 6e7f71c4c7b3e0740cac0c45b9ddfab6137e375fc28c4bdc6fdac482e42a6411); the retained copy is reduced four times.",
+      "original_filename": "NASCAR_600dpi.tif",
+      "rights": "NOASSERTION",
+      "sha256": "d11351dd06bc8cbd8475265a346f3e24e88f3528e5015e5ed973504b3752ae01",
+      "uri": "external:pinmame-review-artifacts/nascar-2005-positions-2026-12-24/board-scan-150dpi.jpg"
+    },
+    {
+      "acquired_at": "2026-12-24T00:00:00Z",
+      "attribution": "Pinside users",
+      "id": "photos.nascar.pinside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Four owner photographs from Pinside: a NASCAR from the front and, with the hauler off, from the left (c004, c006; post 1944111 of the owners' club), a Dale Jr. from the front (c506; post 7601180) and the garage of a Dale Jr. from above (m107; picture archive of the machine page, set 2187). Retained under external:pinmame-review-artifacts/nascar-2005-positions-2026-12-24: c004_pinside_forum_1944111_5b219fb59d2d.jpg SHA-256 8e9c8f7e6d78f984f8115dd9a8d76e4b2067a0649b0cce9573f779aadb39253e; c006_pinside_forum_1944111_80a51b88da7d.jpg SHA-256 8040eb3bc8e05269786a7d0facf537d8c36d5879a6d6f52bae74a73f662ded66; c506_pinside_forum_7601180_6e4c74f50ce2.jpg SHA-256 4c2ee2ac94c33d0d30b3ff0bfdc6b1c6ab1444f9e084ede9c22786c066103bd2; m107_pinside_archive_2187_b8443164abc1.jpg SHA-256 1f754c10024d720a8c3ea60dcb53a59e7270f5d8a2551a355ea3f3927f9a2c8b.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/nascargrand-prix-owner-and-fan-club"
+    },
+    {
+      "acquired_at": "2026-12-24T00:00:00Z",
+      "attribution": "Pinside users Triball and kaz1961",
+      "excerpts": [
+        {
+          "id": "excerpt.nascar.lower-magnet-harness",
+          "locator": "Posts #1971 and #1972 and what their photographs show",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.nascar.2005/lower-magnet-harness.md",
+          "reviewed": true,
+          "sha256": "7f95f32584bb42898f8e8778276dda10b7e5555659e3326a12b356a1d1c6dd44",
+          "transcribed_by": "curator, quoted from the posts and read from the photographs"
+        }
+      ],
+      "id": "forum.pinside.nascar-lower-magnet-wires",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Posts #1971 (user Triball, Grand Prix) and #1972 (user kaz1961, NASCAR) on the wires of the two lower accelerator magnets, with photographs of the plugs. Retained under external:pinmame-review-artifacts/nascar-2005-positions-2026-12-24: the text (this record's hash) and c666_pinside_forum_9082002_0d6d6c57b45d.jpg SHA-256 5a7970a465ec072c6d5a8dc1bd699a6e823ad6d7c8880addb4264fac4e2718b6; c668_pinside_forum_9085010_40112fe34aeb.jpg SHA-256 e339dcbf8db0cc959b4d853b4894fea6ecad8c0c9370f3d8c99118976ba0f5e4; c669_pinside_forum_9085010_10ee427f58c3.jpg SHA-256 cf38a805a13843ead9e4baaa3fe8fe258c67f35d7b7e31692aeba46776dc94a7.",
+      "original_filename": "pinside-lower-magnet-posts.txt",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "f7805344b9bdeab49ff989028b1a9c537322e2bf3f2140513e4b327d6a788f44",
+      "uri": "https://pinside.com/pinball/forum/topic/nascargrand-prix-owner-and-fan-club/page/40#post-9082002"
+    },
+    {
+      "acquired_at": "2026-12-24T00:00:00Z",
+      "attribution": "Home Leisure Direct",
+      "id": "photo.grand-prix.uk-dealer",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Home Leisure Direct (British dealer), stock picture of a Grand Prix's flipper area from the front. No post stands between the flippers. The page does not say whether that machine had the UK posts.",
+      "original_filename": "hld-28761-1-grand-prix-pinball-machine-flippers.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "2353d05b7bb7261540557592fa3ee628e5c2dc33d29e466f1bb682d62a3a4c69",
+      "uri": "external:pinmame-review-artifacts/nascar-2005-positions-2026-12-24/hld-28761-1-grand-prix-pinball-machine-flippers.jpg"
+    },
+    {
+      "attribution": "PinMAME game definitions contributors",
+      "id": "register.nascar.2026-12-24",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "2026-12-24 register of the playfield: the scan of a bare board, the circles of the wiring drawing on PDF 136 computed from its paths (tools/wiring_drawing.py), a render of the same page, the images of the location drawings on PDF 9 and 85, the trough's side view on PDF 102 and a photograph of the garage. tools/nascar_register.py fits every page and refuses a position whose reads differ by more than 0.025. tools/seeds/stern/nascar-2005-cameras.json (SHA-256 63c029d7e3f6574007004a0c5a76a5d9d659f8707f16ceb6955aad0a87cb3b43) holds the photographs that place the bulbs of the back panel. The pictures are retained under external:pinmame-review-artifacts/nascar-2005-positions-2026-12-24 with a pinned manifest.",
+      "sha256": "0921043085477695456c83f462a9c8cd34e917de8ea745a4736421951dca2f40",
+      "uri": "internal:tools/seeds/stern/nascar-2005-register.json"
     }
   ]
 }

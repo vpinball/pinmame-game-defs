@@ -1,9 +1,10 @@
 """Curate the physical Stern NASCAR (2005) machine definition.
 
 The builder is side-effect free and deterministic: it embeds every reviewed label, wiring detail and runtime-derived
-fact as a literal and reads two committed seeds, the placements (the retained table's object coordinates, rebuilt by
-tools/nascar_spatial_seed.py) and the factory drawing callout check, so regeneration reproduces the canonical
-artifact byte-for-byte without reading the external evidence roots. ``--check`` refuses drift, and ``--regenerate`` is
+fact as a literal and reads four committed seeds: the placements (the retained table's object coordinates, rebuilt by
+tools/nascar_spatial_seed.py), the factory drawing callout check, and the register of the bare board with the cameras of the
+back panel (tools/nascar_register.py). Regeneration therefore reproduces the canonical artifact byte-for-byte without
+reading the external evidence roots. ``--check`` refuses drift, and ``--regenerate`` is
 the only path that writes the definition, its knowledge note and its spatial report.
 """
 
@@ -26,6 +27,7 @@ if str(ROOT / "tools") not in sys.path:
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text  # noqa: E402
 import drawing_callouts  # noqa: E402
+import nascar_register  # noqa: E402
 
 
 MACHINE_ID = "stern.nascar.2005"
@@ -62,6 +64,26 @@ ROM_SOURCE = "rom.stern.nascar.4-50"
 ROM_NAS301_SOURCE = "rom.stern.nascar.3-01"
 ROM_NAS400_SOURCE = "rom.stern.nascar.4-00"
 CALLOUT_SOURCE = "drawing-callouts.nascar.2026-12-16"
+BOARD_SOURCE = nascar_register.BOARD_SOURCE
+PHOTO_SOURCE = nascar_register.PHOTO_SOURCE
+REGISTER_SOURCE = nascar_register.REGISTER_SOURCE
+HARNESS_SOURCE = "forum.pinside.nascar-lower-magnet-wires"
+UK_DEALER_SOURCE = nascar_register.DEALER_SOURCE
+POSITIONS_DIRECTORY = "nascar-2005-positions-2026-12-24"
+UK_DEALER_PICTURE = "hld-28761-1-grand-prix-pinball-machine-flippers.jpg"
+# Retained pictures and text that the source records cite; the directory's manifest covers them all.
+POSITION_FILES = {
+	"board-scan-150dpi.jpg": "d11351dd06bc8cbd8475265a346f3e24e88f3528e5015e5ed973504b3752ae01",
+	"c004_pinside_forum_1944111_5b219fb59d2d.jpg": "8e9c8f7e6d78f984f8115dd9a8d76e4b2067a0649b0cce9573f779aadb39253e",
+	"c006_pinside_forum_1944111_80a51b88da7d.jpg": "8040eb3bc8e05269786a7d0facf537d8c36d5879a6d6f52bae74a73f662ded66",
+	"c506_pinside_forum_7601180_6e4c74f50ce2.jpg": "4c2ee2ac94c33d0d30b3ff0bfdc6b1c6ab1444f9e084ede9c22786c066103bd2",
+	"c666_pinside_forum_9082002_0d6d6c57b45d.jpg": "5a7970a465ec072c6d5a8dc1bd699a6e823ad6d7c8880addb4264fac4e2718b6",
+	"c668_pinside_forum_9085010_40112fe34aeb.jpg": "e339dcbf8db0cc959b4d853b4894fea6ecad8c0c9370f3d8c99118976ba0f5e4",
+	"c669_pinside_forum_9085010_10ee427f58c3.jpg": "cf38a805a13843ead9e4baaa3fe8fe258c67f35d7b7e31692aeba46776dc94a7",
+	"hld-28761-1-grand-prix-pinball-machine-flippers.jpg": "2353d05b7bb7261540557592fa3ee628e5c2dc33d29e466f1bb682d62a3a4c69",
+	"m107_pinside_archive_2187_b8443164abc1.jpg": "1f754c10024d720a8c3ea60dcb53a59e7270f5d8a2551a355ea3f3927f9a2c8b",
+	"pinside-lower-magnet-posts.txt": "f7805344b9bdeab49ff989028b1a9c537322e2bf3f2140513e4b327d6a788f44",
+}
 
 RUNTIME_LIBRARY_SHA256 = "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
 ROM_ARCHIVE_SHA256 = "3b54fcbeacbb01cc2ea80ed1113da709dc56b761f808c27c0214f9c84c06614f"
@@ -365,7 +387,9 @@ def _callout_seed() -> dict[str, Any]:
 
 
 def located(category: str, address: int, identifier: str, role: str, *, force_index: bool = False) -> dict[str, Any] | None:
-	"""Observed spatial record for one device from the committed placement seed, or None."""
+	"""Observed spatial record for one device from the committed placement seed, or None; the register places its own devices."""
+	if (category, address) in nascar_register.PLAN or (category, address) == nascar_register.SHARED_KICKER:
+		return None
 	entries = _spatial_seed()[category].get(str(address))
 	if not entries:
 		return None
@@ -380,6 +404,8 @@ def located(category: str, address: int, identifier: str, role: str, *, force_in
 
 
 def _placement_note(category: str, address: int) -> str:
+	if (category, address) in nascar_register.PLAN or (category, address) == nascar_register.SHARED_KICKER:
+		return ""
 	entries = _spatial_seed()[category].get(str(address)) or []
 	parts = []
 	for entry in entries:
@@ -808,25 +834,20 @@ def _q_output(number: int) -> dict[str, Any]:
 			"call Technical Support.' Cabinet wiring (Page 114) routes Q24 (J7-P10 VIO-GRY, +5v DC J16-P7 RED) to Coin Meter."
 		)
 	if number in (25, 26):
+		wire = "ORG-BRN" if number == 25 else "ORG-RED"
 		board_lead = "Q25 / J6-P1 -> Triple Aux J2-P5 (ORG-BRN)" if number == 25 else "Q26 / J6-P2 -> Triple Aux J2-P6 (ORG-RED)"
 		manual_side = "Left" if number == 25 else "Right"
 		rom_side = "Right" if number == 25 else "Left"
 		notes += (
-			" OPEN CONFLICT (conflict.lower-accelerator-magnets-25-26-swap): the ROM contradicts itself and the factory manual across "
-			"every tested release from launch V3.01 (nas301) through V4.00 (nas400) and final V4.50 (nascar). I/O board 520-5137-01 Sheet 1 "
-			"(U4 1Q->Q25->J6-P1, 2Q->Q26->J6-P2) and PinMAME se.c (se_solenoid_w offset=3, solmaskno[3]=24 mapping bits 0..7 sequentially to "
-			"public 25..32 with no per-game remapping) are strictly sequential, and DR. 6, DR. 7, Pages 95/106/107/152/153 and both VPX scripts "
-			"assign Q25/ORG-BRN to Left and Q26/ORG-RED to Right. Yet nas301, nas400 and nascar 4.50 all display '#25 LOWER ACCEL MAGNET LEFT / "
-			"VIO-RED ORG-BRN' on step 25 while firing public 26, display '#26 LOWER ACCEL MAGNET RIGHT / VIO-RED ORG-RED' on step 26 while firing "
-			"public 25, and in gameplay fire public 26 after sw35 (L1) and public 25 after sw34 (L2). Note that the manual itself disagrees on "
-			"magnet plug keying: Page 95 specifies a 2-pin Left assembly (500-6915-00) and a 3-pin Right assembly (500-6915-01), whereas Page "
-			"153 lists Magnet Assembly (Qty. 3) (500-6915-00) with all three connectors drawn 2-pin, so plug-swap exclusion is conditional on "
-			"whether production machines actually use the distinct 2-pin/3-pin plugs from Page 95. This "
-			f"definition binds public {number} to Lower Accelerator Magnet {rom_side} to match the ROM's runtime firing order; note that its "
-			f"wiring field records the board-side transistor/lead ({board_lead}), which both DR. 6 and the ROM's own DMD screen associate with "
-			"the " + manual_side + " magnet. Both outputs stay conflicted and their placements stay observed."
+			f" This coil is the {rom_side.lower()} lower magnet, although the manual calls Q{number} the {manual_side.lower()} one. DR. 6, DR. 7 and Pages 95, 106, 107, 152 and "
+			f"153, the ROM's own test caption and both retained scripts name the wire {wire} with the {manual_side.lower()} magnet. The ROMs 3.01, 4.00 and 4.50 fire public 26 when the ball "
+			"passes opto 35 before the left magnet and public 25 when it passes opto 34 before the right one, and they do the same in the coil test. The production harness "
+			"agrees with the ROM: the owner of a Grand Prix, which has the same race track and board, found ORG-RED on the left magnet and ORG-BRN on the right one and "
+			"asked about it because the manual says otherwise (excerpt lower-magnet-harness). On photographs of a NASCAR's underside the plug at the left end carries an orange wire that looks red "
+			"and the plug at the other end one that looks brown; the stripes themselves are not sharp enough to read. PinMAME's se.c passes the board's outputs on in order, so nothing is exchanged there. Page 95 gives the two "
+			f"magnets plugs of 2 and 3 pins, Page 153 draws both with 2; the photographs show plugs with an empty position. Board lead: {board_lead}."
 		)
-		refs += (RUNTIME_NAS301_SOURCE, RUNTIME_NAS400_SOURCE, VPX_ANCESTRAL_SOURCE)
+		refs += (RUNTIME_NAS301_SOURCE, RUNTIME_NAS400_SOURCE, VPX_ANCESTRAL_SOURCE, HARNESS_SOURCE)
 	if number in SOLENOID_SCRIPT:
 		notes += f" Retained table script: {SOLENOID_SCRIPT[number]}."
 		refs += (VPX_SCRIPT_SOURCE,)
@@ -840,24 +861,8 @@ def _q_output(number: int) -> dict[str, Any]:
 		extra["roles"] = ["cabinet.coin-meter"]
 		extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 		physical["location"] = "cabinet (coin meter, when fitted)"
-	elif number in (30, 31):
-		table_spatial = located("solenoid", address, identifier, role)
-		assert table_spatial is not None
-		extra["spatial"] = table_spatial
-		notes += _placement_note("solenoid", address)
-		light_name = "f30a" if number == 30 else "f31a"
-		notes += (
-			f" Only the modelled Mini-Mars dome above the slingshot is placed here; table light {light_name} has is_bulb_light=false and "
-			"show_bulb_mesh=false (lacking physical socket geometry) and the third bulb lies outside DR. 7's 5-control bumper/flipper convex "
-			"hull, so bulbs 2 and 3 remain unlocated while physical.quantity remains 3."
-		)
-		refs += (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
-	elif number == 32:
-		notes += (
-			" Zedonius 1.01 models Q32 only as visual Flasher sprites and collides NFadeL 132 with lamp l40; on DR. 7 the upper Test Car "
-			"flasher callout lies outside the 5-control bumper/flipper convex hull while the lower callout lies inside it, so both bulbs are "
-			"withheld together and no playfield coordinates are assigned here (physical.quantity remains 2)."
-		)
+	elif number in nascar_register.FLASHERS:
+		notes += f" {nascar_register.FLASHERS[number]}"
 	else:
 		spatial = located("solenoid", address, identifier, role)
 		if spatial:
@@ -866,8 +871,7 @@ def _q_output(number: int) -> dict[str, Any]:
 			refs += (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
 
 	physical["notes"] = notes
-	status = "conflicted" if number in (25, 26) else "validated"
-	return _device(identifier, label, kind, SOLENOID_GROUP, address, availability, refs, status=status, physical=physical, **extra)
+	return _device(identifier, label, kind, SOLENOID_GROUP, address, availability, refs, physical=physical, **extra)
 
 
 AUX_OUTPUTS = {
@@ -901,8 +905,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			f'Coils Detailed Chart Table row "{printed}" under "Auxiliary (UK ONLY)": UK 3X Trans. Driver Board (520-5068-01) transistor Q{index}, '
 			f'cell "{part}". segames.c registers SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35; nascar-single-coil-test '
 			f"step {address} confirmed the ROM fires public {address}. Page 104 lists Ball Deflector Assemblies 500-5788-02 (Qty 2, AUX 1/3) and "
-			"Up/Down Post Assembly 500-6293-00 (AUX 2). Standard machines omit all three, the US VPX tables model none, and DR. 7 omits AUX boxes "
-			"(Page 104 contains only small uncalibrated thumbnails), so no playfield coordinates are assigned."
+			"Up/Down Post Assembly 500-6293-00 (AUX 2). Standard machines omit all three, and neither the retained tables nor DR. 7 show them."
 		)
 		items.append(_device(
 			identifier, label, "coil", SOLENOID_GROUP, address, "optional", (MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE, RUNTIME_SOURCE),
@@ -1112,32 +1115,24 @@ def lamp_outputs() -> list[dict[str, Any]]:
 
 
 def gi_outputs() -> list[dict[str, Any]]:
-	entries = _spatial_seed()["gi"]["0"]
-	placements = [{
-		"id": f"gi.relay.emitter.{index}", "role": "emitter", "space": "playfield", "x": entry["x"], "y": entry["y"],
-		"provenance": provenance("observed", VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE),
-	} for index, entry in enumerate(entries, start=1)]
 	notes = (
 		"One G.I. relay on the I/O Power Driver board (U206 -> Q200) switches 5.7v AC to four fused 5A circuits (General Illumination "
 		"Circuit Detailed Wiring Diagram, PDF 136 / Page 109): Circuit 1 (B, F24, BRN-WHT/WHT-BRN, Upper Playfield X9), Circuit 2 (Y, F25, "
 		"YELLOW/WHT-YEL, Lower Playfield X6 including 2 #555), Circuit 3 (G, F26, GREEN/WHT-GRN, Left/Right/Upper Playfield X5 + US Coin Door X2, "
 		"Euro X3), and Circuit 4 (V, F27, VIOLET/WHT-VIO, Upper Playfield X1 + Back Panel X10, 6 Clear + 4 Yellow #44). Standard US total is "
 		"33 bulbs (21 playfield + 10 back panel + 2 US coin door); the backbox uses a separate 24\" F20T9CW fluorescent tube. se.c publishes "
-		"the relay at GI 0 (exercised in nascar-gameplay). Zedonius 1.01's aGILights contains 19 gi2-gi20 Lights with show_bulb_mesh=true "
-		"(placed here as observed emitters) plus two bulb-less render lights gi1 and gi21 (show_bulb_mesh=false, withheld for lack of physical "
-		"socket evidence so 2 of the 21 playfield sockets remain unlocated while physical.quantity stays 33) and Opto1 (a Pit Lock opto LED "
-		"indicator, excluded); note Zedonius 1.01 drives aGILights from a GetBalls "
-		"timer rather than GICallback, whereas ancestral JPSalas 1.2.0 properly binds GICallback. Note that Page 78's overall #44 parts summary "
-		"(54 Clear + 7 Yellow #44 bulbs across 57 small bayonet sockets) exceeds the 16 controlled #44 plus 29-31 G.I. #44 bulbs reconciled from "
-		"DR. 5 and Page 109, consistent with Page 109's footnote that G.I. bulb quantities may change during production. Placements stay observed "
-		"because Page 109 is a mirrored bottom wiring sheet without calibrated controls."
+		"the relay at GI 0 (exercised in nascar-gameplay). The 31 bulbs of the playfield and the back panel are placed: the bare board has a drilled "
+		"hole for each of the 21 sockets that Page 109 draws, and photographs show the ten bulbs along the back panel. Of the table's 21 lights "
+		"in aGILights, 18 stand near a socket, while gi8, gi1 and gi21 stand near none, so emitter 7, which stood for gi8, is retired. Emitters 20-22 are the sockets the table lacks, and 23-32 the back "
+		"panel from left to right. The table drives the lights from a GetBalls timer rather than GICallback, which JPSalas 1.2.0 binds. Page 78's "
+		"overall #44 parts summary (54 Clear + 7 Yellow #44 bulbs across 57 small bayonet sockets) exceeds the 16 controlled #44 plus 29-31 G.I. #44 bulbs "
+		"reconciled from DR. 5 and Page 109, consistent with Page 109's footnote that G.I. bulb quantities may change during production."
 	)
 	return [_device(
 		"gi.relay", "General Illumination Relay", "gi", GI_GROUP, 0, "used", (MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE, VPX_SCRIPT_SOURCE, VPX_TABLE_SOURCE, VPX_ANCESTRAL_SOURCE, RUNTIME_SOURCE),
 		aliases=[{"namespace": "pinmame.gi", "value": "0"}],
 		physical={"location": "playfield, back panel and coin door", "quantity": 33, "notes": notes},
 		wiring={"board": "Whitestar I/O Power Driver board 520-5137-01 G.I. relay", "power_wire": "YEL / YEL-WHT 5.7v AC through F24-F27", "power_connection": "J14/J15", "nominal_voltage_v": 5.7, "voltage_type": "ac"},
-		spatial={"status": "observed", "placements": placements},
 	)]
 
 
@@ -1181,9 +1176,8 @@ def mechanisms() -> list[dict[str, Any]]:
 			"crosses bottom opto H0 (48) then top opto H1 (47), triggering Q20. Lower 2-coil accelerator (Page 95 lists left 2-pin 500-6915-00 and "
 			"right 3-pin 500-6915-01, while Page 153 lists Qty. 3 2-pin 500-6915-00): counterclockwise ball crosses L0 (37) -> L1 (35) -> left lower "
 			"magnet (ROM public 26) -> L2 (34) -> right lower magnet (ROM public 25), verified identically across nas301 (3.01), nas400 (4.00) and "
-			"nascar (4.50). Mechanism provenance stays conflicted while conflict.lower-accelerator-magnets-25-26-swap between the manual/scripts and "
-			"the ROMs remains open.",
-			run + (BULLETINS_SOURCE, RUNTIME_NAS301_SOURCE, RUNTIME_NAS400_SOURCE), assembly="500-6915-00", status="conflicted"),
+			"nascar (4.50). The manual and both scripts name the two lower coils the other way round; the production harness follows the ROM.",
+			run + (BULLETINS_SOURCE, RUNTIME_NAS301_SOURCE, RUNTIME_NAS400_SOURCE, HARNESS_SOURCE), assembly="500-6915-00"),
 		_mechanism("track-exit-diverters", "Left and right track exit diverters", "diverter", [q(22), q(21)], [],
 			"Two 26-1200 coil-driven diverters along the perimeter race track (Pages 92-93): Left Track Exit Diverter Q22 (assembly ref. "
 			"500-6842-00 Items 1-12, flat blade subassembly 515-7430-00) and Right Track Exit Diverter Q21 (assembly ref. 500-6842-01 Items 1-12, "
@@ -1247,48 +1241,12 @@ def mechanisms() -> list[dict[str, Any]]:
 			["device.aux1-uk-left-up-down-post-left-outlane-ball-deflector", "device.aux2-uk-center-up-down-post", "device.aux3-uk-right-up-down-post-right-outlane-ball-deflector"],
 			[s(1), s(8)],
 			"UK only: board 520-5068-01 drives left and right outlane ball deflectors (AUX 1/AUX 3, 500-5788-02) and center up/down post (AUX 2, "
-			"500-6293-00) at public 33-35 (all three confirmed fired in nascar-single-coil-test steps 33-35). Controlled by UK cabinet buttons 1 and 8; "
+			"500-6293-00) at public 33-35 (all three confirmed fired in nascar-single-coil-test steps 33-35). UK cabinet button 1 works the left deflector, button 8 the right one, and both together the center post; "
 			"omitted on standard machines.",
 			(MANUAL_SOURCE, CORE_SOURCE, RUNTIME_SOURCE)),
 	]
 
 
-# --- Conflicts -----------------------------------------------------------------------------------------
-def conflicts() -> list[dict[str, Any]]:
-	return [{
-		"id": "conflict.lower-accelerator-magnets-25-26-swap",
-		"path": "outputs.device.q25-lower-accelerator-magnet-right",
-		"description": (
-			"The I/O Power Driver Board 520-5137-01 schematic (PDF 151-152: U4 1Q->Q25->J6-P1, U4 2Q->Q26->J6-P2) and PinMAME's shared se.c "
-			"(se_solenoid_w, offset=3, solmaskno[3]=24, mapping bits 0..7 sequentially to public 25..32 with no per-game remapping) are strictly "
-			"sequential, ruling out emulator latch-order translation as the cause. The official NASCAR service manual (DR. 6, DR. 7, Page 95 2-Coil "
-			"Ball Accelerator, Page 106, Page 107, and Playfield Triple Aux Driver Board Pages 152-153) together with both retained VPX tables "
-			"(Zedonius 1.01 and ancestral JPSalas 1.2.0) assign Q25 / ORG-BRN to Lower Accelerator Magnet Left (immediately after sw35) and Q26 / "
-			"ORG-RED to Lower Accelerator Magnet Right (immediately after sw34). "
-			"However, harness runs across the three tested NASCAR builds—launch V3.01 (nas301), V4.00 (nas400) and final V4.50 (nascar), three "
-			"of the 12 cataloged variants—all prove "
-			"the exact same contradiction between the ROM's own diagnostic captions and its output bits: Single Coil Test step 25 displays "
-			"'#25 LOWER ACCEL MAGNET LEFT / VIO-RED ORG-BRN' (matching DR. 6) yet fires public 26, and step 26 displays '#26 LOWER ACCEL MAGNET "
-			"RIGHT / VIO-RED ORG-RED' yet fires public 25; in gameplay on all three ROMs, a counterclockwise ball traversing L0 (sw37) -> L1 (sw35) "
-			"fires public 26, and then traversing L2 (sw34) fires public 25. Note that the manual itself disagrees on magnet connector keying: Page "
-			"95 specifies a 2-pin Left magnet assembly (500-6915-00) and a 3-pin Right magnet assembly (500-6915-01), whereas Page 153 lists "
-			"'Magnet Assembly (Qty. 3) (500-6915-00)' and draws all three connectors 2-pin, so plug-swap exclusion is conditional on whether "
-			"production machines actually fit the distinct 2-pin/3-pin connectors from Page 95; either way, consistency from launch V3.01 onward "
-			"points toward either a factory-crossed harness/plug convention or a day-one firmware bit swap left unchanged across releases. This "
-			"definition binds public 26 to Lower Accelerator Magnet Left (LeftMagnet) and public 25 to Lower Accelerator Magnet Right (BottomMagnet) "
-			"so recreations match every tested NASCAR ROM's runtime firing order, while keeping board-side transistor/lead wiring on each output "
-			"(with the wiring-vs-label tension noted on both devices), marking both outputs and mechanism.race-track-accelerators conflicted, and "
-			"keeping their placements observed. "
-			"Resolution path: inspect a production NASCAR machine in Single Coil Test #25 and #26, verify which physical connectors are fitted on "
-			"the lower magnets (Page 95 2-pin/3-pin vs. Page 153 all 2-pin), and continuity-trace both channels (Q25 -> J6-P1 -> Triple Aux J1-3 -> "
-			"J2-5 ORG-BRN; Q26 -> J6-P2 -> Triple Aux J1-2 -> J2-6 ORG-RED) to each magnet coil to establish whether production harnesses physically "
-			"crossed Q25 and Q26."
-		),
-		"source_refs": [MANUAL_SOURCE, CORE_SOURCE, RUNTIME_SOURCE, RUNTIME_NAS301_SOURCE, RUNTIME_NAS400_SOURCE, VPX_SCRIPT_SOURCE, VPX_ANCESTRAL_SOURCE],
-	}]
-
-
-# --- Drivers -------------------------------------------------------------------------------------------
 def drivers() -> list[dict[str, Any]]:
 	catalog = load_json(ROOT / "catalog/pinmame.json")
 	by_id = {driver["id"]: driver for driver in catalog["drivers"] if driver["id"] in DRIVER_IDS}
@@ -1359,6 +1317,7 @@ def _manual_excerpts() -> list[dict[str, Any]]:
 
 
 def source_records() -> list[dict[str, Any]]:
+	pictures = POSITION_FILES
 	harness = load_json(ROOT / RUNTIME_EVIDENCE_PATH)
 	runs = ", ".join(f"{raw['name']} (run.json SHA-256 {raw['sha256'][:12]}..., directory manifest {RUN_MANIFESTS[raw['name']][:12]}...)" for raw in harness["runtime"]["raw_runs"])
 	harness_301 = load_json(ROOT / RUNTIME_NAS301_PATH)
@@ -1441,7 +1400,7 @@ def source_records() -> list[dict[str, Any]]:
 				"Retained Zedonius 1.01 / PMDsurround 1.02 VPX 10.4 recreation (derived from JPSalas VP10 1.0). Exact playfield bounds are "
 				f"{TABLE_BOUNDS}; normalized coordinates are x/{PLAYFIELD_WIDTH:g} and y/{PLAYFIELD_HEIGHT:g}. Chosen over ancestral JPSalas 1.2.0 "
 				"for spatial geometry because it aligns CHAMP #1 lamps l31-l71 vertically matching DR. 5 and models Rotor, Flag, FlasherT1/T2/T4, "
-				"Light l32 and 19 bulb-mesh playfield GI Lights (gi2-gi20; bulb-less render lights gi1 and gi21 are withheld). Placement seed: "
+				"Light l32 and its G.I. as lights. Placement seed: "
 				"tools/seeds/stern/nascar-2005-spatial.json (transformed Primitive Flag world-space mesh bounds from retained vpxtool export obj "
 				f"--units vpu export, SHA-256 {WORLD_OBJ_SHA256})."
 			),
@@ -1551,8 +1510,54 @@ def source_records() -> list[dict[str, Any]]:
 			"locator": (
 				"2026-12-16 factory location-drawing callout check of PDF 6, 7 and 9 (DR. 4, DR. 5 and DR. 7): every control and callout read "
 				"directly from 2x gridded renders of the committed excerpt crops and visually verified against overlay PNGs; a table placement whose "
-				"own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). Reads, overlays and the generator "
+				"own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). Devices placed by tools/nascar_register.py are not checked here. Reads, overlays and the generator "
 				"are retained under review-artifacts/nascar-2005/callout-check with a pinned manifest."
+			),
+			"license": "NOASSERTION", "attribution": "PinMAME game definitions contributors",
+		},
+		{
+			"id": BOARD_SOURCE, "kind": "human_review", "uri": f"external:pinmame-review-artifacts/{POSITIONS_DIRECTORY}/board-scan-150dpi.jpg",
+			"original_filename": "NASCAR_600dpi.tif", "sha256": pictures["board-scan-150dpi.jpg"],
+			"locator": (
+				"Flat scan of a bare production board from above, artwork off, every hole and cut-out open; from the contributor's resource library. The original has 12689 by 27915 "
+				"pixels at 600 dpi (SHA-256 6e7f71c4c7b3e0740cac0c45b9ddfab6137e375fc28c4bdc6fdac482e42a6411); the retained copy is reduced four times."
+			),
+			"license": "NOASSERTION", "rights": "NOASSERTION", "attribution": "Unattributed community playfield scan",
+		},
+		{
+			"id": PHOTO_SOURCE, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/nascargrand-prix-owner-and-fan-club", "acquired_at": "2026-12-24T00:00:00Z",
+			"locator": (
+				"Four owner photographs from Pinside: a NASCAR from the front and, with the hauler off, from the left (c004, c006; post 1944111 of the owners' club), a Dale Jr. from the front "
+				"(c506; post 7601180) and the garage of a Dale Jr. from above (m107; picture archive of the machine page, set 2187). Retained under "
+				f"external:pinmame-review-artifacts/{POSITIONS_DIRECTORY}: "
+				+ "; ".join(f"{name} SHA-256 {digest}" for name, digest in pictures.items() if name.startswith(("c004", "c006", "c506", "m107"))) + "."
+			),
+			"license": "NOASSERTION", "rights": "Rights not asserted; retained locally for curation and not redistributed", "attribution": "Pinside users",
+		},
+		{
+			"id": HARNESS_SOURCE, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/nascargrand-prix-owner-and-fan-club/page/40#post-9082002", "acquired_at": "2026-12-24T00:00:00Z",
+			"sha256": pictures["pinside-lower-magnet-posts.txt"], "original_filename": "pinside-lower-magnet-posts.txt",
+			"locator": (
+				"Posts #1971 (user Triball, Grand Prix) and #1972 (user kaz1961, NASCAR) on the wires of the two lower accelerator magnets, with photographs of the plugs. Retained under "
+				f"external:pinmame-review-artifacts/{POSITIONS_DIRECTORY}: the text (this record's hash) and "
+				+ "; ".join(f"{name} SHA-256 {digest}" for name, digest in pictures.items() if name.startswith("c66")) + "."
+			),
+			"license": "NOASSERTION", "rights": "Rights not asserted; retained locally for curation and not redistributed", "attribution": "Pinside users Triball and kaz1961",
+			"excerpts": [_excerpt("lower-magnet-harness", "Posts #1971 and #1972 and what their photographs show", credit="curator, quoted from the posts and read from the photographs")],
+		},
+		{
+			"id": UK_DEALER_SOURCE, "kind": "human_review", "uri": f"external:pinmame-review-artifacts/{POSITIONS_DIRECTORY}/{UK_DEALER_PICTURE}", "acquired_at": "2026-12-24T00:00:00Z",
+			"original_filename": UK_DEALER_PICTURE, "sha256": pictures[UK_DEALER_PICTURE],
+			"locator": "Home Leisure Direct (British dealer), stock picture of a Grand Prix's flipper area from the front. No post stands between the flippers. The page does not say whether that machine had the UK posts.",
+			"license": "NOASSERTION", "rights": "Rights not asserted; retained locally for curation and not redistributed", "attribution": "Home Leisure Direct",
+		},
+		{
+			"id": REGISTER_SOURCE, "kind": "human_review", "uri": f"internal:{nascar_register.REGISTER_SEED}", "sha256": _file_sha256(ROOT / nascar_register.REGISTER_SEED),
+			"locator": (
+				"2026-12-24 register of the playfield: the scan of a bare board, the circles of the wiring drawing on PDF 136 computed from its paths (tools/wiring_drawing.py), a render of the same page, "
+				"the images of the location drawings on PDF 9 and 85, the trough's side view on PDF 102 and a photograph of the garage. tools/nascar_register.py fits every page and refuses a position "
+				f"whose reads differ by more than 0.025. {nascar_register.CAMERA_SEED} (SHA-256 {_file_sha256(ROOT / nascar_register.CAMERA_SEED)}) holds the photographs that place the bulbs of the back panel. "
+				f"The pictures are retained under external:pinmame-review-artifacts/{POSITIONS_DIRECTORY} with a pinned manifest."
 			),
 			"license": "NOASSERTION", "attribution": "PinMAME game definitions contributors",
 		},
@@ -1571,7 +1576,7 @@ def build() -> dict[str, Any]:
 		},
 		"coverage": {
 			"status": "partial",
-			"missing": ["spatial_placement", "unresolved_conflicts"],
+			"missing": ["spatial_placement"],
 			"dimensions": {
 				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
 				"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "observed",
@@ -1586,7 +1591,7 @@ def build() -> dict[str, Any]:
 		"relationships": [],
 		"sources": source_records(),
 		"knowledge": {"path": "knowledge/stern/nascar-2005.md", "status": "complete"},
-		"conflicts": conflicts(),
+		"conflicts": [],
 	}
 	identifiers = [device["id"] for device in definition["inputs"] + definition["outputs"]]
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
@@ -1597,7 +1602,9 @@ def build() -> dict[str, Any]:
 		unknown = [item for item in mechanism["actuators"] + mechanism["sensors"] if item not in known]
 		if unknown:
 			raise RuntimeError(f"NASCAR mechanism {mechanism['id']} names unknown devices: {unknown}")
+	nascar_register.apply(definition, nascar_register.measure(ROOT))
 	drawing_callouts.apply_to_definition(definition, _callout_seed(), CALLOUT_SOURCE)
+	nascar_register.share_kicker(definition)
 	return definition
 
 
@@ -1669,6 +1676,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"table_sha256": TABLE_SHA256, "embedded_script_sha256": SCRIPT_SHA256, "world_obj_sha256": WORLD_OBJ_SHA256,
 			"manual_sha256": MANUAL_SHA256, "spatial_seed_sha256": _file_sha256(SPATIAL_SEED_PATH),
 			"callout_seed_sha256": _file_sha256(CALLOUT_SEED_PATH),
+			"register_seed_sha256": _file_sha256(ROOT / nascar_register.REGISTER_SEED), "camera_seed_sha256": _file_sha256(ROOT / nascar_register.CAMERA_SEED),
 		},
 		"world_obj_export": _spatial_seed()["table"]["world_obj_export"],
 		"extraction": {
@@ -1676,24 +1684,18 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"manifest_uri": "external:pinmame-vpx-sources/stern/nascar-2005/extracted-zedonius-1.01.manifest.json", "source_ref": VPX_EXTRACTION_SOURCE,
 		},
 		"drawing_callout_check": drawing_callouts.summary(seed, check, "tools/seeds/stern/nascar-2005-callouts.json", _file_sha256(CALLOUT_SEED_PATH)),
+		"register": nascar_register.report(nascar_register.measure(ROOT), ROOT),
 		"placement_status": {name: sorted(items) for name, items in statuses.items()},
 		"not_applicable_device_count": not_applicable_count,
 		"without_placements": sorted(without),
 		"projection_classes": {
-			"switch": "The centre of the VPX object the embedded script binds to each switch (trigger, gate, spinner, wall target, kicker, slingshot wall, bumper). Trough switches 11-15 are projected onto BallRelease, Track Exit Popper 30 onto Drain, Windmill Motor Opto 20 onto Rotor, Car Mech Down 39 onto TestCar, and EOS contacts 81/83 onto their flippers.",
+			"switch": "The centre of the VPX object the embedded script binds to each switch (trigger, gate, spinner, wall target, kicker, slingshot wall, bumper), validated by its callout, unless the register below places the switch. The register puts the microswitches 11-13 at their rollers, the trough optos 14 and 15 at the hole over the up-kicker, the end-of-stroke contacts at the contact points, and three switches inside a mechanism on that mechanism: 20 on the windmill wheel, 30 on the popper and 39 on the test car.",
 			"lamp": "The centre of the insert Light each lamp's NFadeL call drives (all 80 playfield bulb placements across lamps 1-78, including l8a/l8b and l60a/l60b).",
-			"solenoid": "The kicker, plunger, bumper, slingshot wall, flipper, diverter, magnet trigger, post wall, primitive or modelled flasher dome the script binds. Garage Release (Q5) and Garage Raise (Q14) project onto TestCar, 3-Bank Reset (Q12) onto sw18, Track Exit Popper (Q7) onto Drain, and Midway Sign (Q29) onto the transformed world-space mesh bounds center of Primitive Flag (from the retained vpxtool export obj --units vpu export). For Q30/Q31 only the modelled Mini-Mars domes (FlasherT1/FlasherT2) are placed; table render lights f30a/f31a have is_bulb_light=false and show_bulb_mesh=false (withheld), the third Q30/Q31 bulbs and upper Q32 Test Car flasher lie outside DR. 7's 5-control bumper/flipper convex hull, and the lower Q32 bulb (inside the hull) is withheld together with its pair so Q32 carries no partial unmodelled placement.",
-			"gi": "The 19 gi2-gi20 Light members of aGILights with show_bulb_mesh=true (excluding Opto1 and bulb-less render lights gi1 and gi21); observed only. Reconciling all 33 standard US GI bulbs (physical.quantity = 33): 19 placed playfield bulbs + 2 unlocated playfield sockets (21 playfield total) + 10 unlocated rear-panel sockets on F27 + 2 US coin-door cabinet bulbs on F26.",
+			"solenoid": "The object the script binds, validated by its callout, unless the register below places the coil. A coil that moves a part takes the place of that part: Q4 the wheel, Q5 and Q14 the test car, Q12 the middle drop target, Q13 the flap on the ramp, Q21 and Q22 the diverters' shafts, Q29 the sign, Q15 and Q16 the flippers' shafts. The three coils that strike a resting ball (Q1, Q2 and Q3) take the place of that ball. The magnets, the popper Q7 and the two UK outlane deflectors stand at their own openings in the board.",
+			"gi": "31 of the 33 bulbs of an American machine: the 21 sockets of Page 109 at the holes drilled for them, and the ten bulbs of the back panel. The other two light the coin door.",
 		},
-		"unresolved_geometry": [
-			"Lower accelerator magnets Q25 and Q26 carry open conflict conflict.lower-accelerator-magnets-25-26-swap against DR. 7 and stay observed.",
-			"Trough switches 11-15, Windmill Motor Opto 20, Track Exit Popper 30/Q7, Car Mech Down 39, EOS 81/83, Garage Raise/Release Q14/Q5, 3-Bank Reset Q12 and Midway Sign Q29 are projections onto mechanism objects and stay observed.",
-			"Six flasher bulbs remain unlocated while preserving physical.quantity (Q30: 3, Q31: 3, Q32: 2): Q30/Q31 second bulbs (table lights f30a/f31a have is_bulb_light=false and show_bulb_mesh=false, lacking physical socket geometry), Q30/Q31 third bulbs and the upper Q32 Test Car bulb (outside DR. 7's 5-control bumper/flipper hull without distinct light objects in Zedonius 1.01), and the lower Q32 bulb (inside the hull, withheld together with its upper pair so Q32 has no spatial record).",
-			"Optional UK AUX posts 33-35 are absent from DR. 7 and the US table (only uncalibrated thumbnails appear on Page 104) and carry no placement record.",
-			"Flipper coils, Auto Launch, Upper Accelerator Magnet, lower accelerator optos 34/35/37 and other placements listed in the drawing callout check exceed 0.07 normalized on DR. 4/DR. 7 and stay observed.",
-			"General Illumination (33 standard US bulbs total): Page 109 is a mirrored bottom wiring layout without calibrated controls, so the 19 bulb-mesh playfield GI placements (gi2-gi20) stay observed while 2 of the 21 playfield sockets remain unlocated (table lights gi1 and gi21 have show_bulb_mesh=false and lack socket evidence), 10 rear-panel GI bulbs on F27 (6 Clear + 4 Yellow #44) remain unlocated (no calibrated back-panel elevation coordinates), and 2 US coin-door bulbs on F26 are cabinet/service bulbs outside the playfield plane.",
-		],
-		"promotion_decision": "partial: every used device except Q32 Test Car Flashers (X2) has a placement or a controlled not-applicable record (while Q32 and the three optional UK AUX posts omit spatial records, bulbs 2-3 of Q30/Q31 remain unlocated, and GI leaves 2 playfield sockets and 10 rear-panel sockets unlocated alongside 2 coin-door bulbs); conflict.lower-accelerator-magnets-25-26-swap, mechanism projections, unlocated flasher/GI bulbs, unvalidated offsets and observed GI keep spatial_placement and unresolved_conflicts in coverage.missing.",
+		"unresolved_geometry": [f"{identifier}: {reason}" for identifier, reason in nascar_register.UNPLACED.items()],
+		"promotion_decision": "Partial. Every device of the standard machine has a validated placement or a controlled not-applicable record. The centre post of the optional UK kit has no place that a drawing, a board or a photograph supports, so spatial_placement stays in coverage.missing.",
 	}
 
 
@@ -1719,8 +1721,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 			lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}, {max(item['control_offset'], item['callout_offset']):.3f} normalized away.")
 		else:
 			lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}, {item['reason']}.")
-	lines += ["", "## Unresolved physical geometry", ""]
-	lines += [f"- {item}" for item in report["unresolved_geometry"]]
+	lines += ["", *nascar_register.report_markdown(report["register"])[:-1]]
 	lines += ["", "## Promotion decision", "", report["promotion_decision"], ""]
 	return "\n".join(lines)
 
@@ -1761,7 +1762,7 @@ def main() -> None:
 	mode.add_argument("--check", action="store_true", help="Refuse drift between the curator and its generated artifacts")
 	mode.add_argument("--regenerate", action="store_true", help="Write the definition, knowledge note and spatial report")
 	mode.add_argument("--write-extraction-manifest", action="store_true", help="Write the retained full-file VPX extraction manifest")
-	mode.add_argument("--verify-extraction", action="store_true", help="Verify the retained extraction against its pinned manifest identity")
+	mode.add_argument("--verify-extraction", action="store_true", help="Verify the retained extraction and the pictures of the register against their pins")
 	args = parser.parse_args()
 	if args.write_extraction_manifest:
 		source_root = configured_vpx_sources_root(required=True)
@@ -1771,7 +1772,8 @@ def main() -> None:
 		source_root = configured_vpx_sources_root(required=True)
 		assert source_root is not None
 		verify_extraction_manifest(source_root)
-		print("NASCAR retained extraction matches its pinned manifest identity.")
+		nascar_register.verify_external(ROOT)
+		print("NASCAR retained extraction and pictures match their pins.")
 	elif args.check:
 		check(ROOT)
 	else:

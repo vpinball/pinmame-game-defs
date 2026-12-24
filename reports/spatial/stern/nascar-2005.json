@@ -11,123 +11,14 @@
     "y": "y/2180; 0=rear/backglass, 1=apron/player"
   },
   "drawing_callout_check": {
-    "checked": 140,
+    "checked": 115,
     "limit": 0.07,
-    "not_validated": {
-      "device.q13-right-ramp-diverter.effect": {
-        "callout_offset": 0.0506,
-        "control_offset": 0.0749,
-        "label": "13",
-        "page": "pdf-9"
-      },
-      "device.q15-left-flipper.effect": {
-        "callout_offset": 0.1254,
-        "control_offset": 0.1218,
-        "label": "15",
-        "page": "pdf-9"
-      },
-      "device.q16-right-flipper.effect": {
-        "callout_offset": 0.1357,
-        "control_offset": 0.1036,
-        "label": "16",
-        "page": "pdf-9"
-      },
-      "device.q2-auto-launch.effect": {
-        "callout_offset": 0.1289,
-        "control_offset": 0.0894,
-        "label": "2",
-        "page": "pdf-9"
-      },
-      "device.q20-upper-accelerator-magnet.effect": {
-        "callout_offset": 0.1104,
-        "control_offset": 0.1098,
-        "label": "20",
-        "page": "pdf-9"
-      },
-      "device.q21-right-track-exit-diverter.effect": {
-        "callout_offset": 0.0612,
-        "control_offset": 0.089,
-        "label": "21",
-        "page": "pdf-9"
-      },
-      "device.q22-left-track-exit-diverter.effect": {
-        "callout_offset": 0.0591,
-        "control_offset": 0.0816,
-        "label": "22",
-        "page": "pdf-9"
-      },
-      "device.q3-truck-ramp-kicker.effect": {
-        "callout_offset": 0.1169,
-        "control_offset": 0.0958,
-        "label": "3",
-        "page": "pdf-9"
-      },
-      "device.q4-truck-motor-drive.effect": {
-        "callout_offset": 0.0839,
-        "control_offset": 0.1031,
-        "label": "4",
-        "page": "pdf-9"
-      },
-      "switch.16-shooter-lane.sensor": {
-        "callout_offset": 0.0763,
-        "control_offset": 0.0958,
-        "label": "16",
-        "page": "pdf-6"
-      },
-      "switch.21-left-ramp-make-opto.sensor": {
-        "callout_offset": 0.0829,
-        "control_offset": 0.0694,
-        "label": "21",
-        "page": "pdf-6"
-      },
-      "switch.34-lower-accelerator-right-opto.sensor": {
-        "callout_offset": 0.1058,
-        "control_offset": 0.0937,
-        "label": "34",
-        "page": "pdf-6"
-      },
-      "switch.35-lower-accelerator-middle-opto.sensor": {
-        "callout_offset": 0.1456,
-        "control_offset": 0.1358,
-        "label": "35",
-        "page": "pdf-6"
-      },
-      "switch.36-test-car-standup-x2.sensor.2": {
-        "callout_offset": 0.1044,
-        "control_offset": 0.0917,
-        "label": "36",
-        "page": "pdf-6"
-      },
-      "switch.37-lower-accelerator-left-opto.sensor": {
-        "callout_offset": 0.1159,
-        "control_offset": 0.1213,
-        "label": "37",
-        "page": "pdf-6"
-      },
-      "switch.47-upper-accelerator-top-opto.sensor": {
-        "callout_offset": 0.0493,
-        "control_offset": 0.0734,
-        "label": "47",
-        "page": "pdf-6"
-      },
-      "switch.49-left-bumper.sensor": {
-        "callout_offset": 0.1032,
-        "control_offset": 0.0867,
-        "label": "49",
-        "page": "pdf-6"
-      },
-      "switch.51-bottom-bumper.sensor": {
-        "callout_offset": 0.0594,
-        "control_offset": 0.0749,
-        "label": "51",
-        "page": "pdf-6"
-      }
-    },
+    "not_validated": {},
     "pages": {
       "pdf-6": {
-        "callout_fit_pairs": 30,
-        "callout_loo_max": 0.0624,
-        "callout_pairs": 37,
+        "callout_fit_pairs": 26,
+        "callout_loo_max": 0.0568,
+        "callout_pairs": 26,
         "control_loo_max": 0.0329,
         "control_rms": 0.0062,
         "controls": 5,
@@ -161,9 +52,9 @@
         "locator": "PDF 7 (DR. 5): Lamp Matrix Grid & Locations"
       },
       "pdf-9": {
-        "callout_fit_pairs": 17,
-        "callout_loo_max": 0.0612,
-        "callout_pairs": 23,
+        "callout_fit_pairs": 9,
+        "callout_loo_max": 0.0388,
+        "callout_pairs": 9,
         "control_loo_max": 0.018,
         "control_rms": 0.0041,
         "controls": 5,
@@ -190,8 +81,8 @@
     },
     "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
     "seed": "tools/seeds/stern/nascar-2005-callouts.json",
-    "seed_sha256": "23cc159174bddbf043a6d74492b1b61d3b1548e32270e479e738bdd89e70bb45",
-    "validated": 122
+    "seed_sha256": "db90f68acf35d7443751254e37af7f611b5e9c0a24ca0092c32ecb30c7654d84",
+    "validated": 115
   },
   "extraction": {
     "fail_closed": true,
@@ -206,59 +97,42 @@
   "not_applicable_device_count": 56,
   "placement_status": {
     "candidate": [],
-    "observed": [
+    "observed": [],
+    "validated": [
+      "device.aux1-uk-left-up-down-post-left-outlane-ball-deflector",
+      "device.aux3-uk-right-up-down-post-right-outlane-ball-deflector",
+      "device.q1-trough-up-kicker",
+      "device.q10-right-bumper",
+      "device.q11-bottom-bumper",
       "device.q12-3-bank-drop-target-reset",
       "device.q13-right-ramp-diverter",
       "device.q14-garage-raise",
       "device.q15-left-flipper",
       "device.q16-right-flipper",
+      "device.q17-left-slingshot",
+      "device.q18-right-slingshot",
+      "device.q19-upper-right-back-panel-flasher",
       "device.q2-auto-launch",
       "device.q20-upper-accelerator-magnet",
       "device.q21-right-track-exit-diverter",
       "device.q22-left-track-exit-diverter",
+      "device.q23-inner-orbit-post",
       "device.q25-lower-accelerator-magnet-right",
       "device.q26-lower-accelerator-magnet-left",
-      "device.q29-midway-sign-hot-dog",
-      "device.q3-truck-ramp-kicker",
-      "device.q4-truck-motor-drive",
-      "device.q5-garage-release",
-      "device.q7-track-exit-popper",
-      "gi.relay",
-      "switch.11-4-ball-trough-1-left",
-      "switch.12-4-ball-trough-2",
-      "switch.13-4-ball-trough-3",
-      "switch.14-4-ball-trough-vuk-opto",
-      "switch.15-4-ball-stacking-opto",
-      "switch.16-shooter-lane",
-      "switch.20-windmill-motor-opto",
-      "switch.21-left-ramp-make-opto",
-      "switch.30-track-exit-popper",
-      "switch.34-lower-accelerator-right-opto",
-      "switch.35-lower-accelerator-middle-opto",
-      "switch.36-test-car-standup-x2",
-      "switch.37-lower-accelerator-left-opto",
-      "switch.39-car-mech-down",
-      "switch.47-upper-accelerator-top-opto",
-      "switch.49-left-bumper",
-      "switch.51-bottom-bumper",
-      "switch.81-right-flipper-end-of-stroke",
-      "switch.83-left-flipper-end-of-stroke"
-    ],
-    "validated": [
-      "device.q1-trough-up-kicker",
-      "device.q10-right-bumper",
-      "device.q11-bottom-bumper",
-      "device.q17-left-slingshot",
-      "device.q18-right-slingshot",
-      "device.q19-upper-right-back-panel-flasher",
-      "device.q23-inner-orbit-post",
       "device.q27-pit-lock-release-left",
       "device.q28-pit-lock-release-right",
+      "device.q29-midway-sign-hot-dog",
+      "device.q3-truck-ramp-kicker",
       "device.q30-left-flashers-x3",
       "device.q31-right-flashers-x3",
+      "device.q32-test-car-flashers-x2",
+      "device.q4-truck-motor-drive",
+      "device.q5-garage-release",
       "device.q6-garage-kicker",
+      "device.q7-track-exit-popper",
       "device.q8-midway-eject",
       "device.q9-left-bumper",
+      "gi.relay",
       "lamp.1-race-position-10",
       "lamp.10-road-course",
       "lamp.11-infield-party",
@@ -337,9 +211,17 @@
       "lamp.78-super-jackpot",
       "lamp.8-special-millions",
       "lamp.9-race-position-9",
+      "switch.11-4-ball-trough-1-left",
+      "switch.12-4-ball-trough-2",
+      "switch.13-4-ball-trough-3",
+      "switch.14-4-ball-trough-vuk-opto",
+      "switch.15-4-ball-stacking-opto",
+      "switch.16-shooter-lane",
       "switch.17-top-drop-target",
       "switch.18-middle-drop-target",
       "switch.19-bottom-drop-target",
+      "switch.20-windmill-motor-opto",
+      "switch.21-left-ramp-make-opto",
       "switch.23-truck-ramp-kicker",
       "switch.24-right-ramp-to-diverter",
       "switch.25-right-orbit",
@@ -347,54 +229,1297 @@
       "switch.27-pit-lock-middle",
       "switch.28-pit-lock-top",
       "switch.29-midway-eject",
+      "switch.30-track-exit-popper",
       "switch.32-pit-lock-bottom-opto",
       "switch.33-left-spinner",
+      "switch.34-lower-accelerator-right-opto",
+      "switch.35-lower-accelerator-middle-opto",
+      "switch.36-test-car-standup-x2",
+      "switch.37-lower-accelerator-left-opto",
       "switch.38-captive-ball-standup",
+      "switch.39-car-mech-down",
       "switch.40-test-car",
       "switch.42-right-spinner",
       "switch.43-right-standup",
       "switch.44-center-standup",
       "switch.45-left-standup",
+      "switch.47-upper-accelerator-top-opto",
       "switch.48-upper-accelerator-bottom-opto",
+      "switch.49-left-bumper",
       "switch.50-right-bumper",
+      "switch.51-bottom-bumper",
       "switch.52-garage-vuk",
       "switch.57-left-outlane",
       "switch.58-left-return-lane",
       "switch.59-left-slingshot",
       "switch.60-right-outlane",
       "switch.61-right-return-lane",
-      "switch.62-right-slingshot"
+      "switch.62-right-slingshot",
+      "switch.81-right-flipper-end-of-stroke",
+      "switch.83-left-flipper-end-of-stroke"
     ]
   },
   "projection_classes": {
-    "gi": "The 19 gi2-gi20 Light members of aGILights with show_bulb_mesh=true (excluding Opto1 and bulb-less render lights gi1 and gi21); observed only. Reconciling all 33 standard US GI bulbs (physical.quantity = 33): 19 placed playfield bulbs + 2 unlocated playfield sockets (21 playfield total) + 10 unlocated rear-panel sockets on F27 + 2 US coin-door cabinet bulbs on F26.",
+    "gi": "31 of the 33 bulbs of an American machine: the 21 sockets of Page 109 at the holes drilled for them, and the ten bulbs of the back panel. The other two light the coin door.",
     "lamp": "The centre of the insert Light each lamp's NFadeL call drives (all 80 playfield bulb placements across lamps 1-78, including l8a/l8b and l60a/l60b).",
-    "solenoid": "The kicker, plunger, bumper, slingshot wall, flipper, diverter, magnet trigger, post wall, primitive or modelled flasher dome the script binds. Garage Release (Q5) and Garage Raise (Q14) project onto TestCar, 3-Bank Reset (Q12) onto sw18, Track Exit Popper (Q7) onto Drain, and Midway Sign (Q29) onto the transformed world-space mesh bounds center of Primitive Flag (from the retained vpxtool export obj --units vpu export). For Q30/Q31 only the modelled Mini-Mars domes (FlasherT1/FlasherT2) are placed; table render lights f30a/f31a have is_bulb_light=false and show_bulb_mesh=false (withheld), the third Q30/Q31 bulbs and upper Q32 Test Car flasher lie outside DR. 7's 5-control bumper/flipper convex hull, and the lower Q32 bulb (inside the hull) is withheld together with its pair so Q32 carries no partial unmodelled placement.",
-    "switch": "The centre of the VPX object the embedded script binds to each switch (trigger, gate, spinner, wall target, kicker, slingshot wall, bumper). Trough switches 11-15 are projected onto BallRelease, Track Exit Popper 30 onto Drain, Windmill Motor Opto 20 onto Rotor, Car Mech Down 39 onto TestCar, and EOS contacts 81/83 onto their flippers."
+    "solenoid": "The object the script binds, validated by its callout, unless the register below places the coil. A coil that moves a part takes the place of that part: Q4 the wheel, Q5 and Q14 the test car, Q12 the middle drop target, Q13 the flap on the ramp, Q21 and Q22 the diverters' shafts, Q29 the sign, Q15 and Q16 the flippers' shafts. The three coils that strike a resting ball (Q1, Q2 and Q3) take the place of that ball. The magnets, the popper Q7 and the two UK outlane deflectors stand at their own openings in the board.",
+    "switch": "The centre of the VPX object the embedded script binds to each switch (trigger, gate, spinner, wall target, kicker, slingshot wall, bumper), validated by its callout, unless the register below places the switch. The register puts the microswitches 11-13 at their rollers, the trough optos 14 and 15 at the hole over the up-kicker, the end-of-stroke contacts at the contact points, and three switches inside a mechanism on that mechanism: 20 on the windmill wheel, 30 on the popper and 39 on the test car."
   },
-  "promotion_decision": "partial: every used device except Q32 Test Car Flashers (X2) has a placement or a controlled not-applicable record (while Q32 and the three optional UK AUX posts omit spatial records, bulbs 2-3 of Q30/Q31 remain unlocated, and GI leaves 2 playfield sockets and 10 rear-panel sockets unlocated alongside 2 coin-door bulbs); conflict.lower-accelerator-magnets-25-26-swap, mechanism projections, unlocated flasher/GI bulbs, unvalidated offsets and observed GI keep spatial_placement and unresolved_conflicts in coverage.missing.",
+  "promotion_decision": "Partial. Every device of the standard machine has a validated placement or a controlled not-applicable record. The centre post of the optional UK kit has no place that a drawing, a board or a photograph supports, so spatial_placement stays in coverage.missing.",
+  "register": {
+    "camera_seed": "tools/seeds/stern/nascar-2005-cameras.json",
+    "camera_seed_sha256": "63c029d7e3f6574007004a0c5a76a5d9d659f8707f16ceb6955aad0a87cb3b43",
+    "confirmed": {
+      "bottom-bumper": {
+        "checks": [
+          {
+            "offset": 0.0011,
+            "page": "wiring",
+            "read": "bottom-bumper"
+          }
+        ],
+        "object": "sw51",
+        "x": 0.592702,
+        "y": 0.182921
+      },
+      "drop-target-bank": {
+        "checks": [
+          {
+            "offset": 0.0096,
+            "page": "board",
+            "read": "drop-target-bank"
+          }
+        ],
+        "object": "sw18",
+        "x": 0.846493,
+        "y": 0.395302
+      },
+      "left-bumper": {
+        "checks": [
+          {
+            "offset": 0.005,
+            "page": "wiring",
+            "read": "left-bumper"
+          }
+        ],
+        "object": "sw49",
+        "x": 0.405862,
+        "y": 0.141908
+      },
+      "left-dome": {
+        "checks": [
+          {
+            "offset": 0.0128,
+            "page": "board",
+            "read": "left-dome"
+          },
+          {
+            "offset": 0.0096,
+            "page": "wiring",
+            "read": "left-dome"
+          }
+        ],
+        "object": "FlasherT1",
+        "x": 0.097616,
+        "y": 0.598624
+      },
+      "left-flipper": {
+        "checks": [
+          {
+            "offset": 0.0042,
+            "page": "board",
+            "read": "left-flipper"
+          },
+          {
+            "offset": 0.007,
+            "page": "wiring",
+            "read": "left-flipper"
+          }
+        ],
+        "object": "LeftFlipper",
+        "x": 0.322479,
+        "y": 0.818349
+      },
+      "left-garage-target": {
+        "checks": [
+          {
+            "offset": 0.0013,
+            "page": "garage",
+            "read": "36-left"
+          }
+        ],
+        "object": "sw36a",
+        "x": 0.544158,
+        "y": 0.253243
+      },
+      "left-ramp-opto": {
+        "checks": [
+          {
+            "offset": 0.0069,
+            "page": "switch-map",
+            "read": "21"
+          }
+        ],
+        "object": "sw21",
+        "x": 0.267507,
+        "y": 0.107045
+      },
+      "left-slingshot": {
+        "checks": [
+          {
+            "offset": 0.0123,
+            "page": "board",
+            "read": "left-slingshot"
+          },
+          {
+            "offset": 0.0049,
+            "page": "underside",
+            "read": "left-slingshot"
+          }
+        ],
+        "object": "LeftSlingShot",
+        "x": 0.280532,
+        "y": 0.70597
+      },
+      "left-track-diverter": {
+        "checks": [
+          {
+            "offset": 0.0038,
+            "page": "board",
+            "read": "left-track-diverter"
+          },
+          {
+            "offset": 0.0013,
+            "page": "wiring",
+            "read": "left-track-diverter"
+          }
+        ],
+        "object": "LDiverter",
+        "x": 0.069571,
+        "y": 0.256851
+      },
+      "midway-sign": {
+        "checks": [
+          {
+            "offset": 0.0159,
+            "page": "board",
+            "read": "midway-sign"
+          },
+          {
+            "offset": 0.0163,
+            "page": "underside",
+            "read": "midway-sign"
+          }
+        ],
+        "object": "Flag",
+        "x": 0.076829,
+        "y": 0.408613
+      },
+      "motor": {
+        "checks": [
+          {
+            "offset": 0.0047,
+            "page": "switch-map",
+            "read": "20"
+          }
+        ],
+        "object": "Rotor",
+        "x": 0.265173,
+        "y": 0.083486
+      },
+      "right-dome": {
+        "checks": [
+          {
+            "offset": 0.0077,
+            "page": "board",
+            "read": "right-dome"
+          },
+          {
+            "offset": 0.005,
+            "page": "wiring",
+            "read": "right-dome"
+          }
+        ],
+        "object": "FlasherT2",
+        "x": 0.878184,
+        "y": 0.600255
+      },
+      "right-flipper": {
+        "checks": [
+          {
+            "offset": 0.0037,
+            "page": "board",
+            "read": "right-flipper"
+          },
+          {
+            "offset": 0.0055,
+            "page": "wiring",
+            "read": "right-flipper"
+          }
+        ],
+        "object": "RightFlipper",
+        "x": 0.654412,
+        "y": 0.818349
+      },
+      "right-garage-target": {
+        "checks": [
+          {
+            "offset": 0.0026,
+            "page": "garage",
+            "read": "36-right"
+          }
+        ],
+        "object": "sw36b",
+        "x": 0.602325,
+        "y": 0.25525
+      },
+      "right-slingshot": {
+        "checks": [
+          {
+            "offset": 0.0188,
+            "page": "board",
+            "read": "right-slingshot"
+          },
+          {
+            "offset": 0.0169,
+            "page": "underside",
+            "read": "right-slingshot"
+          }
+        ],
+        "object": "RightSlingShot",
+        "x": 0.698894,
+        "y": 0.706744
+      },
+      "right-track-diverter": {
+        "checks": [
+          {
+            "offset": 0.0027,
+            "page": "board",
+            "read": "right-track-diverter"
+          },
+          {
+            "offset": 0.0042,
+            "page": "wiring",
+            "read": "right-track-diverter"
+          }
+        ],
+        "object": "RDiverter",
+        "x": 0.901719,
+        "y": 0.458378
+      },
+      "shooter-ball": {
+        "checks": [
+          {
+            "offset": 0.0228,
+            "page": "coil-map",
+            "read": "Q2"
+          }
+        ],
+        "object": "sw16",
+        "x": 0.944853,
+        "y": 0.901204
+      },
+      "test-car": {
+        "checks": [
+          {
+            "offset": 0.0117,
+            "page": "board",
+            "read": "garage"
+          }
+        ],
+        "object": "TestCar",
+        "x": 0.51865,
+        "y": 0.233143
+      }
+    },
+    "drawn": {
+      "left-flipper-contact": {
+        "page": "underside",
+        "read": "left-flipper-contact",
+        "x": 0.34,
+        "y": 0.791
+      },
+      "right-flipper-contact": {
+        "page": "underside",
+        "read": "right-flipper-contact",
+        "x": 0.708,
+        "y": 0.826
+      },
+      "right-ramp-diverter": {
+        "page": "coil-map",
+        "read": "Q13",
+        "x": 0.936,
+        "y": 0.301
+      },
+      "trough-up-kicker": {
+        "page": "underside",
+        "read": "trough-up-kicker",
+        "x": 0.853,
+        "y": 0.892
+      }
+    },
+    "limit": 0.025,
+    "pages": {
+      "board": {
+        "controls": 98,
+        "image": {
+          "height": 6978,
+          "path": "nascar-2005-positions-2026-12-24/board-scan-150dpi.jpg",
+          "root": "review-artifacts",
+          "sha256": "d11351dd06bc8cbd8475265a346f3e24e88f3528e5015e5ed973504b3752ae01",
+          "width": 3172
+        },
+        "leave_one_out_max": 0.0132,
+        "locator": "Flat scan of a bare production board from above, 600 dpi (12689 by 27915 pixels, SHA-256 6e7f71c4c7b3e0740cac0c45b9ddfab6137e375fc28c4bdc6fdac482e42a6411), reduced four times.",
+        "residual_max": 0.0122
+      },
+      "coil-map": {
+        "controls": 73,
+        "image": {
+          "height": 1229,
+          "path": "nascar-2005-positions-2026-12-24/coil-map-pdf9-xref1874.jpeg",
+          "root": "review-artifacts",
+          "sha256": "71e95938df7a8bddff678ca8bf09ad9a4cb87bfda0f74d0f7bc80a955e0b119c",
+          "width": 528
+        },
+        "leave_one_out_max": 0.0125,
+        "locator": "Service manual, PDF page 9, coil and flasher locations seen from above; the drawing's own image.",
+        "residual_max": 0.0108
+      },
+      "garage": {
+        "controls": 10,
+        "image": {
+          "height": 1536,
+          "path": "nascar-2005-positions-2026-12-24/m107_pinside_archive_2187_b8443164abc1.jpg",
+          "root": "review-artifacts",
+          "sha256": "1f754c10024d720a8c3ea60dcb53a59e7270f5d8a2551a355ea3f3927f9a2c8b",
+          "width": 2048
+        },
+        "leave_one_out_max": 0.012,
+        "locator": "Photograph of the garage from above on a machine of the Dale Jr. edition, which shares the mechanical layout.",
+        "residual_max": 0.0057
+      },
+      "switch-map": {
+        "controls": 76,
+        "image": {
+          "height": 1246,
+          "path": "nascar-2005-positions-2026-12-24/switch-map-pdf85-xref2207.jpeg",
+          "root": "review-artifacts",
+          "sha256": "1a31d7b5dbd86ca93003c3342a639b0c6578f328aef306dfdeda783d6889f51b",
+          "width": 533
+        },
+        "leave_one_out_max": 0.0121,
+        "locator": "Service manual, PDF page 85, switch locations seen from above; the drawing's own image.",
+        "residual_max": 0.0103
+      },
+      "table": {
+        "controls": 0,
+        "image": {
+          "height": 8192,
+          "path": "stern/nascar-2005/extracted-zedonius-1.01/images/pf.png",
+          "root": "vpx-sources",
+          "sha256": "86aa22b544ece436150f80d3b6f9dafd1891dffddd84996eb8f8bd45cdd2f3b4",
+          "width": 3679
+        },
+        "locator": "The retained table's playfield picture, redrawn on the board's drilling and cut-outs."
+      },
+      "underside": {
+        "controls": 83,
+        "image": {
+          "height": 2723,
+          "path": "nascar-2005-positions-2026-12-24/underside-pdf136-400dpi.png",
+          "root": "review-artifacts",
+          "sha256": "b3b2f29ec0c484140b608fd69c188aae920b33b01e29f93b70cbbaf4ce50a76c",
+          "width": 1334
+        },
+        "leave_one_out_max": 0.0177,
+        "locator": "Service manual, PDF page 136, the same view rendered at 400 dpi for the parts without a circle of their own.",
+        "residual_max": 0.0174
+      },
+      "wiring": {
+        "controls": 83,
+        "image": {
+          "height": 792,
+          "path": "by-machine/stern.nascar.2005/stern/Nascar_Manual.pdf",
+          "root": "manuals",
+          "sha256": "fdde9eedbd684f972413c14e724dc39a96107e205c737bc68594561988fa8c30",
+          "width": 612
+        },
+        "leave_one_out_max": 0.0177,
+        "locator": "Service manual, PDF page 136, 'General Illumination Circuit Detailed Wiring Diagram', the board seen from below.",
+        "residual_max": 0.0173,
+        "view": "from below, front edge at the top"
+      }
+    },
+    "panel": {
+      "depth": 0.031,
+      "depth_range": [
+        0.018,
+        0.043
+      ],
+      "limit": 0.02,
+      "places": {
+        "bulb-1": {
+          "drawing_offset": 0.007,
+          "drawing_x": 0.1,
+          "largest_move": 0.018,
+          "photographs": [
+            "c006"
+          ],
+          "range": [
+            0.075,
+            0.107
+          ],
+          "read_error": 1.0,
+          "second_machine_enclosed": false,
+          "second_machine_x": 0.119,
+          "x": 0.093,
+          "y": 0.0
+        },
+        "bulb-10": {
+          "drawing_offset": 0.015,
+          "drawing_x": 0.882,
+          "largest_move": 0.019,
+          "located_y": 0.033,
+          "photographs": [
+            "c004",
+            "c006"
+          ],
+          "pixels": 0.3,
+          "range": [
+            0.848,
+            0.886
+          ],
+          "read_error": 1.0,
+          "second_machine_enclosed": false,
+          "second_machine_x": 0.866,
+          "x": 0.867,
+          "y": 0.0
+        },
+        "bulb-2": {
+          "drawing_offset": 0.008,
+          "drawing_x": 0.145,
+          "largest_move": 0.018,
+          "photographs": [
+            "c006"
+          ],
+          "range": [
+            0.119,
+            0.151
+          ],
+          "read_error": 1.0,
+          "x": 0.137,
+          "y": 0.0
+        },
+        "bulb-3": {
+          "drawing_offset": 0.002,
+          "drawing_x": 0.433,
+          "largest_move": 0.019,
+          "photographs": [
+            "c006"
+          ],
+          "range": [
+            0.412,
+            0.444
+          ],
+          "read_error": 1.0,
+          "second_machine_enclosed": true,
+          "second_machine_x": 0.438,
+          "x": 0.431,
+          "y": 0.0
+        },
+        "bulb-4": {
+          "drawing_offset": 0.005,
+          "drawing_x": 0.483,
+          "largest_move": 0.019,
+          "photographs": [
+            "c006"
+          ],
+          "range": [
+            0.459,
+            0.491
+          ],
+          "read_error": 1.0,
+          "second_machine_enclosed": true,
+          "second_machine_x": 0.485,
+          "x": 0.478,
+          "y": 0.0
+        },
+        "bulb-5": {
+          "drawing_offset": 0.002,
+          "drawing_x": 0.532,
+          "largest_move": 0.019,
+          "photographs": [
+            "c006"
+          ],
+          "range": [
+            0.511,
+            0.542
+          ],
+          "read_error": 1.0,
+          "second_machine_enclosed": true,
+          "second_machine_x": 0.533,
+          "x": 0.53,
+          "y": 0.0
+        },
+        "bulb-6": {
+          "drawing_offset": 0.005,
+          "drawing_x": 0.582,
+          "largest_move": 0.019,
+          "photographs": [
+            "c006"
+          ],
+          "range": [
+            0.558,
+            0.589
+          ],
+          "read_error": 1.0,
+          "second_machine_enclosed": true,
+          "second_machine_x": 0.579,
+          "x": 0.577,
+          "y": 0.0
+        },
+        "bulb-7": {
+          "drawing_offset": 0.01,
+          "drawing_x": 0.646,
+          "largest_move": 0.009,
+          "located_y": 0.032,
+          "photographs": [
+            "c004",
+            "c006"
+          ],
+          "pixels": 1.1,
+          "range": [
+            0.627,
+            0.645
+          ],
+          "read_error": 1.0,
+          "second_machine_enclosed": true,
+          "second_machine_x": 0.642,
+          "x": 0.636,
+          "y": 0.0
+        },
+        "bulb-8": {
+          "drawing_offset": 0.008,
+          "drawing_x": 0.725,
+          "largest_move": 0.012,
+          "located_y": 0.029,
+          "photographs": [
+            "c004",
+            "c006"
+          ],
+          "pixels": 0.5,
+          "range": [
+            0.705,
+            0.729
+          ],
+          "read_error": 1.0,
+          "second_machine_enclosed": true,
+          "second_machine_x": 0.717,
+          "x": 0.717,
+          "y": 0.0
+        },
+        "bulb-9": {
+          "drawing_offset": 0.013,
+          "drawing_x": 0.807,
+          "largest_move": 0.015,
+          "located_y": 0.03,
+          "photographs": [
+            "c004",
+            "c006"
+          ],
+          "pixels": 0.2,
+          "range": [
+            0.779,
+            0.809
+          ],
+          "read_error": 1.0,
+          "second_machine_enclosed": false,
+          "second_machine_x": 0.792,
+          "x": 0.794,
+          "y": 0.0
+        }
+      }
+    },
+    "photographs": {
+      "c004": {
+        "across": [
+          0.188,
+          0.91
+        ],
+        "controls": 53,
+        "image": {
+          "height": 1603,
+          "path": "nascar-2005-positions-2026-12-24/c004_pinside_forum_1944111_5b219fb59d2d.jpg",
+          "root": "review-artifacts",
+          "sha256": "8e9c8f7e6d78f984f8115dd9a8d76e4b2067a0649b0cce9573f779aadb39253e",
+          "width": 1197
+        },
+        "largest_pixels": 2.9,
+        "locator": "NASCAR machine, whole playfield from the front, Pinside post 1944111",
+        "rms_pixels": 1.3
+      },
+      "c006": {
+        "across": [
+          0.065,
+          0.899
+        ],
+        "controls": 45,
+        "image": {
+          "height": 1197,
+          "path": "nascar-2005-positions-2026-12-24/c006_pinside_forum_1944111_80a51b88da7d.jpg",
+          "root": "review-artifacts",
+          "sha256": "8040eb3bc8e05269786a7d0facf537d8c36d5879a6d6f52bae74a73f662ded66",
+          "width": 1603
+        },
+        "largest_pixels": 5.7,
+        "locator": "the same NASCAR machine from the left, hauler removed, Pinside post 1944111",
+        "rms_pixels": 2.2
+      },
+      "c506": {
+        "across": [
+          0.188,
+          0.727
+        ],
+        "controls": 35,
+        "image": {
+          "height": 2048,
+          "path": "nascar-2005-positions-2026-12-24/c506_pinside_forum_7601180_6e4c74f50ce2.jpg",
+          "root": "review-artifacts",
+          "sha256": "4c2ee2ac94c33d0d30b3ff0bfdc6b1c6ab1444f9e084ede9c22786c066103bd2",
+          "width": 1536
+        },
+        "largest_pixels": 1.2,
+        "locator": "Dale Jr. machine from the front, Pinside post 7601180",
+        "rms_pixels": 0.4
+      }
+    },
+    "photographs_read_by": {
+      "date": "2026-12-24",
+      "method": "The insert windows were found in each photograph by matching the table's picture around them; the rings and slots at the sides and the bulbs of the back panel were read by the curator on enlargements. The bulbs' second reads are the centres of the white caps' bright areas (over 120 of 255) for the six left ones, except that of the partly hidden third, which comes from its free edges and its neighbours' size, and a second look at fresh enlargements for the four clear ones.",
+      "verification": "Every bulb was compared with the location drawing and, where it shows, with a photograph of a second machine."
+    },
+    "positions": {
+      "gi-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-1",
+        "x": 0.797,
+        "y": 0.085
+      },
+      "gi-10": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-10",
+        "x": 0.746,
+        "y": 0.264
+      },
+      "gi-11": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-11",
+        "x": 0.885,
+        "y": 0.315
+      },
+      "gi-12": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-12",
+        "x": 0.895,
+        "y": 0.344
+      },
+      "gi-13": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-13",
+        "x": 0.145,
+        "y": 0.472
+      },
+      "gi-14": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-14",
+        "x": 0.084,
+        "y": 0.571
+      },
+      "gi-15": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-15",
+        "x": 0.856,
+        "y": 0.574
+      },
+      "gi-16": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-16",
+        "x": 0.268,
+        "y": 0.739
+      },
+      "gi-17": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-17",
+        "x": 0.713,
+        "y": 0.739
+      },
+      "gi-18": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-18",
+        "x": 0.182,
+        "y": 0.768
+      },
+      "gi-19": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-19",
+        "x": 0.773,
+        "y": 0.775
+      },
+      "gi-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-2",
+        "x": 0.392,
+        "y": 0.093
+      },
+      "gi-20": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-20",
+        "x": 0.234,
+        "y": 0.785
+      },
+      "gi-21": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-21",
+        "x": 0.726,
+        "y": 0.793
+      },
+      "gi-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-3",
+        "x": 0.15,
+        "y": 0.112
+      },
+      "gi-4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-4",
+        "x": 0.668,
+        "y": 0.144
+      },
+      "gi-5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-5",
+        "x": 0.773,
+        "y": 0.166
+      },
+      "gi-6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-6",
+        "x": 0.329,
+        "y": 0.177
+      },
+      "gi-7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-7",
+        "x": 0.768,
+        "y": 0.183
+      },
+      "gi-8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-8",
+        "x": 0.214,
+        "y": 0.187
+      },
+      "gi-9": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-9",
+        "x": 0.216,
+        "y": 0.236
+      },
+      "left-middle-insert": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "left-middle-insert",
+        "x": 0.469,
+        "y": 0.627
+      },
+      "left-spinner-insert": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "left-spinner-insert",
+        "x": 0.173,
+        "y": 0.297
+      },
+      "left-uk-deflector": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0052,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "left-uk-slot",
+        "x": 0.1,
+        "y": 0.635
+      },
+      "lower-magnet-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "switch-map"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "lower-magnet-left",
+        "x": 0.164,
+        "y": 0.831
+      },
+      "lower-magnet-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "switch-map"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "lower-magnet-right",
+        "x": 0.264,
+        "y": 0.862
+      },
+      "lower-test-car-flasher": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0196,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "lower-test-car-flasher",
+        "x": 0.564,
+        "y": 0.275
+      },
+      "right-middle-insert": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "right-middle-insert",
+        "x": 0.51,
+        "y": 0.627
+      },
+      "right-spinner-insert": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "right-spinner-insert",
+        "x": 0.695,
+        "y": 0.218
+      },
+      "right-uk-deflector": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "right-uk-slot",
+        "x": 0.89,
+        "y": 0.642
+      },
+      "switch-34": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "switch-map"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "lower-opto-middle",
+        "x": 0.214,
+        "y": 0.846
+      },
+      "switch-35": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "switch-map"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "middle-opto-recess",
+        "x": 0.096,
+        "y": 0.809
+      },
+      "switch-37": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0068,
+            "page": "underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "switch-map"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "lower-left-opto-window",
+        "x": 0.069,
+        "y": 0.801
+      },
+      "switch-47": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "switch-map"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "top-opto-recess",
+        "x": 0.916,
+        "y": 0.211
+      },
+      "switch-48": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "switch-map"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "upper-right-opto-window",
+        "x": 0.922,
+        "y": 0.225
+      },
+      "track-exit-popper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0068,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "track-exit-popper",
+        "x": 0.528,
+        "y": 0.941
+      },
+      "upper-magnet": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "upper-magnet",
+        "x": 0.896,
+        "y": 0.172
+      },
+      "upper-test-car-flasher": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "upper-test-car-flasher",
+        "x": 0.27,
+        "y": 0.123
+      }
+    },
+    "read_by": {
+      "date": "2026-12-24",
+      "method": "The socket circles of the wiring drawing are computed from the paths of the PDF page (tools/wiring_drawing.py). The drilled holes of the scanned board and of the table's picture were found as closed dark outlines, and the inserts on the location drawings by matching each one's outline. The other parts were read by the curator on gridded enlargements.",
+      "verification": "Every read was compared with the same part on the other pages. The number discs of the drawings were never read as a part."
+    },
+    "retained_artifacts": {
+      "directory": "nascar-2005-positions-2026-12-24",
+      "manifest_sha256": "2ac9facf001922a214ba3f2df05f095e2a4567be5c3ab0e017b56b6fcf180104"
+    },
+    "seed": "tools/seeds/stern/nascar-2005-register.json",
+    "seed_sha256": "0921043085477695456c83f462a9c8cd34e917de8ea745a4736421951dca2f40",
+    "trough": {
+      "image": {
+        "height": 1430,
+        "path": "nascar-2005-positions-2026-12-24/trough-pdf102-130dpi.png",
+        "root": "review-artifacts",
+        "sha256": "6dbc545026c88492a05371fc39ba5e9b3f0f5b6078a3cef01d7383339b466baa",
+        "width": 1105
+      },
+      "locator": "Service manual, PDF page 102, the 4-ball trough from the side, rendered at 130 dpi.",
+      "places": {
+        "trough-1": {
+          "share": 0.607,
+          "x": 0.72,
+          "y": 0.928
+        },
+        "trough-2": {
+          "share": 0.737,
+          "x": 0.764,
+          "y": 0.916
+        },
+        "trough-3": {
+          "share": 0.87,
+          "x": 0.809,
+          "y": 0.904
+        }
+      },
+      "slot": {
+        "trough-slot-left": 0.0091,
+        "trough-slot-right": 0.0056
+      }
+    },
+    "unplaced": {
+      "device.aux2-uk-center-up-down-post": "The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list the post. The scanned board has the two slots of the UK outlane deflectors but no hole between the flippers, where the drain opening leaves no wood in front of the flipper tips, and the bottom view (PDF 136) draws none either. The small picture on PDF 131 shows the post in front of the drain opening, but puts the two outlane deflectors 0.04 to 0.07 from their slots, so its place cannot be used. A British dealer's stock picture of a Grand Prix shows no post there, but does not say whether that machine had the kit. Resolution path: a photograph of the drain area or of the underside of a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit."
+    }
+  },
   "source_hashes": {
-    "callout_seed_sha256": "23cc159174bddbf043a6d74492b1b61d3b1548e32270e479e738bdd89e70bb45",
+    "callout_seed_sha256": "db90f68acf35d7443751254e37af7f611b5e9c0a24ca0092c32ecb30c7654d84",
+    "camera_seed_sha256": "63c029d7e3f6574007004a0c5a76a5d9d659f8707f16ceb6955aad0a87cb3b43",
     "embedded_script_sha256": "e78c4ee663dcfaf65bf4324193f6178097a0b396402a5d394474b5bd7f3aad59",
     "manual_sha256": "fdde9eedbd684f972413c14e724dc39a96107e205c737bc68594561988fa8c30",
+    "register_seed_sha256": "0921043085477695456c83f462a9c8cd34e917de8ea745a4736421951dca2f40",
     "spatial_seed_sha256": "e3bec4c84e600f64fe6ad2452da9f1964190ada51725cb9df12e066750b57c2b",
     "table_sha256": "1bb18772126a5a64fc5e67eaca9d33a09c465485323271ecbde9ac802d8d41d3",
     "world_obj_sha256": "751b57e7b646add77d62fc182391eead4b55a622819f7c0542d418d38060ddbb"
   },
   "unresolved_geometry": [
-    "Lower accelerator magnets Q25 and Q26 carry open conflict conflict.lower-accelerator-magnets-25-26-swap against DR. 7 and stay observed.",
-    "Trough switches 11-15, Windmill Motor Opto 20, Track Exit Popper 30/Q7, Car Mech Down 39, EOS 81/83, Garage Raise/Release Q14/Q5, 3-Bank Reset Q12 and Midway Sign Q29 are projections onto mechanism objects and stay observed.",
-    "Six flasher bulbs remain unlocated while preserving physical.quantity (Q30: 3, Q31: 3, Q32: 2): Q30/Q31 second bulbs (table lights f30a/f31a have is_bulb_light=false and show_bulb_mesh=false, lacking physical socket geometry), Q30/Q31 third bulbs and the upper Q32 Test Car bulb (outside DR. 7's 5-control bumper/flipper hull without distinct light objects in Zedonius 1.01), and the lower Q32 bulb (inside the hull, withheld together with its upper pair so Q32 has no spatial record).",
-    "Optional UK AUX posts 33-35 are absent from DR. 7 and the US table (only uncalibrated thumbnails appear on Page 104) and carry no placement record.",
-    "Flipper coils, Auto Launch, Upper Accelerator Magnet, lower accelerator optos 34/35/37 and other placements listed in the drawing callout check exceed 0.07 normalized on DR. 4/DR. 7 and stay observed.",
-    "General Illumination (33 standard US bulbs total): Page 109 is a mirrored bottom wiring layout without calibrated controls, so the 19 bulb-mesh playfield GI placements (gi2-gi20) stay observed while 2 of the 21 playfield sockets remain unlocated (table lights gi1 and gi21 have show_bulb_mesh=false and lack socket evidence), 10 rear-panel GI bulbs on F27 (6 Clear + 4 Yellow #44) remain unlocated (no calibrated back-panel elevation coordinates), and 2 US coin-door bulbs on F26 are cabinet/service bulbs outside the playfield plane."
+    "device.aux2-uk-center-up-down-post: The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list the post. The scanned board has the two slots of the UK outlane deflectors but no hole between the flippers, where the drain opening leaves no wood in front of the flipper tips, and the bottom view (PDF 136) draws none either. The small picture on PDF 131 shows the post in front of the drain opening, but puts the two outlane deflectors 0.04 to 0.07 from their slots, so its place cannot be used. A British dealer's stock picture of a Grand Prix shows no post there, but does not say whether that machine had the kit. Resolution path: a photograph of the drain area or of the underside of a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit."
   ],
   "version": 1,
   "without_placements": [
-    "device.aux1-uk-left-up-down-post-left-outlane-ball-deflector",
-    "device.aux2-uk-center-up-down-post",
-    "device.aux3-uk-right-up-down-post-right-outlane-ball-deflector",
-    "device.q32-test-car-flashers-x2"
+    "device.aux2-uk-center-up-down-post"
   ],
   "world_obj_export": {
     "control_cross_check": [

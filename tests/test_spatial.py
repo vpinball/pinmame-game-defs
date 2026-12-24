@@ -762,7 +762,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Space Shuttle's settled conflict removes one.
 		# Meteor's settled three-bank binding removes one.
 		# Nine Ball's settled background-sound option removes one.
-		self.assertEqual(44, report["missing_requirement_counts"]["unresolved_conflicts"])
+		# NASCAR's settled lower accelerator magnets remove one.
+		self.assertEqual(43, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.

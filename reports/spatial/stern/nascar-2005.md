@@ -6,56 +6,143 @@ Bounds: `left=0 top=0 right=952 bottom=2180`. Every canonical coordinate is x/95
 
 ## Placement status
 
-- `validated`: 119 devices
-- `observed`: 36 devices
+- `validated`: 158 devices
+- `observed`: 0 devices
 - `candidate`: 0 devices
 - controlled `not_applicable` records: 56
-- used/optional devices with no placement record: 4
+- used/optional devices with no placement record: 1
 
-  - `device.aux1-uk-left-up-down-post-left-outlane-ball-deflector`
   - `device.aux2-uk-center-up-down-post`
-  - `device.aux3-uk-right-up-down-post-right-outlane-ball-deflector`
-  - `device.q32-test-car-flashers-x2`
 
 ## Projection classes
 
-- **switch:** The centre of the VPX object the embedded script binds to each switch (trigger, gate, spinner, wall target, kicker, slingshot wall, bumper). Trough switches 11-15 are projected onto BallRelease, Track Exit Popper 30 onto Drain, Windmill Motor Opto 20 onto Rotor, Car Mech Down 39 onto TestCar, and EOS contacts 81/83 onto their flippers.
+- **switch:** The centre of the VPX object the embedded script binds to each switch (trigger, gate, spinner, wall target, kicker, slingshot wall, bumper), validated by its callout, unless the register below places the switch. The register puts the microswitches 11-13 at their rollers, the trough optos 14 and 15 at the hole over the up-kicker, the end-of-stroke contacts at the contact points, and three switches inside a mechanism on that mechanism: 20 on the windmill wheel, 30 on the popper and 39 on the test car.
 - **lamp:** The centre of the insert Light each lamp's NFadeL call drives (all 80 playfield bulb placements across lamps 1-78, including l8a/l8b and l60a/l60b).
-- **solenoid:** The kicker, plunger, bumper, slingshot wall, flipper, diverter, magnet trigger, post wall, primitive or modelled flasher dome the script binds. Garage Release (Q5) and Garage Raise (Q14) project onto TestCar, 3-Bank Reset (Q12) onto sw18, Track Exit Popper (Q7) onto Drain, and Midway Sign (Q29) onto the transformed world-space mesh bounds center of Primitive Flag (from the retained vpxtool export obj --units vpu export). For Q30/Q31 only the modelled Mini-Mars domes (FlasherT1/FlasherT2) are placed; table render lights f30a/f31a have is_bulb_light=false and show_bulb_mesh=false (withheld), the third Q30/Q31 bulbs and upper Q32 Test Car flasher lie outside DR. 7's 5-control bumper/flipper convex hull, and the lower Q32 bulb (inside the hull) is withheld together with its pair so Q32 carries no partial unmodelled placement.
-- **gi:** The 19 gi2-gi20 Light members of aGILights with show_bulb_mesh=true (excluding Opto1 and bulb-less render lights gi1 and gi21); observed only. Reconciling all 33 standard US GI bulbs (physical.quantity = 33): 19 placed playfield bulbs + 2 unlocated playfield sockets (21 playfield total) + 10 unlocated rear-panel sockets on F27 + 2 US coin-door cabinet bulbs on F26.
+- **solenoid:** The object the script binds, validated by its callout, unless the register below places the coil. A coil that moves a part takes the place of that part: Q4 the wheel, Q5 and Q14 the test car, Q12 the middle drop target, Q13 the flap on the ramp, Q21 and Q22 the diverters' shafts, Q29 the sign, Q15 and Q16 the flippers' shafts. The three coils that strike a resting ball (Q1, Q2 and Q3) take the place of that ball. The magnets, the popper Q7 and the two UK outlane deflectors stand at their own openings in the board.
+- **gi:** 31 of the 33 bulbs of an American machine: the 21 sockets of Page 109 at the holes drilled for them, and the ten bulbs of the back panel. The other two light the coin door.
 
 ## Drawing callout check
 
-A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it. It validates 122 of the 140 table placements it checks ([seed](../../../tools/seeds/stern/nascar-2005-callouts.json)); the rest keep their observed status:
+A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it. It validates 115 of the 115 table placements it checks ([seed](../../../tools/seeds/stern/nascar-2005-callouts.json)); the rest keep their observed status:
 
-- `device.q13-right-ramp-diverter.effect`: callout 13 on pdf-9, 0.075 normalized away.
-- `device.q15-left-flipper.effect`: callout 15 on pdf-9, 0.125 normalized away.
-- `device.q16-right-flipper.effect`: callout 16 on pdf-9, 0.136 normalized away.
-- `device.q2-auto-launch.effect`: callout 2 on pdf-9, 0.129 normalized away.
-- `device.q20-upper-accelerator-magnet.effect`: callout 20 on pdf-9, 0.110 normalized away.
-- `device.q21-right-track-exit-diverter.effect`: callout 21 on pdf-9, 0.089 normalized away.
-- `device.q22-left-track-exit-diverter.effect`: callout 22 on pdf-9, 0.082 normalized away.
-- `device.q3-truck-ramp-kicker.effect`: callout 3 on pdf-9, 0.117 normalized away.
-- `device.q4-truck-motor-drive.effect`: callout 4 on pdf-9, 0.103 normalized away.
-- `switch.16-shooter-lane.sensor`: callout 16 on pdf-6, 0.096 normalized away.
-- `switch.21-left-ramp-make-opto.sensor`: callout 21 on pdf-6, 0.083 normalized away.
-- `switch.34-lower-accelerator-right-opto.sensor`: callout 34 on pdf-6, 0.106 normalized away.
-- `switch.35-lower-accelerator-middle-opto.sensor`: callout 35 on pdf-6, 0.146 normalized away.
-- `switch.36-test-car-standup-x2.sensor.2`: callout 36 on pdf-6, 0.104 normalized away.
-- `switch.37-lower-accelerator-left-opto.sensor`: callout 37 on pdf-6, 0.121 normalized away.
-- `switch.47-upper-accelerator-top-opto.sensor`: callout 47 on pdf-6, 0.073 normalized away.
-- `switch.49-left-bumper.sensor`: callout 49 on pdf-6, 0.103 normalized away.
-- `switch.51-bottom-bumper.sensor`: callout 51 on pdf-6, 0.075 normalized away.
 
-## Unresolved physical geometry
+## Board, drawings and photographs
 
-- Lower accelerator magnets Q25 and Q26 carry open conflict conflict.lower-accelerator-magnets-25-26-swap against DR. 7 and stay observed.
-- Trough switches 11-15, Windmill Motor Opto 20, Track Exit Popper 30/Q7, Car Mech Down 39, EOS 81/83, Garage Raise/Release Q14/Q5, 3-Bank Reset Q12 and Midway Sign Q29 are projections onto mechanism objects and stay observed.
-- Six flasher bulbs remain unlocated while preserving physical.quantity (Q30: 3, Q31: 3, Q32: 2): Q30/Q31 second bulbs (table lights f30a/f31a have is_bulb_light=false and show_bulb_mesh=false, lacking physical socket geometry), Q30/Q31 third bulbs and the upper Q32 Test Car bulb (outside DR. 7's 5-control bumper/flipper hull without distinct light objects in Zedonius 1.01), and the lower Q32 bulb (inside the hull, withheld together with its upper pair so Q32 has no spatial record).
-- Optional UK AUX posts 33-35 are absent from DR. 7 and the US table (only uncalibrated thumbnails appear on Page 104) and carry no placement record.
-- Flipper coils, Auto Launch, Upper Accelerator Magnet, lower accelerator optos 34/35/37 and other placements listed in the drawing callout check exceed 0.07 normalized on DR. 4/DR. 7 and stay observed.
-- General Illumination (33 standard US bulbs total): Page 109 is a mirrored bottom wiring layout without calibrated controls, so the 19 bulb-mesh playfield GI placements (gi2-gi20) stay observed while 2 of the 21 playfield sockets remain unlocated (table lights gi1 and gi21 have show_bulb_mesh=false and lack socket evidence), 10 rear-panel GI bulbs on F27 (6 Clear + 4 Yellow #44) remain unlocated (no calibrated back-panel elevation coordinates), and 2 US coin-door bulbs on F26 are cabinet/service bulbs outside the playfield plane.
+The [register seed](../../../tools/seeds/stern/nascar-2005-register.json) holds every point and every control, the [camera seed](../../../tools/seeds/stern/nascar-2005-cameras.json) those of the photographs. Each check has a limit of 0.025 normalized.
+
+| Page | Controls | Largest residual | Largest leave-one-out error |
+| --- | ---: | ---: | ---: |
+| `table`: The retained table's playfield picture, redrawn on the board's drilling and cut-outs. | the frame | - | - |
+| `board`: Flat scan of a bare production board from above, 600 dpi (12689 by 27915 pixels, SHA-256 6e7f71c4c7b3e0740cac0c45b9ddfab6137e375fc28c4bdc6fdac482e42a6411), reduced four times. | 98 | 0.0122 | 0.0132 |
+| `wiring`: Service manual, PDF page 136, 'General Illumination Circuit Detailed Wiring Diagram', the board seen from below. Drawn from below, front edge at the top. | 83 | 0.0173 | 0.0177 |
+| `underside`: Service manual, PDF page 136, the same view rendered at 400 dpi for the parts without a circle of their own. | 83 | 0.0174 | 0.0177 |
+| `switch-map`: Service manual, PDF page 85, switch locations seen from above; the drawing's own image. | 76 | 0.0103 | 0.0121 |
+| `coil-map`: Service manual, PDF page 9, coil and flasher locations seen from above; the drawing's own image. | 73 | 0.0108 | 0.0125 |
+| `garage`: Photograph of the garage from above on a machine of the Dale Jr. edition, which shares the mechanical layout. | 10 | 0.0057 | 0.0120 |
+
+Parts measured on the bare board and found on a drawing, whose controls enclose them:
+
+- `gi-1` (0.797, 0.085): `wiring` 0.0009.
+- `gi-2` (0.392, 0.093): `wiring` 0.0010.
+- `gi-3` (0.15, 0.112): `wiring` 0.0031.
+- `gi-4` (0.668, 0.144): `wiring` 0.0009.
+- `gi-5` (0.773, 0.166): `wiring` 0.0028.
+- `gi-6` (0.329, 0.177): `wiring` 0.0021.
+- `gi-7` (0.768, 0.183): `wiring` 0.0001.
+- `gi-8` (0.214, 0.187): `wiring` 0.0009.
+- `gi-9` (0.216, 0.236): `wiring` 0.0013.
+- `gi-10` (0.746, 0.264): `wiring` 0.0012.
+- `gi-11` (0.885, 0.315): `wiring` 0.0009.
+- `gi-12` (0.895, 0.344): `wiring` 0.0006.
+- `gi-13` (0.145, 0.472): `wiring` 0.0029.
+- `gi-14` (0.084, 0.571): `wiring` 0.0040.
+- `gi-15` (0.856, 0.574): `wiring` 0.0026.
+- `gi-16` (0.268, 0.739): `wiring` 0.0039.
+- `gi-17` (0.713, 0.739): `wiring` 0.0025.
+- `gi-18` (0.182, 0.768): `wiring` 0.0042.
+- `gi-19` (0.773, 0.775): `wiring` 0.0022.
+- `gi-20` (0.234, 0.785): `wiring` 0.0036.
+- `gi-21` (0.726, 0.793): `wiring` 0.0030.
+- `upper-test-car-flasher` (0.27, 0.123): `wiring` 0.0020.
+- `lower-test-car-flasher` (0.564, 0.275): `wiring` 0.0196.
+- `left-spinner-insert` (0.173, 0.297): `wiring` 0.0041.
+- `right-spinner-insert` (0.695, 0.218): `wiring` 0.0020.
+- `left-middle-insert` (0.469, 0.627): `wiring` 0.0022.
+- `right-middle-insert` (0.51, 0.627): `wiring` 0.0027.
+- `switch-35` (0.096, 0.809): `switch-map` 0.0034.
+- `switch-47` (0.916, 0.211): `switch-map` 0.0034.
+- `left-uk-deflector` (0.1, 0.635): `underside` 0.0052.
+- `right-uk-deflector` (0.89, 0.642): `underside` 0.0040.
+- `switch-37` (0.069, 0.801): `underside` 0.0068, `switch-map` 0.0014.
+- `switch-48` (0.922, 0.225): `underside` 0.0010, `switch-map` 0.0032.
+- `switch-34` (0.214, 0.846): `underside` 0.0045, `switch-map` 0.0014.
+- `lower-magnet-left` (0.164, 0.831): `underside` 0.0041, `switch-map` 0.0021.
+- `lower-magnet-right` (0.264, 0.862): `underside` 0.0025, `switch-map` 0.0015.
+- `upper-magnet` (0.896, 0.172): `underside` 0.0012.
+- `track-exit-popper` (0.528, 0.941): `underside` 0.0068.
+
+Table objects that the board, a drawing or the photograph confirms; the table's coordinate stays:
+
+- `motor`, Rotor (0.265173, 0.083486): `switch-map` 0.0047.
+- `left-ramp-opto`, sw21 (0.267507, 0.107045): `switch-map` 0.0069.
+- `test-car`, TestCar (0.51865, 0.233143): `board` 0.0117.
+- `left-garage-target`, sw36a (0.544158, 0.253243): `garage` 0.0013.
+- `right-garage-target`, sw36b (0.602325, 0.25525): `garage` 0.0026.
+- `left-bumper`, sw49 (0.405862, 0.141908): `wiring` 0.0050.
+- `bottom-bumper`, sw51 (0.592702, 0.182921): `wiring` 0.0011.
+- `drop-target-bank`, sw18 (0.846493, 0.395302): `board` 0.0096.
+- `left-slingshot`, LeftSlingShot (0.280532, 0.70597): `board` 0.0123, `underside` 0.0049.
+- `right-slingshot`, RightSlingShot (0.698894, 0.706744): `board` 0.0188, `underside` 0.0169.
+- `left-flipper`, LeftFlipper (0.322479, 0.818349): `board` 0.0042, `wiring` 0.0070.
+- `right-flipper`, RightFlipper (0.654412, 0.818349): `board` 0.0037, `wiring` 0.0055.
+- `left-track-diverter`, LDiverter (0.069571, 0.256851): `board` 0.0038, `wiring` 0.0013.
+- `right-track-diverter`, RDiverter (0.901719, 0.458378): `board` 0.0027, `wiring` 0.0042.
+- `midway-sign`, Flag (0.076829, 0.408613): `board` 0.0159, `underside` 0.0163.
+- `left-dome`, FlasherT1 (0.097616, 0.598624): `board` 0.0128, `wiring` 0.0096.
+- `right-dome`, FlasherT2 (0.878184, 0.600255): `board` 0.0077, `wiring` 0.0050.
+- `shooter-ball`, sw16 (0.944853, 0.901204): `coil-map` 0.0228.
+
+Parts that rest on one drawing alone. The drawing draws the part itself, and the page's controls enclose it:
+
+- `left-flipper-contact` (0.34, 0.791) on `underside`.
+- `right-flipper-contact` (0.708, 0.826) on `underside`.
+- `right-ramp-diverter` (0.936, 0.301) on `coil-map`.
+- `trough-up-kicker` (0.853, 0.892) on `underside`.
+- `trough-1` (0.72, 0.928): 0.607 of the way along the ball channel on the trough's side view (PDF 102), between the channel's ends on `underside`.
+- `trough-2` (0.764, 0.916): 0.737 of the way along the ball channel on the trough's side view (PDF 102), between the channel's ends on `underside`.
+- `trough-3` (0.809, 0.904): 0.87 of the way along the ball channel on the trough's side view (PDF 102), between the channel's ends on `underside`.
+
+The left end of the channel lies beyond the controls of the bottom view. The slot cut in the bare board runs the same way: its left and right ends lie 0.0091 and 0.0056 from the drawn ones.
+
+## Back panel
+
+The ten bulbs stand on the upright panel at the rear edge. Two photographs of one NASCAR locate the four right ones by themselves and put them 0.031 in front of the edge; one of the two photographs shows the six left ones, which are taken at that distance. The coil location drawing is the separate source; its limit is 0.02. A Dale Jr. machine, photographed separately, is given for comparison and decides nothing.
+
+The controls lie on the board, in front of the panel and below the bulbs. They reach beyond every bulb to the left and to the right, but not in depth or height. Each bulb was therefore placed again with other lenses: 5 percent more or less focal length and the fitted one, each with and without distortion, in every combination for the two photographs, and with its reads moved along the row by the distance between two readings, at least 1 pixel. The distance to the edge changes between 0.018 and 0.043 then, but no bulb moves along the panel by more than 0.019.
+
+| Photograph | Controls | From x to x | RMS, pixels | Largest, pixels |
+| --- | ---: | --- | ---: | ---: |
+| `c004`: NASCAR machine, whole playfield from the front, Pinside post 1944111 | 53 | 0.188 to 0.91 | 1.3 | 2.9 |
+| `c006`: the same NASCAR machine from the left, hauler removed, Pinside post 1944111 | 45 | 0.065 to 0.899 | 2.2 | 5.7 |
+| `c506`: Dale Jr. machine from the front, Pinside post 7601180 | 35 | 0.188 to 0.727 | 0.4 | 1.2 |
+
+| Bulb | Photographs, x | Drawing, x | Difference | Read error, pixels | Range with other lenses and reads | Dale Jr. machine, x |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| `bulb-1` | 0.093 | 0.1 | 0.007 | 1.0 | 0.075 to 0.107 | 0.119, beyond its controls |
+| `bulb-2` | 0.137 | 0.145 | 0.008 | 1.0 | 0.119 to 0.151 | not visible |
+| `bulb-3` | 0.431 | 0.433 | 0.002 | 1.0 | 0.412 to 0.444 | 0.438 |
+| `bulb-4` | 0.478 | 0.483 | 0.005 | 1.0 | 0.459 to 0.491 | 0.485 |
+| `bulb-5` | 0.53 | 0.532 | 0.002 | 1.0 | 0.511 to 0.542 | 0.533 |
+| `bulb-6` | 0.577 | 0.582 | 0.005 | 1.0 | 0.558 to 0.589 | 0.579 |
+| `bulb-7` | 0.636 | 0.646 | 0.01 | 1.0 | 0.627 to 0.645 | 0.642 |
+| `bulb-8` | 0.717 | 0.725 | 0.008 | 1.0 | 0.705 to 0.729 | 0.717 |
+| `bulb-9` | 0.794 | 0.807 | 0.013 | 1.0 | 0.779 to 0.809 | 0.792, beyond its controls |
+| `bulb-10` | 0.867 | 0.882 | 0.015 | 1.0 | 0.848 to 0.886 | 0.866, beyond its controls |
+
+## Without a place
+
+- `device.aux2-uk-center-up-down-post`: The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list the post. The scanned board has the two slots of the UK outlane deflectors but no hole between the flippers, where the drain opening leaves no wood in front of the flipper tips, and the bottom view (PDF 136) draws none either. The small picture on PDF 131 shows the post in front of the drain opening, but puts the two outlane deflectors 0.04 to 0.07 from their slots, so its place cannot be used. A British dealer's stock picture of a Grand Prix shows no post there, but does not say whether that machine had the kit. Resolution path: a photograph of the drain area or of the underside of a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit.
 
 ## Promotion decision
 
-partial: every used device except Q32 Test Car Flashers (X2) has a placement or a controlled not-applicable record (while Q32 and the three optional UK AUX posts omit spatial records, bulbs 2-3 of Q30/Q31 remain unlocated, and GI leaves 2 playfield sockets and 10 rear-panel sockets unlocated alongside 2 coin-door bulbs); conflict.lower-accelerator-magnets-25-26-swap, mechanism projections, unlocated flasher/GI bulbs, unvalidated offsets and observed GI keep spatial_placement and unresolved_conflicts in coverage.missing.
+Partial. Every device of the standard machine has a validated placement or a controlled not-applicable record. The centre post of the optional UK kit has no place that a drawing, a board or a photograph supports, so spatial_placement stays in coverage.missing.
