@@ -687,7 +687,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 681 | 1979 | Shock | Taito | partial | 6% |
 | 682 | 1979 | Aristocrat (Shuffle) (L-1) | Williams | partial | 6% |
 | 683 | 1979 | Flash | Williams | partial | 13% |
-| 684 | 1979 | Gorgar | Williams | partial | 81% |
+| 684 | 1979 | Gorgar | Williams | author_ready | 100% |
 | 685 | 1979 | King Tut (Shuffle) (L-1) | Williams | partial | 6% |
 | 686 | 1979 | Laser Ball | Williams | partial | 13% |
 | 687 | 1979 | Stellar Wars | Williams | partial | 13% |

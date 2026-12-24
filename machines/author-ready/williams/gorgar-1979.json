@@ -9,19 +9,15 @@
     "dimensions": {
       "address_enumeration": "validated",
       "catalog_identity": "validated",
-      "mechanisms": "observed",
-      "physical_wiring": "observed",
-      "recreation_knowledge": "observed",
-      "semantic_naming": "observed",
-      "spatial_placement": "observed",
-      "variant_coverage": "observed"
+      "mechanisms": "validated",
+      "physical_wiring": "validated",
+      "recreation_knowledge": "validated",
+      "semantic_naming": "validated",
+      "spatial_placement": "validated",
+      "variant_coverage": "validated"
     },
-    "missing": [
-      "output_semantics",
-      "spatial_placement",
-      "variant_differences"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -223,8 +219,8 @@
       "flags": 0,
       "id": "grgar_l2",
       "manufacturer": "Williams",
-      "physical_compatibility": "unknown",
-      "variant_notes": "Williams-labelled pit-flasher coil-stack guard. PinMAME source reports no confirmation of a release or play on original hardware.",
+      "physical_compatibility": "identical",
+      "variant_notes": "Game ROM revision that skips a pit flash while more than two coil commands are queued. All other ROMs equal L-1's, and it reads and drives the same devices. PinMAME's source says that a release or use on original hardware is not confirmed.",
       "year": "1979"
     },
     {
@@ -276,6 +272,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.advance"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -303,9 +302,10 @@
       "id": "switch.auto-up-manual-down",
       "kind": "switch",
       "label": "Auto-Up / Manual-Down",
+      "normally_closed": false,
       "physical": {
         "location": "coin door",
-        "notes": "Two-position service selector. Public 1 is Auto-Up."
+        "notes": "Two-position service selector. Public 1 is Auto-Up. It has no rest state, and normally_closed follows that public convention."
       },
       "provenance": {
         "source_refs": [
@@ -314,6 +314,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.auto-manual"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -352,6 +355,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.cpu-diagnostic"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -390,6 +396,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.sound-diagnostic"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -428,6 +437,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.master-command-enter"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -480,6 +492,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -538,6 +553,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -595,6 +613,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.start"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -652,6 +673,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -709,6 +733,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -766,6 +793,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -824,6 +854,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.slam-tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -881,6 +914,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.high-score-reset"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -928,7 +964,8 @@
       "label": "Outhole",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the outhole opening in the board, in which the drained ball rests."
       },
       "provenance": {
         "source_refs": [
@@ -945,18 +982,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.533351,
-            "y": 0.964159
+            "x": 0.555,
+            "y": 0.94
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -991,7 +1031,8 @@
       "label": "Left Outside Rollover",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the slot in the board through which the rollover wire stands."
       },
       "provenance": {
         "source_refs": [
@@ -1008,18 +1049,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.035078,
-            "y": 0.714539
+            "x": 0.035,
+            "y": 0.713
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1054,7 +1098,8 @@
       "label": "D Rollover",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the slot in the board through which the rollover wire stands."
       },
       "provenance": {
         "source_refs": [
@@ -1071,18 +1116,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.099859,
-            "y": 0.701368
+            "x": 0.1,
+            "y": 0.698
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1117,7 +1165,8 @@
       "label": "Left Kicker",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the slot of the kicker arm in the board; its two leaf contacts stand on either side of the slot."
       },
       "provenance": {
         "source_refs": [
@@ -1134,18 +1183,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.224236,
-            "y": 0.705251
+            "x": 0.206,
+            "y": 0.715
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1180,7 +1232,8 @@
       "label": "Lower Left Standup",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the hole in the board behind the rubber, where the leaf switch stands."
       },
       "provenance": {
         "source_refs": [
@@ -1196,19 +1249,22 @@
             "id": "placement.switch-13",
             "provenance": {
               "source_refs": [
-                "vpx.gorgar-retro-table",
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-retro-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.074437,
-            "y": 0.580236
+            "x": 0.07,
+            "y": 0.58
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1243,7 +1299,8 @@
       "label": "1 Target",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the opening in the board in which the target stands."
       },
       "provenance": {
         "source_refs": [
@@ -1260,18 +1317,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.083246,
-            "y": 0.527482
+            "x": 0.061,
+            "y": 0.527
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1306,7 +1366,8 @@
       "label": "Eject Hole",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the eject hole; the contact that senses the ball is on the kicker assembly below it."
       },
       "provenance": {
         "source_refs": [
@@ -1323,18 +1384,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.073267,
-            "y": 0.39425
+            "x": 0.075,
+            "y": 0.396
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1369,7 +1433,8 @@
       "label": "Middle Left Standup",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the hole in the board behind the rubber, where the leaf switch stands."
       },
       "provenance": {
         "source_refs": [
@@ -1386,18 +1451,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.167899,
-            "y": 0.407047
+            "x": 0.167,
+            "y": 0.417
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1432,7 +1500,8 @@
       "label": "Upper Left Standup",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the hole in the board behind the rubber, where the leaf switch stands."
       },
       "provenance": {
         "source_refs": [
@@ -1449,18 +1518,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.098772,
-            "y": 0.305265
+            "x": 0.1,
+            "y": 0.323
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1495,7 +1567,8 @@
       "label": "G-O-R G Drop Target",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the raised drop target; the contact that reads it is on the target bank below the board. Position extrapolated from photographs of two boards that agree within 0.003 (assembled-top-1: 0.0869 beyond its controls, 12 controls held out over 0.1878, worst error 0.0041; lit-rear: 0.0869 beyond its controls, 10 controls held out over 0.2264, worst error 0.0049)."
       },
       "provenance": {
         "source_refs": [
@@ -1512,10 +1585,12 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1523,7 +1598,7 @@
             "y": 0.244174
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1558,7 +1633,8 @@
       "label": "G-O-R O Drop Target",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the raised drop target; the contact that reads it is on the target bank below the board. Position extrapolated from photographs of two boards that agree within 0.004 (assembled-top-1: 0.0956 beyond its controls, 14 controls held out over 0.1988, worst error 0.0041; lit-rear: 0.0956 beyond its controls, 10 controls held out over 0.2264, worst error 0.0049)."
       },
       "provenance": {
         "source_refs": [
@@ -1575,10 +1651,12 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1586,7 +1664,7 @@
             "y": 0.214792
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1621,7 +1699,8 @@
       "label": "G-O-R R Drop Target",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the raised drop target; the contact that reads it is on the target bank below the board. Position extrapolated from photographs of two boards that agree within 0.0036 (assembled-top-1: 0.1058 beyond its controls, 16 controls held out over 0.2252, worst error 0.0043; lit-rear: 0.1058 beyond its controls, 10 controls held out over 0.2264, worst error 0.0049)."
       },
       "provenance": {
         "source_refs": [
@@ -1638,10 +1717,12 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1649,7 +1730,7 @@
             "y": 0.183764
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1685,7 +1766,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Bank all-down series input for the three drop targets."
+        "notes": "Bank all-down series input for the three drop targets. Position: the middle target of the bank whose series contact it is. Position extrapolated from photographs of two boards that agree within 0.004 (assembled-top-1: 0.0956 beyond its controls, 14 controls held out over 0.1988, worst error 0.0041; lit-rear: 0.0956 beyond its controls, 10 controls held out over 0.2264, worst error 0.0049)."
       },
       "provenance": {
         "source_refs": [
@@ -1702,18 +1783,20 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.099002,
-            "y": 0.214243
+            "x": 0.099265,
+            "y": 0.214792
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1748,7 +1831,8 @@
       "label": "G-O-R Drop Targets Standup",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the notch in the board behind the bank's slot, where the leaf switch stands."
       },
       "provenance": {
         "source_refs": [
@@ -1764,19 +1848,22 @@
             "id": "placement.switch-22",
             "provenance": {
               "source_refs": [
-                "vpx.gorgar-retro-table",
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-retro-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.068396,
-            "y": 0.211387
+            "x": 0.058,
+            "y": 0.215
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1812,7 +1899,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "SS20 specifies contact gap and followthrough for this magnet switch.",
+        "notes": "A white cap on a sprung post at the rear of the pit closes this leaf switch when the ball presses it. SS20 specifies its contact gap and followthrough. Position: the hole in the board in which the magnet switch stands.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -1831,18 +1918,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.171218,
-            "y": 0.079661
+            "x": 0.145,
+            "y": 0.043
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1877,7 +1967,8 @@
       "label": "Middle Lower Standup",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the hole in the board behind the rubber, where the leaf switch stands."
       },
       "provenance": {
         "source_refs": [
@@ -1893,19 +1984,22 @@
             "id": "placement.switch-24",
             "provenance": {
               "source_refs": [
-                "vpx.gorgar-retro-table",
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-retro-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.359365,
-            "y": 0.137676
+            "x": 0.356,
+            "y": 0.14
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1940,7 +2034,8 @@
       "label": "Middle Upper Standup",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the hole in the board behind the rubber, where the leaf switch stands."
       },
       "provenance": {
         "source_refs": [
@@ -1957,18 +2052,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.416951,
-            "y": 0.085455
+            "x": 0.407,
+            "y": 0.094
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2003,7 +2101,8 @@
       "label": "A Rollover",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the slot in the board through which the rollover wire stands."
       },
       "provenance": {
         "source_refs": [
@@ -2020,18 +2119,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.504686,
-            "y": 0.144124
+            "x": 0.505,
+            "y": 0.148
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2066,7 +2168,8 @@
       "label": "B Rollover",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the slot in the board through which the rollover wire stands."
       },
       "provenance": {
         "source_refs": [
@@ -2083,18 +2186,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.615671,
-            "y": 0.144124
+            "x": 0.615,
+            "y": 0.148
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2129,7 +2235,8 @@
       "label": "C Rollover",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the slot in the board through which the rollover wire stands."
       },
       "provenance": {
         "source_refs": [
@@ -2146,18 +2253,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.724584,
-            "y": 0.144124
+            "x": 0.724,
+            "y": 0.149
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2193,6 +2303,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
+        "notes": "A long leaf switch with a round weight, screwed to the underside next to the player's right edge. A printed label TILT SWITCH stands beside it. Position: the weighted leaf switch below the board. Position extrapolated from photographs of two boards that agree within 0.0181 (wired-underside-1: 0.072 beyond its controls, 2 controls held out over 0.2371, worst error 0.0068; wired-underside-2: 0.072 beyond its controls, 2 controls held out over 0.1946, worst error 0.0272).",
         "switch_type": "tilt"
       },
       "provenance": {
@@ -2200,6 +2311,27 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-29",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-underside",
+                "photos.gorgar-threads",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.914,
+            "y": 0.808
+          }
         ],
         "status": "validated"
       },
@@ -2236,7 +2368,8 @@
       "label": "Spinner",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position extrapolated from photographs of two boards that agree within 0.0141 (assembled-top-2: 0.0077 beyond its controls, 2 controls held out over 0.0457, worst error 0.0047; lit-rear: 0.0381 beyond its controls, 5 controls held out over 0.0996, worst error 0.004)."
       },
       "provenance": {
         "source_refs": [
@@ -2253,10 +2386,12 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2264,7 +2399,7 @@
             "y": 0.339829
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2299,7 +2434,8 @@
       "label": "2 Target",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the opening in the board in which the target stands."
       },
       "provenance": {
         "source_refs": [
@@ -2316,18 +2452,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.800462,
-            "y": 0.43403
+            "x": 0.821,
+            "y": 0.432
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2362,7 +2501,8 @@
       "label": "3 Target",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the opening in the board in which the target stands."
       },
       "provenance": {
         "source_refs": [
@@ -2379,18 +2519,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.813772,
-            "y": 0.480736
+            "x": 0.834,
+            "y": 0.479
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2425,7 +2568,8 @@
       "label": "4 Target",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the opening in the board in which the target stands."
       },
       "provenance": {
         "source_refs": [
@@ -2442,18 +2586,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.827428,
-            "y": 0.527002
+            "x": 0.848,
+            "y": 0.526
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2488,7 +2635,8 @@
       "label": "Right Outside Rollover",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the slot in the board through which the rollover wire stands."
       },
       "provenance": {
         "source_refs": [
@@ -2505,18 +2653,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.866433,
-            "y": 0.714372
+            "x": 0.866,
+            "y": 0.715
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2551,7 +2702,8 @@
       "label": "E Rollover",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the slot in the board through which the rollover wire stands."
       },
       "provenance": {
         "source_refs": [
@@ -2568,18 +2720,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.801998,
-            "y": 0.699681
+            "x": 0.802,
+            "y": 0.7
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2614,7 +2769,8 @@
       "label": "Right Kicker",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the slot of the kicker arm in the board; its two leaf contacts stand on either side of the slot."
       },
       "provenance": {
         "source_refs": [
@@ -2631,18 +2787,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.675802,
-            "y": 0.706154
+            "x": 0.694,
+            "y": 0.716
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2677,7 +2836,8 @@
       "label": "Left Jet Bumper",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the jet bumper's centre."
       },
       "provenance": {
         "source_refs": [
@@ -2694,18 +2854,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.374475,
-            "y": 0.285132
+            "x": 0.372,
+            "y": 0.286
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2740,7 +2903,8 @@
       "label": "Top Jet Bumper",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the jet bumper's centre."
       },
       "provenance": {
         "source_refs": [
@@ -2757,18 +2921,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.576073,
-            "y": 0.259472
+            "x": 0.575,
+            "y": 0.26
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2803,7 +2970,8 @@
       "label": "Bottom Jet Bumper",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the jet bumper's centre."
       },
       "provenance": {
         "source_refs": [
@@ -2820,18 +2988,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.522179,
-            "y": 0.356112
+            "x": 0.521,
+            "y": 0.357
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2866,7 +3037,8 @@
       "label": "G-A-R Drop Targets Standup",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the notch in the board behind the bank's slot, where the leaf switch stands."
       },
       "provenance": {
         "source_refs": [
@@ -2883,18 +3055,20 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.486562,
-            "y": 0.408506
+            "x": 0.504,
+            "y": 0.401
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2929,7 +3103,8 @@
       "label": "G-A-R G Drop Target",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the raised drop target; the contact that reads it is on the target bank below the board."
       },
       "provenance": {
         "source_refs": [
@@ -2946,10 +3121,12 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2957,7 +3134,7 @@
             "y": 0.393237
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2992,7 +3169,8 @@
       "label": "G-A-R A Drop Target",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the raised drop target; the contact that reads it is on the target bank below the board."
       },
       "provenance": {
         "source_refs": [
@@ -3009,10 +3187,12 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3020,7 +3200,7 @@
             "y": 0.413501
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -3055,7 +3235,8 @@
       "label": "G-A-R R Drop Target",
       "normally_closed": false,
       "physical": {
-        "location": "playfield"
+        "location": "playfield",
+        "notes": "Position: the raised drop target; the contact that reads it is on the target bank below the board."
       },
       "provenance": {
         "source_refs": [
@@ -3072,10 +3253,12 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3083,7 +3266,7 @@
             "y": 0.434017
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -3119,7 +3302,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Bank all-down series input for the three drop targets."
+        "notes": "Bank all-down series input for the three drop targets. Position: the middle target of the bank whose series contact it is."
       },
       "provenance": {
         "source_refs": [
@@ -3136,18 +3319,20 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.473652,
-            "y": 0.413585
+            "x": 0.474002,
+            "y": 0.413501
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -4176,6 +4361,9 @@
       "id": "switch.unused-flipper-column-position-81",
       "kind": "virtual",
       "label": "Unused flipper-column position 81",
+      "physical": {
+        "notes": "Generic flipper-column bit that Gorgar's driver never copies into the matrix, so the ROM never reads it."
+      },
       "provenance": {
         "source_refs": [
           "pinmame.system-6",
@@ -4259,6 +4447,9 @@
       "id": "switch.unused-flipper-column-position-83",
       "kind": "virtual",
       "label": "Unused flipper-column position 83",
+      "physical": {
+        "notes": "Generic flipper-column bit that Gorgar's driver never copies into the matrix, so the ROM never reads it."
+      },
       "provenance": {
         "source_refs": [
           "pinmame.system-6",
@@ -4342,6 +4533,9 @@
       "id": "switch.unused-flipper-column-position-85",
       "kind": "virtual",
       "label": "Unused flipper-column position 85",
+      "physical": {
+        "notes": "Generic flipper-column bit that Gorgar's driver never copies into the matrix, so the ROM never reads it."
+      },
       "provenance": {
         "source_refs": [
           "pinmame.system-6",
@@ -4380,6 +4574,9 @@
       "id": "switch.unused-flipper-column-position-86",
       "kind": "virtual",
       "label": "Unused flipper-column position 86",
+      "physical": {
+        "notes": "Generic flipper-column bit that Gorgar's driver never copies into the matrix, so the ROM never reads it."
+      },
       "provenance": {
         "source_refs": [
           "pinmame.system-6",
@@ -4418,6 +4615,9 @@
       "id": "switch.unused-flipper-column-position-87",
       "kind": "virtual",
       "label": "Unused flipper-column position 87",
+      "physical": {
+        "notes": "Generic flipper-column bit that Gorgar's driver never copies into the matrix, so the ROM never reads it."
+      },
       "provenance": {
         "source_refs": [
           "pinmame.system-6",
@@ -4456,6 +4656,9 @@
       "id": "switch.unused-flipper-column-position-88",
       "kind": "virtual",
       "label": "Unused flipper-column position 88",
+      "physical": {
+        "notes": "Generic flipper-column bit that Gorgar's driver never copies into the matrix, so the ROM never reads it."
+      },
       "provenance": {
         "source_refs": [
           "pinmame.system-6",
@@ -5167,7 +5370,7 @@
   ],
   "knowledge": {
     "path": "knowledge/williams/gorgar-1979.md",
-    "status": "partial"
+    "status": "complete"
   },
   "machine": {
     "id": "williams.gorgar.1979",
@@ -5178,15 +5381,15 @@
     "name": "Gorgar",
     "opdb_id": "G5zd6-MJVo4",
     "playfield": {
-      "height": 1974,
+      "height": 1974.0,
       "provenance": {
         "source_refs": [
           "vpx.gorgar-table"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "units": "vpx",
-      "width": 952
+      "width": 952.0
     },
     "year": 1979
   },
@@ -5286,7 +5489,7 @@
         "relay.magnet-relay",
         "flasher.snake-pit-flash-lamps"
       ],
-      "behavior": "The pit leaf triggers relay 5, which grounds the separate magnet. Output 6 flashes the two type 89 bulbs on its own timing. When 5 opens the magnet releases the ball back to the playfield.",
+      "behavior": "A round pocket is milled into the underside in front of the pit switch, and the magnet sits in it below the wood. The pit leaf triggers relay 5, which grounds the magnet, and the ball stands over it. Output 6 flashes the two type 89 bulbs on its own timing. When 5 opens the magnet releases the ball back to the playfield.",
       "id": "mech.snake-pit",
       "kind": "other",
       "label": "Snake Pit",
@@ -5295,12 +5498,33 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "vpx.gorgar-script",
-          "runtime.gorgar-l1"
+          "runtime.gorgar-l1",
+          "photos.gorgar-threads"
         ],
         "status": "validated"
       },
       "sensors": [
         "switch.magnet-switch"
+      ]
+    },
+    {
+      "actuators": [],
+      "behavior": "A plate that hangs from a bar over the lane beside the right snake and turns when the ball passes. Its wire reaches a long leaf switch below the board. Each closure of 30 scores, 1,000 while lamp 48 is lit.",
+      "id": "mech.spinner",
+      "kind": "other",
+      "label": "Spinner",
+      "provenance": {
+        "source_refs": [
+          "manual.gorgar-booklet",
+          "manual.gorgar-schematics",
+          "vpx.gorgar-script",
+          "runtime.gorgar-l1",
+          "photos.gorgar-threads"
+        ],
+        "status": "validated"
+      },
+      "sensors": [
+        "switch.spinner"
       ]
     },
     {
@@ -5471,6 +5695,7 @@
       "label": "Same Player Shoots Again (Playfield)",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -5478,6 +5703,30 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-1",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "ipdb.gorgar-underside",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.447,
+            "y": 0.88
+          }
         ],
         "status": "validated"
       },
@@ -5506,6 +5755,7 @@
       "label": "Left Special",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -5513,6 +5763,30 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-2",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "ipdb.gorgar-underside",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.053,
+            "y": 0.783
+          }
         ],
         "status": "validated"
       },
@@ -5541,6 +5815,7 @@
       "label": "Right Special",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -5548,6 +5823,30 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-3",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "ipdb.gorgar-underside",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.846,
+            "y": 0.785
+          }
         ],
         "status": "validated"
       },
@@ -5576,6 +5875,7 @@
       "label": "2X",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -5583,6 +5883,30 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-4",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "ipdb.gorgar-underside",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.341,
+            "y": 0.788
+          }
         ],
         "status": "validated"
       },
@@ -5611,6 +5935,7 @@
       "label": "3X",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -5618,6 +5943,30 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-5",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "ipdb.gorgar-underside",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.414,
+            "y": 0.788
+          }
         ],
         "status": "validated"
       },
@@ -5646,6 +5995,7 @@
       "label": "Star 1",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -5653,6 +6003,30 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-6",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "ipdb.gorgar-underside",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.486,
+            "y": 0.788
+          }
         ],
         "status": "validated"
       },
@@ -5681,6 +6055,7 @@
       "label": "Star 2",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -5688,6 +6063,30 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-7",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "ipdb.gorgar-underside",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.561,
+            "y": 0.789
+          }
         ],
         "status": "validated"
       },
@@ -5716,6 +6115,7 @@
       "label": "1,000 Bonus",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -5723,6 +6123,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-8",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.275,
+            "y": 0.654
+          }
         ],
         "status": "validated"
       },
@@ -5751,6 +6174,7 @@
       "label": "2,000 Bonus",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -5758,6 +6182,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-9",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.337,
+            "y": 0.636
+          }
         ],
         "status": "validated"
       },
@@ -5786,6 +6233,7 @@
       "label": "3,000 Bonus",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -5793,6 +6241,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-10",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.364,
+            "y": 0.603
+          }
         ],
         "status": "validated"
       },
@@ -5821,6 +6292,7 @@
       "label": "4,000 Bonus",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -5828,6 +6300,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-11",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.389,
+            "y": 0.569
+          }
         ],
         "status": "validated"
       },
@@ -5856,6 +6351,7 @@
       "label": "5,000 Bonus",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -5863,6 +6359,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-12",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.414,
+            "y": 0.536
+          }
         ],
         "status": "validated"
       },
@@ -5891,6 +6410,7 @@
       "label": "6,000 Bonus",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -5898,6 +6418,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-13",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.487,
+            "y": 0.536
+          }
         ],
         "status": "validated"
       },
@@ -5926,6 +6469,7 @@
       "label": "7,000 Bonus",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -5933,6 +6477,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-14",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.51,
+            "y": 0.57
+          }
         ],
         "status": "validated"
       },
@@ -5961,6 +6528,7 @@
       "label": "8,000 Bonus",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -5968,6 +6536,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-15",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.536,
+            "y": 0.603
+          }
         ],
         "status": "validated"
       },
@@ -5996,6 +6587,7 @@
       "label": "9,000 Bonus",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6003,6 +6595,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-16",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.562,
+            "y": 0.636
+          }
         ],
         "status": "validated"
       },
@@ -6073,6 +6688,7 @@
       "label": "10,000 Bonus",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6080,6 +6696,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-18",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.623,
+            "y": 0.654
+          }
         ],
         "status": "validated"
       },
@@ -6108,6 +6747,7 @@
       "label": "20,000 Bonus",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6115,6 +6755,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-19",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.45,
+            "y": 0.591
+          }
         ],
         "status": "validated"
       },
@@ -6143,6 +6806,7 @@
       "label": "A",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6150,6 +6814,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-20",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.505,
+            "y": 0.066
+          }
         ],
         "status": "validated"
       },
@@ -6178,6 +6865,7 @@
       "label": "B",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6185,6 +6873,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-21",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.615,
+            "y": 0.075
+          }
         ],
         "status": "validated"
       },
@@ -6213,6 +6924,7 @@
       "label": "C",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6220,6 +6932,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-22",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.724,
+            "y": 0.094
+          }
         ],
         "status": "validated"
       },
@@ -6248,6 +6983,7 @@
       "label": "D",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6255,6 +6991,30 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-23",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "ipdb.gorgar-underside",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.174,
+            "y": 0.762
+          }
         ],
         "status": "validated"
       },
@@ -6283,6 +7043,7 @@
       "label": "E",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6290,6 +7051,30 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-24",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "ipdb.gorgar-underside",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.725,
+            "y": 0.763
+          }
         ],
         "status": "validated"
       },
@@ -6318,6 +7103,7 @@
       "label": "1 Target",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6325,6 +7111,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-25",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.131,
+            "y": 0.56
+          }
         ],
         "status": "validated"
       },
@@ -6353,6 +7162,7 @@
       "label": "2 Target",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6360,6 +7170,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-26",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.73,
+            "y": 0.462
+          }
         ],
         "status": "validated"
       },
@@ -6388,6 +7221,7 @@
       "label": "3 Target",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6395,6 +7229,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-27",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.745,
+            "y": 0.509
+          }
         ],
         "status": "validated"
       },
@@ -6423,6 +7280,7 @@
       "label": "4 Target",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6430,6 +7288,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-28",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.759,
+            "y": 0.555
+          }
         ],
         "status": "validated"
       },
@@ -6458,6 +7339,7 @@
       "label": "1 Target Arrow",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6465,6 +7347,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-29",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.178,
+            "y": 0.597
+          }
         ],
         "status": "validated"
       },
@@ -6493,6 +7398,7 @@
       "label": "2 Target Arrow",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6500,6 +7406,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-30",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.667,
+            "y": 0.493
+          }
         ],
         "status": "validated"
       },
@@ -6528,6 +7457,7 @@
       "label": "3 Target Arrow",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6535,6 +7465,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-31",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.684,
+            "y": 0.54
+          }
         ],
         "status": "validated"
       },
@@ -6563,6 +7516,7 @@
       "label": "4 Target Arrow",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6570,6 +7524,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-32",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.698,
+            "y": 0.585
+          }
         ],
         "status": "validated"
       },
@@ -6598,6 +7575,7 @@
       "label": "Magnet 5,000",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6605,6 +7583,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-33",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.257,
+            "y": 0.277
+          }
         ],
         "status": "validated"
       },
@@ -6633,6 +7634,7 @@
       "label": "Magnet 10,000",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6640,6 +7642,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-34",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.234,
+            "y": 0.25
+          }
         ],
         "status": "validated"
       },
@@ -6668,6 +7693,7 @@
       "label": "Magnet 20,000",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6675,6 +7701,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-35",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.261,
+            "y": 0.223
+          }
         ],
         "status": "validated"
       },
@@ -6703,6 +7752,7 @@
       "label": "Magnet 30,000",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6710,6 +7760,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-36",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.273,
+            "y": 0.194
+          }
         ],
         "status": "validated"
       },
@@ -6738,6 +7811,7 @@
       "label": "Magnet 50,000",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6745,6 +7819,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-37",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.244,
+            "y": 0.168
+          }
         ],
         "status": "validated"
       },
@@ -6773,6 +7870,7 @@
       "label": "Top Jet Bumper",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the jet bumper's centre.",
         "quantity": 1
       },
       "provenance": {
@@ -6780,6 +7878,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-38",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.575,
+            "y": 0.26
+          }
         ],
         "status": "validated"
       },
@@ -6808,6 +7929,7 @@
       "label": "Left Jet Bumper",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the jet bumper's centre.",
         "quantity": 1
       },
       "provenance": {
@@ -6815,6 +7937,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-39",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.372,
+            "y": 0.286
+          }
         ],
         "status": "validated"
       },
@@ -6843,6 +7988,7 @@
       "label": "Bottom Jet Bumper",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the jet bumper's centre.",
         "quantity": 1
       },
       "provenance": {
@@ -6850,6 +7996,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-40",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.521,
+            "y": 0.357
+          }
         ],
         "status": "validated"
       },
@@ -6878,6 +8047,7 @@
       "label": "GAR 5,000 When Lit",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6885,6 +8055,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-41",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.342,
+            "y": 0.454
+          }
         ],
         "status": "validated"
       },
@@ -6913,6 +8106,7 @@
       "label": "GOR",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6920,6 +8114,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-42",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.162,
+            "y": 0.294
+          }
         ],
         "status": "validated"
       },
@@ -6948,6 +8165,7 @@
       "label": "GAR",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6955,6 +8173,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-43",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.301,
+            "y": 0.394
+          }
         ],
         "status": "validated"
       },
@@ -6983,6 +8224,7 @@
       "label": "Eject Hole 10,000",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6990,6 +8232,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-44",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.182,
+            "y": 0.521
+          }
         ],
         "status": "validated"
       },
@@ -7018,6 +8283,7 @@
       "label": "Eject Hole 15,000",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7025,6 +8291,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-45",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.153,
+            "y": 0.498
+          }
         ],
         "status": "validated"
       },
@@ -7053,6 +8342,7 @@
       "label": "Eject Hole Extra Ball",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7060,6 +8350,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-46",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.123,
+            "y": 0.472
+          }
         ],
         "status": "validated"
       },
@@ -7078,7 +8391,7 @@
           "value": "47"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 47,
         "group": "pinmame.output.lamp"
@@ -7087,16 +8400,17 @@
       "kind": "lamp",
       "label": "Unfitted lamp 47",
       "physical": {
-        "notes": "Figure 6 and the wiring sheet leave this matrix position unfitted. The L-1 ROM asserted it for 78 ms shortly after G-A-R all-down switch 44 closed in gameplay. Its firmware purpose is unresolved."
+        "notes": "Figure 6 and the wiring sheet leave this matrix position unfitted. The ROM uses its lamp bit as a flag: the rule at $6311 sets it while GOR 42 and GAR 43 are both lit, and the next pass clears it again as it queues the routine at $650F, which turns both lamps off and gives the extra-ball step. In the L-1 gameplay run the bit was on for 78 ms after switch 44 closed. No lamp is fitted."
       },
       "provenance": {
         "source_refs": [
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6",
-          "runtime.gorgar-l1"
+          "runtime.gorgar-l1",
+          "rom-static.gorgar"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -7134,6 +8448,7 @@
       "label": "Spinner 1,000",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the opening in the board under the window; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7141,6 +8456,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-48",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.766,
+            "y": 0.347
+          }
         ],
         "status": "validated"
       },
@@ -7222,6 +8560,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7268,6 +8609,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7314,6 +8658,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7360,6 +8707,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7406,6 +8756,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7452,6 +8805,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7487,6 +8843,7 @@
       "label": "Credits (Playfield)",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the bulb hole in the board; the bulb shines through the round window of the apron.",
         "quantity": 1
       },
       "provenance": {
@@ -7494,6 +8851,29 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-56",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-retro-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.098,
+            "y": 0.864
+          }
         ],
         "status": "validated"
       },
@@ -7533,6 +8913,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7579,6 +8962,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7625,6 +9011,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7671,6 +9060,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7717,6 +9109,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7763,6 +9158,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7809,6 +9207,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7855,6 +9256,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7894,6 +9298,7 @@
       "label": "Ball Release",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the outhole opening in the board, through which the coil below it kicks the ball.",
         "part_number": "SA-23-850-DC"
       },
       "provenance": {
@@ -7911,18 +9316,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.533351,
-            "y": 0.964159
+            "x": 0.555,
+            "y": 0.94
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -7952,6 +9360,7 @@
       "label": "Eject Hole",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the eject hole that the coil below it empties.",
         "part_number": "SG-23-850-DC"
       },
       "provenance": {
@@ -7969,18 +9378,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.073267,
-            "y": 0.39425
+            "x": 0.075,
+            "y": 0.396
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -8010,6 +9422,7 @@
       "label": "G-A-R Drop Targets Reset",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the middle target of the bank that it raises.",
         "part_number": "SA3-23-850-DC"
       },
       "provenance": {
@@ -8027,18 +9440,20 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.473652,
-            "y": 0.413585
+            "x": 0.474002,
+            "y": 0.413501
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -8068,6 +9483,7 @@
       "label": "G-O-R Drop Targets Reset",
       "physical": {
         "location": "playfield",
+        "notes": "Position: the middle target of the bank that it raises. Position extrapolated from photographs of two boards that agree within 0.004 (assembled-top-1: 0.0956 beyond its controls, 14 controls held out over 0.1988, worst error 0.0041; lit-rear: 0.0956 beyond its controls, 10 controls held out over 0.2264, worst error 0.0049).",
         "part_number": "SA3-23-850-DC"
       },
       "provenance": {
@@ -8085,18 +9501,20 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.099002,
-            "y": 0.214243
+            "x": 0.099265,
+            "y": 0.214792
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -8126,7 +9544,7 @@
       "label": "Magnet Relay",
       "physical": {
         "location": "playfield",
-        "notes": "Relay 8L5 closes the ground path of the separate 20-8991 magnet (8L27).",
+        "notes": "Relay 8L5 closes the ground path of the separate 20-8991 magnet (8L27), which holds the ball in the snake pit. Position: the pocket below the snake pit that holds the magnet which this relay grounds; the relay itself, 8L5, sits below the rear left guide at about (0.34, 0.16).",
         "part_number": "SM-35-4000-DC"
       },
       "provenance": {
@@ -8144,18 +9562,19 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
-                "vpx.gorgar-script",
-                "manual.gorgar-booklet"
+                "manual.gorgar-booklet",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.171218,
-            "y": 0.079661
+            "x": 0.181,
+            "y": 0.098
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -8185,7 +9604,7 @@
       "label": "Snake Pit Flash Lamps",
       "physical": {
         "location": "playfield",
-        "notes": "Schematic shows two type 89 bulbs, 8B65 and 8B66.",
+        "notes": "Two type 89 bulbs, 8B65 and 8B66, at the back of the snake pit. The wiring sheet does not say which is which; both flash together. Position: the two bulb holes on either side of the magnet switch hole.",
         "part_number": "89",
         "quantity": 2
       },
@@ -8194,6 +9613,47 @@
           "manual.gorgar-booklet",
           "manual.gorgar-schematics",
           "pinmame.system-6"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.solenoid-6-1",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.077,
+            "y": 0.05
+          },
+          {
+            "id": "placement.solenoid-6-2",
+            "provenance": {
+              "source_refs": [
+                "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
+                "vpx.gorgar-script",
+                "manual.gorgar-booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.232,
+            "y": 0.037
+          }
         ],
         "status": "validated"
       },
@@ -8549,6 +10009,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -8641,6 +10104,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin-lockout"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -8679,7 +10145,7 @@
       "label": "Top Jet Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "Separate physical direct-drive contact 8SW65; PinMAME derives this output from scoring switch 38 while game-on is enabled.",
+        "notes": "Separate physical direct-drive contact 8SW65; PinMAME derives this output from scoring switch 38 while game-on is enabled. Position: the jet bumper's centre.",
         "part_number": "SG-23-850-DC"
       },
       "provenance": {
@@ -8697,18 +10163,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.576073,
-            "y": 0.259472
+            "x": 0.575,
+            "y": 0.26
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -8738,7 +10207,7 @@
       "label": "Left Jet Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "Separate physical direct-drive contact 8SW66; PinMAME derives this output from scoring switch 37 while game-on is enabled.",
+        "notes": "Separate physical direct-drive contact 8SW66; PinMAME derives this output from scoring switch 37 while game-on is enabled. Position: the jet bumper's centre.",
         "part_number": "SG-23-850-DC"
       },
       "provenance": {
@@ -8756,18 +10225,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.374475,
-            "y": 0.285132
+            "x": 0.372,
+            "y": 0.286
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -8797,7 +10269,7 @@
       "label": "Bottom Jet Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "Separate physical direct-drive contact 8SW67; PinMAME derives this output from scoring switch 39 while game-on is enabled.",
+        "notes": "Separate physical direct-drive contact 8SW67; PinMAME derives this output from scoring switch 39 while game-on is enabled. Position: the jet bumper's centre.",
         "part_number": "SG-23-850-DC"
       },
       "provenance": {
@@ -8815,18 +10287,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.522179,
-            "y": 0.356112
+            "x": 0.521,
+            "y": 0.357
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -8856,7 +10331,7 @@
       "label": "Left Kicker",
       "physical": {
         "location": "playfield",
-        "notes": "Separate physical direct-drive contact 8SW68; PinMAME derives this output from scoring switch 12 while game-on is enabled.",
+        "notes": "Separate physical direct-drive contact 8SW68; PinMAME derives this output from scoring switch 12 while game-on is enabled. Position: the slot of the kicker arm in the board.",
         "part_number": "SG-23-850-DC"
       },
       "provenance": {
@@ -8874,18 +10349,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.224236,
-            "y": 0.705251
+            "x": 0.206,
+            "y": 0.715
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -8915,7 +10393,7 @@
       "label": "Right Kicker",
       "physical": {
         "location": "playfield",
-        "notes": "Separate physical direct-drive contact 8SW69; PinMAME derives this output from scoring switch 36 while game-on is enabled.",
+        "notes": "Separate physical direct-drive contact 8SW69; PinMAME derives this output from scoring switch 36 while game-on is enabled. Position: the slot of the kicker arm in the board.",
         "part_number": "SG-23-850-DC"
       },
       "provenance": {
@@ -8933,18 +10411,21 @@
             "provenance": {
               "source_refs": [
                 "vpx.gorgar-table",
+                "ipdb.gorgar-stripped",
+                "photos.gorgar-gallery",
+                "photos.gorgar-threads",
                 "vpx.gorgar-script",
                 "manual.gorgar-booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.675802,
-            "y": 0.706154
+            "x": 0.694,
+            "y": 0.716
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -9024,6 +10505,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.flipper-enable-relay"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9370,9 +10854,18 @@
           "locator": "Under Playfield, picture #43263",
           "method": "manual",
           "path": "evidence/excerpts/williams.gorgar.1979/spatial-method.md",
-          "reviewed": false,
-          "sha256": "82db5025aae9df6474ebf27acf9a386de0ff97acb9c4a778d405dc57091d893e",
+          "reviewed": true,
+          "sha256": "ab6817ca4b3339f48bdc4e5667b9f3378dfc165bb962246ad3be7749cd68b1ea",
           "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        },
+        {
+          "id": "excerpt.owner-photographs",
+          "locator": "What each picture shows: boards, snake pit, leaf switches, playfield tilt, targets and spinner",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.gorgar.1979/owner-photographs.md",
+          "reviewed": true,
+          "sha256": "fb2b046b7d2bfa1c9bc74a94d0cc566ee9b08a4bd7004527120e663b264e5b5a",
+          "transcribed_by": "Curator visual inspection of the pictures and direct reads of retained source data"
         }
       ],
       "id": "ipdb.gorgar-underside",
@@ -9393,9 +10886,18 @@
           "locator": "Stripped Playfield, picture #45065",
           "method": "manual",
           "path": "evidence/excerpts/williams.gorgar.1979/spatial-method.md",
-          "reviewed": false,
-          "sha256": "82db5025aae9df6474ebf27acf9a386de0ff97acb9c4a778d405dc57091d893e",
+          "reviewed": true,
+          "sha256": "ab6817ca4b3339f48bdc4e5667b9f3378dfc165bb962246ad3be7749cd68b1ea",
           "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
+        },
+        {
+          "id": "excerpt.owner-photographs",
+          "locator": "What each picture shows: boards, snake pit, leaf switches, playfield tilt, targets and spinner",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.gorgar.1979/owner-photographs.md",
+          "reviewed": true,
+          "sha256": "fb2b046b7d2bfa1c9bc74a94d0cc566ee9b08a4bd7004527120e663b264e5b5a",
+          "transcribed_by": "Curator visual inspection of the pictures and direct reads of retained source data"
         }
       ],
       "id": "ipdb.gorgar-stripped",
@@ -9438,8 +10940,8 @@
           "locator": "Embedded grgar_l1 script, gamedata.json, gameitems and the retained photographs.",
           "method": "manual",
           "path": "evidence/excerpts/williams.gorgar.1979/spatial-method.md",
-          "reviewed": false,
-          "sha256": "82db5025aae9df6474ebf27acf9a386de0ff97acb9c4a778d405dc57091d893e",
+          "reviewed": true,
+          "sha256": "ab6817ca4b3339f48bdc4e5667b9f3378dfc165bb962246ad3be7749cd68b1ea",
           "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
         }
       ],
@@ -9460,8 +10962,8 @@
           "locator": "Embedded grgar_l1 script, gamedata.json, gameitems and the retained photographs.",
           "method": "manual",
           "path": "evidence/excerpts/williams.gorgar.1979/spatial-method.md",
-          "reviewed": false,
-          "sha256": "82db5025aae9df6474ebf27acf9a386de0ff97acb9c4a778d405dc57091d893e",
+          "reviewed": true,
+          "sha256": "ab6817ca4b3339f48bdc4e5667b9f3378dfc165bb962246ad3be7749cd68b1ea",
           "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
         }
       ],
@@ -9492,15 +10994,15 @@
           "locator": "Embedded grgar_l1 script, gamedata.json, gameitems and the retained photographs.",
           "method": "manual",
           "path": "evidence/excerpts/williams.gorgar.1979/spatial-method.md",
-          "reviewed": false,
-          "sha256": "82db5025aae9df6474ebf27acf9a386de0ff97acb9c4a778d405dc57091d893e",
+          "reviewed": true,
+          "sha256": "ab6817ca4b3339f48bdc4e5667b9f3378dfc165bb962246ad3be7749cd68b1ea",
           "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
         }
       ],
       "id": "vpx.gorgar-retro-table",
       "kind": "vpx_table",
       "license": "NOASSERTION",
-      "locator": "July 2024 VPU release v2.0 (embedded version 1.6), 230232064 bytes; extraction and hashes in spatial report. Retained at external:pinmame-vpx-sources/williams/gorgar-1979/Gorgar (Williams 1979) v.2.0.vpx.",
+      "locator": "July 2024 VPU release v2.0 (embedded version 1.6), 230232064 bytes; extraction manifest SHA-256 af2b4035b2ea6a3da051b61b446fba8ee954c6b70a26ba24190d80730d69b9d2. Retained at external:pinmame-vpx-sources/williams/gorgar-1979/Gorgar (Williams 1979) v.2.0.vpx.",
       "original_filename": "Gorgar (Williams 1979) v.2.0.vpx",
       "sha256": "9c36151d78c3fda2bf999628feeb4852d1e949663aff9118fbfa91a50da882ac",
       "uri": "https://vpuniverse.com/files/file/20315-gorgar-williams-1979/"
@@ -9514,8 +11016,8 @@
           "locator": "Embedded grgar_l1 script, gamedata.json, gameitems and the retained photographs.",
           "method": "manual",
           "path": "evidence/excerpts/williams.gorgar.1979/spatial-method.md",
-          "reviewed": false,
-          "sha256": "82db5025aae9df6474ebf27acf9a386de0ff97acb9c4a778d405dc57091d893e",
+          "reviewed": true,
+          "sha256": "ab6817ca4b3339f48bdc4e5667b9f3378dfc165bb962246ad3be7749cd68b1ea",
           "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
         }
       ],
@@ -9536,8 +11038,8 @@
           "locator": "Embedded grgar_l1 script, gamedata.json, gameitems and the retained photographs.",
           "method": "manual",
           "path": "evidence/excerpts/williams.gorgar.1979/spatial-method.md",
-          "reviewed": false,
-          "sha256": "82db5025aae9df6474ebf27acf9a386de0ff97acb9c4a778d405dc57091d893e",
+          "reviewed": true,
+          "sha256": "ab6817ca4b3339f48bdc4e5667b9f3378dfc165bb962246ad3be7749cd68b1ea",
           "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
         }
       ],
@@ -9558,8 +11060,8 @@
           "locator": "Embedded grgar_l1 script, gamedata.json, gameitems and the retained photographs.",
           "method": "manual",
           "path": "evidence/excerpts/williams.gorgar.1979/spatial-method.md",
-          "reviewed": false,
-          "sha256": "82db5025aae9df6474ebf27acf9a386de0ff97acb9c4a778d405dc57091d893e",
+          "reviewed": true,
+          "sha256": "ab6817ca4b3339f48bdc4e5667b9f3378dfc165bb962246ad3be7749cd68b1ea",
           "transcribed_by": "Curator visual inspection of rendered pages and direct reads of retained source data"
         }
       ],
@@ -9569,6 +11071,89 @@
       "locator": "vpmMapLights, lines 2607–2621 of retained VPinMAME library: indexes the global Lights array by TimerInterval.",
       "sha256": "a228644ec9714e32c5c6764254b151dc3ec9df2c438dd5a7ce9e9f324cc56f69",
       "uri": "external:pinmame-vpx-sources/williams/gorgar-1979/support/core.vbs"
+    },
+    {
+      "acquired_at": "2026-12-24T20:36:02Z",
+      "attribution": "Pinside members; the post or picture number is in each file name",
+      "excerpts": [
+        {
+          "id": "excerpt.owner-photographs",
+          "locator": "What each picture shows: boards, snake pit, leaf switches, playfield tilt, targets and spinner",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.gorgar.1979/owner-photographs.md",
+          "reviewed": true,
+          "sha256": "fb2b046b7d2bfa1c9bc74a94d0cc566ee9b08a4bd7004527120e663b264e5b5a",
+          "transcribed_by": "Curator visual inspection of the pictures and direct reads of retained source data"
+        },
+        {
+          "id": "excerpt.spatial-method",
+          "locator": "Table identity, extraction and bounds, the photo register, the part that marks each device, extrapolated positions, illumination holes and the not-applicable devices",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.gorgar.1979/spatial-method.md",
+          "reviewed": true,
+          "sha256": "ab6817ca4b3339f48bdc4e5667b9f3378dfc165bb962246ad3be7749cd68b1ea",
+          "transcribed_by": "Curator visual inspection of the pictures and direct reads of retained source data"
+        }
+      ],
+      "id": "photos.gorgar-threads",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Owners' photographs from Pinside forum posts, retained at external:pinmame-manuals/by-machine/williams.gorgar.1979/photos/pinside-threads, manifest SHA-256 22684ded4739f3a88db1b9d1983b645d814e751f969846f3e0fdb88aaa448dc5. sources.json there gives every picture's address and digest.",
+      "rights": "NOASSERTION; retained for local research, not redistributed",
+      "sha256": "22684ded4739f3a88db1b9d1983b645d814e751f969846f3e0fdb88aaa448dc5",
+      "uri": "https://pinside.com/pinball/forum/topic/gorgar-back-from-the-dead-and-terrifying"
+    },
+    {
+      "acquired_at": "2026-12-24T20:22:23Z",
+      "attribution": "Pinside members; the post or picture number is in each file name",
+      "excerpts": [
+        {
+          "id": "excerpt.owner-photographs",
+          "locator": "What each picture shows: boards, snake pit, leaf switches, playfield tilt, targets and spinner",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.gorgar.1979/owner-photographs.md",
+          "reviewed": true,
+          "sha256": "fb2b046b7d2bfa1c9bc74a94d0cc566ee9b08a4bd7004527120e663b264e5b5a",
+          "transcribed_by": "Curator visual inspection of the pictures and direct reads of retained source data"
+        },
+        {
+          "id": "excerpt.spatial-method",
+          "locator": "Table identity, extraction and bounds, the photo register, the part that marks each device, extrapolated positions, illumination holes and the not-applicable devices",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.gorgar.1979/spatial-method.md",
+          "reviewed": true,
+          "sha256": "ab6817ca4b3339f48bdc4e5667b9f3378dfc165bb962246ad3be7749cd68b1ea",
+          "transcribed_by": "Curator visual inspection of the pictures and direct reads of retained source data"
+        }
+      ],
+      "id": "photos.gorgar-gallery",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of boards and playfields from the Pinside machine gallery, retained at external:pinmame-manuals/by-machine/williams.gorgar.1979/photos/pinside-gallery, manifest SHA-256 9bed51b8ce2433b15cca6cffde9049fbdbc87ff2c0aa46d1f7d39c9808737786.",
+      "rights": "NOASSERTION; retained for local research, not redistributed",
+      "sha256": "9bed51b8ce2433b15cca6cffde9049fbdbc87ff2c0aa46d1f7d39c9808737786",
+      "uri": "https://pinside.com/pinball/machine/gorgar/gallery"
+    },
+    {
+      "acquired_at": "2026-12-24T18:00:00Z",
+      "attribution": "Local analysis of the user-authorized ROM corpus; ROM bytes remain external",
+      "excerpts": [
+        {
+          "id": "excerpt.rom-reading",
+          "locator": "Lamp position 47 in the L-1 rule and event tables; the L-2 game ROM difference",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.gorgar.1979/rom-reading.md",
+          "reviewed": true,
+          "sha256": "f111e71d549f9416a0f63bf4632327aa0036752a2c781f960d48b4b651763b76",
+          "transcribed_by": "Curator visual inspection of the pictures and direct reads of retained source data"
+        }
+      ],
+      "id": "rom-static.gorgar",
+      "kind": "rom_static_analysis",
+      "license": "NOASSERTION",
+      "locator": "Listings of the L-1 rule and event tables and their code, and the comparison of the L-1 and L-2 game ROMs. The program ROMs are identified by CRC32 in l2-comparison.txt.",
+      "sha256": "9546dfc421485486e1c8bc428238c182139388cb63e68d755c74d459e3671cb2",
+      "uri": "external:pinmame-review-artifacts/williams.gorgar.1979/rom-reading/manifest.json"
     }
   ]
 }

@@ -5,37 +5,38 @@ from __future__ import annotations
 import argparse
 import re
 import sys
-from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+import gorgar_spatial as spatial
 from build_external_evidence_manifest import check_manifest, sha256_file
 from pinmame_game_defs.jsonio import canonical_bytes, load_json
-from pinmame_game_defs.spatial import _round_point
 
 ROOT = Path(__file__).resolve().parents[1]
 MACHINE = "williams.gorgar.1979"
 SLUG = "gorgar-1979"
 SEED = Path(f"tools/seeds/williams/{SLUG}.json")
-DEFINITION = Path(f"machines/partial/williams/{SLUG}.json")
+DEFINITION = Path(f"machines/author-ready/williams/{SLUG}.json")
+PARTIAL = Path(f"machines/partial/williams/{SLUG}.json")
 KNOWLEDGE = Path(f"knowledge/williams/{SLUG}.md")
 REPORT = Path(f"reports/spatial/williams/{SLUG}.json")
 EXCERPTS = Path(f"evidence/excerpts/{MACHINE}")
 RUNTIME = Path(f"evidence/runtime/{MACHINE}/gameplay.json")
-BOOK, WIRING, BULLETIN, ROM, CORE, TABLE, SCRIPT, RUN, RETRO_TABLE, RETRO_SCRIPT = (
+BOOK, WIRING, BULLETIN, ROM, CORE, SCRIPT, RUN, ROM_READING, THREADS = (
 	"manual.gorgar-booklet", "manual.gorgar-schematics", "bulletin.gorgar-ss20",
-	"pinmame.gorgar-drivers", "pinmame.system-6", "vpx.gorgar-table", "vpx.gorgar-script",
-	"runtime.gorgar-l1", "vpx.gorgar-retro-table", "vpx.gorgar-retro-script",
+	"pinmame.gorgar-drivers", "pinmame.system-6", "vpx.gorgar-script",
+	"runtime.gorgar-l1", "rom-static.gorgar", "photos.gorgar-threads",
 )
 SWITCH, LAMP, SOLENOID, DIP = (
 	"pinmame.input.switch", "pinmame.output.lamp", "pinmame.output.solenoid", "pinmame.input.dip",
 )
 BOARD = "Williams System 6 driver board"
-STANDUPS = {13, 16, 17, 22, 24, 25, 40}
 SPECIAL = {17: 38, 18: 37, 19: 39, 20: 12, 21: 36}
 BACKBOX_LAMPS = {*range(50, 56), *range(57, 65)}
 TWO_BACKBOX_BULBS = {62, 63, 64}
+SERVICE_ROLES = {-7: "service.advance", -6: "service.auto-manual", -5: "service.cpu-diagnostic", -4: "service.sound-diagnostic", -3: "service.master-command-enter"}
+CABINET_ROLES = {1: "cabinet.tilt", 2: "cabinet.tilt", 3: "cabinet.start", 4: "cabinet.coin", 5: "cabinet.coin", 6: "cabinet.coin", 7: "cabinet.slam-tilt", 8: "service.high-score-reset"}
 
 
 def slug(label):
@@ -105,12 +106,12 @@ def switches(root):
 	service = ("Advance", "Auto-Up / Manual-Down", "CPU Diagnostic", "Sound Diagnostic", "Master Command Enter")
 	for address, label in enumerate(service, -7):
 		d = device(f"switch.{slug(label)}", label, "switch", SWITCH, address, BOOK, CORE)
+		d["roles"] = [SERVICE_ROLES[address]]
 		d["spatial"] = not_applicable("cabinet_or_service", BOOK, CORE)
 		d["physical"] = {"location": "coin door" if address <= -6 else "backbox"}
+		d["normally_closed"] = False
 		if address == -6:
-			d["physical"]["notes"] = "Two-position service selector. Public 1 is Auto-Up."
-		else:
-			d["normally_closed"] = False
+			d["physical"]["notes"] = "Two-position service selector. Public 1 is Auto-Up. It has no rest state, and normally_closed follows that public convention."
 		yield d
 
 	for address, printed in sorted(matrix(root, "switch-matrix.md", True).items()):
@@ -128,13 +129,16 @@ def switches(root):
 			d["normally_closed"] = False
 			d["physical"] = {"location": "cabinet" if address <= 8 else "playfield"}
 			if address <= 8:
+				d["roles"] = [CABINET_ROLES[address]]
 				d["spatial"] = not_applicable("cabinet_or_service", WIRING)
 			if address in (1, 2, 7, 29):
 				d["physical"]["switch_type"] = "tilt"
 			if address in (21, 44):
 				d["physical"]["notes"] = "Bank all-down series input for the three drop targets."
+			if address == 29:
+				d["physical"]["notes"] = "A long leaf switch with a round weight, screwed to the underside next to the player's right edge. A printed label TILT SWITCH stands beside it."
 			if address == 23:
-				d["physical"].update(switch_type="leaf", notes="SS20 specifies contact gap and followthrough for this magnet switch.")
+				d["physical"].update(switch_type="leaf", notes="A white cap on a sprung post at the rear of the pit closes this leaf switch when the ball presses it. SS20 specifies its contact gap and followthrough.")
 				d["provenance"] = provenance(BOOK, WIRING, BULLETIN, CORE)
 		else:
 			d["spatial"] = not_applicable("unused", BOOK, WIRING)
@@ -146,7 +150,9 @@ def switches(root):
 		d = device(f"switch.{slug(label)}", label, "virtual", SWITCH, address, CORE, ROM,
 			availability="used" if side else "unused")
 		d["spatial"] = not_applicable("virtual", CORE, ROM)
-		if side:
+		if not side:
+			d["physical"] = {"notes": "Generic flipper-column bit that Gorgar's driver never copies into the matrix, so the ROM never reads it."}
+		else:
 			d["roles"] = [f"flipper.lower.{side}.button"]
 			d["physical"] = {"location": "cabinet", "notes": "Host button state for synthesized flipper outputs. Gorgar declares no matrix copy for this button."}
 		yield d
@@ -185,14 +191,14 @@ def lamps(root):
 			d["physical"] = {"location": "backbox insert board" if backbox else "playfield",
 				"quantity": 2 if address in TWO_BACKBOX_BULBS else 1}
 			if backbox:
+				d["roles"] = ["cabinet.backglass"]
 				d["spatial"] = not_applicable("cabinet_or_service", WIRING)
 				d["physical"]["notes"] = f"Insert board column at 9J1-{6 if address <= 55 else 7}; return at 9J1-{(address - 1) % 8 + 8}."
 		else:
 			d["spatial"] = not_applicable("unused", BOOK, WIRING)
 			if address == 47:
-				d["availability"] = "unknown"
-				d["physical"] = {"notes": "Figure 6 and the wiring sheet leave this matrix position unfitted. The L-1 ROM asserted it for 78 ms shortly after G-A-R all-down switch 44 closed in gameplay. Its firmware purpose is unresolved."}
-				d["provenance"] = provenance(BOOK, WIRING, CORE, RUN, status="observed")
+				d["physical"] = {"notes": "Figure 6 and the wiring sheet leave this matrix position unfitted. The ROM uses its lamp bit as a flag: the rule at $6311 sets it while GOR 42 and GAR 43 are both lit, and the next pass clears it again as it queues the routine at $650F, which turns both lamps off and gives the extra-ball step. In the L-1 gameplay run the bit was on for 78 ms after switch 44 closed. No lamp is fitted."}
+				d["provenance"] = provenance(BOOK, WIRING, CORE, RUN, ROM_READING)
 		yield d
 
 
@@ -217,20 +223,22 @@ def solenoids(root):
 		if part != "--":
 			d.setdefault("physical", {})["part_number"] = "89" if address == 6 else part
 		if address == 5:
-			d["physical"]["notes"] = "Relay 8L5 closes the ground path of the separate 20-8991 magnet (8L27)."
+			d["physical"]["notes"] = "Relay 8L5 closes the ground path of the separate 20-8991 magnet (8L27), which holds the ball in the snake pit."
 		if address == 6:
-			d["physical"].update(quantity=2, notes="Schematic shows two type 89 bulbs, 8B65 and 8B66.")
+			d["physical"].update(quantity=2, notes="Two type 89 bulbs, 8B65 and 8B66, at the back of the snake pit. The wiring sheet does not say which is which; both flash together.")
 		if not used:
 			d["spatial"] = not_applicable("unused", BOOK, WIRING)
 		elif kind == "control_signal":
 			d["spatial"] = not_applicable("internal_nonvisual", WIRING, CORE)
 		elif address in {14, 16}:
+			d["roles"] = ["cabinet.knocker" if address == 14 else "cabinet.coin-lockout"]
 			d["spatial"] = not_applicable("cabinet_or_service", WIRING)
 		else:
 			d.setdefault("physical", {})["location"] = "playfield"
 		yield d
 
 	d = device("relay.game-on", "Game-On / Flipper Enable", "relay", SOLENOID, 23, WIRING, CORE)
+	d["roles"] = ["cabinet.flipper-enable-relay"]
 	d["spatial"] = not_applicable("cabinet_or_service", WIRING, CORE)
 	d["physical"] = {"location": "backbox driver board", "notes": "Z1 enables the flipper return and game-on also gates the special solenoids."}
 	yield d
@@ -262,7 +270,8 @@ def mechanisms(ids):
 		("Eject Hole", "kicker", (2,), (15,), "The left saucer holds the ball on switch 15, awards the selected value or extra ball and ejects on 2."),
 		("G-O-R Drop Bank", "drop_target_bank", (4,), (18, 19, 20, 21), "Each dropped target stays down. All three down closes the series circuit at 21, and coil 4 resets the bank. Completing the bank advances the magnet award."),
 		("G-A-R Drop Bank", "drop_target_bank", (3,), (41, 42, 43, 44), "The three dropped targets close 41–43 and the all-down series circuit at 44. Coil 3 lifts all three together. The bank advances the jets and the GAR award."),
-		("Snake Pit", "other", (5, 6), (23,), "The pit leaf triggers relay 5, which grounds the separate magnet. Output 6 flashes the two type 89 bulbs on its own timing. When 5 opens the magnet releases the ball back to the playfield."),
+		("Snake Pit", "other", (5, 6), (23,), "A round pocket is milled into the underside in front of the pit switch, and the magnet sits in it below the wood. The pit leaf triggers relay 5, which grounds the magnet, and the ball stands over it. Output 6 flashes the two type 89 bulbs on its own timing. When 5 opens the magnet releases the ball back to the playfield."),
+		("Spinner", "other", (), (30,), "A plate that hangs from a bar over the lane beside the right snake and turns when the ball passes. Its wire reaches a long leaf switch below the board. Each closure of 30 scores, 1,000 while lamp 48 is lit."),
 		("Right Flipper", "other", (45, 46), (82,), "Cabinet button and flipper relay Z1 gate the dual-wound SFL-20-300 30-800-DC assembly, with a physical EOS contact. PinMAME presents a synthetic output pair."),
 		("Left Flipper", "other", (47, 48), (84,), "Cabinet button and flipper relay Z1 gate the dual-wound SFL-20-300 30-800-DC assembly, with a physical EOS contact. PinMAME presents a synthetic output pair."),
 	]
@@ -271,46 +280,7 @@ def mechanisms(ids):
 		specs.append((label, "other", (output,), (sensor,), "A separate normally open special switch triggers the drive with game-on enabled. The matrix scoring switch reports the hit; PinMAME uses it to synthesize the same drive."))
 	for label, kind, actuators, sensors, behavior in specs:
 		yield {"id": f"mech.{slug(label)}", "label": label, "kind": kind, "actuators": mids(SOLENOID, actuators),
-			"sensors": mids(SWITCH, sensors), "behavior": behavior, "provenance": provenance(BOOK, WIRING, SCRIPT, RUN)}
-
-
-def raw_point(spec, objects):
-	points = []
-	for name in spec["objects"]:
-		item = objects[name]
-		if spec["method"] == "active_edge_midpoint":
-			drag = item["drag_points"]
-			[(i, p)] = [(i, p) for i, p in enumerate(drag) if p["is_slingshot"]]
-			points.extend((p, drag[(i + 1) % len(drag)]))
-		elif "drag_points" in item:
-			points.extend(item["drag_points"])
-		else:
-			points.append(item["point"])
-	return [sum(p[axis] for p in points) / len(points) for axis in ("x", "y")]
-
-
-def spatial(devices, seed):
-	bounds = seed["table"]["bounds"]
-	placed = []
-	for spec in seed["placements"]:
-		group, address = spec["group"], spec["address"]
-		d = devices[group, address]
-		if "spatial" in d:
-			raise ValueError(f"duplicate placement or non-playfield device: {d['id']}")
-		raw = raw_point(spec, seed["objects"])
-		x = _round_point((raw[0] - bounds["left"]) / (bounds["right"] - bounds["left"]))
-		y = _round_point((raw[1] - bounds["top"]) / (bounds["bottom"] - bounds["top"]))
-		if not (0 <= x <= 1 and 0 <= y <= 1):
-			raise ValueError(f"out-of-range placement for {d['id']}: {raw}")
-		table_ref, script_ref = (RETRO_TABLE, RETRO_SCRIPT) if spec["table"] == "retro" else (TABLE, SCRIPT)
-		ref = provenance(table_ref, script_ref, BOOK, status="observed")
-		placement_id = f"placement.{group.rsplit('.', 1)[-1]}-{address}"
-		d["spatial"] = {"status": "observed", "placements": [{"id": placement_id,
-			"role": "sensor" if group == SWITCH else "effect", "space": "playfield",
-			"x": x, "y": y, "provenance": ref}]}
-		placed.append({**spec, "device_id": d["id"], "placement_id": placement_id, "status": "observed",
-			"raw_point": raw, "x": x, "y": y})
-	return placed
+			"sensors": mids(SWITCH, sensors), "behavior": behavior, "provenance": provenance(BOOK, WIRING, SCRIPT, RUN, *((THREADS,) if label in {"Snake Pit", "Spinner"} else ()))}
 
 
 def build(root, seed):
@@ -327,42 +297,25 @@ def build(root, seed):
 	devices = {(d["binding"]["group"], d["binding"]["device"]): d for d in inputs + outputs}
 	if len(devices) != len(inputs) + len(outputs):
 		raise ValueError("duplicate binding")
-	placed = spatial(devices, seed)
 	ids = {key: d["id"] for key, d in devices.items()}
 	relationships = [
 		{"id": f"relationship.special-{sensor}-{drive}", "kind": "direct", "source": ids[SWITCH, sensor],
 			"destination": ids[SOLENOID, drive], "provenance": provenance(CORE, ROM, RUN)}
 		for drive, sensor in SPECIAL.items()
 	]
-	return {
+	definition = {
 		"format": "pinmame-machine-definition", "schema_version": 2,
 		"machine": {"id": MACHINE, "name": "Gorgar", "manufacturer": "Williams", "year": 1979,
-			"model_number": "496", "kind": "physical_pinball", "ipdb_id": 1062, "opdb_id": "G5zd6-MJVo4",
-			"playfield": {"width": 952, "height": 1974, "units": "vpx", "provenance": provenance(TABLE, status="observed")}},
+			"model_number": "496", "kind": "physical_pinball", "ipdb_id": 1062, "opdb_id": "G5zd6-MJVo4"},
 		"controller": {"platform": "pinmame.system-6", "hardware_generation": "0x20000", "inversion_applied_by_emulator": True},
 		"drivers": seed["drivers"], "inputs": inputs, "outputs": outputs, "displays": display_list,
 		"mechanisms": list(mechanisms(ids)), "relationships": relationships, "sources": sources, "conflicts": [],
-		"coverage": {"status": "partial", "missing": ["output_semantics", "spatial_placement", "variant_differences"],
-			"dimensions": {"catalog_identity": "validated", "address_enumeration": "validated",
-				"semantic_naming": "observed", "physical_wiring": "observed", "mechanisms": "observed",
-				"variant_coverage": "observed", "recreation_knowledge": "observed", "spatial_placement": "observed"}},
-		"knowledge": {"path": KNOWLEDGE.as_posix(), "status": "partial"},
-	}, placed
-
-
-def report(definition, placed, seed):
-	not_located = [d for section in ("inputs", "outputs", "displays") for d in definition[section] if "spatial" not in d]
-	reasons = {d["id"]: seed["unplaced"][f"{d['binding']['group']}:{d['binding']['device']}"] for d in not_located}
-	counts = Counter(item["group"].rsplit(".", 1)[-1] for item in placed)
-	return {"format": "pinmame-spatial-blockers", "version": 2, "machine_id": MACHINE, "decision": "partial",
-		"table_geometry": seed["table"], "extraction_manifest": seed["table"]["manifest"],
-		"retro_table_geometry": seed["retro_table"], "retro_lamp_candidates": seed["retro_lamp_candidates"],
-		"gi_modelled_bulbs": seed["gi_modelled_bulbs"],
-		"coordinate_convention": "x 0 left to 1 right and y 0 rear to 1 apron; VPX bounds normalized to six decimal places.",
-		"counts": dict(counts), "placements": placed, "unplaced_devices": sorted(reasons), "unplaced_reasons": reasons,
-		"not_applicable": {d["id"]: d["spatial"]["reason"] for section in ("inputs", "outputs", "displays")
-			for d in definition[section] if d.get("spatial", {}).get("status") == "not_applicable"},
-		"blockers": seed["blockers"]}
+		"coverage": {"status": "author_ready", "missing": [],
+			"dimensions": dict.fromkeys(("catalog_identity", "address_enumeration", "semantic_naming", "physical_wiring", "mechanisms",
+				"variant_coverage", "recreation_knowledge", "spatial_placement"), "validated")},
+		"knowledge": {"path": KNOWLEDGE.as_posix(), "status": "complete"},
+	}
+	return spatial.apply(definition, root)
 
 
 def verify_external(seed, vpx_root=None, manuals_root=None, review_root=None):
@@ -374,54 +327,34 @@ def verify_external(seed, vpx_root=None, manuals_root=None, review_root=None):
 		for path, expected in seed["external"][name].items():
 			if file_sha256(base / path) != expected:
 				raise ValueError(f"retained {name} evidence changed: {path}")
+	roots = {"PINMAME_VPX_SOURCES_ROOT": vpx_root, "PINMAME_MANUALS_ROOT": manuals_root, "PINMAME_REVIEW_ARTIFACTS_ROOT": review_root}
+	spatial.verify_external(ROOT, roots.get)
 	if vpx_root is not None:
-		extractions = {}
-		for key, table in (("archive", seed["table"]), ("retro", seed["retro_table"])):
-			extract = vpx_root / table["extraction"]
-			if check_manifest(extract, "grgar_l1") != table["manifest"]["sha256"]:
-				raise ValueError(f"VPX extraction manifest changed: {key}")
-			actual = load_json(extract / "gamedata.json")
-			if any(actual[axis] != value for axis, value in table["bounds"].items()):
-				raise ValueError(f"VPX bounds changed: {key}")
-			extractions[key] = extract
-		table_by_item = {name: row["table"] for row in seed["placements"] for name in row["objects"]}
-		for name, expected in seed["objects"].items():
-			kind = name.split(".", 1)[0]
-			extract = extractions[table_by_item[name]]
-			item = load_json(extract / "gameitems" / name)[kind]
-			if "drag_points" in expected:
-				actual = {"drag_points": [{key: p[key] for key in ("x", "y", "is_slingshot")} for p in item["drag_points"]]}
-			else:
-				point = item["center"] if "center" in item else item["position"]
-				actual = {"point": {key: point[key] for key in ("x", "y")}}
-			if actual != expected:
-				raise ValueError(f"VPX seed object disagrees with the extraction: {name}")
+		table = seed["retro_table"]
+		if check_manifest(vpx_root / table["extraction"], "grgar_l1") != table["manifest"]["sha256"]:
+			raise ValueError("RetroRitchie VPX extraction manifest changed")
 	if review_root is not None:
 		runtime = load_json(ROOT / RUNTIME)
 		manifest = runtime["source"]
 		retained = review_root / Path(manifest["path"].split("/", 1)[1]).parent
 		if check_manifest(retained, "grgar_l1") != manifest["sha256"]:
 			raise ValueError("Gorgar runtime manifest changed")
+		reading = next(source for source in seed["sources"] if source["id"] == ROM_READING)
+		if check_manifest(review_root / Path(reading["uri"].split("/", 1)[1]).parent, "grgar_l1") != reading["sha256"]:
+			raise ValueError("Gorgar ROM reading changed")
 
 
 def artifacts(root):
 	seed = load_json(root / SEED)
-	definition, placed = build(root, seed)
-	audit = report(definition, placed, seed)
-	summary = (
-		"# Gorgar spatial audit\n\n"
-		f"The retained VPX supplies {audit['counts']['switch']} switch and {audit['counts']['solenoid']} solenoid effect placements. "
-		"Solenoid placements project to the intended gameplay effect. Switch placements distinguish direct geometry from projections. "
-		"See the JSON for raw coordinates, methods and unresolved addresses.\n\n"
-		+ "".join(f"- {blocker}\n" for blocker in audit["blockers"])
-	)
+	definition = build(root, seed)
+	audit = spatial.report(definition, root)
 	return {DEFINITION: canonical_bytes(definition), REPORT: canonical_bytes(audit),
-		REPORT.with_suffix(".md"): summary.encode("utf-8"), KNOWLEDGE: seed["knowledge"].encode("utf-8")}
+		REPORT.with_suffix(".md"): spatial.report_markdown(audit).encode("utf-8"), KNOWLEDGE: seed["knowledge"].encode("utf-8")}
 
 
 def curate(root=ROOT, *, check=False):
-	if (root / "machines/author-ready/williams" / DEFINITION.name).exists():
-		raise ValueError("refusing to overwrite an author-ready Gorgar")
+	if (root / PARTIAL).exists():
+		raise ValueError("a partial Gorgar still stands beside the author-ready record")
 	for relative, content in artifacts(root).items():
 		path = root / relative
 		if check:
