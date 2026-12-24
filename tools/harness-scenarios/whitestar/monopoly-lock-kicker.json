@@ -1,0 +1,101 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "monopoly",
+  "notes": "Boot monopoly with four balls on trough switches 11-14, stacking opto 15 at 0 and the four bank optos 33-36 at 1 (beam clear), built-in mechanisms off. In attract mode, close each lock switch alone while one trough switch is open.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 33,
+      "state": 1
+    },
+    {
+      "switch": 34,
+      "state": 1
+    },
+    {
+      "switch": 35,
+      "state": 1
+    },
+    {
+      "switch": 36,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    }
+  ],
+  "watch_switches": [],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "boot stabilization into attract mode with four balls on trough switches 11-14"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 2.0,
+      "label": "trough position 11 opens: one ball is away"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 5,
+      "label": "lock switch 22 closed in attract mode"
+    },
+    {
+      "type": "set_switch",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 4,
+      "label": "lock switch 22 opened"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 5,
+      "label": "lock switch 21 closed in attract mode"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 4,
+      "label": "lock switch 21 opened"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 5,
+      "label": "lock switch 20 closed in attract mode"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 4,
+      "label": "lock switch 20 opened"
+    }
+  ]
+}

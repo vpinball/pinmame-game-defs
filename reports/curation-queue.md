@@ -78,7 +78,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 72 | 2002 | RollerCoaster Tycoon | Stern | partial | 19% |
 | 73 | 2001 | Austin Powers | Stern | partial | 88% |
 | 74 | 2001 | High Roller Casino | Stern | partial | 13% |
-| 75 | 2001 | Monopoly | Stern | partial | 13% |
+| 75 | 2001 | Monopoly | Stern | author_ready | 100% |
 | 76 | 2001 | NFL | Stern | partial | 13% |
 | 77 | 2000 | Pool Player | Illinois Pinball | partial | 19% |
 | 78 | 2000 | Sharkey's Shootout | Stern | author_ready | 100% |

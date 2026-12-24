@@ -182,7 +182,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 231 | Party Zone | `bally.the-party-zone.1991` | 81% |
 | 232 | Laser Cue | `williams.laser-cue.1984` | 94% |
 | 232 | Surf 'n Safari | `gottlieb.surf-n-safari.1991` | 13% |
-| 234 | Monopoly | `stern.monopoly.2001` | 13% |
+| 234 | Monopoly | `stern.monopoly.2001` | 100% |
 | 235 | Dungeons & Dragons | `bally.dungeons-dragons.1987` | 13% |
 | 236 | Evel Knievel | `bally.evel-knievel.1977` | 100% |
 | 237 | Godzilla | `sega.godzilla.1998` | 50% |

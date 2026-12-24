@@ -1,0 +1,184 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "monopoly",
+  "notes": "Boot monopoly with four balls on trough switches 11-14, stacking opto 15 at 0 and the four bank optos 33-36 at 1 (beam clear), built-in mechanisms off. Start a game, hold each flipper contact, press the UK buttons and tilt.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 33,
+      "state": 1
+    },
+    {
+      "switch": 34,
+      "state": 1
+    },
+    {
+      "switch": 35,
+      "state": 1
+    },
+    {
+      "switch": 36,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    }
+  ],
+  "watch_switches": [
+    30,
+    40
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "boot stabilization into attract mode with four balls on trough switches 11-14"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 1 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 2 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 300,
+      "settle_s": 0,
+      "label": "Start button (public 54)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "trough up-kicker (public 1) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "one ball served: trough position 11 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "ball rests on shooter lane 16"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 80,
+      "settle_s": 2.5,
+      "label": "middle top lane (public 18)"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 1000,
+      "settle_s": 0.8,
+      "label": "left flipper button (public 84)"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 1000,
+      "settle_s": 0.8,
+      "label": "right flipper button, first contact (public 82)"
+    },
+    {
+      "type": "pulse",
+      "switch": 88,
+      "hold_ms": 1000,
+      "settle_s": 0.8,
+      "label": "right flipper button, second contact (public 88)"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 300,
+      "settle_s": 1.5,
+      "label": "left UK button (public 1)"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 300,
+      "settle_s": 1.5,
+      "label": "right UK button (public 8)"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 200,
+      "settle_s": 4,
+      "label": "plumb bob tilt 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 200,
+      "settle_s": 4,
+      "label": "plumb bob tilt 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 84,
+      "hold_ms": 600,
+      "settle_s": 0.8,
+      "label": "flipper contact 84 after the tilt"
+    },
+    {
+      "type": "pulse",
+      "switch": 82,
+      "hold_ms": 600,
+      "settle_s": 0.8,
+      "label": "flipper contact 82 after the tilt"
+    },
+    {
+      "type": "pulse",
+      "switch": 88,
+      "hold_ms": 600,
+      "settle_s": 0.8,
+      "label": "flipper contact 88 after the tilt"
+    }
+  ]
+}

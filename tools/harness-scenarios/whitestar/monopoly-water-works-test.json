@@ -1,0 +1,644 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "monopoly",
+  "notes": "Boot monopoly with four balls on trough switches 11-14, stacking opto 15 at 0 and the four bank optos 33-36 at 1 (beam clear), built-in mechanisms off. Open the Water Works Test, toggle public 40, run the motor counter-clockwise and clockwise and stop it away from home.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 33,
+      "state": 1
+    },
+    {
+      "switch": 34,
+      "state": 1
+    },
+    {
+      "switch": 35,
+      "state": 1
+    },
+    {
+      "switch": 36,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    }
+  ],
+  "watch_switches": [
+    30,
+    40
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "boot stabilization into attract mode with four balls on trough switches 11-14"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 3.0,
+      "label": "Black ENTER (public 0): Portals opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Black ENTER: MAIN MENU with DIAG selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Black ENTER: DIAGNOSTICS MENU with SW selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 1 of 12 to MON"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 2 of 12 to MON"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 3 of 12 to MON"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 4 of 12 to MON"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 5 of 12 to MON"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 6 of 12 to MON"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 7 of 12 to MON"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 8 of 12 to MON"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 9 of 12 to MON"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 10 of 12 to MON"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 11 of 12 to MON"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 12 of 12 to MON"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Black ENTER: MON menu with BNK selected"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 1.0,
+      "label": "Green RIGHT (public -1): menu step 1 of 1 to WTR"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Black ENTER: Water Works Test entered on RUN"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "public 40 closed, time 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "public 40 opened, time 1"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 1,
+      "settle_s": 1.2,
+      "label": "public 40 closed, time 2"
+    },
+    {
+      "type": "set_switch",
+      "switch": 40,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "public 40 opened, time 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 0,
+      "label": "Black ENTER on RUN: motor starts counter-clockwise"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 4"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 5"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 6"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 7"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 8"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 9"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 10"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 11"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 12"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 13"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 14"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 15"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 16"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 17"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 18"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 19"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 20"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 21"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 22"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 23"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 24"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 25"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 26"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 27"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 28"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 29"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 30"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 31"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 32"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 33"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 34"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 35"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 36"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 37"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 38"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 39"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running counter-clockwise, sample 40"
+    },
+    {
+      "type": "pulse",
+      "switch": -1,
+      "hold_ms": 200,
+      "settle_s": 0.5,
+      "label": "Green RIGHT: REVERSE selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 0,
+      "label": "Black ENTER on REVERSE: relay changes over"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 4"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 5"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 6"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 7"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 8"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 9"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 10"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 11"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 12"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 13"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 14"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 15"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 16"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 17"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 18"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 19"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 20"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 21"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 22"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 23"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 24"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 25"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 26"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 27"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 28"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 29"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 30"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 31"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 32"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 33"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 34"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 35"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 36"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 37"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 38"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 39"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.1,
+      "label": "motor running clockwise, sample 40"
+    },
+    {
+      "type": "pulse",
+      "switch": -2,
+      "hold_ms": 200,
+      "settle_s": 0.5,
+      "label": "Red LEFT: RUN selected"
+    },
+    {
+      "type": "pulse",
+      "switch": 0,
+      "hold_ms": 200,
+      "settle_s": 2.0,
+      "label": "Black ENTER on RUN: motor stops"
+    }
+  ]
+}

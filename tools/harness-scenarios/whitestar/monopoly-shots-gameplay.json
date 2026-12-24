@@ -1,0 +1,291 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "monopoly",
+  "notes": "Boot monopoly with four balls on trough switches 11-14, stacking opto 15 at 0 and the four bank optos 33-36 at 1 (beam clear), built-in mechanisms off. Start a game, launch, then exercise the bumpers, slingshots, standups, spinner, ejects, scoop and drop target one at a time and drain.",
+  "initial_switches": [
+    {
+      "switch": 11,
+      "state": 1
+    },
+    {
+      "switch": 12,
+      "state": 1
+    },
+    {
+      "switch": 13,
+      "state": 1
+    },
+    {
+      "switch": 14,
+      "state": 1
+    },
+    {
+      "switch": 33,
+      "state": 1
+    },
+    {
+      "switch": 34,
+      "state": 1
+    },
+    {
+      "switch": 35,
+      "state": 1
+    },
+    {
+      "switch": 36,
+      "state": 1
+    },
+    {
+      "switch": 15,
+      "state": 0
+    }
+  ],
+  "watch_switches": [
+    30,
+    40
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 20.0,
+      "label": "boot stabilization into attract mode with four balls on trough switches 11-14"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 1 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 1.0,
+      "label": "coin 2 on the center coin slot (public 5)"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 300,
+      "settle_s": 0,
+      "label": "Start button (public 54)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "timeout_s": 10,
+      "active_only": true,
+      "label": "trough up-kicker (public 1) fires"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.2,
+      "label": "one ball served: trough position 11 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 1,
+      "settle_s": 3.0,
+      "label": "ball rests on shooter lane 16"
+    },
+    {
+      "type": "set_switch",
+      "switch": 16,
+      "state": 0,
+      "settle_s": 0.7,
+      "label": "ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 18,
+      "hold_ms": 80,
+      "settle_s": 2.5,
+      "label": "middle top lane (public 18)"
+    },
+    {
+      "type": "pulse",
+      "switch": 49,
+      "hold_ms": 50,
+      "settle_s": 0.8,
+      "label": "upper left bumper (public 49)"
+    },
+    {
+      "type": "pulse",
+      "switch": 50,
+      "hold_ms": 50,
+      "settle_s": 0.8,
+      "label": "upper right bumper (public 50)"
+    },
+    {
+      "type": "pulse",
+      "switch": 51,
+      "hold_ms": 50,
+      "settle_s": 0.8,
+      "label": "upper bottom bumper (public 51)"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 50,
+      "settle_s": 0.8,
+      "label": "lower left bumper (public 43)"
+    },
+    {
+      "type": "pulse",
+      "switch": 42,
+      "hold_ms": 50,
+      "settle_s": 0.8,
+      "label": "lower right bumper (public 42)"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 50,
+      "settle_s": 0.8,
+      "label": "lower bottom bumper (public 41)"
+    },
+    {
+      "type": "pulse",
+      "switch": 59,
+      "hold_ms": 50,
+      "settle_s": 0.8,
+      "label": "left slingshot (public 59)"
+    },
+    {
+      "type": "pulse",
+      "switch": 62,
+      "hold_ms": 50,
+      "settle_s": 0.8,
+      "label": "right slingshot (public 62)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball rests on the Electric Company eject (public 26)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        26
+      ],
+      "timeout_s": 12,
+      "active_only": true,
+      "label": "coil 26 fires for the ball on 26"
+    },
+    {
+      "type": "set_switch",
+      "switch": 26,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "ball leaves the Electric Company eject"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball rests on the dice eject (public 52)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        28
+      ],
+      "timeout_s": 12,
+      "active_only": true,
+      "label": "coil 28 fires for the ball on 52"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "ball leaves the dice eject"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0,
+      "label": "ball rests on the Chance scoop (public 9)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        12
+      ],
+      "timeout_s": 12,
+      "active_only": true,
+      "label": "coil 12 fires for the ball on 9"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "ball leaves the Chance scoop"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "100K standup (public 44)"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "spinner (public 45)"
+    },
+    {
+      "type": "pulse",
+      "switch": 47,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "Free Parking standup (public 47)"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 80,
+      "settle_s": 1.5,
+      "label": "cop standup (public 46)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 38,
+      "state": 1,
+      "settle_s": 3,
+      "label": "cop drop target falls: public 38 closes"
+    },
+    {
+      "type": "pulse",
+      "switch": 57,
+      "hold_ms": 80,
+      "settle_s": 1,
+      "label": "left outlane (public 57)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 6,
+      "label": "ball back in the trough"
+    }
+  ]
+}
