@@ -39,7 +39,7 @@ def _roots() -> dict[str, Path] | None:
 class CometTests(unittest.TestCase):
 	@classmethod
 	def setUpClass(cls):
-		cls.definition = load_json(ROOT / curator.AUTHOR_READY)
+		cls.definition = load_json(ROOT / curator.DEFINITION)
 		cls.switches = {i["binding"]["device"]: i for i in cls.definition["inputs"] if i["binding"]["group"] == "pinmame.input.switch"}
 		cls.dips = {i["binding"]["device"]: i for i in cls.definition["inputs"] if i["binding"]["group"] == "pinmame.input.dip"}
 		cls.solenoids = {o["binding"]["device"]: o for o in cls.definition["outputs"] if o["binding"]["group"] == "pinmame.output.solenoid"}
@@ -171,7 +171,7 @@ class CometTests(unittest.TestCase):
 		self.assertEqual({p.relative_to(ROOT).as_posix() for p in (ROOT / curator.EXCERPTS).glob("*.md")}, cited)
 		self.assertTrue(all(e["reviewed"] for s in self.sources.values() for e in s.get("excerpts", [])))
 		self.assertTrue(self.sources[curator.SCRIPT]["known_working"])
-		self.assertEqual({"status": "author_ready", "missing": []},
+		self.assertEqual({"status": "partial", "missing": ["spatial_placement"]},
 		                 {k: self.definition["coverage"][k] for k in ("status", "missing")})
 
 	def test_spatial_placements_and_callout_check(self):
@@ -183,7 +183,12 @@ class CometTests(unittest.TestCase):
 		self.assertEqual({}, seed["measurements"])
 		self.assertEqual({"switch.lane-change-right-flipper.sensor.1", *(f"{self.lamps[59]['id']}.emitter.{n}" for n in (1, 2))}, set(seed["excluded_checks"]))
 		placements = [p for r in report["located"] for p in r["placements"]]
-		self.assertEqual({"validated"}, {p["provenance"]["status"] for p in placements})
+		sign = {f"{self.lamps[59]['id']}.emitter.{n}" for n in (1, 2)}
+		self.assertEqual(sign, {p["id"] for p in placements if p["provenance"]["status"] != "validated"})
+		self.assertEqual("observed", self.lamps[59]["spatial"]["status"])
+		self.assertEqual("pinmame-spatial-blockers", report["format"])
+		self.assertEqual(sign, {name for blocker in report["blockers"] for name in blocker["placements"]})
+		self.assertTrue(all("Resolution path: " in blocker["reason"] for blocker in report["blockers"]))
 		self.assertEqual(len(placements), len({p["id"] for p in placements}))
 
 	def test_photo_register_measures_the_lamps_and_every_open_hole(self):
@@ -205,7 +210,7 @@ class CometTests(unittest.TestCase):
 		with self.assertRaises(ValueError):
 			playfield_register.evaluate(moved, spatial.object_points(load_json(ROOT / curator.GEOMETRY)))
 
-	def test_photographs_confirm_the_modelled_sign(self):
+	def test_photographs_see_the_modelled_sign(self):
 		register, sign = load_json(ROOT / spatial.REGISTER), load_json(ROOT / spatial.SIGN)
 		result = spatial.evaluate(register, load_json(ROOT / curator.GEOMETRY))
 		self.assertEqual(3, len(spatial.sign_check(sign, result)["photos"]))

@@ -125,7 +125,7 @@ EXCERPT_DIGESTS = {
 	"ramp-gates": "f71440ce6cd297457163723403ed4c841f819b71ed10c67817ccbe5eac5b9d5f",
 	"owner-reports": "255ee9cb0386711ec5f69cd9fbd3fb80425229107182a4805d093cece23d6639",
 	"owner-photographs": "98d5acc49c5d5a700058db3d4a9efed08bd4cf7fb15fb99643598eea64727c43",
-	"spatial-method": "70feaa5643d86f82ea01a17183dbde72976a0a25d6b3f35ebda526dadb7e3645",
+	"spatial-method": "5d99fab636e6c56ddcfadffe3faa3f98d224114ffceef7596e08a05074e84d09",
 	"pinmame-contract": "8626022ba28855a2c2adff105295b4b6a4b4b85f113b27814bf26af966caee38",
 	"script-contract": "818cf2cfadfa6db067f47c5b4ae6e1f41a297e8a433a95add39b4f3825174b62",
 	"table-script": "6aebc437c53a2247060f5bad50e91dd9537e467da8f2bdf039ffed307b7505c0",
@@ -249,6 +249,17 @@ def device_id(kind: str, address: int) -> str:
 	return f"lamp.{data.LAMP_IDS.get(address) or slug(data.LAMPS[address][0])}" if kind == "lamp" else SOLENOID_IDS[address]
 
 
+# Placements that nothing settles, and why. They keep the best position there is and stay ``observed``.
+UNSETTLED = {
+	("lamp", 59): (
+		"The two bulbs of the ONE MILLION sign are projected from the sign that the table models. Three photographs of two machines see its words within 0.03 of the "
+		"model's, but each takes the height of the words from the model, and with another lens that its controls allow and reads one pixel off the first sees them 0.038 away, more "
+		"than the limit of 0.035. With the height left free, the three together put the words 0.040 to 0.078 from the model. The lamp drawing does not show the sign. Resolution path: a "
+		"photograph from straight above that shows the sign's bracket and the lamp inserts around it, or the holes of the bracket on a bare board."
+	),
+}
+
+
 def placement_id(kind: str, address: int, index: int) -> str:
 	role = "sensor" if kind == "switch" else "emitter" if kind == "lamp" or SOLENOID_KINDS.get(address) in ("flasher", "gi") else "effect"
 	return f"{device_id(kind, address)}.{role}.{index}"
@@ -258,7 +269,7 @@ def place(item: dict, kind: str, address: int, geometry: dict, photographs: dict
 	"""Attach the positions that the photographs measure, or those of the table objects the drawing check then decides."""
 	measured = spatial.device_positions(photographs["result"], device_id(kind, address))
 	if (kind, address) == ("lamp", 59):
-		points = [(placement_id(kind, address, index), x, y, provenance(TABLE, EXTRACTION, SIGN_SOURCE, REGISTER_SOURCE, THREADS))
+		points = [(placement_id(kind, address, index), x, y, provenance(TABLE, EXTRACTION, SIGN_SOURCE, REGISTER_SOURCE, THREADS, status="observed"))
 		          for index, (x, y) in enumerate(spatial.sign_sockets(photographs["sign"]), 1)]
 	elif measured:
 		sockets = (GALLERY,) if kind == "solenoid" else ()
@@ -366,7 +377,7 @@ PROJECTIONS = {
 	("solenoid", 20): "Effect placed on the Bumper3 jet-bumper centre.",
 	("solenoid", 21): "Effect placed on the Bumper2 jet-bumper centre.",
 	**{("lamp", n): INSERT.format(n) for n in (*range(9, 57), *range(60, 65))},
-	("lamp", 59): "Position: a projection. The sign stands above the playfield and has no hole of its own, so the two sockets, which photographs show side by side, are placed a quarter of the width in from each end of the sign that the table models. Three photographs of two machines see the middle of the sign's words within 0.03 of the middle of that model.",
+	("lamp", 59): "Position: a projection. The sign stands above the playfield and has no hole of its own, so the two sockets, which photographs show side by side, are placed a quarter of the width in from each end of the sign that the table models. Three photographs of two machines see the middle of the sign's words within 0.03 of the middle of that model, at the height that the model gives them; with the height left free they do not agree with it, so the place is observed only.",
 }
 
 
@@ -745,7 +756,7 @@ def build_sources(root: Path, geometry: dict, photographs: dict) -> list[dict]:
 	                "locator": f"Photo register: {len(register['positions'])} positions read independently on the table's playfield picture and on two wired undersides, each checked on photographs of other boards that are fitted through parts visible in both (tools/playfield_register.py, limit {register['limit']}). The reads are retained at external:pinmame-review-artifacts/{register['retained_artifacts']['directory']}, manifest SHA-256 {register['retained_artifacts']['manifest_sha256']}.",
 	                "license": "NOASSERTION", "attribution": "pinmame-game-defs curation", "excerpts": [excerpts["spatial-method"]]})
 	sources.append({"id": SIGN_SOURCE, "kind": "human_review", "uri": "internal:" + spatial.SIGN.as_posix(), "sha256": sha256(root / spatial.SIGN),
-	                "locator": f"The table's model of the ONE MILLION sign compared with {len(check['photos'])} photographs of two assembled machines, each through a camera fitted on at least {min(p['controls'] for p in check['photos'].values())} lamp inserts (tools/photo_cameras.py): the middle of the sign's words lies at most {max(p['offset'] for p in check['photos'].values())} from the model's.",
+	                "locator": f"The table's model of the ONE MILLION sign compared with {len(check['photos'])} photographs of two assembled machines, each through a camera fitted on at least {min(p['controls'] for p in check['photos'].values())} lamp inserts (tools/photo_cameras.py): the middle of the sign's words lies at most {max(p['offset'] for p in check['photos'].values())} from the model's at the height that the model gives them, and further away with the height left free.",
 	                "license": "NOASSERTION", "attribution": "pinmame-game-defs curation", "excerpts": [excerpts["spatial-method"]]})
 	return sources
 
@@ -791,11 +802,11 @@ def build_definition(root: Path = ROOT) -> dict:
 		            "opdb_id": "Gryd3-MLqjd", "kind": "physical_pinball",
 		            "playfield": geometry["playfield"]},
 		"controller": {"platform": "pinmame.system-11", "hardware_generation": "0x800", "inversion_applied_by_emulator": True},
-		"coverage": {"status": "author_ready", "missing": [], "dimensions": {
+		"coverage": {"status": "partial", "missing": ["spatial_placement"], "dimensions": {
 			"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
 			"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "display_inventory": "validated",
 			"diagnostic_enumeration": "validated", "runtime_observation": "validated", "causal_exercise": "validated", "emulator_normalization": "validated",
-			"spatial_placement": "validated"}},
+			"spatial_placement": "observed"}},
 		"drivers": drivers, "inputs": inputs, "outputs": outputs, "displays": displays, "mechanisms": mechanisms, "relationships": relationships,
 		"sources": build_sources(root, geometry, photographs), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "complete"}, "conflicts": [],
 	}
@@ -813,6 +824,7 @@ def build_report(definition: dict, root: Path = ROOT) -> dict:
 		"geometry_seed_sha256": sha256(root / GEOMETRY),
 		"located": [{"id": r["id"], "label": r["label"], "binding": r["binding"], "placements": r["spatial"]["placements"]}
 		            for r in records if isinstance(r.get("spatial"), dict) and "placements" in r["spatial"]],
+		"blockers": [{"placements": [placement_id(*key, index) for index in (1, 2)], "reason": reason} for key, reason in UNSETTLED.items()],
 		"unplaced": [{"id": r["id"], "label": r["label"], "binding": r.get("binding")} for r in records if "spatial" not in r],
 		"not_applicable": [{"id": r["id"], "reason": r["spatial"]["reason"]} for r in records if isinstance(r.get("spatial"), dict) and r["spatial"].get("status") == "not_applicable"],
 		"projections": [{"kind": kind, "address": address, "disclosure": text} for (kind, address), text in sorted(PROJECTIONS.items())],
@@ -837,6 +849,7 @@ def render_report(report: dict) -> str:
 	lines += [f"Geometry seed `{report['geometry_seed']}` SHA-256 `{report['geometry_seed_sha256']}`.", ""]
 	lines += ["## Placed devices", "", "| Device | Binding | Placements |", "| --- | --- | --- |"]
 	lines += [f"| `{r['id']}` | {r['binding']['group']} {r['binding']['device']} | " + "; ".join(f"({p['x']}, {p['y']}) {p['provenance']['status']}" for p in r["placements"]) + " |" for r in report["located"]]
+	lines += ["", "## Blockers", ""] + [f"- {', '.join(f'`{name}`' for name in blocker['placements'])}: {blocker['reason']}" for blocker in report["blockers"]]
 	register = report["photo_register"]
 	lines += ["", "## Photo register", "", f"Seed `{register['seed']}` SHA-256 `{register['seed_sha256']}`; every check lies within {register['limit']} of its position.", ""]
 	lines += [f"- `{key}` ({page['locator']})" + (f": {page['controls']} controls, largest residual {page['residual_max']}." if page["controls"] else ": the frame.") for key, page in register["pages"].items()]

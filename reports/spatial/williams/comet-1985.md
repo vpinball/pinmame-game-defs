@@ -1,6 +1,6 @@
 # Comet (1985) spatial evidence
 
-**Decision: author_ready.** Missing: nothing.
+**Decision: partial.** Missing: spatial_placement.
 
 x=0 left, x=1 right; y=0 rear/backglass, y=1 apron; normalized VPX/player view.
 
@@ -112,12 +112,16 @@ Geometry seed `tools/seeds/williams/comet-1985-geometry.json` SHA-256 `84e0f36f2
 | `lamp.all-scores-3x` | pinmame.output.lamp 54 | (0.501, 0.576) validated |
 | `lamp.all-scores-5x` | pinmame.output.lamp 55 | (0.587, 0.576) validated |
 | `lamp.corkscrew-extra-ball` | pinmame.output.lamp 56 | (0.196, 0.396) validated |
-| `lamp.one-million-fitment-unresolved` | pinmame.output.lamp 59 | (0.817, 0.052) validated; (0.876, 0.059) validated |
+| `lamp.one-million-fitment-unresolved` | pinmame.output.lamp 59 | (0.817, 0.052) observed; (0.876, 0.059) observed |
 | `lamp.ride-again-playfield` | pinmame.output.lamp 60 | (0.502, 0.849) validated |
 | `lamp.bonus-multiplier-2x` | pinmame.output.lamp 61 | (0.502, 0.814) validated |
 | `lamp.bonus-multiplier-3x` | pinmame.output.lamp 62 | (0.502, 0.784) validated |
 | `lamp.bonus-multiplier-4x` | pinmame.output.lamp 63 | (0.502, 0.755) validated |
 | `lamp.bonus-multiplier-5x` | pinmame.output.lamp 64 | (0.501, 0.725) validated |
+
+## Blockers
+
+- `lamp.one-million-fitment-unresolved.emitter.1`, `lamp.one-million-fitment-unresolved.emitter.2`: The two bulbs of the ONE MILLION sign are projected from the sign that the table models. Three photographs of two machines see its words within 0.03 of the model's, but each takes the height of the words from the model, and with another lens that its controls allow and reads one pixel off the first sees them 0.038 away, more than the limit of 0.035. With the height left free, the three together put the words 0.040 to 0.078 from the model. The lamp drawing does not show the sign. Resolution path: a photograph from straight above that shows the sign's bracket and the lamp inserts around it, or the holes of the bracket on a bare board.
 
 ## Photo register
 
@@ -290,7 +294,7 @@ Seed `tools/seeds/williams/comet-1985-callouts.json` SHA-256 `3775998d88eef43606
 - lamp 54: Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening.
 - lamp 55: Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening.
 - lamp 56: Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening.
-- lamp 59: Position: a projection. The sign stands above the playfield and has no hole of its own, so the two sockets, which photographs show side by side, are placed a quarter of the width in from each end of the sign that the table models. Three photographs of two machines see the middle of the sign's words within 0.03 of the middle of that model.
+- lamp 59: Position: a projection. The sign stands above the playfield and has no hole of its own, so the two sockets, which photographs show side by side, are placed a quarter of the width in from each end of the sign that the table models. Three photographs of two machines see the middle of the sign's words within 0.03 of the middle of that model, at the height that the model gives them; with the height left free they do not agree with it, so the place is observed only.
 - lamp 60: Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening.
 - lamp 61: Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening.
 - lamp 62: Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening.

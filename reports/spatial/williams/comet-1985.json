@@ -1,4 +1,13 @@
 {
+  "blockers": [
+    {
+      "placements": [
+        "lamp.one-million-fitment-unresolved.emitter.1",
+        "lamp.one-million-fitment-unresolved.emitter.2"
+      ],
+      "reason": "The two bulbs of the ONE MILLION sign are projected from the sign that the table models. Three photographs of two machines see its words within 0.03 of the model's, but each takes the height of the words from the model, and with another lens that its controls allow and reads one pixel off the first sees them 0.038 away, more than the limit of 0.035. With the height left free, the three together put the words 0.040 to 0.078 from the model. The lamp drawing does not show the sign. Resolution path: a photograph from straight above that shows the sign's bracket and the lamp inserts around it, or the holes of the bracket on a bare board."
+    }
+  ],
   "callout_check": {
     "checked": 107,
     "limit": 0.07,
@@ -70,7 +79,7 @@
     "validated": 107
   },
   "coordinate_convention": "x=0 left, x=1 right; y=0 rear/backglass, y=1 apron; normalized VPX/player view",
-  "format": "pinmame-spatial-audit",
+  "format": "pinmame-spatial-blockers",
   "geometry_seed": "tools/seeds/williams/comet-1985-geometry.json",
   "geometry_seed_sha256": "84e0f36f2d208cabe90e0bac8089b4db24538d139c0ba5c7f772c91e9bb2fe49",
   "located": [
@@ -3278,7 +3287,7 @@
               "photo-register.comet",
               "photos.comet.owners-threads"
             ],
-            "status": "validated"
+            "status": "observed"
           },
           "role": "emitter",
           "space": "playfield",
@@ -3295,7 +3304,7 @@
               "photo-register.comet",
               "photos.comet.owners-threads"
             ],
-            "status": "validated"
+            "status": "observed"
           },
           "role": "emitter",
           "space": "playfield",
@@ -6601,7 +6610,7 @@
     },
     {
       "address": 59,
-      "disclosure": "Position: a projection. The sign stands above the playfield and has no hole of its own, so the two sockets, which photographs show side by side, are placed a quarter of the width in from each end of the sign that the table models. Three photographs of two machines see the middle of the sign's words within 0.03 of the middle of that model.",
+      "disclosure": "Position: a projection. The sign stands above the playfield and has no hole of its own, so the two sockets, which photographs show side by side, are placed a quarter of the width in from each end of the sign that the table models. Three photographs of two machines see the middle of the sign's words within 0.03 of the middle of that model, at the height that the model gives them; with the height left free they do not agree with it, so the place is observed only.",
       "kind": "lamp"
     },
     {
@@ -6776,8 +6785,10 @@
     }
   ],
   "readiness": {
-    "missing": [],
-    "status": "author_ready",
+    "missing": [
+      "spatial_placement"
+    ],
+    "status": "partial",
     "unresolved_conflicts": 0
   },
   "sign_check": {

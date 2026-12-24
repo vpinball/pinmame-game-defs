@@ -106,8 +106,9 @@ stands in a socket below it.
 
 The lane-change switch (30) and the playfield tilt (49) hang below the board and are measured on photographs of two
 machines' undersides. The switch drawing puts callout 30 about 0.12 too far right. The tilt's position is good to about
-0.05. The two bulbs of the ONE MILLION sign are projected from the sign the table models, whose place three photographs
-confirm within 0.03. `evidence/excerpts/williams.comet.1985/spatial-method.md` has the details.
+0.05. The two bulbs of the ONE MILLION sign are projected from the sign the table models, and their place is observed
+only: three photographs see it within 0.03 of the model, but only at the height that the model gives it. The record stays
+partial for this lamp alone. `evidence/excerpts/williams.comet.1985/spatial-method.md` has the details.
 
 ## Attract, start and tilt
 

@@ -43,6 +43,11 @@ seen through a camera fitted on 36 to 39 lamp inserts; the middle of the words `
 0.017, 0.018 and 0.030 from the middle of the modelled face. A fourth and a fifth picture were read and not used: one crops the
 sign, the other looks down so steeply that its camera cannot be told from its height.
 
+The test does not settle the place, because each photograph borrows the height of the words from the model. With the lens that
+its controls allow and that moves the words most, and reads one pixel off, the higher photograph of machine 1 sees them 0.038
+away, more than the limit of 0.035. With the height left free, the three photographs together put the words 0.040 from the
+model with their best lenses and up to 0.078 with others. Both sockets are therefore observed only.
+
 ## Factory drawings
 
 The callouts of the three location drawings check every playfield switch, coil and lamp that they number. Two of them are not
