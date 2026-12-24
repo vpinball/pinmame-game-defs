@@ -1,0 +1,121 @@
+{
+  "driver_ids": [
+    "trn_174h"
+  ],
+  "extractor": {
+    "id": "tools/tron_le_probe_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.tron-legacy-limited-edition.2011"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game trn_174h --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --scenario <scenario> --dmd-dir <external-dmd-dir> --ready-timeout 60 --boot-wait 1 --observe 1 --output <external-run.json>",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "trn_174h",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "LIGHT TUBE TEST / L. RAMP: R: ON G: OFF B: OFF / R. RAMP: R: OFF G: OFF B: OFF / USE -/+ OR 'SELECT' TO TEST",
+          "label": "left ramp red on",
+          "nonzero_pixels": 892,
+          "pixel_sha256": "588cc8c192d2d3d52816652c2c5116a36cf5589de02ffab421dd6ea2a3eae064"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "LIGHT TUBE TEST / L. RAMP: R: OFF G: ON B: OFF / R. RAMP: R: OFF G: OFF B: OFF / USE -/+ OR 'SELECT' TO TEST",
+          "label": "left ramp green on",
+          "nonzero_pixels": 892,
+          "pixel_sha256": "aee9a824f7e9d67f90ad451cf7e6987d52b5fbcdd526b72376ca725ade894718"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "LIGHT TUBE TEST / L. RAMP: R: OFF G: OFF B: ON / R. RAMP: R: OFF G: OFF B: OFF / USE -/+ OR 'SELECT' TO TEST",
+          "label": "left ramp blue on",
+          "nonzero_pixels": 892,
+          "pixel_sha256": "5ec50f410116590a7e6a9eaf0ad459ef8249ef8cb2dc98565a206806dd9a7181"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "LIGHT TUBE TEST / L. RAMP: R: OFF G: OFF B: OFF / R. RAMP: R: ON G: OFF B: OFF / USE -/+ OR 'SELECT' TO TEST",
+          "label": "right ramp red on",
+          "nonzero_pixels": 892,
+          "pixel_sha256": "d8297402f7e471b000014e2a74906a9846b8a481e78bb6bfabd7aeec4b883862"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "LIGHT TUBE TEST / L. RAMP: R: OFF G: OFF B: OFF / R. RAMP: R: OFF G: ON B: OFF / USE -/+ OR 'SELECT' TO TEST",
+          "label": "right ramp green on",
+          "nonzero_pixels": 892,
+          "pixel_sha256": "d60218b6ea7e1c00764bf64b04a5cfa4f89ba6512eed6b51f9637567ed71b758"
+        },
+        {
+          "active_solenoid_addresses": [],
+          "display_index": 0,
+          "interpreted_text": "LIGHT TUBE TEST / L. RAMP: R: OFF G: OFF B: OFF / R. RAMP: R: OFF G: OFF B: ON / USE -/+ OR 'SELECT' TO TEST",
+          "label": "right ramp blue on",
+          "nonzero_pixels": 892,
+          "pixel_sha256": "5d8c8d73e8842d1a5cdba55431ddc2a7b4814dbf4c748bbb3e346ba96b1ac106"
+        }
+      ],
+      "named_output_addresses": {
+        "left-ramp-blue": 101,
+        "left-ramp-green": 102,
+        "left-ramp-red": 103,
+        "right-ramp-blue": 104,
+        "right-ramp-green": 105,
+        "right-ramp-red": 106
+      },
+      "switch_to_lamp": {
+        "1": 4,
+        "2": 3,
+        "3": 2,
+        "4": 1
+      }
+    },
+    "raw_runs": [
+      {
+        "name": "target-probe",
+        "scenario_path": "tools/harness-scenarios/stern/tron-legacy-limited-edition-target-probe.json",
+        "scenario_sha256": "255a2a4bf6f4980b4f1a9ca31d0f9fd2b25d7acb025f0ba1c148a4077b18245f",
+        "self_test_pulses": 0,
+        "sha256": "6747d7ff9c1024401e207460dfdc88a32c22fb722a2f3a56a14a79fafc1f5d96"
+      },
+      {
+        "name": "light-tube-test",
+        "scenario_path": "tools/harness-scenarios/stern/tron-legacy-limited-edition-light-tube-test.json",
+        "scenario_sha256": "6d1927525488a85890ee8342f04e7bef09063f1ce8b6dd3760cb1a882d90edc9",
+        "self_test_pulses": 0,
+        "sha256": "cc5ec4e1c80f518d0f432e5bf352b2ddf4fedf0f0c919e8731c66c53169a6b49"
+      }
+    ],
+    "rom_archive_sha256": "7ae5392a3bf6f9a7d282bf3ca002eea00a84ffd8cf39ff9af2e77a75e0eac44b"
+  },
+  "source": {
+    "attribution": "Generated locally from PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/stern/tron-legacy-limited-edition-2011/harness",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "6747d7ff9c1024401e207460dfdc88a32c22fb722a2f3a56a14a79fafc1f5d96"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

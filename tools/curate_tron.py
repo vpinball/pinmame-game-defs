@@ -26,6 +26,10 @@ PRO_IPDB_SOURCE = "ipdb.tron-legacy-pro.5682"
 LE_IPDB_SOURCE = "ipdb.tron-legacy-limited-edition.5707"
 PRO_RUNTIME_SOURCE = "runtime.tron-legacy-pro.boot-start"
 LE_RUNTIME_SOURCE = "runtime.tron-legacy-limited-edition.boot-start"
+LE_ROM_NAMES = "tools/seeds/stern/tron-legacy-limited-edition-2011-rom-names.json"
+LE_ROM_SOURCE = "rom.tron-legacy-limited-edition.names"
+LE_PROBE_EVIDENCE = "evidence/runtime/sam/tron-legacy-limited-edition-targets-and-light-tubes.json"
+LE_PROBE_SOURCE = "runtime.tron-legacy-limited-edition.targets-and-light-tubes"
 
 
 def tron_manual_source() -> dict[str, object]:
@@ -135,23 +139,45 @@ LE_SWITCHES = {
 	56: ("Recognizer motor position 3", "microswitch", False, ("position.endpoint",)),
 }
 
+# Published IDs keep their old wording; these labels say what the Limited Edition's firmware and switches show.
+LE_TARGET_LETTERS = {1: "T", 2: "R", 3: "O", 4: "N"}
+# Part numbers from the Limited Edition's switch matrix (PDF page 55).
+LE_SWITCH_PARTS = {
+	**dict.fromkeys((1, 2, 3, 4), "520-5252-04"), **dict.fromkeys((7, 8, 13), "515-7581-06"), 48: "515-7568-06", 11: "180-5057-00", **dict.fromkeys((15, 16), "180-5174-00"),
+	**dict.fromkeys((12, 14, 24, 28, 29, 39, 43), "500-6227-03"), **dict.fromkeys((25, 46), "500-6227-04"), **dict.fromkeys((18, 19, 20, 54, 56), "180-5119-02"),
+	**dict.fromkeys((21, 22), "515-0173-00 / 515-0174-00"), 23: "180-5157-00", **dict.fromkeys((26, 27), "180-5054-00"), **dict.fromkeys((30, 31, 32), "180-5015-04"),
+	**dict.fromkeys((34, 35, 37, 38), "180-5087-00"), **dict.fromkeys((36, 44, 55), "180-5010-04"), 41: "500-6775-01", 49: "515-7497-0601", 50: "515-7497-0601", 51: "515-7497-0600", **dict.fromkeys((52, 53), "180-5192-02"),
+}
+LE_SWITCH_TYPES = {**dict.fromkeys((1, 2, 3, 4, 21), "opto"), **dict.fromkeys((39, 43, 46), "leaf")}
+
 
 def matrix_switch(number: int, limited_edition: bool) -> dict[str, object]:
 	specs = COMMON_SWITCHES | (LE_SWITCHES if limited_edition else {})
 	spec = specs.get(number)
 	used = spec is not None
 	label = spec[0] if used else f"Unused matrix switch {number}"
+	switch_id = f"switch.{slug(label)}"
 	row, column = divmod(number - 1, 16)
 	physical: dict[str, object] = {"switch_type": spec[1] if used else "unknown"}
-	if number in {1, 2, 3, 4}:
+	if limited_edition and used:
+		physical["switch_type"] = LE_SWITCH_TYPES.get(number, spec[1])
+		if number in LE_SWITCH_PARTS:
+			physical["part_number"] = LE_SWITCH_PARTS[number]
+	if limited_edition and number in LE_TARGET_LETTERS:
+		label = f"TRON {LE_TARGET_LETTERS[number]} target"
+		physical["notes"] = (
+			f"Drop target {LE_TARGET_LETTERS[number]} of the four-target bank, read by an opto on the bank's board. The Limited Edition's ROMs 1.40 and 1.74 name switches 1 to 4 T, R, O, N, "
+			f"the reverse of the Pro's ROM, and in ROM 1.74 a hit on this switch completes lamp {5 - number}, the {LE_TARGET_LETTERS[number]} insert. The known-working script and its table have the {LE_TARGET_LETTERS[number]} target here too. "
+			"The manual's Limited Edition switch chart and map (PDF pages 55 and 56) still print the Pro's order, N, O, R, T. The device ID keeps the letter it was published with.")
+	elif number in {1, 2, 3, 4}:
 		physical["notes"] = "Four-bank resettable drop target on Limited Edition; fixed standup target on Pro. The same switch address reports a hit on either physical assembly."
 	result: dict[str, object] = {
-		"id": f"switch.{slug(label)}", "label": label, "kind": "switch",
+		"id": switch_id, "label": label, "kind": "switch",
 		"binding": {"group": "pinmame.input.switch", "device": number},
 		"aliases": aliases("pinmame.switch", number, str(number)), "normally_closed": False,
 		"pulse": bool(spec[2]) if used else False, "availability": "used" if used else "unused", "physical": physical,
 		"wiring": {"board": "CPU/Sound board", "drive_wire": MATRIX_DRIVE[row][0], "drive_connection": MATRIX_DRIVE[row][1], "return_wire": MATRIX_RETURN[column][0], "return_connection": MATRIX_RETURN[column][1]},
-		"provenance": provenance(MANUAL_SOURCE, VPX_SOURCE) if used and (limited_edition or number not in {1, 2, 3, 4}) else provenance(MANUAL_SOURCE),
+		"provenance": provenance(MANUAL_SOURCE, VPX_SOURCE, LE_ROM_SOURCE, LE_PROBE_SOURCE) if limited_edition and number in {1, 2, 3, 4} else provenance(MANUAL_SOURCE, VPX_SOURCE) if used and (limited_edition or number not in {1, 2, 3, 4}) else provenance(MANUAL_SOURCE),
 	}
 	if used and spec[3]:
 		result["roles"] = list(spec[3])
@@ -229,10 +255,21 @@ PRO_OUTPUTS = {
 }
 LE_OUTPUTS = PRO_OUTPUTS | {
 	3: ("TRON four-bank drop-target reset", "coil", "used"),
-	19: ("Left dome flashers x2", "flasher", "used"),
+	6: ("Recognizer three-bank motor relay", "relay", "used"),
+	19: ("Right dome flashers x2", "flasher", "used"),
 	22: ("Disc direction relay", "relay", "used"),
 	23: ("Recognizer motor relay", "relay", "used"),
-	25: ("Right dome flashers x2", "flasher", "used"),
+	25: ("Left dome flashers x2", "flasher", "used"),
+	31: ("Disc red flashers x2", "flasher", "used"), 32: ("Disc blue flashers x2", "flasher", "used"),
+}
+# These outputs were published under names that the evidence has since corrected; their IDs stay.
+LE_OUTPUT_IDS = {19: "device.left-dome-flashers-x2", 25: "device.right-dome-flashers-x2", 31: "device.red-disc-left-flashers-x2", 32: "device.red-disc-right-flashers-x2"}
+# Coils and bulbs from the Limited Edition's coil chart (PDF page 57). The chart prints a relay for output 5, but by the
+# wire colours of the wiring diagram (PDF page 104) that driver runs the disc motor itself.
+LE_OUTPUT_PARTS = {
+	**dict.fromkeys((1, 4, 7, 9, 10, 11, 13, 14), "090-5044-ND (26-1200)"), 2: "090-5036-ND (24-940)", 3: "090-5034-ND (25-1240)",
+	**dict.fromkeys((12, 15), "090-5062-ND (23-1500)"), 16: "090-5032-ND (22-1080)", 5: "041-5029-04", 8: "502-5027-00", **dict.fromkeys((6, 22, 23, 30), "190-5004-00"),
+	**dict.fromkeys((17, 19, 20, 21, 25, 26, 27, 28, 29), "165-5000-89 (#89 bulb)"), **dict.fromkeys((18, 31, 32), "165-5032-00 (#161 bulb)"),
 }
 CONTROL_WIRE = ["BRN-BLK", "BRN-RED", "BRN-ORG", "BRN-YEL", "BRN-GRN", "BRN-BLU", "BRN-VIO", "BRN-GRY", "BLU-BRN", "BLU-RED", "BLU-ORG", "BLU-YEL", "BLU-GRN", "BLU-BLU", "ORG-GRY", "ORG-VIO", "VIO-BRN", "VIO-RED", "VIO-ORG", "VIO-YEL", "VIO-GRN", "VIO-BLU", "VIO-BLK", "VIO-GRY", "BLK-BRN", "BLK-RED", "BLK-ORG", "BLK-YEL", "BLK-GRN", "BLK-BLU", "BLK-VIO", "BLK-GRY"]
 CONTROL_CONNECTION = ["J8-P1", "J8-P3", "J8-P4", "J8-P5", "J8-P6", "J8-P7", "J8-P8", "J8-P9", "J8-P11", "J8-P12", "J8-P14", "J8-P15", "J8-P16", "J8-P17", "J8-P18", "J8-P19", "J7-P2", "J7-P3", "J7-P4", "J7-P6", "J7-P7", "J7-P8", "J7-P9", "J7-P10", "J6-P1", "J6-P2", "J6-P3", "J6-P4", "J6-P5", "J6-P6", "J6-P7", "J6-P8"]
@@ -268,6 +305,19 @@ def coil_wiring(address: int, limited_edition: bool) -> dict[str, object]:
 	return wiring
 
 
+LE_DOMES = (
+	"Output 19 lights the two domes on the right and output 25 the two on the left. The manual's coil chart and location map (PDF pages 57 and 58), the known-working script and the later VPW Mod 0.24 script agree. "
+	"The ROM calls the pairs `FLASH: LEFT RAMP` and `FLASH: RIGHT RAMP`; each ramp crosses the playfield, so the left ramp ends on the right. "
+	"The script of the V11 table that supplies positions lights the opposite pairs; that is a fault of that table. The device ID keeps the side it was published with."
+)
+LE_DISC = (
+	"Two lens housings stand at the front corners of the disc's cover, and each holds a red and a blue lens. Output 31 lights both red ones, the front lens of each housing, and output 32 both blue ones, the rear lens. "
+	"ROMs 1.40 and 1.74 name the outputs `FLASH: RED DISC` and `FLASH: BLUE DISC` with two bulbs each, the V11 table colours them so, and a photograph of the underside shows a red and a blue opening in each housing. "
+	"The manual's coil chart (PDF page 57) keeps the Pro's names, `RED DISC (LEFT)` and `RED DISC (RIGHT)`. The device ID keeps the name it was published with."
+)
+LE_OUTPUT_NOTES = {19: LE_DOMES, 25: LE_DOMES, 31: LE_DISC, 32: LE_DISC}
+
+
 def main_outputs(limited_edition: bool) -> list[dict[str, object]]:
 	outputs = LE_OUTPUTS if limited_edition else PRO_OUTPUTS
 	items = []
@@ -277,8 +327,14 @@ def main_outputs(limited_edition: bool) -> list[dict[str, object]]:
 			physical = {"notes": "Optional 5 VDC coin meter circuit."}
 		elif address == 30:
 			physical = {"notes": "Physical disc-motor relay. The proven VPX table simplifies disc motion under output 5 and routes output 30 only to a visual effect; a physical recreation must retain this relay."}
+		if limited_edition and address in LE_OUTPUT_PARTS:
+			physical = {"part_number": LE_OUTPUT_PARTS[address], **(physical or {})}
+		if limited_edition and address in LE_OUTPUT_NOTES:
+			physical["notes"] = LE_OUTPUT_NOTES[address]
 		source_refs = (MANUAL_SOURCE, VPX_SOURCE, CORE_SOURCE) if limited_edition else (MANUAL_SOURCE, CORE_SOURCE)
-		items.append(output(address, label, kind, availability, source_refs, manual_address=str(address), physical=physical, wiring=coil_wiring(address, limited_edition)))
+		if limited_edition and address in {19, 25, 31, 32}:
+			source_refs = (*source_refs, LE_ROM_SOURCE)
+		items.append(output(address, label, kind, availability, source_refs, manual_address=str(address), physical=physical, wiring=coil_wiring(address, limited_edition), output_id=LE_OUTPUT_IDS.get(address) if limited_edition else None))
 	runtime_source = LE_RUNTIME_SOURCE if limited_edition else PRO_RUNTIME_SOURCE
 	items.append(output(33, "PinMAME SAM game-on state", "virtual", "used", (CORE_SOURCE, runtime_source), physical={"notes": "PinMAME synthetic SAM fast-flip game-on output; no physical Q33 device."}, output_id="virtual.game-on"))
 	items.append(output(34, "Unused VPX upper-left flipper compatibility callback", "virtual", "unused", (VPX_SOURCE, CORE_SOURCE), physical={"notes": "The proven script contains a commented-out SolCallback(34) compatibility hook and instead calls SolULFlipper directly from its local staged-flipper key handlers. Its physical upper-left flipper remains I/O Power Driver output 12. PinMAME's legacy scalar SAM getter aliases addresses 33-36 to the synthetic game-on bit when modulated-flipper handling is inactive, and the exact runtime traces observe only public game-on 33; do not build or wire a second flipper coil at 34."}, output_id="virtual.unused-upper-left-flipper-compatibility"))
@@ -309,7 +365,23 @@ LE_LAMPS = {
 	60: "Advance Quorra", 61: "Left inner loop CLU", 62: "Left inner loop Light Cycle", 63: "Left inner loop Disc", 64: "Left inner loop arrow",
 	65: "Start button", 66: "Tournament start button",
 }
+# Lamps on the Limited Edition's four shared LED boards (lamp chart, PDF page 59).
+LE_LED_BOARDS = {1: range(60, 65), 2: range(33, 41), 3: range(17, 26), 4: range(1, 8)}
 RGB_LAMPS = {101: "Right ramp blue", 102: "Right ramp green", 103: "Right ramp red", 104: "Left ramp blue", 105: "Left ramp green", 106: "Left ramp red"}
+
+
+def light_tube(address: int) -> dict[str, object]:
+	"""One colour of the light tubes along a ramp. The ID still says the side that PinMAME's source gives the address."""
+	ramp = "left" if address <= 103 else "right"
+	group = [101, 102, 103] if ramp == "left" else [104, 105, 106]
+	colour = ("blue", "green", "red")[group.index(address)]
+	physical = {
+		"shared_emitter_group": f"rgb.{ramp}-ramp", "emitter_channel": colour, "co_located_addresses": group, "shared_physical_quantity": 2,
+		"notes": f"The {colour} channel of the {ramp} ramp's light tubes. ROM 1.74's own light tube test switches this address for `{ramp[0].upper()}. RAMP {colour[0].upper()}`, and the known-working script colours the tube along the {ramp} ramp from {group[0]} to {group[2]}. "
+			"PinMAME's source comments and this device's ID have the sides the other way round. "
+			"One board with two tri-color LEDs (assembly 511-6927-01) under the playfield feeds two side-glowing tubes that run along the ramp; the three addresses are the three colours of the same two LEDs.",
+	}
+	return output(address, f"{ramp.capitalize()} ramp {colour}", "lamp", "used", (MANUAL_SOURCE, VPX_SOURCE, LE_PROBE_SOURCE), "pinmame.output.lamp", physical=physical, output_id=f"lamp.rgb-{address}-{slug(RGB_LAMPS[address])}")
 
 
 def lamps(limited_edition: bool) -> list[dict[str, object]]:
@@ -319,27 +391,20 @@ def lamps(limited_edition: bool) -> list[dict[str, object]]:
 	for address in range(1, 81):
 		label = manual_lamps.get(address, f"Unused lamp {address}")
 		availability = "used" if address in manual_lamps else "unused"
-		physical = {"notes": "Factory LED on Limited Edition."} if limited_edition and availability == "used" else {"notes": "Factory LED on Pro."} if address in {60, 61, 62} else {"notes": "The Pro lamp chart prints a #44 bulb here; the other populated positions use #555, except the three LED bumper lamps."} if address in {35, 44} else None
+		physical = {"notes": "Factory LED on Pro."} if not limited_edition and address in {60, 61, 62} else {"notes": "The Pro lamp chart prints a #44 bulb here; the other populated positions use #555, except the three LED bumper lamps."} if not limited_edition and address in {35, 44} else None
 		used_sources = (MANUAL_SOURCE, VPX_SOURCE, runtime_source) if limited_edition else (MANUAL_SOURCE, runtime_source)
+		if limited_edition and availability == "used":
+			board = next((n for n, lamps_on in LE_LED_BOARDS.items() if address in lamps_on), None)
+			physical = {"part_number": f"520-5315-0{board}" if board else "112-5024-08" if address in {46, 47, 48, 65, 66} else "520-5307-00", "notes": f"Factory LED on LED board #{board}, which it shares with its neighbours." if board else "Factory LED."}
 		items.append(output(address, label, "lamp", availability, used_sources if availability == "used" else (MANUAL_SOURCE,), "pinmame.output.lamp", str(address), physical, output_id=f"lamp.{slug(label)}-{address}"))
 	for address, label in RGB_LAMPS.items():
-		availability = "used" if limited_edition else "unused"
-		notes = "PinMAME serializes the tricolor board as two B/G/R public triples. The proven table independently controls each color channel by reversing each BGR triplet when calling its RGB helper; PinMAME source identifies 101-103 as right and 104-106 as left."
-		if not limited_edition:
-			notes += " Pro firmware shares the public compatibility channels, but the factory Pro lacks the LE tricolor ramp assembly."
-		physical = {"notes": notes}
 		if limited_edition:
-			ramp = "right" if address in {101, 102, 103} else "left"
-			physical.update(
-				{
-					"shared_emitter_group": f"rgb.{ramp}-ramp",
-					"emitter_channel": label.rsplit(" ", 1)[-1].lower(),
-					"co_located_addresses": [101, 102, 103] if ramp == "right" else [104, 105, 106],
-					"shared_physical_quantity": 29 if ramp == "right" else 23,
-					"notes": notes + f" This is the independently controlled {label.rsplit(' ', 1)[-1].lower()} channel of one physical {ramp}-ramp RGB emitter string: the three addresses co-locate on one {29 if ramp == 'right' else 23}-module string and must not be recreated as three separate strings.",
-				}
-			)
-		items.append(output(address, label if limited_edition else f"Unpopulated Pro channel {address} ({label})", "lamp", availability, (MANUAL_SOURCE, VPX_SOURCE, CORE_SOURCE, runtime_source) if limited_edition else (MANUAL_SOURCE, CORE_SOURCE), "pinmame.output.lamp", physical=physical, output_id=f"lamp.rgb-{address}-{slug(label)}"))
+			items.append(light_tube(address))
+			continue
+		availability = "unused"
+		notes = "PinMAME serializes the tricolor board as two B/G/R public triples. The proven table independently controls each color channel by reversing each BGR triplet when calling its RGB helper; PinMAME source identifies 101-103 as right and 104-106 as left."
+		notes += " Pro firmware shares the public compatibility channels, but the factory Pro lacks the LE tricolor ramp assembly."
+		items.append(output(address, f"Unpopulated Pro channel {address} ({label})", "lamp", availability, (MANUAL_SOURCE, CORE_SOURCE), "pinmame.output.lamp", physical={"notes": notes}, output_id=f"lamp.rgb-{address}-{slug(label)}"))
 	items.append(output(0, "General illumination master", "gi", "used", (MANUAL_SOURCE, VPX_SOURCE, runtime_source), "pinmame.output.gi", "GI-0", output_id="gi.master"))
 	return items
 
@@ -363,14 +428,14 @@ def mechanisms(limited_edition: bool) -> list[dict[str, object]]:
 		mechanism("mechanism.flippers", "Three-flipper assembly", "other", ["device.left-flipper", "device.right-flipper", "device.upper-left-flipper"], ["switch.left-flipper-button", "switch.left-flipper-end-of-stroke", "switch.right-flipper-button", "switch.right-flipper-end-of-stroke"] + ([] if limited_edition else ["switch.upper-left-flipper-button", "switch.upper-left-flipper-end-of-stroke"]), "Outputs 15/16 drive the lower left/right flippers and output 12 drives the upper-left flipper used to reach the right ramp. Pro has dedicated upper-left button/EOS inputs D13/D14 (public 88/87). LE leaves D13/D14 unpopulated; its proven table stages the upper flipper from the left control or a separate authoring key. Lower EOS contacts 83/81 and Pro upper EOS 87 are normally closed.", s),
 		mechanism("mechanism.pop-bumpers", "Three pop bumpers", "kicker", ["device.left-pop-bumper", "device.right-pop-bumper", "device.bottom-pop-bumper"], ["switch.left-pop-bumper", "switch.right-pop-bumper", "switch.bottom-pop-bumper"], "Left, right, and bottom output/switch pairs are 9/30, 10/31, and 11/32.", s),
 		mechanism("mechanism.slingshots", "Two slingshots", "kicker", ["device.left-slingshot", "device.right-slingshot"], ["switch.left-slingshot", "switch.right-slingshot"], "Left and right output/switch pairs are 13/26 and 14/27.", s),
-		mechanism("mechanism.ramps-orbits-loops", "Ramps, orbits, loops, and spinners", "other", [], ["switch.right-ramp-exit", "switch.left-ramp-entrance", "switch.right-orbit-spinner", "switch.left-ramp-exit", "switch.right-ramp-entrance", "switch.right-inner-loop", "switch.left-orbit", "switch.left-spinner", "switch.right-orbit"], "Right ramp exit is 34; left ramp entrance/exit 35/37; right ramp entrance 38; right inner loop 39; left/right orbits 43/46; and right/left spinners 36/44. The two light-cycle ramps are independently illuminated by the LE tricolor board; use the manual location drawings for unsensed path geometry.", s),
+		mechanism("mechanism.ramps-orbits-loops", "Ramps, orbits, loops, and spinners", "other", [], ["switch.right-ramp-exit", "switch.left-ramp-entrance", "switch.right-orbit-spinner", "switch.left-ramp-exit", "switch.right-ramp-entrance", "switch.right-inner-loop", "switch.left-orbit", "switch.left-spinner", "switch.right-orbit"], ("The left ramp starts at the left and ends at the right; the right ramp crosses it the other way. " if limited_edition else "") + "Right ramp exit is 34; left ramp entrance/exit 35/37; right ramp entrance 38; right inner loop 39; left/right orbits 43/46; and right/left spinners 36/44. The two light-cycle ramps are independently illuminated by the LE tricolor board; use the manual location drawings for unsensed path geometry.", s),
 		mechanism("mechanism.targets-and-lanes", "CLU lanes, ZUSE targets, Zen rollover, and outlanes", "other", [], ["switch.zuse-z-target", "switch.zuse-u-target", "switch.zuse-e-target", "switch.zuse-s-target", "switch.clu-l-lane", "switch.clu-c-lane", "switch.clu-u-lane", "switch.zen-rollover", "switch.left-outlane", "switch.right-outlane"], "ZUSE standup targets are 7/8/13/48. The physical location drawing and sustained Hit/UnHit handlers identify CLU L/C/U 14/25/28 as ball lanes rather than pulsed standup targets. Zen rollover is 12 and outlanes are 24/29.", s),
 		mechanism("mechanism.optional-shaker", "Optional shaker motor", "motorized", ["device.shaker-motor"], [], "Output 8 is the optional 16 VAC shaker installation and may be absent from a stock machine.", s),
 	]
 	if limited_edition:
 		items.extend([
-			mechanism("mechanism.tron-drop-bank", "TRON four-bank drop targets", "drop_target_bank", ["device.tron-four-bank-drop-target-reset"], ["switch.tron-n-target", "switch.tron-o-target", "switch.tron-r-target", "switch.tron-t-target"], "Switches 1-4 latch as the four TRON targets fall. Output 3 resets the entire bank. The proven table initializes targets in physical N/O/R/T object order mapped back to controller addresses 1/2/3/4.", s, [{"id": "position.up", "label": "Targets raised", "sensors": []}, {"id": "position.down", "label": "Individual target down", "sensors": ["switch.tron-n-target", "switch.tron-o-target", "switch.tron-r-target", "switch.tron-t-target"]}]),
-			mechanism("mechanism.recognizer-toy", "Motorized Recognizer toy", "motorized", ["device.recognizer-motor-relay"], ["switch.recognizer-motor-position-1", "switch.recognizer-motor-position-2", "switch.recognizer-motor-position-3"], "Output 23 enables the LE Recognizer sweep. The proven table oscillates between approximately -20 and +20 degrees, activating switch 54 at +18, switch 55 around center, and switch 56 at -18; it initializes centered on 55. Use endpoint cutoff and preserve unsensed motion between the three narrow windows.", s, [{"id": "position.1", "label": "+18-degree endpoint", "sensors": ["switch.recognizer-motor-position-1"]}, {"id": "position.center", "label": "Center", "sensors": ["switch.recognizer-motor-position-2"]}, {"id": "position.3", "label": "-18-degree endpoint", "sensors": ["switch.recognizer-motor-position-3"]}]),
+			mechanism("mechanism.tron-drop-bank", "TRON four-bank drop targets", "drop_target_bank", ["device.tron-four-bank-drop-target-reset"], ["switch.tron-n-target", "switch.tron-o-target", "switch.tron-r-target", "switch.tron-t-target"], "Switches 1 to 4 latch as the T, R, O and N targets fall; T is nearest the player. Output 3 raises the whole bank. Once all four are down, ROM 1.74 fires output 3 and starts the letters again.", (*s, LE_PROBE_SOURCE), [{"id": "position.up", "label": "Targets raised", "sensors": []}, {"id": "position.down", "label": "Individual target down", "sensors": ["switch.tron-n-target", "switch.tron-o-target", "switch.tron-r-target", "switch.tron-t-target"]}]),
+			mechanism("mechanism.recognizer-toy", "Motorized Recognizer toy", "motorized", ["device.recognizer-motor-relay"], ["switch.recognizer-motor-position-1", "switch.recognizer-motor-position-2", "switch.recognizer-motor-position-3"], "Output 23 switches the motor on the back panel that swings the Recognizer over the disc on a long arm. The proven table oscillates between approximately -20 and +20 degrees, activating switch 54 at +18, switch 55 around center, and switch 56 at -18; it initializes centered on 55. The motor's cam works two roller switches for the ends, 54 and 56, and a flat one for the centre, 55. Use endpoint cutoff and preserve unsensed motion between the three narrow windows.", s, [{"id": "position.1", "label": "+18-degree endpoint", "sensors": ["switch.recognizer-motor-position-1"]}, {"id": "position.center", "label": "Center", "sensors": ["switch.recognizer-motor-position-2"]}, {"id": "position.3", "label": "-18-degree endpoint", "sensors": ["switch.recognizer-motor-position-3"]}]),
 		])
 	else:
 		items.append(mechanism("mechanism.tron-standups", "TRON four-bank standup targets", "other", [], ["switch.tron-n-target", "switch.tron-o-target", "switch.tron-r-target", "switch.tron-t-target"], "The Pro uses four fixed standup targets on switches 1-4. It has no reset output; output 3 is reassigned to disc direction. Do not import the LE drop-target motion or reset coil.", (MANUAL_SOURCE,)))
@@ -396,6 +461,25 @@ def driver_records(limited_edition: bool) -> list[dict[str, object]]:
 	return sorted(selected, key=lambda record: record["id"])
 
 
+def probe_source() -> dict[str, object]:
+	evidence = json.loads((ROOT / LE_PROBE_EVIDENCE).read_text(encoding="utf-8"))
+	return {
+		"id": LE_PROBE_SOURCE, "kind": "runtime_scenario", "uri": f"repo:{LE_PROBE_EVIDENCE}", "sha256": hashlib.sha256((ROOT / LE_PROBE_EVIDENCE).read_bytes()).hexdigest(),
+		"revision": evidence["runtime"]["emulator"]["built_from_revision"],
+		"locator": "Two runs of trn_174h from an empty NVRAM: the TRON targets hit in two orders in play, and every colour of the ROM's own FIBER OPTIC LIGHT TUBE TEST switched on by itself",
+		"license": "NOASSERTION", "attribution": "Generated locally with LibPinMAME from the user-authorized ROM corpus; ROM bytes remain external",
+	}
+
+
+def rom_names_source() -> dict[str, object]:
+	names = json.loads((ROOT / LE_ROM_NAMES).read_text(encoding="utf-8"))["roms"]
+	return {
+		"id": LE_ROM_SOURCE, "kind": "rom_static_analysis", "uri": f"repo:{LE_ROM_NAMES}", "sha256": hashlib.sha256((ROOT / LE_ROM_NAMES).read_bytes()).hexdigest(), "revision": names["trn_174h"]["rom_sha256"],
+		"locator": "The switch, lamp and output names and the output quantities in ROMs 1.74 and 1.40, read with tools/tron_le_rom_names.py",
+		"license": "NOASSERTION", "attribution": "Stern's firmware; only names, counts and digests are committed",
+	}
+
+
 def sources(limited_edition: bool) -> list[dict[str, object]]:
 	runtime_source = LE_RUNTIME_SOURCE if limited_edition else PRO_RUNTIME_SOURCE
 	raw_hash = "92dee327b8700943e258f6ac6c0b7a2b8716b0070698069125cb2be5ed4b306f" if limited_edition else "51af7aa06cbdd8286101a9dba0b8d2376f957d14a9ae6b0172ed6806683be490"
@@ -403,8 +487,9 @@ def sources(limited_edition: bool) -> list[dict[str, object]]:
 	game = "trn_174h" if limited_edition else "trn_174"
 	ipdb_id = 5707 if limited_edition else 5682
 	ipdb_source = LE_IPDB_SOURCE if limited_edition else PRO_IPDB_SOURCE
+	probe = [probe_source(), rom_names_source()] if limited_edition else []
 	return [
-		tron_manual_source(),
+		tron_manual_source(), *probe,
 		{"id": VPX_SOURCE, "kind": "vpx_script", "uri": "https://github.com/sverrewl/vpxtable_scripts/blob/0c036bb61b4b4e8c778c37559f6795df8cd1521e/Tron%20Legacy%20LE%20%28Stern%202011%29%20VPMmod%20v1.1.4.vbs", "revision": VPX_REVISION, "sha256": "d257913fb05fa054bbf15a8605d4b9b3af2887514355784cbfbc5c92a36adfcc", "known_working": True, "locator": "Known-working trn_174h script: four-ball initialization, eject and launcher constants, drop bank, target-bank travel, Recognizer positions, disc and post callbacks, staged upper flipper, and BGR ramp-light consumption", "license": "NOASSERTION", "attribution": "Table authors credited in the script; vpxtable_scripts contributors"},
 		{"id": CORE_SOURCE, "kind": "pinmame_core", "uri": "https://github.com/vpinball/pinmame", "revision": PINMAME_REVISION, "locator": "src/wpc/sam.c TRON driver family, SAM_5COL+1 custom lamp column, tricolor board C/D strobes, fast-flip addresses, GI 0, game-on 33, and 128x32 DMD", "license": "BSD-3-Clause", "attribution": "PinMAME contributors"},
 		{"id": CATALOG_SOURCE, "kind": "pinmame_catalog", "uri": "https://github.com/vpinball/pinmame", "revision": PINMAME_REVISION, "locator": "PinmameGetGames trn_ records and clone graph", "license": "BSD-3-Clause", "attribution": "PinMAME contributors"},
@@ -634,28 +719,13 @@ The Pro lamp map is physically different from LE: 1-35, 37-45, 48-53, 55-64, and
 """
 
 
-LE_Q19_Q25_CONFLICT = (
-	"Source conflict: the official Stern manual (`manual.tron-legacy-pro-le.2011`, PDF page 57) "
-	"maps Q19 to `FLASH: RIGHT DOMES (X2)` and Q25 to `FLASH: LEFT DOMES (X2)`, the opposite "
-	"left/right mapping from the selected known-working V11 embedded script. V11 maps Q19 to "
-	"setlampmod 125, whose LampMod 125 drives Flasher5/Flasher6 left-dome anchors, and Q25 to "
-	"setlampMod 119, whose LampMod 119 drives Flasher1/Flasher2 right-dome anchors. The "
-	"comparison VPW Mod 0.24 revision (`candidate-scripts/vpw-0.24.vbs`, script SHA-256 "
-	"`ecea74df1775bd39cfd8838955adfefb544b5907d345223847369710fc4dac7d`; candidate VPX "
-	"SHA-256 `ce3a843e5747c1163fb9478ac65addc8b3dc89e44471d527768823b6d63b7ec4`) maps Q19 "
-	"to its right-blue Flasher5/Flasher6 pair and Q25 to its left-yellow Flasher3/Flasher4 pair. "
-	"The retained V11 embedded script remains the controller/behavior tie-breaker; the "
-	"disagreement is preserved rather than reported as concordant."
-)
-
-
-LE_KNOWLEDGE = f"""# TRON: Legacy Limited Edition (Stern, 2011)
+LE_KNOWLEDGE = """# TRON: Legacy Limited Edition (Stern, 2011)
 
 Coverage: **author-ready - complete physical inventory, PinMAME bindings, custom mechanisms, wiring, initial state, and recreation behavior validated**
 
 ## Identity and evidence precedence
 
-This definition covers `trn_100h`, `trn_110h`, `trn_130h`, `trn_140h`, and `trn_174h`. The exact `trn_174h` VPW-derived script is ground truth for controller callbacks, initial state, motion, and ball routing. The official LE service charts govern physical inventory and wiring. Pinned PinMAME governs public SAM serialization, the custom tricolor column, GI 0, synthetic game-on 33, and the native 128x32 four-bit DMD. IPDB 5707 identifies the Limited Edition as model I-00C2.
+This definition covers `trn_100h`, `trn_110h`, `trn_130h`, `trn_140h`, and `trn_174h`. The known-working `trn_174h` script is ground truth for controller callbacks, initial state, motion, and ball routing. The official LE service charts govern physical inventory and wiring; the manual calls this edition TRON PREMIUM on its assembly pages. The ROM's own names and tests settle the points where charts, scripts and tables disagree. Pinned PinMAME governs public SAM serialization, the custom tricolor column, GI 0, synthetic game-on 33, and the native 128x32 four-bit DMD. IPDB 5707 identifies the Limited Edition as model I-00C2.
 
 ## Initial balls, launcher, and eject
 
@@ -663,11 +733,15 @@ Four balls initialize on trough switches 18-21. Output 1 ejects through jam opto
 
 ## Four-drop bank and motorized Recognizer systems
 
-TRON switches 1-4 are a resettable four-bank on LE and output 3 raises all four. Separately, output 6 toggles the three-target Recognizer bank on switches 49-51 between down switch 52 and up switch 53. The exact V11 MotorBank primitive is x=448.69107 in the 952-wide frame, giving the canonical x=0.471314 assembly anchor used for switches 52/53 and output 6; its reviewed y remains 0.208014. The proven 29-step model initializes down, removes collisions near Z -76, and restores targets at Z -20. Output 23 runs the moving Recognizer toy: switch 54 activates near +18 degrees, 55 near center, and 56 near -18 while the toy oscillates between about ±20. Initialize the toy centered on 55 and the target bank down on 52.
+TRON switches 1 to 4 are a bank of four drop targets, read by one opto board and raised together by output 3. The targets stand at the left edge and face right; from the player's end they read T (switch 1), R (2), O (3), N (4). The LE ROMs name the switches in that order, a photograph of an LE shows it, and in ROM 1.74 each target completes the insert of its own letter: switch 1 lamp 4, 2 lamp 3, 3 lamp 2, 4 lamp 1. The manual's LE switch chart and map still print the Pro's order, N on switch 1. When all four are down the ROM fires output 3.
+
+Output 6 works the relay of the motor that raises and lowers the three-target Recognizer bank, switches 49 (left), 50 and 51 (right). Limit switch 52 closes when the bank is down and 53 when it is up. The proven 29-step model initializes down, removes collisions near Z -76, and restores targets at Z -20.
+
+Output 23 works the relay of a second motor, on the back panel, that swings the Recognizer model over the disc on a long arm through a slot in the panel. Three switches on the motor's bracket report its position: 54 near +18 degrees, 55 near the centre, and 56 near -18, while the toy oscillates between about ±20. Initialize the toy centered on 55 and the target bank down on 52. The two motors are independent. Each has its own relay, 190-5004-00, which switches 16 VAC to it (wiring diagram, PDF page 104).
 
 ## Spinning disc and orbit post
 
-The Rinzler disc uses output 5 for power, output 22 for direction, and output 30 for its physical relay. The working table simplifies output 30 to a visual effect, but a physical recreation must retain it. Use the proven maximum speed 8, ±40 direction steps, 10 ms updates, and 0.1 coast-down as a motion baseline. The disc must impart velocity to balls; switch 41 is the disc-area opto. Output 7 raises the unsensed orbit post while active and drops it when clear.
+Output 5's driver runs the Rinzler disc's motor through the contacts of two relays: the relay of output 30 closes the motor's circuit and the relay of output 22 swaps the motor's leads for the direction (wiring diagram, PDF page 104, read by its wire colours). The working table simplifies output 30 to a visual effect, but a physical recreation must retain it. Use the proven maximum speed 8, ±40 direction steps, 10 ms updates, and 0.1 coast-down as a motion baseline. The disc must impart velocity to balls; switch 41 is an opto that looks across the front edge of the disc, between the disc and the target bank. Output 7 raises the unsensed orbit post while active and drops it when clear.
 
 ## Three flippers and edition-specific controls
 
@@ -675,11 +749,17 @@ Outputs 15/16 drive lower left/right and output 12 drives upper-left. Lower butt
 
 ## Lighting
 
-LE ordinary lamps are factory LEDs with its own map: 1-40, 42-43, and 45-66 are populated; 41, 44, and 67-80 are unused. The tricolor board adds right ramp public B/G/R 101/102/103 and left ramp B/G/R 104/105/106. The script proves independent color-channel control by passing each BGR triplet in reverse to an RGB helper; PinMAME source proves which C/D strobe belongs to each side. {LE_Q19_Q25_CONFLICT}
+LE ordinary lamps are factory LEDs with their own map: 1-40, 42-43, and 45-66 are populated; 41, 44, and 67-80 are unused. Bumper lamps 46, 47 and 48 are left, right and bottom, like switches 30, 31, 32.
+
+Each ramp carries light tubes along its sides that can take any colour. One board with two tri-color LEDs under the playfield feeds the two tubes of a ramp. Public lamps 101, 102 and 103 are blue, green and red of the left ramp, and 104, 105 and 106 blue, green and red of the right ramp. ROM 1.74's own light tube test shows this, and the known-working script agrees. PinMAME's source comments have the two sides the other way round, and so do the device IDs, which were published from them. The left ramp starts at the left (switch 35), crosses the playfield and ends at the right (switch 37); the right ramp starts at 38 and ends at the left (34).
+
+Outputs 19 and 25 light the right and the left pair of domes. The ROM names the pairs after the ramps, `FLASH: LEFT RAMP` for 19 and `FLASH: RIGHT RAMP` for 25, and the V11 table lights the wrong pairs. Outputs 31 and 32 are not left and right as the manual's chart says: 31 lights the red lens and 32 the blue lens in both housings at the front corners of the disc. Outputs 26 and 27 light the areas left and right of the disc, 28 the two blue domes of the back panel, and 29 the RECOGNIZER insert in front of the target bank, which it shares with lamp 54.
+
+One relay switches the general illumination: 25 #44 bulbs in the playfield, two #555 bulbs in the reflectors on the slingshot plastics, six bulbs on the back panel and the bulbs of the coin door.
 
 ## Routes and remaining devices
 
-Ramps use 34/35/37/38, right inner loop 39, left/right orbits 43/46, and spinners 36/44. The physical location drawing and sustained VPX handlers identify CLU L/C/U 14/25/28 as lanes; ZUSE standup targets are 7/8/13/48, Zen rollover 12, and outlanes 24/29. Pops pair 9/30, 10/31, 11/32; slings 13/26 and 14/27. Output 8 is an optional 16 VAC shaker and output 24 an optional 5 V coin meter.
+Ramps use 34/35/37/38, right inner loop 39, left/right orbits 43/46, and spinners 36/44. Rollovers 12, 14, 24, 25, 28, 29, 39, 43 and 46 are leaf switches under the board; the ramp switches are microswitches above it. The physical location drawing and sustained VPX handlers identify CLU L/C/U 14/25/28 as lanes; ZUSE standup targets are 7/8/13/48, Zen rollover 12, and outlanes 24/29. Pops pair 9/30, 10/31, 11/32; slings 13/26 and 14/27. Output 8 is an optional 16 VAC shaker and output 24 an optional 5 V coin meter.
 
 ## Author construction checklist
 
@@ -692,6 +772,8 @@ Ramps use 34/35/37/38, right inner loop 39, left/right orbits 43/46, and spinner
 - `manual.tron-legacy-pro-le.2011`: official Stern manual, SHA-256 `1212d9f1f5bdb33e9b248299d0e1693ad1103f82129234a1348f0aa8edd47e84`; LE switches/coils/lamps PDF pages 55/57/59 and location maps 56/58/60.
 - `vpx.tron-legacy-le-vpm-1.1.4`: exact known-working LE script at revision `0c036bb61b4b4e8c778c37559f6795df8cd1521e`, SHA-256 `d257913fb05fa054bbf15a8605d4b9b3af2887514355784cbfbc5c92a36adfcc`.
 - `runtime.tron-legacy-limited-edition.boot-start`: exact `trn_174h` harness, SHA-256 `92dee327b8700943e258f6ac6c0b7a2b8716b0070698069125cb2be5ed4b306f`.
+- `runtime.tron-legacy-limited-edition.targets-and-light-tubes`: ROM 1.74 runs that tie targets to inserts and colours to public lamps.
+- `rom.tron-legacy-limited-edition.names`: names in ROMs 1.74 and 1.40.
 - `pinmame.core.4ec52ff0ac13`: pinned SAM transport, custom lamp column, driver family, DMD, GI, and game-on output.
 """
 

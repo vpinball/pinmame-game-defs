@@ -1,0 +1,264 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Boot a TRON: Legacy Limited Edition ROM from an empty NVRAM with four balls on trough switches 18-21, the target bank down on 52 and the Recognizer centred on 55. Open the service menu with the coin-door buttons, go to the game-specific FIBER OPTIC LIGHT TUBE TEST and switch each colour of each ramp on and off by itself. The display names the ramp and the colour; the observation is the one public lamp that lights in answer. The scenario names no driver.",
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 18 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 19 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 20 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 21 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 52 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 55,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 55 closed"
+    },
+    {
+      "type": "wait",
+      "seconds": 30,
+      "label": "boot stabilization"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_green",
+      "hold_ms": 300,
+      "settle_s": 1.5,
+      "label": "leave the attract mode"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 300,
+      "settle_s": 1.5,
+      "label": "service menu"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 300,
+      "settle_s": 1.5,
+      "label": "diagnostics"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 300,
+      "settle_s": 1.5,
+      "label": "diagnostics menu"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_plus",
+      "hold_ms": 300,
+      "settle_s": 1.5,
+      "label": "coil menu"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_plus",
+      "hold_ms": 300,
+      "settle_s": 1.5,
+      "label": "flash lamp menu"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_plus",
+      "hold_ms": 300,
+      "settle_s": 1.5,
+      "label": "lamp menu"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_plus",
+      "hold_ms": 300,
+      "settle_s": 1.5,
+      "label": "game-specific tests"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 300,
+      "settle_s": 1.5,
+      "label": "three-bank motor test"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_plus",
+      "hold_ms": 300,
+      "settle_s": 1.5,
+      "label": "disc motor test"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_plus",
+      "hold_ms": 300,
+      "settle_s": 1.5,
+      "label": "Recognizer motor test"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_plus",
+      "hold_ms": 300,
+      "settle_s": 1.5,
+      "label": "fiber optic light tube test"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 300,
+      "settle_s": 4,
+      "label": "enter the light tube test, all channels off"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 300,
+      "settle_s": 2.5,
+      "label": "left ramp red on"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 300,
+      "settle_s": 2.5,
+      "label": "left ramp red off"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_plus",
+      "hold_ms": 300,
+      "settle_s": 1.5,
+      "label": "select left ramp green"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 300,
+      "settle_s": 2.5,
+      "label": "left ramp green on"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 300,
+      "settle_s": 2.5,
+      "label": "left ramp green off"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_plus",
+      "hold_ms": 300,
+      "settle_s": 1.5,
+      "label": "select left ramp blue"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 300,
+      "settle_s": 2.5,
+      "label": "left ramp blue on"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 300,
+      "settle_s": 2.5,
+      "label": "left ramp blue off"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_plus",
+      "hold_ms": 300,
+      "settle_s": 1.5,
+      "label": "select right ramp red"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 300,
+      "settle_s": 2.5,
+      "label": "right ramp red on"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 300,
+      "settle_s": 2.5,
+      "label": "right ramp red off"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_plus",
+      "hold_ms": 300,
+      "settle_s": 1.5,
+      "label": "select right ramp green"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 300,
+      "settle_s": 2.5,
+      "label": "right ramp green on"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 300,
+      "settle_s": 2.5,
+      "label": "right ramp green off"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_plus",
+      "hold_ms": 300,
+      "settle_s": 1.5,
+      "label": "select right ramp blue"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 300,
+      "settle_s": 2.5,
+      "label": "right ramp blue on"
+    },
+    {
+      "type": "pulse_key",
+      "key": "service_select",
+      "hold_ms": 300,
+      "settle_s": 2.5,
+      "label": "right ramp blue off"
+    }
+  ]
+}

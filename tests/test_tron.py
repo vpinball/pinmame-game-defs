@@ -15,7 +15,10 @@ from pinmame_game_defs.jsonio import canonical_bytes, content_sha256, file_sha25
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import curate_tron  # noqa: E402
+import curate_tron_le_spatial as le_spatial  # noqa: E402
 import curate_tron_pro_spatial as pro_spatial  # noqa: E402
+import tron_le_probe_evidence as probe_evidence  # noqa: E402
+import tron_le_register as le_register  # noqa: E402
 
 PRO_PATH = ROOT / "machines" / "author-ready" / "stern" / "tron-legacy-pro-2011.json"
 LE_PATH = ROOT / "machines" / "author-ready" / "stern" / "tron-legacy-limited-edition-2011.json"
@@ -67,87 +70,171 @@ class TronDefinitionTests(unittest.TestCase):
 		for name in ("limited-edition", "pro"):
 			self.assertFalse((ROOT / "machines" / "partial" / "stern" / f"tron-legacy-{name}-2011.json").exists())
 
-	def test_le_spatial_inventory_keeps_exact_geometry_and_manual_multiplicity(self) -> None:
-		inputs = bindings(self.le, "inputs", "pinmame.input.switch")
-		outputs = bindings(self.le, "outputs", "pinmame.output.solenoid")
-		lamps = bindings(self.le, "outputs", "pinmame.output.lamp")
-		self.assertEqual("validated", inputs[31]["spatial"]["status"])
-		self.assertEqual((0.812434, 0.370486), (inputs[31]["spatial"]["placements"][0]["x"], inputs[31]["spatial"]["placements"][0]["y"]))
-		self.assertEqual(1, len(inputs[18]["spatial"]["placements"]))
-		self.assertEqual({18, 19, 20, 21}, {address for address in (18, 19, 20, 21) if inputs[address]["spatial"]["status"] == "validated"})
-		for address in (52, 53):
-			self.assertEqual((0.471314, 0.208014), (inputs[address]["spatial"]["placements"][0]["x"], inputs[address]["spatial"]["placements"][0]["y"]))
-		self.assertEqual((0.471314, 0.208014), (outputs[6]["spatial"]["placements"][0]["x"], outputs[6]["spatial"]["placements"][0]["y"]))
-		self.assertEqual("cabinet_or_service", inputs[65]["spatial"]["reason"])
-		self.assertEqual(2, len(outputs[19]["spatial"]["placements"]))
-		self.assertEqual(["manual.tron-legacy-pro-le.2011"], outputs[20]["spatial"]["placements"][0]["provenance"]["source_refs"])
-		self.assertEqual(["manual.tron-legacy-pro-le.2011", "vpx.tron-legacy-le-vpm-1.1.4", "vpx-table.tron-legacy-le-v11"], outputs[21]["spatial"]["placements"][0]["provenance"]["source_refs"])
-		self.assertIn("Lanelight", outputs[21]["physical"]["notes"])
-		self.assertEqual(2, outputs[25]["physical"]["quantity"])
-		self.assertEqual(35, outputs[0]["physical"]["quantity"] if 0 in outputs else bindings(self.le, "outputs", "pinmame.output.gi")[0]["physical"]["quantity"])
-		self.assertEqual(62, sum(1 for address, lamp in lamps.items() if address <= 80 and lamp["availability"] == "used" and lamp["spatial"]["status"] == "validated"))
-		self.assertEqual(23, lamps[104]["physical"]["quantity"])
-		self.assertEqual(29, lamps[101]["physical"]["quantity"])
-		self.assertEqual("vpx-table.tron-legacy-le-v11", next(source["id"] for source in self.le["sources"] if source["kind"] == "vpx_table"))
-		self.assertEqual("56ad2f5318c33dbc12f3aa2515a41d819eb8b95b2ffcd94ebe1044cec4281ae5", next(source["sha256"] for source in self.le["sources"] if source["kind"] == "vpx_table"))
+	def test_le_places_every_fitted_playfield_device(self) -> None:
+		switches, coils, lamps = (bindings(self.le, kind, f"pinmame.{group}") for kind, group in (("inputs", "input.switch"), ("outputs", "output.solenoid"), ("outputs", "output.lamp")))
+		illumination = bindings(self.le, "outputs", "pinmame.output.gi")[0]
+		located = lambda devices: {address for address, device in devices.items() if device["spatial"]["status"] == "validated"}
+		self.assertEqual({*range(1, 5), 7, 8, *range(11, 15), *range(18, 33), *range(34, 40), 41, 43, 44, 46, *range(48, 57), 81, 83}, located(switches))
+		self.assertEqual({*range(1, 33)} - {8, 24}, located(coils))
+		self.assertEqual({*range(1, 41), 42, 43, *range(45, 65), *range(101, 107)}, located(lamps))
+		self.assertEqual({"cabinet_or_service"}, {switches[65]["spatial"]["reason"]} | {lamps[address]["spatial"]["reason"] for address in (65, 66)} | {coils[address]["spatial"]["reason"] for address in (8, 24)})
+		self.assertEqual({26: 2, 27: 2}, {address: len(self.points(device)) for address, device in switches.items() if address in located(switches) and len(self.points(device)) > 1})
+		self.assertEqual({19: 2, 25: 2, 28: 2, 31: 2, 32: 2}, {address: device["physical"]["quantity"] for address, device in coils.items() if device["kind"] == "flasher" and device["physical"]["quantity"] > 1})
+		# Two bulbs of the circuit are in the coin door and have no placement. The table's two lights without a socket are gone.
+		self.assertEqual((35, 33), (illumination["physical"]["quantity"], len(self.points(illumination))))
+		self.assertEqual({f"gi.master.emitter.{number}" for number in range(1, 36)} - {"gi.master.emitter.29", "gi.master.emitter.33"}, {placement["id"] for placement in illumination["spatial"]["placements"]})
+		table = [source for source in self.le["sources"] if source["kind"] == "vpx_table"]
+		self.assertEqual([("vpx-table.tron-legacy-le-v11", "56ad2f5318c33dbc12f3aa2515a41d819eb8b95b2ffcd94ebe1044cec4281ae5")], [(source["id"], source["sha256"]) for source in table])
 
-	def test_le_primitive_and_wall_centers_are_reported_and_bound_by_name(self) -> None:
+	def test_le_placements_follow_the_playfield(self) -> None:
+		switches, coils, lamps = bindings(self.le, "inputs", "pinmame.input.switch"), bindings(self.le, "outputs", "pinmame.output.solenoid"), bindings(self.le, "outputs", "pinmame.output.lamp")
+		at = lambda devices, address, index=0: self.points(devices[address])[index]
+		# TRON reads from the player's end; the trough runs from its left end to the up-kicker.
+		self.assertEqual([4, 3, 2, 1], sorted(range(1, 5), key=lambda address: at(switches, address)[1]))
+		self.assertEqual(["TRON T target", "TRON R target", "TRON O target", "TRON N target"], [switches[address]["label"] for address in range(1, 5)])
+		self.assertEqual([18, 19, 20, 21], sorted(range(18, 22), key=lambda address: at(switches, address)[0]))
+		self.assertEqual([49, 50, 51], sorted(range(49, 52), key=lambda address: at(switches, address)[0]))
+		self.assertGreater(at(switches, 51)[0] - at(switches, 49)[0], .09)
+		for switch, coil in ((30, 9), (31, 10), (32, 11), (81, 16), (83, 15), (21, 1)):
+			self.assertEqual(at(switches, switch), at(coils, coil), (switch, coil))
+		for lamp, switch in ((46, 30), (47, 31), (48, 32)):
+			self.assertLess(sum((a - b) ** 2 for a, b in zip(at(lamps, lamp), at(switches, switch))) ** .5, .025, lamp)
+		# The left ramp ends on the right and the right ramp on the left.
+		self.assertLess(at(switches, 34)[0], .1)
+		self.assertGreater(at(switches, 37)[0], .5)
+		# The disc's opto looks across its front edge. Flasher 29 lights the insert in front of the target bank, with lamp 54.
+		order = [at(coils, 5)[1], at(switches, 41)[1], at(switches, 50)[1], at(coils, 29)[1]]
+		self.assertEqual(order, sorted(set(order)))
+		self.assertEqual(at(lamps, 54), at(coils, 29))
+		for relay, driven in ((22, at(coils, 5)), (30, at(coils, 5)), (6, at(switches, 52))):
+			self.assertEqual("relay", coils[relay]["kind"])
+			self.assertNotEqual(driven, at(coils, relay))
+		# Domes 19 stand right of domes 25. In each disc housing the red lens is in front of the blue one.
+		self.assertGreater(min(x for x, _ in self.points(coils[19])), .6)
+		self.assertLess(max(x for x, _ in self.points(coils[25])), .1)
+		for index in (0, 1):
+			self.assertGreater(at(coils, 31, index)[1], at(coils, 32, index)[1])
+		targets = [at(switches, address) for address in range(1, 5)]
+		self.assertEqual(tuple(round(sum(point[axis] for point in targets) / 4, 6) for axis in (0, 1)), at(coils, 3))
+
+	def test_le_table_geometry_keeps_its_objects_and_centers(self) -> None:
 		report = load_json(LE_SPATIAL_PATH)
 		self.assertEqual(2, report["version"])
 		self.assertEqual({"left": 0.0, "top": 0.0, "right": 952.0, "bottom": 2115.0}, report["bounds"])
 		self.assertEqual("56ad2f5318c33dbc12f3aa2515a41d819eb8b95b2ffcd94ebe1044cec4281ae5", report["source"]["vpx_sha256"])
 		self.assertEqual("vpxtool git:v0.33.3", report["source"]["vpxtool_version"])
-		points = {(item["type"], item["name"]): (item["x"], item["y"]) for item in report["objects"]}
-		for object_type, name in (
-			("Primitive", "sw1p"), ("Primitive", "sw2p"), ("Primitive", "sw3p"), ("Primitive", "sw4p"),
-			("Primitive", "sw7p"), ("Primitive", "sw8p"), ("Primitive", "sw13p"), ("Primitive", "sw48p"),
-			("Primitive", "SW49P"), ("Primitive", "SW50P"), ("Primitive", "SW51P"), ("Primitive", "MotorBank"),
-			("Primitive", "recognizer"), ("Primitive", "Disc1"), ("Wall", "LeftSlingShot"),
-			("Wall", "RightSlingShot"), ("Wall", "UpPost"),
-		):
-			self.assertIn((object_type, name), points)
-			item = next(item for item in report["objects"] if item["type"] == object_type and item["name"] == name)
-			self.assertEqual("gameitems/" + object_type + "." + name + ".json", item["source_path"])
-			self.assertIn(item["center_method"], {"position", "drag_point_centroid"})
-		inputs = bindings(self.le, "inputs", "pinmame.input.switch")
-		outputs = bindings(self.le, "outputs", "pinmame.output.solenoid")
-		input_sources = {1: "sw1p", 2: "sw2p", 3: "sw3p", 4: "sw4p", 7: "sw7p", 8: "sw8p", 13: "sw13p", 48: "sw48p", 49: "SW49P", 50: "SW50P", 51: "SW51P", 52: "MotorBank", 53: "MotorBank", 54: "recognizer", 55: "recognizer", 56: "recognizer"}
-		for address, name in input_sources.items():
-			self.assertEqual(points[("Primitive", name)], tuple(inputs[address]["spatial"]["placements"][0][axis] for axis in ("x", "y")))
-		for address, object_type, name in ((26, "Wall", "LeftSlingShot"), (27, "Wall", "RightSlingShot")):
-			self.assertEqual(points[(object_type, name)], tuple(inputs[address]["spatial"]["placements"][0][axis] for axis in ("x", "y")))
-		for address, object_type, name in ((5, "Primitive", "Disc1"), (6, "Primitive", "MotorBank"), (7, "Wall", "UpPost"), (13, "Wall", "LeftSlingShot"), (14, "Wall", "RightSlingShot"), (22, "Primitive", "Disc1"), (23, "Primitive", "recognizer"), (30, "Primitive", "Disc1")):
-			self.assertEqual(points[(object_type, name)], tuple(outputs[address]["spatial"]["placements"][0][axis] for axis in ("x", "y")))
-		target_centers = [points[("Primitive", name)] for name in ("sw1p", "sw2p", "sw3p", "sw4p")]
-		expected_reset = tuple(round(sum(point[index] for point in target_centers) / 4, 6) for index in (0, 1))
-		self.assertEqual(expected_reset, tuple(outputs[3]["spatial"]["placements"][0][axis] for axis in ("x", "y")))
+		points = {(item["type"], item["name"]): item for item in report["objects"]}
+		switches = bindings(self.le, "inputs", "pinmame.input.switch")
+		for address in (1, 2, 3, 4, 7, 8, 13, 48):
+			item = points["Primitive", f"sw{address}p"]
+			self.assertEqual(f"gameitems/Primitive.sw{address}p.json", item["source_path"])
+			self.assertEqual((item["x"], item["y"]), self.points(switches[address])[0])
+			self.assertIn("vpx-table.tron-legacy-le-v11", switches[address]["spatial"]["placements"][0]["provenance"]["source_refs"])
+		# The table's three bank targets stand almost on top of each other, so the record does not use them.
+		self.assertLess(points["Primitive", "SW51P"]["x"] - points["Primitive", "SW49P"]["x"], .02)
+		for address in (49, 50, 51):
+			self.assertNotIn("vpx-table.tron-legacy-le-v11", switches[address]["spatial"]["placements"][0]["provenance"]["source_refs"])
 
-	def test_le_slingshot_provenance_and_rgb_channels_are_explicit(self) -> None:
-		inputs = bindings(self.le, "inputs", "pinmame.input.switch")
-		outputs = bindings(self.le, "outputs", "pinmame.output.solenoid")
-		for address, source_name in ((26, "Wall.LeftSlingShot"), (27, "Wall.RightSlingShot")):
-			placement = inputs[address]["spatial"]["placements"][0]
-			self.assertEqual(["manual.tron-legacy-pro-le.2011", "vpx-table.tron-legacy-le-v11"], placement["provenance"]["source_refs"])
-			self.assertIn(source_name, inputs[address]["physical"]["notes"])
-		for address, source_name in ((13, "Wall.LeftSlingShot"), (14, "Wall.RightSlingShot")):
-			placement = outputs[address]["spatial"]["placements"][0]
-			self.assertEqual(["manual.tron-legacy-pro-le.2011", "vpx.tron-legacy-le-vpm-1.1.4", "vpx-table.tron-legacy-le-v11"], placement["provenance"]["source_refs"])
-			self.assertIn(source_name, outputs[address]["physical"]["notes"])
+	def test_le_ramp_tubes_share_their_emitters(self) -> None:
 		lamps = bindings(self.le, "outputs", "pinmame.output.lamp")
-		for addresses, quantity, group in (((101, 102, 103), 29, "rgb.right-ramp"), ((104, 105, 106), 23, "rgb.left-ramp")):
+		for addresses, published, group in (((101, 102, 103), 29, "rgb.left-ramp"), ((104, 105, 106), 23, "rgb.right-ramp")):
 			coordinate_sets = []
-			for address in addresses:
-				lamp = lamps[address]
-				physical = lamp["physical"]
-				self.assertEqual(group, physical["shared_emitter_group"])
-				self.assertEqual(list(addresses), physical["co_located_addresses"])
-				self.assertEqual(quantity, physical["quantity"])
-				self.assertEqual(quantity, physical["shared_physical_quantity"])
-				self.assertIn("independently controlled", physical["notes"])
-				self.assertIn("one physical", physical["notes"])
-				self.assertEqual(quantity, len(lamp["spatial"]["placements"]))
-				coordinate_sets.append([(point["x"], point["y"]) for point in lamp["spatial"]["placements"]])
+			for address, channel in zip(addresses, ("blue", "green", "red"), strict=True):
+				physical, placements = lamps[address]["physical"], lamps[address]["spatial"]["placements"]
+				self.assertEqual((group, channel, list(addresses)), (physical["shared_emitter_group"], physical["emitter_channel"], physical["co_located_addresses"]))
+				self.assertEqual((2, 2), (physical["quantity"], physical["shared_physical_quantity"]))
+				self.assertEqual([f"{lamps[address]['id']}.emitter.{number}" for number in range(1, len(placements) + 1)], [placement["id"] for placement in placements])
+				coordinate_sets.append(self.points(lamps[address]))
+			self.assertGreater(len(coordinate_sets[0]), published)
 			self.assertEqual([coordinate_sets[0]] * 3, coordinate_sets)
+		# The end of the tube, where the ball leaves the ramp: the left ramp's on the right, the right ramp's on the left.
+		self.assertGreater(self.points(lamps[101])[0][0], .7)
+		self.assertLess(self.points(lamps[104])[0][0], .2)
+
+	def test_le_register_checks_can_fail(self) -> None:
+		seed = le_register.read_seed(ROOT)
+		measured = le_register.positions(ROOT)["positions"]
+		# Only what the record names may stand without a check on the edition's own drawings or photograph.
+		self.assertEqual(set(le_register.UNCHECKED), {name for name, item in measured.items() if "without_enclosed_check" in item})
+		self.assertEqual({"Light.l46", "Light.l48"}, {measured[f"lamp-{n}"]["rejected_table_object"]["object"] for n in (46, 48)})
+
+		def rejected(change) -> None:
+			mutated = copy.deepcopy(seed)
+			change(mutated)
+			with patch.object(le_register, "read_seed", return_value=mutated), self.assertRaises(ValueError):
+				le_register.positions(ROOT)
+
+		def shift(page: str, group: str, read: str, pixels: float):
+			def change(mutated) -> None:
+				entry = mutated["pages"][page][group][read]
+				(entry["pixel"] if isinstance(entry, dict) else entry)[0] += pixels
+			return change
+
+		page = seed["pages"]["page-056"]["image"]["width"]
+		rejected(shift("page-056", "matches", "standup-2", page * .05))
+		rejected(shift("page-056", "numbers", "41", page * .1))
+		rejected(shift("page-058", "numbers", "20", page * .1))
+		rejected(shift("page-058", "numbers", "25 rear", page * .6))
+		rejected(lambda mutated: mutated["photograph"]["parts"]["relay-bank"].__setitem__(0, mutated["photograph"]["parts"]["relay-bank"][0] + mutated["photograph"]["image"]["width"] * .1))
+		rejected(lambda mutated: mutated["photograph"]["parts"]["own-lamp-52"].__setitem__(1, mutated["photograph"]["parts"]["own-lamp-52"][1] + mutated["photograph"]["image"]["height"] * .1))
+
+		def swap(group: dict, one: str, other: str) -> None:
+			group[one], group[other] = group[other], group[one]
+
+		rejected(lambda mutated: swap(mutated["photograph"]["parts"], "disc-left-red", "disc-left-blue"))
+		rejected(lambda mutated: swap(mutated["pages"]["page-060"]["rings"], "46", "48"))
+		rejected(lambda mutated: swap(mutated["ramp_tubes"], "left", "right"))
+		rejected(lambda mutated: mutated["back_panel"]["sockets"][2].__setitem__(0, 1060))
+		rejected(lambda mutated: mutated["back_panel"]["front_view"]["sockets"].pop())
+
+	def test_le_ramp_switch_on_a_tube_is_not_between_the_tubes(self) -> None:
+		tubes = load_json(ROOT / le_register.REGISTER)["ramp_tubes"]["left"]
+		lines = [[tuple(point) for point in line] for line in (tubes["short_lights"].values(), tubes["long_light"])]
+		self.assertLess(le_register._between(lines, (.681723, .17237)), .025)
+		for line in lines:
+			for start, end in zip(line[8:18], line[9:19]):
+				self.assertGreater(le_register._between(lines, ((start[0] + end[0]) / 2, (start[1] + end[1]) / 2)), .025)
+
+	def test_le_names_and_probes_settle_the_disputed_sides(self) -> None:
+		names = load_json(ROOT / "tools/seeds/stern/tron-legacy-limited-edition-2011-rom-names.json")["roms"]
+		self.assertEqual({"trn_174h", "trn_140h"}, set(names))
+		for rom in names.values():
+			self.assertEqual(["T", "R", "O", "N"], [re.search(r"\((\w)\)", rom["switches"][str(n)])[1] for n in range(1, 5)])
+			self.assertIn("RED DISC", rom["outputs"]["31"])
+			self.assertIn("BLUE DISC", rom["outputs"]["32"])
+			self.assertEqual([2, 2, 2, 2], [rom["output_quantities"][str(n)] for n in (19, 25, 31, 32)])
+		evidence = load_json(ROOT / curate_tron.LE_PROBE_EVIDENCE)["runtime"]["observations"]
+		self.assertEqual({"1": 4, "2": 3, "3": 2, "4": 1}, evidence["switch_to_lamp"])
+		self.assertEqual({"left-ramp-blue": 101, "left-ramp-green": 102, "left-ramp-red": 103, "right-ramp-blue": 104, "right-ramp-green": 105, "right-ramp-red": 106}, evidence["named_output_addresses"])
+
+	def test_le_probe_rejects_a_run_that_does_not_show_its_claim(self) -> None:
+		root = external_root("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		self.assertEqual((ROOT / curate_tron.LE_PROBE_EVIDENCE).read_bytes(), canonical_bytes(probe_evidence.build(root / probe_evidence.RETAINED)))
+		tubes = load_json(root / probe_evidence.RETAINED / "light-tube-test" / "run.json")
+		snapshot = next(item for item in tubes["snapshots"] if item["label"] == "left ramp red on")
+		snapshot["active_lamps"] = [*snapshot["active_lamps"], 106]
+		with self.assertRaises(ValueError):
+			probe_evidence.light_tubes(tubes)
+		targets = load_json(root / probe_evidence.RETAINED / "target-probe" / "run.json")
+		targets["events"] = [event for event in targets["events"] if not (event["event"] == "lamp" and event["number"] == 3)]
+		with self.assertRaises(ValueError):
+			probe_evidence.targets_to_lamps(targets)
+
+	def test_le_artifacts_are_generated_and_agree(self) -> None:
+		artifacts = le_spatial.artifacts()
+		self.assertEqual({le_spatial.AUTHOR_READY_PATH, le_spatial.REPORT_PATH, le_spatial.KNOWLEDGE_PATH}, set(artifacts))
+		for path, data in artifacts.items():
+			self.assertEqual(data, path.read_bytes(), path)
+		self.assertEqual(content_sha256(self.le), load_json(le_spatial.REPORT_PATH)["definition_sha256"])
+
+	def test_le_pictures_and_reads_are_the_retained_ones(self) -> None:
+		roots = {name: os.environ.get(name) for name in ("PINMAME_MANUALS_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT", "PINMAME_VPX_SOURCES_ROOT")}
+		if not any(roots.values()):
+			raise unittest.SkipTest("no evidence root is configured")
+		le_register.verify_external(ROOT, lambda name: Path(roots[name]) if roots[name] else None)
+		if roots["PINMAME_MANUALS_ROOT"]:
+			for name, digest, *_ in le_spatial.PHOTOGRAPHS.values():
+				self.assertEqual(digest, file_sha256(Path(roots["PINMAME_MANUALS_ROOT"]) / le_register.RETAINED / "photographs" / f"ipdb-5707-{name}"))
 
 	def test_pro_extraction_gate_records_rejected_le_sources(self) -> None:
 		inventory = self.pro_extraction["table_search"]
@@ -199,6 +286,12 @@ class TronDefinitionTests(unittest.TestCase):
 			ROOT / "tools" / "curate_tron_pro_spatial.py",
 			ROOT / pro_spatial.REGISTER,
 			ROOT / "tests" / "test_tron.py",
+			le_spatial.REPORT_PATH,
+			le_spatial.KNOWLEDGE_PATH,
+			ROOT / "tools" / "curate_tron_le_spatial.py",
+			ROOT / "tools" / "tron_le_register.py",
+			ROOT / "tools" / "tron_le_probe_evidence.py",
+			ROOT / le_register.REGISTER,
 		):
 			self.assertNotRegex(path.read_text(encoding="utf-8"), re.compile(r"(?i)\b[a-z]:[\\/]"), path)
 
@@ -387,10 +480,6 @@ class TronDefinitionTests(unittest.TestCase):
 		self.assertEqual("Disc direction relay", limited_edition[22]["label"])
 		self.assertEqual("Lower right flasher", pro[23]["label"])
 		self.assertEqual("Recognizer motor relay", limited_edition[23]["label"])
-		self.assertEqual("Left dome flashers x2", limited_edition[19]["label"])
-		self.assertEqual("Right dome flashers x2", limited_edition[25]["label"])
-		self.assertIn("source conflict", limited_edition[19]["physical"]["notes"].lower())
-		self.assertIn("source conflict", limited_edition[25]["physical"]["notes"].lower())
 		self.assertEqual("Upper-left flipper", limited_edition[12]["label"])
 		self.assertEqual("optional", limited_edition[8]["availability"])
 		self.assertEqual("optional", limited_edition[24]["availability"])
@@ -409,7 +498,7 @@ class TronDefinitionTests(unittest.TestCase):
 		self.assertEqual(set(range(1, 36)) | set(range(37, 46)) | set(range(48, 54)) | set(range(55, 65)) | {66}, {address for address, lamp in pro.items() if lamp["availability"] == "used"})
 		self.assertEqual(set(range(1, 41)) | {42, 43} | set(range(45, 67)) | set(range(101, 107)), {address for address, lamp in limited_edition.items() if lamp["availability"] == "used"})
 		self.assertTrue(all(pro[address]["availability"] == "unused" for address in range(101, 107)))
-		self.assertEqual(["Right ramp blue", "Right ramp green", "Right ramp red", "Left ramp blue", "Left ramp green", "Left ramp red"], [limited_edition[address]["label"] for address in range(101, 107)])
+		self.assertEqual(["Left ramp blue", "Left ramp green", "Left ramp red", "Right ramp blue", "Right ramp green", "Right ramp red"], [limited_edition[address]["label"] for address in range(101, 107)])
 		self.assertEqual({0}, set(bindings(self.pro, "outputs", "pinmame.output.gi")))
 		self.assertEqual({0}, set(bindings(self.le, "outputs", "pinmame.output.gi")))
 		self.assertNotIn("vpx.tron-legacy-le-vpm-1.1.4", pro[1]["provenance"]["source_refs"])
@@ -444,45 +533,19 @@ class TronDefinitionTests(unittest.TestCase):
 		self.assertFalse(set(self.pro_evidence["runtime"]["observations"]["lamp_addresses_seen"]) & set(range(101, 107)))
 		self.assertIn("--initial-switch 52", self.pro_evidence["runtime"]["command_template"])
 
-	def test_q19_q25_lampmod_mapping_uses_script_ground_truth_and_discloses_conflict(self) -> None:
+	def test_le_dome_pairs_follow_the_chart_and_the_script(self) -> None:
 		outputs = bindings(self.le, "outputs", "pinmame.output.solenoid")
-		self.assertEqual("Left dome flashers x2", outputs[19]["label"])
-		self.assertEqual("Right dome flashers x2", outputs[25]["label"])
-		self.assertEqual([(0.048271, 0.121191), (0.048625, 0.595134)], [(point["x"], point["y"]) for point in outputs[19]["spatial"]["placements"]])
-		self.assertEqual([(0.811384, 0.503503), (0.650501, 0.137223)], [(point["x"], point["y"]) for point in outputs[25]["spatial"]["placements"]])
-		for address in (19, 25, 28, 31, 32):
-			self.assertEqual(2, outputs[address]["physical"]["quantity"])
-			self.assertIn("Multiplicity follows the official LE flasher chart", outputs[address]["physical"]["notes"])
-		self.assertIn("LampMod 125", outputs[19]["physical"]["notes"])
-		self.assertIn("LampMod 119", outputs[25]["physical"]["notes"])
+		self.assertEqual(["Right dome flashers x2", "Left dome flashers x2", "Disc red flashers x2", "Disc blue flashers x2"], [outputs[address]["label"] for address in (19, 25, 31, 32)])
+		for address in (19, 25, 31, 32):
+			self.assertEqual("validated", outputs[address]["provenance"]["status"])
+			self.assertIn(curate_tron.LE_ROM_SOURCE, outputs[address]["provenance"]["source_refs"])
+			self.assertIn("The device ID keeps", outputs[address]["physical"]["notes"])
 		for address in (19, 25):
-			notes = outputs[address]["physical"]["notes"]
-			self.assertIn("official Stern manual", notes)
-			self.assertIn("PDF page 57", notes)
-			self.assertIn("Q19 to `FLASH: RIGHT DOMES (X2)`", notes)
-			self.assertIn("Q25 to `FLASH: LEFT DOMES (X2)`", notes)
-			self.assertIn("VPW Mod 0.24", notes)
-			self.assertIn("ecea74df1775bd39cfd8838955adfefb544b5907d345223847369710fc4dac7d", notes)
-			self.assertIn("ce3a843e5747c1163fb9478ac65addc8b3dc89e44471d527768823b6d63b7ec4", notes)
-			self.assertIn("source conflict", notes.lower())
-		self.assertEqual({"manual.tron-legacy-pro-le.2011", "vpx.tron-legacy-le-vpm-1.1.4", "vpx-table.tron-legacy-le-v11"}, set(outputs[19]["spatial"]["placements"][0]["provenance"]["source_refs"]))
-		self.assertEqual({"manual.tron-legacy-pro-le.2011", "vpx.tron-legacy-le-vpm-1.1.4", "vpx-table.tron-legacy-le-v11"}, set(outputs[25]["spatial"]["placements"][0]["provenance"]["source_refs"]))
-		knowledge = (ROOT / "knowledge/stern/tron-legacy-limited-edition-2011.md").read_text(encoding="utf-8").lower()
-		self.assertIn("source conflict", knowledge)
-		self.assertIn("official stern manual (`manual.tron-legacy-pro-le.2011`, pdf page 57)", knowledge)
-		self.assertIn("q19 to `flash: right domes (x2)`", knowledge)
-		self.assertIn("q25 to `flash: left domes (x2)`", knowledge)
-		self.assertIn("vpw mod 0.24", knowledge)
-		self.assertIn("ecea74df1775bd39cfd8838955adfefb544b5907d345223847369710fc4dac7d", knowledge)
-		self.assertIn("ce3a843e5747c1163fb9478ac65addc8b3dc89e44471d527768823b6d63b7ec4", knowledge)
-		self.assertNotIn("concordant manual", knowledge)
-		self.assertNotIn("systems\n\n\ntron", knowledge)
+			self.assertIn("FLASH: LEFT RAMP", outputs[address]["physical"]["notes"])
+			self.assertIn("VPW Mod 0.24", outputs[address]["physical"]["notes"])
 
 	def test_candidate_geometry_rejects_report_tampering_and_vpxtool_version_drift(self) -> None:
-		tools_path = str(ROOT / "tools")
-		if tools_path not in sys.path:
-			sys.path.insert(0, tools_path)
-		import curate_tron_le_spatial as curator
+		curator = le_spatial
 
 		report = load_json(LE_SPATIAL_PATH)
 		with tempfile.TemporaryDirectory() as temporary:
@@ -510,17 +573,14 @@ class TronDefinitionTests(unittest.TestCase):
 						curator.CandidateGeometry(version_path)
 
 	def test_le_promote_is_idempotent_and_refuses_clobber_or_stale_partial(self) -> None:
-		tools_path = str(ROOT / "tools")
-		if tools_path not in sys.path:
-			sys.path.insert(0, tools_path)
-		import curate_tron_le_spatial as curator
+		curator = le_spatial
 
 		with tempfile.TemporaryDirectory() as temporary:
 			temporary_root = Path(temporary)
 			author_ready = temporary_root / "author-ready.json"
 			knowledge = temporary_root / "knowledge.md"
-			partial = temporary_root / "partial.json"
-			with patch.object(curator, "AUTHOR_READY_PATH", author_ready), patch.object(curator, "KNOWLEDGE_PATH", knowledge), patch.object(curator, "PARTIAL_PATH", partial):
+			partial, report = temporary_root / "partial.json", temporary_root / "report.json"
+			with patch.object(curator, "AUTHOR_READY_PATH", author_ready), patch.object(curator, "KNOWLEDGE_PATH", knowledge), patch.object(curator, "PARTIAL_PATH", partial), patch.object(curator, "REPORT_PATH", report):
 				curator.promote()
 				first_author = author_ready.read_bytes()
 				first_knowledge = knowledge.read_bytes()

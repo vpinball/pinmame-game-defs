@@ -94,6 +94,20 @@ KNOWN_INVERSIONS: dict[str, dict[tuple[str, str], str]] = {
 			"at the far right of the playfield frame and 47 well to its left, and the retained VPW 1.01 "
 			"table's sw57 and sw47 trigger objects sit at the same two places (x = 0.907 and 0.456).",
 	},
+	"stern.tron-legacy-limited-edition.2011": {
+		("switch.left-ramp-exit", "switch.right-ramp-exit"):
+			"CORRECT: (verified 2026-12-24) each ramp is named for its entrance and ends on the other side, as on "
+			"the Pro. The manual's Limited Edition switch location drawing (PDF page 56) prints 34 at the left edge "
+			"and 37 right of centre, and the table's triggers stand there.",
+		("device.left-dome-flashers-x2", "device.right-dome-flashers-x2"):
+			"CORRECT: (verified 2026-12-24) the IDs were published with the two sides reversed and stay. The labels "
+			"are right: output 19 is the right pair and 25 the left, by the manual's coil chart and location drawing "
+			"(PDF pages 57 and 58) and the known-working script.",
+		("device.red-disc-left-flashers-x2", "device.red-disc-right-flashers-x2"):
+			"CORRECT: (verified 2026-12-24) the outputs are not a left and a right pair. Output 31 lights the red lens "
+			"and 32 the blue lens in both housings, one on each side of the disc, as the ROM names them and a "
+			"photograph of the underside shows.",
+	},
 	"stern.tron-legacy-pro.2011": {
 		("switch.left-ramp-exit", "switch.right-ramp-exit"):
 			"CORRECT: (verified 2026-12-24) each ramp is named for its entrance and ends on the other "
@@ -265,6 +279,18 @@ class DeviceAssemblyCoLocationTests(unittest.TestCase):
 				"slingshots) want ~0.02, while scoop/VUK/popper/eject-hole assemblies genuinely "
 				"want ~0.05. The Premium sibling collapses both onto one object, so the editions "
 				"legitimately differ here.",
+		},
+		"stern.tron-legacy-limited-edition.2011": {
+			("switch.video-game-eject", "device.video-game-eject"):
+				"CORRECT: verified 2026-12-24. The switch is placed at the scoop's opening. The manual's location "
+				"drawings (PDF pages 56 and 58) show the coil in front of the opening and to its left.",
+			**{
+				(f"switch.{side}-slingshot", f"device.{side}-slingshot"):
+					"CORRECT: verified 2026-12-24. The switch has two contacts, one behind each end of the "
+					"rubber, and the test compares the first. The manual's location drawings show the coil "
+					"behind the middle of the rubber, nearer the centre of the board."
+				for side in ("left", "right")
+			},
 		},
 		"stern.tron-legacy-pro.2011": {
 			("switch.video-game-eject", "device.video-game-eject"):

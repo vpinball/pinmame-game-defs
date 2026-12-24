@@ -1,0 +1,239 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Boot a TRON: Legacy Limited Edition ROM from an empty NVRAM with four balls on trough switches 18-21, the target bank down on 52 and the Recognizer centred on 55. Insert four coins, press Start and model one served and plunged ball. Then hit the four TRON drop-target switches 1-4 once each, 3 s apart, in two passes of different order, the four ZUSE target switches, and each ramp's entrance and exit. Each hit is a short host pulse; the observation is which letter's insert lamp the ROM lights in answer, which pairs every target switch with its letter. The scenario names no driver.",
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 18 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 19 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 20 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 21 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 52 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 55,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 55 closed"
+    },
+    {
+      "type": "wait",
+      "seconds": 30,
+      "label": "boot stabilization"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 500,
+      "settle_s": 4,
+      "label": "start"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0.5,
+      "label": "one ball leaves the trough: the rest roll down, switch 18 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 2,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball plunged"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "right orbit, playfield validated"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "first pass: target switch 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "first pass: target switch 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "first pass: target switch 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "first pass: target switch 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "after the first bank"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "second pass: target switch 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "second pass: target switch 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "second pass: target switch 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "second pass: target switch 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 6,
+      "label": "after the second bank"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "ZUSE target switch 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "ZUSE target switch 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 48,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "ZUSE target switch 48"
+    },
+    {
+      "type": "pulse",
+      "switch": 13,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "ZUSE target switch 13"
+    },
+    {
+      "type": "pulse",
+      "switch": 35,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "left ramp entrance, switch 35"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "left ramp exit, switch 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 38,
+      "hold_ms": 120,
+      "settle_s": 1.2,
+      "label": "right ramp entrance, switch 38"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "right ramp exit, switch 34"
+    }
+  ]
+}
