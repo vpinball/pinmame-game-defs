@@ -6,7 +6,7 @@ Python Anghelo, software Brian Dolatowski and Bill Pfutzenreuter. Two production
 
 Sources: Instruction Manual 16-540-101 with schematics and its one-page adjustment supplement, the Williams parts
 catalog's Comet page, the pinned PinMAME driver, the known-working VPX script v2.3, the retained VPX table v1.0.1 it
-grew from, IPDB photographs, and LibPinMAME harness runs of both ROMs. The excerpts under
+grew from, IPDB's and owners' photographs, and LibPinMAME harness runs of both ROMs. The excerpts under
 `evidence/excerpts/williams.comet.1985/` quote every table and drawing relied on here.
 
 ## Controller and addressing
@@ -75,37 +75,39 @@ grew from, IPDB photographs, and LibPinMAME harness runs of both ROMs. The excer
   fireworks for players 3, 1, 4 and 2. One manual list exchanges 7 and 10.
 - **Playfield, coin-door and insert illumination (11).** Solenoid 11 energizes relay K1 on the power supply, whose
   resting contact feeds all the 6.3 V AC illumination. Public 1 means lights off. The ROM holds it on while tilted.
-  Each jet bumper holds one #44 bulb of this circuit and the coin door three. The script uses 11 for the playfield
-  lights only; how K1 and the relay on 13 share the backbox lighting on a real machine is not settled.
-- **Backbox insert illumination (13).** The solenoid table names it; two of the manual's lists call it not used. PinMAME, the
-  known-working script and owners' reports all describe a backbox illumination relay here. Public 1 means backbox
-  lights off. The ROM uses it for blackouts: from game start until the served ball rests on the plunger switch 46,
-  with the slingshots, at the COMET ramp's mouth and at the drains.
+  The playfield has 29 of these bulbs: 26 sockets in the board and one #44 bulb in each jet bumper. The coin door has
+  three. The script uses 11 for the playfield lights only.
+- **Backbox insert illumination (13).** The solenoid table names it; two of the manual's lists call it not used.
+  Photographs show the relay on the edge of the insert board, switching the brown and green feed of the backbox bulbs.
+  That feed comes from K1, so the backbox is dark while either 11 or 13 is on. Public 1 means backbox lights off. The
+  ROM uses it for blackouts: from game start until the served ball rests on the plunger switch 46, with the slingshots,
+  at the COMET ramp's mouth and at the drains.
 - **Token dispenser (12)** exists on German games only; elsewhere nothing is fitted. The ROM pulses it with a credit
   award, together with the **knocker** (15).
 - **Coin lockout (16)** stayed energized in attract mode and play in the observed runs; the diagnostics drop it.
   The manual says it also drops once the credits exceed the maximum, until they fall below it.
-- Lamps 1-8 and 58 are in the backbox. **57** is the ONE MILLION WHEN LIT sign behind the Cycle Jump's upper ring.
+- Lamps 1-8 and 58 are in the backbox. **59** is the ONE MILLION WHEN LIT sign behind the Cycle Jump's upper ring, with
+  two bulbs in parallel.
 
-## Open question: lamp 59
+## Lamps 57 and 59
 
-The lamp matrix prints One Million at both 57 and 59; the lamp list prints NOT USED at 59; the lamp-location
-drawing numbers neither. The generic insert-board sheet draws a 59, but also lamps this game has on the playfield.
-The ROM switches both together. A recreation can light the sign from 57 and ignore 59. Tracing both
-wires of each socket in a real sign may settle it: 59 is lamp column 8, row 3. If none of them is 59, those two wires
-have to be followed through the playfield harness and the insert board, where the generic sheet puts 59 between 9P1-7
-and 9P1-10.
+The lamp matrix prints One Million at both numbers. The lamp list gives 57 to the Cycle Jump sign and calls 59 not used.
+Photographs of the backs of several signs show the reverse: both sockets hang on one yellow-grey and one red-orange wire, which
+are column 8 and row 3 of the matrix, lamp 59. Row 1, lamp 57, has a red-brown wire, and no bulb is on it. The ROM switches
+the two numbers together, so a table that lights the sign from 57 looks right as well; 59 is the lamp that exists.
 
 ## Spatial placement
 
-The retained VPX table supplies the switch, coil and lamp positions. The manual's switch, solenoid and lamp drawings
-were read independently and fitted to the table: all 102 checked placements land within 0.07 normalized of their own
-callout. Switches and coils that agree are validated. Lamps stay observed, because the table models an insert light but
-no bulb, so their positions are the inserts' and not measured sockets. The lane-change switch (30), the playfield tilt
-(49) and the four playfield flash lamps (4, 5) are measured on the drawings and lie outside the area the control points
-span. Of the illumination, the three jet-bumper bulbs and seven more in the front half are placed; the seven
-are bulbs the table models, like the bumpers', each over a drilled hole of the bare playfield. The other bulbs are neither counted nor drawn
-in the manual.
+The retained VPX table supplies the frame and the switch and coil positions. The manual's switch, solenoid and lamp drawings
+were read independently: all 107 checked placements land within 0.07 normalized of their own callout. The lamp inserts, the
+26 illumination sockets and the four playfield flash lamps are measured on the table's playfield picture and checked on
+photographs of three bare boards, on which they agree within 0.01. An insert's position is its opening in the board; the bulb
+stands in a socket below it.
+
+The lane-change switch (30) and the playfield tilt (49) hang below the board and are measured on photographs of two
+machines' undersides. The switch drawing puts callout 30 about 0.12 too far right. The tilt's position is good to about
+0.05. The two bulbs of the ONE MILLION sign are projected from the sign the table models, whose place three photographs
+confirm within 0.03. `evidence/excerpts/williams.comet.1985/spatial-method.md` has the details.
 
 ## Attract, start and tilt
 

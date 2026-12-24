@@ -176,12 +176,14 @@ LAMPS = {
 	54: ("All Scores 3X", "All Scores 3X", "All Scores X3", "playfield"),
 	55: ("All Scores 5X", "All Scores 5X", "All Scores X5", "playfield"),
 	56: ("Corkscrew Extra Ball", "C'screw Extra Ball", "Corkscrew Extra Ball", "playfield"),
-	57: ("One Million (Cycle Jump Sign)", "One Million", "ONE MILLION (Cycle Jump)", "playfield"),
+	57: ("One Million (Row 1, No Bulb)", "One Million", "ONE MILLION (Cycle Jump)", "no fitted lamp"),
 	58: ("Win a Million", "Win a Million", "Win a Million (Backglass)", "backbox"),
-	59: ("One Million (Fitment Unresolved)", "One Million", "NOT USED", "unknown"),
+	59: ("One Million (Cycle Jump Sign)", "One Million", "NOT USED", "playfield"),
 	60: ("Ride Again (Playfield)", "Ride Again (Pfld)", "Ride Again (Playfield)", "playfield"),
 	61: ("Bonus Multiplier 2X", "2X", "2X", "playfield"),
 	62: ("Bonus Multiplier 3X", "3X", "3X", "playfield"),
 	63: ("Bonus Multiplier 4X", "4X", "4X", "playfield"),
 	64: ("Bonus Multiplier 5X", "5X", "5X", "playfield"),
 }
+# Published identifiers that do not follow the label.
+LAMP_IDS = {57: "one-million-cycle-jump-sign", 59: "one-million-fitment-unresolved"}

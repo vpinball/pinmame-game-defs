@@ -1,16 +1,5 @@
 {
-  "conflicts": [
-    {
-      "description": "Whether a bulb is fitted at lamp 59. The lamp matrix prints One Million at both 57 and 59, while the lamp list prints ONE MILLION (Cycle Jump) for 57 and NOT USED for 59, and the lamp-location drawing numbers neither. The insert-board sheet (PDF page 41) draws a lamp 59 between 9P1-7 (column 8) and 9P1-10 (row 3), but it is a generic System 9 sheet that draws the playfield lamps 56 and 60-64 on the same connector, so it does not show what this game fits. The ROM switches 57 and 59 together throughout the million run, so they could be two bulbs of the same Cycle Jump sign, or 59 could be an address the harness never uses. An owner asked the same question in a forum thread and got no answer. Resolution path: an owner can count the bulbs in the ONE MILLION sign and trace each one: lamp 59 is the socket wired to lamp column 8 and row 3 (1J7-9, 1J6-3), and 57 the one on row 1. The trace has to follow both conductors from the socket. If the sign has no socket at 59, follow the column 8 and row 3 wires through the playfield harness and the insert board at 9P1-7 and 9P1-10. Lighting a second bulb in the all-lamps test shows only that it exists, not which address drives it.",
-      "id": "conflict.lamp-59-fitment",
-      "path": "/outputs/lamp.one-million-fitment-unresolved/availability",
-      "source_refs": [
-        "manual.williams.comet.1985",
-        "runtime.comet.l5-diagnostics-and-gameplay",
-        "pinside.comet-owner-reports"
-      ]
-    }
-  ],
+  "conflicts": [],
   "controller": {
     "hardware_generation": "0x800",
     "inversion_applied_by_emulator": true,
@@ -28,16 +17,12 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "runtime_observation": "validated",
-      "semantic_naming": "observed",
-      "spatial_placement": "observed",
+      "semantic_naming": "validated",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "output_semantics",
-      "spatial_placement",
-      "unresolved_conflicts"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -573,6 +558,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -924,6 +912,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.high-score-reset"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -990,7 +981,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -1054,7 +1045,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -1118,7 +1109,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -1182,7 +1173,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -1246,7 +1237,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -1310,7 +1301,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -1374,7 +1365,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -1438,7 +1429,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -1502,7 +1493,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -1566,7 +1557,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -1630,7 +1621,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -1694,7 +1685,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -1758,7 +1749,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -1822,7 +1813,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -1886,7 +1877,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -1950,7 +1941,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2014,7 +2005,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2078,7 +2069,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2142,7 +2133,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2208,7 +2199,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2272,7 +2263,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2314,7 +2305,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Lane Change switch B-9951, stacked on the right flipper mechanism, so it closes with the right flipper; the ROM moves the lit top lane one to the right on each closure (gameplay run). The driver declares FLIP_SWNO(0,30) with no FLIP_SOL, so with keyboard handling off core_updateSw copies PinMAME flipper-column button 82 into this address on every update: drive 82, not 30. The gameplay run shows 30 at 1 while 82 is held and at 0 while 84 is held. Printed matrix cell 'LANE-CHANGE?™ Sw', switch-list item 'Lane Change'. Normally open: System 9 reads the matrix uninverted (s11.c pia4a_r through core_getSwCol, invSw zero) and the ROM's switch test reports this address while it is held at public 1. Measured on the switch-location drawing at the dashed part callout 30 points to, beside the right flipper; the retained tables model no such switch.",
+        "notes": "Lane Change switch B-9951, stacked on the right flipper mechanism, so it closes with the right flipper; the ROM moves the lit top lane one to the right on each closure (gameplay run). The driver declares FLIP_SWNO(0,30) with no FLIP_SOL, so with keyboard handling off core_updateSw copies PinMAME flipper-column button 82 into this address on every update: drive 82, not 30. The gameplay run shows 30 at 1 while 82 is held and at 0 while 84 is held. Printed matrix cell 'LANE-CHANGE?™ Sw', switch-list item 'Lane Change'. Normally open: System 9 reads the matrix uninverted (s11.c pia4a_r through core_getSwCol, invSw zero) and the ROM's switch test reports this address while it is held at public 1. Position: the stack of switch blades beside the right flipper's coil, measured on photographs of the undersides of two machines. The switch-location drawing ends callout 30's leader at a dashed circle 0.12 further right; the photographs show no switch there, and they are followed.",
         "part_number": "B-9951",
         "switch_type": "leaf"
       },
@@ -2333,18 +2324,18 @@
             "id": "switch.lane-change-right-flipper.sensor.1",
             "provenance": {
               "source_refs": [
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.759,
-            "y": 0.894
+            "x": 0.637,
+            "y": 0.882
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 switch matrix",
@@ -2398,7 +2389,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2462,7 +2453,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2526,7 +2517,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2590,7 +2581,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2654,7 +2645,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2718,7 +2709,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2782,7 +2773,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2846,7 +2837,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2910,7 +2901,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2974,7 +2965,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -3038,7 +3029,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -3102,7 +3093,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -3166,7 +3157,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -3230,7 +3221,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -3295,7 +3286,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -3359,7 +3350,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -3423,7 +3414,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -3487,7 +3478,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -3529,7 +3520,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Playfield tilt under the front left of the playfield. One closure tilts the ball in the gameplay run (game-on 23 drops at the first closure). The retained scripts do not model it. Printed matrix cell 'Playfield Tilt', switch-list item 'Playfield Tilt'. Normally open: System 9 reads the matrix uninverted (s11.c pia4a_r through core_getSwCol, invSw zero) and the ROM's switch test reports this address while it is held at public 1. Measured on the switch-location drawing at the dashed part callout 49 points to; the retained tables model no such switch.",
+        "notes": "Playfield tilt, a leaf switch with a long weighted blade under the front left of the playfield; the machine carries the label TILT SWITCH beside it. One closure tilts the ball in the gameplay run (game-on 23 drops at the first closure). The retained scripts do not model it. Printed matrix cell 'Playfield Tilt', switch-list item 'Playfield Tilt'. Normally open: System 9 reads the matrix uninverted (s11.c pia4a_r through core_getSwCol, invSw zero) and the ROM's switch test reports this address while it is held at public 1. Position: the clamp of the weighted blade, measured on a photograph of one machine's underside. It lies about 0.07 outside the parts that fit that photograph. A second machine shows it 0.024 away and the switch-location drawing 0.05 away, which is the accuracy of this position.",
         "part_number": "B-8306",
         "switch_type": "tilt"
       },
@@ -3547,18 +3538,19 @@
             "id": "switch.playfield-tilt.sensor.1",
             "provenance": {
               "source_refs": [
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet",
+                "drawing-callouts.comet.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.135,
-            "y": 0.87
+            "x": 0.174,
+            "y": 0.887
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 switch matrix",
@@ -3614,7 +3606,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -5051,7 +5043,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -5117,7 +5109,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -5183,7 +5175,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -5227,7 +5219,7 @@
       "label": "Corkscrew Flashers",
       "physical": {
         "location": "playfield",
-        "notes": "Two #63 flash lamps in series from solenoid B+ through a 5 ohm 10 W resistor, with a 330 ohm 7 W warming resistor to ground (playfield wiring sheet). The solenoid-location drawing puts one in the middle of the Corkscrew and one in the rear left corner. The ROM fires them when a ball enters the Corkscrew at 19 and again when it collects the duck bonus at 9 (gameplay run). PinMAME's PWM block types 3 and 4 as flash bulbs, one address too low at the start of the range; that affects its modelled brightness only. Solenoid table: '\"Corkscrew\" Flashers', controlled, GRY-YEL, 1J11-5, 8P3-4, Q50, #63 flashlamps. Both bulbs are measured on the solenoid-location drawing, at the two dashed circles callout 4 points to. The table lights its corkscrew flash with two render lights, one of them 0.10 from the drawn rear bulb.",
+        "notes": "Two #63 flash lamps in series from solenoid B+ through a 5 ohm 10 W resistor, with a 330 ohm 7 W warming resistor to ground (playfield wiring sheet). The solenoid-location drawing puts one in the middle of the Corkscrew and one in the rear left corner. The ROM fires them when a ball enters the Corkscrew at 19 and again when it collects the duck bonus at 9 (gameplay run). PinMAME's PWM block types 3 and 4 as flash bulbs, one address too low at the start of the range; that affects its modelled brightness only. Solenoid table: '\"Corkscrew\" Flashers', controlled, GRY-YEL, 1J11-5, 8P3-4, Q50, #63 flashlamps. Positions: the two holes in the board in which photographs show the flash-lamp sockets, the first in the middle of the Corkscrew, the second in the rear left corner. The table lights its corkscrew flash with two render lights, one of them 0.10 from the rear hole.",
         "quantity": 2
       },
       "provenance": {
@@ -5236,7 +5228,9 @@
           "pinmame.core.46e1a01a0f73",
           "runtime.comet.l5-diagnostics-and-gameplay",
           "runtime.comet.l4-solenoid-test",
-          "vpx-script.comet.vr-room-v2-3"
+          "vpx-script.comet.vr-room-v2-3",
+          "photos.comet.owners-threads",
+          "photos.comet.machine-gallery"
         ],
         "status": "validated"
       },
@@ -5246,32 +5240,40 @@
             "id": "flasher.corkscrew.emitter.1",
             "provenance": {
               "source_refs": [
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.137,
-            "y": 0.144
+            "x": 0.136,
+            "y": 0.138
           },
           {
             "id": "flasher.corkscrew.emitter.2",
             "provenance": {
               "source_refs": [
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.089,
-            "y": 0.042
+            "x": 0.118,
+            "y": 0.06
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535",
@@ -5305,7 +5307,7 @@
       "label": "Cycle Jump Flashers",
       "physical": {
         "location": "playfield",
-        "notes": "Two #63 flash lamps in series from solenoid B+ through a 5 ohm 10 W resistor, with a 330 ohm 7 W warming resistor to ground (playfield wiring sheet). The solenoid-location drawing puts both between the Cycle Jump's center and lower rings. The ROM fires them with the Cycle Jump eject 6 (gameplay run). PinMAME's PWM block leaves 5 untyped. Solenoid table: '\"Cycle Jump\" Flashers', controlled, GRY-GRN, 1J11-6, 8P3-5, Q39, #63 flashlamps. Both bulbs are measured on the solenoid-location drawing, at the two dashed circles callout 5 points to; the table's two render lights lie within 0.03 of them.",
+        "notes": "Two #63 flash lamps in series from solenoid B+ through a 5 ohm 10 W resistor, with a 330 ohm 7 W warming resistor to ground (playfield wiring sheet). The solenoid-location drawing puts both between the Cycle Jump's center and lower rings. The ROM fires them with the Cycle Jump eject 6 (gameplay run). PinMAME's PWM block leaves 5 untyped. Solenoid table: '\"Cycle Jump\" Flashers', controlled, GRY-GRN, 1J11-6, 8P3-5, Q39, #63 flashlamps. Positions: the two holes in the board in which photographs show the flash-lamp sockets.",
         "quantity": 2
       },
       "provenance": {
@@ -5314,7 +5316,9 @@
           "pinmame.core.46e1a01a0f73",
           "runtime.comet.l5-diagnostics-and-gameplay",
           "runtime.comet.l4-solenoid-test",
-          "vpx-script.comet.vr-room-v2-3"
+          "vpx-script.comet.vr-room-v2-3",
+          "photos.comet.owners-threads",
+          "photos.comet.machine-gallery"
         ],
         "status": "validated"
       },
@@ -5324,32 +5328,40 @@
             "id": "flasher.cycle-jump.emitter.1",
             "provenance": {
               "source_refs": [
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.728,
-            "y": 0.169
+            "x": 0.731,
+            "y": 0.14
           },
           {
             "id": "flasher.cycle-jump.emitter.2",
             "provenance": {
               "source_refs": [
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.844,
-            "y": 0.18
+            "x": 0.86,
+            "y": 0.173
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535",
@@ -5405,7 +5417,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -5462,6 +5474,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backbox-flasher"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5517,6 +5532,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backbox-flasher"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5572,6 +5590,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backbox-flasher"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5623,6 +5644,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backbox-flasher"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5661,7 +5685,7 @@
       "label": "General Illumination Relay K1",
       "physical": {
         "location": "playfield, coin door and backbox insert board",
-        "notes": "The illumination strings behind relay K1 on the D-8345 power supply (3J7 SPECIAL RELAY, pin 1 SOL 11). Its contact is closed at rest and carries the whole 6.3 V AC illumination feed: playfield, coin door and insert board. Public 1 energizes the relay and turns that illumination off: PinMAME types 11 as a reversed 6.3 V AC output and the known-working script's PFGI turns the lights off while it is on. The ROM blinks it with game effects and holds it on while tilted (gameplay run). Known bulbs: one #44 (24-6549 in socket 24-6416) in each of the three jet bumpers, which no lamp-matrix cell names, and three on the coin door. The manual neither counts nor locates the other playfield and insert-board bulbs, so no quantity is given. Part 5580-09555-00 is relay K1, not a lamp. The script uses 11 for the playfield illumination only and 13 for its backglass, while the power wiring sheet also feeds the insert board through K1. How the two relays share the backbox lighting on a production machine is not settled; a trace of the insert-board feed through both contacts would show it. Solenoid table: 'General Illumination', controlled, BRN-ORN, 1J12-4, 3P7-1, Q56, 5580-09555-00. Placements 1-3 are the jet-bumper bulbs, on the bulbs the table models in them (bumperL1a, bumperL3a, bumperL2a); the manual fits one #44 bulb in each bumper body. Placements 4-10 are the other seven lights of the table's GI collection that model a bulb (Light_2, 6, 7, 8, 9, 14, 16). On a photograph of the bare playfield, fitted on the lamp inserts, each lies within 0.01 of a drilled hole; no source shows the socket in that hole, so they stay observed. The collection's other lights model no bulb and are not used."
+        "notes": "The illumination strings behind relay K1 on the D-8345 power supply (3J7 SPECIAL RELAY, pin 1 SOL 11). Its contact is closed at rest and carries the whole 6.3 V AC illumination feed: playfield, coin door and insert board. Public 1 energizes the relay and turns that illumination off: PinMAME types 11 as a reversed 6.3 V AC output and the known-working script's PFGI turns the lights off while it is on. The ROM blinks it with game effects and holds it on while tilted (gameplay run). On the playfield it feeds 29 bulbs: 26 sockets in the board and one #44 (24-6549 in socket 24-6416) in each of the three jet bumpers, none of them in the lamp matrix. Three more bulbs are on the coin door, and the insert board has its own, which no source counts; those have no playfield position. Part 5580-09555-00 is relay K1, not a lamp. K1 stands upstream of the relay on 13, which switches only the insert board's branch: the backbox is dark while either of them is on. The script uses 11 for the playfield illumination only and 13 for its backglass. Solenoid table: 'General Illumination', controlled, BRN-ORN, 1J12-4, 3P7-1, Q56, 5580-09555-00. Placements 1-3 are the bulbs in the three jet bumpers, on the bumpers' openings in the board. Placements 4-29 are 26 holes of the board with a lamp socket: the position is the drilled hole, measured on the playfield picture and confirmed on bare boards, and photographs of wired machines show a socket without a diode in each. Every lamp of the matrix has its own insert, so these sockets belong to the general illumination."
       },
       "provenance": {
         "source_refs": [
@@ -5669,7 +5693,9 @@
           "pinmame.core.46e1a01a0f73",
           "runtime.comet.l5-diagnostics-and-gameplay",
           "runtime.comet.l4-solenoid-test",
-          "vpx-script.comet.vr-room-v2-3"
+          "vpx-script.comet.vr-room-v2-3",
+          "photos.comet.owners-threads",
+          "photos.comet.machine-gallery"
         ],
         "status": "validated"
       },
@@ -5681,14 +5707,16 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985"
+                "photos.comet.owners-threads",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.499105,
-            "y": 0.208507
+            "x": 0.502,
+            "y": 0.205
           },
           {
             "id": "gi.general-illumination.emitter.2",
@@ -5696,14 +5724,16 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985"
+                "photos.comet.owners-threads",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.314231,
-            "y": 0.246632
+            "x": 0.317,
+            "y": 0.249
           },
           {
             "id": "gi.general-illumination.emitter.3",
@@ -5711,14 +5741,16 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985"
+                "photos.comet.owners-threads",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.486656,
-            "y": 0.306672
+            "x": 0.493,
+            "y": 0.308
           },
           {
             "id": "gi.general-illumination.emitter.4",
@@ -5726,14 +5758,16 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "ipdb.548"
+                "photos.comet.owners-threads",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.193238,
-            "y": 0.694116
+            "x": 0.192,
+            "y": 0.692
           },
           {
             "id": "gi.general-illumination.emitter.5",
@@ -5741,14 +5775,16 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "ipdb.548"
+                "photos.comet.owners-threads",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.093133,
-            "y": 0.658292
+            "x": 0.092,
+            "y": 0.657
           },
           {
             "id": "gi.general-illumination.emitter.6",
@@ -5756,14 +5792,16 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "ipdb.548"
+                "photos.comet.owners-threads",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.2213,
-            "y": 0.714159
+            "x": 0.22,
+            "y": 0.713
           },
           {
             "id": "gi.general-illumination.emitter.7",
@@ -5771,14 +5809,16 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "ipdb.548"
+                "photos.comet.owners-threads",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.751321,
-            "y": 0.789458
+            "x": 0.751,
+            "y": 0.789
           },
           {
             "id": "gi.general-illumination.emitter.8",
@@ -5786,14 +5826,16 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "ipdb.548"
+                "photos.comet.owners-threads",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.801119,
-            "y": 0.752456
+            "x": 0.802,
+            "y": 0.751
           },
           {
             "id": "gi.general-illumination.emitter.9",
@@ -5801,14 +5843,16 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "ipdb.548"
+                "photos.comet.owners-threads",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.236982,
-            "y": 0.800038
+            "x": 0.236,
+            "y": 0.799
           },
           {
             "id": "gi.general-illumination.emitter.10",
@@ -5816,17 +5860,356 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "ipdb.548"
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.04867,
-            "y": 0.787591
+            "x": 0.049,
+            "y": 0.786
+          },
+          {
+            "id": "gi.general-illumination.emitter.11",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.217,
+            "y": 0.094
+          },
+          {
+            "id": "gi.general-illumination.emitter.12",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.269,
+            "y": 0.1
+          },
+          {
+            "id": "gi.general-illumination.emitter.13",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.374,
+            "y": 0.104
+          },
+          {
+            "id": "gi.general-illumination.emitter.14",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.479,
+            "y": 0.109
+          },
+          {
+            "id": "gi.general-illumination.emitter.15",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.584,
+            "y": 0.114
+          },
+          {
+            "id": "gi.general-illumination.emitter.16",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.689,
+            "y": 0.119
+          },
+          {
+            "id": "gi.general-illumination.emitter.17",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.883,
+            "y": 0.14
+          },
+          {
+            "id": "gi.general-illumination.emitter.18",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.72,
+            "y": 0.167
+          },
+          {
+            "id": "gi.general-illumination.emitter.19",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.866,
+            "y": 0.262
+          },
+          {
+            "id": "gi.general-illumination.emitter.20",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.809,
+            "y": 0.339
+          },
+          {
+            "id": "gi.general-illumination.emitter.21",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.065,
+            "y": 0.364
+          },
+          {
+            "id": "gi.general-illumination.emitter.22",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.436,
+            "y": 0.387
+          },
+          {
+            "id": "gi.general-illumination.emitter.23",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.413,
+            "y": 0.411
+          },
+          {
+            "id": "gi.general-illumination.emitter.24",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.059,
+            "y": 0.434
+          },
+          {
+            "id": "gi.general-illumination.emitter.25",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.889,
+            "y": 0.465
+          },
+          {
+            "id": "gi.general-illumination.emitter.26",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.059,
+            "y": 0.488
+          },
+          {
+            "id": "gi.general-illumination.emitter.27",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.887,
+            "y": 0.492
+          },
+          {
+            "id": "gi.general-illumination.emitter.28",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.059,
+            "y": 0.543
+          },
+          {
+            "id": "gi.general-illumination.emitter.29",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet",
+                "photos.comet.machine-gallery"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.891,
+            "y": 0.552
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535",
@@ -5867,6 +6250,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.token-dispenser"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5905,7 +6291,7 @@
       "label": "Backbox Insert Illumination Relay",
       "physical": {
         "location": "backbox",
-        "notes": "The solenoid table prints Insert Illumination; the wiring sheet's list and the solenoid list print Not Used. The table is followed because three other sources describe the load: PinMAME types 13 as the reversed 6.3 V AC backbox illumination output, the known-working script switches its backglass lighting off while 13 is on, and owners describe a separate relay on the backbox door that switches the backbox lighting. Public 1 turns the backbox insert illumination off. The ROM turns it on at game start and off when the served ball closes the plunger switch 46, and turns it on again with the kickers, the COMET ramp entrance and the drain lanes (gameplay and ramp-order runs). No retained page names the relay's part or draws its contact, so whether it interrupts the insert-board feed that K1 (11) also carries is open. Solenoid table: 'Insert Illumination', controlled, BRN-GRN, 1J12-6, 8P3-13, Q58, no part number."
+        "notes": "The solenoid table prints Insert Illumination; the wiring sheet's list and the solenoid list print Not Used. The table is followed because three other sources describe the load: PinMAME types 13 as the reversed 6.3 V AC backbox illumination output, the known-working script switches its backglass lighting off while 13 is on, and owners describe a separate relay on the backbox door that switches the backbox lighting. Photographs of three machines show the place: a cube relay on the edge of the insert board beside a two-resistor strip, its coil on the strip and its contacts in the brown and green pair that feeds the insert-board bulbs, which is the branch that the power wiring sheet takes from K1 (11). Public 1 turns the backbox insert illumination off. The ROM turns it on at game start and off when the served ball closes the plunger switch 46, and turns it on again with the kickers, the COMET ramp entrance and the drain lanes (gameplay and ramp-order runs). No retained source gives the relay's part number. Solenoid table: 'Insert Illumination', controlled, BRN-GRN, 1J12-6, 8P3-13, Q58, no part number."
       },
       "provenance": {
         "source_refs": [
@@ -5914,10 +6300,15 @@
           "runtime.comet.l5-diagnostics-and-gameplay",
           "runtime.comet.l4-solenoid-test",
           "vpx-script.comet.vr-room-v2-3",
-          "pinside.comet-owner-reports"
+          "pinside.comet-owner-reports",
+          "photos.comet.owners-threads",
+          "photos.comet.machine-gallery"
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backbox-illumination-relay"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -6018,6 +6409,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -6068,6 +6462,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin-lockout"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -6126,7 +6523,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -6186,7 +6583,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -6246,7 +6643,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -6306,7 +6703,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -6366,7 +6763,7 @@
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
                 "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "drawing-callouts.comet.2026-12-24"
               ],
               "status": "validated"
             },
@@ -6396,7 +6793,7 @@
           "value": "022"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 22,
         "group": "pinmame.output.solenoid"
@@ -6406,7 +6803,7 @@
       "label": "Not Used (Q85)",
       "physical": {
         "location": "no fitted load",
-        "notes": "The solenoid table (special #6, Q85), the wiring sheet and the solenoid list all print Not Used. Special #6 has a driver on the board and no load. PinMAME's sxx.ssSw slot for 22 is 0, so no switch fires it, but pia1ca2_w routes PIA 1 output CA2 through setSSSol to 22 while the enable 23 is set. None of the retained runs moves it; whether this ROM ever writes it is not settled, so its availability is unknown."
+        "notes": "The solenoid table (special #6, Q85), the wiring sheet and the solenoid list all print Not Used. Special #6 has a driver on the board and no load. PinMAME's sxx.ssSw slot for 22 is 0, so no switch fires it, but pia1ca2_w routes PIA 1 output CA2 through setSSSol to 22 while the enable 23 is set. None of the retained runs moves it, and a pulse there would reach no load."
       },
       "provenance": {
         "source_refs": [
@@ -6518,7 +6915,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6559,7 +6956,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6600,7 +6997,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6641,7 +7038,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6682,7 +7079,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6723,7 +7120,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6764,7 +7161,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6805,7 +7202,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6846,7 +7243,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6887,7 +7284,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6928,7 +7325,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -6969,7 +7366,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7010,7 +7407,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7051,7 +7448,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7092,7 +7489,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7133,7 +7530,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7174,7 +7571,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7215,7 +7612,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7256,7 +7653,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7297,7 +7694,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7338,7 +7735,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7551,7 +7948,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7592,7 +7989,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7633,7 +8030,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7674,7 +8071,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7715,7 +8112,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7756,7 +8153,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7797,7 +8194,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7838,7 +8235,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7879,7 +8276,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7920,7 +8317,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -7961,7 +8358,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8002,7 +8399,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8043,7 +8440,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8084,7 +8481,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8125,7 +8522,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8166,7 +8563,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -8205,6 +8602,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -8258,6 +8658,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -8311,6 +8714,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -8364,6 +8770,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -8417,6 +8826,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -8470,6 +8882,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -8523,6 +8938,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -8576,6 +8994,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -8619,7 +9040,7 @@
       "label": "Corkscrew Special",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Cork-screw Special', lamp-list item 'Corkscrew Special'. Placed on the table's l9z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Cork-screw Special', lamp-list item 'Corkscrew Special'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -8637,18 +9058,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.158543,
-            "y": 0.363078
+            "x": 0.157,
+            "y": 0.362
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -8679,7 +9100,7 @@
       "label": "Duck Target 1",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Duck Target #1', lamp-list item '#1 Duck Target'. Placed on the table's l10z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Duck Target #1', lamp-list item '#1 Duck Target'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -8697,18 +9118,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.165114,
-            "y": 0.445697
+            "x": 0.164,
+            "y": 0.444
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -8739,7 +9160,7 @@
       "label": "Duck Target 2",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Duck Target #2', lamp-list item '#2 Duck Target'. Placed on the table's l11z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Duck Target #2', lamp-list item '#2 Duck Target'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -8757,18 +9178,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.16118,
-            "y": 0.474398
+            "x": 0.162,
+            "y": 0.474
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -8799,7 +9220,7 @@
       "label": "Duck Target 3",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Duck Target #3', lamp-list item '#3 Duck Target'. Placed on the table's l12z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Duck Target #3', lamp-list item '#3 Duck Target'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -8817,18 +9238,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.159212,
-            "y": 0.504284
+            "x": 0.16,
+            "y": 0.504
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -8859,7 +9280,7 @@
       "label": "Duck Target 4",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Duck Target #4', lamp-list item '#4 Duck Target'. Placed on the table's l13z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Duck Target #4', lamp-list item '#4 Duck Target'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -8877,18 +9298,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.157737,
-            "y": 0.533934
+            "x": 0.157,
+            "y": 0.533
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -8919,7 +9340,7 @@
       "label": "Rabbit Target 1",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Rabbit Target #1', lamp-list item '#1 Rabbit Target'. Placed on the table's l14z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Rabbit Target #1', lamp-list item '#1 Rabbit Target'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -8937,18 +9358,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.791181,
-            "y": 0.492245
+            "x": 0.793,
+            "y": 0.492
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -8979,7 +9400,7 @@
       "label": "Rabbit Target 2",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Rabbit Target #2', lamp-list item '#2 Rabbit Target'. Placed on the table's l15z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Rabbit Target #2', lamp-list item '#2 Rabbit Target'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -8997,18 +9418,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.795002,
-            "y": 0.522519
+            "x": 0.794,
+            "y": 0.522
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -9039,7 +9460,7 @@
       "label": "Rabbit Target 3",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Rabbit Target #3', lamp-list item '#3 Rabbit Target'. Placed on the table's l16z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Rabbit Target #3', lamp-list item '#3 Rabbit Target'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -9057,18 +9478,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.796639,
-            "y": 0.550687
+            "x": 0.795,
+            "y": 0.551
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -9099,7 +9520,7 @@
       "label": "Rabbit Target 4",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Rabbit Target #4', lamp-list item '#4 Rabbit Target'. Placed on the table's l17z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Rabbit Target #4', lamp-list item '#4 Rabbit Target'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -9117,18 +9538,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.798823,
-            "y": 0.580434
+            "x": 0.798,
+            "y": 0.581
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -9159,7 +9580,7 @@
       "label": "Advance Bonus Multiplier",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Advance Bonus Mult.', lamp-list item 'Duck Advance Bonus'. Placed on the table's l18z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Advance Bonus Mult.', lamp-list item 'Duck Advance Bonus'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -9177,18 +9598,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.382581,
-            "y": 0.478032
+            "x": 0.381,
+            "y": 0.478
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -9219,7 +9640,7 @@
       "label": "Collect Duck Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Collect Duck Bonus', lamp-list item 'Collect Duck Bonus'. Placed on the table's l19z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Collect Duck Bonus', lamp-list item 'Collect Duck Bonus'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -9237,18 +9658,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.119752,
-            "y": 0.327971
+            "x": 0.12,
+            "y": 0.329
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -9279,7 +9700,7 @@
       "label": "Top Lane 1",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Top Lanes 1', lamp-list item 'Top Lane \"1\"'. Placed on the table's l20z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Top Lanes 1', lamp-list item 'Top Lane \"1\"'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -9297,18 +9718,19 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.328752,
-            "y": 0.048226
+            "x": 0.327,
+            "y": 0.048
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -9339,7 +9761,7 @@
       "label": "Top Lane 9",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Top Lanes 9', lamp-list item 'Top Lane \"9\"'. Placed on the table's l21z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Top Lanes 9', lamp-list item 'Top Lane \"9\"'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -9357,18 +9779,19 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.424851,
-            "y": 0.052663
+            "x": 0.427,
+            "y": 0.052
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -9399,7 +9822,7 @@
       "label": "Top Lane 8",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Top Lanes 8', lamp-list item 'Top Lane \"8\"'. Placed on the table's l22z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Top Lanes 8', lamp-list item 'Top Lane \"8\"'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -9417,18 +9840,19 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.532196,
-            "y": 0.057593
+            "x": 0.531,
+            "y": 0.057
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -9459,7 +9883,7 @@
       "label": "Top Lane 6",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Top Lanes 6', lamp-list item 'Top Lane \"6\"'. Placed on the table's l23z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Top Lanes 6', lamp-list item 'Top Lane \"6\"'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -9477,18 +9901,19 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.636233,
-            "y": 0.062052
+            "x": 0.636,
+            "y": 0.061
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -9519,7 +9944,7 @@
       "label": "Collect Rabbit Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Collect Rabbit Bonus', lamp-list item 'Collect Rabbit Bonus'. Placed on the table's l24z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Collect Rabbit Bonus', lamp-list item 'Collect Rabbit Bonus'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -9537,18 +9962,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.847546,
-            "y": 0.395276
+            "x": 0.847,
+            "y": 0.395
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -9579,7 +10004,7 @@
       "label": "Cycle Jump 20K",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Cycle-Jump 20K', lamp-list item 'Cycle Jump 20K'. Placed on the table's l25z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Cycle-Jump 20K', lamp-list item 'Cycle Jump 20K'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -9597,18 +10022,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.69428,
-            "y": 0.457184
+            "x": 0.692,
+            "y": 0.458
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -9639,7 +10064,7 @@
       "label": "Cycle Jump 50K",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Cycle-Jump 50K', lamp-list item 'Cycle Jump 50K'. Placed on the table's l26z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Cycle-Jump 50K', lamp-list item 'Cycle Jump 50K'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -9657,18 +10082,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.70424,
-            "y": 0.422228
+            "x": 0.706,
+            "y": 0.423
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -9699,7 +10124,7 @@
       "label": "Cycle Jump 200K",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Cycle-Jump 200K', lamp-list item 'Cycle Jump 200K'. Placed on the table's l27z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Cycle-Jump 200K', lamp-list item 'Cycle Jump 200K'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -9717,18 +10142,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.714752,
-            "y": 0.393409
+            "x": 0.715,
+            "y": 0.393
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -9759,7 +10184,7 @@
       "label": "Cycle Jump Extra Ball (Lower)",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'C-Jump Ex Ball (Btm)', lamp-list item 'Cycle Jump Extra Ball (lwr)'. Placed on the table's l28z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'C-Jump Ex Ball (Btm)', lamp-list item 'Cycle Jump Extra Ball (lwr)'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -9777,18 +10202,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.606447,
-            "y": 0.450483
+            "x": 0.611,
+            "y": 0.448
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -9819,7 +10244,7 @@
       "label": "Cycle Jump Extra Ball (Middle)",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'C-Jump Ex Ball (Mid)', lamp-list item 'Cycle Jump Extra Ball (mid)'. Placed on the table's l29z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'C-Jump Ex Ball (Mid)', lamp-list item 'Cycle Jump Extra Ball (mid)'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -9837,18 +10262,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.62153,
-            "y": 0.415062
+            "x": 0.624,
+            "y": 0.414
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -9879,7 +10304,7 @@
       "label": "Cycle Jump Extra Ball (Top)",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'C-Jump Ex Ball (Top)', lamp-list item 'Cycle Jump Extra Ball (top)'. Placed on the table's l30z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'C-Jump Ex Ball (Top)', lamp-list item 'Cycle Jump Extra Ball (top)'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -9897,18 +10322,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.632678,
-            "y": 0.385334
+            "x": 0.636,
+            "y": 0.384
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -9939,7 +10364,7 @@
       "label": "Right Drain Special",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Right Drain Spcl.', lamp-list item 'Right Drain Special'. Placed on the table's l31z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Right Drain Spcl.', lamp-list item 'Right Drain Special'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -9957,18 +10382,19 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.813582,
-            "y": 0.806064
+            "x": 0.812,
+            "y": 0.806
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -9999,7 +10425,7 @@
       "label": "Left Drain Special",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Left Drain Spcl.', lamp-list item 'Left Drain Special'. Placed on the table's l32z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Left Drain Spcl.', lamp-list item 'Left Drain Special'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -10017,18 +10443,19 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "ipdb.548",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.208394,
-            "y": 0.822556
+            "x": 0.208,
+            "y": 0.822
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -10059,7 +10486,7 @@
       "label": "Duck Outhole Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Duck-Outhole Bonus', lamp-list item 'Duck Outhole Bonus'. Placed on the table's l33z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Duck-Outhole Bonus', lamp-list item 'Duck Outhole Bonus'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -10077,18 +10504,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.381543,
-            "y": 0.735899
+            "x": 0.385,
+            "y": 0.73
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -10119,7 +10546,7 @@
       "label": "Duck Bonus X1",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Duck-Bonus #1', lamp-list item 'X 1 Duck Bonus'. Placed on the table's l34z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Duck-Bonus #1', lamp-list item 'X 1 Duck Bonus'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -10137,18 +10564,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.37378,
-            "y": 0.688631
+            "x": 0.373,
+            "y": 0.688
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -10179,7 +10606,7 @@
       "label": "Duck Bonus X2",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Duck-Bonus #2', lamp-list item 'X 2 Duck Bonus'. Placed on the table's l35z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Duck-Bonus #2', lamp-list item 'X 2 Duck Bonus'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -10197,18 +10624,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.366987,
-            "y": 0.663593
+            "x": 0.366,
+            "y": 0.664
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -10239,7 +10666,7 @@
       "label": "Duck Bonus X4",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Duck-Bonus #4', lamp-list item 'X 4 Duck Bonus'. Placed on the table's l36z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Duck-Bonus #4', lamp-list item 'X 4 Duck Bonus'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -10257,18 +10684,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.359223,
-            "y": 0.641597
+            "x": 0.358,
+            "y": 0.641
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -10299,7 +10726,7 @@
       "label": "Duck Bonus X8",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Duck-Bonus #8', lamp-list item 'X 8 Duck Bonus'. Placed on the table's l37z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Duck-Bonus #8', lamp-list item 'X 8 Duck Bonus'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -10317,18 +10744,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.348549,
-            "y": 0.617962
+            "x": 0.347,
+            "y": 0.618
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -10359,7 +10786,7 @@
       "label": "Duck Bonus X16",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Duck-Bonus #16', lamp-list item 'X 16 Duck Bonus'. Placed on the table's l38z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Duck-Bonus #16', lamp-list item 'X 16 Duck Bonus'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -10377,18 +10804,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.335933,
-            "y": 0.594562
+            "x": 0.335,
+            "y": 0.595
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -10419,7 +10846,7 @@
       "label": "Duck Bonus X32",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Duck-Bonus #32', lamp-list item 'X 32 Duck Bonus'. Placed on the table's l39z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Duck-Bonus #32', lamp-list item 'X 32 Duck Bonus'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -10437,18 +10864,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.320407,
-            "y": 0.572566
+            "x": 0.319,
+            "y": 0.573
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -10479,7 +10906,7 @@
       "label": "All Rabbits Down",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'All Rabbits Down', lamp-list item 'All Rabbits Down'. Placed on the table's l40z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'All Rabbits Down', lamp-list item 'All Rabbits Down'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -10497,18 +10924,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.742921,
-            "y": 0.61181
+            "x": 0.742,
+            "y": 0.612
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -10539,7 +10966,7 @@
       "label": "Rabbit Outhole Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Rabbit-Outhole Bonus', lamp-list item 'Rabbit Outhole Bonus'. Placed on the table's l41z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Rabbit-Outhole Bonus', lamp-list item 'Rabbit Outhole Bonus'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -10557,18 +10984,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.624693,
-            "y": 0.742861
+            "x": 0.623,
+            "y": 0.729
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -10599,7 +11026,7 @@
       "label": "Rabbit Bonus X1",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Rabbit-Bonus #1', lamp-list item 'X 1 Rabbit Bonus'. Placed on the table's l42z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Rabbit-Bonus #1', lamp-list item 'X 1 Rabbit Bonus'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -10617,18 +11044,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.632881,
-            "y": 0.686788
+            "x": 0.632,
+            "y": 0.687
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -10659,7 +11086,7 @@
       "label": "Rabbit Bonus X2",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Rabbit-Bonus #2', lamp-list item 'X 2 Rabbit Bonus'. Placed on the table's l43z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Rabbit-Bonus #2', lamp-list item 'X 2 Rabbit Bonus'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -10677,18 +11104,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.63834,
-            "y": 0.662832
+            "x": 0.639,
+            "y": 0.664
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -10719,7 +11146,7 @@
       "label": "Rabbit Bonus X4",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Rabbit-Bonus #4', lamp-list item 'X 4 Rabbit Bonus'. Placed on the table's l44z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Rabbit-Bonus #4', lamp-list item 'X 4 Rabbit Bonus'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -10737,18 +11164,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.647074,
-            "y": 0.640982
+            "x": 0.647,
+            "y": 0.64
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -10779,7 +11206,7 @@
       "label": "Rabbit Bonus X8",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Rabbit-Bonus #8', lamp-list item 'X 8 Rabbit Bonus'. Placed on the table's l45z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Rabbit-Bonus #8', lamp-list item 'X 8 Rabbit Bonus'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -10797,18 +11224,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.659083,
-            "y": 0.617816
+            "x": 0.658,
+            "y": 0.617
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -10839,7 +11266,7 @@
       "label": "Rabbit Bonus X16",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Rabbit-Bonus #16', lamp-list item 'X 16 Rabbit Bonus'. Placed on the table's l46z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Rabbit-Bonus #16', lamp-list item 'X 16 Rabbit Bonus'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -10857,18 +11284,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.670546,
-            "y": 0.594913
+            "x": 0.671,
+            "y": 0.594
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -10899,7 +11326,7 @@
       "label": "Rabbit Bonus X32",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Rabbit-Bonus #32', lamp-list item 'X 32 Rabbit Bonus'. Placed on the table's l47z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Rabbit-Bonus #32', lamp-list item 'X 32 Rabbit Bonus'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -10917,18 +11344,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.684738,
-            "y": 0.571747
+            "x": 0.685,
+            "y": 0.572
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -10959,7 +11386,7 @@
       "label": "All Ducks Down",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'All Ducks Down', lamp-list item 'All Ducks Down'. Placed on the table's l48z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'All Ducks Down', lamp-list item 'All Ducks Down'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -10977,18 +11404,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.221218,
-            "y": 0.574703
+            "x": 0.22,
+            "y": 0.575
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -11019,7 +11446,7 @@
       "label": "COMET Ramp 30K",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'COMET Ramp 30K', lamp-list item 'COMET Ramp 30K'. Placed on the table's l49z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'COMET Ramp 30K', lamp-list item 'COMET Ramp 30K'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -11037,18 +11464,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.46732,
-            "y": 0.528331
+            "x": 0.462,
+            "y": 0.525
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -11079,7 +11506,7 @@
       "label": "COMET Ramp 50K",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell '50K', lamp-list item 'COMET Ramp 50K'. Placed on the table's l50z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell '50K', lamp-list item 'COMET Ramp 50K'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -11097,18 +11524,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.51774,
-            "y": 0.529232
+            "x": 0.518,
+            "y": 0.525
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -11139,7 +11566,7 @@
       "label": "COMET Ramp 100K Lights Extra Ball",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell '100K Lts Extra Ball', lamp-list item 'COMET Ramp 100K, Lights Extra Ball'. Placed on the table's l51z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell '100K Lts Extra Ball', lamp-list item 'COMET Ramp 100K, Lights Extra Ball'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -11157,18 +11584,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.462963,
-            "y": 0.482101
+            "x": 0.458,
+            "y": 0.48
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -11199,7 +11626,7 @@
       "label": "COMET Ramp 100K Lights Special",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell '100K Lts Special', lamp-list item 'COMET Ramp 100K, Lights Special'. Placed on the table's l52z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell '100K Lts Special', lamp-list item 'COMET Ramp 100K, Lights Special'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -11217,18 +11644,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.518985,
-            "y": 0.484202
+            "x": 0.521,
+            "y": 0.48
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -11259,7 +11686,7 @@
       "label": "All Scores 2X",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'All Scores 2X', lamp-list item 'All Scores X2'. Placed on the table's l53z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'All Scores 2X', lamp-list item 'All Scores X2'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -11277,18 +11704,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.41416,
-            "y": 0.574984
+            "x": 0.415,
+            "y": 0.576
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -11319,7 +11746,7 @@
       "label": "All Scores 3X",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'All Scores 3X', lamp-list item 'All Scores X3'. Placed on the table's l54z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'All Scores 3X', lamp-list item 'All Scores X3'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -11337,18 +11764,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.503928,
-            "y": 0.575265
+            "x": 0.501,
+            "y": 0.576
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -11379,7 +11806,7 @@
       "label": "All Scores 5X",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'All Scores 5X', lamp-list item 'All Scores X5'. Placed on the table's l55z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'All Scores 5X', lamp-list item 'All Scores X5'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -11397,18 +11824,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.587867,
-            "y": 0.575827
+            "x": 0.587,
+            "y": 0.576
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -11439,7 +11866,7 @@
       "label": "Corkscrew Extra Ball",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'C'screw Extra Ball', lamp-list item 'Corkscrew Extra Ball'. Placed on the table's l56z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'C'screw Extra Ball', lamp-list item 'Corkscrew Extra Ball'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -11457,18 +11884,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.197688,
-            "y": 0.395636
+            "x": 0.196,
+            "y": 0.396
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -11489,45 +11916,38 @@
           "value": "057"
         }
       ],
-      "availability": "used",
+      "availability": "unused",
       "binding": {
         "device": 57,
         "group": "pinmame.output.lamp"
       },
       "id": "lamp.one-million-cycle-jump-sign",
       "kind": "lamp",
-      "label": "One Million (Cycle Jump Sign)",
+      "label": "One Million (Row 1, No Bulb)",
       "physical": {
-        "location": "playfield",
-        "notes": "Lamp matrix cell 'One Million', lamp-list item 'ONE MILLION (Cycle Jump)'. The illuminated ONE MILLION WHEN LIT sign that stands behind the Cycle Jump's upper ring, as photographs of the machine show. The ROM lights it when 1-9-8-6 is completed on the last ball (million run). Placed on the world-space centre of the millionbackglass_prim mesh, the modelled face of the sign; the lamp-location drawing does not number 57, and the bulbs inside the sign are not measured."
+        "location": "no fitted lamp",
+        "notes": "Lamp matrix cell 'One Million', lamp-list item 'ONE MILLION (Cycle Jump)'. No bulb is fitted here. Photographs of the ONE MILLION sign from several machines show two sockets, both on column 8 (YEL-GRY) and row 3 (RED-ORG), which is lamp 59; none is on this lamp's row 1 (RED-BRN). The lamp list has 57 and 59 exchanged. The ROM switches both together (million run), so its activity here is explained and reaches no bulb. The identifier predates the finding."
       },
       "provenance": {
         "source_refs": [
           "manual.williams.comet.1985",
           "pinmame.core.46e1a01a0f73",
-          "runtime.comet.l5-diagnostics-and-gameplay"
+          "runtime.comet.l5-diagnostics-and-gameplay",
+          "pinside.comet-owner-reports",
+          "photos.comet.owners-threads"
         ],
         "status": "validated"
       },
       "spatial": {
-        "placements": [
-          {
-            "id": "lamp.one-million-cycle-jump-sign.emitter.1",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.comet.v1-0-1",
-                "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.846672,
-            "y": 0.055624
-          }
-        ],
-        "status": "observed"
+        "provenance": {
+          "source_refs": [
+            "photos.comet.owners-threads",
+            "runtime.comet.l5-diagnostics-and-gameplay"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -11568,6 +11988,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -11597,26 +12020,67 @@
           "value": "059"
         }
       ],
-      "availability": "unknown",
+      "availability": "used",
       "binding": {
         "device": 59,
         "group": "pinmame.output.lamp"
       },
       "id": "lamp.one-million-fitment-unresolved",
       "kind": "lamp",
-      "label": "One Million (Fitment Unresolved)",
+      "label": "One Million (Cycle Jump Sign)",
       "physical": {
-        "location": "unresolved",
-        "notes": "Lamp matrix cell 'One Million', lamp-list item 'NOT USED'. The matrix names a second One Million lamp where the list says NOT USED, and the ROM switches 59 together with 57 (million run). Whether a bulb is fitted here is unresolved; a recreation that lights the sign from 57 loses nothing either way."
+        "location": "playfield",
+        "notes": "Lamp matrix cell 'One Million', lamp-list item 'NOT USED'. The illuminated ONE MILLION WHEN LIT sign that stands behind the Cycle Jump's upper ring. The matrix prints One Million here and at 57, the lamp list calls 59 NOT USED, and photographs settle it: the sign's two sockets are wired in parallel to column 8 (YEL-GRY) and row 3 (RED-ORG), this lamp. The ROM lights it when 1-9-8-6 is completed on the last ball (million run). The identifier predates the finding. Position: a projection. The sign stands above the playfield and has no hole of its own, so the two sockets, which photographs show side by side, are placed a quarter of the width in from each end of the sign that the table models. Three photographs of two machines see the middle of the sign's words within 0.03 of the middle of that model.",
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
           "manual.williams.comet.1985",
           "pinmame.core.46e1a01a0f73",
           "runtime.comet.l5-diagnostics-and-gameplay",
-          "pinside.comet-owner-reports"
+          "pinside.comet-owner-reports",
+          "photos.comet.owners-threads"
         ],
-        "status": "conflicted"
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.one-million-fitment-unresolved.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photo-sign-check.comet",
+                "photo-register.comet",
+                "photos.comet.owners-threads"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.817,
+            "y": 0.052
+          },
+          {
+            "id": "lamp.one-million-fitment-unresolved.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.comet.v1-0-1",
+                "vpx-extraction.comet.v1-0-1",
+                "photo-sign-check.comet",
+                "photo-register.comet",
+                "photos.comet.owners-threads"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.876,
+            "y": 0.059
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -11647,7 +12111,7 @@
       "label": "Ride Again (Playfield)",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell 'Ride Again (Pfld)', lamp-list item 'Ride Again (Playfield)'. Placed on the table's l60z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell 'Ride Again (Pfld)', lamp-list item 'Ride Again (Playfield)'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -11665,18 +12129,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.503216,
-            "y": 0.849544
+            "x": 0.502,
+            "y": 0.849
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -11707,7 +12171,7 @@
       "label": "Bonus Multiplier 2X",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell '2X', lamp-list item '2X'. Placed on the table's l61z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell '2X', lamp-list item '2X'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -11725,18 +12189,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.501738,
-            "y": 0.814004
+            "x": 0.502,
+            "y": 0.814
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -11767,7 +12231,7 @@
       "label": "Bonus Multiplier 3X",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell '3X', lamp-list item '3X'. Placed on the table's l62z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell '3X', lamp-list item '3X'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -11785,18 +12249,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.502352,
-            "y": 0.784389
+            "x": 0.502,
+            "y": 0.784
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -11827,7 +12291,7 @@
       "label": "Bonus Multiplier 4X",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell '4X', lamp-list item '4X'. Placed on the table's l63z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell '4X', lamp-list item '4X'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -11845,18 +12309,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.501738,
-            "y": 0.754477
+            "x": 0.502,
+            "y": 0.755
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -11887,7 +12351,7 @@
       "label": "Bonus Multiplier 5X",
       "physical": {
         "location": "playfield",
-        "notes": "Lamp matrix cell '5X', lamp-list item '5X'. Placed on the table's l64z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
+        "notes": "Lamp matrix cell '5X', lamp-list item '5X'. Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
       },
       "provenance": {
         "source_refs": [
@@ -11905,18 +12369,18 @@
               "source_refs": [
                 "vpx-table.comet.v1-0-1",
                 "vpx-extraction.comet.v1-0-1",
-                "manual.williams.comet.1985",
-                "drawing-callouts.comet.2026-12-23"
+                "photos.comet.owners-threads",
+                "photo-register.comet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.501124,
-            "y": 0.724861
+            "x": 0.501,
+            "y": 0.725
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 9 CPU Board D-10535 lamp matrix",
@@ -12287,7 +12751,7 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.comet.1985/owner-reports.md",
           "reviewed": true,
-          "sha256": "c136784ecec93941aa7fef27b8c9f342d4f781c96fc36a90bb7bb49dc1310811",
+          "sha256": "255ee9cb0386711ec5f69cd9fbd3fb80425229107182a4805d093cece23d6639",
           "transcribed_by": "curator"
         }
       ],
@@ -12304,7 +12768,7 @@
       "id": "ipdb.548",
       "kind": "human_review",
       "license": "NOASSERTION",
-      "locator": "IPDB machine 548 through the Internet Archive capture 20260130214212, retained as external:pinmame-manuals/by-machine/williams.comet.1985/ipdb/machine-548.html: Comet, Williams, June 1985, model number 540, Williams System 9, 8,100 units; notable features flippers (2), pop bumpers (3), slingshots (2), standup targets (9), kick-out holes (2), drop target (1) that protects a stationary target, left crossover return lane, Corkscrew ramp upper left, Cycle Jump ramp upper right. Its photographs, retained under external:pinmame-review-artifacts/comet-1985/ipdb-photos/ with pinned hashes, show the ONE MILLION WHEN LIT sign behind the upper ring (image-10, -17, -18), the bare playfield with the Corkscrew lane and the Cycle Jump lane (image-15), the Corkscrew spiral and its gate (image-9, -19, -A4), the front half of the bare playfield with its drilled holes (image-20), the lit playfield (image-13), the playfield underside (image-A17) and the insert board (image-B19).",
+      "locator": "IPDB machine 548 through the Internet Archive capture 20260130214212, retained as external:pinmame-manuals/by-machine/williams.comet.1985/ipdb/machine-548.html: Comet, Williams, June 1985, model number 540, Williams System 9, 8,100 units; notable features flippers (2), pop bumpers (3), slingshots (2), standup targets (9), kick-out holes (2), drop target (1) that protects a stationary target, left crossover return lane, Corkscrew ramp upper left, Cycle Jump ramp upper right. Its photographs, retained under external:pinmame-review-artifacts/comet-1985/ipdb-photos/ with pinned hashes, show the ONE MILLION WHEN LIT sign behind the upper ring (image-10, -17, -18), a bare playfield, whole (image-14) and its rear half (image-15), the Corkscrew spiral and its gate (image-9, -19, -A4), the front half of the bare playfield with its drilled holes (image-20), the lit playfield (image-13), the playfield underside (image-A17) and the insert board (image-B19).",
       "sha256": "026b057e1a4bfae9063f1ac7878709d274bae640367765e5001ce204f0652653",
       "uri": "https://www.ipdb.org/machine.cgi?id=548"
     },
@@ -12405,12 +12869,114 @@
     },
     {
       "attribution": "pinmame-game-defs curation",
-      "id": "drawing-callouts.comet.2026-12-23",
+      "id": "drawing-callouts.comet.2026-12-24",
       "kind": "human_review",
       "license": "NOASSERTION",
-      "locator": "2026-12-23 factory location-drawing callout check of the switch (PDF 25), solenoid and lamp (PDF 26) drawings: every callout read independently on gridded tiles of the retained renders without table data, per-page control and callout fits; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py), except insert-light projections, which stay observed. The lane-change switch, the playfield tilt and the four playfield flash lamps are measured on the same drawings.",
-      "sha256": "6eacb0763e627dad48e0799040ed902428298cb6f0e395d4589067847e11417e",
+      "locator": "Factory location-drawing callout check of the switch (PDF 25), solenoid and lamp (PDF 26) drawings: every callout read independently on gridded tiles of the retained renders without table data, per-page control and callout fits; a placement whose own callout lands within 0.07 normalized under both fits agrees (tools/drawing_callouts.py). Callout 30 is left out, because photographs show the switch elsewhere, and so is lamp 59, which the drawing does not number.",
+      "sha256": "3775998d88eef43606277c38964e35f304ddbcb5e100060db632d9d733dc2574",
       "uri": "internal:tools/seeds/williams/comet-1985-callouts.json"
+    },
+    {
+      "acquired_at": "2026-12-24T18:00:00Z",
+      "attribution": "Pinside forum members; the post number is in each file name",
+      "excerpts": [
+        {
+          "id": "owner-photographs",
+          "locator": "The retained pictures that show the ONE MILLION sign's sockets, the backbox relay, the illumination sockets, the flash lamps and the two switches below the board",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.comet.1985/owner-photographs.md",
+          "reviewed": true,
+          "sha256": "98d5acc49c5d5a700058db3d4a9efed08bd4cf7fb15fb99643598eea64727c43",
+          "transcribed_by": "curator"
+        },
+        {
+          "id": "spatial-method",
+          "locator": "Photo register, its pages and controls, the sign projection and what each position marks",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.comet.1985/spatial-method.md",
+          "reviewed": true,
+          "sha256": "70feaa5643d86f82ea01a17183dbde72976a0a25d6b3f35ebda526dadb7e3645",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "photos.comet.owners-threads",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pictures from owners' threads: a bare board from both sides, wired undersides, the ONE MILLION sign's sockets and the backbox relay; retained at external:pinmame-manuals/by-machine/williams.comet.1985/photos/pinside-threads, whose manifest has this record's digest and whose sources.json gives each picture's address, topic and time.",
+      "rights": "NOASSERTION",
+      "sha256": "d3b5d1b7eed779b64e9f2579333cf21947bce32b5c55ffcdb40acf126c450720",
+      "uri": "https://pinside.com/pinball/forum/topic/comet-any-fans-out-there"
+    },
+    {
+      "acquired_at": "2026-12-24T18:00:00Z",
+      "attribution": "Pinside gallery contributors",
+      "excerpts": [
+        {
+          "id": "owner-photographs",
+          "locator": "The retained pictures that show the ONE MILLION sign's sockets, the backbox relay, the illumination sockets, the flash lamps and the two switches below the board",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.comet.1985/owner-photographs.md",
+          "reviewed": true,
+          "sha256": "98d5acc49c5d5a700058db3d4a9efed08bd4cf7fb15fb99643598eea64727c43",
+          "transcribed_by": "curator"
+        },
+        {
+          "id": "spatial-method",
+          "locator": "Photo register, its pages and controls, the sign projection and what each position marks",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.comet.1985/spatial-method.md",
+          "reviewed": true,
+          "sha256": "70feaa5643d86f82ea01a17183dbde72976a0a25d6b3f35ebda526dadb7e3645",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "photos.comet.machine-gallery",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pictures of the machine gallery, most of one machine's playfield taken apart, from above and below; retained at external:pinmame-manuals/by-machine/williams.comet.1985/photos/pinside-gallery, whose manifest has this record's digest and whose sources.json gives each picture's address, topic and time.",
+      "rights": "NOASSERTION",
+      "sha256": "52a80b0cbb5f4a7815a29eae7dca7d0e2fbc985945ff916af48c24bb531ee917",
+      "uri": "https://pinside.com/pinball/machine/comet/gallery"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "excerpts": [
+        {
+          "id": "spatial-method",
+          "locator": "Photo register, its pages and controls, the sign projection and what each position marks",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.comet.1985/spatial-method.md",
+          "reviewed": true,
+          "sha256": "70feaa5643d86f82ea01a17183dbde72976a0a25d6b3f35ebda526dadb7e3645",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "photo-register.comet",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photo register: 88 positions read independently on the table's playfield picture and on two wired undersides, each checked on photographs of other boards that are fitted through parts visible in both (tools/playfield_register.py, limit 0.035). The reads are retained at external:pinmame-review-artifacts/williams.comet.1985/photo-reads, manifest SHA-256 2ec8e7f91db0352af59ab53f00efb281140c91217e01059077c62214a89752ba.",
+      "sha256": "424a3aadf42371899dd9ebab7852d1fe91430facc9bf283822ad6f54ecc89276",
+      "uri": "internal:tools/seeds/williams/comet-1985-photo-register.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "excerpts": [
+        {
+          "id": "spatial-method",
+          "locator": "Photo register, its pages and controls, the sign projection and what each position marks",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.comet.1985/spatial-method.md",
+          "reviewed": true,
+          "sha256": "70feaa5643d86f82ea01a17183dbde72976a0a25d6b3f35ebda526dadb7e3645",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "photo-sign-check.comet",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "The table's model of the ONE MILLION sign compared with 3 photographs of two assembled machines, each through a camera fitted on at least 36 lamp inserts (tools/photo_cameras.py): the middle of the sign's words lies at most 0.03 from the model's.",
+      "sha256": "60ecb7e5b88d23f95328c0d81fdd1b9a5d8c4fbfdb7240529e059c5eca7df41c",
+      "uri": "internal:tools/seeds/williams/comet-1985-sign.json"
     }
   ]
 }

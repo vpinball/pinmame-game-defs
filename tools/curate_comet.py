@@ -3,8 +3,8 @@
 
 The reviewed manual tables live in comet_data.py, the excerpts under
 evidence/excerpts/williams.comet.1985/, the compact runtime evidence in
-evidence/runtime/williams/, and the table geometry and factory-drawing reads in
-pinned seeds. Generation reads none of the external roots. --check refuses
+evidence/runtime/williams/, and the table geometry, factory-drawing reads and
+photograph reads in pinned seeds (comet_spatial.py). Generation reads none of the external roots. --check refuses
 drift in every product and excerpt; --verify-evidence re-derives the external
 evidence when the roots are configured. An existing author-ready record is
 never overwritten.
@@ -25,6 +25,7 @@ from pinmame_game_defs.jsonio import canonical_bytes, load_json
 from pinmame_game_defs.conflicts import unresolved_conflicts
 from pinmame_game_defs.spatial import _round_point
 from pinmame_game_defs.validation import validate_machine
+import comet_spatial as spatial
 import drawing_callouts
 from pinmame_flipper_column import FLIPPER_COLUMN_ADDRESSES, VPM_LIBRARY_SOURCE, VPM_LIBRARY_URI, VPM_S11_SHA256, flipper_column_id
 import comet_data as data
@@ -57,7 +58,8 @@ RUNTIME_SOURCE = "runtime.comet.l5-diagnostics-and-gameplay"
 RUNTIME_L4_SOURCE = "runtime.comet.l4-solenoid-test"
 TABLE = "vpx-table.comet.v1-0-1"
 EXTRACTION = "vpx-extraction.comet.v1-0-1"
-CALLOUT_SOURCE = "drawing-callouts.comet.2026-12-23"
+CALLOUT_SOURCE = "drawing-callouts.comet.2026-12-24"
+THREADS, GALLERY, REGISTER_SOURCE, SIGN_SOURCE = spatial.THREADS, spatial.GALLERY, spatial.REGISTER_SOURCE, spatial.SIGN_SOURCE
 CPU_BOARD = "System 9 CPU Board D-10535"
 
 SCRIPT_SHA256 = "dc60101475e01d488f595c893fc471988dd4cf30f7fac13a8b3b96a00022a13c"
@@ -79,6 +81,7 @@ PHOTOS = {
 	"image-9.jpg": "5c3caa9cb23be5ce2fbe855d0bac54563eba0e6d28bc41f854a981b48a76f964",
 	"image-10.jpg": "97c4add4e23416bbb6ce60c798d4c600292af775edda0b9e74f6529bd839e136",
 	"image-13.jpg": "a3ba51c584fdd506f86ba1a5dbfdba00f66854610650ffcffe2275b0e3cbf648",
+	"image-14.jpg": "c218f578264d2e00e0755878ca04cdf569543abecd67a0e2d30d8c0d3f565d44",
 	"image-15.jpg": "541c6772112aff86091f6b42f0a39ac05407d19961abd1dedf72953942c31e9d",
 	"image-17.jpg": "5fca87ef2296e9b46664489cd7505951d71d2c583795e2505cbe0ef1051e6b20",
 	"image-18.jpg": "9f5ac41e0360da0bbc9f58518098216284f145f94f7a5a15b454d02256f586ee",
@@ -102,6 +105,8 @@ EXCERPT_FILES = {
 	"cabinet-wiring": ("cabinet-wiring.md", "Instruction Manual PDF27 printed21, System 9 Cabinet Wiring Diagram", "cabinet-wiring.webp"),
 	"ramp-gates": ("ramp-gates.md", "Parts catalog page 258 (printed 4-4) and manual PDF25: the COMET ramp entrance and exit gates, set against every source that names switches 28 and 50", None),
 	"owner-reports": ("owner-reports.md", "Extracts on the backbox relay, the lane-change switch and lamp 59", None),
+	"owner-photographs": ("owner-photographs.md", "The retained pictures that show the ONE MILLION sign's sockets, the backbox relay, the illumination sockets, the flash lamps and the two switches below the board", None),
+	"spatial-method": ("spatial-method.md", "Photo register, its pages and controls, the sign projection and what each position marks", None),
 	"pinmame-contract": ("pinmame-contract.md", "driver.c 2719-2720; s11games.c 38-41, 119-138; s11.c 56-60, 372, 907-912; s11.h; core.h", None),
 	"script-contract": ("script-contract.md", "Comet (Williams 1985) w VR Room v2.3.vbs controller bindings", None),
 	"table-script": ("table-script.md", "Embedded script.vbs of the retained table: solenoid, switch, lamp and flasher bindings", None),
@@ -118,7 +123,9 @@ EXCERPT_DIGESTS = {
 	"cpu-flipper-relay": "aa4c4db1760ac2277ed918ad802fd7b9fd6595aa879f8875df263982bc1fd577",
 	"cabinet-wiring": "3e8f16ce8c6f3456797de07c9fd65ea23577a685450fcd195901480b772ff7b4",
 	"ramp-gates": "f71440ce6cd297457163723403ed4c841f819b71ed10c67817ccbe5eac5b9d5f",
-	"owner-reports": "c136784ecec93941aa7fef27b8c9f342d4f781c96fc36a90bb7bb49dc1310811",
+	"owner-reports": "255ee9cb0386711ec5f69cd9fbd3fb80425229107182a4805d093cece23d6639",
+	"owner-photographs": "98d5acc49c5d5a700058db3d4a9efed08bd4cf7fb15fb99643598eea64727c43",
+	"spatial-method": "70feaa5643d86f82ea01a17183dbde72976a0a25d6b3f35ebda526dadb7e3645",
 	"pinmame-contract": "8626022ba28855a2c2adff105295b4b6a4b4b85f113b27814bf26af966caee38",
 	"script-contract": "818cf2cfadfa6db067f47c5b4ae6e1f41a297e8a433a95add39b4f3825174b62",
 	"table-script": "6aebc437c53a2247060f5bad50e91dd9537e467da8f2bdf039ffed307b7505c0",
@@ -181,8 +188,9 @@ def mesh_centre(primitive: dict, mesh: Path) -> tuple[float, float]:
 	return round((min(xs) + max(xs)) / 2, 3), round((min(ys) + max(ys)) / 2, 3)
 
 
-# The table object each address is placed on, as gameitems/<type>.<name>. The lamp rows are the script's own
-# "NFadeLm n, lnz" bindings, which verify_evidence reads back.
+# The table object of each address, as gameitems/<type>.<name>. Switches and coils are placed on theirs; for the lamps and
+# illumination bulbs the photo register measures the position and checks it against the object. The lamp rows are the
+# script's own "NFadeLm n, lnz" bindings, which verify_evidence reads back.
 JET_BUMPERS = ["Bumper.Bumper1", "Bumper.Bumper3", "Bumper.Bumper2"]
 ILLUMINATION_LIGHTS = [f"Light.Light_{n}" for n in (2, 6, 7, 8, 9, 14, 16)]
 BUMPER_BULBS = ["Light.bumperL1a", "Light.bumperL3a", "Light.bumperL2a"]
@@ -197,19 +205,8 @@ ANCHORS = {
 		1: ["Kicker.Drain"], 2: ["HitTarget.sw29"], 3: ["Kicker.sw24"], 6: ["Kicker.sw25"], 11: [*BUMPER_BULBS, *ILLUMINATION_LIGHTS],
 		17: ["Wall.LeftSlingShot"], 18: ["Wall.RightSlingShot"], 19: [JET_BUMPERS[0]], 20: [JET_BUMPERS[1]], 21: [JET_BUMPERS[2]],
 	},
-	"lamp": {**{n: [f"Light.l{n}z"] for n in (*range(9, 57), *range(60, 65))}, 57: ["Primitive.millionbackglass_prim"]},
+	"lamp": {**{n: [f"Light.l{n}z"] for n in (*range(9, 57), *range(60, 65))}},
 }
-# The drilled hole under each modelled illumination bulb and the lamp inserts that fit the photograph to the table,
-# in pixels of the bare-playfield photograph image-20.
-PHOTO_HOLES = {"Light_2": (265, 227), "Light_6": (183, 169), "Light_7": (289, 264), "Light_8": (735, 383), "Light_9": (776, 317), "Light_14": (304, 410), "Light_16": (150, 392)}
-PHOTO_INSERTS = {
-	31: (787, 412), 32: (281, 450), 34: (413, 213), 35: (408, 172), 36: (401, 133), 37: (392, 94), 38: (381, 55), 39: (367, 15),
-	40: (721, 75), 42: (631, 208), 43: (636, 167), 44: (642, 127), 45: (651, 86), 46: (661, 47), 47: (671, 9), 48: (286, 24),
-	53: (447, 20), 54: (518, 18), 55: (589, 18), 60: (527, 493), 61: (525, 430), 62: (525, 378), 63: (524, 327), 64: (523, 276),
-}
-PHOTO_LIMIT = 0.01
-
-
 def geometry_object(extraction: Path, name: str) -> dict:
 	"""The seed record of one extracted table object: its stored centre, or a primitive's world-space mesh centre."""
 	from pinmame_game_defs.spatial import _item_point
@@ -225,61 +222,60 @@ def geometry_object(extraction: Path, name: str) -> dict:
 	return {**record, "method": method, "x": x, "y": y}
 
 
-def illumination_offsets(geometry: dict) -> dict[str, float]:
-	"""How far each modelled illumination bulb lies from its drilled hole, normalized, after fitting the photograph on the lamp inserts."""
-	size = (geometry["playfield"]["width"], geometry["playfield"]["height"])
-	centre = lambda name: (geometry["objects"][name]["x"] / size[0], geometry["objects"][name]["y"] / size[1])
-	transform = drawing_callouts.fit([(pixel, centre(f"l{lamp}z")) for lamp, pixel in PHOTO_INSERTS.items()])
-	offsets = {name: round(drawing_callouts.distance(drawing_callouts.apply(transform, pixel), centre(name)), 4) for name, pixel in PHOTO_HOLES.items()}
-	if set(offsets) != {light.split(".")[1] for light in ILLUMINATION_LIGHTS} or max(offsets.values()) > PHOTO_LIMIT:
-		raise RuntimeError(f"Comet illumination bulbs do not sit on the drilled holes: {offsets}")
-	return offsets
+def load_seed(root: Path, path: Path) -> dict:
+	if not (root / path).is_file():
+		raise RuntimeError(f"Comet seed is missing: {path}")
+	return load_json(root / path)
 
 
-def load_geometry(root: Path) -> dict | None:
-	path = root / GEOMETRY
-	return load_json(path) if path.is_file() else None
+def load_geometry(root: Path) -> dict:
+	return load_seed(root, GEOMETRY)
 
 
-def load_callouts(root: Path) -> dict | None:
-	path = root / CALLOUTS
-	return load_json(path) if path.is_file() else None
+def load_callouts(root: Path) -> dict:
+	return load_seed(root, CALLOUTS)
+
+
+def load_photographs(root: Path) -> dict:
+	"""The photo register and the sign with their evaluated figures."""
+	register, sign = load_seed(root, spatial.REGISTER), load_seed(root, spatial.SIGN)
+	result = spatial.evaluate(register, load_geometry(root))
+	return {"register": register, "result": result, "sign": sign, "sign_check": spatial.sign_check(sign, result)}
+
+
+def device_id(kind: str, address: int) -> str:
+	if kind == "switch":
+		return f"switch.{slug(data.SWITCHES[address][0])}"
+	return f"lamp.{data.LAMP_IDS.get(address) or slug(data.LAMPS[address][0])}" if kind == "lamp" else SOLENOID_IDS[address]
 
 
 def placement_id(kind: str, address: int, index: int) -> str:
-	if kind == "switch":
-		return f"switch.{slug(data.SWITCHES[address][0])}.sensor.{index}"
-	if kind == "lamp":
-		return f"lamp.{slug(data.LAMPS[address][0])}.emitter.{index}"
-	return f"{SOLENOID_IDS[address]}.{'emitter' if SOLENOID_KINDS.get(address) in ('flasher', 'gi') else 'effect'}.{index}"
+	role = "sensor" if kind == "switch" else "emitter" if kind == "lamp" or SOLENOID_KINDS.get(address) in ("flasher", "gi") else "effect"
+	return f"{device_id(kind, address)}.{role}.{index}"
 
 
-def place(item: dict, kind: str, address: int, geometry: dict | None, callouts: dict | None) -> None:
-	"""Attach table placements, or the drawing measurements that stand in where the table has no usable object."""
-	points = []
-	if geometry is not None:
+def place(item: dict, kind: str, address: int, geometry: dict, photographs: dict) -> None:
+	"""Attach the positions that the photographs measure, or those of the table objects the drawing check then decides."""
+	measured = spatial.device_positions(photographs["result"], device_id(kind, address))
+	if (kind, address) == ("lamp", 59):
+		points = [(placement_id(kind, address, index), x, y, provenance(TABLE, EXTRACTION, SIGN_SOURCE, REGISTER_SOURCE, THREADS))
+		          for index, (x, y) in enumerate(spatial.sign_sockets(photographs["sign"]), 1)]
+	elif measured:
+		sockets = (GALLERY,) if kind == "solenoid" else ()
+		points = [(identifier, x, y, provenance(*spatial.sources_of(photographs["register"], identifier, (TABLE, EXTRACTION), IPDB), *sockets,
+		                                        status="observed" if identifier in DRAWING_DECIDES else "validated")) for identifier, x, y in measured]
+	else:
 		bounds = geometry["bounds"]
 		width, height = bounds["right"] - bounds["left"], bounds["bottom"] - bounds["top"]
-		for index, name in enumerate(geometry["anchors"][kind].get(str(address), []), 1):
+		points = []
+		for index, name in enumerate(geometry["anchors"][kind][str(address)], 1):
 			obj = geometry["objects"][name]
-			points.append({"id": placement_id(kind, address, index), "role": "", "space": "playfield",
-			               "x": _round_point((obj["x"] - bounds["left"]) / width), "y": _round_point((obj["y"] - bounds["top"]) / height),
-			               "provenance": provenance(TABLE, EXTRACTION, *((IPDB,) if name in PHOTO_HOLES else (MANUAL,)), status="observed")})
-	if callouts is not None:
-		for index in range(1, 3):
-			identifier = placement_id(kind, address, index)
-			if identifier in callouts["measurements"]:
-				if any(p["id"] == identifier for p in points):
-					raise RuntimeError(f"{identifier} is both placed from the table and measured")
-				x, y = drawing_callouts.measured(callouts, identifier)
-				points.append({"id": identifier, "role": "", "space": "playfield", "x": x, "y": y,
-				               "provenance": provenance(MANUAL, CALLOUT_SOURCE, status="observed")})
-	if points:
-		for point in points:
-			point["role"] = point["id"].split(".")[-2]
-		item["spatial"] = {"status": "observed", "placements": points}
-		if (kind, address) in PROJECTIONS:
-			item["physical"]["notes"] = item["physical"]["notes"].rstrip() + " " + PROJECTIONS[(kind, address)]
+			points.append((placement_id(kind, address, index), _round_point((obj["x"] - bounds["left"]) / width), _round_point((obj["y"] - bounds["top"]) / height),
+			               provenance(TABLE, EXTRACTION, MANUAL, status="observed")))
+	placements = [{"id": identifier, "role": identifier.split(".")[-2], "space": "playfield", "x": x, "y": y, "provenance": refs} for identifier, x, y, refs in points]
+	item["spatial"] = {"status": "observed" if any(p["provenance"]["status"] == "observed" for p in placements) else "validated", "placements": placements}
+	if (kind, address) in PROJECTIONS:
+		item["physical"]["notes"] = item["physical"]["notes"].rstrip() + " " + PROJECTIONS[(kind, address)]
 
 
 # ---------------------------------------------------------------- inputs
@@ -334,22 +330,22 @@ SWITCH_NOTES = {
 	46: "Shooter-lane switch, closed while a served ball waits at the plunger.",
 	47: "Left kicker (slingshot) switch, trigger of special solenoid 17 through PinMAME's sxx.ssSw. The playfield wiring sheet draws two parallel contacts on the kicker's trigger line, one at each end of the rubber.",
 	48: "Right kicker (slingshot) switch, trigger of special solenoid 18 through PinMAME's sxx.ssSw. The playfield wiring sheet draws two parallel contacts on the kicker's trigger line, one at each end of the rubber.",
-	49: "Playfield tilt under the front left of the playfield. One closure tilts the ball in the gameplay run (game-on 23 drops at the first closure). The retained scripts do not model it.",
+	49: "Playfield tilt, a leaf switch with a long weighted blade under the front left of the playfield; the machine carries the label TILT SWITCH beside it. One closure tilts the ball in the gameplay run (game-on 23 drops at the first closure). The retained scripts do not model it.",
 	50: "Wire gate A-10734 at the mouth of the COMET ramp. The ROM scores 10 points here and starts the ramp effect on 13. " + RAMP_GATE_NAMES,
 }
 UNSCRIPTED_SWITCHES = frozenset({30, 49})
 SLINGSHOT = "Placed on the mean of the {} wall's drag points, a projection onto the slingshot rather than its leaf contacts."
 STANDUP = "Placed on the mean of the sw{} wall's drag points, a projection onto the rubber the standup switch sits behind."
-INSERT = (
-	"Placed on the table's l{0}z light under the insert, which the retained script binds to this lamp. The table models no bulb there, so this is the insert's position, not a measured socket, and it stays observed although the lamp-location drawing numbers the same insert."
-)
+INSERT = "Position: the insert's opening in the board, which photographs of bare boards confirm; the bulb stands in a socket below it, on some inserts beside the opening."
+# Placements that stay observed until their callout on the factory drawing agrees: the register measures this one outside its controls.
+DRAWING_DECIDES = frozenset({"switch.playfield-tilt.sensor.1"})
 
 # Placements that are not a measured switch contact, coil or socket: what they sit on.
 PROJECTIONS = {
 	("switch", 28): "Placed on the world-space centre of the rampexitgate_prim mesh, the modelled exit gate.",
 	("switch", 50): "Placed on the world-space centre of the rampgate_prim mesh, the modelled entrance gate.",
-	("switch", 30): "Measured on the switch-location drawing at the dashed part callout 30 points to, beside the right flipper; the retained tables model no such switch.",
-	("switch", 49): "Measured on the switch-location drawing at the dashed part callout 49 points to; the retained tables model no such switch.",
+	("switch", 30): "Position: the stack of switch blades beside the right flipper's coil, measured on photographs of the undersides of two machines. The switch-location drawing ends callout 30's leader at a dashed circle 0.12 further right; the photographs show no switch there, and they are followed.",
+	("switch", 49): "Position: the clamp of the weighted blade, measured on a photograph of one machine's underside. It lies about 0.07 outside the parts that fit that photograph. A second machine shows it 0.024 away and the switch-location drawing 0.05 away, which is the accuracy of this position.",
 	("switch", 45): "Placed on the Drain kicker, the table's outhole ball-collection object, not on the contact itself.",
 	("switch", 40): "Placed on the Bumper1 jet-bumper centre, not on its skirt contact.",
 	("switch", 41): "Placed on the Bumper3 jet-bumper centre, not on its skirt contact.",
@@ -357,12 +353,12 @@ PROJECTIONS = {
 	("switch", 47): SLINGSHOT.format("LeftSlingShot"),
 	("switch", 48): SLINGSHOT.format("RightSlingShot"),
 	**{("switch", n): STANDUP.format(n) for n in range(33, 40)},
-	("solenoid", 11): "Placements 1-3 are the jet-bumper bulbs, on the bulbs the table models in them (bumperL1a, bumperL3a, bumperL2a); the manual fits one #44 bulb in each bumper body. Placements 4-10 are the other seven lights of the table's GI collection that model a bulb (Light_2, 6, 7, 8, 9, 14, 16). On a photograph of the bare playfield, fitted on the lamp inserts, each lies within 0.01 of a drilled hole; no source shows the socket in that hole, so they stay observed. The collection's other lights model no bulb and are not used.",
+	("solenoid", 11): "Placements 1-3 are the bulbs in the three jet bumpers, on the bumpers' openings in the board. Placements 4-29 are 26 holes of the board with a lamp socket: the position is the drilled hole, measured on the playfield picture and confirmed on bare boards, and photographs of wired machines show a socket without a diode in each. Every lamp of the matrix has its own insert, so these sockets belong to the general illumination.",
 	("solenoid", 1): "Effect placed on the Drain kicker (outhole), not a measured coil centre.",
 	("solenoid", 2): "Effect placed on the sw29 drop target, not a measured coil centre.",
 	("solenoid", 3): "Effect placed on the sw24 kicker (Funhouse hole), not a measured coil centre.",
-	("solenoid", 4): "Both bulbs are measured on the solenoid-location drawing, at the two dashed circles callout 4 points to. The table lights its corkscrew flash with two render lights, one of them 0.10 from the drawn rear bulb.",
-	("solenoid", 5): "Both bulbs are measured on the solenoid-location drawing, at the two dashed circles callout 5 points to; the table's two render lights lie within 0.03 of them.",
+	("solenoid", 4): "Positions: the two holes in the board in which photographs show the flash-lamp sockets, the first in the middle of the Corkscrew, the second in the rear left corner. The table lights its corkscrew flash with two render lights, one of them 0.10 from the rear hole.",
+	("solenoid", 5): "Positions: the two holes in the board in which photographs show the flash-lamp sockets.",
 	("solenoid", 6): "Effect placed on the sw25 kicker (lower-ring hole), not a measured coil centre.",
 	("solenoid", 17): "Effect placed on the mean of the LeftSlingShot wall's drag points.",
 	("solenoid", 18): "Effect placed on the mean of the RightSlingShot wall's drag points.",
@@ -370,11 +366,11 @@ PROJECTIONS = {
 	("solenoid", 20): "Effect placed on the Bumper3 jet-bumper centre.",
 	("solenoid", 21): "Effect placed on the Bumper2 jet-bumper centre.",
 	**{("lamp", n): INSERT.format(n) for n in (*range(9, 57), *range(60, 65))},
-	("lamp", 57): "Placed on the world-space centre of the millionbackglass_prim mesh, the modelled face of the sign; the lamp-location drawing does not number 57, and the bulbs inside the sign are not measured.",
+	("lamp", 59): "Position: a projection. The sign stands above the playfield and has no hole of its own, so the two sockets, which photographs show side by side, are placed a quarter of the width in from each end of the sign that the table models. Three photographs of two machines see the middle of the sign's words within 0.03 of the middle of that model.",
 }
 
 
-def build_inputs(geometry: dict | None, callouts: dict | None) -> tuple[list[dict], dict[int, str]]:
+def build_inputs(geometry: dict, photographs: dict) -> tuple[list[dict], dict[int, str]]:
 	result = []
 	for address, identifier, label, location, note in (
 		(-7, "switch.advance", "Advance", "coin door", "The coin-door ADVANCE button 7SW75 on the cabinet sheet, wired to CPU 1J14-3 (GRN). PinMAME constant S11_SWADVANCE, a direct input outside the 8x8 matrix. The diagnostic runs step every test with it."),
@@ -424,8 +420,8 @@ def build_inputs(geometry: dict | None, callouts: dict | None) -> tuple[list[dic
 		if address in data.CABINET_SWITCHES:
 			item["spatial"] = na("cabinet_or_service", MANUAL)
 		else:
-			place(item, "switch", address, geometry, callouts)
-		if address == 1:
+			place(item, "switch", address, geometry, photographs)
+		if address in (1, 2):
 			item["roles"] = ["cabinet.tilt"]
 		elif address == 3:
 			item["roles"] = ["cabinet.start"]
@@ -433,6 +429,8 @@ def build_inputs(geometry: dict | None, callouts: dict | None) -> tuple[list[dic
 			item["roles"] = [f"cabinet.coin-{ {6: 1, 5: 2, 4: 3}[address] }"]
 		elif address == 7:
 			item["roles"] = ["cabinet.slam-tilt"]
+		elif address == 8:
+			item["roles"] = ["service.high-score-reset"]
 		elif address == 45:
 			item["initial_active"] = True
 		result.append(item)
@@ -478,8 +476,6 @@ SOLENOID_LABELS = {1: "Outhole Kicker", 2: "Dummy Drop Target Reset", 3: "Funhou
                    6: "Cycle Jump Eject", 7: "Player 3 Flashers (Backbox)", 8: "Player 1 Flashers (Backbox)", 9: "Player 4 Flashers (Backbox)", 10: "Player 2 Flashers (Backbox)",
                    11: "General Illumination Relay K1", 12: "Token Dispenser (German Games)", 13: "Backbox Insert Illumination Relay", 15: "Knocker", 16: "Coin Lockout Coil",
                    17: "Left Kicker (Slingshot)", 18: "Right Kicker (Slingshot)", 19: "Upper Jet Bumper", 20: "Left Jet Bumper", 21: "Lower Jet Bumper"}
-# Emitters a source names that no table object or drawing places.
-PLACEMENT_GAPS = {11: "Only the three jet-bumper bulbs and seven bulbs the table models in the front half are placed. The manual neither counts nor locates the playfield bulbs, the table models no bulb for the rest, and the three coin-door bulbs and the insert board's are off the playfield."}
 SOLENOID_KINDS = {4: "flasher", 5: "flasher", 7: "flasher", 8: "flasher", 9: "flasher", 10: "flasher", 11: "gi", 13: "relay"}
 FLASHER_PAIR = "Two #63 flash lamps in series from solenoid B+ through a 5 ohm 10 W resistor, with a 330 ohm 7 W warming resistor to ground (playfield wiring sheet)."
 BACKBOX_FLASHER = FLASHER_PAIR + " They are in the backbox: the solenoid-location drawing does not number them on the playfield, and the known-working script flashes the backglass from this address."
@@ -498,8 +494,8 @@ SOLENOID_NOTES = {
 	11: (
 		"The illumination strings behind relay K1 on the D-8345 power supply (3J7 SPECIAL RELAY, pin 1 SOL 11). Its contact is closed at rest and carries the whole 6.3 V AC illumination feed: playfield, coin door and insert board. "
 		"Public 1 energizes the relay and turns that illumination off: PinMAME types 11 as a reversed 6.3 V AC output and the known-working script's PFGI turns the lights off while it is on. The ROM blinks it with game effects and holds it on while tilted (gameplay run). "
-		"Known bulbs: one #44 (24-6549 in socket 24-6416) in each of the three jet bumpers, which no lamp-matrix cell names, and three on the coin door. The manual neither counts nor locates the other playfield and insert-board bulbs, so no quantity is given. Part 5580-09555-00 is relay K1, not a lamp. "
-		"The script uses 11 for the playfield illumination only and 13 for its backglass, while the power wiring sheet also feeds the insert board through K1. How the two relays share the backbox lighting on a production machine is not settled; a trace of the insert-board feed through both contacts would show it."
+		"On the playfield it feeds 29 bulbs: 26 sockets in the board and one #44 (24-6549 in socket 24-6416) in each of the three jet bumpers, none of them in the lamp matrix. Three more bulbs are on the coin door, and the insert board has its own, which no source counts; those have no playfield position. Part 5580-09555-00 is relay K1, not a lamp. "
+		"K1 stands upstream of the relay on 13, which switches only the insert board's branch: the backbox is dark while either of them is on. The script uses 11 for the playfield illumination only and 13 for its backglass."
 	),
 	12: (
 		"Not fitted on domestic games: the solenoid table prints Not Used with the note 'On German games, the solenoid-12 wiring is used for the token-dispenser solenoid', and the wiring sheet's list prints Token Dispenser (Int'l Only). "
@@ -507,23 +503,18 @@ SOLENOID_NOTES = {
 	),
 	13: (
 		"The solenoid table prints Insert Illumination; the wiring sheet's list and the solenoid list print Not Used. The table is followed because three other sources describe the load: PinMAME types 13 as the reversed 6.3 V AC backbox illumination output, the known-working script switches its backglass lighting off while 13 is on, and owners describe a separate relay on the backbox door that switches the backbox lighting. "
-		"Public 1 turns the backbox insert illumination off. The ROM turns it on at game start and off when the served ball closes the plunger switch 46, and turns it on again with the kickers, the COMET ramp entrance and the drain lanes (gameplay and ramp-order runs). No retained page names the relay's part or draws its contact, so whether it interrupts the insert-board feed that K1 (11) also carries is open."
+		"Photographs of three machines show the place: a cube relay on the edge of the insert board beside a two-resistor strip, its coil on the strip and its contacts in the brown and green pair that feeds the insert-board bulbs, which is the branch that the power wiring sheet takes from K1 (11). "
+		"Public 1 turns the backbox insert illumination off. The ROM turns it on at game start and off when the served ball closes the plunger switch 46, and turns it on again with the kickers, the COMET ramp entrance and the drain lanes (gameplay and ramp-order runs). No retained source gives the relay's part number."
 	),
 	15: "Cabinet knocker. The ROM fires it with a free-credit award (special-award run). The generic System 9 cabinet sheet draws a bell on SOL.15; the game's own solenoid table and list both name a knocker with this part.",
 	16: "Coin lockout coil 7L16 behind the coin door, energized in attract mode and throughout the observed games, which never exceeded the maximum credits. The manual says it de-energizes once the credits exceed that maximum and stays off until they fall below it. Both ROMs drop it on entry to the diagnostic display test and pulse it in Test 02.",
 }
 SCRIPT_SOLENOIDS = frozenset({1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15})
+CABINET_ROLES = {12: "cabinet.token-dispenser", 13: "cabinet.backbox-illumination-relay", 15: "cabinet.knocker", 16: "cabinet.coin-lockout"}
 SPECIAL_SWITCH = {17: 47, 18: 48, 19: 40, 20: 41, 21: 42}
-MILLION_CONFLICT = {
-	"id": "conflict.lamp-59-fitment", "path": "/outputs/lamp.one-million-fitment-unresolved/availability",
-	"description": "Whether a bulb is fitted at lamp 59. The lamp matrix prints One Million at both 57 and 59, while the lamp list prints ONE MILLION (Cycle Jump) for 57 and NOT USED for 59, and the lamp-location drawing numbers neither. The insert-board sheet (PDF page 41) draws a lamp 59 between 9P1-7 (column 8) and 9P1-10 (row 3), but it is a generic System 9 sheet that draws the playfield lamps 56 and 60-64 on the same connector, so it does not show what this game fits. "
-	"The ROM switches 57 and 59 together throughout the million run, so they could be two bulbs of the same Cycle Jump sign, or 59 could be an address the harness never uses. An owner asked the same question in a forum thread and got no answer. "
-	"Resolution path: an owner can count the bulbs in the ONE MILLION sign and trace each one: lamp 59 is the socket wired to lamp column 8 and row 3 (1J7-9, 1J6-3), and 57 the one on row 1. The trace has to follow both conductors from the socket. If the sign has no socket at 59, follow the column 8 and row 3 wires through the playfield harness and the insert board at 9P1-7 and 9P1-10. Lighting a second bulb in the all-lamps test shows only that it exists, not which address drives it.",
-	"source_refs": [MANUAL, RUNTIME_SOURCE, OWNERS],
-}
 
 
-def build_outputs(geometry: dict | None, callouts: dict | None) -> list[dict]:
+def build_outputs(geometry: dict, photographs: dict) -> list[dict]:
 	result = []
 	for address in range(1, 65):
 		binding = {"group": "pinmame.output.solenoid", "device": address}
@@ -535,9 +526,9 @@ def build_outputs(geometry: dict | None, callouts: dict | None) -> list[dict]:
 				if address == 14:
 					note += " The cabinet sheet ends SOL.14 at NC. Only the solenoid test pulses it; the sweep is not fitment."
 				else:
-					note += " Special #6 has a driver on the board and no load. PinMAME's sxx.ssSw slot for 22 is 0, so no switch fires it, but pia1ca2_w routes PIA 1 output CA2 through setSSSol to 22 while the enable 23 is set. None of the retained runs moves it; whether this ROM ever writes it is not settled, so its availability is unknown."
+					note += " Special #6 has a driver on the board and no load. PinMAME's sxx.ssSw slot for 22 is 0, so no switch fires it, but pia1ca2_w routes PIA 1 output CA2 through setSSSol to 22 while the enable 23 is set. None of the retained runs moves it, and a pulse there would reach no load."
 				result.append({"id": f"coil.not-used-{address}", "label": f"Not Used ({transistor})", "kind": "coil", "binding": binding,
-				               "aliases": aliases("pinmame.solenoid", address), "availability": "unknown" if address == 22 else "unused",
+				               "aliases": aliases("pinmame.solenoid", address), "availability": "unused",
 				               "physical": {"location": "no fitted load", "notes": note}, "wiring": wiring,
 				               "provenance": provenance(MANUAL, CORE, RUNTIME_SOURCE), "spatial": na("unused", MANUAL, RUNTIME_SOURCE)})
 				continue
@@ -557,11 +548,12 @@ def build_outputs(geometry: dict | None, callouts: dict | None) -> list[dict]:
 			item = {"id": SOLENOID_IDS[address], "label": SOLENOID_LABELS[address], "kind": SOLENOID_KINDS.get(address, "coil"), "binding": binding,
 			        "aliases": aliases("pinmame.solenoid", address), "availability": "optional" if address in data.OPTIONAL_SOLENOIDS else "used",
 			        "physical": physical, "wiring": wiring,
-			        "provenance": provenance(MANUAL, CORE, RUNTIME_SOURCE, *((RUNTIME_L4_SOURCE,) if address <= 16 else ()), *((SCRIPT,) if address in SCRIPT_SOLENOIDS else ()), *((OWNERS,) if address == 13 else ()))}
+			        "provenance": provenance(MANUAL, CORE, RUNTIME_SOURCE, *((RUNTIME_L4_SOURCE,) if address <= 16 else ()), *((SCRIPT,) if address in SCRIPT_SOLENOIDS else ()), *((OWNERS, THREADS, GALLERY) if address == 13 else ()), *((THREADS, GALLERY) if address in (4, 5, 11) else ()))}
 			if physical["location"] == "playfield" or address == 11:
-				place(item, "solenoid", address, geometry, callouts)
+				place(item, "solenoid", address, geometry, photographs)
 			else:
 				item["spatial"] = na("cabinet_or_service", MANUAL)
+				item["roles"] = [CABINET_ROLES.get(address, "cabinet.backbox-flasher")]
 			result.append(item)
 			continue
 		if address == 23:
@@ -592,7 +584,7 @@ def build_outputs(geometry: dict | None, callouts: dict | None) -> list[dict]:
 			note = "Custom-solenoid space; the driver declares custSol 0, so PinMAME publishes no output here." if address >= 51 else "Unassigned gap below the custom-solenoid base."
 		result.append({"id": f"virtual.solenoid-{address}", "label": f"Unused Solenoid {address}", "kind": "virtual", "binding": binding,
 		               "aliases": aliases("pinmame.solenoid", address), "availability": "unused", "physical": {"notes": note},
-		               "provenance": provenance(CORE, PROFILE, RUNTIME_SOURCE), "spatial": na("unused", CORE)})
+		               "provenance": provenance(CORE, PROFILE, RUNTIME_SOURCE), "spatial": na("virtual", CORE)})
 
 	for address in range(1, 65):
 		label, literal, function, location = data.LAMPS[address]
@@ -603,19 +595,24 @@ def build_outputs(geometry: dict | None, callouts: dict | None) -> list[dict]:
 		if location == "backbox":
 			note += " A backbox lamp: the playfield lamp-location drawing does not number it."
 		if address == 57:
-			note += " The illuminated ONE MILLION WHEN LIT sign that stands behind the Cycle Jump's upper ring, as photographs of the machine show. The ROM lights it when 1-9-8-6 is completed on the last ball (million run)."
+			note += " No bulb is fitted here. Photographs of the ONE MILLION sign from several machines show two sockets, both on column 8 (YEL-GRY) and row 3 (RED-ORG), which is lamp 59; none is on this lamp's row 1 (RED-BRN). The lamp list has 57 and 59 exchanged. The ROM switches both together (million run), so its activity here is explained and reaches no bulb. The identifier predates the finding."
 		if address == 59:
-			note += " The matrix names a second One Million lamp where the list says NOT USED, and the ROM switches 59 together with 57 (million run). Whether a bulb is fitted here is unresolved; a recreation that lights the sign from 57 loses nothing either way."
-		item = {"id": "lamp." + slug(label), "label": label, "kind": "lamp", "binding": {"group": "pinmame.output.lamp", "device": address},
-		        "aliases": aliases("pinmame.lamp", address), "availability": "unknown" if address == 59 else "used",
-		        "physical": {"location": "unresolved" if address == 59 else location, "notes": note},
+			note += " The illuminated ONE MILLION WHEN LIT sign that stands behind the Cycle Jump's upper ring. The matrix prints One Million here and at 57, the lamp list calls 59 NOT USED, and photographs settle it: the sign's two sockets are wired in parallel to column 8 (YEL-GRY) and row 3 (RED-ORG), this lamp. The ROM lights it when 1-9-8-6 is completed on the last ball (million run). The identifier predates the finding."
+		item = {"id": device_id("lamp", address), "label": label, "kind": "lamp", "binding": {"group": "pinmame.output.lamp", "device": address},
+		        "aliases": aliases("pinmame.lamp", address), "availability": "unused" if address == 57 else "used",
+		        "physical": {"location": location, "notes": note},
 		        "wiring": {"board": CPU_BOARD + " lamp matrix", "drive_connection": drive, "drive_wire": drive_wire,
 		                   "return_connection": ret, "return_wire": return_wire},
-		        "provenance": provenance(MANUAL, CORE, RUNTIME_SOURCE, *((OWNERS,) if address == 59 else ()), status="conflicted" if address == 59 else "validated")}
-		if location == "backbox":
+		        "provenance": provenance(MANUAL, CORE, RUNTIME_SOURCE, *((OWNERS, THREADS) if address in (57, 59) else ()))}
+		if address == 59:
+			item["physical"]["quantity"] = 2
+		if address == 57:
+			item["spatial"] = na("unused", THREADS, RUNTIME_SOURCE)
+		elif location == "backbox":
 			item["spatial"] = na("cabinet_or_service", MANUAL)
-		elif address != 59:
-			place(item, "lamp", address, geometry, callouts)
+			item["roles"] = ["cabinet.backglass"]
+		else:
+			place(item, "lamp", address, geometry, photographs)
 		result.append(item)
 	return result
 
@@ -681,7 +678,7 @@ def excerpt_records(root: Path) -> list[dict]:
 	return records
 
 
-def build_sources(root: Path, geometry: dict | None) -> list[dict]:
+def build_sources(root: Path, geometry: dict, photographs: dict) -> list[dict]:
 	excerpts = {e["id"]: e for e in excerpt_records(root)}
 	manual_ids = ["switch-matrix", "lamp-matrix", "solenoid-table", "location-parts-lists", "playfield-wiring", "operation-and-diagnostics", "backbox-wiring", "cpu-flipper-relay", "cabinet-wiring"]
 	runtime = load_json(root / RUNTIME)
@@ -714,7 +711,7 @@ def build_sources(root: Path, geometry: dict | None) -> list[dict]:
 		 "license": "NOASSERTION", "attribution": "Pinside forum members", "excerpts": [excerpts["ramp-gates"], excerpts["owner-reports"]]},
 		{"id": IPDB, "kind": "human_review", "uri": "https://www.ipdb.org/machine.cgi?id=548", "sha256": IPDB_PAGE_SHA256, "acquired_at": "2026-12-23T14:16:00Z",
 		 "locator": f"IPDB machine 548 through the Internet Archive capture 20260130214212, retained as {retained}ipdb/machine-548.html: Comet, Williams, June 1985, model number 540, Williams System 9, 8,100 units; notable features flippers (2), pop bumpers (3), slingshots (2), standup targets (9), kick-out holes (2), drop target (1) that protects a stationary target, left crossover return lane, Corkscrew ramp upper left, Cycle Jump ramp upper right. "
-		 "Its photographs, retained under external:pinmame-review-artifacts/comet-1985/ipdb-photos/ with pinned hashes, show the ONE MILLION WHEN LIT sign behind the upper ring (image-10, -17, -18), the bare playfield with the Corkscrew lane and the Cycle Jump lane (image-15), the Corkscrew spiral and its gate (image-9, -19, -A4), the front half of the bare playfield with its drilled holes (image-20), the lit playfield (image-13), the playfield underside (image-A17) and the insert board (image-B19).",
+		 "Its photographs, retained under external:pinmame-review-artifacts/comet-1985/ipdb-photos/ with pinned hashes, show the ONE MILLION WHEN LIT sign behind the upper ring (image-10, -17, -18), a bare playfield, whole (image-14) and its rear half (image-15), the Corkscrew spiral and its gate (image-9, -19, -A4), the front half of the bare playfield with its drilled holes (image-20), the lit playfield (image-13), the playfield underside (image-A17) and the insert board (image-B19).",
 		 "license": "NOASSERTION", "attribution": "The Internet Pinball Database"},
 		{"id": SCRIPT, "kind": "vpx_script", "known_working": True, "uri": f"https://github.com/sverrewl/vpxtable_scripts/blob/{SCRIPT_CORPUS_REVISION}/Comet%20%28Williams%201985%29%20w%20VR%20Room%20v2.3.vbs",
 		 "revision": SCRIPT_CORPUS_REVISION, "sha256": SCRIPT_SHA256,
@@ -730,19 +727,33 @@ def build_sources(root: Path, geometry: dict | None) -> list[dict]:
 		 "locator": f"Compact evidence recomputed by tools/summarize_comet_runtime.py from the comet_l4 solenoid-test run (ROM archive {data.ROM_SHA256['comet_l4']}), retained beside the L-5 runs.",
 		 "license": "NOASSERTION", "attribution": "pinmame-game-defs curation; ROM bytes and NVRAM excluded"},
 	]
-	if geometry is not None:
-		sources += [{**source, "excerpts": [excerpts["table-script"]]} if source["id"] == TABLE else source for source in geometry["sources"]]
-	if (root / CALLOUTS).is_file():
-		sources.append({"id": CALLOUT_SOURCE, "kind": "human_review", "uri": "internal:" + CALLOUTS.as_posix(), "sha256": sha256(root / CALLOUTS),
-		                "locator": "2026-12-23 factory location-drawing callout check of the switch (PDF 25), solenoid and lamp (PDF 26) drawings: every callout read independently on gridded tiles of the retained renders without table data, per-page control and callout fits; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py), except insert-light projections, which stay observed. The lane-change switch, the playfield tilt and the four playfield flash lamps are measured on the same drawings.",
-		                "license": "NOASSERTION", "attribution": "pinmame-game-defs curation"})
+	sources += [{**source, "excerpts": [excerpts["table-script"]]} if source["id"] == TABLE else source for source in geometry["sources"]]
+	sources.append({"id": CALLOUT_SOURCE, "kind": "human_review", "uri": "internal:" + CALLOUTS.as_posix(), "sha256": sha256(root / CALLOUTS),
+	                "locator": "Factory location-drawing callout check of the switch (PDF 25), solenoid and lamp (PDF 26) drawings: every callout read independently on gridded tiles of the retained renders without table data, per-page control and callout fits; a placement whose own callout lands within 0.07 normalized under both fits agrees (tools/drawing_callouts.py). Callout 30 is left out, because photographs show the switch elsewhere, and so is lamp 59, which the drawing does not number.",
+	                "license": "NOASSERTION", "attribution": "pinmame-game-defs curation"})
+	pictures = [excerpts["owner-photographs"], excerpts["spatial-method"]]
+	for source_id, uri, attribution, what in (
+		(THREADS, "https://pinside.com/pinball/forum/topic/comet-any-fans-out-there", "Pinside forum members; the post number is in each file name", "Pictures from owners' threads: a bare board from both sides, wired undersides, the ONE MILLION sign's sockets and the backbox relay"),
+		(GALLERY, "https://pinside.com/pinball/machine/comet/gallery", "Pinside gallery contributors", "Pictures of the machine gallery, most of one machine's playfield taken apart, from above and below"),
+	):
+		folder, digest = spatial.FOLDERS[source_id]
+		sources.append({"id": source_id, "kind": "human_review", "uri": uri, "sha256": digest, "acquired_at": "2026-12-24T18:00:00Z",
+		                "locator": f"{what}; retained at {retained}photos/{folder}, whose manifest has this record's digest and whose sources.json gives each picture's address, topic and time.",
+		                "license": "NOASSERTION", "rights": "NOASSERTION", "attribution": attribution, "excerpts": pictures})
+	register, check = photographs["register"], photographs["sign_check"]
+	sources.append({"id": REGISTER_SOURCE, "kind": "human_review", "uri": "internal:" + spatial.REGISTER.as_posix(), "sha256": sha256(root / spatial.REGISTER),
+	                "locator": f"Photo register: {len(register['positions'])} positions read independently on the table's playfield picture and on two wired undersides, each checked on photographs of other boards that are fitted through parts visible in both (tools/playfield_register.py, limit {register['limit']}). The reads are retained at external:pinmame-review-artifacts/{register['retained_artifacts']['directory']}, manifest SHA-256 {register['retained_artifacts']['manifest_sha256']}.",
+	                "license": "NOASSERTION", "attribution": "pinmame-game-defs curation", "excerpts": [excerpts["spatial-method"]]})
+	sources.append({"id": SIGN_SOURCE, "kind": "human_review", "uri": "internal:" + spatial.SIGN.as_posix(), "sha256": sha256(root / spatial.SIGN),
+	                "locator": f"The table's model of the ONE MILLION sign compared with {len(check['photos'])} photographs of two assembled machines, each through a camera fitted on at least {min(p['controls'] for p in check['photos'].values())} lamp inserts (tools/photo_cameras.py): the middle of the sign's words lies at most {max(p['offset'] for p in check['photos'].values())} from the model's.",
+	                "license": "NOASSERTION", "attribution": "pinmame-game-defs curation", "excerpts": [excerpts["spatial-method"]]})
 	return sources
 
 
 # ---------------------------------------------------------------- definition
 
 def build_definition(root: Path = ROOT) -> dict:
-	geometry, callouts = load_geometry(root), load_callouts(root)
+	geometry, callouts, photographs = load_geometry(root), load_callouts(root), load_photographs(root)
 	if set(data.SWITCHES) | data.UNUSED_SWITCHES != set(range(1, 65)) or set(data.SWITCHES) & data.UNUSED_SWITCHES:
 		raise RuntimeError("Comet switch inventory is incomplete or overlapping")
 	if set(data.SOLENOIDS) != set(range(1, 23)) or set(data.LAMPS) != set(range(1, 65)):
@@ -750,8 +761,8 @@ def build_definition(root: Path = ROOT) -> dict:
 	runtime = load_json(root / RUNTIME)
 	if runtime["source"]["sha256"] != RUNTIME_MANIFEST_SHA256 or load_json(root / RUNTIME_L4)["source"]["sha256"] != RUNTIME_MANIFEST_SHA256:
 		raise RuntimeError("Comet runtime evidence cites an unexpected raw-run manifest")
-	inputs, matrix_ids = build_inputs(geometry, callouts)
-	outputs = build_outputs(geometry, callouts)
+	inputs, matrix_ids = build_inputs(geometry, photographs)
+	outputs = build_outputs(geometry, photographs)
 	mechanisms, relationships = build_mechanisms(matrix_ids, outputs)
 	common = "Both drivers select the same cometGameData: GEN_S9, s11_dispS9, no A/C relay, FLIP_SWNO(0,30), special switches 47/48/40/41/42, and the same sound and speech ROMs; only the U20 game ROM differs."
 	drivers = [
@@ -774,60 +785,48 @@ def build_definition(root: Path = ROOT) -> dict:
 		displays.append({"id": identifier, "label": label, "kind": "segment", "controller_index": index, "segment_start": start, "width": width, "height": 1,
 		                 "physical_location": "cabinet_or_service", "provenance": provenance(CORE, MANUAL, RUNTIME_SOURCE),
 		                 "spatial": na("cabinet_or_service", MANUAL, CORE)})
-	missing = ["output_semantics", *([] if geometry is not None and geometry.get("complete") else ["spatial_placement"]), "unresolved_conflicts"]
 	definition = {
 		"format": "pinmame-machine-definition", "schema_version": 2,
 		"machine": {"id": MACHINE_ID, "name": "Comet", "manufacturer": "Williams", "year": 1985, "model_number": "540", "ipdb_id": 548,
 		            "opdb_id": "Gryd3-MLqjd", "kind": "physical_pinball",
-		            **({"playfield": geometry["playfield"]} if geometry is not None else {})},
+		            "playfield": geometry["playfield"]},
 		"controller": {"platform": "pinmame.system-11", "hardware_generation": "0x800", "inversion_applied_by_emulator": True},
-		"coverage": {"status": "partial" if missing else "author_ready", "missing": missing, "dimensions": {
-			"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "observed", "physical_wiring": "validated",
+		"coverage": {"status": "author_ready", "missing": [], "dimensions": {
+			"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
 			"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "display_inventory": "validated",
 			"diagnostic_enumeration": "validated", "runtime_observation": "validated", "causal_exercise": "validated", "emulator_normalization": "validated",
-			"spatial_placement": "validated" if "spatial_placement" not in missing else ("observed" if geometry is not None else "unknown")}},
+			"spatial_placement": "validated"}},
 		"drivers": drivers, "inputs": inputs, "outputs": outputs, "displays": displays, "mechanisms": mechanisms, "relationships": relationships,
-		"sources": build_sources(root, geometry), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "complete"}, "conflicts": [MILLION_CONFLICT],
+		"sources": build_sources(root, geometry, photographs), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "complete"}, "conflicts": [],
 	}
-	if (root / CALLOUTS).is_file():
-		drawing_callouts.apply_to_definition(definition, callouts, CALLOUT_SOURCE)
-		demote_projections(definition)
+	drawing_callouts.apply_to_definition(definition, callouts, CALLOUT_SOURCE)
 	return definition
-
-
-def demote_projections(definition: dict) -> None:
-	"""An insert's position is not a measured socket: the drawing check on it is kept, but it stays observed."""
-	for output in definition["outputs"]:
-		if output["kind"] == "lamp" and "placements" in output.get("spatial", {}):
-			output["spatial"]["status"] = "observed"
-			for placement in output["spatial"]["placements"]:
-				placement["provenance"]["status"] = "observed"
 
 
 def build_report(definition: dict, root: Path = ROOT) -> dict:
 	records = [*definition["inputs"], *definition["outputs"], *definition["displays"]]
-	geometry = load_geometry(root)
+	photographs = load_photographs(root)
 	return {
 		"format": "pinmame-spatial-blockers" if definition["coverage"]["status"] == "partial" else "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID,
 		"coordinate_convention": "x=0 left, x=1 right; y=0 rear/backglass, y=1 apron; normalized VPX/player view",
-		"geometry_seed": GEOMETRY.as_posix() if geometry is not None else None,
-		"geometry_seed_sha256": sha256(root / GEOMETRY) if geometry is not None else None,
+		"geometry_seed": GEOMETRY.as_posix(),
+		"geometry_seed_sha256": sha256(root / GEOMETRY),
 		"located": [{"id": r["id"], "label": r["label"], "binding": r["binding"], "placements": r["spatial"]["placements"]}
 		            for r in records if isinstance(r.get("spatial"), dict) and "placements" in r["spatial"]],
 		"unplaced": [{"id": r["id"], "label": r["label"], "binding": r.get("binding")} for r in records if "spatial" not in r],
 		"not_applicable": [{"id": r["id"], "reason": r["spatial"]["reason"]} for r in records if isinstance(r.get("spatial"), dict) and r["spatial"].get("status") == "not_applicable"],
-		"partly_placed": [{"id": SOLENOID_IDS[address], "gap": text} for address, text in PLACEMENT_GAPS.items()],
-		"projections": [{"kind": kind, "address": address, "disclosure": text} for (kind, address), text in sorted(PROJECTIONS.items())] if geometry is not None else [],
-		"illumination_photo_check": {"photograph": "image-20.jpg", "photograph_sha256": PHOTOS["image-20.jpg"], "limit": PHOTO_LIMIT, "offsets": illumination_offsets(geometry)} if geometry is not None else None,
+		"projections": [{"kind": kind, "address": address, "disclosure": text} for (kind, address), text in sorted(PROJECTIONS.items())],
+		"photo_register": {"seed": spatial.REGISTER.as_posix(), "seed_sha256": sha256(root / spatial.REGISTER), "limit": photographs["register"]["limit"],
+		                   "pages": {key: {"locator": photographs["register"]["pages"][key]["locator"], **page} for key, page in photographs["result"]["pages"].items()},
+		                   "positions": photographs["result"]["positions"], "open_holes": photographs["result"]["open_holes"]},
+		"sign_check": {"seed": spatial.SIGN.as_posix(), "seed_sha256": sha256(root / spatial.SIGN), **photographs["sign_check"]},
 		"callout_check": callout_summary(definition, root),
 		"readiness": {"status": definition["coverage"]["status"], "missing": definition["coverage"]["missing"], "unresolved_conflicts": len(unresolved_conflicts(definition))},
 	}
 
 
-def callout_summary(definition: dict, root: Path) -> dict | None:
-	if not (root / CALLOUTS).is_file():
-		return None
-	seed = load_json(root / CALLOUTS)
+def callout_summary(definition: dict, root: Path) -> dict:
+	seed = load_callouts(root)
 	decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition), seed.get("limit", drawing_callouts.LIMIT))
 	return drawing_callouts.summary(seed, decisions, CALLOUTS.as_posix(), sha256(root / CALLOUTS))
 
@@ -835,26 +834,27 @@ def callout_summary(definition: dict, root: Path) -> dict | None:
 def render_report(report: dict) -> str:
 	lines = ["# Comet (1985) spatial evidence", "", f"**Decision: {report['readiness']['status']}.** Missing: {', '.join(report['readiness']['missing']) or 'nothing'}.", "",
 	         report["coordinate_convention"] + ".", ""]
-	if report["geometry_seed"]:
-		lines += [f"Geometry seed `{report['geometry_seed']}` SHA-256 `{report['geometry_seed_sha256']}`.", ""]
-	else:
-		lines += ["No retained table geometry yet: every playfield device is unplaced.", ""]
+	lines += [f"Geometry seed `{report['geometry_seed']}` SHA-256 `{report['geometry_seed_sha256']}`.", ""]
 	lines += ["## Placed devices", "", "| Device | Binding | Placements |", "| --- | --- | --- |"]
 	lines += [f"| `{r['id']}` | {r['binding']['group']} {r['binding']['device']} | " + "; ".join(f"({p['x']}, {p['y']}) {p['provenance']['status']}" for p in r["placements"]) + " |" for r in report["located"]]
+	register = report["photo_register"]
+	lines += ["", "## Photo register", "", f"Seed `{register['seed']}` SHA-256 `{register['seed_sha256']}`; every check lies within {register['limit']} of its position.", ""]
+	lines += [f"- `{key}` ({page['locator']})" + (f": {page['controls']} controls, largest residual {page['residual_max']}." if page["controls"] else ": the frame.") for key, page in register["pages"].items()]
+	lines += ["", "| Placement | Position | Page | Enclosed | Largest check offset |", "| --- | --- | --- | --- | --- |"]
+	lines += [f"| `{pid}` | ({p['x']}, {p['y']}) | {p['page']} | {'yes' if p['enclosed'] else 'no'} | {max(c['offset'] for c in p['checks'])} |" for pid, p in register["positions"].items()]
+	sign = report["sign_check"]
+	lines += ["", "## ONE MILLION sign", "", f"Seed `{sign['seed']}` SHA-256 `{sign['seed_sha256']}`. The middle of the modelled face is at ({sign['face_middle'][0]}, {sign['face_middle'][1]}).", ""]
+	lines += [f"- {key}: {photo['controls']} lamp inserts within {photo['largest_pixels']} pixels; middle of the words at ({photo['x']}, {photo['y']}), {photo['offset']} away." for key, photo in sign["photos"].items()]
 	check = report["callout_check"]
-	if check:
-		lines += ["", "## Factory drawing callout check", "", check["rule"], "",
-		          f"Seed `{check['seed']}` SHA-256 `{check['seed_sha256']}`: {check['validated']} of {check['checked']} checked placements agree with their own callout. Agreement promotes switches and coils to validated; insert-light projections stay observed (see Projections).", ""]
-		for key, page in check["pages"].items():
-			lines.append(f"- `{key}` ({page['locator']}): {page['controls']} controls, control RMS {page['control_rms']}, {page['callout_fit_pairs']} of {page['callout_pairs']} callout pairs in the fit, leave-one-out max {page['callout_loo_max']}.")
-		if check["not_validated"]:
-			lines += ["", "Not agreeing or not checked:", ""]
-			lines += [f"- `{pid}`: callout {d['label']}" + (f", {d['reason']}" if "reason" in d else f", offsets {d['control_offset']} / {d['callout_offset']}") for pid, d in check["not_validated"].items()]
-	if report["projections"]:
-		lines += ["", "## Projections", ""] + [f"- {p['kind']} {p['address']}: {p['disclosure']}" for p in report["projections"]]
-	lines += ["", "## Partly placed devices", ""] + [f"- `{r['id']}`: {r['gap']}" for r in report["partly_placed"]]
-	lines += ["", "## Unplaced devices", "", "| Device | Label |", "| --- | --- |"]
-	lines += [f"| `{r['id']}` | {r['label']} |" for r in report["unplaced"]]
+	lines += ["", "## Factory drawing callout check", "", check["rule"], "",
+	          f"Seed `{check['seed']}` SHA-256 `{check['seed_sha256']}`: {check['validated']} of {check['checked']} checked placements agree with their own callout.", ""]
+	for key, page in check["pages"].items():
+		lines.append(f"- `{key}` ({page['locator']}): {page['controls']} controls, control RMS {page['control_rms']}, {page['callout_fit_pairs']} of {page['callout_pairs']} callout pairs in the fit, leave-one-out max {page['callout_loo_max']}.")
+	if check["not_validated"]:
+		lines += ["", "Not agreeing or not checked:", ""]
+		lines += [f"- `{pid}`: callout {d['label']}" + (f", {d['reason']}" if "reason" in d else f", offsets {d['control_offset']} / {d['callout_offset']}") for pid, d in check["not_validated"].items()]
+	lines += ["", "## What the positions mark", ""] + [f"- {p['kind']} {p['address']}: {p['disclosure']}" for p in report["projections"]]
+	lines += ["", "## Unplaced devices", ""] + ([f"- `{r['id']}`: {r['label']}" for r in report["unplaced"]] or ["None."])
 	lines.append("")
 	return "\n".join(lines)
 
@@ -910,9 +910,7 @@ def verify_evidence(root: Path = ROOT) -> None:
 	if any(not os.environ.get(n) for n in names):
 		raise RuntimeError("PINMAME_MANUALS_ROOT, PINMAME_REVIEW_ARTIFACTS_ROOT and PINMAME_VPX_SOURCES_ROOT must be configured for --verify-evidence")
 	manuals, review, vpx = (Path(os.environ[n]) for n in names)
-	geometry = load_geometry(root)
-	if geometry is None or load_callouts(root) is None:
-		raise RuntimeError("Comet geometry or callout seed is missing")
+	geometry, photographs = load_geometry(root), load_photographs(root)
 	from build_external_evidence_manifest import build_manifest, check_manifest
 	table = geometry["table"]
 	extraction = vpx / table["extraction"]
@@ -932,9 +930,9 @@ def verify_evidence(root: Path = ROOT) -> None:
 		raise RuntimeError("Comet geometry anchors disagree with the reviewed assignment")
 	script = (extraction / "script.vbs").read_text(encoding="latin-1")
 	bound = {(int(a), int(b)) for a, b in re.findall(r"(?m)^\s*NFadeLm\s+(\d+)\s*,\s*l(\d+)z\b", script)}
-	if bound != {(n, n) for n in ANCHORS["lamp"] if n != 57}:
+	if bound != {(n, n) for n in ANCHORS["lamp"]}:
 		raise RuntimeError("Comet lamp anchors disagree with the table script's bindings")
-	illumination_offsets(geometry)
+	spatial.verify(photographs["register"], photographs["sign"], manuals, review, vpx, extraction, manuals / "by-machine" / MACHINE_ID)
 	for name, full in placed.items():
 		if geometry["objects"][name] != geometry_object(extraction, full):
 			raise RuntimeError(f"Comet geometry object drifted: {name}")

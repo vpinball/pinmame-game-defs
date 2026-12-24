@@ -24,6 +24,6 @@
 
 What these support: real machines carry a separate relay on the backbox door that switches the backbox illumination
 (solenoid 13, `Insert Illumination`), and its load is the backbox lighting. No reply in the thread answers the question
-about lamp 59.
+about lamp 59; the pictures of the sign's wiring in owner-photographs.md do.
 
 Uncertainty: owners' reports, not factory documents. None names the relay's part number or its solenoid number.

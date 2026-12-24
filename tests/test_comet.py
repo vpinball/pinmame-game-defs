@@ -14,17 +14,19 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from pinmame_game_defs.jsonio import load_json
 from pinmame_game_defs.validation import validate_machine
-from pinmame_game_defs.conflicts import unresolved_conflicts
 import curate_comet as curator
 import comet_data as data
+import comet_spatial as spatial
+import playfield_register
 import summarize_comet_runtime as summary
 
 MACHINE_ID = "williams.comet.1985"
 DRIVERS = {"comet_l4", "comet_l5"}
 UNUSED_SWITCHES = set(range(51, 65))
 BACKBOX_LAMPS = {*range(1, 9), 58}
-MEASURED = {"switch.lane-change-right-flipper.sensor.1", "switch.playfield-tilt.sensor.1", "flasher.corkscrew.emitter.1",
-            "flasher.corkscrew.emitter.2", "flasher.cycle-jump.emitter.1", "flasher.cycle-jump.emitter.2"}
+FLASH_LAMPS = {f"flasher.{name}.emitter.{n}" for name in ("corkscrew", "cycle-jump") for n in (1, 2)}
+ILLUMINATION = {f"gi.general-illumination.emitter.{n}" for n in range(1, 30)}
+BELOW_THE_BOARD = {"switch.lane-change-right-flipper.sensor.1", "switch.playfield-tilt.sensor.1"}
 
 
 def _roots() -> dict[str, Path] | None:
@@ -37,7 +39,7 @@ def _roots() -> dict[str, Path] | None:
 class CometTests(unittest.TestCase):
 	@classmethod
 	def setUpClass(cls):
-		cls.definition = load_json(ROOT / curator.DEFINITION)
+		cls.definition = load_json(ROOT / curator.AUTHOR_READY)
 		cls.switches = {i["binding"]["device"]: i for i in cls.definition["inputs"] if i["binding"]["group"] == "pinmame.input.switch"}
 		cls.dips = {i["binding"]["device"]: i for i in cls.definition["inputs"] if i["binding"]["group"] == "pinmame.input.dip"}
 		cls.solenoids = {o["binding"]["device"]: o for o in cls.definition["outputs"] if o["binding"]["group"] == "pinmame.output.solenoid"}
@@ -73,7 +75,7 @@ class CometTests(unittest.TestCase):
 		self.assertEqual({81, 83, 85, 86, 87, 88}, {a for a in range(81, 89) if self.switches[a]["availability"] == "unused"})
 		for address in range(1, 51):
 			self.assertIs(False, self.switches[address]["normally_closed"], address)
-		self.assertEqual({59: "unknown"}, {a: lamp["availability"] for a, lamp in self.lamps.items() if lamp["availability"] != "used"})
+		self.assertEqual({57: "unused"}, {a: lamp["availability"] for a, lamp in self.lamps.items() if lamp["availability"] != "used"})
 
 	def test_switch_names_wiring_and_flipper_copy(self):
 		expected = {1: "Plumb Bob Tilt", 9: "Corkscrew Rollover", 19: "Corkscrew Lower Gate", 28: "COMET Ramp Exit (Upper Gate)", 29: "Dummy Drop Target",
@@ -108,36 +110,43 @@ class CometTests(unittest.TestCase):
 	def test_output_identities_and_fitment(self):
 		kinds = {a: (o["kind"], o["availability"]) for a, o in self.solenoids.items()}
 		expected = {**{a: ("coil", "used") for a in (1, 2, 3, 6, 15, 16, *range(17, 22))}, **{a: ("flasher", "used") for a in (4, 5, 7, 8, 9, 10)},
-		            11: ("gi", "used"), 13: ("relay", "used"), 23: ("relay", "used"), 12: ("coil", "optional"), 14: ("coil", "unused"), 22: ("coil", "unknown"),
+		            11: ("gi", "used"), 13: ("relay", "used"), 23: ("relay", "used"), 12: ("coil", "optional"), 14: ("coil", "unused"), 22: ("coil", "unused"),
 		            **{a: ("virtual", "used") for a in range(45, 49)}, **{a: ("virtual", "unused") for a in (*range(24, 45), *range(49, 65))}}
 		self.assertEqual(expected, kinds)
 		self.assertTrue(all(self.solenoids[a]["physical"]["quantity"] == 2 for a in (4, 5, 7, 8, 9, 10)))
 		self.assertEqual({"cabinet_or_service"}, {self.solenoids[a]["spatial"]["reason"] for a in (7, 8, 9, 10, 12, 13, 15, 16, 23)})
 		for coil, bulb in zip((19, 20, 21), self.placements(self.solenoids[11])[:3], strict=True):
 			for a, b in zip(self.placements(self.solenoids[coil])[0], bulb, strict=True):
-				self.assertAlmostEqual(a, b, delta=0.003)
-		self.assertEqual(10, len(self.placements(self.solenoids[11])))
+				self.assertAlmostEqual(a, b, delta=0.006)
+		self.assertEqual(29, len(self.placements(self.solenoids[11])))
 		self.assertNotIn("part_number", self.solenoids[11]["physical"])
-		self.assertLessEqual(max(curator.illumination_offsets(load_json(ROOT / curator.GEOMETRY)).values()), 0.01)
-		self.assertEqual("observed", self.solenoids[11]["spatial"]["status"])
+		self.assertEqual("validated", self.solenoids[11]["spatial"]["status"])
 		self.assertNotIn("quantity", self.solenoids[11]["physical"])
 		self.assertIn("pia1ca2_w", self.solenoids[22]["physical"]["notes"])
 		self.assertIn("turns that illumination off", self.solenoids[11]["physical"]["notes"])
 		self.assertIn("Public 1 turns the backbox insert illumination off", self.solenoids[13]["physical"]["notes"])
 		for address, lamp in self.lamps.items():
-			self.assertEqual("unresolved" if address == 59 else "backbox" if address in BACKBOX_LAMPS else "playfield", lamp["physical"]["location"], address)
+			self.assertEqual("no fitted lamp" if address == 57 else "backbox" if address in BACKBOX_LAMPS else "playfield", lamp["physical"]["location"], address)
 
-	def test_displays_mechanisms_and_the_one_conflict(self):
+	def test_the_one_million_sign_is_lamp_59(self):
+		"""Both sockets are on column 8, row 3; 57 is row 1 and keeps its published identifier without a bulb."""
+		sign, spare = self.lamps[59], self.lamps[57]
+		self.assertEqual(("lamp.one-million-fitment-unresolved", "One Million (Cycle Jump Sign)", 2), (sign["id"], sign["label"], sign["physical"]["quantity"]))
+		self.assertEqual(("YEL-GRY", "RED-ORN"), (sign["wiring"]["drive_wire"], sign["wiring"]["return_wire"]))
+		self.assertEqual("lamp.one-million-cycle-jump-sign", spare["id"])
+		self.assertEqual("unused", spare["spatial"]["reason"])
+		(left, _), (right, _) = self.placements(sign)
+		ring = self.placements(self.switches[27])[0]
+		self.assertLess(left, right)
+		self.assertTrue(all(y < ring[1] for _, y in self.placements(sign)))
+
+	def test_displays_and_mechanisms(self):
 		displays = {d["id"]: (d["controller_index"], d["segment_start"], d["width"]) for d in self.definition["displays"]}
 		self.assertEqual([2, 3, 0, 1], [displays[f"display.player-{n}"][0] for n in range(1, 5)])
 		self.assertEqual(set(range(8)), {v[0] for v in displays.values()})
 		mechanisms = {m["id"]: m for m in self.definition["mechanisms"]}
 		self.assertEqual([self.switches[a]["id"] for a in (25, 26, 27)], mechanisms["mech.cycle-jump"]["sensors"])
-		self.assertEqual(["conflict.lamp-59-fitment"], [c["id"] for c in unresolved_conflicts(self.definition)])
-		self.assertIn("Resolution path:", self.definition["conflicts"][0]["description"])
-		self.assertIn(self.lamps[59]["id"], self.definition["conflicts"][0]["path"])
-		self.assertEqual("conflicted", self.lamps[59]["provenance"]["status"])
-		self.assertNotIn("spatial", self.lamps[59])
+		self.assertEqual([], self.definition["conflicts"])
 
 	def test_runtime_summary_records_every_claim(self):
 		observations = self.runtime["runtime"]["observations"]
@@ -162,25 +171,55 @@ class CometTests(unittest.TestCase):
 		self.assertEqual({p.relative_to(ROOT).as_posix() for p in (ROOT / curator.EXCERPTS).glob("*.md")}, cited)
 		self.assertTrue(all(e["reviewed"] for s in self.sources.values() for e in s.get("excerpts", [])))
 		self.assertTrue(self.sources[curator.SCRIPT]["known_working"])
-		self.assertEqual({"status": "partial", "missing": ["output_semantics", "spatial_placement", "unresolved_conflicts"]},
+		self.assertEqual({"status": "author_ready", "missing": []},
 		                 {k: self.definition["coverage"][k] for k in ("status", "missing")})
 
 	def test_spatial_placements_and_callout_check(self):
 		report = load_json(ROOT / curator.REPORT)
 		check = report["callout_check"]
-		self.assertEqual((102, 102), (check["validated"], check["checked"]))
-		self.assertEqual([self.lamps[59]["id"]], [r["id"] for r in report["unplaced"]])
-		self.assertEqual([self.solenoids[11]["id"]], [r["id"] for r in report["partly_placed"]])
-		self.assertEqual(MEASURED, set(load_json(ROOT / curator.CALLOUTS)["measurements"]))
-		statuses = {p["id"]: p["provenance"]["status"] for r in report["located"] for p in r["placements"]}
-		for identifier in MEASURED:
-			self.assertEqual("observed", statuses[identifier])
-		for address, lamp in self.lamps.items():
-			if address not in BACKBOX_LAMPS | {59}:
-				self.assertEqual("observed", lamp["spatial"]["status"], address)
-				self.assertIn("not measured" if address == 57 else "not a measured socket", lamp["physical"]["notes"], address)
-		self.assertEqual({"validated"}, {statuses[self.switches[a]["id"] + ".sensor.1"] for a in range(9, 51) if a not in (30, 49)})
-		self.assertEqual(["millionbackglass_prim"], load_json(ROOT / curator.GEOMETRY)["anchors"]["lamp"]["57"])
+		self.assertEqual((107, 107, {}), (check["validated"], check["checked"], check["not_validated"]))
+		self.assertEqual([], report["unplaced"])
+		seed = load_json(ROOT / curator.CALLOUTS)
+		self.assertEqual({}, seed["measurements"])
+		self.assertEqual({"switch.lane-change-right-flipper.sensor.1", *(f"{self.lamps[59]['id']}.emitter.{n}" for n in (1, 2))}, set(seed["excluded_checks"]))
+		placements = [p for r in report["located"] for p in r["placements"]]
+		self.assertEqual({"validated"}, {p["provenance"]["status"] for p in placements})
+		self.assertEqual(len(placements), len({p["id"] for p in placements}))
+
+	def test_photo_register_measures_the_lamps_and_every_open_hole(self):
+		register = load_json(ROOT / spatial.REGISTER)
+		result = spatial.evaluate(register, load_json(ROOT / curator.GEOMETRY))
+		lamps = {f"{self.lamps[n]['id']}.emitter.1" for n in curator.ANCHORS["lamp"]}
+		self.assertEqual(lamps | FLASH_LAMPS | ILLUMINATION | BELOW_THE_BOARD, set(result["positions"]))
+		for identifier, item in result["positions"].items():
+			if identifier not in BELOW_THE_BOARD:
+				self.assertLess(max(c["offset"] for c in item["checks"] if "page" in c), 0.01, identifier)
+				self.assertTrue(item["enclosed"] and any(c.get("enclosed") for c in item["checks"]), identifier)
+		self.assertFalse(result["positions"]["switch.playfield-tilt.sensor.1"]["enclosed"])
+		filled = {hole["position"] for hole in register["open_holes"] if "position" in hole}
+		sockets = ILLUMINATION - {f"gi.general-illumination.emitter.{n}" for n in (1, 2, 3)} | FLASH_LAMPS
+		self.assertEqual(sockets, filled & (ILLUMINATION | FLASH_LAMPS))
+		self.assertEqual(30, len(sockets))
+		moved = copy.deepcopy(register)
+		moved["pages"]["table-playfield"]["reads"]["gi-12"]["pixel"][0] += 120
+		with self.assertRaises(ValueError):
+			playfield_register.evaluate(moved, spatial.object_points(load_json(ROOT / curator.GEOMETRY)))
+
+	def test_photographs_confirm_the_modelled_sign(self):
+		register, sign = load_json(ROOT / spatial.REGISTER), load_json(ROOT / spatial.SIGN)
+		result = spatial.evaluate(register, load_json(ROOT / curator.GEOMETRY))
+		self.assertEqual(3, len(spatial.sign_check(sign, result)["photos"]))
+		self.assertEqual(self.placements(self.lamps[59]), spatial.sign_sockets(sign))
+		moved = copy.deepcopy(sign)
+		for end in ("left", "right"):
+			moved["face"][end][1] += 0.05
+		with self.assertRaisesRegex(RuntimeError, "from the modelled one"):
+			spatial.sign_check(moved, result)
+		moved = copy.deepcopy(sign)
+		photo = next(iter(moved["photos"].values()))
+		photo["reads"][next(iter(photo["controls"]))][0] += 40
+		with self.assertRaisesRegex(RuntimeError, "from its image"):
+			spatial.sign_check(moved, result)
 
 	def test_mesh_centre_applies_the_primitive_transform(self):
 		primitive = {"size": {"x": 2, "y": 1, "z": 1}, "position": {"x": 100, "y": 50, "z": 0}, "rot_and_tra": [0, 0, 90, 0, 0, 0, 0, 0, 0]}
@@ -196,7 +235,7 @@ class CometTests(unittest.TestCase):
 			curator.check(ROOT)
 		with tempfile.TemporaryDirectory() as tmp:
 			copy_root = Path(tmp)
-			for relative in [curator.EXCERPTS, curator.RUNTIME, curator.RUNTIME_L4, curator.KNOWLEDGE_SEED, curator.GEOMETRY, curator.CALLOUTS, Path("schemas"), Path("controllers")]:
+			for relative in [curator.EXCERPTS, curator.RUNTIME, curator.RUNTIME_L4, curator.KNOWLEDGE_SEED, curator.GEOMETRY, curator.CALLOUTS, spatial.REGISTER, spatial.SIGN, Path("schemas"), Path("controllers")]:
 				source, target = ROOT / relative, copy_root / relative
 				target.parent.mkdir(parents=True, exist_ok=True)
 				(shutil.copytree if source.is_dir() else shutil.copyfile)(source, target)
@@ -229,11 +268,12 @@ class CometRetainedEvidenceTests(unittest.TestCase):
 		with mock.patch("builtins.print"):
 			curator.verify_evidence(ROOT)
 
-	def test_verification_needs_both_seeds_and_the_table_bounds(self):
+	def test_verification_needs_the_seeds_and_the_table_bounds(self):
 		geometry = load_json(ROOT / curator.GEOMETRY)
-		for name, value in (("load_geometry", None), ("load_callouts", None)):
-			with mock.patch.object(curator, name, return_value=value), self.assertRaisesRegex(RuntimeError, "seed is missing"):
-				curator.verify_evidence(ROOT)
+		with tempfile.TemporaryDirectory() as tmp:
+			for loader in (curator.load_geometry, curator.load_callouts, curator.load_photographs):
+				with self.assertRaisesRegex(RuntimeError, "seed is missing"):
+					loader(Path(tmp))
 		for part, key in (("bounds", "right"), ("playfield", "width")):
 			broken = copy.deepcopy(geometry)
 			broken[part][key] += 10
@@ -248,7 +288,7 @@ class CometRetainedEvidenceTests(unittest.TestCase):
 			curator.verify_evidence(ROOT)
 		original = load_json(ROOT / curator.CALLOUTS)
 		broken = copy.deepcopy(original)
-		broken["measurements"]["switch.lane-change-right-flipper.sensor.1"]["pixel"][0] += 70
+		del broken["excluded_checks"]["switch.lane-change-right-flipper.sensor.1"]
 		with mock.patch.object(curator, "load_callouts", return_value=broken), self.assertRaisesRegex(RuntimeError, "seed disagrees"):
 			curator.verify_evidence(ROOT)
 		broken = copy.deepcopy(original)
@@ -260,10 +300,23 @@ class CometRetainedEvidenceTests(unittest.TestCase):
 		for value in (broken, region, control):
 			with mock.patch.object(curator, "load_callouts", return_value=value), self.assertRaisesRegex(RuntimeError, "seed disagrees"):
 				curator.verify_evidence(ROOT)
-		for name in ("millionbackglass_prim", "rampexitgate_prim", "rampgate_prim"):
+		for name in ("rampexitgate_prim", "rampgate_prim"):
 			broken = load_json(ROOT / curator.GEOMETRY)
 			broken["objects"][name].update(method="position", x=0.0, y=0.0)
 			with mock.patch.object(curator, "load_geometry", return_value=broken), self.assertRaisesRegex(RuntimeError, f"object drifted: {name}"):
+				curator.verify_evidence(ROOT)
+
+	def test_verification_rejects_changed_photograph_seeds(self):
+		original = curator.load_photographs(ROOT)
+		for change, message in (
+			(lambda p: p["register"]["pages"]["bare-top"]["reads"]["gi-12"]["pixel"].__setitem__(0, 1.0), "no reader measured"),
+			(lambda p: p["register"]["pages"]["bare-top"]["image"].__setitem__("sha256", "1" * 64), "picture missing or changed"),
+			(lambda p: p["sign"]["face"].__setitem__("top", 200), "sign mesh drifted"),
+			(lambda p: p["register"]["retained_artifacts"].__setitem__("manifest_sha256", "1" * 64), "photo reads changed"),
+		):
+			broken = copy.deepcopy(original)
+			change(broken)
+			with mock.patch.object(curator, "load_photographs", return_value=broken), self.assertRaisesRegex(RuntimeError, message):
 				curator.verify_evidence(ROOT)
 
 	def test_reversed_switch_states_are_rejected(self):

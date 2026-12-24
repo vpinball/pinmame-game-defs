@@ -87,14 +87,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# X-Men Limited Edition moved back from author_ready to partial.
 		# Starship Troopers' too.
 		# Star Wars Trilogy's too.
+		# Comet's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 88,
+				"author_ready_count": 89,
 				"driver_count": 2981,
 				"game_count": 819,
 				"machine_count": 842,
 				"non_game_count": 23,
-				"partial_count": 728,
+				"partial_count": 727,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},
