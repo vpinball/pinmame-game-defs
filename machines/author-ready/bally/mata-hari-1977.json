@@ -9,20 +9,16 @@
     "dimensions": {
       "address_enumeration": "validated",
       "catalog_identity": "validated",
-      "causal_exercise": "observed",
+      "display_inventory": "validated",
       "mechanisms": "validated",
-      "physical_wiring": "observed",
+      "physical_wiring": "validated",
       "recreation_knowledge": "validated",
-      "runtime_observation": "observed",
-      "semantic_naming": "observed",
-      "spatial_placement": "observed",
+      "semantic_naming": "validated",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "input_semantics",
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -350,6 +346,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.self-test"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -388,6 +387,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.diagnostic"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -408,7 +410,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unfitted-sound-diagnostic",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unfitted sound diagnostic",
       "provenance": {
         "source_refs": [
@@ -447,7 +449,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unfitted-matrix-position-1",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unfitted matrix position 1",
       "provenance": {
         "source_refs": [
@@ -486,7 +488,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unfitted-matrix-position-2",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unfitted matrix position 2",
       "provenance": {
         "source_refs": [
@@ -525,7 +527,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unfitted-matrix-position-3",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unfitted matrix position 3",
       "provenance": {
         "source_refs": [
@@ -564,7 +566,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unfitted-matrix-position-4",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unfitted matrix position 4",
       "provenance": {
         "source_refs": [
@@ -603,7 +605,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unfitted-matrix-position-5",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unfitted matrix position 5",
       "provenance": {
         "source_refs": [
@@ -661,6 +663,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.credit-button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -706,7 +711,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Cabinet and playfield underside",
-        "notes": "Cabinet plumb bob and roll cage (A4J3-2/-15) parallel the weighted panel tilt contact at the listed A4J2 pair. The photo-derived placement is the panel contact's two-screw mount. The other two contacts are cabinet-mounted.",
+        "notes": "The cabinet plumb bob and roll cage (A4J3-2/-15) are parallel to a weighted leaf under the playfield at the listed A4J2 pair. The placement is the weight of that leaf, located from three photographs of two machines. The other two contacts are in the cabinet.",
         "quantity": 3,
         "switch_type": "tilt"
       },
@@ -726,20 +731,21 @@
             "id": "placement.switch.tilt-contacts-1",
             "provenance": {
               "source_refs": [
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
                 "photo.mata-hari.underside",
-                "manual.mata-hari.fo579",
-                "manual.mata-hari.bally-parts-1979",
-                "vpx-table.mata-hari-1978"
+                "vpx-script.mata-hari-1978",
+                "manual.mata-hari.fo579"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.222,
-            "y": 0.578
+            "x": 0.228,
+            "y": 0.641
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A4",
@@ -776,6 +782,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Playfield",
+        "notes": "A leaf switch under the board whose actuator reaches into the outhole cut-out, where the ball rests against it. The placement is the middle of the cut-out.",
         "part_number": "AS-2806-21",
         "switch_type": "leaf"
       },
@@ -793,19 +800,22 @@
             "id": "placement.switch.outhole-ball-switch-1",
             "provenance": {
               "source_refs": [
-                "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
                 "vpx-script.mata-hari-1978",
                 "manual.mata-hari.fo579"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.486345,
-            "y": 0.948106
+            "x": 0.463,
+            "y": 0.961
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A4",
@@ -851,6 +861,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin-door"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -902,6 +915,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin-door"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -953,6 +969,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin-door"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -985,7 +1004,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unfitted-matrix-position-12",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unfitted matrix position 12",
       "provenance": {
         "source_refs": [
@@ -1020,7 +1039,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unfitted-matrix-position-13",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unfitted matrix position 13",
       "provenance": {
         "source_refs": [
@@ -1055,7 +1074,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unfitted-matrix-position-14",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unfitted matrix position 14",
       "provenance": {
         "source_refs": [
@@ -1090,7 +1109,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unfitted-matrix-position-15",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unfitted matrix position 15",
       "provenance": {
         "source_refs": [
@@ -1145,6 +1164,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.slam-tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -1695,9 +1717,15 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside-front",
                 "vpx-script.mata-hari-1978",
-                "manual.mata-hari.fo579",
-                "manual.mata-hari.factory-locations"
+                "manual.mata-hari.fo579"
               ],
               "status": "validated"
             },
@@ -1756,9 +1784,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
                 "vpx-script.mata-hari-1978",
-                "manual.mata-hari.fo579",
-                "manual.mata-hari.factory-locations"
+                "manual.mata-hari.fo579"
               ],
               "status": "validated"
             },
@@ -1800,7 +1833,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Behind drop banks",
-        "notes": "Two normally-open contacts in parallel. These are scoring rebounds without a coil.",
+        "notes": "Two normally-open contacts in parallel, one behind each bank; they score and have no coil. Each stands up through the stem of the T-shaped opening behind its bank and touches the rebound rubber there.",
         "quantity": 2,
         "switch_type": "leaf"
       },
@@ -1808,7 +1841,8 @@
         "source_refs": [
           "pinmame.core.by17.46e1a01a",
           "manual.mata-hari.fo579",
-          "manual.mata-hari.schematics"
+          "manual.mata-hari.schematics",
+          "photo.mata-hari.c-top-right-target-bank"
         ],
         "status": "validated"
       },
@@ -1818,34 +1852,48 @@
             "id": "placement.switch.drop-target-rebound-contacts-1",
             "provenance": {
               "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
                 "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
                 "vpx-script.mata-hari-1978",
                 "manual.mata-hari.fo579"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.201358,
-            "y": 0.390087
+            "x": 0.191,
+            "y": 0.388
           },
           {
             "id": "placement.switch.drop-target-rebound-contacts-2",
             "provenance": {
               "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
                 "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
                 "vpx-script.mata-hari-1978",
                 "manual.mata-hari.fo579"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.696882,
-            "y": 0.388401
+            "x": 0.713,
+            "y": 0.387
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A4",
@@ -1894,9 +1942,15 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
                 "vpx-script.mata-hari-1978",
-                "manual.mata-hari.fo579",
-                "manual.mata-hari.factory-locations"
+                "manual.mata-hari.fo579"
               ],
               "status": "validated"
             },
@@ -1955,9 +2009,15 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
                 "vpx-script.mata-hari-1978",
-                "manual.mata-hari.fo579",
-                "manual.mata-hari.factory-locations"
+                "manual.mata-hari.fo579"
               ],
               "status": "validated"
             },
@@ -2016,9 +2076,15 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
                 "vpx-script.mata-hari-1978",
-                "manual.mata-hari.fo579",
-                "manual.mata-hari.factory-locations"
+                "manual.mata-hari.fo579"
               ],
               "status": "validated"
             },
@@ -2077,9 +2143,15 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
                 "vpx-script.mata-hari-1978",
-                "manual.mata-hari.fo579",
-                "manual.mata-hari.factory-locations"
+                "manual.mata-hari.fo579"
               ],
               "status": "validated"
             },
@@ -2138,10 +2210,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
                 "vpx-script.mata-hari-1978",
                 "manual.mata-hari.fo579"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2149,7 +2225,7 @@
             "y": 0.129995
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A4",
@@ -2198,9 +2274,15 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside-front",
                 "vpx-script.mata-hari-1978",
-                "manual.mata-hari.fo579",
-                "manual.mata-hari.factory-locations"
+                "manual.mata-hari.fo579"
               ],
               "status": "validated"
             },
@@ -2259,9 +2341,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
                 "vpx-script.mata-hari-1978",
-                "manual.mata-hari.fo579",
-                "manual.mata-hari.factory-locations"
+                "manual.mata-hari.fo579"
               ],
               "status": "validated"
             },
@@ -2302,14 +2389,17 @@
       "label": "Right slingshot",
       "normally_closed": false,
       "physical": {
-        "location": "Playfield",
+        "location": "Playfield, behind the slingshot rubber",
+        "notes": "Two leaf switches in parallel, one on each side of the kicker. They stand in the inner two of the four holes behind the rubber; the outer two hold illumination bulbs.",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "pinmame.core.by17.46e1a01a",
           "manual.mata-hari.fo579",
-          "manual.mata-hari.schematics"
+          "manual.mata-hari.schematics",
+          "photo.mata-hari.underside"
         ],
         "status": "validated"
       },
@@ -2319,19 +2409,48 @@
             "id": "placement.switch.right-slingshot-1",
             "provenance": {
               "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
                 "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside-front",
                 "vpx-script.mata-hari-1978",
                 "manual.mata-hari.fo579"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.669777,
-            "y": 0.71015
+            "x": 0.692,
+            "y": 0.701
+          },
+          {
+            "id": "placement.switch.right-slingshot-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside-front",
+                "vpx-script.mata-hari-1978",
+                "manual.mata-hari.fo579"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.651,
+            "y": 0.745
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A4",
@@ -2362,14 +2481,17 @@
       "label": "Left slingshot",
       "normally_closed": false,
       "physical": {
-        "location": "Playfield",
+        "location": "Playfield, behind the slingshot rubber",
+        "notes": "Two leaf switches in parallel, one on each side of the kicker. They stand in the inner two of the four holes behind the rubber; the outer two hold illumination bulbs.",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "pinmame.core.by17.46e1a01a",
           "manual.mata-hari.fo579",
-          "manual.mata-hari.schematics"
+          "manual.mata-hari.schematics",
+          "photo.mata-hari.underside"
         ],
         "status": "validated"
       },
@@ -2379,19 +2501,47 @@
             "id": "placement.switch.left-slingshot-1",
             "provenance": {
               "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
                 "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
                 "vpx-script.mata-hari-1978",
                 "manual.mata-hari.fo579"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.2308,
-            "y": 0.706044
+            "x": 0.208,
+            "y": 0.696
+          },
+          {
+            "id": "placement.switch.left-slingshot-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside-front",
+                "vpx-script.mata-hari-1978",
+                "manual.mata-hari.fo579"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.251,
+            "y": 0.742
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A4",
@@ -2440,10 +2590,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
                 "vpx-script.mata-hari-1978",
                 "manual.mata-hari.fo579"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2451,7 +2605,7 @@
             "y": 0.319538
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A4",
@@ -2500,10 +2654,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
                 "vpx-script.mata-hari-1978",
                 "manual.mata-hari.fo579"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2511,7 +2669,7 @@
             "y": 0.319019
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A4",
@@ -2560,10 +2718,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
                 "vpx-script.mata-hari-1978",
                 "manual.mata-hari.fo579"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2571,7 +2733,7 @@
             "y": 0.25013
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A4",
@@ -2620,10 +2782,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
                 "vpx-script.mata-hari-1978",
                 "manual.mata-hari.fo579"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2631,7 +2797,7 @@
             "y": 0.248962
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "A4",
@@ -2654,7 +2820,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unfitted-matrix-position-41",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unfitted matrix position 41",
       "provenance": {
         "source_refs": [
@@ -2689,7 +2855,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unfitted-matrix-position-42",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unfitted matrix position 42",
       "provenance": {
         "source_refs": [
@@ -2724,7 +2890,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unfitted-matrix-position-43",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unfitted matrix position 43",
       "provenance": {
         "source_refs": [
@@ -2759,7 +2925,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unfitted-matrix-position-44",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unfitted matrix position 44",
       "provenance": {
         "source_refs": [
@@ -2794,7 +2960,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unfitted-matrix-position-45",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unfitted matrix position 45",
       "provenance": {
         "source_refs": [
@@ -2829,7 +2995,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unfitted-matrix-position-46",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unfitted matrix position 46",
       "provenance": {
         "source_refs": [
@@ -2864,7 +3030,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unfitted-matrix-position-47",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unfitted matrix position 47",
       "provenance": {
         "source_refs": [
@@ -2899,7 +3065,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unfitted-matrix-position-48",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unfitted matrix position 48",
       "provenance": {
         "source_refs": [
@@ -2929,7 +3095,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unused-core-flipper-column-position-81",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unused core flipper-column position 81",
       "provenance": {
         "source_refs": [
@@ -2973,6 +3139,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.lower.right.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -3000,7 +3169,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unused-core-flipper-column-position-83",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unused core flipper-column position 83",
       "provenance": {
         "source_refs": [
@@ -3044,6 +3213,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.lower.left.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -3071,7 +3243,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unused-core-flipper-column-position-85",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unused core flipper-column position 85",
       "provenance": {
         "source_refs": [
@@ -3100,7 +3272,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unused-core-flipper-column-position-86",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unused core flipper-column position 86",
       "provenance": {
         "source_refs": [
@@ -3129,7 +3301,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unused-core-flipper-column-position-87",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unused core flipper-column position 87",
       "provenance": {
         "source_refs": [
@@ -3158,7 +3330,7 @@
         "group": "pinmame.input.switch"
       },
       "id": "switch.unused-core-flipper-column-position-88",
-      "kind": "virtual",
+      "kind": "switch",
       "label": "Unused core flipper-column position 88",
       "provenance": {
         "source_refs": [
@@ -3629,6 +3801,8 @@
           "manual.mata-hari.fo579",
           "rom.mata-hari.stock-read-path",
           "rom.mata-hari.derivative-dip-read-path",
+          "rom.mata-hari.option-switch-reads",
+          "runtime.mata-hari.option-switches",
           "runtime.mata-hari.matatest-dip-startup"
         ],
         "status": "validated"
@@ -3666,6 +3840,8 @@
           "manual.mata-hari.fo579",
           "rom.mata-hari.stock-read-path",
           "rom.mata-hari.derivative-dip-read-path",
+          "rom.mata-hari.option-switch-reads",
+          "runtime.mata-hari.option-switches",
           "runtime.mata-hari.matatest-dip-startup"
         ],
         "status": "validated"
@@ -3885,7 +4061,7 @@
     },
     {
       "aliases": [],
-      "availability": "unknown",
+      "availability": "optional",
       "binding": {
         "device": 22,
         "group": "pinmame.input.dip"
@@ -3895,7 +4071,7 @@
       "label": "S22 Unassigned in factory firmware",
       "physical": {
         "location": "A4 MPU in backbox",
-        "notes": "The factory option paths exclude S17–24 bit 5. The checked derivative option paths do not select it. Use across unverified indexed paths remains unresolved.",
+        "notes": "A fitted switch that no program uses. The factory program and Oliver's free-play program never test S17–24 bit 5, on any direct or indexed read. The reviewed option reads of the other four programs do not select it, and scripted games run the same with it on and off on all six drivers, while documented switches change them.",
         "switch_type": "dip"
       },
       "provenance": {
@@ -3904,9 +4080,11 @@
           "manual.mata-hari.fo579",
           "rom.mata-hari.stock-read-path",
           "rom.mata-hari.derivative-dip-read-path",
+          "rom.mata-hari.option-switch-reads",
+          "runtime.mata-hari.option-switches",
           "runtime.mata-hari.matatest-dip-startup"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
@@ -4139,6 +4317,8 @@
           "manual.mata-hari.fo579",
           "rom.mata-hari.stock-read-path",
           "rom.mata-hari.derivative-dip-read-path",
+          "rom.mata-hari.option-switch-reads",
+          "runtime.mata-hari.option-switches",
           "rom.mata-hari.quench-v22-author-notes"
         ],
         "status": "validated"
@@ -4259,7 +4439,7 @@
   ],
   "knowledge": {
     "path": "knowledge/bally/mata-hari-1977.md",
-    "status": "partial"
+    "status": "complete"
   },
   "machine": {
     "id": "bally.mata-hari.1977",
@@ -4276,7 +4456,7 @@
       "actuators": [
         "device.outhole-kicker"
       ],
-      "behavior": "One ball rests on the outhole wire below the flippers at startup. The ROM serves it to the right shooter alley on coil 7 and waits for the contact to open. On drain, contact 8 closes again and the ROM counts bonus and advances or repeats the turn. The shooter plunger and arch gate are passive.",
+      "behavior": "One ball rests on the outhole wire below the flippers at startup. Coil 7 lies on the wood under the apron, beside the cut-out, and its arm throws the ball to the right into the shooter alley. The ROM fires it at a serve and waits for the contact to open. On drain, contact 8 closes again and the ROM counts bonus and advances or repeats the turn. The shooter plunger and arch gate are passive.",
       "id": "mech.outhole-and-shooter-feed",
       "kind": "kicker",
       "label": "Outhole and shooter feed",
@@ -4377,7 +4557,7 @@
     },
     {
       "actuators": [],
-      "behavior": "Two parallel 10-point rebound contacts behind the banks. Either momentary closure gives the same matrix address. The upper VPX sling events represent the contacts.",
+      "behavior": "Two parallel 10-point rebound contacts behind the banks. Either momentary closure gives the same matrix address. Each contact stands through the stem of the T-shaped opening behind its bank. The upper VPX sling events represent the contacts.",
       "id": "mech.upper-target-area-rebound-contacts",
       "kind": "other",
       "label": "Upper target-area rebound contacts",
@@ -4398,7 +4578,7 @@
       "actuators": [
         "device.bottom-left-thumper-coil"
       ],
-      "behavior": "The ball briefly closes the contact. With play enabled the ROM pulses this assembly's coil. The conversion uses native simulated rebound geometry.",
+      "behavior": "The ball briefly closes a contact. With play enabled the ROM pulses this assembly's coil. The conversion uses native simulated rebound geometry.",
       "id": "mech.bottom-left-thumper-bumper",
       "kind": "other",
       "label": "Bottom left thumper bumper",
@@ -4419,7 +4599,7 @@
       "actuators": [
         "device.top-left-thumper-coil"
       ],
-      "behavior": "The ball briefly closes the contact. With play enabled the ROM pulses this assembly's coil. The conversion uses native simulated rebound geometry.",
+      "behavior": "The ball briefly closes a contact. With play enabled the ROM pulses this assembly's coil. The conversion uses native simulated rebound geometry.",
       "id": "mech.top-left-thumper-bumper",
       "kind": "other",
       "label": "Top left thumper bumper",
@@ -4440,7 +4620,7 @@
       "actuators": [
         "device.top-right-thumper-coil"
       ],
-      "behavior": "The ball briefly closes the contact. With play enabled the ROM pulses this assembly's coil. The conversion uses native simulated rebound geometry.",
+      "behavior": "The ball briefly closes a contact. With play enabled the ROM pulses this assembly's coil. The conversion uses native simulated rebound geometry.",
       "id": "mech.top-right-thumper-bumper",
       "kind": "other",
       "label": "Top right thumper bumper",
@@ -4461,7 +4641,7 @@
       "actuators": [
         "device.bottom-right-thumper-coil"
       ],
-      "behavior": "The ball briefly closes the contact. With play enabled the ROM pulses this assembly's coil. The conversion uses native simulated rebound geometry.",
+      "behavior": "The ball briefly closes a contact. With play enabled the ROM pulses this assembly's coil. The conversion uses native simulated rebound geometry.",
       "id": "mech.bottom-right-thumper-bumper",
       "kind": "other",
       "label": "Bottom right thumper bumper",
@@ -4482,7 +4662,7 @@
       "actuators": [
         "device.left-slingshot-coil"
       ],
-      "behavior": "The ball briefly closes the contact. With play enabled the ROM pulses this assembly's coil. The conversion uses native simulated rebound geometry.",
+      "behavior": "The ball briefly closes a contact. With play enabled the ROM pulses this assembly's coil. The conversion uses native simulated rebound geometry.",
       "id": "mech.left-slingshot",
       "kind": "other",
       "label": "Left slingshot",
@@ -4503,7 +4683,7 @@
       "actuators": [
         "device.right-slingshot-coil"
       ],
-      "behavior": "The ball briefly closes the contact. With play enabled the ROM pulses this assembly's coil. The conversion uses native simulated rebound geometry.",
+      "behavior": "The ball briefly closes a contact. With play enabled the ROM pulses this assembly's coil. The conversion uses native simulated rebound geometry.",
       "id": "mech.right-slingshot",
       "kind": "other",
       "label": "Right slingshot",
@@ -4723,11 +4903,15 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
                 "manual.mata-hari.fo579",
                 "manual.mata-hari.schematics",
                 "runtime.mata-hari.stock-gameplay"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -4735,7 +4919,7 @@
             "y": 0.129995
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-22",
@@ -4773,6 +4957,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4820,6 +5007,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4867,6 +5057,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4914,6 +5107,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.chime"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4961,6 +5157,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4997,6 +5196,7 @@
       "kind": "coil",
       "label": "Outhole kicker",
       "physical": {
+        "notes": "The coil lies on top of the wood under the apron, at the player's left of the outhole, and its arm throws the ball out of the cut-out into the shooter feed. The placement is the cut-out, where the arm acts.",
         "part_number": "AN-26-1200"
       },
       "provenance": {
@@ -5004,7 +5204,8 @@
           "pinmame.core.by17.46e1a01a",
           "manual.mata-hari.fo579",
           "manual.mata-hari.schematics",
-          "runtime.mata-hari.stock-service"
+          "runtime.mata-hari.stock-service",
+          "photo.mata-hari.c-top-front"
         ],
         "status": "validated"
       },
@@ -5014,20 +5215,23 @@
             "id": "placement.device.outhole-kicker-1",
             "provenance": {
               "source_refs": [
-                "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
                 "manual.mata-hari.fo579",
                 "manual.mata-hari.schematics",
                 "runtime.mata-hari.stock-gameplay"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.486345,
-            "y": 0.948106
+            "x": 0.463,
+            "y": 0.961
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-22",
@@ -5072,11 +5276,15 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
                 "manual.mata-hari.fo579",
                 "manual.mata-hari.schematics",
                 "runtime.mata-hari.stock-gameplay"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5084,7 +5292,7 @@
             "y": 0.319019
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-22",
@@ -5129,11 +5337,15 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
                 "manual.mata-hari.fo579",
                 "manual.mata-hari.schematics",
                 "runtime.mata-hari.stock-gameplay"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5141,7 +5353,7 @@
             "y": 0.248962
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-22",
@@ -5186,11 +5398,15 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
                 "manual.mata-hari.fo579",
                 "manual.mata-hari.schematics",
                 "runtime.mata-hari.stock-gameplay"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5198,7 +5414,7 @@
             "y": 0.25013
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-22",
@@ -5243,11 +5459,15 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
                 "manual.mata-hari.fo579",
                 "manual.mata-hari.schematics",
                 "runtime.mata-hari.stock-gameplay"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5255,7 +5475,7 @@
             "y": 0.319538
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-22",
@@ -5282,6 +5502,7 @@
       "kind": "coil",
       "label": "Left slingshot coil",
       "physical": {
+        "notes": "The placement is the opening through which the kicker arm strikes the rubber.",
         "part_number": "AN-26-1200"
       },
       "provenance": {
@@ -5299,20 +5520,24 @@
             "id": "placement.device.left-slingshot-coil-1",
             "provenance": {
               "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
                 "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
                 "manual.mata-hari.fo579",
                 "manual.mata-hari.schematics",
                 "runtime.mata-hari.stock-gameplay"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.2308,
-            "y": 0.706044
+            "x": 0.219,
+            "y": 0.721
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-22",
@@ -5340,7 +5565,7 @@
       "label": "Left drop bank reset",
       "physical": {
         "assembly_part_number": "AS-2795-45",
-        "notes": "One side-mounted coil lifts the shared reset arm. A6 draws two symbols on the branch. The factory parts count and the photographed assemblies establish one fitted coil per bank. The placement is an approximate actuator effect projection.",
+        "notes": "One side-mounted coil lifts the shared reset arm. A6 draws two symbols on the branch. The factory parts count and the photographed assemblies establish one fitted coil per bank. The placement is the coil itself, which hangs below the front end of the bank, located from three photographs of two machines.",
         "part_number": "NO-26-1900",
         "quantity": 1
       },
@@ -5362,20 +5587,22 @@
             "id": "placement.device.left-drop-bank-reset-1",
             "provenance": {
               "source_refs": [
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
                 "photo.mata-hari.underside",
-                "manual.mata-hari.bally-parts-1979",
-                "photo.mata-hari.drop-bank-restoration",
-                "vpx-table.mata-hari-1978"
+                "manual.mata-hari.fo579",
+                "manual.mata-hari.schematics",
+                "runtime.mata-hari.stock-gameplay"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.14,
-            "y": 0.44
+            "x": 0.154,
+            "y": 0.485
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-22",
@@ -5402,6 +5629,7 @@
       "kind": "coil",
       "label": "Right slingshot coil",
       "physical": {
+        "notes": "The placement is the opening through which the kicker arm strikes the rubber.",
         "part_number": "AN-26-1200"
       },
       "provenance": {
@@ -5419,20 +5647,24 @@
             "id": "placement.device.right-slingshot-coil-1",
             "provenance": {
               "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
                 "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
                 "manual.mata-hari.fo579",
                 "manual.mata-hari.schematics",
                 "runtime.mata-hari.stock-gameplay"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.669777,
-            "y": 0.71015
+            "x": 0.681,
+            "y": 0.723
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-22",
@@ -5460,7 +5692,7 @@
       "label": "Right drop bank reset",
       "physical": {
         "assembly_part_number": "AS-2795-44",
-        "notes": "One side-mounted coil lifts the shared reset arm. A6 draws two symbols on the branch. The factory parts count and the photographed assemblies establish one fitted coil per bank. The placement is an approximate actuator effect projection.",
+        "notes": "One side-mounted coil lifts the shared reset arm. A6 draws two symbols on the branch. The factory parts count and the photographed assemblies establish one fitted coil per bank. The placement is the coil itself, which hangs below the front end of the bank, located from three photographs of two machines.",
         "part_number": "NO-26-1900",
         "quantity": 1
       },
@@ -5482,20 +5714,22 @@
             "id": "placement.device.right-drop-bank-reset-1",
             "provenance": {
               "source_refs": [
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
                 "photo.mata-hari.underside",
-                "manual.mata-hari.bally-parts-1979",
-                "photo.mata-hari.drop-bank-restoration",
-                "vpx-table.mata-hari-1978"
+                "manual.mata-hari.fo579",
+                "manual.mata-hari.schematics",
+                "runtime.mata-hari.stock-gameplay"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.76,
-            "y": 0.45
+            "x": 0.733,
+            "y": 0.502
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-22",
@@ -5514,7 +5748,7 @@
         "group": "pinmame.output.solenoid"
       },
       "id": "device.unfitted-continuous-line-pb4",
-      "kind": "virtual",
+      "kind": "coil",
       "label": "Unfitted continuous line PB4",
       "physical": {
         "notes": "Factory harness leaves this line unfitted. The stock U6 power-up PIA register test explains its brief assertion. All 26 follow-up traces across the six exact drivers show one assertion during boot only. The stock operator solenoid sweep skips it."
@@ -5538,7 +5772,7 @@
           ],
           "status": "validated"
         },
-        "reason": "no_physical_device",
+        "reason": "unused",
         "status": "not_applicable"
       },
       "wiring": {
@@ -5574,6 +5808,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin-door"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5618,6 +5855,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.relay"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5647,7 +5887,7 @@
         "group": "pinmame.output.solenoid"
       },
       "id": "device.unfitted-continuous-line-pb7",
-      "kind": "virtual",
+      "kind": "coil",
       "label": "Unfitted continuous line PB7",
       "physical": {
         "notes": "Factory harness leaves this line unfitted. The stock U6 power-up PIA register test explains its brief assertion. All 26 follow-up traces across the six exact drivers show one assertion during boot only. The stock operator solenoid sweep skips it."
@@ -5671,7 +5911,7 @@
           ],
           "status": "validated"
         },
-        "reason": "no_physical_device",
+        "reason": "unused",
         "status": "not_applicable"
       },
       "wiring": {
@@ -5743,11 +5983,17 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
                 "manual.mata-hari.fo579",
                 "manual.mata-hari.schematics",
                 "runtime.mata-hari.stock-gameplay"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5755,7 +6001,7 @@
             "y": 0.822522
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-22",
@@ -5831,11 +6077,17 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
                 "manual.mata-hari.fo579",
                 "manual.mata-hari.schematics",
                 "runtime.mata-hari.stock-gameplay"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5843,7 +6095,7 @@
             "y": 0.822522
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-22",
@@ -5887,11 +6139,18 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside-front",
+                "photo.mata-hari.underside",
                 "manual.mata-hari.lamp-driver",
-                "vpx-script.mata-hari-1978",
-                "photo.mata-hari.playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5899,7 +6158,7 @@
             "y": 0.824857
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -5942,11 +6201,18 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside-front",
+                "photo.mata-hari.underside",
                 "manual.mata-hari.lamp-driver",
-                "vpx-script.mata-hari-1978",
-                "photo.mata-hari.playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5954,7 +6220,7 @@
             "y": 0.718734
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -5997,11 +6263,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
+                "photo.mata-hari.underside",
                 "manual.mata-hari.lamp-driver",
-                "vpx-script.mata-hari-1978",
-                "photo.mata-hari.playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6009,7 +6283,7 @@
             "y": 0.61287
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -6133,11 +6407,20 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
+                "photo.mata-hari.underside",
                 "manual.mata-hari.lamp-driver",
-                "vpx-script.mata-hari-1978",
-                "photo.mata-hari.playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6145,7 +6428,7 @@
             "y": 0.524415
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -6188,11 +6471,20 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
+                "photo.mata-hari.underside",
                 "manual.mata-hari.lamp-driver",
-                "vpx-script.mata-hari-1978",
-                "photo.mata-hari.playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6200,7 +6492,7 @@
             "y": 0.52479
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -6347,6 +6639,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -6429,6 +6724,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -6474,6 +6772,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -6519,6 +6820,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -6571,11 +6875,18 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside-front",
+                "photo.mata-hari.underside",
                 "manual.mata-hari.lamp-driver",
-                "vpx-script.mata-hari-1978",
-                "photo.mata-hari.playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6583,7 +6894,7 @@
             "y": 0.798651
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -6626,11 +6937,18 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside-front",
+                "photo.mata-hari.underside",
                 "manual.mata-hari.lamp-driver",
-                "vpx-script.mata-hari-1978",
-                "photo.mata-hari.playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6638,7 +6956,7 @@
             "y": 0.692527
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -6681,11 +6999,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
+                "photo.mata-hari.underside",
                 "manual.mata-hari.lamp-driver",
-                "vpx-script.mata-hari-1978",
-                "photo.mata-hari.playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6693,7 +7019,7 @@
             "y": 0.580825
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -6817,11 +7143,20 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
+                "photo.mata-hari.underside",
                 "manual.mata-hari.lamp-driver",
-                "vpx-script.mata-hari-1978",
-                "photo.mata-hari.playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6829,7 +7164,7 @@
             "y": 0.524271
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -6872,11 +7207,20 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
+                "photo.mata-hari.underside",
                 "manual.mata-hari.lamp-driver",
-                "vpx-script.mata-hari-1978",
-                "photo.mata-hari.playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6884,7 +7228,7 @@
             "y": 0.52505
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -6982,7 +7326,7 @@
       "label": "Saucer 5X potential",
       "physical": {
         "location": "Playfield",
-        "notes": "One 5X potential socket is modelled at the arrow head. The two 1978 lights shade one insert. Its exact factory socket centre remains unverified.",
+        "notes": "One socket. The two script lights of this address shade the head and the shaft of one arrow insert.",
         "part_number": "E-125-22",
         "quantity": 1
       },
@@ -7002,12 +7346,18 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
-                "manual.mata-hari.lamp-driver",
-                "photo.mata-hari.bare-playfield",
                 "vpx-table.mata-hari-unclepaulie-2-0-0",
-                "vpx-script.mata-hari-unclepaulie-2-0-0"
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
+                "manual.mata-hari.lamp-driver",
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7015,7 +7365,7 @@
             "y": 0.220784
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -7051,6 +7401,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7084,7 +7437,7 @@
       "label": "5X bonus multiplier",
       "physical": {
         "location": "Playfield",
-        "notes": "One physical socket. A registered underside aperture supports the arrowhead-side VPX anchor. The other script light fills the same insert.",
+        "notes": "One socket. The two script lights of this address shade the head and the shaft of one arrow insert.",
         "part_number": "E-125-22",
         "quantity": 1
       },
@@ -7104,12 +7457,20 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
-                "manual.mata-hari.lamp-driver",
-                "photo.mata-hari.arrow-sockets",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
                 "photo.mata-hari.underside",
-                "photo.mata-hari.bare-playfield"
+                "manual.mata-hari.lamp-driver",
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7117,7 +7478,7 @@
             "y": 0.633058
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -7153,6 +7514,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7198,6 +7562,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7243,6 +7610,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7295,11 +7665,18 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside-front",
+                "photo.mata-hari.underside",
                 "manual.mata-hari.lamp-driver",
-                "vpx-script.mata-hari-1978",
-                "photo.mata-hari.playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7307,7 +7684,7 @@
             "y": 0.771925
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -7350,11 +7727,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
+                "photo.mata-hari.underside",
                 "manual.mata-hari.lamp-driver",
-                "vpx-script.mata-hari-1978",
-                "photo.mata-hari.playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7362,7 +7747,7 @@
             "y": 0.666061
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -7405,11 +7790,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
+                "photo.mata-hari.underside",
                 "manual.mata-hari.lamp-driver",
-                "vpx-script.mata-hari-1978",
-                "photo.mata-hari.playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7417,7 +7810,7 @@
             "y": 0.580825
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -7441,7 +7834,7 @@
       "label": "B lane lamps",
       "physical": {
         "location": "Playfield",
-        "notes": "A5/A6 specify two bulbs, one for each B indicator. The upper round insert and side arrow head are observed anchors. The original underside photo obscures the side terminal.",
+        "notes": "Two bulbs in parallel, which the playfield sheet prints as X2: the round insert of the upper right B lane and the arrow of the side B lane.",
         "part_number": "E-125-22",
         "quantity": 2
       },
@@ -7461,12 +7854,18 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
-                "manual.mata-hari.lamp-driver",
-                "photo.mata-hari.bare-playfield",
                 "vpx-table.mata-hari-unclepaulie-2-0-0",
-                "vpx-script.mata-hari-unclepaulie-2-0-0"
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
+                "photo.mata-hari.b-underside",
+                "manual.mata-hari.lamp-driver",
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7478,12 +7877,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
-                "manual.mata-hari.lamp-driver",
-                "photo.mata-hari.bare-playfield",
                 "vpx-table.mata-hari-unclepaulie-2-0-0",
-                "vpx-script.mata-hari-unclepaulie-2-0-0"
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
+                "manual.mata-hari.lamp-driver",
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7491,7 +7897,7 @@
             "y": 0.478607
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -7571,11 +7977,20 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
+                "photo.mata-hari.underside",
                 "manual.mata-hari.lamp-driver",
-                "vpx-script.mata-hari-1978",
-                "photo.mata-hari.playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7583,7 +7998,7 @@
             "y": 0.524509
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -7626,11 +8041,20 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
+                "photo.mata-hari.underside",
                 "manual.mata-hari.lamp-driver",
-                "vpx-script.mata-hari-1978",
-                "photo.mata-hari.playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7638,7 +8062,7 @@
             "y": 0.524909
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -7681,11 +8105,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
+                "photo.mata-hari.underside",
                 "manual.mata-hari.lamp-driver",
-                "vpx-script.mata-hari-1978",
-                "photo.mata-hari.playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7693,7 +8125,7 @@
             "y": 0.633238
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -7741,11 +8173,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
                 "manual.mata-hari.lamp-driver",
-                "photo.mata-hari.playfield",
-                "vpx-table.mata-hari-1977"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7753,7 +8188,7 @@
             "y": 0.319408
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -7777,7 +8212,7 @@
       "label": "Saucer 3X potential",
       "physical": {
         "location": "Playfield",
-        "notes": "One 3X potential socket is modelled at the arrow head. The two 1978 lights shade one insert. Its exact factory socket centre remains unverified.",
+        "notes": "One socket. The two script lights of this address shade the head and the shaft of one arrow insert.",
         "part_number": "E-125-22",
         "quantity": 1
       },
@@ -7797,12 +8232,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
-                "manual.mata-hari.lamp-driver",
-                "photo.mata-hari.bare-playfield",
                 "vpx-table.mata-hari-unclepaulie-2-0-0",
-                "vpx-script.mata-hari-unclepaulie-2-0-0"
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
+                "manual.mata-hari.lamp-driver",
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7810,7 +8252,7 @@
             "y": 0.266321
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -7834,7 +8276,7 @@
       "label": "Playfield shoot again",
       "physical": {
         "location": "Playfield",
-        "notes": "One physical socket. A registered underside aperture supports the arrowhead-side VPX anchor. The other script light fills the same insert.",
+        "notes": "One socket. The two script lights of this address shade one insert.",
         "part_number": "E-125-22",
         "quantity": 1
       },
@@ -7854,12 +8296,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
-                "manual.mata-hari.lamp-driver",
-                "photo.mata-hari.arrow-sockets",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
                 "photo.mata-hari.underside",
-                "photo.mata-hari.bare-playfield"
+                "manual.mata-hari.lamp-driver",
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7867,7 +8316,7 @@
             "y": 0.666996
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -7891,7 +8340,7 @@
       "label": "3X bonus multiplier",
       "physical": {
         "location": "Playfield",
-        "notes": "One physical socket. A registered underside aperture supports the arrowhead-side VPX anchor. The other script light fills the same insert.",
+        "notes": "One socket. The two script lights of this address shade the head and the shaft of one arrow insert.",
         "part_number": "E-125-22",
         "quantity": 1
       },
@@ -7911,12 +8360,18 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
                 "manual.mata-hari.lamp-driver",
-                "photo.mata-hari.arrow-sockets",
-                "photo.mata-hari.underside",
-                "photo.mata-hari.bare-playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7924,7 +8379,7 @@
             "y": 0.665283
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -7960,6 +8415,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -8005,6 +8463,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -8050,6 +8511,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -8103,11 +8567,18 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside-front",
+                "photo.mata-hari.underside",
                 "manual.mata-hari.lamp-driver",
-                "vpx-script.mata-hari-1978",
-                "photo.mata-hari.playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8115,7 +8586,7 @@
             "y": 0.745719
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -8158,11 +8629,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
+                "photo.mata-hari.underside",
                 "manual.mata-hari.lamp-driver",
-                "vpx-script.mata-hari-1978",
-                "photo.mata-hari.playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8170,7 +8649,7 @@
             "y": 0.639855
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -8213,11 +8692,20 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
+                "photo.mata-hari.underside",
                 "manual.mata-hari.lamp-driver",
-                "vpx-script.mata-hari-1978",
-                "photo.mata-hari.playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8225,7 +8713,7 @@
             "y": 0.448884
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -8249,7 +8737,7 @@
       "label": "A lane lamps",
       "physical": {
         "location": "Playfield",
-        "notes": "A5/A6 specify two bulbs, one for each A indicator. The upper round insert and side arrow head are observed anchors. The original underside photo obscures the side terminal.",
+        "notes": "Two bulbs in parallel, which the playfield sheet prints as X2: the round insert of the upper left A lane and the arrow of the side A lane.",
         "part_number": "E-125-22",
         "quantity": 2
       },
@@ -8269,12 +8757,18 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
-                "manual.mata-hari.lamp-driver",
-                "photo.mata-hari.bare-playfield",
                 "vpx-table.mata-hari-unclepaulie-2-0-0",
-                "vpx-script.mata-hari-unclepaulie-2-0-0"
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
+                "photo.mata-hari.b-underside",
+                "manual.mata-hari.lamp-driver",
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8286,12 +8780,17 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
-                "manual.mata-hari.lamp-driver",
-                "photo.mata-hari.bare-playfield",
                 "vpx-table.mata-hari-unclepaulie-2-0-0",
-                "vpx-script.mata-hari-unclepaulie-2-0-0"
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
+                "manual.mata-hari.lamp-driver",
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8299,7 +8798,7 @@
             "y": 0.47731
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -8379,11 +8878,20 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
+                "photo.mata-hari.underside",
                 "manual.mata-hari.lamp-driver",
-                "vpx-script.mata-hari-1978",
-                "photo.mata-hari.playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8391,7 +8899,7 @@
             "y": 0.524509
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -8471,11 +8979,18 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside-front",
+                "photo.mata-hari.underside",
                 "manual.mata-hari.lamp-driver",
-                "vpx-script.mata-hari-1978",
-                "photo.mata-hari.playfield"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8483,7 +8998,7 @@
             "y": 0.630285
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -8531,11 +9046,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
                 "manual.mata-hari.lamp-driver",
-                "photo.mata-hari.playfield",
-                "vpx-table.mata-hari-1977"
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8543,7 +9061,7 @@
             "y": 0.318889
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -8567,7 +9085,7 @@
       "label": "Saucer 2X potential",
       "physical": {
         "location": "Playfield",
-        "notes": "One 2X potential socket is modelled at the arrow head. The two 1978 lights shade one insert. Its exact factory socket centre remains unverified.",
+        "notes": "One socket. The two script lights of this address shade the head and the shaft of one arrow insert.",
         "part_number": "E-125-22",
         "quantity": 1
       },
@@ -8587,12 +9105,18 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
-                "manual.mata-hari.lamp-driver",
-                "photo.mata-hari.bare-playfield",
                 "vpx-table.mata-hari-unclepaulie-2-0-0",
-                "vpx-script.mata-hari-unclepaulie-2-0-0"
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
+                "manual.mata-hari.lamp-driver",
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8600,7 +9124,7 @@
             "y": 0.314193
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -8624,7 +9148,7 @@
       "label": "Apron credit indicator",
       "physical": {
         "location": "Left apron",
-        "notes": "A6 labels J3-13 CREDIT INDICATOR. The production photo shows one socket. UnclePaulie's bulb mesh and the two address-59 lights represent that same fixture, even though its mesh appears in the GI primitive collection. The placement projects the mesh centre into the older table's frame.",
+        "notes": "A6 labels J3-13 CREDIT INDICATOR. One socket under the left of the apron, below a small lens. The placement is its hole in the bare board.",
         "part_number": "E-125-22",
         "quantity": 1
       },
@@ -8633,7 +9157,8 @@
           "pinmame.core.by17.46e1a01a",
           "manual.mata-hari.lamp-driver",
           "manual.mata-hari.schematics",
-          "runtime.mata-hari.stock-service"
+          "runtime.mata-hari.stock-service",
+          "photo.mata-hari.c-top-front"
         ],
         "status": "validated"
       },
@@ -8644,19 +9169,24 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-unclepaulie-2-0-0",
-                "vpx-script.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
                 "photo.mata-hari.underside",
+                "manual.mata-hari.lamp-driver",
                 "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.162939,
-            "y": 0.874696
+            "x": 0.167,
+            "y": 0.883
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -8680,7 +9210,7 @@
       "label": "2X bonus multiplier",
       "physical": {
         "location": "Playfield",
-        "notes": "One physical socket. A registered underside aperture supports the arrowhead-side VPX anchor. The other script light fills the same insert.",
+        "notes": "One socket. The two script lights of this address shade the head and the shaft of one arrow insert.",
         "part_number": "E-125-22",
         "quantity": 1
       },
@@ -8700,12 +9230,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.mata-hari-1978",
-                "manual.mata-hari.lamp-driver",
-                "photo.mata-hari.arrow-sockets",
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front",
                 "photo.mata-hari.underside",
-                "photo.mata-hari.bare-playfield"
+                "manual.mata-hari.lamp-driver",
+                "manual.mata-hari.schematics"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8713,7 +9250,7 @@
             "y": 0.632088
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "AS-2518-23",
@@ -8749,6 +9286,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -8794,6 +9334,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -8839,6 +9382,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -8858,6 +9404,785 @@
         "nominal_voltage_v": 5.4,
         "power_connection": "A2J3-6",
         "voltage_type": "dc"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 1,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.general-illumination",
+      "kind": "gi",
+      "label": "General illumination",
+      "physical": {
+        "location": "Playfield",
+        "notes": "The playfield's bulbs outside the lamp matrix. It is on whenever the machine is on; no driver and no PinMAME output switches it, so its binding is the controller profile's own identity for the string and not an output address. The playfield sheet draws one lamp symbol for the whole string and prints no count, so the 30 sockets are counted on photographs. Every open hole of lamp size in the bare board is accounted for, and each socket hole is measured on scans and photographs of the bare board and checked on the other face. 27 bulbs stand in plain holes; under one stripped board 22 of those sockets still hang on the string's bare wires. The other three light the 3000 arrow below the saucer and the caps of the two upper bumpers. No lamp driver is wired to them, and all three burn on a restored machine on which the three potential arrows below the saucer are dark. Under two boards the 3000 socket carries the string's red and white wires, and on a wired underside the lamp terminals of the upper bumpers have red and white wires, where those of the lower bumpers have the blue of the switched lamps. The caps of the two lower bumpers belong to the controlled lamps 41 and 57.",
+        "quantity": 30
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.mata-hari.schematics",
+          "controller-profile.pinmame-by17",
+          "vpx-table.mata-hari-unclepaulie-2-0-0",
+          "photo.mata-hari.bare-playfield",
+          "photo.mata-hari.underside",
+          "photo.mata-hari.a-underside-sockets",
+          "photo.mata-hari.a-underside-wired",
+          "photo.mata-hari.b-underside",
+          "photo.mata-hari.b-underside-front",
+          "photo.mata-hari.lit-restoration"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.general-illumination.rear-left-outer",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.102,
+            "y": 0.071
+          },
+          {
+            "id": "gi.general-illumination.rear-left-inner",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.181,
+            "y": 0.036
+          },
+          {
+            "id": "gi.general-illumination.rear-right-inner",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
+                "photo.mata-hari.b-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.816,
+            "y": 0.035
+          },
+          {
+            "id": "gi.general-illumination.rear-right-outer",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.897,
+            "y": 0.07
+          },
+          {
+            "id": "gi.general-illumination.arch-left-outer",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.096,
+            "y": 0.17
+          },
+          {
+            "id": "gi.general-illumination.arch-left-inner",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
+                "photo.mata-hari.b-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.221,
+            "y": 0.151
+          },
+          {
+            "id": "gi.general-illumination.arch-right-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
+                "photo.mata-hari.b-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.771,
+            "y": 0.125
+          },
+          {
+            "id": "gi.general-illumination.arch-right-inner",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
+                "photo.mata-hari.b-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.67,
+            "y": 0.152
+          },
+          {
+            "id": "gi.general-illumination.arch-right-outer",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.845,
+            "y": 0.186
+          },
+          {
+            "id": "gi.general-illumination.saucer-left",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.347,
+            "y": 0.15
+          },
+          {
+            "id": "gi.general-illumination.saucer-right",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.559,
+            "y": 0.15
+          },
+          {
+            "id": "gi.general-illumination.left-plastic-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.157,
+            "y": 0.249
+          },
+          {
+            "id": "gi.general-illumination.left-plastic-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.119,
+            "y": 0.305
+          },
+          {
+            "id": "gi.general-illumination.left-plastic-3",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.18,
+            "y": 0.365
+          },
+          {
+            "id": "gi.general-illumination.left-plastic-4",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.118,
+            "y": 0.396
+          },
+          {
+            "id": "gi.general-illumination.right-plastic-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.742,
+            "y": 0.249
+          },
+          {
+            "id": "gi.general-illumination.right-plastic-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.783,
+            "y": 0.305
+          },
+          {
+            "id": "gi.general-illumination.right-plastic-3",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.727,
+            "y": 0.366
+          },
+          {
+            "id": "gi.general-illumination.right-plastic-4",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.783,
+            "y": 0.397
+          },
+          {
+            "id": "gi.general-illumination.left-wall-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
+                "photo.mata-hari.b-underside-front"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.04,
+            "y": 0.522
+          },
+          {
+            "id": "gi.general-illumination.left-wall-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside-front"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.077,
+            "y": 0.586
+          },
+          {
+            "id": "gi.general-illumination.right-wall-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.863,
+            "y": 0.522
+          },
+          {
+            "id": "gi.general-illumination.right-wall-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.825,
+            "y": 0.586
+          },
+          {
+            "id": "gi.general-illumination.left-slingshot-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside-front"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.177,
+            "y": 0.704
+          },
+          {
+            "id": "gi.general-illumination.left-slingshot-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside-front"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.22,
+            "y": 0.748
+          },
+          {
+            "id": "gi.general-illumination.right-slingshot-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.b-underside-front"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.723,
+            "y": 0.707
+          },
+          {
+            "id": "gi.general-illumination.right-slingshot-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.68,
+            "y": 0.751
+          },
+          {
+            "id": "gi.general-illumination.arrow-3000",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield",
+                "photo.mata-hari.a-underside",
+                "photo.mata-hari.a-underside-sockets",
+                "photo.mata-hari.a-underside-wired",
+                "photo.mata-hari.b-underside",
+                "photo.mata-hari.b-underside-front"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.453,
+            "y": 0.371
+          },
+          {
+            "id": "gi.general-illumination.top-left-bumper",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.342,
+            "y": 0.251
+          },
+          {
+            "id": "gi.general-illumination.top-right-bumper",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.mata-hari-unclepaulie-2-0-0",
+                "vpx-table.mata-hari-1978",
+                "photo.mata-hari.a-top",
+                "photo.mata-hari.d-top",
+                "photo.mata-hari.bare-playfield"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.557,
+            "y": 0.251
+          }
+        ],
+        "status": "validated"
+      },
+      "wiring": {
+        "board": "Transformer and rectifier A2, uncontrolled",
+        "nominal_voltage_v": 5.9,
+        "power_connection": "A2J1-8, A2J1-5",
+        "power_wire": "RED (A2J1-8), ORN (A2J1-5)",
+        "return_connection": "A2J1-1, A2J1-2",
+        "return_wire": "WHT (A2J1-1), GRN (A2J1-2)",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 2,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.back-box-fourteen",
+      "kind": "gi",
+      "label": "Back box general illumination, fourteen lamps",
+      "physical": {
+        "location": "Back box insert A1",
+        "notes": "The wiring diagram draws \"GEN. ILL. LAMPS (14)\" between these two pins in the A1 insert. It is on whenever the machine is on; no driver and no PinMAME output switches it, so its binding is the controller profile's own identity for the string and not an output address.",
+        "quantity": 14
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.mata-hari.schematics",
+          "controller-profile.pinmame-by17"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.backglass"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.mata-hari.schematics"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "Transformer and rectifier A2, uncontrolled",
+        "nominal_voltage_v": 5.9,
+        "power_connection": "A2J3-11",
+        "power_wire": "RED",
+        "return_connection": "A2J3-2",
+        "return_wire": "WHT",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 3,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.back-box-sixteen",
+      "kind": "gi",
+      "label": "Back box general illumination, sixteen lamps",
+      "physical": {
+        "location": "Back box insert A1",
+        "notes": "The wiring diagram draws \"GEN ILL. (16) LAMPS\" between these two pins in the A1 insert. It is on whenever the machine is on; no driver and no PinMAME output switches it, so its binding is the controller profile's own identity for the string and not an output address.",
+        "quantity": 16
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.mata-hari.schematics",
+          "controller-profile.pinmame-by17"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.backglass"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.mata-hari.schematics"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "Transformer and rectifier A2, uncontrolled",
+        "nominal_voltage_v": 5.9,
+        "power_connection": "A2J3-10",
+        "power_wire": "ORN",
+        "return_connection": "A2J3-1",
+        "return_wire": "GRN",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 4,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.coin-door",
+      "kind": "gi",
+      "label": "Coin door general illumination",
+      "physical": {
+        "location": "Coin door",
+        "notes": "The cabinet sheet draws three lamps in parallel between these two pins. It is on whenever the machine is on; no driver and no PinMAME output switches it, so its binding is the controller profile's own identity for the string and not an output address.",
+        "quantity": 3
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.mata-hari.schematics",
+          "controller-profile.pinmame-by17"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.coin-door"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.mata-hari.schematics"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "Transformer and rectifier A2, uncontrolled",
+        "nominal_voltage_v": 5.9,
+        "power_connection": "A2J2-1",
+        "power_wire": "YEL-BLK",
+        "return_connection": "A2J2-5",
+        "return_wire": "GRN-RED",
+        "voltage_type": "ac"
       }
     }
   ],
@@ -9101,7 +10426,7 @@
           "method": "manual",
           "path": "evidence/excerpts/bally.mata-hari.1977/lamp-wiring.md",
           "reviewed": true,
-          "sha256": "31df673b6dd297aaf18ca9bfe9faa7a29a1270d7e224c3cddebb32f935b19d3a",
+          "sha256": "b7c250d413adb333d0bb0ac22a7250efc2c23c3510f2598dec940e302db8e97e",
           "transcribed_by": "Mata Hari primary curator"
         }
       ],
@@ -9125,7 +10450,7 @@
           "method": "manual",
           "path": "evidence/excerpts/bally.mata-hari.1977/lamp-wiring.md",
           "reviewed": true,
-          "sha256": "31df673b6dd297aaf18ca9bfe9faa7a29a1270d7e224c3cddebb32f935b19d3a",
+          "sha256": "b7c250d413adb333d0bb0ac22a7250efc2c23c3510f2598dec940e302db8e97e",
           "transcribed_by": "Mata Hari primary curator"
         }
       ],
@@ -9424,7 +10749,7 @@
           "method": "manual",
           "path": "evidence/excerpts/bally.mata-hari.1977/derivative-dip-read-path.md",
           "reviewed": true,
-          "sha256": "98fe522b1e0a04b24c940571d03295755bbfe3ecb0ccb092c724f07a2d08b351",
+          "sha256": "98bbaa3eca28d3e8565d8d91c349a5c13651240051b4d43ce94878e76d907283",
           "transcribed_by": "Mata Hari primary curator"
         }
       ],
@@ -9493,7 +10818,7 @@
           "method": "manual",
           "path": "evidence/excerpts/bally.mata-hari.1977/derivative-dip-read-path.md",
           "reviewed": true,
-          "sha256": "98fe522b1e0a04b24c940571d03295755bbfe3ecb0ccb092c724f07a2d08b351",
+          "sha256": "98bbaa3eca28d3e8565d8d91c349a5c13651240051b4d43ce94878e76d907283",
           "transcribed_by": "Mata Hari primary curator"
         }
       ],
@@ -9671,7 +10996,7 @@
           "method": "manual",
           "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
           "reviewed": true,
-          "sha256": "28d17bc15da0b5644c20a1b2d3a9eb7197e8ed795114938b75cc03f0f7a3feec",
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
           "transcribed_by": "Mata Hari primary curator"
         },
         {
@@ -9715,28 +11040,6 @@
       "uri": "https://pinballprojects.wordpress.com/2014/12/08/drop-target-assemblies/"
     },
     {
-      "acquired_at": "2026-11-20T10:34:40Z",
-      "attribution": "Jason Charlton / Mata Hari Rejuvenation Project",
-      "excerpts": [
-        {
-          "id": "excerpt.mata-hari.fixture-photo-register",
-          "locator": "Bally parts catalog spread and physical socket and switch mount observations",
-          "method": "manual",
-          "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
-          "reviewed": true,
-          "sha256": "28d17bc15da0b5644c20a1b2d3a9eb7197e8ed795114938b75cc03f0f7a3feec",
-          "transcribed_by": "Mata Hari primary curator"
-        }
-      ],
-      "id": "photo.mata-hari.arrow-sockets",
-      "kind": "human_review",
-      "locator": "Populating the New Playfield, Part 1, four lower arrow insert apertures on the CPR replacement panel.",
-      "original_filename": "braid02.jpg",
-      "rights": "NOASSERTION",
-      "sha256": "c3339aa79bde11a8366281976cd8bd2200d94ea7c3dba13a5ecdf15b5bb59eaa",
-      "uri": "https://pinballprojects.wordpress.com/wp-content/uploads/2014/07/braid02.jpg"
-    },
-    {
       "acquired_at": "2026-11-20T10:37:48Z",
       "attribution": "Mark Clayton / Internet Pinball Database",
       "excerpts": [
@@ -9746,7 +11049,7 @@
           "method": "manual",
           "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
           "reviewed": true,
-          "sha256": "28d17bc15da0b5644c20a1b2d3a9eb7197e8ed795114938b75cc03f0f7a3feec",
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
           "transcribed_by": "Mata Hari primary curator"
         }
       ],
@@ -9769,7 +11072,7 @@
           "method": "manual",
           "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
           "reviewed": true,
-          "sha256": "28d17bc15da0b5644c20a1b2d3a9eb7197e8ed795114938b75cc03f0f7a3feec",
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
           "transcribed_by": "Mata Hari primary curator"
         }
       ],
@@ -9812,7 +11115,7 @@
           "method": "manual",
           "path": "evidence/excerpts/bally.mata-hari.1977/vpx-fixtures.md",
           "reviewed": true,
-          "sha256": "effec98aee26878eaf10b4fa4e10af610f444d50fb8a1b244c5d092abd655b45",
+          "sha256": "6fdb2815f1ad765b6dca4174779ca64e17e1ba64e93d09a14eab2f18b9e40299",
           "transcribed_by": "Mata Hari primary curator"
         }
       ],
@@ -9834,7 +11137,7 @@
           "method": "manual",
           "path": "evidence/excerpts/bally.mata-hari.1977/vpx-fixtures.md",
           "reviewed": true,
-          "sha256": "effec98aee26878eaf10b4fa4e10af610f444d50fb8a1b244c5d092abd655b45",
+          "sha256": "6fdb2815f1ad765b6dca4174779ca64e17e1ba64e93d09a14eab2f18b9e40299",
           "transcribed_by": "Mata Hari primary curator"
         }
       ],
@@ -9846,6 +11149,267 @@
       "revision": "vpxtool git:v0.33.3",
       "sha256": "94ccf7835b0d084bad1b5cb677aa9ee4348ea9ceb4b37cbffe12e11a7038682d",
       "uri": "external:pinmame-vpx-sources/bally/mata-hari-1977/unclepaulie-2.0/extracted/script.vbs"
+    },
+    {
+      "acquired_at": "2026-12-23T17:20:26Z",
+      "attribution": "pinmame-game-defs contributors",
+      "id": "controller-profile.pinmame-by17",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Controller profile pinmame.by17 as last changed at the revision given: the public ranges, and the profile-local identities 1-4 for general illumination, which no controller output drives.",
+      "revision": "42ed3c7c2b42b622a5edc86f9b4e7b4ee6d122dd",
+      "uri": "internal:controllers/pinmame/by17.json"
+    },
+    {
+      "acquired_at": "2026-12-24T19:30:46Z",
+      "attribution": "Local analysis of the authorized ROM library",
+      "excerpts": [
+        {
+          "id": "excerpt.mata-hari.option-switches",
+          "locator": "Reads of the option switch copies in two programs, and the same game played with each unassigned switch on and off",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.mata-hari.1977/option-switches.md",
+          "reviewed": true,
+          "sha256": "77f9d1bb8546d407db0701430fa612c3cb60893af353331ff76055058f9e2682",
+          "transcribed_by": "Mata Hari primary curator"
+        }
+      ],
+      "id": "rom.mata-hari.option-switch-reads",
+      "kind": "rom_static_analysis",
+      "license": "NOASSERTION",
+      "locator": "Every instruction of the matahari and mataharb programs that reads a RAM copy of the option switches, with the switches its mask tests, by tools/mata_hari_option_switches.py from the hash-pinned ROM images.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "31e1dbea4ff15163ed44df7ab74c607260067832e6d7d1b2bfa5c9004f385a81",
+      "uri": "internal:tools/seeds/bally/mata-hari-1977-option-switch-reads.json"
+    },
+    {
+      "acquired_at": "2026-12-24T20:11:05Z",
+      "attribution": "Mata Hari curator",
+      "excerpts": [
+        {
+          "id": "excerpt.mata-hari.option-switches",
+          "locator": "Reads of the option switch copies in two programs, and the same game played with each unassigned switch on and off",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.mata-hari.1977/option-switches.md",
+          "reviewed": true,
+          "sha256": "77f9d1bb8546d407db0701430fa612c3cb60893af353331ff76055058f9e2682",
+          "transcribed_by": "Mata Hari primary curator"
+        }
+      ],
+      "id": "runtime.mata-hari.option-switches",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "Scripted games on all six drivers, played with S22 off and on, and with S23 and S24 or S27 changed as controls. The manifest lists every raw run.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "a884673f528758225bd0748b4f3519c7739f594f100b2bc2c57376c7a74ada69",
+      "uri": "external:pinmame-review-artifacts/bally.mata-hari.1977/option-switches/manifest.json"
+    },
+    {
+      "acquired_at": "2026-12-24T19:04:08Z",
+      "attribution": "Pinside contributor",
+      "excerpts": [
+        {
+          "id": "excerpt.mata-hari.fixture-photo-register",
+          "locator": "Bally parts catalog spread and physical socket and switch mount observations",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
+          "reviewed": true,
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
+          "transcribed_by": "Mata Hari primary curator"
+        }
+      ],
+      "id": "photo.mata-hari.a-top",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Post 9305809: the first board bare, with a new printed surface, from above. Retained as external:pinmame-manuals/by-machine/bally.mata-hari.1977/pinside/a-top-bare-9305809-2.jpg.",
+      "original_filename": "a-top-bare-9305809-2.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "45e4e452206fa0502a836234cd96aee9c8840190356cc8a4de21a3e3e708dc31",
+      "uri": "https://pinside.com/pinball/forum/topic/breathing-new-life-into-mata-hari-a-restoration-blog-/page/2#post-9305809"
+    },
+    {
+      "acquired_at": "2026-12-24T19:04:01Z",
+      "attribution": "Pinside contributor",
+      "excerpts": [
+        {
+          "id": "excerpt.mata-hari.fixture-photo-register",
+          "locator": "Bally parts catalog spread and physical socket and switch mount observations",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
+          "reviewed": true,
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
+          "transcribed_by": "Mata Hari primary curator"
+        }
+      ],
+      "id": "photo.mata-hari.a-underside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Post 9230641: the first board bare, from below. Retained as external:pinmame-manuals/by-machine/bally.mata-hari.1977/pinside/a-underside-bare-9230641-1.jpg.",
+      "original_filename": "a-underside-bare-9230641-1.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "9c650c2dca3226876d72f5663fd91bfded8b5c57298afc6277352d6cdb0523ef",
+      "uri": "https://pinside.com/pinball/forum/topic/breathing-new-life-into-mata-hari-a-restoration-blog-#post-9230641"
+    },
+    {
+      "acquired_at": "2026-12-24T19:03:56Z",
+      "attribution": "Pinside contributor",
+      "excerpts": [
+        {
+          "id": "excerpt.mata-hari.fixture-photo-register",
+          "locator": "Bally parts catalog spread and physical socket and switch mount observations",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
+          "reviewed": true,
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
+          "transcribed_by": "Mata Hari primary curator"
+        }
+      ],
+      "id": "photo.mata-hari.a-underside-sockets",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Post 9178800: the first board from below with only its general illumination sockets. Retained as external:pinmame-manuals/by-machine/bally.mata-hari.1977/pinside/a-underside-sockets-9178800-3.jpg.",
+      "original_filename": "a-underside-sockets-9178800-3.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "47492629b6abb49785f95dd3ec7d2587641bd54e80c1f7e1f97ecb658073c85d",
+      "uri": "https://pinside.com/pinball/forum/topic/breathing-new-life-into-mata-hari-a-restoration-blog-#post-9178800"
+    },
+    {
+      "acquired_at": "2026-12-24T19:03:55Z",
+      "attribution": "Pinside contributor",
+      "excerpts": [
+        {
+          "id": "excerpt.mata-hari.fixture-photo-register",
+          "locator": "Bally parts catalog spread and physical socket and switch mount observations",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
+          "reviewed": true,
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
+          "transcribed_by": "Mata Hari primary curator"
+        }
+      ],
+      "id": "photo.mata-hari.a-underside-wired",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Post 9178800: the rear two thirds of the first board from below, wired, the target banks out. Retained as external:pinmame-manuals/by-machine/bally.mata-hari.1977/pinside/a-underside-wired-rear-9178800-2.jpg.",
+      "original_filename": "a-underside-wired-rear-9178800-2.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "b0e579833baf9fdc6c79924fc44c8ae256d0b4f433642f4b2e9947cb865d5d94",
+      "uri": "https://pinside.com/pinball/forum/topic/breathing-new-life-into-mata-hari-a-restoration-blog-#post-9178800"
+    },
+    {
+      "acquired_at": "2026-12-24T19:04:48Z",
+      "attribution": "Pinside contributor",
+      "excerpts": [
+        {
+          "id": "excerpt.mata-hari.fixture-photo-register",
+          "locator": "Bally parts catalog spread and physical socket and switch mount observations",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
+          "reviewed": true,
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
+          "transcribed_by": "Mata Hari primary curator"
+        }
+      ],
+      "id": "photo.mata-hari.b-underside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Post 2219210: a second board from below, wired. Retained as external:pinmame-manuals/by-machine/bally.mata-hari.1977/pinside/b-underside-wired-2219210-1.jpg.",
+      "original_filename": "b-underside-wired-2219210-1.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "ea355c2077aa84856bbd17793dab2299b8f841d9b6daa68c1314d08dc84f336a",
+      "uri": "https://pinside.com/pinball/forum/topic/my-first-playfield-swap-it-begins/page/3#post-2219210"
+    },
+    {
+      "acquired_at": "2026-12-24T19:04:48Z",
+      "attribution": "Pinside contributor",
+      "excerpts": [
+        {
+          "id": "excerpt.mata-hari.fixture-photo-register",
+          "locator": "Bally parts catalog spread and physical socket and switch mount observations",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
+          "reviewed": true,
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
+          "transcribed_by": "Mata Hari primary curator"
+        }
+      ],
+      "id": "photo.mata-hari.b-underside-front",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Post 2219210: the front of the second board from below. Retained as external:pinmame-manuals/by-machine/bally.mata-hari.1977/pinside/b-underside-wired-front-2219210-0.jpg.",
+      "original_filename": "b-underside-wired-front-2219210-0.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "afd61f312d48a883ee6f9631a8cbe7905dc5fb22b1b273d8da6f06c5609a8723",
+      "uri": "https://pinside.com/pinball/forum/topic/my-first-playfield-swap-it-begins/page/3#post-2219210"
+    },
+    {
+      "acquired_at": "2026-12-24T19:04:51Z",
+      "attribution": "Pinside contributor",
+      "excerpts": [
+        {
+          "id": "excerpt.mata-hari.fixture-photo-register",
+          "locator": "Bally parts catalog spread and physical socket and switch mount observations",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
+          "reviewed": true,
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
+          "transcribed_by": "Mata Hari primary curator"
+        }
+      ],
+      "id": "photo.mata-hari.c-top-front",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Post 6792904: the front of the third board from above without its apron, with the outhole kicker on the wood and the credit bulb. Retained as external:pinmame-manuals/by-machine/bally.mata-hari.1977/pinside/c-top-front-6792904-1.jpg.",
+      "original_filename": "c-top-front-6792904-1.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "3c3ed68c94ff159c2315883c48ca8ce0983a2b22abbb8e0f6b2bd27930523a7a",
+      "uri": "https://pinside.com/pinball/forum/topic/mata-hari-playfield-repair-roadkill-style#post-6792904"
+    },
+    {
+      "acquired_at": "2026-12-24T19:04:55Z",
+      "attribution": "Pinside contributor",
+      "excerpts": [
+        {
+          "id": "excerpt.mata-hari.fixture-photo-register",
+          "locator": "Bally parts catalog spread and physical socket and switch mount observations",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
+          "reviewed": true,
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
+          "transcribed_by": "Mata Hari primary curator"
+        }
+      ],
+      "id": "photo.mata-hari.c-top-right-target-bank",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Post 6798238: the right target bank of a third machine from above, with the rebound contact standing through the opening behind it. Retained as external:pinmame-manuals/by-machine/bally.mata-hari.1977/pinside/c-top-right-target-bank-6798238-2.jpg.",
+      "original_filename": "c-top-right-target-bank-6798238-2.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "b59336b7bf3adc7cfc20668d3b278895df02953d6a0a407d2372b14d9dba5318",
+      "uri": "https://pinside.com/pinball/forum/topic/mata-hari-playfield-repair-roadkill-style#post-6798238"
+    },
+    {
+      "acquired_at": "2026-12-24T19:04:21Z",
+      "attribution": "Pinside contributor",
+      "excerpts": [
+        {
+          "id": "excerpt.mata-hari.fixture-photo-register",
+          "locator": "Bally parts catalog spread and physical socket and switch mount observations",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
+          "reviewed": true,
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
+          "transcribed_by": "Mata Hari primary curator"
+        }
+      ],
+      "id": "photo.mata-hari.d-top",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Post 3853092: a worn board, stripped, from above. Retained as external:pinmame-manuals/by-machine/bally.mata-hari.1977/pinside/d-top-bare-3853092-0.jpg.",
+      "original_filename": "d-top-bare-3853092-0.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "b7a69ba6a57d5eea4b2b57d3046959de577527d9209985a884860ff773097691",
+      "uri": "https://pinside.com/pinball/forum/topic/mata-hari-revisited#post-3853092"
     }
   ]
 }

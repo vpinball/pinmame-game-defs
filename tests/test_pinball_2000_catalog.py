@@ -89,12 +89,12 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Star Wars Trilogy's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 87,
+				"author_ready_count": 88,
 				"driver_count": 2981,
 				"game_count": 819,
 				"machine_count": 842,
 				"non_game_count": 23,
-				"partial_count": 729,
+				"partial_count": 728,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

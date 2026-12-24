@@ -704,7 +704,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 698 | 1978 | Space Riders | Atari | partial | 13% |
 | 699 | 1978 | Dolly Parton | Bally | partial | 19% |
 | 700 | 1978 | Lost World | Bally | partial | 19% |
-| 701 | 1978 | Mata Hari | Bally | partial | 88% |
+| 701 | 1978 | Mata Hari | Bally | author_ready | 100% |
 | 702 | 1978 | Playboy | Bally | partial | 88% |
 | 703 | 1978 | Silverball Mania | Bally | partial | 19% |
 | 704 | 1978 | Strikes and Spares | Bally | author_ready | 100% |

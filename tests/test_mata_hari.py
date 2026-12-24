@@ -6,6 +6,7 @@ from collections import Counter
 from hashlib import sha1, sha256
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import unittest
@@ -90,7 +91,7 @@ class MataHariTests(unittest.TestCase):
         self.assertEqual(set(drivers), {d["id"] for d in linked})
         self.assertEqual({curator.ID}, {d["machine_id"] for d in linked})
         self.assertEqual({file_sha256(curator.DEFINITION)}, {d["definition_sha256"] for d in linked})
-        self.assertEqual(88, next(m["completion_score"] for m in catalog["machines"] if m["id"] == curator.ID))
+        self.assertEqual(100, next(m["completion_score"] for m in catalog["machines"] if m["id"] == curator.ID))
         self.assertFalse(any(m["id"] == "stub.pinmame.matahari" for m in catalog["machines"]))
         note = curator.KNOWLEDGE.read_text(encoding="utf-8")
         self.assertIn("September 26, 1977", note)
@@ -109,17 +110,19 @@ class MataHariTests(unittest.TestCase):
         self.assertEqual({-7, -6, -5} | set(range(1, 49)) | set(range(81, 89)), set(self.switches))
         dips = by_group(self.record["inputs"], "pinmame.input.dip")
         self.assertEqual(set(range(1, 33)), set(dips))
-        self.assertEqual({14, 15, 29}, {n for n, dip in dips.items() if dip["availability"] == "optional"})
-        self.assertEqual({22}, {n for n, dip in dips.items() if dip["availability"] == "unknown"})
+        self.assertEqual({14, 15, 22, 29}, {n for n, dip in dips.items() if dip["availability"] == "optional"})
+        self.assertFalse(any(dip["availability"] == "unknown" for dip in dips.values()))
         self.assertFalse(any(dip["availability"] == "unused" for dip in dips.values()))
         for n in (14, 15, 22, 29):
             self.assertEqual(f"dip.s{n}-unverified-option", dips[n]["id"])
-            self.assertEqual("observed" if n == 22 else "validated", dips[n]["provenance"]["status"])
-            self.assertLessEqual({curator.STOCK_CODE, curator.DERIVATIVE_DIP_CODE}, set(dips[n]["provenance"]["source_refs"]))
+            self.assertEqual("validated", dips[n]["provenance"]["status"])
+            self.assertLessEqual({curator.STOCK_CODE, curator.DERIVATIVE_DIP_CODE, curator.OPTION_CODE, curator.OPTION_PLAY},
+                                 set(dips[n]["provenance"]["source_refs"]))
         for n in (14, 15, 22):
             self.assertIn(curator.MATATEST_DIP_STARTUP, dips[n]["provenance"]["source_refs"])
         for n in (14, 15):
             self.assertEqual(f"S{n} Revision 7 attract timer seed (unassigned in factory firmware)", dips[n]["label"])
+        self.assertEqual("S22 Unassigned in factory firmware", dips[22]["label"])
         self.assertEqual("S29 V22 award table (unassigned in factory firmware)", dips[29]["label"])
         self.assertIn(curator.QUENCH, dips[29]["provenance"]["source_refs"])
         self.assertEqual("optional", self.switches[11]["availability"])
@@ -144,43 +147,70 @@ class MataHariTests(unittest.TestCase):
             self.assertIn(curator.STOCK_CODE, device["provenance"]["source_refs"])
             self.assertIn(curator.FOLLOWUP_PLAY, device["provenance"]["source_refs"])
             self.assertEqual("validated", device["provenance"]["status"])
-        self.assertTrue(all(d["kind"] not in {"gi", "flasher"} for d in self.record["outputs"]))
+        self.assertFalse(any(d["kind"] == "flasher" for d in self.record["outputs"]))
 
-    def test_partial_and_deterministic(self):
-        self.assertEqual("partial", self.record["coverage"]["status"])
-        self.assertEqual(["input_semantics", "spatial_placement"], self.record["coverage"]["missing"])
-        self.assertEqual("pinmame-spatial-blockers", self.report["format"])
+    def test_general_illumination(self):
+        strings = by_group(self.record["outputs"], "physical.output.gi")
+        self.assertEqual({1: 30, 2: 14, 3: 16, 4: 3}, {n: d["physical"]["quantity"] for n, d in strings.items()})
+        self.assertEqual({"gi"}, {d["kind"] for d in strings.values()})
+        playfield = strings[1]["spatial"]["placements"]
+        self.assertEqual([f"gi.general-illumination.{name}" for name in curator.GI_SOCKETS], [p["id"] for p in playfield])
+        self.assertEqual({"cabinet_or_service"}, {strings[n]["spatial"]["reason"] for n in (2, 3, 4)})
+        # The factory's pins and wire colours, read back from the transcription of the wiring diagram.
+        pins = {pin: (code, caption) for pin, code, caption in curator.table_rows("lamp-wiring", "| Pin | Wire | TO |")}
+        self.assertEqual(["1", "2", "5", "8"], sorted(pin for pin, (_, caption) in pins.items() if caption.startswith("GEN. ILL.")))
+        wiring = strings[1]["wiring"]
+        for pin, (code, caption) in pins.items():
+            if caption.startswith("GEN. ILL."):
+                side = "return" if "RET" in caption else "power"
+                self.assertIn(f"A2J1-{pin}", wiring[f"{side}_connection"])
+                self.assertIn(f"{curator.wire(code)} (A2J1-{pin})", wiring[f"{side}_wire"])
+        # No bulb is counted twice: a lit insert or cap is either a controlled lamp or part of the string.
+        lamps = {(p["x"], p["y"]) for d in self.lamps.values() for p in d["spatial"].get("placements", [])}
+        for place in playfield:
+            self.assertTrue(all(abs(place["x"] - x) > 0.02 or abs(place["y"] - y) > 0.02 for x, y in lamps), place["id"])
+        # Every open hole that a reader listed on the bare board is explained, and each plain socket hole is among them.
+        holes = self.report["photo_register"]["open_holes"]
+        self.assertTrue(all("position" in hole or "part" in hole for hole in holes))
+        plain = {name for name in curator.GI_SOCKETS.values() if name.startswith("socket-")}
+        self.assertEqual(27, len(plain))
+        self.assertLessEqual(plain, {hole.get("position") for hole in holes})
+
+    def test_author_ready_and_deterministic(self):
+        self.assertEqual("author_ready", self.record["coverage"]["status"])
+        self.assertEqual([], self.record["coverage"]["missing"])
+        self.assertEqual("pinmame-spatial-audit", self.report["format"])
+        self.assertFalse((ROOT / f"machines/partial/bally/{curator.SLUG}.json").exists())
+        for device in self.record["inputs"] + self.record["outputs"]:
+            self.assertEqual("validated", device["provenance"]["status"], device["id"])
+            self.assertIn(device["spatial"]["status"], {"validated", "not_applicable"}, device["id"])
+            placements = device["spatial"].get("placements", [])
+            self.assertTrue(all(p["provenance"]["status"] == "validated" for p in placements), device["id"])
+            if placements and device["binding"]["device"] != 7:
+                self.assertEqual(len(placements), device.get("physical", {}).get("quantity", 1), device["id"])
         for n in (36, 52):
             self.assertEqual(2, self.lamps[n]["physical"]["quantity"])
-            self.assertEqual(2, len(self.lamps[n]["spatial"]["placements"]))
-        for n, side, point in ((13, "left", (0.14, 0.44)), (15, "right", (0.76, 0.45))):
+            # One upper insert and one side insert.
+            self.assertEqual({True, False}, {p["y"] < 0.2 for p in self.lamps[n]["spatial"]["placements"]})
+        for n, side in ((13, "left"), (15, "right")):
             self.assertEqual(1, self.coils[n]["physical"]["quantity"])
-            self.assertEqual("observed", self.coils[n]["spatial"]["status"])
             placement, = self.coils[n]["spatial"]["placements"]
-            self.assertEqual(("effect", *point), (placement["role"], placement["x"], placement["y"]))
+            self.assertEqual("effect", placement["role"])
+            # The coil hangs below the front end of its own bank.
+            front = self.switches[21 if side == "left" else 17]["spatial"]["placements"][0]
+            self.assertLess(abs(placement["x"] - front["x"]), 0.05)
+            self.assertTrue(front["y"] < placement["y"] < front["y"] + 0.1)
             mechanism = next(m for m in self.record["mechanisms"] if m["id"] == f"mech.{side}-four-drop-bank")
             self.assertEqual([self.coils[n]["id"]], mechanism["actuators"])
             self.assertEqual(4, len(mechanism["sensors"]))
             self.assertIn(curator.CHARLTON, mechanism["provenance"]["source_refs"])
         for n in (41, 57):
-            self.assertEqual("observed", self.lamps[n]["spatial"]["status"])
-            self.assertEqual(1, len(self.lamps[n]["spatial"]["placements"]))
             self.assertLessEqual({curator.A5, curator.AB_PLAY, curator.CORPUS},
                                  set(self.lamps[n]["provenance"]["source_refs"]))
         self.assertEqual(16, self.report["factory_callouts"]["validated"])
         self.assertEqual([9, 8, 7, 6], [
             int(self.report["placement_objects"][self.switches[n]["id"]][0][-1]) for n in range(17, 21)
         ])
-        self.assertTrue(all(self.switches[n]["spatial"]["status"] == "validated" for n in range(17, 21)))
-        self.assertEqual([0.222, 0.578], self.report["photo_registration"]["panel_tilt_xy"])
-        self.assertEqual([], self.report["unplaced_switches"])
-        self.assertEqual([], self.report["unplaced_solenoid_drives"])
-        self.assertEqual([28, 43, 44, 60], self.report["photo_registration"]["arrow_outputs"])
-        credit, = self.lamps[59]["spatial"]["placements"]
-        self.assertEqual((0.162939, 0.874696), (credit["x"], credit["y"]))
-        self.assertIn(curator.GEOMETRY_UNCLE, credit["provenance"]["source_refs"])
-        self.assertEqual({"Light.GI_Bulb15", "Light.GI_Bulb24", "Light.GI_Bulb25", "Light.GI_Bulb26"},
-                         set(self.report["observed_gi_subset"]))
         for source in self.record["sources"]:
             for excerpt in source.get("excerpts", []):
                 self.assertEqual(excerpt["sha256"], file_sha256(ROOT / excerpt["path"]))
@@ -190,18 +220,29 @@ class MataHariTests(unittest.TestCase):
         subprocess.run([sys.executable, "-B", str(ROOT / "tools/curate_mata_hari.py"), "--check"],
                        cwd=ROOT, check=True, capture_output=True)
 
-    def test_fixture_registration_rejects_unsupported_lamp_anchors(self):
+    def test_placements_follow_the_photographs(self):
         geometry = load_json(curator.SEEDS / f"{curator.SLUG}-geometry.json")["1978"]
+        board = curator.Board(geometry)
+        # Sides: the board is nearly symmetric, so each pair has to keep its left and its right.
+        for first, second in ((36, 35), (38, 37), (40, 39), (29, 28), (34, 33)):
+            left, right = (min(p["x"] for p in self.switches[n]["spatial"]["placements"]) for n in (first, second))
+            self.assertLess(left, right)
+        # A light that does not lie on its opening is refused.
+        with self.assertRaisesRegex(ValueError, "does not lie on the opening"):
+            board.locate("Light.L28a@insert-3x")
         register = load_json(curator.PHOTO_REGISTER)
-        arrow = register["arrow_sockets"]["targets"]["28"]
-        arrow["object"], arrow["effect"] = arrow["effect"], arrow["object"]
-        with self.assertRaisesRegex(ValueError, "chosen socket anchor for lamp 28"):
-            curator.build_lamps(geometry, register)
-
-        register = load_json(curator.PHOTO_REGISTER)
-        register["independent_table"]["feature_targets"]["26"][0][0] = "Light.L26b"
-        with self.assertRaisesRegex(ValueError, "no longer corroborates Light.L26b"):
-            curator.build_lamps(geometry, register)
+        moved = register["pages"]["scan-2"]["reads"]["stem-left-targets"]
+        moved["pixel"] = [moved["pixel"][0] + 0.03 * 3584, moved["pixel"][1]]
+        objects = {name: curator.normalize(geometry, name) for name in geometry["objects"] if name not in curator.OFF_BOARD}
+        with self.assertRaisesRegex(ValueError, "stem-left-targets"):
+            curator.playfield_register.evaluate(register, objects)
+        cameras = load_json(curator.CAMERAS)
+        size = register["pages"]["scan-2"]["image"]
+        picture = {f"picture:{name}": (read["pixel"][0] / size["width"], read["pixel"][1] / size["height"])
+                   for name, read in load_json(curator.PHOTO_REGISTER)["pages"]["scan-2"]["reads"].items()}
+        cameras["photos"]["e-underside"]["reads"]["reset-coil-left-middle"][0] += 60
+        with self.assertRaisesRegex(ValueError, "reset-coil-left"):
+            curator.photo_cameras.evaluate(cameras, picture)
 
     @unittest.skipUnless(os.getenv("PINMAME_MANUALS_ROOT"), "retained manuals root unavailable")
     def test_factory_bytes(self):
@@ -214,6 +255,10 @@ class MataHariTests(unittest.TestCase):
         details = next(s for s in self.record["sources"] if s["id"] == curator.DETAIL)
         self.assertEqual(details["sha256"], file_sha256(directory / details["original_filename"]))
         self.assertEqual(curator.LIT_PLAYFIELD_SHA256, file_sha256(directory / curator.LIT_PLAYFIELD_FILE))
+        self.assertEqual(curator.PINSIDE_MANIFEST, check_manifest(directory / "pinside", curator.ID))
+        for filename, digest, *_ in curator.PINSIDE_PHOTOS.values():
+            self.assertEqual(digest, file_sha256(directory / "pinside" / filename))
+        self.measured_images("manuals", Path(os.environ["PINMAME_MANUALS_ROOT"]))
         for filename, digest in curator.CHARLTON_FILES.items():
             self.assertEqual(digest, file_sha256(directory / "charlton-2014" / filename))
         filename, digest = curator.FOLLOWUP_FILES[curator.OLIVER_REV7]
@@ -222,8 +267,18 @@ class MataHariTests(unittest.TestCase):
         render = Path(os.environ["PINMAME_MANUALS_ROOT"]) / page["relative_path"]
         self.assertEqual(page["sha256"], file_sha256(render))
 
+    def measured_images(self, root_name, root):
+        """The pictures behind the two seeds are the retained files."""
+        images = [page["image"] for seed, key in ((curator.PHOTO_REGISTER, "pages"), (curator.CAMERAS, "photos"))
+                  for page in load_json(seed)[key].values()]
+        checked = [image for image in images if image["root"] == root_name]
+        self.assertTrue(checked)
+        for image in checked:
+            self.assertEqual(image["sha256"], file_sha256(root / image["path"]), image["path"])
+
     @unittest.skipUnless(os.getenv("PINMAME_VPX_SOURCES_ROOT"), "retained VPX root unavailable")
     def test_extraction_and_exact_geometry(self):
+        self.measured_images("vpx-sources", Path(os.environ["PINMAME_VPX_SOURCES_ROOT"]))
         directory = Path(os.environ["PINMAME_VPX_SOURCES_ROOT"]) / "bally" / curator.SLUG
         seed = load_json(curator.SEEDS / f"{curator.SLUG}-geometry.json")
         points_primary = {}
@@ -278,13 +333,6 @@ class MataHariTests(unittest.TestCase):
         self.assertEqual((table["file_count"], table["file_bytes"]), (len(listed), sum(row["size"] for row in listed)))
         self.assertEqual(table["script_sha256"], file_sha256(extraction / "script.vbs"))
         collections = {row["name"]: row["items"] for row in load_json(extraction / "collections.json")}
-        independent = load_json(curator.PHOTO_REGISTER)["independent_table"]
-        fixtures = [(name, coords) for targets in independent["feature_targets"].values() for _, name, coords in targets]
-        fixtures.append((independent["apron_credit"]["emitter"], independent["apron_credit"]["raw_xy"]))
-        for name, expected in fixtures:
-            path = extraction / "gameitems" / f"Primitive.{name}.json"
-            kind, _, obj = _item_record(path, load_json(path))
-            self.assertEqual(tuple(expected), _item_point(kind, obj)[:2], name)
         self.assertIn("Bulb_Prim_028", collections["GIBulbPrims"])
         for name in ("l59", "l59a"):
             self.assertIn(name, collections["AllLamps"])
@@ -595,6 +643,83 @@ class MataHariTests(unittest.TestCase):
                 index = next(i for i, row in enumerate(service) if display_text(row, 5) == "12")
                 self.assertEqual(["11", "12", "13"], [display_text(row, 5) for row in service[index - 1:index + 2]])
                 self.assertEqual([str(saved)] * 4, [display_text(service[index], i) for i in range(4)])
+
+    @unittest.skipUnless(os.getenv("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained option-switch runs unavailable")
+    def test_option_switch_comparison(self):
+        root = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]) / curator.ID / "option-switches"
+        self.assertEqual(curator.OPTION_MANIFEST, check_manifest(root, curator.ID))
+        rows = [[cell.strip("`") for cell in row] for row in curator.table_rows("option-switches", "| Driver | Game | Switch changed")]
+        runs = {}
+
+        def played(driver, game, setting):
+            if (driver, game, setting) not in runs:
+                name = setting if game == "whole" else f"{game}-{setting}"
+                run = load_json(root / driver / name / "run.json")
+                self.assertIsNone(run["failure"])
+                self.assertEqual(driver, run["game"])
+                self.assertEqual("8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5", run["library_sha256"])
+                scenario = "matahari-option-switches" + ("" if game == "whole" else f"-{game}")
+                self.assertEqual(file_sha256(SCENARIOS / f"{scenario}.json"), run["scenario"]["sha256"])
+                runs[driver, game, setting] = run
+            return runs[driver, game, setting]
+
+        def states(run):
+            """Lamps, solenoids and displays after every action from the start of the game to before its end."""
+            snapshots = {snap["label"]: snap for snap in run["snapshots"]}
+            return {label: (snap["active_lamps"], snap["active_solenoids"], [d["segments"] for d in snap["displays"] if "segments" in d])
+                    for label, snap in snapshots.items()
+                    if not label.startswith(("boot", "coin chute", "credit button", "ball 3 drains"))}
+
+        for driver, game, setting, differing in rows:
+            with self.subTest(driver=driver, game=game, setting=setting):
+                base, other = played(driver, game, "none"), played(driver, game, setting)
+                off, on = (sum(value << 8 * int(bank) for bank, value in run["option_switch_banks"]["set"].items()) for run in (base, other))
+                self.assertEqual({int(n) for n in re.findall(r"s(\d+)", setting)},
+                                 {n + 1 for n in range(32) if (off ^ on) >> n & 1})
+                before, after = states(base), states(other)
+                self.assertEqual(before.keys(), after.keys())
+                self.assertEqual(int(differing), sum(before[label] != after[label] for label in before))
+                same_coils = [step["transitions"]["solenoids"] for step in base["steps"]] == [
+                    step["transitions"]["solenoids"] for step in other["steps"]]
+                if "control" not in setting:
+                    self.assertTrue(same_coils)
+                    # A blinking score may be caught in its dark phase; nothing else may differ.
+                    for label in before:
+                        self.assertEqual(before[label][:2], after[label][:2], label)
+                        for one, other_display in zip(before[label][2], after[label][2]):
+                            self.assertTrue(one == other_display or not any(one) or not any(other_display), label)
+        # Revision 7 counts its saucer awards out at a varying pace, so its settled displays are compared.
+        def scores(run):
+            return {label: displays for label, (_, _, displays) in states(run).items() if "saucer" not in label}
+
+        def differs(before, after):
+            return any(one != other and (index > 3 or any(one) and any(other))
+                       for index, (one, other) in enumerate(zip(before, after)))
+
+        slow = [(row[0].strip("`"), int(row[1])) for row in curator.table_rows("option-switches", "| Switch changed |")]
+        base = played("matatest", "slow", "none")
+        for setting, differing in slow:
+            with self.subTest(driver="matatest", setting=setting):
+                other = played("matatest", "slow", setting)
+                banks = [run["option_switch_banks"]["set"] for run in (base, other)]
+                changed = {int(bank) * 8 + bit + 1 for bank in banks[0] for bit in range(8) if (banks[0][bank] ^ banks[1][bank]) >> bit & 1}
+                self.assertEqual({int(n) for n in re.findall(r"s(\d+)", setting)}, changed)
+                before, after = scores(base), scores(other)
+                self.assertEqual(before.keys(), after.keys())
+                self.assertEqual(differing, sum(differs(before[label], after[label]) for label in before))
+                self.assertEqual("control" in setting, differing > 0)
+        self.assertEqual({"none-repeat", "s22", "s22-repeat", "control-s23", "control-s27"}, {setting for setting, _ in slow})
+        self.assertEqual({d["id"] for d in self.record["drivers"]} - {"matatest"},
+                         {driver for driver, _, setting, differing in rows if setting.startswith("s22") and differing == "0"})
+        for driver in {row[0] for row in rows}:
+            controls = {setting for name, _, setting, differing in rows if name == driver and "control" in setting and differing != "0"}
+            self.assertGreaterEqual(len(controls), 2, driver)
+
+    @unittest.skipUnless(os.getenv("PINMAME_ROM_LIBRARY_ROOT"), "authorized ROM root unavailable")
+    def test_option_switch_reads(self):
+        result = subprocess.run([sys.executable, "-B", str(ROOT / "tools/mata_hari_option_switches.py"), "--roms",
+                                 os.environ["PINMAME_ROM_LIBRARY_ROOT"], "--check"], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(0, result.returncode, result.stderr)
 
     @unittest.skipUnless(all(os.getenv(name) for name in ("PINMAME_REVIEW_ARTIFACTS_ROOT", "PINMAME_ROM_LIBRARY_ROOT", "PINMAME_SOURCE_ROOT")),
                          "retained stock ROM and opcode-table roots unavailable")

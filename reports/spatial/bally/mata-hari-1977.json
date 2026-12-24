@@ -1,11 +1,23 @@
 {
-  "decision": "partial",
-  "excluded_gi": [
-    "Out-of-frame Light4 and Light5",
-    "Bulb_Prim_028 coincides with the apron credit fixture 59",
-    "Upper caps and 3000 arrow light on a restored machine. Exact factory branch paths need corroboration.",
-    "Close or duplicated bulb objects without a harness or photo match"
-  ],
+  "counts": {
+    "devices_on_the_playfield": 72,
+    "placements": 106
+  },
+  "coverage": {
+    "dimensions": {
+      "address_enumeration": "validated",
+      "catalog_identity": "validated",
+      "display_inventory": "validated",
+      "mechanisms": "validated",
+      "physical_wiring": "validated",
+      "recreation_knowledge": "validated",
+      "semantic_naming": "validated",
+      "spatial_placement": "validated",
+      "variant_coverage": "validated"
+    },
+    "missing": [],
+    "status": "author_ready"
+  },
   "factory_callouts": {
     "checked": 16,
     "limit": 0.07,
@@ -34,202 +46,47 @@
     "seed_sha256": "8d8c15febd1c9c52b50d20835d340bd37d9f9c76be89c991479d157350a17204",
     "validated": 16
   },
-  "fixture_gaps": {
-    "26": "One 5X potential socket is modelled at the arrow head. The two 1978 lights shade one insert. Its exact factory socket centre remains unverified.",
-    "36": "A5/A6 specify two bulbs, one for each B indicator. The upper round insert and side arrow head are observed anchors. The original underside photo obscures the side terminal.",
-    "42": "One 3X potential socket is modelled at the arrow head. The two 1978 lights shade one insert. Its exact factory socket centre remains unverified.",
-    "52": "A5/A6 specify two bulbs, one for each A indicator. The upper round insert and side arrow head are observed anchors. The original underside photo obscures the side terminal.",
-    "58": "One 2X potential socket is modelled at the arrow head. The two 1978 lights shade one insert. Its exact factory socket centre remains unverified."
-  },
-  "format": "pinmame-spatial-blockers",
-  "gi_candidate_objects_only": {
-    "1977": [
-      "Light.GI_Bulb2",
-      "Light.GI_Bulb3",
-      "Light.GI_Bulb10",
-      "Light.GI_Bulb11",
-      "Light.GI_Bulb5",
-      "Light.GI_Bulb20",
-      "Light.GI_Bulb9",
-      "Light.GI_Bulb15",
-      "Light.GI_Bulb16",
-      "Light.GI_Bulb19",
-      "Light.GI_Bulb8",
-      "Light.GI_Bulb12",
-      "Light.GI_Bulb17",
-      "Light.GI_Bulb18",
-      "Light.GI_Bulb21",
-      "Light.GI_Bulb22",
-      "Light.GI_Bulb24",
-      "Light.GI_Bulb25",
-      "Light.GI_Bulb26",
-      "Light.GI_Bulb6",
-      "Light.GI_Bulb7",
-      "Light.BumpLight2",
-      "Light.BumpLight3",
-      "Light.GI_Bulb14",
-      "Light.GI_Bulb27",
-      "Light.GI_Bulb28",
-      "Light.GI_Bulb23",
-      "Light.GI_Bulb13",
-      "Light.GI_Bulb1",
-      "Light.GI_Bulb4",
-      "Light.GI_Bulb29",
-      "Light.GI_Bulb30"
-    ],
-    "1978": [
-      "Light.GI_Bulb2",
-      "Light.GI_Bulb3",
-      "Light.GI_Bulb10",
-      "Light.GI_Bulb11",
-      "Light.GI_Bulb5",
-      "Light.GI_Bulb20",
-      "Light.GI_Bulb9",
-      "Light.GI_Bulb15",
-      "Light.GI_Bulb16",
-      "Light.GI_Bulb19",
-      "Light.GI_Bulb8",
-      "Light.GI_Bulb12",
-      "Light.GI_Bulb17",
-      "Light.GI_Bulb18",
-      "Light.GI_Bulb21",
-      "Light.GI_Bulb22",
-      "Light.GI_Bulb24",
-      "Light.GI_Bulb25",
-      "Light.GI_Bulb26",
-      "Light.GI_Bulb6",
-      "Light.GI_Bulb7",
-      "Light.GI_Bulb14",
-      "Light.GI_Bulb27",
-      "Light.GI_Bulb28",
-      "Light.GI_Bulb23",
-      "Light.GI_Bulb13"
-    ]
+  "format": "pinmame-spatial-audit",
+  "general_illumination": {
+    "device": "gi.general-illumination",
+    "sockets": {
+      "arch-left-inner": "socket-arch-left-inner",
+      "arch-left-outer": "socket-arch-left-outer",
+      "arch-right-inner": "socket-arch-right-inner",
+      "arch-right-outer": "socket-arch-right-outer",
+      "arch-right-rear": "socket-arch-right-rear",
+      "arrow-3000": "insert-saucer-3000",
+      "left-plastic-1": "socket-left-plastic-1",
+      "left-plastic-2": "socket-left-plastic-2",
+      "left-plastic-3": "socket-left-plastic-3",
+      "left-plastic-4": "socket-left-plastic-4",
+      "left-slingshot-front": "socket-left-slingshot-front",
+      "left-slingshot-rear": "socket-left-slingshot-rear",
+      "left-wall-front": "socket-left-wall-front",
+      "left-wall-rear": "socket-left-wall-rear",
+      "rear-left-inner": "socket-rear-left-inner",
+      "rear-left-outer": "socket-rear-left-outer",
+      "rear-right-inner": "socket-rear-right-inner",
+      "rear-right-outer": "socket-rear-right-outer",
+      "right-plastic-1": "socket-right-plastic-1",
+      "right-plastic-2": "socket-right-plastic-2",
+      "right-plastic-3": "socket-right-plastic-3",
+      "right-plastic-4": "socket-right-plastic-4",
+      "right-slingshot-front": "socket-right-slingshot-front",
+      "right-slingshot-rear": "socket-right-slingshot-rear",
+      "right-wall-front": "socket-right-wall-front",
+      "right-wall-rear": "socket-right-wall-rear",
+      "saucer-left": "socket-saucer-left",
+      "saucer-right": "socket-saucer-right",
+      "top-left-bumper": "bumper-top-left",
+      "top-right-bumper": "bumper-top-right"
+    }
   },
   "independent_table": {
     "extraction": "unclepaulie-2.0/extracted",
     "file": "unclepaulie-2.0/Mata Hari (Bally 1978) v2.0.0.vpx",
     "file_bytes": 286259471,
     "file_count": 2358,
-    "fixture_registration": {
-      "apron_credit": {
-        "emitter": "Bulb_Prim_028",
-        "old_proxy": "Light.l59",
-        "photo_pixel": [
-          144,
-          298
-        ],
-        "raw_xy": [
-          159.65942,
-          1745.4165
-        ]
-      },
-      "feature_targets": {
-        "26": [
-          [
-            "Light.L26a",
-            "bulb26",
-            [
-              430.0509,
-              443.2552
-            ]
-          ]
-        ],
-        "36": [
-          [
-            "Light.L36a",
-            "bulb36",
-            [
-              579.7871,
-              183.20245
-            ]
-          ],
-          [
-            "Light.I36b",
-            "bulb36ar",
-            [
-              778.2634,
-              955.6185
-            ]
-          ]
-        ],
-        "42": [
-          [
-            "Light.L42a",
-            "bulb42",
-            [
-              430.23,
-              536.5179
-            ]
-          ]
-        ],
-        "52": [
-          [
-            "Light.L52a",
-            "bulb52",
-            [
-              281.18475,
-              183.0093
-            ]
-          ],
-          [
-            "Light.I52b",
-            "bulb52ar",
-            [
-              87.00943,
-              955.13257
-            ]
-          ]
-        ],
-        "58": [
-          [
-            "Light.L58a",
-            "bulb58",
-            [
-              429.99203,
-              629.5153
-            ]
-          ]
-        ]
-      },
-      "gi_candidates": {
-        "excluded_credit_model": "Bulb_Prim_028",
-        "matched_older_table": 26,
-        "rear_right_model": "Bulb_Prim_013 / gi_019",
-        "rear_right_raw_xy": [
-          863.5483,
-          130.95894
-        ],
-        "separate_insert_model": "bulb3000",
-        "separate_insert_raw_xy": [
-          430.1571,
-          723.6538
-        ],
-        "upper_cap_models": [
-          "bumperbulb1",
-          "bumperbulb2"
-        ]
-      },
-      "matrix_new_to_old": [
-        [
-          0.9966280968661384,
-          -0.0028751136370849376,
-          -0.450472396592252
-        ],
-        [
-          -0.003117694062150544,
-          0.954931651606663,
-          3.362989372916408
-        ],
-        [
-          -2.2354702021785793e-06,
-          -5.207196166051847e-06,
-          1
-        ]
-      ],
-      "maximum_loo_vpu": 6.793,
-      "rms_vpu": 0.729
-    },
     "manifest_sha256": "2a7fc2a7e0c2245513b228d94f41c26e8dcb76ab1987aa3fbc594c02466e396f",
     "register_sha256": "b35b65e39db4c1fcd9be7c1a49b99fdad57545a6517f0ef44f47573c28c13041",
     "script_sha256": "94ccf7835b0d084bad1b5cb677aa9ee4348ea9ceb4b37cbffe12e11a7038682d",
@@ -238,48 +95,6 @@
   },
   "machine_id": "bally.mata-hari.1977",
   "manifest_algorithm": "tools/build_external_evidence_manifest.py, full case-sensitive POSIX-relative path/size/SHA-256 list, compact sorted-key UTF-8 JSON plus LF.",
-  "observed_gi_subset": {
-    "Light.GI_Bulb15": {
-      "pixel": [
-        89,
-        952
-      ],
-      "xy": [
-        0.044118,
-        0.515309
-      ]
-    },
-    "Light.GI_Bulb24": {
-      "pixel": [
-        787,
-        929
-      ],
-      "xy": [
-        0.86292,
-        0.517125
-      ]
-    },
-    "Light.GI_Bulb25": {
-      "pixel": [
-        780,
-        832
-      ],
-      "xy": [
-        0.827206,
-        0.590296
-      ]
-    },
-    "Light.GI_Bulb26": {
-      "pixel": [
-        109,
-        863
-      ],
-      "xy": [
-        0.080357,
-        0.57862
-      ]
-    }
-  },
   "photo_and_manual_sources": [
     {
       "acquired_at": "2026-11-20T08:29:24Z",
@@ -342,7 +157,7 @@
           "method": "manual",
           "path": "evidence/excerpts/bally.mata-hari.1977/lamp-wiring.md",
           "reviewed": true,
-          "sha256": "31df673b6dd297aaf18ca9bfe9faa7a29a1270d7e224c3cddebb32f935b19d3a",
+          "sha256": "b7c250d413adb333d0bb0ac22a7250efc2c23c3510f2598dec940e302db8e97e",
           "transcribed_by": "Mata Hari primary curator"
         }
       ],
@@ -366,7 +181,7 @@
           "method": "manual",
           "path": "evidence/excerpts/bally.mata-hari.1977/lamp-wiring.md",
           "reviewed": true,
-          "sha256": "31df673b6dd297aaf18ca9bfe9faa7a29a1270d7e224c3cddebb32f935b19d3a",
+          "sha256": "b7c250d413adb333d0bb0ac22a7250efc2c23c3510f2598dec940e302db8e97e",
           "transcribed_by": "Mata Hari primary curator"
         }
       ],
@@ -452,7 +267,7 @@
           "method": "manual",
           "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
           "reviewed": true,
-          "sha256": "28d17bc15da0b5644c20a1b2d3a9eb7197e8ed795114938b75cc03f0f7a3feec",
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
           "transcribed_by": "Mata Hari primary curator"
         },
         {
@@ -496,28 +311,6 @@
       "uri": "https://pinballprojects.wordpress.com/2014/12/08/drop-target-assemblies/"
     },
     {
-      "acquired_at": "2026-11-20T10:34:40Z",
-      "attribution": "Jason Charlton / Mata Hari Rejuvenation Project",
-      "excerpts": [
-        {
-          "id": "excerpt.mata-hari.fixture-photo-register",
-          "locator": "Bally parts catalog spread and physical socket and switch mount observations",
-          "method": "manual",
-          "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
-          "reviewed": true,
-          "sha256": "28d17bc15da0b5644c20a1b2d3a9eb7197e8ed795114938b75cc03f0f7a3feec",
-          "transcribed_by": "Mata Hari primary curator"
-        }
-      ],
-      "id": "photo.mata-hari.arrow-sockets",
-      "kind": "human_review",
-      "locator": "Populating the New Playfield, Part 1, four lower arrow insert apertures on the CPR replacement panel.",
-      "original_filename": "braid02.jpg",
-      "rights": "NOASSERTION",
-      "sha256": "c3339aa79bde11a8366281976cd8bd2200d94ea7c3dba13a5ecdf15b5bb59eaa",
-      "uri": "https://pinballprojects.wordpress.com/wp-content/uploads/2014/07/braid02.jpg"
-    },
-    {
       "acquired_at": "2026-11-20T10:37:48Z",
       "attribution": "Mark Clayton / Internet Pinball Database",
       "excerpts": [
@@ -527,7 +320,7 @@
           "method": "manual",
           "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
           "reviewed": true,
-          "sha256": "28d17bc15da0b5644c20a1b2d3a9eb7197e8ed795114938b75cc03f0f7a3feec",
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
           "transcribed_by": "Mata Hari primary curator"
         }
       ],
@@ -550,7 +343,7 @@
           "method": "manual",
           "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
           "reviewed": true,
-          "sha256": "28d17bc15da0b5644c20a1b2d3a9eb7197e8ed795114938b75cc03f0f7a3feec",
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
           "transcribed_by": "Mata Hari primary curator"
         }
       ],
@@ -572,7 +365,7 @@
           "method": "manual",
           "path": "evidence/excerpts/bally.mata-hari.1977/vpx-fixtures.md",
           "reviewed": true,
-          "sha256": "effec98aee26878eaf10b4fa4e10af610f444d50fb8a1b244c5d092abd655b45",
+          "sha256": "6fdb2815f1ad765b6dca4174779ca64e17e1ba64e93d09a14eab2f18b9e40299",
           "transcribed_by": "Mata Hari primary curator"
         }
       ],
@@ -583,31 +376,4973 @@
       "revision": "vpxtool git:v0.33.3",
       "sha256": "8cbf48581fec61ac515c7d0fe5534dd73e8f518980b3f7794013f640a4620ca1",
       "uri": "external:pinmame-vpx-sources/bally/mata-hari-1977/unclepaulie-2.0/Mata Hari (Bally 1978) v2.0.0.vpx"
+    },
+    {
+      "acquired_at": "2026-12-24T19:04:08Z",
+      "attribution": "Pinside contributor",
+      "excerpts": [
+        {
+          "id": "excerpt.mata-hari.fixture-photo-register",
+          "locator": "Bally parts catalog spread and physical socket and switch mount observations",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
+          "reviewed": true,
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
+          "transcribed_by": "Mata Hari primary curator"
+        }
+      ],
+      "id": "photo.mata-hari.a-top",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Post 9305809: the first board bare, with a new printed surface, from above. Retained as external:pinmame-manuals/by-machine/bally.mata-hari.1977/pinside/a-top-bare-9305809-2.jpg.",
+      "original_filename": "a-top-bare-9305809-2.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "45e4e452206fa0502a836234cd96aee9c8840190356cc8a4de21a3e3e708dc31",
+      "uri": "https://pinside.com/pinball/forum/topic/breathing-new-life-into-mata-hari-a-restoration-blog-/page/2#post-9305809"
+    },
+    {
+      "acquired_at": "2026-12-24T19:04:01Z",
+      "attribution": "Pinside contributor",
+      "excerpts": [
+        {
+          "id": "excerpt.mata-hari.fixture-photo-register",
+          "locator": "Bally parts catalog spread and physical socket and switch mount observations",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
+          "reviewed": true,
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
+          "transcribed_by": "Mata Hari primary curator"
+        }
+      ],
+      "id": "photo.mata-hari.a-underside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Post 9230641: the first board bare, from below. Retained as external:pinmame-manuals/by-machine/bally.mata-hari.1977/pinside/a-underside-bare-9230641-1.jpg.",
+      "original_filename": "a-underside-bare-9230641-1.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "9c650c2dca3226876d72f5663fd91bfded8b5c57298afc6277352d6cdb0523ef",
+      "uri": "https://pinside.com/pinball/forum/topic/breathing-new-life-into-mata-hari-a-restoration-blog-#post-9230641"
+    },
+    {
+      "acquired_at": "2026-12-24T19:03:56Z",
+      "attribution": "Pinside contributor",
+      "excerpts": [
+        {
+          "id": "excerpt.mata-hari.fixture-photo-register",
+          "locator": "Bally parts catalog spread and physical socket and switch mount observations",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
+          "reviewed": true,
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
+          "transcribed_by": "Mata Hari primary curator"
+        }
+      ],
+      "id": "photo.mata-hari.a-underside-sockets",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Post 9178800: the first board from below with only its general illumination sockets. Retained as external:pinmame-manuals/by-machine/bally.mata-hari.1977/pinside/a-underside-sockets-9178800-3.jpg.",
+      "original_filename": "a-underside-sockets-9178800-3.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "47492629b6abb49785f95dd3ec7d2587641bd54e80c1f7e1f97ecb658073c85d",
+      "uri": "https://pinside.com/pinball/forum/topic/breathing-new-life-into-mata-hari-a-restoration-blog-#post-9178800"
+    },
+    {
+      "acquired_at": "2026-12-24T19:03:55Z",
+      "attribution": "Pinside contributor",
+      "excerpts": [
+        {
+          "id": "excerpt.mata-hari.fixture-photo-register",
+          "locator": "Bally parts catalog spread and physical socket and switch mount observations",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
+          "reviewed": true,
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
+          "transcribed_by": "Mata Hari primary curator"
+        }
+      ],
+      "id": "photo.mata-hari.a-underside-wired",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Post 9178800: the rear two thirds of the first board from below, wired, the target banks out. Retained as external:pinmame-manuals/by-machine/bally.mata-hari.1977/pinside/a-underside-wired-rear-9178800-2.jpg.",
+      "original_filename": "a-underside-wired-rear-9178800-2.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "b0e579833baf9fdc6c79924fc44c8ae256d0b4f433642f4b2e9947cb865d5d94",
+      "uri": "https://pinside.com/pinball/forum/topic/breathing-new-life-into-mata-hari-a-restoration-blog-#post-9178800"
+    },
+    {
+      "acquired_at": "2026-12-24T19:04:48Z",
+      "attribution": "Pinside contributor",
+      "excerpts": [
+        {
+          "id": "excerpt.mata-hari.fixture-photo-register",
+          "locator": "Bally parts catalog spread and physical socket and switch mount observations",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
+          "reviewed": true,
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
+          "transcribed_by": "Mata Hari primary curator"
+        }
+      ],
+      "id": "photo.mata-hari.b-underside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Post 2219210: a second board from below, wired. Retained as external:pinmame-manuals/by-machine/bally.mata-hari.1977/pinside/b-underside-wired-2219210-1.jpg.",
+      "original_filename": "b-underside-wired-2219210-1.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "ea355c2077aa84856bbd17793dab2299b8f841d9b6daa68c1314d08dc84f336a",
+      "uri": "https://pinside.com/pinball/forum/topic/my-first-playfield-swap-it-begins/page/3#post-2219210"
+    },
+    {
+      "acquired_at": "2026-12-24T19:04:48Z",
+      "attribution": "Pinside contributor",
+      "excerpts": [
+        {
+          "id": "excerpt.mata-hari.fixture-photo-register",
+          "locator": "Bally parts catalog spread and physical socket and switch mount observations",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
+          "reviewed": true,
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
+          "transcribed_by": "Mata Hari primary curator"
+        }
+      ],
+      "id": "photo.mata-hari.b-underside-front",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Post 2219210: the front of the second board from below. Retained as external:pinmame-manuals/by-machine/bally.mata-hari.1977/pinside/b-underside-wired-front-2219210-0.jpg.",
+      "original_filename": "b-underside-wired-front-2219210-0.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "afd61f312d48a883ee6f9631a8cbe7905dc5fb22b1b273d8da6f06c5609a8723",
+      "uri": "https://pinside.com/pinball/forum/topic/my-first-playfield-swap-it-begins/page/3#post-2219210"
+    },
+    {
+      "acquired_at": "2026-12-24T19:04:51Z",
+      "attribution": "Pinside contributor",
+      "excerpts": [
+        {
+          "id": "excerpt.mata-hari.fixture-photo-register",
+          "locator": "Bally parts catalog spread and physical socket and switch mount observations",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
+          "reviewed": true,
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
+          "transcribed_by": "Mata Hari primary curator"
+        }
+      ],
+      "id": "photo.mata-hari.c-top-front",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Post 6792904: the front of the third board from above without its apron, with the outhole kicker on the wood and the credit bulb. Retained as external:pinmame-manuals/by-machine/bally.mata-hari.1977/pinside/c-top-front-6792904-1.jpg.",
+      "original_filename": "c-top-front-6792904-1.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "3c3ed68c94ff159c2315883c48ca8ce0983a2b22abbb8e0f6b2bd27930523a7a",
+      "uri": "https://pinside.com/pinball/forum/topic/mata-hari-playfield-repair-roadkill-style#post-6792904"
+    },
+    {
+      "acquired_at": "2026-12-24T19:04:55Z",
+      "attribution": "Pinside contributor",
+      "excerpts": [
+        {
+          "id": "excerpt.mata-hari.fixture-photo-register",
+          "locator": "Bally parts catalog spread and physical socket and switch mount observations",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
+          "reviewed": true,
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
+          "transcribed_by": "Mata Hari primary curator"
+        }
+      ],
+      "id": "photo.mata-hari.c-top-right-target-bank",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Post 6798238: the right target bank of a third machine from above, with the rebound contact standing through the opening behind it. Retained as external:pinmame-manuals/by-machine/bally.mata-hari.1977/pinside/c-top-right-target-bank-6798238-2.jpg.",
+      "original_filename": "c-top-right-target-bank-6798238-2.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "b59336b7bf3adc7cfc20668d3b278895df02953d6a0a407d2372b14d9dba5318",
+      "uri": "https://pinside.com/pinball/forum/topic/mata-hari-playfield-repair-roadkill-style#post-6798238"
+    },
+    {
+      "acquired_at": "2026-12-24T19:04:21Z",
+      "attribution": "Pinside contributor",
+      "excerpts": [
+        {
+          "id": "excerpt.mata-hari.fixture-photo-register",
+          "locator": "Bally parts catalog spread and physical socket and switch mount observations",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md",
+          "reviewed": true,
+          "sha256": "147cbe2c18c0f7329a7174544f9aa780a78346b8014be43fa122591d9a05996b",
+          "transcribed_by": "Mata Hari primary curator"
+        }
+      ],
+      "id": "photo.mata-hari.d-top",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Post 3853092: a worn board, stripped, from above. Retained as external:pinmame-manuals/by-machine/bally.mata-hari.1977/pinside/d-top-bare-3853092-0.jpg.",
+      "original_filename": "d-top-bare-3853092-0.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "b7a69ba6a57d5eea4b2b57d3046959de577527d9209985a884860ff773097691",
+      "uri": "https://pinside.com/pinball/forum/topic/mata-hari-revisited#post-3853092"
     }
   ],
-  "photo_registration": {
-    "arrow_outputs": [
-      28,
-      43,
-      44,
-      60
-    ],
-    "panel_tilt_xy": [
-      0.222,
-      0.578
-    ],
-    "reset_effect_xy": {
-      "13": [
-        0.14,
-        0.44
-      ],
-      "15": [
-        0.76,
-        0.45
-      ]
+  "photo_cameras": {
+    "limit": 0.02,
+    "parts": {
+      "panel-tilt": {
+        "height": -21,
+        "largest_pixels": 6.8,
+        "photos": 3,
+        "x": 0.228,
+        "y": 0.641
+      },
+      "reset-coil-left": {
+        "height": -71,
+        "largest_pixels": 4.9,
+        "photos": 3,
+        "x": 0.154,
+        "y": 0.485
+      },
+      "reset-coil-right": {
+        "height": -121,
+        "largest_pixels": 3.9,
+        "photos": 3,
+        "x": 0.733,
+        "y": 0.502
+      }
     },
+    "photos": {
+      "b-underside": {
+        "controls": 21,
+        "largest_pixels": 11.5,
+        "rms_pixels": 5.8
+      },
+      "b-underside-front": {
+        "controls": 29,
+        "largest_pixels": 11.6,
+        "rms_pixels": 6.3
+      },
+      "e-underside": {
+        "controls": 22,
+        "largest_pixels": 9.6,
+        "rms_pixels": 3.8
+      }
+    },
+    "read_by": "Openings and parts were read on enlarged crops with a pixel grid, by readers who had not seen the table data; the pairing of the reads and the fits are the curator's.",
+    "seed": "tools/seeds/bally/mata-hari-1977-cameras.json",
+    "sha256": "ec53fa707dc4e3b8e498f0e32c48d1bdb865ec3f2a9381031fd6540eb34a91da"
+  },
+  "photo_register": {
+    "limit": 0.02,
+    "open_holes": [
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-rear-left-inner",
+        "x": 0.181,
+        "y": 0.036
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-rear-left-outer",
+        "x": 0.102,
+        "y": 0.071
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-rear-right-inner",
+        "x": 0.816,
+        "y": 0.035
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-rear-right-outer",
+        "x": 0.897,
+        "y": 0.07
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-arch-left-inner",
+        "x": 0.221,
+        "y": 0.151
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-arch-left-outer",
+        "x": 0.096,
+        "y": 0.17
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-arch-right-inner",
+        "x": 0.67,
+        "y": 0.152
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-arch-right-rear",
+        "x": 0.771,
+        "y": 0.125
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-arch-right-outer",
+        "x": 0.845,
+        "y": 0.186
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-left-plastic-1",
+        "x": 0.157,
+        "y": 0.249
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-left-plastic-2",
+        "x": 0.119,
+        "y": 0.305
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-left-plastic-3",
+        "x": 0.18,
+        "y": 0.365
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-left-plastic-4",
+        "x": 0.118,
+        "y": 0.396
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-right-plastic-1",
+        "x": 0.742,
+        "y": 0.249
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-right-plastic-2",
+        "x": 0.783,
+        "y": 0.305
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-right-plastic-3",
+        "x": 0.727,
+        "y": 0.366
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-right-plastic-4",
+        "x": 0.783,
+        "y": 0.397
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-left-wall-rear",
+        "x": 0.04,
+        "y": 0.522
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-left-wall-front",
+        "x": 0.077,
+        "y": 0.586
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-right-wall-rear",
+        "x": 0.863,
+        "y": 0.522
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-right-wall-front",
+        "x": 0.825,
+        "y": 0.586
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "contact-left-slingshot-rear",
+        "x": 0.208,
+        "y": 0.696
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-left-slingshot-rear",
+        "x": 0.177,
+        "y": 0.704
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-left-slingshot-front",
+        "x": 0.22,
+        "y": 0.748
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "contact-left-slingshot-front",
+        "x": 0.251,
+        "y": 0.742
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "contact-right-slingshot-rear",
+        "x": 0.692,
+        "y": 0.701
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-right-slingshot-rear",
+        "x": 0.723,
+        "y": 0.707
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "contact-right-slingshot-front",
+        "x": 0.651,
+        "y": 0.745
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-right-slingshot-front",
+        "x": 0.68,
+        "y": 0.751
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-saucer-left",
+        "x": 0.347,
+        "y": 0.15
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-saucer-right",
+        "x": 0.559,
+        "y": 0.15
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "socket-credit",
+        "x": 0.167,
+        "y": 0.883
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "saucer",
+        "x": 0.456,
+        "y": 0.131
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "bumper-bottom-left",
+        "x": 0.201,
+        "y": 0.324
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "bumper-bottom-right",
+        "x": 0.7,
+        "y": 0.323
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "bumper-top-left",
+        "x": 0.342,
+        "y": 0.251
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "bumper-top-right",
+        "x": 0.557,
+        "y": 0.251
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "lane-a-rear",
+        "x": 0.294,
+        "y": 0.15
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "lane-b-rear",
+        "x": 0.608,
+        "y": 0.149
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "lane-a-side",
+        "x": 0.056,
+        "y": 0.322
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "lane-b-side",
+        "x": 0.847,
+        "y": 0.322
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "lane-outlane-left",
+        "x": 0.054,
+        "y": 0.714
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "lane-feeder-left",
+        "x": 0.121,
+        "y": 0.714
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "lane-feeder-right",
+        "x": 0.779,
+        "y": 0.714
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "lane-outlane-right",
+        "x": 0.847,
+        "y": 0.714
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "kicker-left-slingshot",
+        "x": 0.219,
+        "y": 0.721
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "kicker-right-slingshot",
+        "x": 0.681,
+        "y": 0.723
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "shaft-left-flipper",
+        "x": 0.28,
+        "y": 0.833
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "shaft-right-flipper",
+        "x": 0.625,
+        "y": 0.833
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "outhole",
+        "x": 0.463,
+        "y": 0.961
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "hole-outhole-switch",
+        "x": 0.323,
+        "y": 0.959
+      },
+      {
+        "page": "scan-2",
+        "part": "The large round hole at the front left: no part and no socket stands in it on any underside",
+        "x": 0.134,
+        "y": 0.97
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "slot-front-left",
+        "x": 0.236,
+        "y": 0.953
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "stem-left-targets",
+        "x": 0.191,
+        "y": 0.388
+      },
+      {
+        "offset": 0.0,
+        "page": "scan-2",
+        "position": "stem-right-targets",
+        "x": 0.713,
+        "y": 0.387
+      },
+      {
+        "page": "scan-2",
+        "part": "The cut-out of the saucer cup, around the saucer itself",
+        "x": 0.455,
+        "y": 0.131
+      },
+      {
+        "page": "scan-2",
+        "part": "The long opening of the left drop target bank",
+        "x": 0.222,
+        "y": 0.4
+      },
+      {
+        "page": "scan-2",
+        "part": "The long opening of the right drop target bank",
+        "x": 0.685,
+        "y": 0.4
+      }
+    ],
+    "pages": {
+      "a-top": {
+        "controls": 207,
+        "leave_one_out_max": 0.0096,
+        "residual_max": 0.0094
+      },
+      "a-underside": {
+        "controls": 75,
+        "leave_one_out_max": 0.0066,
+        "residual_max": 0.0062
+      },
+      "a-underside-sockets": {
+        "controls": 74,
+        "leave_one_out_max": 0.0094,
+        "residual_max": 0.009
+      },
+      "a-underside-wired": {
+        "controls": 36,
+        "leave_one_out_max": 0.0138,
+        "residual_max": 0.0133
+      },
+      "b-underside": {
+        "controls": 23,
+        "leave_one_out_max": 0.018,
+        "residual_max": 0.0099
+      },
+      "b-underside-front": {
+        "controls": 34,
+        "leave_one_out_max": 0.0107,
+        "residual_max": 0.0081
+      },
+      "d-top": {
+        "controls": 197,
+        "leave_one_out_max": 0.0075,
+        "residual_max": 0.0074
+      },
+      "e-underside": {
+        "controls": 22,
+        "leave_one_out_max": 0.0097,
+        "residual_max": 0.009
+      },
+      "f-top": {
+        "controls": 202,
+        "leave_one_out_max": 0.0071,
+        "residual_max": 0.0065
+      },
+      "scan-1": {
+        "controls": 0
+      },
+      "scan-2": {
+        "controls": 0
+      }
+    },
+    "positions": {
+      "bumper-bottom-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "f-top"
+          },
+          {
+            "object": "Bumper.Bumper1",
+            "offset": 0.0053
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "bumper-bottom-left",
+        "x": 0.201,
+        "y": 0.324
+      },
+      "bumper-bottom-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "f-top"
+          },
+          {
+            "object": "Bumper.Bumper4",
+            "offset": 0.0041
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "bumper-bottom-right",
+        "x": 0.7,
+        "y": 0.323
+      },
+      "bumper-top-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "f-top"
+          },
+          {
+            "object": "Bumper.Bumper2",
+            "offset": 0.0022
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "bumper-top-left",
+        "x": 0.342,
+        "y": 0.251
+      },
+      "bumper-top-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "f-top"
+          },
+          {
+            "object": "Bumper.Bumper3",
+            "offset": 0.0053
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "bumper-top-right",
+        "x": 0.557,
+        "y": 0.251
+      },
+      "contact-left-slingshot-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0079,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "b-underside-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "contact-left-slingshot-front",
+        "x": 0.251,
+        "y": 0.742
+      },
+      "contact-left-slingshot-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0075,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "a-underside-sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "contact-left-slingshot-rear",
+        "x": 0.208,
+        "y": 0.696
+      },
+      "contact-right-slingshot-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.007,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "b-underside-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "contact-right-slingshot-front",
+        "x": 0.651,
+        "y": 0.745
+      },
+      "contact-right-slingshot-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0068,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "b-underside-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "contact-right-slingshot-rear",
+        "x": 0.692,
+        "y": 0.701
+      },
+      "hole-outhole-switch": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "f-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "a-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "hole-outhole-switch",
+        "x": 0.323,
+        "y": 0.959
+      },
+      "insert-1000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0082,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0075,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0029,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L1a",
+            "offset": 0.0084
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-1000",
+        "x": 0.453,
+        "y": 0.833
+      },
+      "insert-10000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0076,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L19a",
+            "offset": 0.0073
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-10000",
+        "x": 0.402,
+        "y": 0.588
+      },
+      "insert-2000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.008,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L17a",
+            "offset": 0.008
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-2000",
+        "x": 0.453,
+        "y": 0.807
+      },
+      "insert-20000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0074,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L35a",
+            "offset": 0.0074
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-20000",
+        "x": 0.501,
+        "y": 0.588
+      },
+      "insert-2x": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0078,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0097,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0083,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.012,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L60a",
+            "offset": 0.0065
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-2x",
+        "x": 0.329,
+        "y": 0.635
+      },
+      "insert-3000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0078,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L33a",
+            "offset": 0.0079
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-3000",
+        "x": 0.453,
+        "y": 0.78
+      },
+      "insert-3x": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0083,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0125,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0075,
+            "page": "b-underside-front"
+          },
+          {
+            "object": "Light.L44a",
+            "offset": 0.0087
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-3x",
+        "x": 0.329,
+        "y": 0.67
+      },
+      "insert-4000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0078,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L49a",
+            "offset": 0.0076
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-4000",
+        "x": 0.453,
+        "y": 0.753
+      },
+      "insert-5000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.008,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L22",
+            "offset": 0.008
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-5000",
+        "x": 0.453,
+        "y": 0.727
+      },
+      "insert-5x": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0051,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0034,
+            "page": "a-underside-wired"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0052,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0052,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0097,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L28a",
+            "offset": 0.0133
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-5x",
+        "x": 0.577,
+        "y": 0.636
+      },
+      "insert-6000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0074,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L18a",
+            "offset": 0.0073
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-6000",
+        "x": 0.453,
+        "y": 0.7
+      },
+      "insert-7000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0077,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0138,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L34a",
+            "offset": 0.0074
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-7000",
+        "x": 0.453,
+        "y": 0.673
+      },
+      "insert-8000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0066,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0046,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L50a",
+            "offset": 0.0066
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-8000",
+        "x": 0.453,
+        "y": 0.646
+      },
+      "insert-9000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0064,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0061,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L3",
+            "offset": 0.0067
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-9000",
+        "x": 0.453,
+        "y": 0.619
+      },
+      "insert-ab-1000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0056,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0061,
+            "page": "a-underside-wired"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0021,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L6a",
+            "offset": 0.0054
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-ab-1000",
+        "x": 0.265,
+        "y": 0.53
+      },
+      "insert-ab-2000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.006,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "a-underside-wired"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L22a",
+            "offset": 0.0061
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-ab-2000",
+        "x": 0.329,
+        "y": 0.53
+      },
+      "insert-ab-3000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0057,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "a-underside-wired"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L38a",
+            "offset": 0.0054
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-ab-3000",
+        "x": 0.39,
+        "y": 0.53
+      },
+      "insert-ab-4000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0055,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "a-underside-wired"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L54",
+            "offset": 0.0055
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-ab-4000",
+        "x": 0.452,
+        "y": 0.53
+      },
+      "insert-ab-5000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0057,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "a-underside-wired"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L7a",
+            "offset": 0.0051
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-ab-5000",
+        "x": 0.515,
+        "y": 0.53
+      },
+      "insert-ab-extra-ball": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0053,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0057,
+            "page": "a-underside-wired"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L23a",
+            "offset": 0.0051
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-ab-extra-ball",
+        "x": 0.575,
+        "y": 0.53
+      },
+      "insert-ab-special": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0053,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0069,
+            "page": "a-underside-wired"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0059,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0032,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L39a",
+            "offset": 0.0052
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-ab-special",
+        "x": 0.637,
+        "y": 0.53
+      },
+      "insert-lane-a-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "a-underside-wired"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0069,
+            "page": "b-underside"
+          },
+          {
+            "object": "Light.L52a",
+            "offset": 0.0013
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-lane-a-rear",
+        "x": 0.295,
+        "y": 0.093
+      },
+      "insert-lane-a-side": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0067,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.006,
+            "page": "a-underside-wired"
+          },
+          {
+            "object": "Light.I52b",
+            "offset": 0.0118
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-lane-a-side",
+        "x": 0.094,
+        "y": 0.488
+      },
+      "insert-lane-b-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "a-underside-wired"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0096,
+            "page": "b-underside"
+          },
+          {
+            "object": "Light.L36a",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-lane-b-rear",
+        "x": 0.608,
+        "y": 0.093
+      },
+      "insert-lane-b-side": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0072,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0075,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0065,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0066,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0094,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0097,
+            "page": "a-underside-wired"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0148,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0167,
+            "page": "b-underside-front"
+          },
+          {
+            "object": "Light.I36b",
+            "offset": 0.0101
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-lane-b-side",
+        "x": 0.815,
+        "y": 0.489
+      },
+      "insert-outlane-left-50000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.008,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0083,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L56",
+            "offset": 0.0086
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-outlane-left-50000",
+        "x": 0.062,
+        "y": 0.639
+      },
+      "insert-outlane-right-50000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.007,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.018,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0107,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0042,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L40a",
+            "offset": 0.0067
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-outlane-right-50000",
+        "x": 0.839,
+        "y": 0.639
+      },
+      "insert-saucer-2x": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0055,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.007,
+            "page": "b-underside-front"
+          },
+          {
+            "object": "Light.L58a",
+            "offset": 0.0097
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-saucer-2x",
+        "x": 0.453,
+        "y": 0.323
+      },
+      "insert-saucer-3000": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0138,
+            "page": "a-underside-wired"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0068,
+            "page": "b-underside-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-saucer-3000",
+        "x": 0.453,
+        "y": 0.371
+      },
+      "insert-saucer-3x": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "a-underside-wired"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0169,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0048,
+            "page": "b-underside-front"
+          },
+          {
+            "object": "Light.L42a",
+            "offset": 0.0099
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-saucer-3x",
+        "x": 0.453,
+        "y": 0.276
+      },
+      "insert-saucer-5x": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.009,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0047,
+            "page": "b-underside-front"
+          },
+          {
+            "object": "Light.L26a",
+            "offset": 0.0082
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-saucer-5x",
+        "x": 0.452,
+        "y": 0.229
+      },
+      "insert-shoot-again": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0055,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0091,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0072,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0057,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L43a",
+            "offset": 0.012
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-shoot-again",
+        "x": 0.576,
+        "y": 0.67
+      },
+      "insert-target-special": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0066,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0064,
+            "page": "a-underside-wired"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "b-underside-front"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0045,
+            "page": "e-underside"
+          },
+          {
+            "object": "Light.L51",
+            "offset": 0.0062
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "insert-target-special",
+        "x": 0.452,
+        "y": 0.455
+      },
+      "kicker-left-slingshot": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0084,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0096,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "f-top"
+          },
+          {
+            "object": "Wall.LeftSlingShot",
+            "offset": 0.0189
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "kicker-left-slingshot",
+        "x": 0.219,
+        "y": 0.721
+      },
+      "kicker-right-slingshot": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0067,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "f-top"
+          },
+          {
+            "object": "Wall.RightSlingShot",
+            "offset": 0.0166
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "kicker-right-slingshot",
+        "x": 0.681,
+        "y": 0.723
+      },
+      "lane-a-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-underside-wired"
+          },
+          {
+            "object": "Trigger.sw31",
+            "offset": 0.0014
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "lane-a-rear",
+        "x": 0.294,
+        "y": 0.15
+      },
+      "lane-a-side": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "f-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0015,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.003,
+            "page": "a-underside-wired"
+          },
+          {
+            "object": "Trigger.sw29",
+            "offset": 0.0048
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "lane-a-side",
+        "x": 0.056,
+        "y": 0.322
+      },
+      "lane-b-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "a-underside-wired"
+          },
+          {
+            "object": "Trigger.sw30",
+            "offset": 0.0022
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "lane-b-rear",
+        "x": 0.608,
+        "y": 0.149
+      },
+      "lane-b-side": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0079,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0064,
+            "page": "a-underside-wired"
+          },
+          {
+            "object": "Trigger.sw28",
+            "offset": 0.0054
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "lane-b-side",
+        "x": 0.847,
+        "y": 0.322
+      },
+      "lane-feeder-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0078,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "a-underside-sockets"
+          },
+          {
+            "object": "Trigger.sw26",
+            "offset": 0.0105
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "lane-feeder-left",
+        "x": 0.121,
+        "y": 0.714
+      },
+      "lane-feeder-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0054,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "b-underside-front"
+          },
+          {
+            "object": "Trigger.sw25",
+            "offset": 0.006
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "lane-feeder-right",
+        "x": 0.779,
+        "y": 0.714
+      },
+      "lane-outlane-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0077,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "f-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0006,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0005,
+            "page": "a-underside-sockets"
+          },
+          {
+            "object": "Trigger.sw34",
+            "offset": 0.0105
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "lane-outlane-left",
+        "x": 0.054,
+        "y": 0.714
+      },
+      "lane-outlane-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0068,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "f-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0043,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0048,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0016,
+            "page": "b-underside-front"
+          },
+          {
+            "object": "Trigger.sw33",
+            "offset": 0.0087
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "lane-outlane-right",
+        "x": 0.847,
+        "y": 0.714
+      },
+      "outhole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "f-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0074,
+            "page": "a-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "outhole",
+        "x": 0.463,
+        "y": 0.961
+      },
+      "saucer": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "f-top"
+          },
+          {
+            "object": "Kicker.Kicker1",
+            "offset": 0.0053
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "saucer",
+        "x": 0.456,
+        "y": 0.131
+      },
+      "shaft-left-flipper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "a-underside-sockets"
+          },
+          {
+            "object": "Flipper.LeftFlipper",
+            "offset": 0.0113
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "shaft-left-flipper",
+        "x": 0.28,
+        "y": 0.833
+      },
+      "shaft-right-flipper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "f-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0045,
+            "page": "a-underside-sockets"
+          },
+          {
+            "object": "Flipper.RightFlipper",
+            "offset": 0.0121
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "shaft-right-flipper",
+        "x": 0.625,
+        "y": 0.833
+      },
+      "slot-front-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "f-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0029,
+            "page": "e-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "slot-front-left",
+        "x": 0.236,
+        "y": 0.953
+      },
+      "socket-arch-left-inner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "a-underside-wired"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0055,
+            "page": "b-underside"
+          },
+          {
+            "object": "Light.GI_Bulb20",
+            "offset": 0.0045
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-arch-left-inner",
+        "x": 0.221,
+        "y": 0.151
+      },
+      "socket-arch-left-outer": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "a-underside-wired"
+          },
+          {
+            "object": "Light.GI_Bulb16",
+            "offset": 0.0037
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-arch-left-outer",
+        "x": 0.096,
+        "y": 0.17
+      },
+      "socket-arch-right-inner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0063,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "a-underside-wired"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "b-underside"
+          },
+          {
+            "object": "Light.GI_Bulb14",
+            "offset": 0.004
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-arch-right-inner",
+        "x": 0.67,
+        "y": 0.152
+      },
+      "socket-arch-right-outer": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "a-underside-wired"
+          },
+          {
+            "object": "Light.GI_Bulb22",
+            "offset": 0.0037
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-arch-right-outer",
+        "x": 0.845,
+        "y": 0.186
+      },
+      "socket-arch-right-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0061,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0059,
+            "page": "a-underside-wired"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0099,
+            "page": "b-underside"
+          },
+          {
+            "object": "Light.GI_Bulb10",
+            "offset": 0.0038
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-arch-right-rear",
+        "x": 0.771,
+        "y": 0.125
+      },
+      "socket-credit": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0103,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "f-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0003,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0038,
+            "page": "e-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-credit",
+        "x": 0.167,
+        "y": 0.883
+      },
+      "socket-left-plastic-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0089,
+            "page": "a-underside-wired"
+          },
+          {
+            "object": "Light.GI_Bulb11",
+            "offset": 0.0047
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-left-plastic-1",
+        "x": 0.157,
+        "y": 0.249
+      },
+      "socket-left-plastic-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "a-underside-wired"
+          },
+          {
+            "object": "Light.GI_Bulb8",
+            "offset": 0.0044
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-left-plastic-2",
+        "x": 0.119,
+        "y": 0.305
+      },
+      "socket-left-plastic-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0055,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "a-underside-wired"
+          },
+          {
+            "object": "Light.GI_Bulb17",
+            "offset": 0.0066
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-left-plastic-3",
+        "x": 0.18,
+        "y": 0.365
+      },
+      "socket-left-plastic-4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0058,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-underside-wired"
+          },
+          {
+            "object": "Light.GI_Bulb6",
+            "offset": 0.0068
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-left-plastic-4",
+        "x": 0.118,
+        "y": 0.396
+      },
+      "socket-left-slingshot-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0089,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0071,
+            "page": "b-underside-front"
+          },
+          {
+            "object": "Light.GI_Bulb2",
+            "offset": 0.0085
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-left-slingshot-front",
+        "x": 0.22,
+        "y": 0.748
+      },
+      "socket-left-slingshot-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0083,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0062,
+            "page": "b-underside-front"
+          },
+          {
+            "object": "Light.GI_Bulb3",
+            "offset": 0.0082
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-left-slingshot-rear",
+        "x": 0.177,
+        "y": 0.704
+      },
+      "socket-left-wall-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.007,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "b-underside-front"
+          },
+          {
+            "object": "Light.GI_Bulb26",
+            "offset": 0.008
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-left-wall-front",
+        "x": 0.077,
+        "y": 0.586
+      },
+      "socket-left-wall-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0063,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "f-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0036,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0023,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0088,
+            "page": "a-underside-wired"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0046,
+            "page": "b-underside-front"
+          },
+          {
+            "object": "Light.GI_Bulb15",
+            "offset": 0.0076
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-left-wall-rear",
+        "x": 0.04,
+        "y": 0.522
+      },
+      "socket-rear-left-inner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0063,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0012,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0031,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "f-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0005,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0051,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0046,
+            "page": "a-underside-wired"
+          },
+          {
+            "object": "Light.GI_Bulb19",
+            "offset": 0.0028
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-rear-left-inner",
+        "x": 0.181,
+        "y": 0.036
+      },
+      "socket-rear-left-outer": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0063,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0038,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0055,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "f-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0029,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0012,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0051,
+            "page": "a-underside-wired"
+          },
+          {
+            "object": "Light.GI_Bulb9",
+            "offset": 0.0044
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-rear-left-outer",
+        "x": 0.102,
+        "y": 0.071
+      },
+      "socket-rear-right-inner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0005,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "f-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0037,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.006,
+            "page": "a-underside-wired"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0042,
+            "page": "b-underside"
+          },
+          {
+            "object": "Light.GI_Bulb5",
+            "offset": 0.0052
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-rear-right-inner",
+        "x": 0.816,
+        "y": 0.035
+      },
+      "socket-rear-right-outer": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0024,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "f-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0027,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.009,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0112,
+            "page": "a-underside-wired"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-rear-right-outer",
+        "x": 0.897,
+        "y": 0.07
+      },
+      "socket-right-plastic-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "a-underside-sockets"
+          },
+          {
+            "object": "Light.GI_Bulb21",
+            "offset": 0.0054
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-right-plastic-1",
+        "x": 0.742,
+        "y": 0.249
+      },
+      "socket-right-plastic-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "a-underside-wired"
+          },
+          {
+            "object": "Light.GI_Bulb12",
+            "offset": 0.0053
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-right-plastic-2",
+        "x": 0.783,
+        "y": 0.305
+      },
+      "socket-right-plastic-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0056,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "a-underside-wired"
+          },
+          {
+            "object": "Light.GI_Bulb18",
+            "offset": 0.0058
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-right-plastic-3",
+        "x": 0.727,
+        "y": 0.366
+      },
+      "socket-right-plastic-4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0066,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-underside-wired"
+          },
+          {
+            "object": "Light.GI_Bulb7",
+            "offset": 0.009
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-right-plastic-4",
+        "x": 0.783,
+        "y": 0.397
+      },
+      "socket-right-slingshot-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.007,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "a-underside-sockets"
+          },
+          {
+            "object": "Light.GI_Bulb13",
+            "offset": 0.0095
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-right-slingshot-front",
+        "x": 0.68,
+        "y": 0.751
+      },
+      "socket-right-slingshot-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0063,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "b-underside-front"
+          },
+          {
+            "object": "Light.GI_Bulb23",
+            "offset": 0.0098
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-right-slingshot-rear",
+        "x": 0.723,
+        "y": 0.707
+      },
+      "socket-right-wall-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0042,
+            "page": "a-underside-wired"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0097,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0042,
+            "page": "b-underside-front"
+          },
+          {
+            "object": "Light.GI_Bulb25",
+            "offset": 0.0048
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-right-wall-front",
+        "x": 0.825,
+        "y": 0.586
+      },
+      "socket-right-wall-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "a-underside-sockets"
+          },
+          {
+            "object": "Light.GI_Bulb24",
+            "offset": 0.0047
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-right-wall-rear",
+        "x": 0.863,
+        "y": 0.522
+      },
+      "socket-saucer-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0055,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "a-underside-wired"
+          },
+          {
+            "object": "Light.GI_Bulb27",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-saucer-left",
+        "x": 0.347,
+        "y": 0.15
+      },
+      "socket-saucer-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0059,
+            "page": "a-underside-wired"
+          },
+          {
+            "object": "Light.GI_Bulb28",
+            "offset": 0.0038
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "socket-saucer-right",
+        "x": 0.559,
+        "y": 0.15
+      },
+      "stem-left-targets": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "a-underside-wired"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "stem-left-targets",
+        "x": 0.191,
+        "y": 0.388
+      },
+      "stem-right-targets": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "scan-1"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "d-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "f-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0104,
+            "page": "a-underside-sockets"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0091,
+            "page": "a-underside-wired"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan-2",
+        "read": "stem-right-targets",
+        "x": 0.713,
+        "y": 0.387
+      }
+    },
+    "read_by": "Openings and parts were read on enlarged crops with a pixel grid, by readers who had not seen the table data; the pairing of the reads and the fits are the curator's.",
     "seed": "tools/seeds/bally/mata-hari-1977-photo-register.json",
-    "sha256": "e55e0cde87c7a1e7be47d6fd59de40ff6438781980aa14dcd712e75bdc10bf4e"
+    "sha256": "2f857694426e5ca82b4649eaff4271c8a6e61e268f8afc1016475a4f8a485eb6"
   },
   "placement_objects": {
     "device.bottom-left-thumper-coil": [
@@ -619,17 +5354,8 @@
     "device.left-flipper-coil-assembly": [
       "Flipper.LeftFlipper"
     ],
-    "device.left-slingshot-coil": [
-      "Wall.LeftSlingShot"
-    ],
-    "device.outhole-kicker": [
-      "Kicker.Drain"
-    ],
     "device.right-flipper-coil-assembly": [
       "Flipper.RightFlipper"
-    ],
-    "device.right-slingshot-coil": [
-      "Wall.RightSlingShot"
     ],
     "device.top-left-thumper-coil": [
       "Bumper.Bumper2"
@@ -744,10 +5470,6 @@
     "switch.bottom-right-thumper-bumper": [
       "Bumper.Bumper4"
     ],
-    "switch.drop-target-rebound-contacts": [
-      "Wall.ULeftSlingShot",
-      "Wall.URightSlingshot"
-    ],
     "switch.left-drop-target-a": [
       "HitTarget.Target4"
     ],
@@ -768,12 +5490,6 @@
     ],
     "switch.left-side-a-lane": [
       "Trigger.sw29"
-    ],
-    "switch.left-slingshot": [
-      "Wall.LeftSlingShot"
-    ],
-    "switch.outhole-ball-switch": [
-      "Kicker.Drain"
     ],
     "switch.right-drop-target-a": [
       "HitTarget.Target6"
@@ -796,9 +5512,6 @@
     "switch.right-side-b-lane": [
       "Trigger.sw28"
     ],
-    "switch.right-slingshot": [
-      "Wall.RightSlingShot"
-    ],
     "switch.top-left-a-lane": [
       "Trigger.sw31"
     ],
@@ -815,6 +5528,971 @@
       "Kicker.Kicker1"
     ]
   },
+  "placements": [
+    {
+      "checks": [
+        "raised part panel-tilt"
+      ],
+      "device_id": "switch.tilt-contacts",
+      "placement_id": "placement.switch.tilt-contacts-1",
+      "x": 0.228,
+      "y": 0.641
+    },
+    {
+      "checks": [
+        "opening outhole"
+      ],
+      "device_id": "switch.outhole-ball-switch",
+      "placement_id": "placement.switch.outhole-ball-switch-1",
+      "x": 0.463,
+      "y": 0.961
+    },
+    {
+      "checks": [
+        "factory drawing, label 17"
+      ],
+      "device_id": "switch.right-drop-target-d",
+      "placement_id": "placement.switch.right-drop-target-d-1",
+      "x": 0.729504,
+      "y": 0.427085
+    },
+    {
+      "checks": [
+        "factory drawing, label 18"
+      ],
+      "device_id": "switch.right-drop-target-c",
+      "placement_id": "placement.switch.right-drop-target-c-1",
+      "x": 0.692052,
+      "y": 0.406094
+    },
+    {
+      "checks": [
+        "factory drawing, label 19"
+      ],
+      "device_id": "switch.right-drop-target-b",
+      "placement_id": "placement.switch.right-drop-target-b-1",
+      "x": 0.654018,
+      "y": 0.384684
+    },
+    {
+      "checks": [
+        "factory drawing, label 20"
+      ],
+      "device_id": "switch.right-drop-target-a",
+      "placement_id": "placement.switch.right-drop-target-a-1",
+      "x": 0.616822,
+      "y": 0.36392
+    },
+    {
+      "checks": [
+        "factory drawing, label 21"
+      ],
+      "device_id": "switch.left-drop-target-d",
+      "placement_id": "placement.switch.left-drop-target-d-1",
+      "x": 0.16442,
+      "y": 0.429082
+    },
+    {
+      "checks": [
+        "factory drawing, label 22"
+      ],
+      "device_id": "switch.left-drop-target-c",
+      "placement_id": "placement.switch.left-drop-target-c-1",
+      "x": 0.202325,
+      "y": 0.40745
+    },
+    {
+      "checks": [
+        "factory drawing, label 23"
+      ],
+      "device_id": "switch.left-drop-target-b",
+      "placement_id": "placement.switch.left-drop-target-b-1",
+      "x": 0.241305,
+      "y": 0.385989
+    },
+    {
+      "checks": [
+        "factory drawing, label 24"
+      ],
+      "device_id": "switch.left-drop-target-a",
+      "placement_id": "placement.switch.left-drop-target-a-1",
+      "x": 0.278975,
+      "y": 0.364877
+    },
+    {
+      "checks": [
+        "opening lane-feeder-right",
+        "factory drawing, label 25"
+      ],
+      "device_id": "switch.right-flipper-feeder-lane",
+      "placement_id": "placement.switch.right-flipper-feeder-lane-1",
+      "x": 0.780462,
+      "y": 0.708225
+    },
+    {
+      "checks": [
+        "opening lane-feeder-left",
+        "factory drawing, label 26"
+      ],
+      "device_id": "switch.left-flipper-feeder-lane",
+      "placement_id": "placement.switch.left-flipper-feeder-lane-1",
+      "x": 0.122637,
+      "y": 0.704074
+    },
+    {
+      "checks": [
+        "opening stem-left-targets"
+      ],
+      "device_id": "switch.drop-target-rebound-contacts",
+      "placement_id": "placement.switch.drop-target-rebound-contacts-1",
+      "x": 0.191,
+      "y": 0.388
+    },
+    {
+      "checks": [
+        "opening stem-right-targets"
+      ],
+      "device_id": "switch.drop-target-rebound-contacts",
+      "placement_id": "placement.switch.drop-target-rebound-contacts-2",
+      "x": 0.713,
+      "y": 0.387
+    },
+    {
+      "checks": [
+        "opening lane-b-side",
+        "factory drawing, label 28"
+      ],
+      "device_id": "switch.right-side-b-lane",
+      "placement_id": "placement.switch.right-side-b-lane-1",
+      "x": 0.846639,
+      "y": 0.316554
+    },
+    {
+      "checks": [
+        "opening lane-a-side",
+        "factory drawing, label 29"
+      ],
+      "device_id": "switch.left-side-a-lane",
+      "placement_id": "placement.switch.left-side-a-lane-1",
+      "x": 0.056197,
+      "y": 0.317333
+    },
+    {
+      "checks": [
+        "opening lane-b-rear",
+        "factory drawing, label 30"
+      ],
+      "device_id": "switch.top-right-b-lane",
+      "placement_id": "placement.switch.top-right-b-lane-1",
+      "x": 0.606092,
+      "y": 0.148936
+    },
+    {
+      "checks": [
+        "opening lane-a-rear",
+        "factory drawing, label 31"
+      ],
+      "device_id": "switch.top-left-a-lane",
+      "placement_id": "placement.switch.top-left-a-lane-1",
+      "x": 0.292279,
+      "y": 0.149196
+    },
+    {
+      "checks": [
+        "opening saucer"
+      ],
+      "device_id": "switch.top-saucer-ball-switch",
+      "placement_id": "placement.switch.top-saucer-ball-switch-1",
+      "x": 0.45063,
+      "y": 0.129995
+    },
+    {
+      "checks": [
+        "opening lane-outlane-right",
+        "factory drawing, label 33"
+      ],
+      "device_id": "switch.right-outlane",
+      "placement_id": "placement.switch.right-outlane-1",
+      "x": 0.851891,
+      "y": 0.707187
+    },
+    {
+      "checks": [
+        "opening lane-outlane-left",
+        "factory drawing, label 34"
+      ],
+      "device_id": "switch.left-outlane",
+      "placement_id": "placement.switch.left-outlane-1",
+      "x": 0.054622,
+      "y": 0.703944
+    },
+    {
+      "checks": [
+        "opening contact-right-slingshot-rear"
+      ],
+      "device_id": "switch.right-slingshot",
+      "placement_id": "placement.switch.right-slingshot-1",
+      "x": 0.692,
+      "y": 0.701
+    },
+    {
+      "checks": [
+        "opening contact-right-slingshot-front"
+      ],
+      "device_id": "switch.right-slingshot",
+      "placement_id": "placement.switch.right-slingshot-2",
+      "x": 0.651,
+      "y": 0.745
+    },
+    {
+      "checks": [
+        "opening contact-left-slingshot-rear"
+      ],
+      "device_id": "switch.left-slingshot",
+      "placement_id": "placement.switch.left-slingshot-1",
+      "x": 0.208,
+      "y": 0.696
+    },
+    {
+      "checks": [
+        "opening contact-left-slingshot-front"
+      ],
+      "device_id": "switch.left-slingshot",
+      "placement_id": "placement.switch.left-slingshot-2",
+      "x": 0.251,
+      "y": 0.742
+    },
+    {
+      "checks": [
+        "opening bumper-bottom-right"
+      ],
+      "device_id": "switch.bottom-right-thumper-bumper",
+      "placement_id": "placement.switch.bottom-right-thumper-bumper-1",
+      "x": 0.702698,
+      "y": 0.319538
+    },
+    {
+      "checks": [
+        "opening bumper-bottom-left"
+      ],
+      "device_id": "switch.bottom-left-thumper-bumper",
+      "placement_id": "placement.switch.bottom-left-thumper-bumper-1",
+      "x": 0.203223,
+      "y": 0.319019
+    },
+    {
+      "checks": [
+        "opening bumper-top-right"
+      ],
+      "device_id": "switch.top-right-thumper-bumper",
+      "placement_id": "placement.switch.top-right-thumper-bumper-1",
+      "x": 0.562205,
+      "y": 0.25013
+    },
+    {
+      "checks": [
+        "opening bumper-top-left"
+      ],
+      "device_id": "switch.top-left-thumper-bumper",
+      "placement_id": "placement.switch.top-left-thumper-bumper-1",
+      "x": 0.341649,
+      "y": 0.248962
+    },
+    {
+      "checks": [
+        "opening saucer"
+      ],
+      "device_id": "device.top-saucer-kicker",
+      "placement_id": "placement.device.top-saucer-kicker-1",
+      "x": 0.45063,
+      "y": 0.129995
+    },
+    {
+      "checks": [
+        "opening outhole"
+      ],
+      "device_id": "device.outhole-kicker",
+      "placement_id": "placement.device.outhole-kicker-1",
+      "x": 0.463,
+      "y": 0.961
+    },
+    {
+      "checks": [
+        "opening bumper-bottom-left"
+      ],
+      "device_id": "device.bottom-left-thumper-coil",
+      "placement_id": "placement.device.bottom-left-thumper-coil-1",
+      "x": 0.203223,
+      "y": 0.319019
+    },
+    {
+      "checks": [
+        "opening bumper-top-left"
+      ],
+      "device_id": "device.top-left-thumper-coil",
+      "placement_id": "placement.device.top-left-thumper-coil-1",
+      "x": 0.341649,
+      "y": 0.248962
+    },
+    {
+      "checks": [
+        "opening bumper-top-right"
+      ],
+      "device_id": "device.top-right-thumper-coil",
+      "placement_id": "placement.device.top-right-thumper-coil-1",
+      "x": 0.562205,
+      "y": 0.25013
+    },
+    {
+      "checks": [
+        "opening bumper-bottom-right"
+      ],
+      "device_id": "device.bottom-right-thumper-coil",
+      "placement_id": "placement.device.bottom-right-thumper-coil-1",
+      "x": 0.702698,
+      "y": 0.319538
+    },
+    {
+      "checks": [
+        "opening kicker-left-slingshot"
+      ],
+      "device_id": "device.left-slingshot-coil",
+      "placement_id": "placement.device.left-slingshot-coil-1",
+      "x": 0.219,
+      "y": 0.721
+    },
+    {
+      "checks": [
+        "raised part reset-coil-left"
+      ],
+      "device_id": "device.left-drop-bank-reset",
+      "placement_id": "placement.device.left-drop-bank-reset-1",
+      "x": 0.154,
+      "y": 0.485
+    },
+    {
+      "checks": [
+        "opening kicker-right-slingshot"
+      ],
+      "device_id": "device.right-slingshot-coil",
+      "placement_id": "placement.device.right-slingshot-coil-1",
+      "x": 0.681,
+      "y": 0.723
+    },
+    {
+      "checks": [
+        "raised part reset-coil-right"
+      ],
+      "device_id": "device.right-drop-bank-reset",
+      "placement_id": "placement.device.right-drop-bank-reset-1",
+      "x": 0.733,
+      "y": 0.502
+    },
+    {
+      "checks": [
+        "opening shaft-right-flipper"
+      ],
+      "device_id": "device.right-flipper-coil-assembly",
+      "placement_id": "placement.device.right-flipper-coil-assembly-1",
+      "x": 0.619223,
+      "y": 0.822522
+    },
+    {
+      "checks": [
+        "opening shaft-left-flipper"
+      ],
+      "device_id": "device.left-flipper-coil-assembly",
+      "placement_id": "placement.device.left-flipper-coil-assembly-1",
+      "x": 0.284664,
+      "y": 0.822522
+    },
+    {
+      "checks": [
+        "opening insert-1000"
+      ],
+      "device_id": "lamp.bonus-1k",
+      "placement_id": "placement.lamp.bonus-1k-1",
+      "x": 0.451155,
+      "y": 0.824857
+    },
+    {
+      "checks": [
+        "opening insert-5000"
+      ],
+      "device_id": "lamp.bonus-5k",
+      "placement_id": "placement.lamp.bonus-5k-1",
+      "x": 0.451155,
+      "y": 0.718734
+    },
+    {
+      "checks": [
+        "opening insert-9000"
+      ],
+      "device_id": "lamp.bonus-9k",
+      "placement_id": "placement.lamp.bonus-9k-1",
+      "x": 0.451681,
+      "y": 0.61287
+    },
+    {
+      "checks": [
+        "opening insert-ab-1000"
+      ],
+      "device_id": "lamp.a-b-value-1k",
+      "placement_id": "placement.lamp.a-b-value-1k-1",
+      "x": 0.263558,
+      "y": 0.524415
+    },
+    {
+      "checks": [
+        "opening insert-ab-5000"
+      ],
+      "device_id": "lamp.a-b-value-5k",
+      "placement_id": "placement.lamp.a-b-value-5k-1",
+      "x": 0.51292,
+      "y": 0.52479
+    },
+    {
+      "checks": [
+        "opening insert-2000"
+      ],
+      "device_id": "lamp.bonus-2k",
+      "placement_id": "placement.lamp.bonus-2k-1",
+      "x": 0.450893,
+      "y": 0.798651
+    },
+    {
+      "checks": [
+        "opening insert-6000"
+      ],
+      "device_id": "lamp.bonus-6k",
+      "placement_id": "placement.lamp.bonus-6k-1",
+      "x": 0.450893,
+      "y": 0.692527
+    },
+    {
+      "checks": [
+        "opening insert-10000"
+      ],
+      "device_id": "lamp.bonus-10k",
+      "placement_id": "placement.lamp.bonus-10k-1",
+      "x": 0.400998,
+      "y": 0.580825
+    },
+    {
+      "checks": [
+        "opening insert-ab-2000"
+      ],
+      "device_id": "lamp.a-b-value-2k",
+      "placement_id": "placement.lamp.a-b-value-2k-1",
+      "x": 0.325714,
+      "y": 0.524271
+    },
+    {
+      "checks": [
+        "opening insert-ab-extra-ball"
+      ],
+      "device_id": "lamp.a-b-value-extra-ball",
+      "placement_id": "placement.lamp.a-b-value-extra-ball-1",
+      "x": 0.574972,
+      "y": 0.52505
+    },
+    {
+      "checks": [
+        "opening insert-saucer-5x"
+      ],
+      "device_id": "lamp.saucer-5x-potential",
+      "placement_id": "placement.lamp.saucer-5x-potential-1",
+      "x": 0.449857,
+      "y": 0.220784
+    },
+    {
+      "checks": [
+        "opening insert-5x"
+      ],
+      "device_id": "lamp.5x-bonus-multiplier",
+      "placement_id": "placement.lamp.5x-bonus-multiplier-1",
+      "x": 0.564028,
+      "y": 0.633058
+    },
+    {
+      "checks": [
+        "opening insert-3000"
+      ],
+      "device_id": "lamp.bonus-3k",
+      "placement_id": "placement.lamp.bonus-3k-1",
+      "x": 0.45063,
+      "y": 0.771925
+    },
+    {
+      "checks": [
+        "opening insert-7000"
+      ],
+      "device_id": "lamp.bonus-7k",
+      "placement_id": "placement.lamp.bonus-7k-1",
+      "x": 0.450893,
+      "y": 0.666061
+    },
+    {
+      "checks": [
+        "opening insert-20000"
+      ],
+      "device_id": "lamp.bonus-20k",
+      "placement_id": "placement.lamp.bonus-20k-1",
+      "x": 0.499475,
+      "y": 0.580825
+    },
+    {
+      "checks": [
+        "opening insert-lane-b-rear"
+      ],
+      "device_id": "lamp.b-lane-lamps",
+      "placement_id": "placement.lamp.b-lane-lamps-1",
+      "x": 0.606618,
+      "y": 0.091982
+    },
+    {
+      "checks": [
+        "opening insert-lane-b-side"
+      ],
+      "device_id": "lamp.b-lane-lamps",
+      "placement_id": "placement.lamp.b-lane-lamps-2",
+      "x": 0.815364,
+      "y": 0.478607
+    },
+    {
+      "checks": [
+        "opening insert-ab-3000"
+      ],
+      "device_id": "lamp.a-b-value-3k",
+      "placement_id": "placement.lamp.a-b-value-3k-1",
+      "x": 0.38827,
+      "y": 0.524509
+    },
+    {
+      "checks": [
+        "opening insert-ab-special"
+      ],
+      "device_id": "lamp.a-b-value-special",
+      "placement_id": "placement.lamp.a-b-value-special-1",
+      "x": 0.636652,
+      "y": 0.524909
+    },
+    {
+      "checks": [
+        "opening insert-outlane-right-50000"
+      ],
+      "device_id": "lamp.right-outlane-50k",
+      "placement_id": "placement.lamp.right-outlane-50k-1",
+      "x": 0.841977,
+      "y": 0.633238
+    },
+    {
+      "checks": [
+        "opening bumper-bottom-right"
+      ],
+      "device_id": "lamp.bottom-right-thumper-lamp",
+      "placement_id": "placement.lamp.bottom-right-thumper-lamp-1",
+      "x": 0.702731,
+      "y": 0.319408
+    },
+    {
+      "checks": [
+        "opening insert-saucer-3x"
+      ],
+      "device_id": "lamp.saucer-3x-potential",
+      "placement_id": "placement.lamp.saucer-3x-potential-1",
+      "x": 0.449989,
+      "y": 0.266321
+    },
+    {
+      "checks": [
+        "opening insert-shoot-again"
+      ],
+      "device_id": "lamp.playfield-shoot-again",
+      "placement_id": "placement.lamp.playfield-shoot-again-1",
+      "x": 0.564882,
+      "y": 0.666996
+    },
+    {
+      "checks": [
+        "opening insert-3x"
+      ],
+      "device_id": "lamp.3x-bonus-multiplier",
+      "placement_id": "placement.lamp.3x-bonus-multiplier-1",
+      "x": 0.33644,
+      "y": 0.665283
+    },
+    {
+      "checks": [
+        "opening insert-4000"
+      ],
+      "device_id": "lamp.bonus-4k",
+      "placement_id": "placement.lamp.bonus-4k-1",
+      "x": 0.451155,
+      "y": 0.745719
+    },
+    {
+      "checks": [
+        "opening insert-8000"
+      ],
+      "device_id": "lamp.bonus-8k",
+      "placement_id": "placement.lamp.bonus-8k-1",
+      "x": 0.451418,
+      "y": 0.639855
+    },
+    {
+      "checks": [
+        "opening insert-target-special"
+      ],
+      "device_id": "lamp.drop-target-special",
+      "placement_id": "placement.lamp.drop-target-special-1",
+      "x": 0.450105,
+      "y": 0.448884
+    },
+    {
+      "checks": [
+        "opening insert-lane-a-rear"
+      ],
+      "device_id": "lamp.a-lane-lamps",
+      "placement_id": "placement.lamp.a-lane-lamps-1",
+      "x": 0.293931,
+      "y": 0.09213
+    },
+    {
+      "checks": [
+        "opening insert-lane-a-side"
+      ],
+      "device_id": "lamp.a-lane-lamps",
+      "placement_id": "placement.lamp.a-lane-lamps-2",
+      "x": 0.089573,
+      "y": 0.47731
+    },
+    {
+      "checks": [
+        "opening insert-ab-4000"
+      ],
+      "device_id": "lamp.a-b-value-4k",
+      "placement_id": "placement.lamp.a-b-value-4k-1",
+      "x": 0.449883,
+      "y": 0.524509
+    },
+    {
+      "checks": [
+        "opening insert-outlane-left-50000"
+      ],
+      "device_id": "lamp.left-outlane-50k",
+      "placement_id": "placement.lamp.left-outlane-50k-1",
+      "x": 0.06213,
+      "y": 0.630285
+    },
+    {
+      "checks": [
+        "opening bumper-bottom-left"
+      ],
+      "device_id": "lamp.bottom-left-thumper-lamp",
+      "placement_id": "placement.lamp.bottom-left-thumper-lamp-1",
+      "x": 0.202731,
+      "y": 0.318889
+    },
+    {
+      "checks": [
+        "opening insert-saucer-2x"
+      ],
+      "device_id": "lamp.saucer-2x-potential",
+      "placement_id": "placement.lamp.saucer-2x-potential-1",
+      "x": 0.449857,
+      "y": 0.314193
+    },
+    {
+      "checks": [
+        "opening socket-credit"
+      ],
+      "device_id": "lamp.apron-credit-indicator",
+      "placement_id": "placement.lamp.apron-credit-indicator-1",
+      "x": 0.167,
+      "y": 0.883
+    },
+    {
+      "checks": [
+        "opening insert-2x"
+      ],
+      "device_id": "lamp.2x-bonus-multiplier",
+      "placement_id": "placement.lamp.2x-bonus-multiplier-1",
+      "x": 0.335052,
+      "y": 0.632088
+    },
+    {
+      "checks": [
+        "opening socket-rear-left-outer"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.rear-left-outer",
+      "x": 0.102,
+      "y": 0.071
+    },
+    {
+      "checks": [
+        "opening socket-rear-left-inner"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.rear-left-inner",
+      "x": 0.181,
+      "y": 0.036
+    },
+    {
+      "checks": [
+        "opening socket-rear-right-inner"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.rear-right-inner",
+      "x": 0.816,
+      "y": 0.035
+    },
+    {
+      "checks": [
+        "opening socket-rear-right-outer"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.rear-right-outer",
+      "x": 0.897,
+      "y": 0.07
+    },
+    {
+      "checks": [
+        "opening socket-arch-left-outer"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.arch-left-outer",
+      "x": 0.096,
+      "y": 0.17
+    },
+    {
+      "checks": [
+        "opening socket-arch-left-inner"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.arch-left-inner",
+      "x": 0.221,
+      "y": 0.151
+    },
+    {
+      "checks": [
+        "opening socket-arch-right-rear"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.arch-right-rear",
+      "x": 0.771,
+      "y": 0.125
+    },
+    {
+      "checks": [
+        "opening socket-arch-right-inner"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.arch-right-inner",
+      "x": 0.67,
+      "y": 0.152
+    },
+    {
+      "checks": [
+        "opening socket-arch-right-outer"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.arch-right-outer",
+      "x": 0.845,
+      "y": 0.186
+    },
+    {
+      "checks": [
+        "opening socket-saucer-left"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.saucer-left",
+      "x": 0.347,
+      "y": 0.15
+    },
+    {
+      "checks": [
+        "opening socket-saucer-right"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.saucer-right",
+      "x": 0.559,
+      "y": 0.15
+    },
+    {
+      "checks": [
+        "opening socket-left-plastic-1"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.left-plastic-1",
+      "x": 0.157,
+      "y": 0.249
+    },
+    {
+      "checks": [
+        "opening socket-left-plastic-2"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.left-plastic-2",
+      "x": 0.119,
+      "y": 0.305
+    },
+    {
+      "checks": [
+        "opening socket-left-plastic-3"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.left-plastic-3",
+      "x": 0.18,
+      "y": 0.365
+    },
+    {
+      "checks": [
+        "opening socket-left-plastic-4"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.left-plastic-4",
+      "x": 0.118,
+      "y": 0.396
+    },
+    {
+      "checks": [
+        "opening socket-right-plastic-1"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.right-plastic-1",
+      "x": 0.742,
+      "y": 0.249
+    },
+    {
+      "checks": [
+        "opening socket-right-plastic-2"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.right-plastic-2",
+      "x": 0.783,
+      "y": 0.305
+    },
+    {
+      "checks": [
+        "opening socket-right-plastic-3"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.right-plastic-3",
+      "x": 0.727,
+      "y": 0.366
+    },
+    {
+      "checks": [
+        "opening socket-right-plastic-4"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.right-plastic-4",
+      "x": 0.783,
+      "y": 0.397
+    },
+    {
+      "checks": [
+        "opening socket-left-wall-rear"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.left-wall-rear",
+      "x": 0.04,
+      "y": 0.522
+    },
+    {
+      "checks": [
+        "opening socket-left-wall-front"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.left-wall-front",
+      "x": 0.077,
+      "y": 0.586
+    },
+    {
+      "checks": [
+        "opening socket-right-wall-rear"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.right-wall-rear",
+      "x": 0.863,
+      "y": 0.522
+    },
+    {
+      "checks": [
+        "opening socket-right-wall-front"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.right-wall-front",
+      "x": 0.825,
+      "y": 0.586
+    },
+    {
+      "checks": [
+        "opening socket-left-slingshot-rear"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.left-slingshot-rear",
+      "x": 0.177,
+      "y": 0.704
+    },
+    {
+      "checks": [
+        "opening socket-left-slingshot-front"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.left-slingshot-front",
+      "x": 0.22,
+      "y": 0.748
+    },
+    {
+      "checks": [
+        "opening socket-right-slingshot-rear"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.right-slingshot-rear",
+      "x": 0.723,
+      "y": 0.707
+    },
+    {
+      "checks": [
+        "opening socket-right-slingshot-front"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.right-slingshot-front",
+      "x": 0.68,
+      "y": 0.751
+    },
+    {
+      "checks": [
+        "opening insert-saucer-3000"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.arrow-3000",
+      "x": 0.453,
+      "y": 0.371
+    },
+    {
+      "checks": [
+        "opening bumper-top-left"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.top-left-bumper",
+      "x": 0.342,
+      "y": 0.251
+    },
+    {
+      "checks": [
+        "opening bumper-top-right"
+      ],
+      "device_id": "gi.general-illumination",
+      "placement_id": "gi.general-illumination.top-right-bumper",
+      "x": 0.557,
+      "y": 0.251
+    }
+  ],
+  "status": "author_ready",
   "table_builds": {
     "1977": {
       "bounds": {
@@ -847,9 +6525,8 @@
       "vpx_size": 24227840
     }
   },
-  "transform": "Player view x = raw x / 952, y = raw y / 1927. Repository coordinate rounding to six decimals.",
-  "unplaced_solenoid_drives": [],
-  "unplaced_switches": [],
+  "transform": "Player view x = raw x / 952, y = raw y / 1927 for a table object, rounded to six decimals. An opening is its pixel on the scan of the whole bare board divided by the scan's size, rounded to three.",
+  "unresolved": [],
   "version": 1,
   "vpxtool_version": "git:v0.33.3"
 }

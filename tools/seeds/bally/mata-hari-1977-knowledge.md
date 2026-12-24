@@ -1,8 +1,7 @@
 # Mata Hari (Bally, 1978)
 
-**Partial.** The controller contract, mechanisms and six firmware variants
-are documented. The complete factory GI socket inventory and validation of
-observed playfield positions remain open.
+**Author ready.** The controller contract, mechanisms, six firmware variants,
+every playfield position and the general illumination are documented.
 
 ## Identity and ROM hardware
 
@@ -76,7 +75,9 @@ value separately from the DIP check for the floor.
 - **Serve and drain.** The ball returns below the centre drain to the
   normally-open outhole wire (8). Start with the ball on the wire.
   Public 7 moves the ball to the right shooter alley and 8 opens as the
-  ball clears it. The manual shooter sends the ball up the right arch
+  ball clears it. The kicker lies on top of the wood under the apron, at
+  the player's left of the outhole, and its arm sweeps the ball to the
+  right along the feed rail. The switch reaches the ball from below. The manual shooter sends the ball up the right arch
   past the passive one-way ball gate. Upper returns and the side
   guides feed the A/B lane switches and the bumper field. Lower feeder
   lanes 25/26 feed the flippers and the two outer lanes 33/34 drain.
@@ -99,7 +100,7 @@ value separately from the DIP check for the floor.
   award-mode DIPs. The VPX delays the graphical reset 500 ms. That
   figure is a script delay. Release the four inputs when the bank
   has returned up. Each bank has one NO-26-1900 coil and plunger
-  at its outer end. The plunger lifts one common reset arm on the
+  below its outer, front end. The plunger lifts one common reset arm on the
   bank. A target spring draws the face forward onto its catch, then
   pulls it down when a ball pushes it back. An obstructed reset can
   leave a contact closed. A6 draws two symbols per reset branch.
@@ -109,11 +110,13 @@ value separately from the DIP check for the floor.
   recreation. [Factory drawing](../../evidence/excerpts/bally.mata-hari.1977/factory-locations.md) ·
   [Bank construction](../../evidence/excerpts/bally.mata-hari.1977/drop-bank-restoration.md)
 - **Upper rebounds.** Each rubber behind a bank has a 10-point contact.
-  The two contacts are wired in parallel into 27. The VPX uses two
+  The two contacts are wired in parallel into 27, and each stands up
+  through the stem of the T-shaped opening behind its bank. The VPX uses two
   upper sling-style collision handlers, while the factory drawing
   shows passive scoring rebounds.
 - **Thumpers and slings.** Round bumper skirts operate 37/38/39/40
-  and the two lower slings use 35/36. The isolated ROM closures fired
+  and the two lower slings use 35/36. Each sling has two leaf switches in
+  parallel, one on either side of its kicker arm. The isolated ROM closures fired
   11/8/10/9 and 14/12 respectively. This defines the public pairing.
   The physical switch is a short action. Bind the lower right cap
   to factory lamp 41 (Q42, A5J3-21) and the left to 57 (Q56,
@@ -127,7 +130,8 @@ value separately from the DIP check for the floor.
   [Native runs](../../evidence/excerpts/bally.mata-hari.1977/native-runs.md) ·
   [VPX bindings](../../evidence/excerpts/bally.mata-hari.1977/vpx-bindings.md)
   Bally specifies yellow cap part A-3713-35 for the two
-  upper, 100-point bumpers and A-3713-29 for the lower pair.
+  upper, 100-point bumpers and A-3713-29 for the lower pair. The upper
+  caps have no lamp driver and belong to the general illumination.
 - **Flippers and tilt.** Public buttons 82 and 84 drive the
   synthetic 45/46 and 47/48 pairs through the enable condition.
   Relay 19 is held in play and fell on tilt 7 in the stock probe.
@@ -182,19 +186,25 @@ In the nine `matatest` traces, the overlap is 12 of 42 spare-edge timestamps
 in seven runs and 15 of 51 in the other two.
 [Per-driver trace accounting](../../evidence/excerpts/bally.mata-hari.1977/native-followup.md#spare-outputs-across-all-six-drivers)
 
-S14, S15, S22 and S29 are fitted MPU DIP switches that the stock option
-routines mask out. In Oliver's exact revision-7 `matatest` program, S14
-and S15 seed the first A/B attract interval. Quench V22 uses S29 in its
-award selector on `matahard` and `matahard7`. The checked derivative
-paths show no S22 effect, and its use across unresolved indexed paths
-leaves input semantics partial. [Exact derivative read paths](../../evidence/excerpts/bally.mata-hari.1977/derivative-dip-read-path.md)
+S14, S15, S22 and S29 are fitted MPU DIP switches without a factory use.
+The factory program and Oliver's free-play program never test them on any
+read of the four switch copies, direct or indexed. In Oliver's revision-7
+`matatest` program, S14 and S15 seed the first A/B attract interval. Quench
+V22 uses S29 in its award selector on `matahard` and `matahard7`. No program
+uses S22: scripted games run the same with it on and off on all six
+drivers, while documented switches change them.
+[Option switch comparison](../../evidence/excerpts/bally.mata-hari.1977/option-switches.md) ·
+[Exact derivative read paths](../../evidence/excerpts/bally.mata-hari.1977/derivative-dip-read-path.md)
 
-The production underside photo gives an observed panel tilt mount and
-coarse reset actuator anchors. Nine feature-lamp circuits now have
-observed socket anchors from the registered photographs and independent
-VPX models. The factory drawing validates the drop-target and rollover
-anchors. Four lower side-guide GI positions have visible sockets on the
-production underside. The 3,000 arrow and upper caps light on a restored
-machine and are plausible GI loads. Their factory routing, the complete
-GI socket inventory and the remaining placement validation also keep
-the definition partial. [Spatial report](../../reports/spatial/bally/mata-hari-1977.md)
+## General illumination
+
+Four strings burn whenever the machine is on: 30 bulbs on the playfield, 14
+and 16 behind the backglass and 3 in the coin door. PinMAME publishes
+nothing for them. The playfield bulbs stand in the rear corners, under the
+arch, beside the saucer, along both sides, under the side walls and at the
+outer ends of the slingshots. The string also lights the 3000 arrow below the
+saucer and the caps of the two upper bumpers. The other three arrows and the
+lower caps are controlled lamps.
+[Lamp wiring](../../evidence/excerpts/bally.mata-hari.1977/lamp-wiring.md) ·
+[Photographs](../../evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md) ·
+[Spatial report](../../reports/spatial/bally/mata-hari-1977.md)

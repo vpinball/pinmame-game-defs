@@ -1,113 +1,82 @@
-# Mata Hari spatial blockers
+# Mata Hari spatial audit
 
-**Partial.** The machine definition records player-view
-geometry from exact retained VPX objects. The factory location
-drawing validates sixteen switch anchors. Other VPX anchors
-remain observed. The photos distinguish physical fixtures from
-render effects.
+**Author ready.** Every playfield device has a validated placement: 106
+placements for 72 devices, 30 of them the bulbs of the general
+illumination. Each comes from an opening of the bare board, from a part
+located on several photographs, or from a table object that the factory
+drawing or an opening confirms.
+[Spatial report data](mata-hari-1977.json)
 
-## Sources and transform
+## Frame
 
-The two retained binaries are `Mata Hari (Bally 1977).vpx` and
-`Mata Hari (Bally 1978).vpx` under
-`vpx-sources/bally/mata-hari-1977`. Both use the same JPSalas
-lineage, bounds `(0, 0, 952, 1927)`, and `matahari` ROM.
-Player-view positions use the repository helper, with x/952,
-y/1927 and six decimal places. The 1978 model supplies the retained
-anchors. Its 1977 counterpart shows the lower bumper light meshes
-at the same centres and supplies a lineage cross-check. The JSON
-report gives both binary, script and full-extraction manifest
-digests, counts and exact objects. [Spatial report data](mata-hari-1977.json)
+The frame is the retained `Mata Hari (Bally 1978).vpx` under
+`vpx-sources/bally/mata-hari-1977`. Its bounds are `(0, 0, 952, 1927)`.
+A table object's position is x/952, y/1927 with six decimal places. The
+1977 build has the same lineage and bounds and gives the lower bumper
+light meshes at the same centres. UnclePaulie's 2.0.0 table was placed
+independently on a scan of a whole bare board. That scan is the main
+measuring page. The JSON report gives the digests, counts and manifests
+of all three tables. [VPX binding evidence](../../../evidence/excerpts/bally.mata-hari.1977/vpx-bindings.md) ·
+[Independent table](../../../evidence/excerpts/bally.mata-hari.1977/vpx-fixtures.md)
 
-UnclePaulie's independently placed v2.0.0 table supplies a third set of
-model positions. Twenty round-insert controls transfer those positions
-into the canonical 952 × 1927 frame. The fit has 0.729 VPU RMS and a
-maximum leave-one-out distance of 6.793 VPU. Side and apron projections
-extend beyond the calibration controls. Keep them observed.
-[Independent fixture evidence](../../../evidence/excerpts/bally.mata-hari.1977/vpx-fixtures.md)
+## How the places were measured
 
-The full extraction hashes are recalculated by
-`tools/build_external_evidence_manifest.py` from every retained
-file, excluding the two manifests themselves. [VPX binding evidence](../../../evidence/excerpts/bally.mata-hari.1977/vpx-bindings.md)
+- **Openings.** Every hole, slot and insert was read on the scan of the
+  bare board and again on up to ten other views: the playfield picture of
+  the 1978 table, three bare boards from above and three machines from
+  below. Readers who had not seen the table data took the pixels. Each
+  photograph is fitted to the scan over the openings and screws seen on
+  both. A position counts when each photograph and the table object, where
+  there is one, agree within 0.02 normalized, and when controls surround
+  it on the scan and on at least one photograph. All 87 openings pass.
+- **Parts below the board.** The tilt weight and the two reset coils hang
+  below the wood, where a flat fit shifts them. Each was read on three
+  undersides of two machines and located from the crossing sight lines.
+  The largest miss is 6.8 pixels.
+- **Factory drawing.** The numbered drawing on printed page 18 of FO 579
+  confirms the sixteen lane and drop target switches within 0.07
+  normalized. Seven controls fit it: the four bumper rims, the saucer and
+  the two flipper pivots. Both older scripts number the right bank the
+  other way round, so 17/18/19/20 are placed at Target9/8/7/6 as the
+  drawing shows. [Factory drawing](../../../evidence/excerpts/bally.mata-hari.1977/factory-locations.md)
 
-## Factory register
+## What stands where
 
-Use the FO 579 printed-page-18 render (PDF 23) at 1530×1980.
-Seven visual controls are the four thumper rims, saucer centre
-and flipper pivots. The seed records manually read pixels, the
-render hash and each VPX control object. The repository checks
-the drop faces and rollover slots against the independent control
-fit and the leave-one-out callout fit at 0.07 normalized. The
-VPX coordinates supply the stored points. Both scripts reverse
-the right bank. The right-side switch positions follow the
-factory callouts using Target9/8/7/6 for 17/18/19/20.
-[Factory drawing](../../../evidence/excerpts/bally.mata-hari.1977/factory-locations.md)
+- **Switches.** The eight lane switches are at the slots, the saucer at
+  its cup and the bumper contacts at their bumper. The outhole switch and
+  the outhole kicker share the middle of the outhole cut-out: the switch
+  reaches it from below, the arm of the kicker from above. The kicker's
+  coil itself lies on the wood at the player's left.
+- **Slingshots.** Four round holes stand behind each rubber. The outer two
+  hold illumination bulbs and the inner two a leaf switch each, so each
+  slingshot switch has two placements. The coils are placed at the opening
+  of the kicker arm.
+- **Rebound contacts.** Address 27 has one contact behind each bank, in
+  the stem of the T-shaped opening. A photograph of the right bank from
+  above shows the contact standing there. The left opening mirrors it.
+- **Tilt.** The placement is the weight of the panel contact. The other two
+  contacts of address 7 are in the cabinet.
+- **Reset coils.** Each hangs below the front end of its bank and is placed
+  at the middle of the coil.
+- **Lamps.** Each controlled lamp is placed at its insert, and the lamps of
+  the A and B lanes at two inserts each. The caps of the two lower bumpers
+  belong to 41 and 57. The credit lamp is placed at its hole under the
+  apron, which three bare boards and an underside show.
+- **General illumination.** 27 bulbs stand in plain holes. The other three
+  light the 3000 arrow and the caps of the two upper bumpers. A reader
+  listed every open hole of the bare board, and every hole that holds no
+  bulb has another known use.
+  [Photographs](../../../evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md)
 
-## Admitted anchors
+## Limits
 
-- The hit-target and rollover centres have factory corroboration.
-  Upper, slingshot-style wall centroids model the
-  two physical rebound contacts on switch 27. The two lower wall
-  centroids and four bumper centres stand in for their compact
-  switch and actuator assemblies. The exact leaf mounting points
-  remain unmeasured.
-- The saucer uses the cup centre for both the ball sensor and
-  the effect anchor. The outhole uses the drain position for
-  the sensor and the kicker effect. `BallRelease` is a script
-  feed proxy. The lower flippers use their pivot coordinates as
-  effect anchors.
-- The round bonus, award, two outlane, credit and drop-special
-  fixtures each use one centre. Factory load rows and top photos
-  distinguish them from the nearby lit artwork. The apron credit
-  emitter uses the independently modeled `Bulb_Prim_028` at
-  `(0.162939, 0.874696)`, projected into the canonical frame. Its
-  two model lights and raised lens share that location. The original
-  photo shows a nearby wired socket. Do not count the primitive's
-  membership in the author's GI collection as another emitter.
-  The lower thumper lamp anchors use the cap centres supported
-  by the earlier build's bulb meshes, A6 wiring and photos.
-  Their positions remain observed. Stock A/B gameplay confirms
-  that 41 and 57 both publish. In five-ball play the left cap lights
-  first. The factory assigns 41 to the right cap and 57 to the left.
-- The original underside photo locates switch 7's weighted panel
-  contact at its two-screw mount. Its observed projection is
-  `(0.222, 0.578)`. The other two tilt contacts are cabinet-mounted.
-  The same photo supports reset effect anchors `(0.14, 0.44)` and
-  `(0.76, 0.45)` for public 13 and 15. Factory callouts identify
-  the outer ends of the banks within 17 VPU per axis of those reads.
-  The oblique exposures leave uncertainty in the actual coil axes.
-- For 60, 44, 28 and 43, the measured underside socket apertures
-  support the VPX arrowhead-side objects. Omitting the forward 1K
-  control changes the factory-aperture fit by at most 6.2 VPU in x
-  and 11.6 VPU in y and preserves all four choices. The complete
-  fit's maximum leave-one-out component is 54.2 VPU in y at that
-  1K control. The replacement panel and production photo provide
-  separate views of these socket regions.
-- The upper round and side arrow inserts for 36 and 52 each use
-  two placements per letter. The potential lamps 26, 42 and 58 use
-  one arrowhead-side placement each. The independent table models
-  seven discrete bulbs at these anchors. The production art shows
-  the corresponding seven inserts. The original underside does
-  not show every terminal. [Fixture register](../../../evidence/excerpts/bally.mata-hari.1977/fixture-photo-register.md)
-- Physical coin, service and backbox devices have controlled
-  `not_applicable` records. Desktop proxy lights and the rendered
-  segment layout represent displays and lamps outside the playfield.
-
-## Remaining physical placements
-
-- The observed reset projections and remaining modeled switch,
-  coil and lamp locations need validation against physical fixtures.
-  The five upper arrow and A/B circuits retain their observed
-  anchors pending an underside wire-to-socket view.
-- The factory 5.9 VAC playfield GI bus has no public address. The
-  original underside shows four lower side-guide sockets with visible
-  leads at the positions recorded in the JSON. The independently
-  modeled rear-right bulb has a corresponding wide bore and a
-  restoration photo shows an offset socket at a similar opening.
-  The restored #3 photograph shows the fourth upper `3000` arrow
-  and both yellow upper bumper caps lit. The independent recreation
-  models all three in GI and their factory feed remains inferred.
-  The complete original underside, including the apron, and the
-  branch wiring are still needed for a factory socket count and
-  complete placement inventory. [Lamp wiring](../../../evidence/excerpts/bally.mata-hari.1977/lamp-wiring.md) ·
-  [Photo and VPX evidence](../../../evidence/excerpts/bally.mata-hari.1977/vpx-fixtures.md)
+- The left rebound contact was not photographed in place. Its opening was
+  measured, and the wiring sheet draws the two contacts in parallel.
+- The two table lights of an arrow insert shade one insert. The lamp is
+  placed at the light over the arrow's head, where the socket sits.
+- One read on the front underside of the second board belonged to another
+  opening than the side A arrow and was left out. The arrow is confirmed on
+  the other views.
+- The scan is a second table's picture. It agrees with the picture of the
+  1978 table within 0.016 normalized, and least well at the front edge,
+  which the older picture smears.

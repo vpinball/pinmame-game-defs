@@ -135,3 +135,27 @@ no per-socket count. W-1187-1c A1 INSERT prints GEN. ILL. LAMPS
 the A2J3-10/A2J3-1 branch. W-1186-4c draws three lamps in
 parallel between A2J2-1 and A2J2-5 in the coin door harness.
 These are transformer-fed circuits with no public GI address.
+
+W-1187-1c, A2 TRANSFORMER, J1 (PLAYFIELD), complete connector:
+
+| Pin | Wire | TO |
+| --- | --- | --- |
+| 1 | 50 | GEN. ILL. RET. (PLAYFIELD) |
+| 2 | 40 | GEN. ILL. RET. |
+| 3 | [blank] | SPARE |
+| 4 | [blank] | KEY |
+| 5 | 70 | GEN. ILL. BUSS |
+| 6 | 60 | SOL. BUSS (PLAYFIELD) |
+| 7 | 20 | SW. ILL. BUSS |
+| 8 | 10 | GEN. ILL. BUSS |
+
+The general illumination rows of its other two connectors:
+
+| Pin | Wire | TO |
+| --- | --- | --- |
+| J2-1 (CABINET) | 38 | GEN. ILL. BUSS |
+| J2-5 (CABINET) | 41 | GEN. ILL. RET. |
+| J3-1 | 40 | GEN. ILL. RET. (BACKBOX) |
+| J3-2 | 50 | GEN. ILL. RET. (BACKBOX) |
+| J3-10 | 70 | GEN. ILL. BUSS |
+| J3-11 | 10 | GEN. ILL. BUSS |
