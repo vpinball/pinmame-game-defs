@@ -55,7 +55,7 @@ class JungleLordCurationTests(unittest.TestCase):
 		self.assertEqual(self.game["controller"], {"platform": "pinmame.system-7", "hardware_generation": "0x10000", "inversion_applied_by_emulator": True})
 		catalog = load_json(ROOT / "catalog/pinmame.json")
 		claims = [m for m in catalog["machines"] if m["id"] == curator.MACHINE_ID]
-		self.assertEqual([(c["definition"], c["missing"], c["completion_score"]) for c in claims], [(curator.DEFINITION.as_posix(), ["spatial_placement", "variant_differences"], 88)])
+		self.assertEqual([(c["definition"], c["missing"], c["completion_score"]) for c in claims], [(curator.DEFINITION.as_posix(), ["spatial_placement"], 94)])
 		self.assertEqual({d["id"] for d in catalog["drivers"] if d["machine_id"] == curator.MACHINE_ID}, DRIVERS)
 		for directory in ("author-ready", "stubs"):
 			self.assertEqual(list((ROOT / "machines" / directory).glob("**/jungle-lord*")), [])
@@ -129,7 +129,7 @@ class JungleLordCurationTests(unittest.TestCase):
 
 	def test_schema_validation_and_partial_gate(self):
 		self.assertEqual(validate_machine(self.game, ROOT), [])
-		self.assertEqual((self.game["coverage"]["status"], self.game["coverage"]["missing"], self.game["conflicts"]), ("partial", ["spatial_placement", "variant_differences"], []))
+		self.assertEqual((self.game["coverage"]["status"], self.game["coverage"]["missing"], self.game["conflicts"]), ("partial", ["spatial_placement"], []))
 		for path in (curator.RUNTIME, curator.RULES_RUNTIME):
 			self.assertEqual(validate_against_schema(load_json(ROOT / path), ROOT / "schemas/evidence.schema.json", path.as_posix()), [])
 
@@ -139,15 +139,17 @@ class JungleLordCurationTests(unittest.TestCase):
 		self.assertEqual(placed["switch"], {9, 10, *range(12, 48)})
 		self.assertEqual(placed["lamp"], set(range(8, 65)))
 		self.assertEqual(placed["solenoid"], {*range(1, 15), *range(17, 23)})
-		# Validated means measured and confirmed inside a page's controls; estimates and the unchecked trigger never are.
+		# Validated means confirmed inside a page's controls, or by photographs of two boards; estimates never are.
 		for p in report["placements"]:
 			position = report["positions"][p["position"]]
 			mini_field = p["group"] == "lamp" and p["address"] in curator.MINI_FIELD
-			self.assertEqual(p["status"], "candidate" if mini_field else "validated" if position.get("enclosed") else "observed", p["placement_id"])
+			self.assertEqual(p["status"], "candidate" if mini_field else "validated" if position.get("enclosed") or "extrapolation" in position else "observed", p["placement_id"])
 		status = {(p["group"], p["address"]): p["status"] for p in report["placements"]}
-		for key in [("switch", 9), ("switch", 10), ("switch", 22), ("switch", 42), ("switch", 43), ("lamp", 45), ("solenoid", 1), ("solenoid", 6)]:
-			self.assertEqual(status[key], "observed", key)
-		self.assertEqual(status["switch", 17], "validated")
+		self.assertEqual({p["position"] for p in report["placements"] if p["status"] == "observed"}, {"gi24", "gi.right-wall-rear", "buzzer"})
+		self.assertEqual({key for key, s in status.items() if s == "candidate"}, {("lamp", n) for n in curator.MINI_FIELD})
+		self.assertEqual(report["unconfirmed"], ["buzzer", "gi.right-wall-rear", "gi24"])
+		ids = {p["placement_id"].split(".", 1)[1]: p["position"] for p in report["placements"]}
+		self.assertEqual([ids[f"mini-field-illumination-24.socket-{n}"] for n in (2, 5)], ["mini-field.1", "mini-field.2"])
 		self.assertNotIn("gi21", {p["position"] for p in report["placements"]})
 		self.assertEqual(self.points(self.coils[14]), self.points(self.switches[37]))
 		for key in ("inputs", "outputs"):
@@ -160,11 +162,12 @@ class JungleLordCurationTests(unittest.TestCase):
 		self.assertEqual(bank, sorted(bank))
 		for upper, lower in ((27, 25), (31, 29), (32, 24)):
 			self.assertLess(self.points(self.switches[upper])[0][1], self.points(self.switches[lower])[0][1])
-		self.assertEqual(self.points(self.switches[43]), [(0.938984, 0.899207)])
+		self.assertEqual(self.points(self.switches[43]), [(0.934, 0.872)])
 		self.assertEqual({n: len(self.points(self.switches[n])) for n in (12, 28, 40)}, {12: 2, 28: 2, 40: 2})
-		# Six sockets in one row: two for lamp 24 and one for each of the other four.
+		# Six sockets in one row, in ascending lamp order from the left: two for lamp 24 and one for each of the other four.
 		sockets = [point for n in curator.MINI_FIELD for point in self.points(self.lamps[n])]
 		self.assertEqual(len(set(sockets)), 6)
+		self.assertEqual(sockets, sorted(sockets))
 		self.assertEqual(len(self.points(self.lamps[24])), 2)
 		self.assertEqual(len(self.points(self.lamps[45])), 2)
 
@@ -179,8 +182,8 @@ class JungleLordCurationTests(unittest.TestCase):
 		with patch.object(spatial, "read_seeds", lambda root: (moved, seed)), self.assertRaises(ValueError):
 			spatial.positions(ROOT)
 		far = copy.deepcopy(seed)
-		far["estimates"]["ramp-exit"]["x"] -= 0.1
-		with patch.object(spatial, "read_seeds", lambda root: (geometry, far)), self.assertRaisesRegex(ValueError, "ramp-exit"):
+		far["estimates"]["gi.right-wall-rear"]["x"] -= 0.1
+		with patch.object(spatial, "read_seeds", lambda root: (geometry, far)), self.assertRaisesRegex(ValueError, "right-wall-rear"):
 			spatial.positions(ROOT)
 
 	def test_determinism_and_no_foreign_identity(self):
@@ -264,11 +267,21 @@ class JungleLordCurationTests(unittest.TestCase):
 		self.assertIn("off [13, 14, 15, 16]", outcome("f32", "multi-ball: lamps after the right 3-bank"))
 		self.assertIn("flashing lamps [16]", outcome("mbank", "multi-ball: lamps after the right 3-bank"))
 
-	def test_emitted_table_points_must_lie_inside_the_controls_themselves(self):
+	def test_positions_outside_the_controls_need_two_boards(self):
+		geometry, seed = spatial.read_seeds(ROOT)
 		known = spatial.positions(ROOT)["positions"]
-		for name in ("gi13", "gi22"):
-			self.assertEqual((known[name]["enclosed"], known[name]["status"]), (False, "observed"), name)
-		self.assertNotIn("gi21", known)
+		outside = {name for name, item in known.items() if "extrapolation" in item}
+		self.assertEqual(outside, {"gi.left-triangle-front", "gi.right-wall-front", "gi.right-wall-middle", "mini-field.1", "outhole", "playfield-tilt", "ramp-exit", "ramp-second", "shooter-slot", "sw25", "sw26", "sw27", "thrower"})
+		self.assertNotIn("gi15", known)
+		self.assertEqual((known["gi24"]["enclosed"], known["gi24"]["status"]), (False, "observed"))
+		same = copy.deepcopy(seed)
+		same["pages"]["wired-underside-b"]["board"] = same["pages"]["wired-underside-a"]["board"]
+		with patch.object(spatial, "read_seeds", lambda root: (geometry, same)), self.assertRaisesRegex(ValueError, "different boards"):
+			spatial.positions(ROOT)
+		moved = copy.deepcopy(seed)
+		moved["pages"]["wired-underside-b"]["reads"]["leaf-front"]["pixel"][0] += 60
+		with patch.object(spatial, "read_seeds", lambda root: (geometry, moved)), self.assertRaisesRegex(ValueError, "outhole"):
+			spatial.positions(ROOT)
 
 	def test_runtime_evidence_refuses_changed_runs(self):
 		review = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")

@@ -580,7 +580,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 574 | 1981 | Sure Shot | Taito | partial | 6% |
 | 575 | 1981 | Barracora | Williams | author_ready | 100% |
 | 576 | 1981 | HyperBall (L-4) | Williams | partial | 6% |
-| 577 | 1981 | Jungle Lord | Williams | partial | 88% |
+| 577 | 1981 | Jungle Lord | Williams | partial | 94% |
 | 578 | 1981 | Pharaoh | Williams | partial | 94% |
 | 579 | 1981 | Solar Fire | Williams | partial | 13% |
 | 580 | 1981 | Earth Wind Fire | Zaccaria | partial | 13% |

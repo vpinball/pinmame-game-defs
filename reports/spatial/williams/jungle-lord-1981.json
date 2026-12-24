@@ -1,9 +1,8 @@
 {
   "blockers": [
-    "Lamps 24, 32, 38, 47 and 48 light the six sockets of the mini-field row, 24 having two bulbs. The six sockets are measured, but no source shows which lamp number feeds which socket, so the five lamps' placements are `candidate`. The factory ROMs switch all five together, so the choice cannot be seen with them. The New Tricks ROM of 2013 lights 38, 47 and 48 on their own. The wire colours on each socket settle it: 24 YEL-ORN and RED-GRY, 32 YEL-BLK and RED-GRY, 38 YEL-GRN and RED-BLU, 47 YEL-BLU and RED-VIO, 48 YEL-BLU and RED-GRY.",
-    "The other `observed` placements lie outside the controls of the pages that confirm them, although every reading agrees with them within the register's limit. A photograph with parts visible on all sides of them would settle them.",
-    "Switches 9, 10, 41 and 42 with coils 1 and 2, and buzzer 6 are hidden below the board or the apron. They are estimates from the readings listed below, and `observed`.",
-    "Switch 43 is placed on the table's own trigger. The callout of the booklet's Figure 3 ends .03 from it, outside that figure's controls."
+    "Lamps 24, 32, 38, 47 and 48 light the six sockets of the mini-field row, 24 having two bulbs. The six sockets are measured; the lamp numbers on them are `candidate`. The factory ROMs switch all five together, so the pairing cannot be seen with them. The New Tricks ROM of 2013 lights 38, 47 and 48 on their own. Five owner photographs of the wired underside show the row. In the clearest, `market_85781_2_5d02458c179d.jpg`, YEL-GRN and RED-BLU hang at the fourth socket from the left, RED-VIO at the fifth and YEL-BLU at the sixth, which gives 38, 47 and 48; another shows yellow with an orange tinge at the first, which gives 24. The cable covers most solder joints, and at the second and third sockets no stripe could be read, so which of them is the second bulb of 24 and which is 32 stays open. The wire colours on each socket settle it: 24 YEL-ORN and RED-GRY, 32 YEL-BLK and RED-GRY, 38 YEL-GRN and RED-BLU, 47 YEL-BLU and RED-VIO, 48 YEL-BLU and RED-GRY. Resolution path: a close photograph of the row from below with the cable held aside.",
+    "Two sideways bulbs of the general illumination are `observed`. The one on the rear wall (`gi24`) lies outside the controls of every photograph, and the stripped board of listing 180675 shows it .035 away. The rear one on the right wall (`gi.right-wall-rear`) is an estimate from three readings that lie up to .022 from it. Resolution path: a photograph from straight above the rear right corner with the plastics off.",
+    "Buzzer 6 is `observed`: two owner undersides show it within .03 of the factory photograph's reading, but no photograph's controls enclose it. Resolution path: an underside photograph that also shows parts between the buzzer and the rear edge of the lower playfield."
   ],
   "coordinate_convention": "x 0 left / 1 right; y 0 rear / 1 apron, player view; the table's own bounds, rounded to six decimals; register measurements carry three",
   "counts": {
@@ -14,15 +13,17 @@
     },
     "placements": {
       "candidate": 6,
-      "observed": 59,
-      "validated": 83
+      "observed": 3,
+      "validated": 139
     }
   },
   "decision": "partial",
   "excluded_table_objects": {
-    "gi18": "stands on the wire hole of a rear-wall socket; no photograph shows a bulb there",
+    "gi15": "stands on the wire hole beside the socket; the measured bulb gi.right-wall-front, .02 away, replaces it",
+    "gi18": "stands on the wire hole of the right-wall sockets; no photograph shows a bulb there",
     "gi21": "stands on a hole in the rear left corner that is dark in 56cabb6476c3.jpg, where the bulbs around it are lit",
-    "gi25": "stands .04 from the bulb the photographs show; the estimate gi.left-side-rear replaces it"
+    "gi25": "stands .04 from the bulb the photographs show; the measured bulb gi.left-side-rear replaces it",
+    "sw43": "stands .03 in front of the slot of the switch, which the bare boards show"
   },
   "extraction_manifest": {
     "algorithm": "tools/build_external_evidence_manifest.py canonical sorted POSIX path/size/SHA256 entries, compact sorted-key JSON plus LF; exclude only manifest.json/manifest.sha256",
@@ -31,51 +32,6 @@
     "path": "williams/jungle-lord-1981/tony-the-wrench-1.05/extracted-vpxtool",
     "sha256": "43a7355f5b41e752904c5c5f4e96386334b326e2dbcc377d6abc99c8f31181ae"
   },
-  "extrapolated": [
-    "Kicker2",
-    "Light13",
-    "Light22",
-    "Light23",
-    "Light26",
-    "Light31",
-    "Light44",
-    "Light45",
-    "Light45a",
-    "gi.left-side-front",
-    "gi.left-triangle-front",
-    "gi.right-wall-middle",
-    "gi.right-wall-rear",
-    "gi10",
-    "gi11",
-    "gi12",
-    "gi13",
-    "gi15",
-    "gi22",
-    "gi23",
-    "gi24",
-    "gi26",
-    "gi5",
-    "gi6",
-    "gi7",
-    "gi8",
-    "mini-field.1",
-    "mini-field.2",
-    "sw13",
-    "sw22",
-    "sw23",
-    "sw25",
-    "sw26",
-    "sw27",
-    "sw29",
-    "sw30",
-    "sw31",
-    "sw32",
-    "sw33",
-    "sw34",
-    "sw35",
-    "sw36",
-    "sw37"
-  ],
   "format": "pinmame-spatial-blockers",
   "machine_id": "williams.jungle-lord.1981",
   "not_applicable": {
@@ -305,9 +261,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.065125,
       "y": 0.048938
     },
@@ -461,9 +418,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.077281,
       "y": 0.797375
     },
@@ -477,9 +435,10 @@
       "role": "emitter",
       "source_refs": [
         "geometry.jungle-lord-1-05",
-        "photos.jungle-lord-ipdb"
+        "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.813,
       "y": 0.800383
     },
@@ -489,16 +448,17 @@
       "device_id": "lamp.mini-field-illumination-24",
       "group": "lamp",
       "placement_id": "lamp.mini-field-illumination-24.socket-2",
-      "position": "mini-field.2",
+      "position": "mini-field.1",
       "role": "emitter",
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "manual.jungle-lord-parts",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
       "status": "candidate",
-      "x": 0.069,
-      "y": 0.168
+      "x": 0.035,
+      "y": 0.165
     },
     {
       "address": 24,
@@ -506,16 +466,17 @@
       "device_id": "lamp.mini-field-illumination-24",
       "group": "lamp",
       "placement_id": "lamp.mini-field-illumination-24.socket-5",
-      "position": "mini-field.5",
+      "position": "mini-field.2",
       "role": "emitter",
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "manual.jungle-lord-parts",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
       "status": "candidate",
-      "x": 0.162,
-      "y": 0.176
+      "x": 0.067,
+      "y": 0.165
     },
     {
       "address": 25,
@@ -544,9 +505,10 @@
       "role": "emitter",
       "source_refs": [
         "geometry.jungle-lord-1-05",
-        "photos.jungle-lord-ipdb"
+        "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.444344,
       "y": 0.858664
     },
@@ -629,9 +591,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.365438,
       "y": 0.385789
     },
@@ -641,16 +604,17 @@
       "device_id": "lamp.mini-field-illumination-32",
       "group": "lamp",
       "placement_id": "lamp.mini-field-illumination-32.emitter",
-      "position": "mini-field.1",
+      "position": "mini-field.3",
       "role": "emitter",
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "manual.jungle-lord-parts",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
       "status": "candidate",
-      "x": 0.035,
-      "y": 0.165
+      "x": 0.101,
+      "y": 0.17
     },
     {
       "address": 33,
@@ -748,16 +712,17 @@
       "device_id": "lamp.mini-field-illumination-38",
       "group": "lamp",
       "placement_id": "lamp.mini-field-illumination-38.emitter",
-      "position": "mini-field.3",
+      "position": "mini-field.4",
       "role": "emitter",
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "manual.jungle-lord-parts",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
       "status": "candidate",
-      "x": 0.101,
-      "y": 0.17
+      "x": 0.132,
+      "y": 0.172
     },
     {
       "address": 39,
@@ -860,9 +825,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.748719,
       "y": 0.429953
     },
@@ -877,9 +843,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.600938,
       "y": 0.222832
     },
@@ -894,9 +861,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.775531,
       "y": 0.067074
     },
@@ -923,16 +891,17 @@
       "device_id": "lamp.mini-field-illumination-47",
       "group": "lamp",
       "placement_id": "lamp.mini-field-illumination-47.emitter",
-      "position": "mini-field.4",
+      "position": "mini-field.5",
       "role": "emitter",
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "manual.jungle-lord-parts",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
       "status": "candidate",
-      "x": 0.132,
-      "y": 0.172
+      "x": 0.162,
+      "y": 0.176
     },
     {
       "address": 48,
@@ -945,6 +914,7 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "manual.jungle-lord-parts",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
       "status": "candidate",
@@ -1239,7 +1209,7 @@
     },
     {
       "address": 1,
-      "basis": "estimate from several readings",
+      "basis": "measured in the photo register",
       "device_id": "coil.ball-release",
       "group": "solenoid",
       "placement_id": "coil.ball-release.effect",
@@ -1248,30 +1218,29 @@
       "role": "effect",
       "source_refs": [
         "geometry.jungle-lord-1-05",
-        "manual.jungle-lord",
-        "photos.jungle-lord-pinside"
+        "photos.jungle-lord-owners"
       ],
-      "status": "observed",
-      "x": 0.52,
-      "y": 0.94
+      "status": "validated",
+      "x": 0.525,
+      "y": 0.947
     },
     {
       "address": 2,
-      "basis": "estimate from several readings",
+      "basis": "measured in the photo register",
       "device_id": "coil.ball-ramp-thrower",
       "group": "solenoid",
       "placement_id": "coil.ball-ramp-thrower.effect",
-      "position": "ramp-exit",
-      "projection": "projected onto the ramp switch beside it",
+      "position": "thrower",
+      "projection": "projected onto the end of the arm that throws the ball",
       "role": "effect",
       "source_refs": [
         "geometry.jungle-lord-1-05",
-        "manual.jungle-lord",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
-      "x": 0.85,
-      "y": 0.87
+      "status": "validated",
+      "x": 0.836,
+      "y": 0.867
     },
     {
       "address": 3,
@@ -1352,9 +1321,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.026969,
       "y": 0.513148
     },
@@ -1369,9 +1339,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.859,
       "y": 0.59359
     },
@@ -1386,9 +1357,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.870125,
       "y": 0.496266
     },
@@ -1403,9 +1375,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "manual.jungle-lord-parts",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.877719,
       "y": 0.429152
     },
@@ -1436,9 +1409,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.447094,
       "y": 0.38616
     },
@@ -1453,9 +1427,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.67725,
       "y": 0.406703
     },
@@ -1469,9 +1444,10 @@
       "role": "emitter",
       "source_refs": [
         "geometry.jungle-lord-1-05",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.623969,
       "y": 0.381332
     },
@@ -1486,9 +1462,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.049996,
       "y": 0.46949
     },
@@ -1519,9 +1496,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "manual.jungle-lord-parts",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.35,
       "y": 0.325016
     },
@@ -1541,23 +1519,6 @@
       "status": "validated",
       "x": 0.7,
       "y": 0.324988
-    },
-    {
-      "address": 3,
-      "basis": "table object, confirmed by the photo register",
-      "device_id": "gi.special-relay",
-      "group": "solenoid",
-      "placement_id": "gi.special-relay.upper-15",
-      "position": "gi15",
-      "role": "emitter",
-      "source_refs": [
-        "geometry.jungle-lord-1-05",
-        "manual.jungle-lord-parts",
-        "photos.jungle-lord-pinside"
-      ],
-      "status": "observed",
-      "x": 0.952812,
-      "y": 0.326684
     },
     {
       "address": 3,
@@ -1638,9 +1599,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "manual.jungle-lord-parts",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.416125,
       "y": 0.023184
     },
@@ -1654,9 +1616,10 @@
       "role": "emitter",
       "source_refs": [
         "geometry.jungle-lord-1-05",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.5325,
       "y": 0.022391
     },
@@ -1679,7 +1642,25 @@
     },
     {
       "address": 3,
-      "basis": "estimate from several readings",
+      "basis": "measured in the photo register",
+      "device_id": "gi.special-relay",
+      "group": "solenoid",
+      "placement_id": "gi.special-relay.upper-15",
+      "position": "gi.right-wall-front",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.jungle-lord-1-05",
+        "manual.jungle-lord-parts",
+        "photos.jungle-lord-owners",
+        "photos.jungle-lord-pinside"
+      ],
+      "status": "validated",
+      "x": 0.972,
+      "y": 0.319
+    },
+    {
+      "address": 3,
+      "basis": "measured in the photo register",
       "device_id": "gi.special-relay",
       "group": "solenoid",
       "placement_id": "gi.special-relay.upper-left-side-rear",
@@ -1687,11 +1668,13 @@
       "role": "emitter",
       "source_refs": [
         "geometry.jungle-lord-1-05",
-        "photos.jungle-lord-ipdb"
+        "manual.jungle-lord-parts",
+        "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners"
       ],
-      "status": "observed",
-      "x": 0.07,
-      "y": 0.29
+      "status": "validated",
+      "x": 0.099,
+      "y": 0.289
     },
     {
       "address": 3,
@@ -1704,9 +1687,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "manual.jungle-lord-parts",
-        "photos.jungle-lord-ipdb"
+        "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.041,
       "y": 0.322
     },
@@ -1720,9 +1704,10 @@
       "role": "emitter",
       "source_refs": [
         "geometry.jungle-lord-1-05",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.391,
       "y": 0.36
     },
@@ -1737,15 +1722,16 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "manual.jungle-lord-parts",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.959,
       "y": 0.249
     },
     {
       "address": 3,
-      "basis": "measured in the photo register",
+      "basis": "estimate from several readings",
       "device_id": "gi.special-relay",
       "group": "solenoid",
       "placement_id": "gi.special-relay.upper-right-wall-rear",
@@ -1753,11 +1739,13 @@
       "role": "emitter",
       "source_refs": [
         "geometry.jungle-lord-1-05",
+        "manual.jungle-lord-parts",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
       "status": "observed",
-      "x": 0.965,
-      "y": 0.164
+      "x": 0.98,
+      "y": 0.16
     },
     {
       "address": 4,
@@ -1771,10 +1759,11 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside",
         "manual.jungle-lord-parts"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.081078,
       "y": 0.525125
     },
@@ -1790,16 +1779,17 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside",
         "manual.jungle-lord-parts"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.819453,
       "y": 0.491328
     },
     {
       "address": 6,
-      "basis": "estimate from one reading",
+      "basis": "measured in the photo register",
       "device_id": "coil.buzzer",
       "group": "solenoid",
       "placement_id": "coil.buzzer.effect",
@@ -1807,11 +1797,12 @@
       "role": "effect",
       "source_refs": [
         "geometry.jungle-lord-1-05",
-        "manual.jungle-lord-parts"
+        "manual.jungle-lord-parts",
+        "photos.jungle-lord-owners"
       ],
       "status": "observed",
-      "x": 0.2,
-      "y": 0.36
+      "x": 0.198,
+      "y": 0.364
     },
     {
       "address": 7,
@@ -1843,9 +1834,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "manual.jungle-lord-parts",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.897297,
       "y": 0.045266
     },
@@ -1860,11 +1852,11 @@
       "role": "effect",
       "source_refs": [
         "geometry.jungle-lord-1-05",
+        "manual.jungle-lord-parts",
         "photos.jungle-lord-ipdb",
-        "photos.jungle-lord-pinside",
-        "manual.jungle-lord-parts"
+        "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.345367,
       "y": 0.048596
     },
@@ -1879,11 +1871,11 @@
       "role": "effect",
       "source_refs": [
         "geometry.jungle-lord-1-05",
+        "manual.jungle-lord-parts",
         "photos.jungle-lord-ipdb",
-        "photos.jungle-lord-pinside",
-        "manual.jungle-lord-parts"
+        "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.411586,
       "y": 0.046865
     },
@@ -1898,11 +1890,11 @@
       "role": "effect",
       "source_refs": [
         "geometry.jungle-lord-1-05",
+        "manual.jungle-lord-parts",
         "photos.jungle-lord-ipdb",
-        "photos.jungle-lord-pinside",
-        "manual.jungle-lord-parts"
+        "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.477773,
       "y": 0.045123
     },
@@ -1917,11 +1909,11 @@
       "role": "effect",
       "source_refs": [
         "geometry.jungle-lord-1-05",
+        "manual.jungle-lord-parts",
         "photos.jungle-lord-ipdb",
-        "photos.jungle-lord-pinside",
-        "manual.jungle-lord-parts"
+        "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.544,
       "y": 0.043389
     },
@@ -1936,11 +1928,11 @@
       "role": "effect",
       "source_refs": [
         "geometry.jungle-lord-1-05",
+        "manual.jungle-lord-parts",
         "photos.jungle-lord-ipdb",
-        "photos.jungle-lord-pinside",
-        "manual.jungle-lord-parts"
+        "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.610187,
       "y": 0.041646
     },
@@ -1955,11 +1947,11 @@
       "role": "effect",
       "source_refs": [
         "geometry.jungle-lord-1-05",
+        "manual.jungle-lord-parts",
         "photos.jungle-lord-ipdb",
-        "photos.jungle-lord-pinside",
-        "manual.jungle-lord-parts"
+        "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.610187,
       "y": 0.041646
     },
@@ -2074,7 +2066,7 @@
     },
     {
       "address": 9,
-      "basis": "estimate from several readings",
+      "basis": "measured in the photo register",
       "device_id": "switch.right-ball-ramp",
       "group": "switch",
       "placement_id": "switch.right-ball-ramp.sensor",
@@ -2082,16 +2074,15 @@
       "role": "sensor",
       "source_refs": [
         "geometry.jungle-lord-1-05",
-        "manual.jungle-lord",
-        "photos.jungle-lord-pinside"
+        "photos.jungle-lord-owners"
       ],
-      "status": "observed",
-      "x": 0.85,
-      "y": 0.87
+      "status": "validated",
+      "x": 0.871,
+      "y": 0.863
     },
     {
       "address": 10,
-      "basis": "estimate from several readings",
+      "basis": "measured in the photo register",
       "device_id": "switch.left-ball-ramp",
       "group": "switch",
       "placement_id": "switch.left-ball-ramp.sensor",
@@ -2099,12 +2090,11 @@
       "role": "sensor",
       "source_refs": [
         "geometry.jungle-lord-1-05",
-        "manual.jungle-lord",
-        "photos.jungle-lord-pinside"
+        "photos.jungle-lord-owners"
       ],
-      "status": "observed",
-      "x": 0.76,
-      "y": 0.89
+      "status": "validated",
+      "x": 0.797,
+      "y": 0.878
     },
     {
       "address": 12,
@@ -2152,9 +2142,10 @@
         "geometry.jungle-lord-1-05",
         "manual.jungle-lord-parts",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.05225,
       "y": 0.095375
     },
@@ -2310,9 +2301,10 @@
         "geometry.jungle-lord-1-05",
         "manual.jungle-lord-parts",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.04625,
       "y": 0.706234
     },
@@ -2327,9 +2319,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "manual.jungle-lord-parts",
-        "photos.jungle-lord-ipdb"
+        "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.84775,
       "y": 0.708109
     },
@@ -2362,9 +2355,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.824078,
       "y": 0.5244
     },
@@ -2379,9 +2373,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.819453,
       "y": 0.491328
     },
@@ -2396,9 +2391,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.814828,
       "y": 0.458254
     },
@@ -2447,9 +2443,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.071875,
       "y": 0.557961
     },
@@ -2464,9 +2461,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.081078,
       "y": 0.525125
     },
@@ -2481,9 +2479,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.090281,
       "y": 0.492289
     },
@@ -2499,9 +2498,10 @@
         "geometry.jungle-lord-1-05",
         "manual.jungle-lord-parts",
         "photos.jungle-lord-ipdb",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.069594,
       "y": 0.372785
     },
@@ -2515,10 +2515,11 @@
       "role": "sensor",
       "source_refs": [
         "geometry.jungle-lord-1-05",
+        "manual.jungle-lord-parts",
         "photos.jungle-lord-ipdb",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.345367,
       "y": 0.048596
     },
@@ -2532,10 +2533,11 @@
       "role": "sensor",
       "source_refs": [
         "geometry.jungle-lord-1-05",
+        "manual.jungle-lord-parts",
         "photos.jungle-lord-ipdb",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.411586,
       "y": 0.046865
     },
@@ -2549,10 +2551,11 @@
       "role": "sensor",
       "source_refs": [
         "geometry.jungle-lord-1-05",
+        "manual.jungle-lord-parts",
         "photos.jungle-lord-ipdb",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.477773,
       "y": 0.045123
     },
@@ -2566,10 +2569,11 @@
       "role": "sensor",
       "source_refs": [
         "geometry.jungle-lord-1-05",
+        "manual.jungle-lord-parts",
         "photos.jungle-lord-ipdb",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.544,
       "y": 0.043389
     },
@@ -2583,10 +2587,11 @@
       "role": "sensor",
       "source_refs": [
         "geometry.jungle-lord-1-05",
+        "manual.jungle-lord-parts",
         "photos.jungle-lord-ipdb",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.610187,
       "y": 0.041646
     },
@@ -2601,9 +2606,10 @@
       "source_refs": [
         "geometry.jungle-lord-1-05",
         "manual.jungle-lord-parts",
+        "photos.jungle-lord-owners",
         "photos.jungle-lord-pinside"
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.897297,
       "y": 0.045266
     },
@@ -2660,7 +2666,7 @@
     },
     {
       "address": 41,
-      "basis": "estimate from several readings",
+      "basis": "measured in the photo register",
       "device_id": "switch.playfield-tilt",
       "group": "switch",
       "placement_id": "switch.playfield-tilt.sensor",
@@ -2668,16 +2674,15 @@
       "role": "sensor",
       "source_refs": [
         "geometry.jungle-lord-1-05",
-        "manual.jungle-lord",
-        "photos.jungle-lord-pinside"
+        "photos.jungle-lord-owners"
       ],
-      "status": "observed",
-      "x": 0.19,
-      "y": 0.87
+      "status": "validated",
+      "x": 0.142,
+      "y": 0.884
     },
     {
       "address": 42,
-      "basis": "estimate from several readings",
+      "basis": "measured in the photo register",
       "device_id": "switch.outhole",
       "group": "switch",
       "placement_id": "switch.outhole.sensor",
@@ -2685,29 +2690,27 @@
       "role": "sensor",
       "source_refs": [
         "geometry.jungle-lord-1-05",
-        "manual.jungle-lord",
-        "photos.jungle-lord-pinside"
+        "photos.jungle-lord-owners"
       ],
-      "status": "observed",
-      "x": 0.52,
-      "y": 0.94
+      "status": "validated",
+      "x": 0.525,
+      "y": 0.947
     },
     {
       "address": 43,
-      "basis": "table object, compared with one callout outside its page's controls",
+      "basis": "measured in the photo register",
       "device_id": "switch.ballshooter-trough",
       "group": "switch",
       "placement_id": "switch.ballshooter-trough.sensor",
-      "position": "sw43",
+      "position": "shooter-slot",
       "role": "sensor",
       "source_refs": [
         "geometry.jungle-lord-1-05",
-        "script.jungle-lord-1-05-embedded",
-        "manual.jungle-lord"
+        "photos.jungle-lord-owners"
       ],
-      "status": "observed",
-      "x": 0.938984,
-      "y": 0.899207
+      "status": "validated",
+      "x": 0.934,
+      "y": 0.872
     },
     {
       "address": 44,
@@ -2813,6 +2816,16 @@
       "basis": "table object, confirmed by the photo register",
       "checks": [
         {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "bare-upper-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.003,
+          "page": "bare-upper-b"
+        },
+        {
           "enclosed": false,
           "offset": 0.0071,
           "page": "factory-upper"
@@ -2827,12 +2840,12 @@
           "offset": 0.0001
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.897,
         0.045
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.897297,
       "y": 0.045266
     },
@@ -3042,6 +3055,16 @@
       "basis": "table object, confirmed by the photo register",
       "checks": [
         {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "bare-upper-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "bare-upper-b"
+        },
+        {
           "enclosed": false,
           "offset": 0.002,
           "page": "whole-upper"
@@ -3061,12 +3084,12 @@
           "offset": 0.0001
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.065,
         0.049
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.065125,
       "y": 0.048938
     },
@@ -3375,6 +3398,16 @@
       "basis": "table object, confirmed by the photo register",
       "checks": [
         {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "bare-lower-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "bare-lower-b"
+        },
+        {
           "enclosed": false,
           "offset": 0.0019,
           "page": "whole-lower"
@@ -3394,18 +3427,28 @@
           "offset": 0.0004
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.077,
         0.798
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.077281,
       "y": 0.797375
     },
     "Light23": {
       "basis": "table object, confirmed by the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "bare-lower-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0004,
+          "page": "bare-lower-b"
+        },
         {
           "enclosed": false,
           "offset": 0.0034,
@@ -3421,12 +3464,12 @@
           "offset": 0.0004
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.813,
         0.801
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.813,
       "y": 0.800383
     },
@@ -3471,6 +3514,16 @@
       "basis": "table object, confirmed by the photo register",
       "checks": [
         {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "bare-lower-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0004,
+          "page": "bare-lower-b"
+        },
+        {
           "enclosed": false,
           "offset": 0.0017,
           "page": "whole-lower"
@@ -3485,12 +3538,12 @@
           "offset": 0.0007
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.444,
         0.858
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.444344,
       "y": 0.858664
     },
@@ -3651,6 +3704,16 @@
       "basis": "table object, confirmed by the photo register",
       "checks": [
         {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "bare-lower-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0032,
+          "page": "bare-lower-b"
+        },
+        {
           "enclosed": false,
           "offset": 0.0014,
           "page": "whole-lower"
@@ -3675,12 +3738,12 @@
           "offset": 0.0025
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.368,
         0.386
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.365438,
       "y": 0.385789
     },
@@ -4113,6 +4176,16 @@
       "basis": "table object, confirmed by the photo register",
       "checks": [
         {
+          "enclosed": true,
+          "offset": 0.0039,
+          "page": "bare-lower-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.003,
+          "page": "bare-lower-b"
+        },
+        {
           "enclosed": false,
           "offset": 0.0048,
           "page": "whole-lower"
@@ -4137,18 +4210,28 @@
           "offset": 0.0031
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.746,
         0.431
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.748719,
       "y": 0.429953
     },
     "Light45": {
       "basis": "table object, confirmed by the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0056,
+          "page": "bare-upper-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0027,
+          "page": "bare-upper-b"
+        },
         {
           "enclosed": false,
           "offset": 0.0046,
@@ -4169,18 +4252,28 @@
           "offset": 0.0007
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.6,
         0.222
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.600938,
       "y": 0.222832
     },
     "Light45a": {
       "basis": "table object, confirmed by the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "bare-upper-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "bare-upper-b"
+        },
         {
           "enclosed": false,
           "offset": 0.0043,
@@ -4201,12 +4294,12 @@
           "offset": 0.0028
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.776,
         0.07
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.775531,
       "y": 0.067074
     },
@@ -5203,62 +5296,82 @@
       "y": 0.627313
     },
     "buzzer": {
-      "basis": "estimate from one reading",
-      "readings": [
+      "basis": "measured in the photo register",
+      "checks": [
         {
-          "offset": 0.0047,
-          "page": "factory-underside",
-          "read": "buzzer",
-          "x": 0.198,
-          "y": 0.364
+          "enclosed": false,
+          "offset": 0.026,
+          "page": "wired-underside-b"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0246,
+          "page": "wired-underside-a"
         }
       ],
+      "enclosed": false,
+      "measured": [
+        0.198,
+        0.364
+      ],
       "status": "observed",
-      "x": 0.2,
-      "y": 0.36
+      "x": 0.198,
+      "y": 0.364
     },
     "gi.left-side-front": {
       "basis": "measured in the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0156,
+          "page": "stripped-upper"
+        },
         {
           "enclosed": false,
           "offset": 0.0071,
           "page": "lit-upper"
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.041,
         0.322
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.041,
       "y": 0.322
     },
     "gi.left-side-rear": {
-      "basis": "estimate from several readings",
-      "readings": [
+      "basis": "measured in the photo register",
+      "checks": [
         {
-          "offset": 0.0065,
-          "page": "lit-upper",
-          "read": "b-left-side-1",
-          "x": 0.064,
-          "y": 0.289
+          "enclosed": true,
+          "offset": 0.0084,
+          "page": "factory-upper"
         },
         {
-          "object": "gi25",
-          "offset": 0.0391,
-          "x": 0.087,
-          "y": 0.325
+          "enclosed": false,
+          "offset": 0.035,
+          "page": "lit-upper"
         }
       ],
-      "status": "observed",
-      "x": 0.07,
-      "y": 0.29
+      "enclosed": true,
+      "measured": [
+        0.099,
+        0.289
+      ],
+      "status": "validated",
+      "x": 0.099,
+      "y": 0.289
     },
     "gi.left-triangle-front": {
       "basis": "measured in the photo register",
       "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0045,
+          "page": "stripped-upper"
+        },
         {
           "enclosed": false,
           "offset": 0.018,
@@ -5266,11 +5379,28 @@
         }
       ],
       "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0045,
+        "pages": {
+          "stripped-upper": {
+            "beyond_hull": 0.003,
+            "held_out": 2,
+            "hold_out_distance": 0.1296,
+            "worst_held_out_error": 0.0075
+          },
+          "upper-front": {
+            "beyond_hull": 0.0228,
+            "held_out": 4,
+            "hold_out_distance": 0.0489,
+            "worst_held_out_error": 0.0108
+          }
+        }
+      },
       "measured": [
         0.391,
         0.36
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.391,
       "y": 0.36
     },
@@ -5302,9 +5432,54 @@
       "x": 0.619,
       "y": 0.463
     },
+    "gi.right-wall-front": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0016,
+          "page": "stripped-upper"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.019,
+          "page": "upper-right-front"
+        }
+      ],
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0028,
+        "pages": {
+          "factory-upper": {
+            "beyond_hull": 0.0209,
+            "held_out": 2,
+            "hold_out_distance": 0.068,
+            "worst_held_out_error": 0.0044
+          },
+          "stripped-upper": {
+            "beyond_hull": 0.0222,
+            "held_out": 2,
+            "hold_out_distance": 0.0783,
+            "worst_held_out_error": 0.0103
+          }
+        }
+      },
+      "measured": [
+        0.972,
+        0.319
+      ],
+      "status": "validated",
+      "x": 0.972,
+      "y": 0.319
+    },
     "gi.right-wall-middle": {
       "basis": "measured in the photo register",
       "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0226,
+          "page": "stripped-upper"
+        },
         {
           "enclosed": false,
           "offset": 0.0102,
@@ -5312,31 +5487,59 @@
         }
       ],
       "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0102,
+        "pages": {
+          "factory-upper": {
+            "beyond_hull": 0.0313,
+            "held_out": 2,
+            "hold_out_distance": 0.068,
+            "worst_held_out_error": 0.0044
+          },
+          "upper-right-front": {
+            "beyond_hull": 0.0576,
+            "held_out": 14,
+            "hold_out_distance": 0.1967,
+            "worst_held_out_error": 0.0201
+          }
+        }
+      },
       "measured": [
         0.959,
         0.249
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.959,
       "y": 0.249
     },
     "gi.right-wall-rear": {
-      "basis": "measured in the photo register",
-      "checks": [
+      "basis": "estimate from several readings",
+      "readings": [
         {
-          "enclosed": false,
-          "offset": 0.0331,
-          "page": "upper-right-front"
+          "offset": 0.0152,
+          "page": "upper-right-rear",
+          "read": "b-right-wall-rear",
+          "x": 0.965,
+          "y": 0.164
+        },
+        {
+          "offset": 0.0221,
+          "page": "stripped-upper",
+          "read": "right-wall-rear-bulb",
+          "x": 0.999,
+          "y": 0.149
+        },
+        {
+          "offset": 0.0076,
+          "page": "factory-upper",
+          "read": "b-right-wall-rear",
+          "x": 0.978,
+          "y": 0.167
         }
       ],
-      "enclosed": false,
-      "measured": [
-        0.965,
-        0.164
-      ],
       "status": "observed",
-      "x": 0.965,
-      "y": 0.164
+      "x": 0.98,
+      "y": 0.16
     },
     "gi1": {
       "basis": "table object, confirmed by the photo register",
@@ -5369,6 +5572,16 @@
       "basis": "table object, confirmed by the photo register",
       "checks": [
         {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "bare-lower-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "bare-lower-b"
+        },
+        {
           "enclosed": false,
           "offset": 0.005,
           "page": "left-centre-ramps"
@@ -5388,18 +5601,28 @@
           "offset": 0.0003
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.447,
         0.386
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.447094,
       "y": 0.38616
     },
     "gi11": {
       "basis": "table object, confirmed by the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "bare-lower-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "bare-lower-b"
+        },
         {
           "enclosed": false,
           "offset": 0.0042,
@@ -5415,18 +5638,28 @@
           "offset": 0.0
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.677,
         0.407
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.67725,
       "y": 0.406703
     },
     "gi12": {
       "basis": "table object, confirmed by the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "bare-lower-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "bare-lower-b"
+        },
         {
           "enclosed": false,
           "offset": 0.0054,
@@ -5437,18 +5670,23 @@
           "offset": 0.0001
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.624,
         0.381
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.623969,
       "y": 0.381332
     },
     "gi13": {
       "basis": "table object, confirmed by the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0261,
+          "page": "stripped-upper"
+        },
         {
           "enclosed": true,
           "offset": 0.0091,
@@ -5459,12 +5697,12 @@
           "offset": 0.015
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.347,
         0.31
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.35,
       "y": 0.325016
     },
@@ -5494,33 +5732,6 @@
       "status": "validated",
       "x": 0.7,
       "y": 0.324988
-    },
-    "gi15": {
-      "basis": "table object, confirmed by the photo register",
-      "checks": [
-        {
-          "enclosed": false,
-          "offset": 0.0113,
-          "page": "upper-right-front"
-        },
-        {
-          "enclosed": false,
-          "offset": 0.0209,
-          "page": "factory-upper"
-        },
-        {
-          "object": "gi15",
-          "offset": 0.0001
-        }
-      ],
-      "enclosed": false,
-      "measured": [
-        0.953,
-        0.327
-      ],
-      "status": "observed",
-      "x": 0.952812,
-      "y": 0.326684
     },
     "gi16": {
       "basis": "table object, confirmed by the photo register",
@@ -5666,6 +5877,16 @@
       "basis": "table object, confirmed by the photo register",
       "checks": [
         {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "bare-upper-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "bare-upper-b"
+        },
+        {
           "enclosed": false,
           "offset": 0.0133,
           "page": "upper-triangles"
@@ -5685,18 +5906,28 @@
           "offset": 0.0002
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.416,
         0.023
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.416125,
       "y": 0.023184
     },
     "gi23": {
       "basis": "table object, confirmed by the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "bare-upper-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "bare-upper-b"
+        },
         {
           "enclosed": false,
           "offset": 0.0127,
@@ -5707,12 +5938,12 @@
           "offset": 0.0002
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.533,
         0.022
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.5325,
       "y": 0.022391
     },
@@ -5747,26 +5978,41 @@
       "basis": "table object, confirmed by the photo register",
       "checks": [
         {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "bare-lower-b"
+        },
+        {
           "enclosed": false,
-          "offset": 0.0055,
+          "offset": 0.0031,
+          "page": "refitted-lower"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0021,
+          "page": "left-middle"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0073,
           "page": "left-centre-ramps"
         },
         {
           "enclosed": false,
-          "offset": 0.0167,
+          "offset": 0.0181,
           "page": "lit-lower"
         },
         {
           "object": "gi26",
-          "offset": 0.0124
+          "offset": 0.0103
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
-        0.038,
-        0.467
+        0.04,
+        0.468
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.049996,
       "y": 0.46949
     },
@@ -5828,6 +6074,16 @@
       "basis": "table object, confirmed by the photo register",
       "checks": [
         {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "bare-lower-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0041,
+          "page": "bare-lower-b"
+        },
+        {
           "enclosed": false,
           "offset": 0.0021,
           "page": "left-middle"
@@ -5842,18 +6098,28 @@
           "offset": 0.0004
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.027,
         0.513
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.026969,
       "y": 0.513148
     },
     "gi6": {
       "basis": "table object, confirmed by the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "bare-lower-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "bare-lower-b"
+        },
         {
           "enclosed": false,
           "offset": 0.0039,
@@ -5869,18 +6135,28 @@
           "offset": 0.0004
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.859,
         0.594
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.859,
       "y": 0.59359
     },
     "gi7": {
       "basis": "table object, confirmed by the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0004,
+          "page": "bare-lower-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "bare-lower-b"
+        },
         {
           "enclosed": false,
           "offset": 0.0021,
@@ -5901,18 +6177,28 @@
           "offset": 0.0001
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.87,
         0.496
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.870125,
       "y": 0.496266
     },
     "gi8": {
       "basis": "table object, confirmed by the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "bare-lower-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.003,
+          "page": "bare-lower-b"
+        },
         {
           "enclosed": false,
           "offset": 0.0044,
@@ -5933,12 +6219,12 @@
           "offset": 0.0001
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.878,
         0.429
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.877719,
       "y": 0.429152
     },
@@ -5983,17 +6269,37 @@
       "basis": "measured in the photo register",
       "checks": [
         {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "stripped-upper"
+        },
+        {
           "enclosed": false,
           "offset": 0.0069,
           "page": "factory-upper"
         }
       ],
       "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0024,
+        "pages": {
+          "stripped-upper": {
+            "beyond_hull": 0.0,
+            "leave_one_out_max": 0.0104
+          },
+          "upper-mini-field": {
+            "beyond_hull": 0.033,
+            "held_out": 4,
+            "hold_out_distance": 0.1147,
+            "worst_held_out_error": 0.0031
+          }
+        }
+      },
       "measured": [
         0.035,
         0.165
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.035,
       "y": 0.165
     },
@@ -6002,22 +6308,32 @@
       "checks": [
         {
           "enclosed": true,
-          "offset": 0.0027,
+          "offset": 0.0041,
           "page": "factory-upper"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0037,
+          "page": "upper-mini-field"
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
-        0.069,
-        0.168
+        0.067,
+        0.165
       ],
-      "status": "observed",
-      "x": 0.069,
-      "y": 0.168
+      "status": "validated",
+      "x": 0.067,
+      "y": 0.165
     },
     "mini-field.3": {
       "basis": "measured in the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "stripped-upper"
+        },
         {
           "enclosed": true,
           "offset": 0.0016,
@@ -6038,6 +6354,11 @@
       "checks": [
         {
           "enclosed": true,
+          "offset": 0.003,
+          "page": "stripped-upper"
+        },
+        {
+          "enclosed": true,
           "offset": 0.0011,
           "page": "factory-upper"
         }
@@ -6056,6 +6377,11 @@
       "checks": [
         {
           "enclosed": true,
+          "offset": 0.0038,
+          "page": "stripped-upper"
+        },
+        {
+          "enclosed": true,
           "offset": 0.0032,
           "page": "factory-upper"
         }
@@ -6072,6 +6398,11 @@
     "mini-field.6": {
       "basis": "measured in the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0053,
+          "page": "stripped-upper"
+        },
         {
           "enclosed": true,
           "offset": 0.0043,
@@ -6267,125 +6598,144 @@
       "y": 0.195
     },
     "outhole": {
-      "basis": "estimate from several readings",
-      "readings": [
+      "basis": "measured in the photo register",
+      "checks": [
         {
-          "offset": 0.0151,
-          "page": "trough",
-          "read": "outhole-leaf",
-          "x": 0.532,
-          "y": 0.949
-        },
-        {
-          "offset": 0.0843,
-          "page": "owner-underside",
-          "read": "outhole-leaves",
-          "x": 0.603,
-          "y": 0.925
-        },
-        {
-          "offset": 0.0793,
-          "page": "figure-3",
-          "read": "lower-sw-42",
-          "x": 0.444,
-          "y": 0.916
-        },
-        {
-          "object": "Drain",
-          "offset": 0.0782,
-          "x": 0.445,
-          "y": 0.962
+          "enclosed": false,
+          "offset": 0.0153,
+          "page": "wired-underside-b"
         }
       ],
-      "status": "observed",
-      "x": 0.52,
-      "y": 0.94
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0153,
+        "pages": {
+          "wired-underside-a": {
+            "beyond_hull": 0.0999,
+            "held_out": 24,
+            "hold_out_distance": 0.205,
+            "worst_held_out_error": 0.0246
+          },
+          "wired-underside-b": {
+            "beyond_hull": 0.0999,
+            "held_out": 23,
+            "hold_out_distance": 0.205,
+            "worst_held_out_error": 0.0211
+          }
+        }
+      },
+      "measured": [
+        0.525,
+        0.947
+      ],
+      "status": "validated",
+      "x": 0.525,
+      "y": 0.947
     },
     "playfield-tilt": {
-      "basis": "estimate from several readings",
-      "readings": [
+      "basis": "measured in the photo register",
+      "checks": [
         {
-          "offset": 0.0326,
-          "page": "owner-underside",
-          "read": "tilt-blade",
-          "x": 0.158,
-          "y": 0.873
-        },
-        {
-          "offset": 0.0346,
-          "page": "figure-3",
-          "read": "lower-sw-41",
-          "x": 0.223,
-          "y": 0.859
+          "enclosed": false,
+          "offset": 0.0028,
+          "page": "wired-underside-b"
         }
       ],
-      "status": "observed",
-      "x": 0.19,
-      "y": 0.87
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0028,
+        "pages": {
+          "wired-underside-a": {
+            "beyond_hull": 0.0747,
+            "held_out": 11,
+            "hold_out_distance": 0.174,
+            "worst_held_out_error": 0.032
+          },
+          "wired-underside-b": {
+            "beyond_hull": 0.0752,
+            "held_out": 11,
+            "hold_out_distance": 0.174,
+            "worst_held_out_error": 0.0193
+          }
+        }
+      },
+      "measured": [
+        0.142,
+        0.884
+      ],
+      "status": "validated",
+      "x": 0.142,
+      "y": 0.884
     },
     "ramp-exit": {
-      "basis": "estimate from several readings",
-      "readings": [
+      "basis": "measured in the photo register",
+      "checks": [
         {
-          "offset": 0.032,
-          "page": "trough",
-          "read": "thrower-plate-centre",
-          "x": 0.818,
-          "y": 0.868
-        },
-        {
-          "offset": 0.0613,
-          "page": "owner-underside",
-          "read": "ramp-switch-9",
-          "x": 0.793,
-          "y": 0.894
-        },
-        {
-          "offset": 0.0396,
-          "page": "figure-3",
-          "read": "lower-sw-09",
-          "x": 0.889,
-          "y": 0.879
-        },
-        {
-          "object": "BallRelease",
-          "offset": 0.02,
-          "x": 0.87,
-          "y": 0.869
+          "enclosed": false,
+          "offset": 0.0071,
+          "page": "wired-underside-b"
         }
       ],
-      "status": "observed",
-      "x": 0.85,
-      "y": 0.87
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0071,
+        "pages": {
+          "wired-underside-a": {
+            "beyond_hull": 0.0853,
+            "held_out": 7,
+            "hold_out_distance": 0.1852,
+            "worst_held_out_error": 0.0293
+          },
+          "wired-underside-b": {
+            "beyond_hull": 0.0853,
+            "held_out": 6,
+            "hold_out_distance": 0.1852,
+            "worst_held_out_error": 0.0133
+          }
+        }
+      },
+      "measured": [
+        0.871,
+        0.863
+      ],
+      "status": "validated",
+      "x": 0.871,
+      "y": 0.863
     },
     "ramp-second": {
-      "basis": "estimate from several readings",
-      "readings": [
+      "basis": "measured in the photo register",
+      "checks": [
         {
-          "offset": 0.0479,
-          "page": "trough",
-          "read": "ramp-wire",
-          "x": 0.713,
-          "y": 0.899
-        },
-        {
-          "offset": 0.0381,
-          "page": "owner-underside",
-          "read": "ramp-switch-10",
-          "x": 0.772,
-          "y": 0.854
-        },
-        {
-          "offset": 0.0806,
-          "page": "figure-3",
-          "read": "lower-sw-10",
-          "x": 0.84,
-          "y": 0.882
+          "enclosed": false,
+          "offset": 0.0108,
+          "page": "wired-underside-b"
         }
       ],
-      "status": "observed",
-      "x": 0.76,
-      "y": 0.89
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0108,
+        "pages": {
+          "wired-underside-a": {
+            "beyond_hull": 0.0742,
+            "held_out": 11,
+            "hold_out_distance": 0.174,
+            "worst_held_out_error": 0.0228
+          },
+          "wired-underside-b": {
+            "beyond_hull": 0.0742,
+            "held_out": 10,
+            "hold_out_distance": 0.174,
+            "worst_held_out_error": 0.011
+          }
+        }
+      },
+      "measured": [
+        0.797,
+        0.878
+      ],
+      "status": "validated",
+      "x": 0.797,
+      "y": 0.878
     },
     "rear-left-hole": {
       "basis": "measured in the photo register",
@@ -6405,9 +6755,59 @@
       "x": 0.045,
       "y": 0.025
     },
+    "shooter-slot": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0174,
+          "page": "wired-underside-a"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0082,
+          "page": "wired-underside-b"
+        }
+      ],
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0082,
+        "pages": {
+          "bare-lower-a": {
+            "beyond_hull": 0.0906,
+            "held_out": 9,
+            "hold_out_distance": 0.1946,
+            "worst_held_out_error": 0.0037
+          },
+          "wired-underside-b": {
+            "beyond_hull": 0.1406,
+            "held_out": 13,
+            "hold_out_distance": 0.3037,
+            "worst_held_out_error": 0.0188
+          }
+        }
+      },
+      "measured": [
+        0.934,
+        0.872
+      ],
+      "status": "validated",
+      "x": 0.934,
+      "y": 0.872
+    },
     "sw13": {
       "basis": "table object, confirmed by the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "bare-upper-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "bare-upper-b"
+        },
         {
           "enclosed": false,
           "offset": 0.0029,
@@ -6428,12 +6828,12 @@
           "offset": 0.0
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.052,
         0.095
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.05225,
       "y": 0.095375
     },
@@ -6697,6 +7097,16 @@
       "basis": "table object, confirmed by the photo register",
       "checks": [
         {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "bare-lower-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "bare-lower-b"
+        },
+        {
           "enclosed": false,
           "offset": 0.0073,
           "page": "factory-underside"
@@ -6721,18 +7131,28 @@
           "offset": 0.0002
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.046,
         0.706
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.04625,
       "y": 0.706234
     },
     "sw23": {
       "basis": "table object, confirmed by the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "bare-lower-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "bare-lower-b"
+        },
         {
           "enclosed": false,
           "offset": 0.0067,
@@ -6753,12 +7173,12 @@
           "offset": 0.0002
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.848,
         0.708
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.84775,
       "y": 0.708109
     },
@@ -6808,6 +7228,11 @@
       "basis": "table object, confirmed by the photo register",
       "checks": [
         {
+          "enclosed": true,
+          "offset": 0.0068,
+          "page": "refitted-lower"
+        },
+        {
           "enclosed": false,
           "offset": 0.0023,
           "page": "lit-lower"
@@ -6823,17 +7248,37 @@
         }
       ],
       "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0068,
+        "pages": {
+          "refitted-lower": {
+            "beyond_hull": 0.0,
+            "leave_one_out_max": 0.0062
+          },
+          "right-middle": {
+            "beyond_hull": 0.0558,
+            "held_out": 3,
+            "hold_out_distance": 0.1152,
+            "worst_held_out_error": 0.0081
+          }
+        }
+      },
       "measured": [
         0.82,
         0.522
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.824078,
       "y": 0.5244
     },
     "sw26": {
       "basis": "table object, confirmed by the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0059,
+          "page": "refitted-lower"
+        },
         {
           "enclosed": false,
           "offset": 0.0033,
@@ -6850,17 +7295,37 @@
         }
       ],
       "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0059,
+        "pages": {
+          "refitted-lower": {
+            "beyond_hull": 0.0,
+            "leave_one_out_max": 0.0062
+          },
+          "right-middle": {
+            "beyond_hull": 0.0535,
+            "held_out": 2,
+            "hold_out_distance": 0.1077,
+            "worst_held_out_error": 0.007
+          }
+        }
+      },
       "measured": [
         0.816,
         0.493
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.819453,
       "y": 0.491328
     },
     "sw27": {
       "basis": "table object, confirmed by the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0059,
+          "page": "refitted-lower"
+        },
         {
           "enclosed": false,
           "offset": 0.004,
@@ -6877,11 +7342,26 @@
         }
       ],
       "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0059,
+        "pages": {
+          "refitted-lower": {
+            "beyond_hull": 0.0,
+            "leave_one_out_max": 0.0062
+          },
+          "right-middle": {
+            "beyond_hull": 0.0571,
+            "held_out": 2,
+            "hold_out_distance": 0.1152,
+            "worst_held_out_error": 0.0014
+          }
+        }
+      },
       "measured": [
         0.812,
         0.462
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.814828,
       "y": 0.458254
     },
@@ -6890,20 +7370,25 @@
       "checks": [
         {
           "enclosed": true,
-          "offset": 0.006,
+          "offset": 0.0046,
           "page": "lit-lower"
         },
         {
+          "enclosed": false,
+          "offset": 0.0021,
+          "page": "left-middle"
+        },
+        {
           "object": "sw29",
-          "offset": 0.0031
+          "offset": 0.0053
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
-        0.075,
-        0.556
+        0.076,
+        0.555
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.071875,
       "y": 0.557961
     },
@@ -6912,20 +7397,25 @@
       "checks": [
         {
           "enclosed": true,
-          "offset": 0.0054,
+          "offset": 0.0032,
           "page": "lit-lower"
         },
         {
+          "enclosed": false,
+          "offset": 0.0026,
+          "page": "left-middle"
+        },
+        {
           "object": "sw30",
-          "offset": 0.0021
+          "offset": 0.0045
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
-        0.083,
-        0.526
+        0.086,
+        0.525
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.081078,
       "y": 0.525125
     },
@@ -6934,26 +7424,41 @@
       "checks": [
         {
           "enclosed": true,
-          "offset": 0.0045,
+          "offset": 0.0032,
           "page": "lit-lower"
         },
         {
+          "enclosed": false,
+          "offset": 0.0027,
+          "page": "left-middle"
+        },
+        {
           "object": "sw31",
-          "offset": 0.0041
+          "offset": 0.0045
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
-        0.091,
-        0.496
+        0.094,
+        0.495
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.090281,
       "y": 0.492289
     },
     "sw32": {
       "basis": "table object, confirmed by the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0001,
+          "page": "bare-lower-a"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "bare-lower-b"
+        },
         {
           "enclosed": false,
           "offset": 0.0137,
@@ -6979,18 +7484,23 @@
           "offset": 0.0001
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.07,
         0.373
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.069594,
       "y": 0.372785
     },
     "sw33": {
       "basis": "table object, confirmed by the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0046,
+          "page": "factory-upper"
+        },
         {
           "enclosed": false,
           "offset": 0.0056,
@@ -7001,18 +7511,23 @@
           "offset": 0.0139
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.359,
         0.05
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.345367,
       "y": 0.048596
     },
     "sw34": {
       "basis": "table object, confirmed by the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0072,
+          "page": "factory-upper"
+        },
         {
           "enclosed": false,
           "offset": 0.0011,
@@ -7023,18 +7538,23 @@
           "offset": 0.0066
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.418,
         0.049
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.411586,
       "y": 0.046865
     },
     "sw35": {
       "basis": "table object, confirmed by the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0063,
+          "page": "factory-upper"
+        },
         {
           "enclosed": false,
           "offset": 0.001,
@@ -7045,18 +7565,23 @@
           "offset": 0.0032
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.479,
         0.048
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.477773,
       "y": 0.045123
     },
     "sw36": {
       "basis": "table object, confirmed by the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0068,
+          "page": "factory-upper"
+        },
         {
           "enclosed": false,
           "offset": 0.0019,
@@ -7067,18 +7592,23 @@
           "offset": 0.0054
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.54,
         0.047
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.544,
       "y": 0.043389
     },
     "sw37": {
       "basis": "table object, confirmed by the photo register",
       "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0064,
+          "page": "factory-upper"
+        },
         {
           "enclosed": false,
           "offset": 0.0058,
@@ -7089,29 +7619,14 @@
           "offset": 0.0087
         }
       ],
-      "enclosed": false,
+      "enclosed": true,
       "measured": [
         0.602,
         0.045
       ],
-      "status": "observed",
+      "status": "validated",
       "x": 0.610187,
       "y": 0.041646
-    },
-    "sw43": {
-      "basis": "table object, compared with one callout outside its page's controls",
-      "readings": [
-        {
-          "offset": 0.0305,
-          "page": "figure-3",
-          "read": "lower-sw-43",
-          "x": 0.924,
-          "y": 0.873
-        }
-      ],
-      "status": "observed",
-      "x": 0.938984,
-      "y": 0.899207
     },
     "sw44": {
       "basis": "table object, confirmed by the photo register",
@@ -7366,17 +7881,85 @@
       "status": "validated",
       "x": 0.682,
       "y": 0.428
+    },
+    "thrower": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0144,
+          "page": "wired-underside-b"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0177,
+          "page": "trough"
+        }
+      ],
+      "enclosed": false,
+      "extrapolation": {
+        "disagreement": 0.0144,
+        "pages": {
+          "wired-underside-a": {
+            "beyond_hull": 0.0706,
+            "held_out": 6,
+            "hold_out_distance": 0.1502,
+            "worst_held_out_error": 0.0236
+          },
+          "wired-underside-b": {
+            "beyond_hull": 0.0706,
+            "held_out": 5,
+            "hold_out_distance": 0.1502,
+            "worst_held_out_error": 0.0122
+          }
+        }
+      },
+      "measured": [
+        0.836,
+        0.867
+      ],
+      "status": "validated",
+      "x": 0.836,
+      "y": 0.867
     }
   },
   "read_by": {
-    "curator_reads": "The four switches on the page owner-underside, which the curator identified by their wire colours.",
-    "method": "Pixel reads by independent readers who were given the images and a list of parts to look for, and saw no table or definition data. Several readers shared the pages; the upper playfield's photographs were read twice, by different readers. The small screw holes of the two playfield pictures were found by size and shape.",
+    "curator_reads": "The corners of the two playfield pictures and two of their edge screws, and the four switches on the page owner-underside, which the curator identified by their wire colours.",
+    "method": "Pixel reads by independent readers who were given the images and a list of parts to look for, and saw no table or definition data. Several readers shared the pages; the upper playfield's photographs were read twice, by different readers. The small screw holes of the two playfield pictures were found by size and shape. The owner photographs of the bare boards, the stripped and refitted boards and the two wired undersides were read the same way in three further passes.",
     "verification": "The curator fitted every page, projected each read back onto the playfield pictures and looked at the photographs wherever two reads disagreed."
   },
   "register": {
     "estimates_limit": 0.09,
     "limit": 0.035,
     "pages": {
+      "bare-lower-a": {
+        "controls": 58,
+        "image": "williams.jungle-lord.1981/owner-photographs/forum_282022_405974c95a89.jpg",
+        "leave_one_out_max": 0.0087,
+        "residual_max": 0.0061,
+        "sha256": "a0c433f48dd9fd16a057bd527d5073c2b4188ad670ad4dbe7c75fd27c7edd54a"
+      },
+      "bare-lower-b": {
+        "controls": 58,
+        "image": "williams.jungle-lord.1981/owner-photographs/market_180687_13_b0b3a368cd5c.jpg",
+        "leave_one_out_max": 0.0054,
+        "residual_max": 0.0037,
+        "sha256": "b48c2791ce28d53bcb5363cb5957cd9dd7c1db8e25d3efdfcf1713b530ef76a4"
+      },
+      "bare-upper-a": {
+        "controls": 56,
+        "image": "williams.jungle-lord.1981/owner-photographs/forum_282022_419614d9d9a9.jpg",
+        "leave_one_out_max": 0.008,
+        "residual_max": 0.0064,
+        "sha256": "29e1eae012b6b5adce8e394f223f24ba95d34db3075b8ed8b5f00eb78b538088"
+      },
+      "bare-upper-b": {
+        "controls": 56,
+        "image": "williams.jungle-lord.1981/owner-photographs/market_180687_12_826a15ad3a93.jpg",
+        "leave_one_out_max": 0.0118,
+        "residual_max": 0.0109,
+        "sha256": "54255d8051e42d0dc48e1baf69ed9f3dd865ff1cd5708fb095d9c981d2857a6d"
+      },
       "centre-ramps": {
         "controls": 7,
         "image": "williams.jungle-lord.1981/pinside-gallery/ad9aa3cf1ba6.jpg",
@@ -7440,6 +8023,13 @@
         "residual_max": 0.0274,
         "sha256": "4ed747040f8d543534e44606f37082f3b04a6e642b643c040659ee0e28fe103c"
       },
+      "refitted-lower": {
+        "controls": 20,
+        "image": "williams.jungle-lord.1981/owner-photographs/market_72010_3_c992c46810c2.jpg",
+        "leave_one_out_max": 0.0062,
+        "residual_max": 0.0042,
+        "sha256": "ba42d3e6ff6981e0d961971d2bdac15e729134f1c38a31636fa55c6c38a2f320"
+      },
       "right-middle": {
         "controls": 22,
         "image": "williams.jungle-lord.1981/pinside-gallery/e9a5bc20b3d6.jpg",
@@ -7453,6 +8043,13 @@
         "leave_one_out_max": 0.0039,
         "residual_max": 0.0032,
         "sha256": "29ee0e576c9c4abadfc825e1d307ff0a32057ab541c11f42b8ae4a3d8f137b6a"
+      },
+      "stripped-upper": {
+        "controls": 57,
+        "image": "williams.jungle-lord.1981/owner-photographs/market_180675_5_9be62a4bffc1.jpg",
+        "leave_one_out_max": 0.0104,
+        "residual_max": 0.0083,
+        "sha256": "ee1998f450a0a908aaa8a4c24548db57c4b66cf978dd8f3717f451a05c533a32"
       },
       "table-lower": {
         "controls": 0,
@@ -7526,15 +8123,35 @@
         "leave_one_out_max": 0.0056,
         "residual_max": 0.0033,
         "sha256": "99df36c8e0255f4bc166ba104c8bf1743602308c62aebd14b36b59d2d13648e2"
+      },
+      "wired-underside-a": {
+        "controls": 44,
+        "image": "williams.jungle-lord.1981/owner-photographs/market_69574_5_7cabaaec10b0.jpg",
+        "leave_one_out_max": 0.0235,
+        "residual_max": 0.0196,
+        "sha256": "c89862f5829d0dac9f9d0639bee3881066237178b70daf46a09e41790103864a"
+      },
+      "wired-underside-b": {
+        "controls": 44,
+        "image": "williams.jungle-lord.1981/owner-photographs/market_68663_af0b17123f6a.jpg",
+        "leave_one_out_max": 0.0193,
+        "residual_max": 0.0154,
+        "sha256": "1e6c0693bdf4f2e401fdbc5f5e73ee5751ce4ba2eec09d0825f791dca3bb2b3d"
       }
     }
   },
-  "retained_reads": {
-    "directory": "williams.jungle-lord.1981/photo-reads",
-    "manifest_sha256": "00ee21743e5673659d03a1eed5866e390dba08c934e7e95c38176153933e27ab"
-  },
+  "retained_reads": [
+    {
+      "directory": "williams.jungle-lord.1981/photo-reads",
+      "manifest_sha256": "00ee21743e5673659d03a1eed5866e390dba08c934e7e95c38176153933e27ab"
+    },
+    {
+      "directory": "williams.jungle-lord.1981/owner-photographs",
+      "manifest_sha256": "bb348ee85376ca6e4e9503d742adede8b972844101d7b6b27f3e4593dea5f81a"
+    }
+  ],
   "seeds": {
-    "tools/seeds/williams/jungle-lord-1981-photo-register.json": "0e7a4d40bb742efbbbbc4f96f6ded123c4547bf3b9c7c622600179a6e0cf9a7c",
+    "tools/seeds/williams/jungle-lord-1981-photo-register.json": "6983c63f162b30107474c74855b30a81a13db4f6a60d8bce70d77ecee38f307f",
     "tools/seeds/williams/jungle-lord-1981-spatial.json": "6d09822a5b7eb68e22074fddc5230332b70e4c67aee2e98cbacdc7f5cff2ead3"
   },
   "supplementary_positions": {
@@ -7567,5 +8184,10 @@
     "size": 38363136,
     "transformation": "x = raw_x / 1000, y = raw_y / 2000, rounded to six places. raw_x and raw_y are the point pinmame_game_defs.spatial._item_point returns for the object."
   },
+  "unconfirmed": [
+    "buzzer",
+    "gi.right-wall-rear",
+    "gi24"
+  ],
   "version": 2
 }

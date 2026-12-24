@@ -3,9 +3,9 @@
 Authority: the instruction booklet, parts supplement and schematic diagrams for physical construction
 and wiring; the pinned PinMAME source for transport; the retained harness runs for observed ROM
 behavior; the known-working scripts for runtime bindings. Placements come from a photo register and
-the retained 1.05 table. The record stays partial because no source pairs the five lamp numbers of
-the mini-field row with their sockets, many placements are not enclosed by a photograph's controls, and
-three home ROM sets could not be run.
+the retained 1.05 table. The record stays partial because the photographs pair
+the lamp numbers of the mini-field row with their sockets only in part, and two sideways bulbs and the
+buzzer are not settled by a photograph.
 """
 from __future__ import annotations
 
@@ -59,6 +59,7 @@ WIRING = "manual.jungle-lord-schematics"
 IPDB = "ipdb.jungle-lord"
 OPDB = "opdb.jungle-lord"
 PHOTOS = spatial.PHOTOS
+OWNER_PHOTOS = spatial.OWNER_PHOTOS
 IPDB_IMAGES = spatial.IPDB_IMAGES
 SOURCE = "pinmame.jungle-lord"
 CORE = "pinmame.system-7-current"
@@ -118,12 +119,12 @@ EXCERPTS = {
 	"new-tricks.md": ("c80da3fc93d0382b138f49d8529f8560959b6bce3356ca226a94560fb15bb8dc", "Posts 1, 32 and 35 of the announcement topic; pages 1-3 of the L33 manual", [NEW_TRICKS, NEW_TRICKS_TOPIC]),
 	"operation-and-features.md": ("203d012f868c580ac4d3e632e9be1bd213794bf786563817b11fc39b653673e5", "PDF pages 1-2: board requirements, game operation and features", [MANUAL]),
 	"parts-supplement.md": ("e47bb2239d2a6350e482509e0a034f9090e8354deaa97f97bb49eeca990673e0", "PDF pages 14-19: playfield parts photographs and list, underside, rubbers, drop-target assemblies", [PARTS]),
-	"photographs.md": ("68ae58ce1cd590a7bb4025f1f20b57b47a1d7716168cceb3b2a626f9a58336ea", "The photographs named in the text", [PHOTOS, IPDB_IMAGES]),
+	"photographs.md": ("fd26e38a914323d8e065757f7f6ea826e09515167df2bbd4cfd39f833793e90a", "The photographs named in the text", [PHOTOS, IPDB_IMAGES, OWNER_PHOTOS]),
 	"power-and-cabinet-wiring.md": ("67a7dab836cbccbb81397e9ccef527eb92a6607a798e5bd46931d00c7e8086ab", "PDF page 15 power wiring, PDF page 25 cabinet wiring, PDF page 20 insert board", [WIRING]),
 	"script-bindings.md": ("9b78ccf9574356d7abab89445a8f991dbb9e98bc137b934139b404b06fe68375", "Retained 1.05 embedded script and pinned 2.01 corpus script: solenoid callbacks, switch handlers, lamp mapping", [SCRIPT, EMBEDDED]),
 	"solenoid-table.md": ("65c381c47f36bc781dcefbcdd9847a67bcb838c24aa3bcb52be1d3ef150b9b3e", "PDF page 11, Table 4: every row and note; PDF page 10, Figure 2 callouts", [MANUAL]),
 	"solenoid-wiring.md": ("b43c75dc2a585badd6085ad393b5f70146d2d5efa9ae02b3b3758001c97b29a4", "PDF page 27, solenoid wiring sheet; PDF page 12, driver board logic sheet 2, for Q8", [WIRING]),
-	"spatial-method.md": ("421d7bb731a75479ffba05c0d6cff66e7ca43e98925d1d936a7e7cc8e95b84e9", "Retained 1.05 table identity, extraction, bounds and placement rules", [TABLE]),
+	"spatial-method.md": ("b67ec9295d0254cf8a4e653462dfb5619893c3bf5b6e1f5b4addf546353270ae", "Retained 1.05 table identity, extraction, bounds and placement rules", [TABLE]),
 	"switch-matrix.md": ("dc1a6d069375705cd131048fc84238fa001618a4d055bb103ebef672a6804376", "PDF page 13, Figure 5 Switch Matrix: all 64 cells and headers; PDF page 12, Figure 3 chart and callouts", [MANUAL]),
 	"switch-wiring.md": ("f7847b72f02dfda9e696c56d3e5ddc4ddc21a835ad1004bbc3f4126a9ff6b782", "PDF page 28, switch wiring sheet", [WIRING]),
 }
@@ -214,7 +215,11 @@ for _n in range(61, 65):
 	LAMP_NOTES[_n] = "Bonus multiplier."
 for _n in MINI_FIELD:
 	LAMP_NOTES[_n] = (("Two of the" if _n == 24 else "One of the") + " six bulbs in the row that lights the mini-field. In every retained run the factory L-1 and L-2 ROMs switch 24, 32, 38, 47 and 48 as one group. "
-		"Which socket belongs to this number is not documented; the placement assumes 32, 38, 47 and 48 from left to right with the two bulbs of 24 in the second and fifth sockets. "
+		+ {24: "A photograph of the underside shows yellow with an orange tinge near the first socket from the left, which is taken as one of its bulbs. The placement assumes the second socket for the other; it may be the third.",
+			32: "The placement assumes the third socket from the left. No photograph shows its wires there, and it may be the second.",
+			38: "In the clearest photograph of the underside YEL-GRN and RED-BLU hang at the fourth socket from the left, where it is placed.",
+			47: "In the clearest photograph of the underside RED-VIO hangs at the fifth socket from the left, where it is placed.",
+			48: "In the clearest photograph of the underside YEL-BLU hangs at the sixth socket from the left, where it is placed; 47 has the same column wire, and RED-VIO hangs at the fifth."}[_n] + " The cable hides most solder joints, so the pairing is a candidate. "
 		"The home ROM `jngld_nt` uses some of the five as separate signals.")
 
 # label, kind, wire, connections, transistor, part number, printed name
@@ -404,7 +409,7 @@ def outputs() -> list[dict[str, Any]]:
 		if address <= 7:
 			d.update(roles=["cabinet.backglass"], spatial=na("cabinet_or_service", WIRING))
 		if address in MINI_FIELD:
-			d["provenance"]["source_refs"] += [PHOTOS, VARIANT_RUN, NEW_TRICKS_TOPIC]
+			d["provenance"]["source_refs"] += [PHOTOS, OWNER_PHOTOS, VARIANT_RUN, NEW_TRICKS_TOPIC]
 		if address in {22, 23, 25, 29, 30, 45, 46, *range(13, 17), *range(33, 38)}:
 			d["provenance"]["source_refs"].append(RULES_RUN)
 		devices.append(d)
@@ -550,6 +555,9 @@ def sources(root: Path) -> list[dict[str, Any]]:
 		{"id": PHOTOS, "kind": "human_review", "uri": "https://pinside.com/pinball/machine/jungle-lord/gallery", "sha256": PINSIDE_MANIFEST_SHA, "acquired_at": PHOTOS_ACQUIRED,
 			"locator": f"51 owner photographs retained at external:pinmame-review-artifacts/{(REVIEW_FOLDER / 'pinside-gallery').as_posix()}; this record's digest is that folder's manifest and acquired_at the time the manifest was written. The pixel reads and fits are in {spatial.REGISTER.as_posix()}.",
 			**photo, "attribution": "Pinside gallery contributors", "excerpts": excerpts(PHOTOS)},
+		{"id": OWNER_PHOTOS, "kind": "human_review", "uri": "https://pinside.com/pinball/machine/jungle-lord/market", "sha256": spatial.OWNER_PHOTOS_SHA, "acquired_at": "2026-12-24T19:10:50Z",
+			"locator": f"12 owner photographs from Pinside listings 68663, 69574, 72010, 85781, 127452, 157728, 167481, 180675 and 180687 and forum post 282022, with the pixel reads made on them, retained at external:pinmame-review-artifacts/{(REVIEW_FOLDER / 'owner-photographs').as_posix()}; index.json gives each picture's page, address, time and digest, and this record's digest is the folder's manifest.",
+			**photo, "attribution": "Pinside members who posted them", "excerpts": excerpts(OWNER_PHOTOS)},
 		{"id": IPDB_IMAGES, "kind": "human_review", "uri": "https://www.ipdb.org/showpic.pl?id=1338", "sha256": IPDB_IMAGES_MANIFEST_SHA, "acquired_at": PHOTOS_ACQUIRED, "source_id": "ipdb:1338",
 			"locator": f"37 IPDB images retained at external:pinmame-review-artifacts/{(REVIEW_FOLDER / 'ipdb-images').as_posix()}; this record's digest is that folder's manifest. image-25.jpg (lit machine) and image-26.jpg (whole playfield) are pages of {spatial.REGISTER.as_posix()}.",
 			**photo, "attribution": "Internet Pinball Database contributors", "excerpts": excerpts(IPDB_IMAGES)},
@@ -598,9 +606,9 @@ def build(root: Path = ROOT) -> dict[str, Any]:
 		"machine": {"id": MACHINE_ID, "name": "Jungle Lord", "manufacturer": "Williams", "year": 1981, "model_number": "503", "kind": "physical_pinball", "ipdb_id": 1338, "opdb_id": "G5nkY-MDv88"},
 		"controller": {"platform": "pinmame.system-7", "hardware_generation": "0x10000", "inversion_applied_by_emulator": True},
 		"drivers": drivers(), "inputs": inputs(), "outputs": outputs(), "displays": displays(), "mechanisms": mechanisms(), "relationships": relationships(),
-		"coverage": {"status": "partial", "missing": ["spatial_placement", "variant_differences"], "dimensions": {
+		"coverage": {"status": "partial", "missing": ["spatial_placement"], "dimensions": {
 			"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
-			"mechanisms": "validated", "variant_coverage": "candidate", "recreation_knowledge": "validated", "spatial_placement": "candidate"}},
+			"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "candidate"}},
 		"conflicts": [], "sources": sources(root), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "partial"}}
 	return spatial.apply(definition, root)
 
@@ -670,7 +678,7 @@ def manifest_targets() -> list[tuple[str, Path, str, str]]:
 		(review, runtime_evidence.HARNESS, GAME, runtime_evidence.HARNESS_MANIFEST_SHA),
 		(review, runtime_evidence.RULES_HARNESS, GAME, runtime_evidence.RULES_MANIFEST_SHA),
 		(review, variant_runs.VARIANTS, variant_runs.VARIANTS_GAME, variant_runs.VARIANTS_MANIFEST_SHA),
-		(review, REVIEW_FOLDER / "pinside-gallery", GAME, PINSIDE_MANIFEST_SHA), (review, REVIEW_FOLDER / "ipdb-images", GAME, IPDB_IMAGES_MANIFEST_SHA),
+		(review, REVIEW_FOLDER / "pinside-gallery", GAME, PINSIDE_MANIFEST_SHA), (review, REVIEW_FOLDER / "owner-photographs", GAME, spatial.OWNER_PHOTOS_SHA), (review, REVIEW_FOLDER / "ipdb-images", GAME, IPDB_IMAGES_MANIFEST_SHA),
 		(review, REVIEW_FOLDER / "new-tricks", "jngld_nt", NEW_TRICKS_MANIFEST_SHA)]
 
 

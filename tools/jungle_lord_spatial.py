@@ -20,7 +20,7 @@ GAME = "jngld_l2"
 GEOMETRY = Path("tools/seeds/williams/jungle-lord-1981-spatial.json")
 GEOMETRY_SHA = "6d09822a5b7eb68e22074fddc5230332b70e4c67aee2e98cbacdc7f5cff2ead3"
 REGISTER = Path("tools/seeds/williams/jungle-lord-1981-photo-register.json")
-REGISTER_SHA = "0e7a4d40bb742efbbbbc4f96f6ded123c4547bf3b9c7c622600179a6e0cf9a7c"
+REGISTER_SHA = "6983c63f162b30107474c74855b30a81a13db4f6a60d8bce70d77ecee38f307f"
 TABLE_FOLDER = Path("williams/jungle-lord-1981/tony-the-wrench-1.05")
 TABLE_FILE = "Jungle Lord (Williams 1981)-VPX-v1.05.vpx"
 TABLE_SHA = "4e38e28560a1dc331a56318901e389f790d6084cd704f0735f55852da5440d7e"
@@ -35,24 +35,30 @@ SCRIPT_SHA = "4872ee2e53af7879bb2d342cd0fa509fa0725ff46195f1474fd4a155a9222f6f"
 TABLE = "geometry.jungle-lord-1-05"
 EMBEDDED = "script.jungle-lord-1-05-embedded"
 PHOTOS = "photos.jungle-lord-pinside"
+OWNER_PHOTOS = "photos.jungle-lord-owners"
+OWNER_PHOTOS_SHA = "bb348ee85376ca6e4e9503d742adede8b972844101d7b6b27f3e4593dea5f81a"
 IPDB_IMAGES = "photos.jungle-lord-ipdb"
 PARTS = "manual.jungle-lord-parts"
 MANUAL = "manual.jungle-lord"
 # Whose photographs a register page comes from.
-PAGE_SOURCES = {"pinside-gallery": PHOTOS, "ipdb-images": IPDB_IMAGES, "ps-": PARTS, "hb-": MANUAL, "Jungle_Lord_PF": TABLE}
+PAGE_SOURCES = {"pinside-gallery": PHOTOS, "owner-photographs": OWNER_PHOTOS, "ipdb-images": IPDB_IMAGES, "ps-": PARTS, "hb-": MANUAL, "Jungle_Lord_PF": TABLE}
 GROUPS = {"switch": "pinmame.input.switch", "lamp": "pinmame.output.lamp", "solenoid": "pinmame.output.solenoid"}
 ROLES = {"switch": "sensor", "lamp": "emitter", "solenoid": "effect"}
 
-MINI_FIELD = {32: (1,), 38: (3,), 47: (4,), 48: (6,), 24: (2, 5)}
+# The sockets of the mini-field row, counted from the left, as the wires seen in the photographs suggest them.
+MINI_FIELD = {24: (1, 2), 32: (3,), 38: (4,), 47: (5,), 48: (6,)}
+# Published placement IDs never change, so a few do not follow the name of the position they now stand on.
+SUFFIXES = {("lamp", 24, "mini-field.1"): "socket-2", ("lamp", 24, "mini-field.2"): "socket-5", ("solenoid", 3, "gi.right-wall-front"): "upper-15"}
 GI_LOWER = [*(f"gi{n}" for n in range(1, 13)), "gi26", "gi.ramp-front"]
-GI_UPPER = [*(f"gi{n}" for n in (13, 14, 15, 16, 17, 19, 20, 22, 23, 24)), "gi.left-side-rear", "gi.left-side-front", "gi.left-triangle-front", "gi.right-wall-middle", "gi.right-wall-rear"]
+GI_UPPER = [*(f"gi{n}" for n in (13, 14, 16, 17, 19, 20, 22, 23, 24)), "gi.right-wall-front", "gi.left-side-rear", "gi.left-side-front", "gi.left-triangle-front", "gi.right-wall-middle", "gi.right-wall-rear"]
 
 
 def plan() -> dict[tuple[str, int], list[tuple[str, str]]]:
 	"""Every placed device: its group and address, and for each placement a suffix and its position name."""
 	out: dict[tuple[str, int], list[tuple[str, str]]] = {}
-	for n in [*range(13, 28), *range(29, 38), 43, 44]:
+	for n in [*range(13, 28), *range(29, 38), 44]:
 		out["switch", n] = [("", f"sw{n}")]
+	out["switch", 43] = [("", "shooter-slot")]
 	out["switch", 9], out["switch", 10] = [("", "ramp-exit")], [("", "ramp-second")]
 	out["switch", 38], out["switch", 39] = [("", "Kicker2")], [("", "Kicker1")]
 	out["switch", 41], out["switch", 42] = [("", "playfield-tilt")], [("", "outhole")]
@@ -65,17 +71,17 @@ def plan() -> dict[tuple[str, int], list[tuple[str, str]]]:
 			out["lamp", n] = [("", f"Light{n}")]
 	out["lamp", 45] = [("front", "Light45"), ("rear", "Light45a")]
 	for n, sockets in MINI_FIELD.items():
-		out["lamp", n] = [("" if len(sockets) == 1 else f"socket-{s}", f"mini-field.{s}") for s in sockets]
-	coils = {1: "outhole", 2: "ramp-exit", 4: "sw30", 5: "sw26", 6: "buzzer", 7: "Kicker1", 8: "Kicker2", 14: "sw37", 17: "SLING2", 18: "SLING1", 19: "SLING3", 20: "Kicker3", 21: "Trigger50", 22: "Trigger49"}
+		out["lamp", n] = [("", f"mini-field.{s}") for s in sockets]
+	coils = {1: "outhole", 2: "thrower", 4: "sw30", 5: "sw26", 6: "buzzer", 7: "Kicker1", 8: "Kicker2", 14: "sw37", 17: "SLING2", 18: "SLING1", 19: "SLING3", 20: "Kicker3", 21: "Trigger50", 22: "Trigger49"}
 	coils.update({n: f"sw{n + 24}" for n in range(9, 14)})
 	for n, name in coils.items():
 		out["solenoid", n] = [("", name)]
 	out["solenoid", 3] = [(f"{board}-{name.removeprefix('gi.').removeprefix('gi')}", name) for board, names in (("lower", GI_LOWER), ("upper", GI_UPPER)) for name in names]
-	return out
+	return {(group, address): [(SUFFIXES.get((group, address, name), suffix), name) for suffix, name in items] for (group, address), items in out.items()}
 
 
 PROJECTED = {
-	("solenoid", 1): "the outhole switch above it", ("solenoid", 2): "the ramp switch beside it",
+	("solenoid", 1): "the outhole switch above it", ("solenoid", 2): "the end of the arm that throws the ball",
 	("solenoid", 4): "the centre target of the bank it raises", ("solenoid", 5): "the centre target of the bank it raises",
 	**{("solenoid", n): "the target it raises" for n in range(9, 14)}, ("solenoid", 14): "the right target of the bank it drops; the coil stands just beyond that end",
 	("solenoid", 7): "the eject hole", ("solenoid", 8): "the eject hole", ("solenoid", 20): "the mini-ball's place in front of the kicker",
@@ -149,15 +155,12 @@ def positions(root: Path) -> dict[str, Any]:
 		else:
 			x, y, basis = item["x"], item["y"], "measured in the photo register"
 		enclosed = item["enclosed"] and confirmed_inside(seed, objects, item["checks"], (x, y))
-		out[name] = {"x": x, "y": y, "basis": basis, "status": "validated" if enclosed else "observed", "measured": [item["x"], item["y"]], "enclosed": enclosed, "checks": item["checks"], "sources": [TABLE, *(r for r in refs if r != TABLE)]}
+		out[name] = {"x": x, "y": y, "basis": basis, "status": "validated" if enclosed or "extrapolation" in item else "observed", "measured": [item["x"], item["y"]], "enclosed": enclosed, "checks": item["checks"],
+			**({"extrapolation": item["extrapolation"]} if "extrapolation" in item else {}), "sources": [TABLE, *(r for r in refs if r != TABLE)]}
 	for name, item in estimates(seed, objects).items():
 		refs = sorted({page_source(seed["pages"][r["page"]]) for r in item["readings"] if "page" in r})
 		out[name] = {"x": item["x"], "y": item["y"], "basis": "estimate from several readings" if len(item["readings"]) > 1 else "estimate from one reading",
 			"status": "observed", "readings": item["readings"], "sources": [TABLE, *(r for r in refs if r != TABLE)]}
-	x, y = objects["sw43"]
-	shooter = {"x": x, "y": y, "part": "switch 43, shooter lane", "readings": [{"page": "figure-3", "read": "lower-sw-43"}]}
-	out["sw43"] = {"x": x, "y": y, "basis": "table object, compared with one callout outside its page's controls", "status": "observed",
-		"readings": estimates({**seed, "estimates": {"sw43": shooter}}, objects)["sw43"]["readings"], "sources": [TABLE, EMBEDDED, page_source(seed["pages"]["figure-3"])]}
 	return {"register": measured, "positions": out}
 
 
@@ -208,17 +211,21 @@ def apply(definition: dict[str, Any], root: Path) -> dict[str, Any]:
 
 
 EXCLUDED = {
-	"gi18": "stands on the wire hole of a rear-wall socket; no photograph shows a bulb there",
+	"gi15": "stands on the wire hole beside the socket; the measured bulb gi.right-wall-front, .02 away, replaces it",
+	"gi18": "stands on the wire hole of the right-wall sockets; no photograph shows a bulb there",
 	"gi21": "stands on a hole in the rear left corner that is dark in 56cabb6476c3.jpg, where the bulbs around it are lit",
-	"gi25": "stands .04 from the bulb the photographs show; the estimate gi.left-side-rear replaces it",
+	"gi25": "stands .04 from the bulb the photographs show; the measured bulb gi.left-side-rear replaces it",
+	"sw43": "stands .03 in front of the slot of the switch, which the bare boards show",
 }
 BLOCKERS = [
-	"Lamps 24, 32, 38, 47 and 48 light the six sockets of the mini-field row, 24 having two bulbs. The six sockets are measured, but no source shows which lamp number feeds which socket, so the five lamps' placements are `candidate`. "
-	"The factory ROMs switch all five together, so the choice cannot be seen with them. The New Tricks ROM of 2013 lights 38, 47 and 48 on their own. "
-	"The wire colours on each socket settle it: 24 YEL-ORN and RED-GRY, 32 YEL-BLK and RED-GRY, 38 YEL-GRN and RED-BLU, 47 YEL-BLU and RED-VIO, 48 YEL-BLU and RED-GRY.",
-	"The other `observed` placements lie outside the controls of the pages that confirm them, although every reading agrees with them within the register's limit. A photograph with parts visible on all sides of them would settle them.",
-	"Switches 9, 10, 41 and 42 with coils 1 and 2, and buzzer 6 are hidden below the board or the apron. They are estimates from the readings listed below, and `observed`.",
-	"Switch 43 is placed on the table's own trigger. The callout of the booklet's Figure 3 ends .03 from it, outside that figure's controls.",
+	"Lamps 24, 32, 38, 47 and 48 light the six sockets of the mini-field row, 24 having two bulbs. The six sockets are measured; the lamp numbers on them are `candidate`. "
+	"The factory ROMs switch all five together, so the pairing cannot be seen with them. The New Tricks ROM of 2013 lights 38, 47 and 48 on their own. "
+	"Five owner photographs of the wired underside show the row. In the clearest, `market_85781_2_5d02458c179d.jpg`, YEL-GRN and RED-BLU hang at the fourth socket from the left, RED-VIO at the fifth and YEL-BLU at the sixth, which gives 38, 47 and 48; another shows yellow with an orange tinge at the first, which gives 24. "
+	"The cable covers most solder joints, and at the second and third sockets no stripe could be read, so which of them is the second bulb of 24 and which is 32 stays open. "
+	"The wire colours on each socket settle it: 24 YEL-ORN and RED-GRY, 32 YEL-BLK and RED-GRY, 38 YEL-GRN and RED-BLU, 47 YEL-BLU and RED-VIO, 48 YEL-BLU and RED-GRY. Resolution path: a close photograph of the row from below with the cable held aside.",
+	"Two sideways bulbs of the general illumination are `observed`. The one on the rear wall (`gi24`) lies outside the controls of every photograph, and the stripped board of listing 180675 shows it .035 away. "
+	"The rear one on the right wall (`gi.right-wall-rear`) is an estimate from three readings that lie up to .022 from it. Resolution path: a photograph from straight above the rear right corner with the plastics off.",
+	"Buzzer 6 is `observed`: two owner undersides show it within .03 of the factory photograph's reading, but no photograph's controls enclose it. Resolution path: an underside photograph that also shows parts between the buzzer and the rear edge of the lower playfield.",
 ]
 
 
@@ -233,12 +240,12 @@ def report(definition: dict[str, Any], root: Path) -> dict[str, Any]:
 		"extraction_manifest": {"algorithm": "tools/build_external_evidence_manifest.py canonical sorted POSIX path/size/SHA256 entries, compact sorted-key JSON plus LF; exclude only manifest.json/manifest.sha256",
 			"path": EXTRACTION.as_posix(), "sha256": EXTRACTION_SHA, "file_count": EXTRACTION_FILES, "byte_count": EXTRACTION_BYTES},
 		"seeds": {GEOMETRY.as_posix(): GEOMETRY_SHA, REGISTER.as_posix(): REGISTER_SHA},
-		"read_by": seed["read_by"], "retained_reads": seed["retained_artifacts"],
+		"read_by": seed["read_by"], "retained_reads": [seed["retained_artifacts"], seed["further_artifacts"]],
 		"register": {"limit": seed["limit"], "estimates_limit": seed["estimates_limit"], "pages": {key: {"image": seed["pages"][key]["image"]["path"], "sha256": seed["pages"][key]["image"]["sha256"], **values} for key, values in known["register"]["pages"].items()}},
 		"positions": {name: {k: v for k, v in item.items() if k != "sources"} for name, item in sorted(known["positions"].items())},
 		"counts": {"devices": dict(sorted(Counter(group for group, _ in plan()).items())), "placements": dict(sorted(Counter(r["status"] for r in placed).items()))},
 		"placements": placed,
-		"extrapolated": sorted({r["position"] for r in placed if not known["positions"][r["position"]].get("enclosed", True)}),
+		"unconfirmed": sorted({r["position"] for r in placed if known["positions"][r["position"]]["status"] != "validated"}),
 		"supplementary_positions": {
 			"note": "Positions that belong to no public address of their own. The four flipper shafts follow the cabinet buttons. The mount entries are the screw holes that confirm the sideways illumination sockets. rear-left-hole is an opening of unknown purpose with no bulb in it.",
 			"names": sorted(set(known["positions"]) - used - set(EXCLUDED))},
@@ -257,17 +264,21 @@ def report_markdown(data: dict[str, Any]) -> str:
 		"The frame is the retained table's two playfield pictures, which it draws edge to edge. They are redrawn from the real boards and keep every drilled hole, slot and post. "
 		"Each photograph or factory picture is fitted to them through parts visible in both. A position is measured on one page and checked on another; "
 		f"generation fails when a check lies more than {data['register']['limit']} away. A table object supplies the coordinate only when the register confirms it. "
-		"A position is `validated` only when it was measured on the frame or inside a page's controls and a page whose controls enclose the recorded coordinate confirms it.", "",
+		"A position is `validated` only when it was measured on the frame or inside a page's controls and a page whose controls enclose the recorded coordinate confirms it, or when photographs of two different boards place it within .02 of each other and each predicts controls held out over twice the distance.", "",
 		data["read_by"]["method"], "", f"Read by the curator: {data['read_by']['curator_reads'][0].lower()}{data['read_by']['curator_reads'][1:]}", "",
 		"| Page | Picture | Controls | Largest residual | Largest leave-one-out |", "| --- | --- | ---: | ---: | ---: |"]
 	for key, page in data["register"]["pages"].items():
 		lines.append(f"| `{key}` | `{page['image'].rsplit('/', 1)[-1]}` | {page['controls'] or 'frame'} | {page.get('residual_max', '-')} | {page.get('leave_one_out_max', '-')} |")
-	lines += ["", "## Estimates of hidden parts, and switch 43", "", "| Position | x | y | Readings and their offsets |", "| --- | ---: | ---: | --- |"]
+	lines += ["", "## Positions outside the controls", "", "| Position | x | y | Photographs of two boards |", "| --- | ---: | ---: | --- |"]
+	for name, item in data["positions"].items():
+		if "extrapolation" in item:
+			lines.append(f"| `{name}` | {item['x']} | {item['y']} | {register.extrapolation_figures(item['extrapolation'])}; {item['extrapolation']['disagreement']} apart |")
+	lines += ["", "## Estimate", "", "| Position | x | y | Readings and their offsets |", "| --- | ---: | ---: | --- |"]
 	for name, item in data["positions"].items():
 		if "readings" in item:
 			lines.append(f"| `{name}` | {item['x']} | {item['y']} | " + ", ".join(f"{r.get('page') or 'table ' + r['object']} {r['offset']}" for r in item["readings"]) + " |")
 	lines += ["", "## General illumination", "", f"The {len(GI_LOWER) + len(GI_UPPER)} playfield bulbs that the photographs show are emitters of solenoid 3, whose relay cuts them. No factory source prints a count. "
-		"Bulbs clipped sideways to the rear wall and the plastics' posts lie up to about .04 outside some photographs' controls. The screw holes of their brackets confirm them.", "",
+		"Bulbs clipped sideways to the walls and posts stand above the board, and their glass can turn on its bracket, so photographs of different machines place them up to .03 apart.", "",
 		"| Bulb | x | y | Status | Basis | Largest offset |", "| --- | ---: | ---: | --- | --- | ---: |"]
 	for row in data["placements"]:
 		if (row["group"], row["address"]) == ("solenoid", 3):
@@ -285,8 +296,9 @@ def verify_external(root: Path, configured_root: Callable[[str], Path | None]) -
 		if base is not None and sha(base / page["image"]["path"]) != page["image"]["sha256"]:
 			raise RuntimeError(f"register picture changed: {page['image']['path']}")
 	if (review := roots["review-artifacts"]) is not None:
-		if check_manifest(review / seed["retained_artifacts"]["directory"], GAME) != seed["retained_artifacts"]["manifest_sha256"]:
-			raise RuntimeError("retained photo reads changed")
+		for item in (seed["retained_artifacts"], seed["further_artifacts"]):
+			if check_manifest(review / item["directory"], GAME) != item["manifest_sha256"]:
+				raise RuntimeError("retained photo reads changed")
 	if (vpx := roots["vpx-sources"]) is None:
 		return
 	table = vpx / TABLE_FOLDER / TABLE_FILE

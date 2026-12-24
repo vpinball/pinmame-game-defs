@@ -1,12 +1,11 @@
 # Jungle Lord (Williams, 1981)
 
-Coverage remains **partial**, for two reasons:
+Coverage remains **partial**, for one reason, the placement of a few parts:
 
-- **Spatial placement.** No source shows which of the lamp numbers 24, 32, 38, 47 and 48 feeds which
-  of the six sockets that light the mini-field. Many other placements agree with the photographs but
-  lie outside their controls, so they count as observed.
-- **Variant differences.** Three later home ROM sets could not be run, so how they use those lamps
-  is not known.
+- Which of the lamp numbers 24, 32, 38, 47 and 48 feeds which of the six sockets that light the
+  mini-field is only partly readable from the photographs.
+- Two sideways bulbs at the rear right of the upper playfield and the buzzer below the lower one are
+  located to about .03, without a photograph that settles them.
 
 ## Identity
 
@@ -201,6 +200,13 @@ Six bulbs stand in one row below the mini-field plastic. Lamp 24 has two, and 32
 each. In every retained run the factory ROMs switch all five numbers together, so with them any
 pairing looks the same.
 
+The wires on the sockets differ, and five owner photographs of the wired underside show parts of
+them. Counted from the player's left, the clearest one has YEL-GRN and RED-BLU at socket 4, RED-VIO
+at 5 and YEL-BLU at 6; another has yellow with an orange tinge at 1. With the matrix that makes 1 a
+bulb of 24, 4 lamp 38, 5 lamp 47 and 6 lamp 48. The cable hides most solder joints, and at sockets 2 and 3 no stripe can be read, so either
+may be the second bulb of 24 and the other lamp 32. The record places 24 on 1 and 2 and the others
+in ascending order on 3 to 6, as candidates.
+
 The 2013 home ROM uses some of them as signals. Its author writes that "the mini-playfield
 (bagatelle) lights do not work as before" and suggests replacing the bulbs with a strip on the one
 lamp that still flashes. In the runs of `jngld_nt`:
@@ -210,7 +216,9 @@ lamp that still flashes. In the runs of `jngld_nt`:
 - 48 lights for a time after a turnaround from the right.
 - 38 alone lights with the mini-ball during Multi-Ball.
 
-What is known of the later sets, none of which could be run:
+The three later sets run on the same unchanged machine: each replaces the same two game ROMs, so no
+switch, lamp, coil or part differs. They are not in the ROM library and were not run. What their
+author and PinMAME say about them:
 
 - `jngld_ntl2b` is revision 23. No text describes it.
 - `jngld_ntl2` fixes "a couple of light problems", says PinMAME's source.
@@ -235,10 +243,12 @@ locks in both eject holes, and adjustments 32 and 35. Their record is
 
 ## What would complete this record
 
-- The lamp number of each socket in the mini-field row. A photograph of the sockets from below, or
-  an owner's look at them, settles it by the two wires on each: 24 YEL-ORN and RED-GRY, 32 YEL-BLK
-  and RED-GRY, 38 YEL-GRN and RED-BLU, 47 YEL-BLU and RED-VIO, 48 YEL-BLU and RED-GRY.
-- Photographs with parts visible on all sides of the edge lamps, the outer lanes, the 5-bank, the
-  ball ramp switches, the outhole, the buzzer and the shooter lane switch, to settle their
-  positions.
-- Runs of `jngld_ntl2b`, `jngld_ntl2` and `jngld_ntl3` with the existing scenarios.
+- The lamp number of each socket in the mini-field row, above all of sockets 2 and 3. A photograph of
+  the row from below with the cable held aside, or an owner's look at it, settles it by the two wires
+  on each: 24 YEL-ORN and RED-GRY, 32 YEL-BLK and RED-GRY, 38 YEL-GRN and RED-BLU, 47 YEL-BLU and
+  RED-VIO, 48 YEL-BLU and RED-GRY.
+- A photograph from straight above the rear right corner of the upper playfield with the plastics off,
+  for the bulb on the rear wall and the rear one on the right wall.
+- A photograph of the lower playfield's underside that shows parts on all sides of the buzzer.
+
+Runs of `jngld_ntl2b`, `jngld_ntl2` and `jngld_ntl3` would show how they use the mini-field lamps.
