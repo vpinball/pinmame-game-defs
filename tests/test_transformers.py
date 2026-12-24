@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import contextlib
 import copy
 import json
 import importlib.util
@@ -19,13 +20,14 @@ from pinmame_game_defs.validation import validate_machine
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
+import curate_transformers_le_spatial as le_spatial  # noqa: E402
 import curate_transformers_pro_spatial as pro_spatial  # noqa: E402
 import drawing_callouts  # noqa: E402
 import lamp_sockets  # noqa: E402
 import photo_cameras  # noqa: E402
 
 PRO_PATH = ROOT / "machines" / "author-ready" / "stern" / "transformers-pro-2011.json"
-LE_PATH = ROOT / "machines" / "partial" / "stern" / "transformers-limited-edition-2011.json"
+LE_PATH = ROOT / "machines" / "author-ready" / "stern" / "transformers-limited-edition-2011.json"
 PRO_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "transformers-pro-boot-start.json"
 LE_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "transformers-limited-edition-boot-start.json"
 
@@ -229,36 +231,20 @@ assert str(source_root) in sys.path
 			)
 		self.assertEqual(0, result.returncode, result.stderr)
 
-	def test_limited_edition_is_fail_closed_for_spatial_retrofit(self) -> None:
-		self.assertEqual(2, self.le["schema_version"])
-		self.assertEqual("partial", self.le["coverage"]["status"])
-		self.assertEqual(["spatial_placement"], self.le["coverage"]["missing"])
-		self.assertEqual([], self.le["conflicts"])
-		self.assertFalse(any("spatial" in device for device in self.le["inputs"] + self.le["outputs"]))
-		self.assertIn("stern.transformers-limited-edition.2011", SPATIAL_RETROFIT_PENDING_MACHINE_IDS)
-		self.assertFalse((ROOT / "machines" / "stubs" / "tf_180h.json").exists())
-		knowledge = (ROOT / self.le["knowledge"]["path"]).read_text(encoding="utf-8")
-		self.assertIn("## Spatial retrofit blocker register", knowledge)
-		curator = load_curator_module()
-		self.assertEqual(canonical_bytes(self.le), canonical_bytes(curator.fail_closed_spatial_partial(curator.build(True))))
-
-	def test_inventory_curator_writes_no_pro_record_and_keeps_a_promoted_limited_edition(self) -> None:
+	def test_inventory_curator_writes_no_definition(self) -> None:
 		curator = load_curator_module()
 		with tempfile.TemporaryDirectory() as temporary:
 			root = Path(temporary)
 			curator.regenerate(root)
-			self.assertEqual(["transformers-limited-edition-2011.json"], [path.name for path in (root / "machines").rglob("*.json")])
-			self.assertFalse((root / "knowledge/stern/transformers-pro-2011.md").exists())
-		with tempfile.TemporaryDirectory() as temporary:
-			root = Path(temporary)
-			promoted = root / "machines/author-ready/stern/transformers-limited-edition-2011.json"
-			promoted.parent.mkdir(parents=True)
-			promoted.write_bytes(b"{}")
-			curator.regenerate(root)
-			self.assertEqual([promoted], list((root / "machines").rglob("*.json")))
+			self.assertEqual({"transformers-pro-boot-start.json", "transformers-limited-edition-boot-start.json"}, {path.name for path in root.rglob("*") if path.is_file()})
+
+	def test_the_lane_behind_megatron_keeps_its_published_id(self) -> None:
+		for definition in (self.pro, self.le):
+			switch = bindings(definition, "inputs", "pinmame.input.switch")[13]
+			self.assertEqual(("switch.right-ramp-back-door", "Megatron back door"), (switch["id"], switch["label"]))
 
 
-def pro_placements(definition: dict[str, object]) -> dict[str, dict[str, object]]:
+def placements_by_id(definition: dict[str, object]) -> dict[str, dict[str, object]]:
 	return {placement["id"]: placement for device in definition["inputs"] + definition["outputs"] for placement in device["spatial"].get("placements", [])}
 
 
@@ -266,7 +252,7 @@ class TransformersProSpatialTests(unittest.TestCase):
 	@classmethod
 	def setUpClass(cls) -> None:
 		cls.pro = load_json(PRO_PATH)
-		cls.places = pro_placements(cls.pro)
+		cls.places = placements_by_id(cls.pro)
 		cls.evidence = pro_spatial.Evidence()
 
 	def seed(self, name: str) -> dict[str, object]:
@@ -511,6 +497,139 @@ class TransformersProSpatialTests(unittest.TestCase):
 		self.assertEqual(self.seed("spatial"), geometry.build(directory / "extracted", directory / pro_spatial.TABLE_NAME))
 
 
+class TransformersLimitedEditionSpatialTests(unittest.TestCase):
+	@classmethod
+	def setUpClass(cls) -> None:
+		cls.le = load_json(LE_PATH)
+		cls.places = placements_by_id(cls.le)
+		cls.evidence = le_spatial.Evidence()
+
+	def seed(self, name: str) -> dict[str, object]:
+		return load_json(ROOT / f"tools/seeds/stern/transformers-limited-edition-2011-{name}.json")
+
+	def at(self, identifier: str) -> tuple[float, float]:
+		return self.places[identifier]["x"], self.places[identifier]["y"]
+
+	def refuse(self, path: Path, seed: dict, message: str, reviewed: bool = True) -> None:
+		load = le_spatial._load
+		with mock.patch.object(le_spatial, "_load", side_effect=lambda wanted: seed if wanted == path else load(wanted)):
+			with mock.patch.object(le_spatial, "check_seeds") if reviewed else contextlib.nullcontext():
+				with self.assertRaisesRegex((ValueError, RuntimeError), message):
+					le_spatial.build_definition()
+
+	def test_limited_edition_is_author_ready_and_reproduces(self) -> None:
+		self.assertEqual("author_ready", self.le["coverage"]["status"])
+		self.assertEqual([], self.le["coverage"]["missing"])
+		self.assertEqual([], self.le["conflicts"])
+		self.assertEqual([], validate_machine(self.le, ROOT))
+		self.assertNotIn("stern.transformers-limited-edition.2011", SPATIAL_RETROFIT_PENDING_MACHINE_IDS)
+		self.assertFalse(le_spatial.STALE_PARTIAL_PATH.exists())
+		self.assertFalse((ROOT / "machines" / "stubs" / "tf_180h.json").exists())
+		self.assertNotIn("Spatial retrofit blocker register", (ROOT / self.le["knowledge"]["path"]).read_text(encoding="utf-8"))
+		le_spatial.check()
+
+	def test_every_device_has_a_validated_position_or_a_reason(self) -> None:
+		for device in self.le["inputs"] + self.le["outputs"] + self.le["displays"]:
+			spatial = device["spatial"]
+			with self.subTest(device=device["id"]):
+				if spatial["status"] == "not_applicable":
+					if device.get("availability") == "used":
+						self.assertIn(spatial["reason"], {"cabinet_or_service", "dip_switch", "virtual"})
+				else:
+					self.assertEqual("validated", spatial["status"])
+					self.assertIn(device["availability"], {"used", "optional"})
+					self.assertTrue(all(placement["provenance"]["status"] == "validated" for placement in spatial["placements"]))
+
+	def test_no_position_cites_the_pro_table_alone(self) -> None:
+		for identifier, placement in self.places.items():
+			self.assertNotEqual([le_spatial.RULER_SOURCE], placement["provenance"]["source_refs"], identifier)
+
+	def test_positions_of_the_parts_only_this_edition_has(self) -> None:
+		self.assertEqual((0.41, 0.308), self.at("lamp.megatron-top-48.emitter"))
+		self.assertEqual((0.088, 0.18), self.at("device.left-ramp-flasher.emitter"))
+		self.assertEqual((0.423, 0.433), self.at("switch.megatron-drop-target.sensor"))
+		self.assertEqual((0.158, 0.026), self.at("device.left-orbit-gate.effect"))
+		self.assertEqual(1, len({self.at(f"switch.ironhide-mini-playfield-opto-{number}.sensor") for number in range(1, 5)}))
+		lock = [self.at(f"switch.megatron-lock-{name}.sensor")[1] for name in ("jam", "1", "2", "3", "4")]
+		self.assertTrue(all(a < b for a, b in zip(lock, lock[1:])), lock)
+
+	def test_general_illumination_inventory(self) -> None:
+		gi = next(device for device in self.le["outputs"] if device["id"] == "gi.master")
+		names = [placement["id"].rsplit(".", 1)[1] for placement in gi["spatial"]["placements"]]
+		self.assertEqual({"b": 10, "y": 7, "v": 13, "x": 1, "g": 6}, {letter: sum(name.startswith(letter) for name in names) for letter in "byvxg"})
+		self.assertEqual(len(names) + 2, gi["physical"]["quantity"])
+		self.assertEqual({0.0}, {placement["y"] for placement in gi["spatial"]["placements"] if ".g" in placement["id"].removeprefix("gi.")})
+
+	def test_every_placement_is_checked_or_explained(self) -> None:
+		seed = self.seed("callouts")
+		self.assertEqual(set(seed["excluded_checks"]), set(le_spatial.OTHER_CHECKS))
+		self.assertFalse(set(seed["checks"]) & set(seed["excluded_checks"]))
+		unlisted = set(self.places) - set(seed["checks"]) - set(seed["excluded_checks"])
+		self.assertTrue(all(identifier.startswith("gi.master.") for identifier in unlisted), unlisted)
+		decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(self.le), seed["limit"])
+		self.assertTrue(all(decision["agrees"] for decision in decisions["placements"].values()))
+		self.assertEqual([], [identifier for identifier, decision in decisions["placements"].items() if decision["point"] == "label_beside"])
+
+	def test_a_projection_without_a_note_is_refused(self) -> None:
+		with mock.patch.dict(le_spatial.OUTPUT_NOTES, {61: "Beside the figure."}):
+			with self.assertRaisesRegex(ValueError, "cannon-recoil.*projection"):
+				le_spatial.build_definition()
+
+	def test_a_changed_seed_is_refused(self) -> None:
+		for name, path in (("callouts", le_spatial.CALLOUT_SEED_PATH), ("cameras", le_spatial.CAMERA_SEED_PATH), ("sockets", le_spatial.SOCKET_SEED_PATH)):
+			seed = self.seed(name)
+			seed["note"] = "changed"
+			with self.subTest(name):
+				self.refuse(path, seed, "reviewed", reviewed=False)
+
+	def test_swapped_devices_are_refused(self) -> None:
+		cases = (
+			(("switch", 4), ("switch", 10)),
+			(("lamp", 49), ("lamp", 52)),
+			(("lamp", 74), ("lamp", 75)),
+			(("solenoid", 17), ("solenoid", 25)),
+			(("solenoid", 4), ("solenoid", 5)),
+		)
+		for first, second in cases:
+			places = {**le_spatial.PLACES, first: le_spatial.PLACES[second], second: le_spatial.PLACES[first]}
+			with self.subTest(first=first, second=second), mock.patch.object(le_spatial, "PLACES", places):
+				with self.assertRaises((ValueError, RuntimeError)):
+					le_spatial.build_definition()
+
+	def test_a_drawing_that_does_not_share_the_frame_is_refused(self) -> None:
+		seed = self.seed("callouts")
+		corner = next(control for control in seed["pages"]["p46"]["controls"] if "corner" in control)
+		corner["pixel"][0] += 40
+		self.refuse(le_spatial.CALLOUT_SEED_PATH, seed, "corners of the assembly drawing")
+
+	def test_a_part_seen_elsewhere_than_drawn_is_refused(self) -> None:
+		seed = self.seed("callouts")
+		seed["pages"]["p46"]["parts"]["drop-target"][1] += 200
+		self.refuse(le_spatial.CALLOUT_SEED_PATH, seed, "drop-target")
+
+	def test_another_row_on_the_back_panel_is_refused(self) -> None:
+		seed = self.seed("callouts")
+		seed["back_panel"]["holes"].pop()
+		self.refuse(le_spatial.CALLOUT_SEED_PATH, seed, "six bulb holes")
+		seed = self.seed("callouts")
+		seed["back_panel"]["holes"][2] = [sum(pair) / 2 for pair in zip(*seed["back_panel"]["holes"][1:3])]
+		self.refuse(le_spatial.CALLOUT_SEED_PATH, seed, "row of the back panel")
+
+	def test_a_moved_post_of_the_mini_playfield_is_refused(self) -> None:
+		seed = self.seed("callouts")
+		name = next(iter(seed["mini_playfield"]["held_out"]))
+		seed["mini_playfield"]["held_out"][name][0] += 60
+		self.refuse(le_spatial.CALLOUT_SEED_PATH, seed, "posts of the mini-playfield")
+
+	def test_the_figures_of_other_makers_place_nothing(self) -> None:
+		parts = self.seed("cameras")["parts"]
+		for name in ("megatron-head", "megatron-lamp"):
+			self.assertFalse(set(parts[name]["reads"]) & {"C", "E", "G"}, name)
+
+	def test_retained_evidence(self) -> None:
+		self.assertGreater(le_spatial.verify_retained(external_root("PINMAME_REVIEW_ARTIFACTS_ROOT")), 30)
+
+
 class PhotoCameraTests(unittest.TestCase):
 	def setUp(self) -> None:
 		self.seed = load_json(ROOT / "tools/seeds/stern/transformers-pro-2011-cameras.json")
@@ -541,6 +660,34 @@ class PhotoCameraTests(unittest.TestCase):
 	def test_one_photograph_does_not_place_a_raised_part(self) -> None:
 		self.seed["parts"]["sign-special"]["reads"] = {"A": "sign-special"}
 		with self.assertRaisesRegex(ValueError, "two photographs"):
+			photo_cameras.evaluate(self.seed, self.objects)
+
+	def test_a_part_level_with_another_needs_it_on_the_same_photograph(self) -> None:
+		size = (2048, 1536)
+		camera = self.seed["photos"]["A"]["start"]
+		place = photo_cameras.locate_level(camera, size, photo_cameras.image_of(camera, size, [300.0, 700.0, -120.0]), 120.0, (952, 2164))
+		self.assertAlmostEqual(300 / 952, place[0], 4)
+		self.assertAlmostEqual(700 / 2164, place[1], 4)
+		part = {"reads": {"A": "sign-special"}, "level_with": "sign-extra-ball"}
+		self.seed["parts"]["beside"] = part
+		result = photo_cameras.evaluate(self.seed, self.objects)
+		self.assertEqual(result["parts"]["sign-extra-ball"]["height"], result["parts"]["beside"]["height"])
+		for change in ({"level_with": "nothing"}, {"reads": {"A": "sign-special", "B": "sign-special"}}):
+			self.seed["parts"]["beside"] = {**part, **change}
+			with self.subTest(change), self.assertRaisesRegex(ValueError, "it needs one read"):
+				photo_cameras.evaluate(self.seed, self.objects)
+
+	def test_a_part_with_two_ends_lies_between_them(self) -> None:
+		apart = photo_cameras.evaluate(self.seed, self.objects)["parts"]
+		first, second = (self.seed["parts"][name]["reads"] for name in ("sign-special", "sign-extra-ball"))
+		self.seed["parts"]["both"] = {"ends": [first, second]}
+		both = photo_cameras.evaluate(self.seed, self.objects)["parts"]["both"]
+		for axis in "xy":
+			self.assertAlmostEqual((apart["sign-special"][axis] + apart["sign-extra-ball"][axis]) / 2, both[axis], 2)
+
+	def test_a_part_away_from_the_rear_edge_is_not_on_the_back_panel(self) -> None:
+		self.seed["parts"]["sign-special"]["panel"] = True
+		with self.assertRaisesRegex(ValueError, "back panel"):
 			photo_cameras.evaluate(self.seed, self.objects)
 
 	def test_the_same_image_twice_is_refused(self) -> None:

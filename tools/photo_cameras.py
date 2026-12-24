@@ -18,6 +18,13 @@ images of the located point is reported and limited, so reads of different featu
 of a photograph are places that a reader looked at and found to be something else; no part may be read within
 ``REJECTED_RADIUS`` pixels of one.
 
+A part with two ``ends``, such as the wire of a gate, is read at both; each end is located by itself and the part lies halfway
+between them. A part on the back ``panel`` stands at the rear edge, where no control can surround it: its reads must put it
+within ``PANEL_DEPTH`` of that edge by themselves, which checks them, and its ``y`` is then the edge.
+
+A part that is ``level_with`` another shows on one photograph only and is located at the height of the other part, which has to
+be read on that photograph too. Nothing checks that height, so whoever uses the place has to state what it is worth.
+
 Where a part names a ``placement``, ``check_placements`` compares it with the position that was published for that ID, whatever
 object the position came from. ``refuse_swaps`` serves every kind of measurement: two placements whose measurements fit better
 the other way round are refused, even where both lie within the limit.
@@ -33,6 +40,7 @@ from playfield_register import hull, inside
 
 FORMAT = "pinmame-photo-cameras"
 REJECTED_RADIUS = 25
+PANEL_DEPTH = 0.03
 MIN_CONTROLS = 12
 
 Vector = list[float]
@@ -136,6 +144,26 @@ def locate(views: list[tuple[Vector, tuple[float, float], tuple[float, float]]],
 	return [point[0] / bounds[0], point[1] / bounds[1], -point[2]], max(math.hypot(offsets[i], offsets[i + 1]) for i in range(0, len(offsets), 2))
 
 
+def locate_level(camera: Vector, size: tuple[float, float], pixel: tuple[float, float], height: float, bounds: tuple[float, float]) -> Vector:
+	"""The (x, y, height) that one photograph sees at a pixel, given the height."""
+	def residuals(point: Vector) -> Vector:
+		seen = image_of(camera, size, [*point, -height])
+		return [seen[0] - pixel[0], seen[1] - pixel[1]]
+	point = least_squares(residuals, [bounds[0] / 2, bounds[1] / 2], [1.0, 1.0])
+	if math.hypot(*residuals(point)) > 0.5:
+		raise ValueError("the pixel does not look at that height")
+	return [point[0] / bounds[0], point[1] / bounds[1], height]
+
+
+def _read_sets(part: dict[str, Any]) -> list[dict[str, str]]:
+	"""The reads of a part by photograph: one set, or one for each of its two ends."""
+	return part["ends"] if "ends" in part else [part["reads"]]
+
+
+def _photos_of(part: dict[str, Any]) -> set[str]:
+	return {key for reads in _read_sets(part) for key in reads}
+
+
 def evaluate(seed: dict[str, Any], objects: dict[str, tuple[float, float]]) -> dict[str, Any]:
 	"""Solve every camera and locate every part; ``objects`` holds the table objects' normalized points."""
 	if seed.get("format") != FORMAT:
@@ -163,19 +191,34 @@ def evaluate(seed: dict[str, Any], objects: dict[str, tuple[float, float]]) -> d
 		result["photos"][key] = {"controls": len(controls), "rms_pixels": round(math.sqrt(sum(o * o for o in offsets) / len(offsets)), 1), "largest_pixels": round(max(offsets), 1)}
 	places: dict[str, Vector] = {}
 	for name, part in seed["parts"].items():
-		if len(part["reads"]) < 2:
-			raise ValueError(f"{name}: a raised part needs reads on two photographs")
-		if any(read in seed["photos"][key]["controls"] for key, read in part["reads"].items()):
-			raise ValueError(f"{name}: a control may not be located")
-		for key, read in part["reads"].items():
-			for reason, pixel in seed["photos"][key].get("rejected_reads", {}).items():
-				if math.dist(seed["photos"][key]["reads"][read], pixel) < REJECTED_RADIUS:
-					raise ValueError(f"{name}: its read on {key} is {reason}")
-		place, spread = locate([(*cameras[key], tuple(seed["photos"][key]["reads"][read])) for key, read in part["reads"].items()], bounds)
-		if spread > seed["pixel_limit"]:
-			raise ValueError(f"{name}: its reads disagree by {spread:.1f} pixels")
+		points, spreads = [], []
+		level = part.get("level_with")
+		if level and (level not in places or len(part["reads"]) != 1 or not _photos_of(part) <= _photos_of(seed["parts"][level])):
+			raise ValueError(f"{name}: it needs one read, on a photograph that shows {level}, and {level} before it")
+		for reads in _read_sets(part):
+			if len(reads) < 2 and not level:
+				raise ValueError(f"{name}: a raised part needs reads on two photographs")
+			if any(read in seed["photos"][key]["controls"] for key, read in reads.items()):
+				raise ValueError(f"{name}: a control may not be located")
+			for key, read in reads.items():
+				for reason, pixel in seed["photos"][key].get("rejected_reads", {}).items():
+					if math.dist(seed["photos"][key]["reads"][read], pixel) < REJECTED_RADIUS:
+						raise ValueError(f"{name}: its read on {key} is {reason}")
+			if level:
+				[(key, read)] = reads.items()
+				points.append(locate_level(*cameras[key], tuple(seed["photos"][key]["reads"][read]), places[level][2], bounds))
+				spreads.append(0.0)
+				continue
+			point, spread = locate([(*cameras[key], tuple(seed["photos"][key]["reads"][read])) for key, read in reads.items()], bounds)
+			if spread > seed["pixel_limit"]:
+				raise ValueError(f"{name}: its reads disagree by {spread:.1f} pixels")
+			points.append(point)
+			spreads.append(spread)
+		place, spread = [sum(values) / len(points) for values in zip(*points)], max(spreads)
 		places[name] = place
-		entry = {"x": round(place[0], 3), "y": round(place[1], 3), "height": round(place[2]), "photos": len(part["reads"]), "largest_pixels": round(spread, 1)}
+		entry = {"x": round(place[0], 3), "y": round(place[1], 3), "height": round(place[2]), "photos": len(_photos_of(part)), "largest_pixels": round(spread, 1)}
+		if level:
+			entry["level_with"] = level
 		if "object" in part:
 			entry["object"] = part["object"]
 			entry["offset"] = round(math.dist(place[:2], objects[part["object"]]), 3)
@@ -186,7 +229,7 @@ def evaluate(seed: dict[str, Any], objects: dict[str, tuple[float, float]]) -> d
 	for name, part in seed["parts"].items():
 		if "agrees_with" in part:
 			other = part["agrees_with"]
-			if set(part["reads"]) & set(seed["parts"][other]["reads"]):
+			if _photos_of(part) & _photos_of(seed["parts"][other]):
 				raise ValueError(f"{name}: it shares a photograph with {other}")
 			entry = result["parts"][name]
 			entry["agrees_with"] = other
@@ -196,7 +239,12 @@ def evaluate(seed: dict[str, Any], objects: dict[str, tuple[float, float]]) -> d
 				raise ValueError(f"{name}: {entry['offset']} from {other}, nearest to {nearest}")
 	corners = hull(ground)
 	for name, part in seed["parts"].items():
-		if "object" not in part and "agrees_with" not in part and not inside((places[name][0], places[name][1]), corners):
+		if part.get("panel"):
+			across = [point[0] for point in ground]
+			if abs(places[name][1]) > PANEL_DEPTH or not min(across) < places[name][0] < max(across):
+				raise ValueError(f"{name}: it does not lie on the back panel, but at {places[name][:2]}")
+			result["parts"][name].update(y=0.0, located_y=round(places[name][1], 3))
+		elif "object" not in part and "agrees_with" not in part and not inside((places[name][0], places[name][1]), corners):
 			raise ValueError(f"{name}: it lies outside the controls and the checked parts")
 	return result
 
@@ -216,11 +264,12 @@ def refuse_swaps(measured: list[tuple[str, tuple[float, float]]], placements: di
 def check_placements(seed: dict[str, Any], result: dict[str, Any], placements: dict[str, tuple[float, float]]) -> dict[str, float]:
 	"""Compare every located part with the published position of its ``placement``; returns the offsets by part."""
 	offsets = {}
-	for name, part in seed["parts"].items():
+	placed = {name: part for name, part in seed["parts"].items() if "placement" in part}
+	for name, part in placed.items():
 		entry = result["parts"][name]
 		offsets[name] = round(math.dist((entry["x"], entry["y"]), placements[part["placement"]]), 3)
 		if offsets[name] > seed["limit"]:
 			raise ValueError(f"{part['placement']}: {offsets[name]} from the photographs' {name}")
-	for photos in {tuple(part["reads"]) for part in seed["parts"].values()}:
-		refuse_swaps([(part["placement"], (result["parts"][name]["x"], result["parts"][name]["y"])) for name, part in seed["parts"].items() if set(part["reads"]) & set(photos)], placements)
+	for photos in {tuple(sorted(_photos_of(part))) for part in placed.values()}:
+		refuse_swaps([(part["placement"], (result["parts"][name]["x"], result["parts"][name]["y"])) for name, part in placed.items() if _photos_of(part) & set(photos)], placements)
 	return offsets

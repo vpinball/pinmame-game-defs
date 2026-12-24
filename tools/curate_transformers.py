@@ -72,7 +72,7 @@ COMMON_SWITCHES: dict[int, tuple[str, str, bool, tuple[str, ...]]] = {
 	5: ("Left orbit bottom", "leaf", False, ()), 6: ("Left orbit top", "leaf", False, ()),
 	7: ("Right top lane", "leaf", False, ()), 8: ("Left top lane", "leaf", False, ()),
 	10: ("Left ramp exit", "opto", True, ()), 11: ("Center lane", "leaf", False, ()),
-	12: ("Right orbit", "leaf", False, ()), 13: ("Right ramp back door", "microswitch", False, ()),
+	12: ("Right orbit", "leaf", False, ()), 13: ("Megatron back door", "microswitch", False, ()),
 	15: ("Tournament start", "button", False, ()), 16: ("Start", "button", False, ()),
 	18: ("Trough 4 left", "microswitch", False, ("ball.position",)), 19: ("Trough 3", "microswitch", False, ("ball.position",)),
 	20: ("Trough 2", "microswitch", False, ("ball.position",)), 21: ("Trough 1 right", "microswitch", False, ("ball.position",)),
@@ -106,6 +106,10 @@ SAM_DEDICATED_ROLES = {
 }
 
 
+# IDs published before the label was corrected; an ID never changes.
+SWITCH_IDS = {13: "switch.right-ramp-back-door"}
+
+
 def matrix_switch(number: int, limited_edition: bool) -> dict[str, object]:
 	specs = COMMON_SWITCHES | (LE_SWITCH_OVERRIDES if limited_edition else PRO_SWITCH_OVERRIDES)
 	spec = specs.get(number)
@@ -114,7 +118,7 @@ def matrix_switch(number: int, limited_edition: bool) -> dict[str, object]:
 	row, column = divmod(number - 1, 16)
 	sources = (MANUAL_SOURCE, REVIEW_SOURCE) if limited_edition else (MANUAL_SOURCE, PRO_VPX_SOURCE)
 	result: dict[str, object] = {
-		"id": f"switch.{slug(label)}", "label": label, "kind": "switch",
+		"id": SWITCH_IDS.get(number, f"switch.{slug(label)}"), "label": label, "kind": "switch",
 		"binding": {"group": "pinmame.input.switch", "device": number},
 		"aliases": aliases("pinmame.switch", number, str(number)), "normally_closed": False,
 		"pulse": bool(spec[2]) if used else False, "availability": "used" if used else "unused",
@@ -409,6 +413,8 @@ def transformers_manual_source(limited_edition: bool) -> dict[str, object]:
 			(LE_EXCERPT_ROOT, "le-coil-locations", "excerpt.transformers-le.coil-locations", "PDF page 64, LIMITED EDITION COIL & FLASH LAMP LOCATIONS", "Transformers-Manual.pdf page 64, crop box 0.03,0.04,0.97,0.94, scanned page rendered at its native resolution (embedded image xref 293, 1190px across 8.26in), rendered at 90 dpi, capped to 700px wide, grayscale, 701x949 WebP quality 30"),
 			(LE_EXCERPT_ROOT, "le-lamp-matrix", "excerpt.transformers-le.lamp-matrix", "PDF page 65, LIMITED EDITION LAMP MATRIX GRID", "Transformers-Manual.pdf page 65, crop box 0.03,0.04,0.97,0.94, scanned page rendered at its native resolution (embedded image xref 298, 1684px across 11.69in), rendered at 82 dpi, capped to 900px wide, grayscale, 901x609 WebP quality 35"),
 			(LE_EXCERPT_ROOT, "le-lamp-locations", "excerpt.transformers-le.lamp-locations", "PDF page 66, LIMITED EDITION LAMP LOCATIONS", "Transformers-Manual.pdf page 66, crop box 0.03,0.04,0.97,0.94, scanned page rendered at its native resolution (embedded image xref 302, 1190px across 8.26in), rendered at 84 dpi, capped to 650px wide, grayscale, 651x881 WebP quality 25"),
+			(EXCERPT_ROOT, "general-illumination-wiring", "excerpt.transformers-pro.general-illumination-wiring", "PDF page 102, General Illumination Circuit Detailed Wiring Diagram", "Transformers-Manual.pdf page 102, crop box 0.11,0.12,0.47,0.93, scanned page rendered at its native resolution (embedded image xref 303, 1190px across 8.26in), rendered at 144 dpi, grayscale, 430x1365 WebP quality 35"),
+			(LE_EXCERPT_ROOT, "le-assembly-parts", "excerpt.transformers-le.assembly-parts", "PDF pages 10, 26, 39, 45, 47 and 118, parts lists of the assemblies", None),
 		]
 	else:
 		entries = common_entries + [
@@ -424,16 +430,18 @@ def transformers_manual_source(limited_edition: bool) -> dict[str, object]:
 	for excerpt_root, stem, excerpt_id, locator, derivation in entries:
 		markdown = excerpt_root / f"{stem}.md"
 		image = excerpt_root / f"{stem}.webp"
-		if not markdown.is_file() or not image.is_file():
+		if not markdown.is_file() or (derivation and not image.is_file()):
 			raise FileNotFoundError(f"Transformers manual excerpt is missing: {markdown} or {image}")
 		excerpts.append({
 			"id": excerpt_id,
 			"locator": locator,
 			"path": str(markdown.relative_to(REPOSITORY_ROOT)).replace("\\", "/"),
 			"sha256": hashlib.sha256(markdown.read_bytes()).hexdigest(),
-			"image": str(image.relative_to(REPOSITORY_ROOT)).replace("\\", "/"),
-			"image_sha256": hashlib.sha256(image.read_bytes()).hexdigest(),
-			"image_derivation": derivation,
+			**({
+				"image": str(image.relative_to(REPOSITORY_ROOT)).replace("\\", "/"),
+				"image_sha256": hashlib.sha256(image.read_bytes()).hexdigest(),
+				"image_derivation": derivation,
+			} if derivation else {}),
 			"method": "manual",
 			"transcribed_by": "curator, read from the rendered page",
 			"reviewed": True,
@@ -509,7 +517,7 @@ The Allspark saucer holds a ball on switch 3 and ejects through output 22. Outpu
 
 ## Ramps, targets, lamps, and flashers
 
-Switches 4/10 bracket the left ramp. The Pro right ramp uses entrance 35, back-door 13, and exit 14. The left orbit uses 5/6, right orbit 12, top lanes 7/8, and center lane 11. Energon standups are 2/46/49, the right two-bank is 37/50, and Bumblebee is 1. All 80 lamp addresses are explicit: 1-55 and 57-62 are used according to the Pro chart; 56 and 63-80 are unused. Flashers and toy/ball-device outputs are enumerated separately from lamps so authors do not infer physical type from PinMAME transport group.
+Switches 4/10 bracket the left ramp. The Pro right ramp uses entrance 35 and exit 14. Switch 13, which both charts name MEGATRON BACK DOOR, is a rollover slot in the lane behind the Megatron figure. The left orbit uses 5/6, right orbit 12, top lanes 7/8, and center lane 11. Energon standups are 2/46/49, the right two-bank is 37/50, and Bumblebee is 1. All 80 lamp addresses are explicit: 1-55 and 57-62 are used according to the Pro chart; 56 and 63-80 are unused. Flashers and toy/ball-device outputs are enumerated separately from lamps so authors do not infer physical type from PinMAME transport group.
 
 ## Author construction checklist
 
@@ -566,12 +574,6 @@ The LE service chart uses lamps 17-59 and 61-80; 1-16 and 60 are unused. Many fe
 - Preserve the four-ball Megatron stack, all motor endpoints, Starscream limits, Ironhide ball optos, and Optimus route change as causal state, not cosmetic animation.
 - Keep the official manual files in the external organized cache; both official URLs currently resolve to byte-identical 134-page PDFs and are retained under their separate machine identities.
 
-## Spatial retrofit blocker register
-
-The normalized playfield placement gate remains fail-closed. The ordered local search found only `Transformers (Stern 2011) SG1bsoN Mod.vpx` in the primary tables folder and `Transformers (Stern 2011) v1 mod 1.vpx` in the archive; both identify JP's **Pro** recreation and embed `tf_180`, so neither can provide LE geometry. The archived `Transformers G1 Generation One (TBA 2018).vpx` is unrelated community content and is excluded. Browser escalation identified the [VPUniverse detail mod](https://vpuniverse.com/files/file/6355-transformers-stern-2011-detail-mod/) and [VPForums JP table](https://www.vpforums.org/index.php?app=downloads&showfile=13612) as Pro candidates only; no exact LE VPX or LE controller script was identified.
-
-The manual, exact `tf_180h` runtime harness, and physical review establish LE inventory, wiring, multiplicity, and custom-mechanism causality, but they do not establish normalized VPX/player-view coordinates for every LE sensor, effect, lamp/GI/flasher emitter, or moving assembly. In particular, Starscream, Ironhide, the Megatron drop-target/cannon assembly, and the additional LE gate cannot be located from the Pro frame without violating the edition boundary. Keep `coverage.status` as `partial` and `coverage.missing` as `spatial_placement` until an exact LE source with an LE driver identity and visibly matching playfield is acquired and reconciled.
-
 ## Sources
 
 - `manual.transformers-pro-le.2011`: official combined Stern manual, SHA-256 `9a4ff4cc3f5391bf730d226eb969c855c7c8c0f429c33e66d846d4069c7898b8`; LE switches/coils/lamps on PDF pages 60/62-63/65 and custom assemblies on 36-39.
@@ -597,12 +599,7 @@ def runtime_evidence(limited_edition: bool) -> dict[str, object]:
 
 
 def regenerate(root: Path) -> None:
-	"""Write the Limited Edition while its positions are pending; tools/curate_transformers_pro_spatial.py owns the Pro."""
-	slug_name = "transformers-limited-edition-2011"
-	machine_id = "stern.transformers-limited-edition.2011"
-	if machine_id in SPATIAL_RETROFIT_PENDING_MACHINE_IDS and not (root / f"machines/author-ready/stern/{slug_name}.json").exists():
-		write_json(root / f"machines/partial/stern/{slug_name}.json", fail_closed_spatial_partial(build(True)))
-		write_text(root / f"knowledge/stern/{slug_name}.md", fail_closed_spatial_knowledge(machine_id, LE_KNOWLEDGE))
+	"""Write the runtime evidence; the curators of the positions, curate_transformers_{pro,le}_spatial.py, write the definitions."""
 	write_json(root / "evidence/runtime/sam/transformers-pro-boot-start.json", runtime_evidence(False))
 	write_json(root / "evidence/runtime/sam/transformers-limited-edition-boot-start.json", runtime_evidence(True))
 

@@ -18,7 +18,7 @@ PRE_FLIPTRONIC_WPC_GENERATIONS = {"0x1", "0x2", "0x4"}
 class RepositoryValidationTests(unittest.TestCase):
 	@classmethod
 	def setUpClass(cls) -> None:
-		cls.transformers = load_json(ROOT / "machines" / "partial" / "stern" / "transformers-limited-edition-2011.json")
+		cls.transformers = load_json(ROOT / "machines" / "author-ready" / "stern" / "transformers-limited-edition-2011.json")
 
 	def author_ready_fixture(self) -> dict[str, object]:
 		definition = copy.deepcopy(self.transformers)
@@ -146,6 +146,8 @@ class RepositoryValidationTests(unittest.TestCase):
 
 	def display_override_fixture(self) -> dict[str, object]:
 		definition = copy.deepcopy(self.transformers)
+		definition["coverage"]["status"] = "partial"
+		definition["coverage"]["missing"] = ["spatial_placement"]
 		driver = definition["drivers"][0]
 		driver["physical_compatibility"] = "compatible"
 		driver["display_overrides"] = [

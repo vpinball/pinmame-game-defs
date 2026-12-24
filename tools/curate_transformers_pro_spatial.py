@@ -98,7 +98,7 @@ OUTPUT_OBJECTS = {
 	17: "f17", 18: "Flasherbase3", 21: "Flasherbase5", 22: "sw3", 23: "Flasherbase4", 25: "f25", 26: "Flasherbase2", 27: "Flasherbase1",
 	31: "f31", 32: "Flasherbase6",
 }
-# Lamp address -> table object; the bulbs of the lit sign and of the figure's head are measured on the photographs instead.
+# Lamp address -> table object; the bulbs of the lit sign and the light at the top of the figure are measured on the photographs instead.
 LAMP_OBJECTS = {address: f"li{address}" for address in [*range(3, 53), 54, 57, *range(59, 63)]}
 # Devices placed on another object than the one the table ties to their address: the object each must stand on, and why.
 BINDING_OVERRIDES = {
@@ -209,7 +209,7 @@ LAMP_NOTES = {
 	53: "The upper right bulb of the sign beside the right orbit, a red #555; placed from three photographs because the table's light is a pool under the sign.",
 	55: "The left bulb of the sign beside the right orbit; placed from three photographs because the table's light is a pool under the sign.",
 	57: "A red #555 bulb at the exit of the ball trap, under the figure's platform. The position is the table's light, a projection with an uncertainty of about 0.03: the photograph of the underside shows a lit holder with a red glow 0.012 from it, beside a second red opening, and does not tell which bulb is this lamp.",
-	58: "The light in the figure's head. The position is the head, measured on three photographs; the lamp itself is hidden inside it, so this is a projection onto the figure. The table's light is a glow on the playfield 0.03 from it.",
+	58: "The light at the top of the figure. The position is the figure's head, measured on three photographs, which do not show the lamp itself, so this is a projection onto the figure. On the Limited Edition the bulb stands on a plate behind the figure (PDF page 26). The table's light is a glow on the playfield 0.03 from it.",
 }
 GI_NOTE = (
 	"One relay switches four fused 5.7 V AC circuits, so all of them follow public 0 together. Circuit B (F1) lights ten #44 bulbs at the upper left and middle of the "
@@ -592,7 +592,7 @@ Three lamps stand behind or inside the Megatron figure and are easily confused: 
 
 Positions are normalized: x 0 is left and 1 right, y 0 the rear and 1 the apron. Most come from the VPW table, whose playfield measures 952 by 2164 units, and are confirmed by the callouts of the three factory location drawings. Three kinds of part needed other evidence:
 
-- Parts above the playfield whose drawing label is a box set aside in free space: photographs of one Pro from three directions, the factory flyer and a photograph of another machine place them. That covers the ramp gates, the Energon targets, Optimus Prime, the domes, the sign lamps 53 and 55, the light in Megatron's head (58), and flashers 20 and 28. For lamp 58 the position is the figure's head, which hides the lamp.
+- Parts above the playfield whose drawing label is a box set aside in free space: photographs of one Pro from three directions, the factory flyer and a photograph of another machine place them. That covers the ramp gates, the Energon targets, Optimus Prime, the domes, the sign lamps 53 and 55, the light at the top of Megatron (58), and flashers 20 and 28. For lamp 58 the position is the figure's head; the photographs do not show the lamp itself.
 - General-illumination sockets: the drilled holes of a bare playfield place them. The photographed undersides of two Pros show 25 of the 29 lit; the other four, at the return lanes, rest on the factory drawing of the playfield bottom, the holes and the table.
 - Parts no source draws individually: the trough and ball-trap contacts are spread along the drawn assemblies, the end switches of the ramp stand at its motor, and the end-of-stroke contacts at the flipper pivots. Where the ramp's relay is mounted is not documented; its position is a projection onto the motor it switches, not a mounting place.
 

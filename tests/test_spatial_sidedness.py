@@ -312,6 +312,13 @@ class DeviceAssemblyCoLocationTests(unittest.TestCase):
 				"the middle of the rubber, on the inner side, where the coil drawing and the photograph of the underside show it."
 			for side in ("left", "right")
 		},
+		"stern.transformers-limited-edition.2011": {
+			(f"switch.{side}-slingshot", f"device.{side}-slingshot"):
+				"CORRECT: verified 2026-12-24. As on the Pro, whose lower playfield is the same: the two leaf contacts "
+				"stand at the ends of the rubber, each in its own routed opening of the bare board, and the first of them "
+				"is compared here. This edition's coil drawing shows the coil behind the middle of the rubber, on the inner side."
+			for side in ("left", "right")
+		},
 		"gottlieb.sinbad.1978": {
 			("switch.outhole", "coil.outhole"):
 				"CORRECT: verified 2026-12-24. The same mechanism as on Joker Poker, measured in the photograph "

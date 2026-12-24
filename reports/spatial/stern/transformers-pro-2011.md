@@ -219,7 +219,7 @@ What the published position of each of these devices stands for, and the limits 
 - lamp 53: The upper right bulb of the sign beside the right orbit, a red #555; placed from three photographs because the table's light is a pool under the sign.
 - lamp 55: The left bulb of the sign beside the right orbit; placed from three photographs because the table's light is a pool under the sign.
 - lamp 57: A red #555 bulb at the exit of the ball trap, under the figure's platform. The position is the table's light, a projection with an uncertainty of about 0.03: the photograph of the underside shows a lit holder with a red glow 0.012 from it, beside a second red opening, and does not tell which bulb is this lamp.
-- lamp 58: The light in the figure's head. The position is the head, measured on three photographs; the lamp itself is hidden inside it, so this is a projection onto the figure. The table's light is a glow on the playfield 0.03 from it.
+- lamp 58: The light at the top of the figure. The position is the figure's head, measured on three photographs, which do not show the lamp itself, so this is a projection onto the figure. On the Limited Edition the bulb stands on a plate behind the figure (PDF page 26). The table's light is a glow on the playfield 0.03 from it.
 - public GI 0, back panel: The six bulbs stand on the panel, just behind the rear edge; x comes from the table and y is set to 0.
 
 ## Promotion decision

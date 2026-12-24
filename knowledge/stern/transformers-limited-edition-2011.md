@@ -1,7 +1,6 @@
 # Transformers Limited Edition (Stern, 2011)
 
-Coverage: **partial — normalized spatial placements pending.**
-Previously validated non-spatial scope: **physical inventory, PinMAME bindings, custom mechanisms, and recreation behavior validated**
+Coverage: **author-ready - physical inventory, PinMAME bindings, custom mechanisms, recreation behavior, and spatial placements validated**
 
 ## Identity and evidence precedence
 
@@ -31,6 +30,27 @@ The Optimus ramp matches the Pro: output 30 drives the motor relay, switch 43 is
 
 The LE service chart uses lamps 17-59 and 61-80; 1-16 and 60 are unused. Many feature and insert lights are implemented on dedicated LED boards, so preserve address identity even if a digital recreation renders a modern light source. The Allspark eject is switch/output 3/22, auto launch is 23/2, pops are 30-32 with outputs 9-11, slings are 26/27 with outputs 13/14, and the spinner is 34. The machine has two flippers on outputs 15/16; output 12 is the Ironhide gate, never a flipper.
 
+## Spatial coordinate model
+
+Positions are normalized: x 0 is left and 1 right, y 0 the rear and 1 the apron. No table of the Limited Edition exists, so its own evidence places every device: a scan of its bare playfield, its factory drawings and its owners' photographs. The VPW table of the Pro serves as a ruler only. Fifteen of its slots, holes and inserts lie on the scan, and the corners of the outline on the Limited Edition's assembly drawing predict 21 of its objects within 0.005, so both editions share one board outline and one frame.
+
+- Inserts, slots, openings, bumpers and saucers: the scan of the board. The callouts of the three location drawings check them.
+- Parts above the board: six photographs, with cameras fitted to artwork that each photograph shares with the scan. That covers the ramp gates, the targets, the drop target, the two ramp emblems, the domes, the reflector on the left side ramp, the Bumblebee flasher, the sign lamps, the Allspark cube and the back panel. Three of the six photographs show another Megatron figure than the original, so no position rests on that figure in them.
+- Motors, the trough, the ball trap and the disc relay: the drawing of the playfield bottom.
+- Orbit gates, slingshot reflectors, the centre-lane slot and the Starscream platform: the assembly drawing (PDF page 46).
+
+Several positions are projections, and each device's note says so. The four optos and the three lamps of the Ironhide mini-playfield stand in one row from front to back, but no source says which is which. The two tilt solenoids are not drawn. The limits of the Megatron figure, the Starscream platform and the Optimus ramp stand at their motors. Two identical AC relays switch the Megatron and Optimus motors, and the drawing does not say which is which; each stands at the motor it switches.
+
+`reports/spatial/stern/transformers-limited-edition-2011.md` lists every offset and every reason.
+
+## Lighting notes
+
+One relay switches the whole general illumination (public GI 0) with its four fused circuits B, Y, V and G. The definition places 30 numbered playfield sockets, a red bulb beside the captive-ball lane that no page draws, and six back-panel bulbs. The lighting page prints ten bulbs for the back panel, but the panel's own assembly drawing and parts list (PDF page 39) and the photographs show six.
+
+Four lights around the Megatron figure are easily confused: lamp 48 stands behind the figure's shoulder and moves with it, flasher 28 is a purple dome on the ramp behind it, flasher 17 lights the Decepticon emblem in the left ramp, and flasher 18 sits in a chrome cone above the left side ramp. Flasher 27 has two cones, one above each slingshot, and flasher 31 has two bulbs beside the ramp to Optimus Prime.
+
+The switch-location drawing prints two callouts that belong to no contact of this edition's chart: "14 RT RAMP MADE", although cell 14 is blank, and "55,61 MOTOR SWITCHES" for the Starscream limits, which the chart puts on the dedicated inputs D7 and D8. The definition follows the chart.
+
 ## Author construction checklist
 
 - Build every common Pro ball path plus the second orbit gate, Megatron drop target/figure/cannon, Starscream rotating platform, and Ironhide controlled/tilting mini-playfield.
@@ -38,15 +58,12 @@ The LE service chart uses lamps 17-59 and 61-80; 1-16 and 60 are unused. Many fe
 - Preserve the four-ball Megatron stack, all motor endpoints, Starscream limits, Ironhide ball optos, and Optimus route change as causal state, not cosmetic animation.
 - Keep the official manual files in the external organized cache; both official URLs currently resolve to byte-identical 134-page PDFs and are retained under their separate machine identities.
 
-## Spatial retrofit blocker register
-
-The normalized playfield placement gate remains fail-closed. The ordered local search found only `Transformers (Stern 2011) SG1bsoN Mod.vpx` in the primary tables folder and `Transformers (Stern 2011) v1 mod 1.vpx` in the archive; both identify JP's **Pro** recreation and embed `tf_180`, so neither can provide LE geometry. The archived `Transformers G1 Generation One (TBA 2018).vpx` is unrelated community content and is excluded. Browser escalation identified the [VPUniverse detail mod](https://vpuniverse.com/files/file/6355-transformers-stern-2011-detail-mod/) and [VPForums JP table](https://www.vpforums.org/index.php?app=downloads&showfile=13612) as Pro candidates only; no exact LE VPX or LE controller script was identified.
-
-The manual, exact `tf_180h` runtime harness, and physical review establish LE inventory, wiring, multiplicity, and custom-mechanism causality, but they do not establish normalized VPX/player-view coordinates for every LE sensor, effect, lamp/GI/flasher emitter, or moving assembly. In particular, Starscream, Ironhide, the Megatron drop-target/cannon assembly, and the additional LE gate cannot be located from the Pro frame without violating the edition boundary. Keep `coverage.status` as `partial` and `coverage.missing` as `spatial_placement` until an exact LE source with an LE driver identity and visibly matching playfield is acquired and reconciled.
-
 ## Sources
 
 - `manual.transformers-pro-le.2011`: official combined Stern manual, SHA-256 `9a4ff4cc3f5391bf730d226eb969c855c7c8c0f429c33e66d846d4069c7898b8`; LE switches/coils/lamps on PDF pages 60/62-63/65 and custom assemblies on 36-39.
+- `scan.transformers-playfield` and `photo.transformers-le.pinside-club`: a scan of the bare playfield and photographs by owners of the machine, retained outside the repository with their addresses and hashes.
+- `vpx-table.transformers-pro-vpw-2.3.1`: the VPW Pro table 2.3.1, SHA-256 `e33eea31994e327bc11dec5348e66618f7713486680e302f3e87a7cbdde67469`, used as a ruler.
+- `evidence.transformers-le-drawing-callouts`, `evidence.transformers-le-photo-cameras` and `evidence.transformers-le-lamp-sockets`: the reads and checks behind the positions, under `tools/seeds/stern/`.
 - `review.pinball-news.transformers.2011`: detailed physical operation of Starscream, Megatron, Optimus, Ironhide, and the edition-only gate.
 - `runtime.transformers-limited-edition.boot-start`: exact `tf_180h` ROM harness, SHA-256 `b3a32d9033023bc9c3d2d36b32f56645e5f002225f43f2fdbe4779b81b6045f7`.
 - `pinmame.core.4ec52ff0ac13`: pinned SAM auxiliary serialization, display, and driver family.

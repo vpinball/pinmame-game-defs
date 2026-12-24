@@ -76,14 +76,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# X-Men Pro's likewise.
 		# Flash Gordon's moves one more, and splits the prototype on the 6801-family board into a partial record of its own.
 		# Frontier's too.
+		# The Transformers Limited Edition's follow.
 		self.assertEqual(
 			{
-				"author_ready_count": 73,
+				"author_ready_count": 74,
 				"driver_count": 2981,
 				"game_count": 819,
 				"machine_count": 842,
 				"non_game_count": 23,
-				"partial_count": 743,
+				"partial_count": 742,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},
