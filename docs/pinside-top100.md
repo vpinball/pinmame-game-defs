@@ -154,7 +154,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 205 | Starship Troopers | `sega.starship-troopers.1997` | 94% |
 | 206 | Bad Cats | `williams.bad-cats.1989` | 75% |
 | 207 | Mary Shelley's Frankenstein | `sega.mary-shelley-s-frankenstein.1995` | 75% |
-| 208 | Breakshot | `capcom.breakshot.1996` | 94% |
+| 208 | Breakshot | `capcom.breakshot.1996` | 100% |
 | 209 | Mustang | `stern.mustang-premium-limited-edition-boss.2014` | 100% |
 | 209 | Mustang | `stern.mustang-pro.2014` | 100% |
 | 210 | Robo-War | `gottlieb.robo-war.1988` | 94% |

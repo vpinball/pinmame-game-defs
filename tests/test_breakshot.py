@@ -7,14 +7,15 @@ import os
 import re
 import sys
 import unittest
+import unittest.mock
 from pathlib import Path
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFINITION_PATH = ROOT / "machines/partial/capcom/breakshot-1996.json"
-AUTHOR_READY_PATH = ROOT / "machines/author-ready/capcom/breakshot-1996.json"
+DEFINITION_PATH = ROOT / "machines/author-ready/capcom/breakshot-1996.json"
+PARTIAL_PATH = ROOT / "machines/partial/capcom/breakshot-1996.json"
 SEED_PATH = ROOT / "tools/seeds/capcom/breakshot-1996.json"
 CALLOUT_PATH = ROOT / "tools/seeds/capcom/breakshot-1996-callouts.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/capcom/breakshot-1996.json"
@@ -60,37 +61,53 @@ class BreakshotDefinitionTests(unittest.TestCase):
 	def device(self, group: str, address: int) -> dict:
 		return self.devices[(group, address)]
 
-	def test_identity_coverage_and_no_author_ready_copy(self) -> None:
+	def test_identity_coverage_and_no_partial_copy(self) -> None:
 		machine = self.definition["machine"]
 		self.assertEqual(("capcom.breakshot.1996", "Breakshot", "Capcom", 1996, 3784, "G43oE-M0ok5"),
 		                 (machine["id"], machine["name"], machine["manufacturer"], machine["year"], machine["ipdb_id"], machine["opdb_id"]))
-		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
-		dimensions = self.definition["coverage"]["dimensions"]
-		self.assertEqual("observed", dimensions["spatial_placement"])
-		self.assertEqual({"validated"}, {state for name, state in dimensions.items() if name != "spatial_placement"})
+		coverage = self.definition["coverage"]
+		self.assertEqual(("author_ready", []), (coverage["status"], coverage["missing"]))
+		self.assertEqual({"validated"}, set(coverage["dimensions"].values()))
 		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual("pinmame.capcom", self.definition["controller"]["platform"])
-		self.assertFalse(AUTHOR_READY_PATH.exists())
+		self.assertFalse(PARTIAL_PATH.exists())
 
-	def test_unplaced_gi_sockets_block_promotion(self) -> None:
+	def test_the_spatial_report_is_an_audit_of_the_author_ready_record(self) -> None:
 		report = load_json(SPATIAL_REPORT_PATH)
-		self.assertEqual(("pinmame-spatial-blockers", "partial"), (report["format"], report["status"]))
-		self.assertEqual(1, len(report["blockers"]))
-		blocker = report["blockers"][0]
-		for socket in CURATOR.GI_DRAWING_ONLY:
-			self.assertIn(socket, blocker)
-		self.assertRegex(blocker, r"Resolution path: [^.]+\.$")
-		self.assertTrue(report["promotion_decision"].startswith("partial: seven fixed G.I. sockets"))
-		# The record's coverage follows the sockets: any socket without a checked position keeps it partial,
-		# and none left stops the build so that a promotion is made deliberately.
-		self.assertEqual(self.definition["coverage"], CURATOR.coverage(["65A"]))
+		self.assertEqual(("pinmame-spatial-audit", "validated", []), (report["format"], report["status"], report["blockers"]))
+		self.assertEqual(report["placement_count"], report["validated_placements"])
+		self.assertTrue(report["promotion_decision"].startswith("Author ready:"))
+		demoted = json.loads(json.dumps(self.definition))
+		demoted["coverage"] = {"status": "partial", "missing": ["spatial_placement"], "dimensions": {}}
 		with self.assertRaises(RuntimeError):
-			CURATOR.coverage([])
-		promoted = json.loads(json.dumps(self.definition))
-		promoted["coverage"] = {"status": "author_ready", "missing": [], "dimensions": {}}
-		with self.assertRaises(RuntimeError):
-			CURATOR.build_spatial_report(promoted)
+			CURATOR.build_spatial_report(demoted)
+
+	def test_the_fixed_lighting_is_carried_without_a_controller_address(self) -> None:
+		gi = {d["binding"]["device"]: d for d in self.definition["outputs"] if d["binding"]["group"] == "physical.output.gi"}
+		self.assertEqual(
+			{1: ("gi.string-65", 12), 2: ("gi.string-66", 13), 3: ("gi.string-67", 9), 4: ("gi.string-68", 14), 5: ("gi.coin-door", 2), 6: ("gi.backbox-fluorescent", 1)},
+			{number: (device["id"], device["physical"]["quantity"]) for number, device in gi.items()},
+		)
+		self.assertEqual({"gi"}, {device["kind"] for device in gi.values()})
+		self.assertEqual(
+			{1: ("ORG", "P6-6", "ORG/WHT", "P6-7"), 2: ("BLU", "P6-1", "BLU/WHT", "P6-2"), 3: ("GRN", "P6-3", "GRN/WHT", "P6-4"), 4: ("BLK", "P6-8", "BLK/WHT", "P6-9")},
+			{n: tuple(gi[n]["wiring"][k] for k in ("power_wire", "power_connection", "return_wire", "return_connection")) for n in range(1, 5)},
+		)
+		self.assertEqual({6.9}, {gi[n]["wiring"]["nominal_voltage_v"] for n in range(1, 6)})
+		self.assertEqual("coin door connector pin 9", gi[5]["wiring"]["return_connection"])
+		for number in (5, 6):
+			self.assertEqual(("not_applicable", "cabinet_or_service"), (gi[number]["spatial"]["status"], gi[number]["spatial"]["reason"]))
+		placed = {p["id"].rsplit(".", 1)[1]: (p["x"], p["y"]) for n in range(1, 5) for p in gi[n]["spatial"]["placements"]}
+		for number in range(1, 5):
+			self.assertEqual(gi[number]["physical"]["quantity"], len(gi[number]["spatial"]["placements"]))
+		sockets = load_json(SPATIAL_REPORT_PATH)["uncontrolled_lighting"]["sockets"]
+		expected = {entry["socket"].lower(): (entry["x"], entry["y"]) for entry in sockets if entry["status"] == "validated"}
+		self.assertEqual({**expected, "right-rear": (0.955, 0.086)}, placed)
+		profile = {group["id"]: group for group in load_json(ROOT / "controllers/pinmame/capcom.json")["groups"]}
+		self.assertEqual(({}, [{"minimum": 1, "maximum": 6}]), (profile["physical.output.gi"]["transports"], profile["physical.output.gi"]["address_rules"]))
+		excerpt = (EXCERPTS / "gi-wiring.md").read_text(encoding="utf-8")
+		for literal in ("X14 (2 IN CABINET)", "+6.9VAC", "11 COIN DOOR 1&2"):
+			self.assertIn(literal, excerpt)
 
 	def test_every_breakshot_driver_is_claimed_once_by_this_record(self) -> None:
 		self.assertEqual(DRIVER_IDS, [driver["id"] for driver in self.definition["drivers"]])
@@ -132,13 +149,13 @@ class BreakshotDefinitionTests(unittest.TestCase):
 		self.assertIn("//PA0   - J3 - Pin 7 - Token/Coin Meter/Printer Interface Board(Unknown purpose)", source_excerpt)
 		self.assertIn("//PB6 OR IRQ5  - J3 - Pin 11", source_excerpt)
 
-	def test_fixed_gi_sockets_are_placed_on_checked_table_lights_or_the_drawing(self) -> None:
+	def test_fixed_gi_sockets_are_placed_on_checked_table_lights_or_absent(self) -> None:
 		expected = [f"{string}{letter}" for string, (_, count) in sorted(CURATOR.GI_STRINGS.items()) for letter in CURATOR.GI_LETTERS[:count]]
 		self.assertEqual(54, len(expected))
 		inventory = load_json(SPATIAL_REPORT_PATH)["uncontrolled_lighting"]
 		sockets = inventory["sockets"]
 		self.assertEqual(expected, [entry["socket"] for entry in sockets])
-		self.assertEqual({"sockets": 54, "validated": 47, "observed": 7}, inventory["counts"])
+		self.assertEqual({"sockets": 54, "validated": 47, "cabinet_or_service": 2, "not_fitted": 5}, inventory["counts"])
 		self.assertEqual(0.07, inventory["limit"])
 		lights = [entry["coordinate_source"] for entry in sockets if entry["status"] == "validated"]
 		self.assertEqual(len(lights), len(set(lights)))
@@ -146,28 +163,35 @@ class BreakshotDefinitionTests(unittest.TestCase):
 		self.assertNotIn("gi014", CURATOR.GI_LIGHTS)
 		for entry in sockets:
 			self.assertEqual(CURATOR.GI_STRINGS[entry["socket"][:2]][0], entry["wire"], entry["socket"])
-			self.assertTrue(0.0 <= entry["x"] <= 1.0 and 0.0 <= entry["y"] <= 1.0, entry["socket"])
 			if entry["status"] == "validated":
 				self.assertEqual(CURATOR.GI_LIGHTS[entry["coordinate_source"].removeprefix("Light.")], (entry["x"], entry["y"]))
 				self.assertLessEqual(max(entry["control_offset"], entry["callout_offset"]), 0.07, entry["socket"])
+				self.assertLessEqual(entry["board_hole_offset"], 0.006, entry["socket"])
 			else:
-				self.assertEqual("observed", entry["status"], entry["socket"])
-				self.assertEqual(entry["drawing_point"], [entry["x"], entry["y"]], entry["socket"])
-		self.assertEqual(list(CURATOR.GI_DRAWING_ONLY), [entry["socket"] for entry in sockets if entry["status"] == "observed"])
+				self.assertTrue({"x", "y"}.isdisjoint(entry), entry["socket"])
+				self.assertIn("note", entry, entry["socket"])
+		self.assertEqual(["65A", "65B"], [entry["socket"] for entry in sockets if entry["status"] == "cabinet_or_service"])
+		self.assertEqual(["67A", "67B", "67F", "68B", "68K"], [entry["socket"] for entry in sockets if entry["status"] == "not_fitted"])
+		# No measured hole lies at a socket the board lacks: the nearest one is another socket's.
+		scan = load_json(ROOT / "tools/seeds/capcom/breakshot-1996-board-scan.json")
+		holes = [CURATOR.board_point(scan, pixel) for pixel in [*scan["holes"].values(), *(h["pixel"] for h in scan["unlettered_holes"].values())]]
+		for entry in sockets:
+			if entry["status"] == "not_fitted":
+				self.assertGreater(min(drawing_callouts.distance(entry["drawing_point"], hole) for hole in holes), 0.014, entry["socket"])
 		self.assertEqual("69", inventory["backbox"]["socket"])
 		# The note's table repeats the report's coordinates, and its prose names the same counts.
 		text = (ROOT / self.definition["knowledge"]["path"]).read_text(encoding="utf-8")
 		rows = {line.split("|")[1].strip(): [cell.strip() for cell in line.strip("|").split("|")] for line in text.splitlines() if re.match(r"\| 6[5-8][A-Z] \|", line)}
 		self.assertEqual(expected, list(rows))
 		for entry in sockets:
-			self.assertEqual([f"{entry['x']:.3f}", f"{entry['y']:.3f}"], rows[entry["socket"]][2:4], entry["socket"])
+			position = [f"{entry['x']:.3f}", f"{entry['y']:.3f}"] if "x" in entry else ["-", "-"]
+			self.assertEqual(position, rows[entry["socket"]][2:4], entry["socket"])
 		prose = " ".join(text.split())
 		self.assertIn("all 47 pairs land within the 0.07 callout limit", prose)
-		self.assertIn("Seven sockets have no table light", prose)
+		self.assertIn("**67A, 67B, 67F, 68B and 68K** are not on the production board", prose)
 		self.assertNotRegex(text, r"\{[A-Z_]+\}")
 		self.assertIn("front edge", (EXCERPTS / "lamp-locations.md").read_text(encoding="utf-8"))
-		self.assertIn("Those seven sockets are why the record is `partial`", prose)
-		self.assertIn("`uncontrolled_lighting` places them", (ROOT / "reports/spatial/capcom/breakshot-1996.md").read_text(encoding="utf-8"))
+		self.assertIn("`uncontrolled_lighting` lists the evidence for each socket", (ROOT / "reports/spatial/capcom/breakshot-1996.md").read_text(encoding="utf-8"))
 
 	def test_a_changed_gi_pairing_is_refused(self) -> None:
 		original = dict(CURATOR.GI_LIGHTS)
@@ -184,6 +208,15 @@ class BreakshotDefinitionTests(unittest.TestCase):
 			CURATOR.GI_LIGHTS.clear()
 			CURATOR.GI_LIGHTS.update(original)
 		CURATOR.gi_sockets(self.definition)
+
+	def test_a_socket_the_board_scan_does_not_confirm_is_refused(self) -> None:
+		scan = CURATOR.board_scan()
+		for change in (lambda s: s["holes"].pop("66G"), lambda s: s["holes"].update({"66G": [s["holes"]["66G"][0] + 40, s["holes"]["66G"][1]]}),
+		               lambda s: s["drawn_sockets_without_a_hole"].pop("68K")):
+			altered = json.loads(json.dumps(scan))
+			change(altered)
+			with unittest.mock.patch.object(CURATOR, "board_scan", return_value=altered), self.assertRaises(RuntimeError):
+				CURATOR.gi_sockets(self.definition)
 
 	def test_address_spaces_are_fully_enumerated(self) -> None:
 		def addresses(group: str) -> set[int]:
@@ -316,7 +349,8 @@ class BreakshotDefinitionTests(unittest.TestCase):
 		decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(self.definition))
 		self.assertEqual(120, len(decisions["placements"]))
 		self.assertTrue(all(decision["agrees"] for decision in decisions["placements"].values()))
-		located = set(drawing_callouts.placements_of(self.definition))
+		# The G.I. sockets have a check of their own, in gi_sockets.
+		located = {identifier for identifier in drawing_callouts.placements_of(self.definition) if not identifier.startswith("gi.string-")}
 		self.assertEqual(located, set(seed["checks"]) | set(seed["excluded_checks"]))
 		self.assertEqual({"switch.matrix-35.sensor", "switch.matrix-36.sensor", "switch.matrix-37.sensor", "switch.matrix-38.sensor",
 		                  "device.outhole.effect", "device.trough.effect", "lamp.matrix-11.emitter.2"}, set(seed["excluded_checks"]))
@@ -553,6 +587,16 @@ class BreakshotRetainedEvidenceTests(unittest.TestCase):
 		path = Path(root) / "by-machine/capcom.breakshot.1996/ipdb/Capcom_1996_Breakshot_Manual.pdf"
 		self.assertEqual(CURATOR.MANUAL_SHA256, CURATOR._file_sha256(path))
 		self.assertEqual(CURATOR.IPDB_PAGE_SHA256, CURATOR._file_sha256(path.parent / "ipdb-machine-3784.html"))
+
+	def test_retained_board_pictures_match_their_pinned_hashes(self) -> None:
+		root = os.environ.get("PINMAME_MANUALS_ROOT")
+		if not root:
+			self.skipTest("manuals root is not configured")
+		folder = Path(root) / "by-machine/capcom.breakshot.1996/playfield-boards"
+		pictures = [source for source in load_json(DEFINITION_PATH)["sources"] if "/playfield-boards/" in source["uri"]]
+		self.assertEqual(5, len(pictures))
+		for source in pictures:
+			self.assertEqual(source["sha256"], CURATOR._file_sha256(folder / source["original_filename"]), source["id"])
 
 	def test_retained_pool_player_pages_match_their_pinned_hashes(self) -> None:
 		root = os.environ.get("PINMAME_MANUALS_ROOT")

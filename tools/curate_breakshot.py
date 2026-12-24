@@ -6,13 +6,14 @@ the committed excerpts and the runtime evidence bundle), so regeneration reprodu
 its seed, the knowledge note and the spatial report byte for byte. Table placements start as
 ``observed`` and the factory location-drawing callout check (``tools/drawing_callouts.py`` over
 ``tools/seeds/capcom/breakshot-1996-callouts.json``) promotes the ones its drawings confirm; the
-build refuses to finish while any placement is not validated. The record stays ``partial`` while any
-fixed G.I. socket the lamp drawing marks lacks a checked position, and the build stops once none does,
-so a promotion is made deliberately rather than by regeneration.
+build refuses to finish while any placement is not validated. The transformer-fed G.I. has no PinMAME
+output; its sockets are placed by the lamp drawing, the table's lights and the holes of a bare board
+scan (``tools/seeds/capcom/breakshot-1996-board-scan.json``), and the build refuses a socket that they
+do not settle.
 
-``--check`` refuses drift and an author-ready copy of the record, ``--regenerate`` writes every
-artifact over the earlier partial record, and the two extraction modes write or verify the retained
-VPX extraction manifest (both need ``PINMAME_VPX_SOURCES_ROOT``).
+``--check`` refuses drift and a partial copy of the record, ``--regenerate`` writes every artifact,
+and the two extraction modes write or verify the retained VPX extraction manifest (both need
+``PINMAME_VPX_SOURCES_ROOT``).
 """
 
 from __future__ import annotations
@@ -35,10 +36,11 @@ if str(TOOLS) not in sys.path:
 import drawing_callouts  # noqa: E402
 
 MACHINE_ID = "capcom.breakshot.1996"
-DEFINITION_PATH = ROOT / "machines/partial/capcom/breakshot-1996.json"
-AUTHOR_READY_PATH = ROOT / "machines/author-ready/capcom/breakshot-1996.json"
+DEFINITION_PATH = ROOT / "machines/author-ready/capcom/breakshot-1996.json"
+PARTIAL_PATH = ROOT / "machines/partial/capcom/breakshot-1996.json"
 SEED_PATH = ROOT / "tools/seeds/capcom/breakshot-1996.json"
 CALLOUT_PATH = ROOT / "tools/seeds/capcom/breakshot-1996-callouts.json"
+BOARD_SCAN_PATH = ROOT / "tools/seeds/capcom/breakshot-1996-board-scan.json"
 KNOWLEDGE_PATH = ROOT / "knowledge/capcom/breakshot-1996.md"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/capcom/breakshot-1996.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/capcom/breakshot-1996.md"
@@ -72,6 +74,11 @@ SERVICE_SOURCE = "service-diagnostic.breakshot.bsv103"
 GAMEPLAY_SOURCE = "runtime.breakshot.bsv103-gameplay"
 CALLOUT_SOURCE = "drawing-callouts.breakshot-1996"
 LEGACY_SOURCE = "legacy.game.brkshot"
+BOARD_SCAN_SOURCE = "playfield-scan.breakshot.bare-board"
+NOS_BOARD_SOURCE = "photo.breakshot.nos-board-pinside-6120902"
+UNDERSIDE_SOURCE = "photo.breakshot.wired-underside-ipdb-26"
+LIT_REAR_SOURCE = "photo.breakshot.lit-rear-pinside-3858744"
+SAUCER_SOURCE = "photo.breakshot.saucer-pinside-4086698"
 
 MANUAL_SHA256 = "270a8c5ed8b8093696c242082aad47060ddffed7d6636cab95fb9e4cd6398e6d"
 IPDB_PAGE_SHA256 = "e55786f9d19cfbe6c4be29732fafc6d39f4467f01bff0158e6b673c39ff3596d"
@@ -739,6 +746,39 @@ def _run_text(name: str) -> str:
 	return f"raw run {name} (SHA-256 {run['sha256']}) from scenario {run['scenario_path']} (SHA-256 {run['scenario_sha256']})"
 
 
+def board_sources() -> list[dict[str, Any]]:
+	"""The bare board scan and the photographs that settle which G.I. sockets the machine carries."""
+	folder = "external:pinmame-manuals/by-machine/capcom.breakshot.1996/playfield-boards/"
+	boards = excerpt("excerpt.breakshot.playfield-boards", "playfield-boards", "What the bare board scan and the four photographs show at the drawing's G.I. sockets", transcribed_by="curator, read from the retained images")
+	thread = "https://pinside.com/pinball/forum/topic/breakshot-club-members-only"
+	records = []
+	for identifier, filename, sha256, acquired, locator, attribution in (
+		(BOARD_SCAN_SOURCE, "breakshot-bare-playfield-scan.png", load_json(BOARD_SCAN_PATH)["image"]["sha256"], "2026-12-24",
+		 "Scan of the bare printed playfield, 2235x5120, cropped to the board's edges, from the contributor's resource library (Breakshot Playfield.png, dated 2018-07-22). Its lamp holes are measured in " + BOARD_SCAN_PATH.relative_to(ROOT).as_posix(),
+		 "Unattributed community playfield scan"),
+		(NOS_BOARD_SOURCE, "pinside-6120902-nos-playfield.jpg", "ecd5136068ec1fe1a05e6dc51ba6a1d14e79df0a62168ded48f0577499baa048", "2026-12-24",
+		 f"Pinside topic 'Breakshot club, members only', {thread}/page/13, post 6120902: an unused playfield hung as wall art with light behind its open holes",
+		 "Pinside member Flynnyfalcon"),
+		(UNDERSIDE_SOURCE, "ipdb-3784-image-26.jpg", "0091f263ed10cc1ea038484606370b809cc25e49d244109fc278fec94da31ab4", "2026-11-13",
+		 "IPDB machine 3784, image 26, https://www.ipdb.org/images/3784/image-26.jpg: the wired underside of a complete machine, its lamps lit, '949' written on the board",
+		 "Internet Pinball Machine Database"),
+		(LIT_REAR_SOURCE, "pinside-3858744-lit-rear.jpg", "b7a33f5f6611f36d82e23f3e60659f224235f0d16f681733937419049f88304e", "2026-12-24",
+		 f"Pinside topic 'Breakshot club, members only', {thread}/page/2, post 3858744: a restored machine with its original bulbs lit, both gates in view across the rear arch",
+		 "Pinside member TomDK"),
+		(SAUCER_SOURCE, "pinside-4086698-saucer-without-plastics.jpg", "e5a5b5956eb1d675efdf3a9f073837c534f542ee2e831b866f18681683577465", "2026-12-24",
+		 f"Pinside topic 'Breakshot club, members only', {thread}/page/2, post 4086698: the right saucer and its two bulbs with the plastics off",
+		 "Pinside member Boat"),
+	):
+		record = {
+			"id": identifier, "kind": "human_review", "uri": folder + filename, "original_filename": filename, "sha256": sha256,
+			"acquired_at": acquired + "T00:00:00Z", "locator": locator, "license": "NOASSERTION", "rights": "NOASSERTION", "attribution": attribution,
+		}
+		if identifier == BOARD_SCAN_SOURCE:
+			record["excerpts"] = [boards]
+		records.append(record)
+	return records
+
+
 def source_records(callout_sha256: str) -> list[dict[str, Any]]:
 	runtime_uri = {"uri": "internal:" + RUNTIME_EVIDENCE_PATH.relative_to(ROOT).as_posix(), "sha256": _file_sha256(RUNTIME_EVIDENCE_PATH)}
 	return [
@@ -817,7 +857,8 @@ def source_records(callout_sha256: str) -> list[dict[str, Any]]:
 				"82): switch table and drawing P62500; printed 80 (PDF 84): solenoid and flasher table and drawing P62600; "
 				"PDF 147: the lamp matrix wiring sheet; printed 20, 25-26, 38-39, 51 and 53 (PDF 24, 29-30, 42-43, 55 and "
 				"57): the redemption menu and the ticket and token dispenser adjustments and tests; PDF 145: the PB-6 "
-				"printer interface wiring sheet"
+				"printer interface wiring sheet; PDF 139, 140 and 144: PB-6 wiring sheets 4, 5 and 9 (G.I. supply, cabinet "
+				"and coin doors); PDF 146: amendment PM00161 to sheet 4; printed 102 (PDF 106): the power gate assemblies"
 			),
 			"license": "NOASSERTION",
 			"rights": "NOASSERTION",
@@ -834,8 +875,10 @@ def source_records(callout_sha256: str) -> list[dict[str, Any]]:
 					"F5) and PDF page 145 (PB-6 printer interface wiring)",
 					transcribed_by="curator, read from the text layer checked against 300 dpi renders, and from a 300 dpi render of PDF page 145",
 				),
+				excerpt("excerpt.breakshot.gi-wiring", "gi-wiring", "PDF pages 139, 140 and 144 (PB-6 wiring sheets 4, 5 and 9 of 10), PDF page 146 (amendment PM00161) and PDF page 106 (power gate assemblies)", transcribed_by="curator, read from 180 to 220 dpi renders of the pages"),
 			],
 		},
+		*board_sources(),
 		{
 			"id": VPX_TABLE_SOURCE,
 			"kind": "vpx_table",
@@ -1739,6 +1782,7 @@ def build() -> dict[str, Any]:
 	if duplicates:
 		raise RuntimeError(f"Breakshot device identifiers are not unique: {duplicates}")
 	drawing_callouts.apply_to_definition(definition, callout_seed(), CALLOUT_SOURCE)
+	definition["outputs"] += gi_outputs(gi_sockets(definition)[0])
 	weak = sorted(
 		placement["id"]
 		for collection in ("inputs", "outputs")
@@ -1748,33 +1792,17 @@ def build() -> dict[str, Any]:
 	)
 	if weak:
 		raise RuntimeError(f"Breakshot placements the callout check does not validate: {weak}")
-	definition["coverage"] = coverage([entry["socket"] for entry in gi_sockets(definition)[0] if entry["status"] != "validated"])
+	definition["coverage"] = coverage()
 	return definition
 
 
-def coverage(unplaced_gi: list[str]) -> dict[str, Any]:
-	"""The record's coverage: partial while any fixed G.I. socket has only the drawing's position.
-
-	The sockets have no controller address, so no device placement check sees them; this ties the
-	record's status to them instead. Once every socket has a checked position the build stops: promote
-	the record deliberately (its path, an audit-format spatial report and its tests), not by regenerating.
-	"""
-	if not unplaced_gi:
-		raise RuntimeError("every fixed G.I. socket has a checked position; promote Breakshot deliberately instead of regenerating it as partial")
-	return {
-		"status": "partial",
-		"missing": ["spatial_placement"],
-		"dimensions": {
-			"catalog_identity": "validated",
-			"address_enumeration": "validated",
-			"semantic_naming": "validated",
-			"physical_wiring": "validated",
-			"mechanisms": "validated",
-			"variant_coverage": "validated",
-			"recreation_knowledge": "validated",
-			"spatial_placement": "observed",
-		},
-	}
+def coverage() -> dict[str, Any]:
+	"""Author ready: `build` has already refused any placement or G.I. socket that is not settled."""
+	dimensions = (
+		"catalog_identity", "address_enumeration", "semantic_naming", "physical_wiring", "display_inventory",
+		"mechanisms", "variant_coverage", "recreation_knowledge", "spatial_placement",
+	)
+	return {"status": "author_ready", "missing": [], "dimensions": {name: "validated" for name in dimensions}}
 
 
 def callout_check(definition: dict[str, Any]) -> dict[str, Any]:
@@ -1810,14 +1838,14 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		else:
 			located_outputs.append(binding)
 	placements = [p for c in ("inputs", "outputs") for d in definition[c] for p in (d["spatial"].get("placements") or [])]
-	if definition["coverage"]["status"] != "partial":
-		raise RuntimeError("the Breakshot spatial report is a blocker report; a promoted record needs an audit")
+	if definition["coverage"]["status"] != "author_ready":
+		raise RuntimeError("the Breakshot spatial report is an audit; it belongs to the author-ready record only")
 	return {
-		"format": "pinmame-spatial-blockers",
+		"format": "pinmame-spatial-audit",
 		"version": 1,
 		"machine_id": MACHINE_ID,
-		"status": "partial",
-		"blockers": [GI_BLOCKER],
+		"status": "validated",
+		"blockers": [],
 		"promotion_decision": PROMOTION_DECISION,
 		"coordinate_convention": {
 			"space": "playfield",
@@ -1838,6 +1866,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"source_hashes": {
 			"embedded_script_sha256": SCRIPT_SHA256,
 			"manual_sha256": MANUAL_SHA256,
+			"board_scan_sha256": load_json(BOARD_SCAN_PATH)["image"]["sha256"],
 			"table_sha256": TABLE_SHA256,
 			"table_archive_sha256": TABLE_ARCHIVE_SHA256,
 			"vpm_capcom_library_sha256": VPM_CAPCOM_LIBRARY_SHA256,
@@ -1870,14 +1899,9 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines = [
 		"# Breakshot (Capcom, 1996) spatial review",
 		"",
-		f"Status: {report['status']}. The physical machine record is `partial` at "
-		"`machines/partial/capcom/breakshot-1996.json`, and `spatial_placement` is its only missing requirement: every "
-		"address carries a validated placement or a controlled `not_applicable` record and the record has no conflicts, but "
-		"seven fixed G.I. sockets have only the lamp drawing's position.",
-		"",
-		"## Blockers",
-		"",
-		*[f"- {blocker}" for blocker in report["blockers"]],
+		f"Status: {report['status']}. The physical machine record is `author_ready` at "
+		f"`{DEFINITION_PATH.relative_to(ROOT).as_posix()}`: every address and every fixed G.I. string carries validated "
+		"placements or a controlled `not_applicable` record, and the record has no conflicts.",
 		"",
 		f"Promotion decision: {report['promotion_decision']}",
 		"",
@@ -1904,10 +1928,12 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"space without a part. They are documented projections onto the script's trough objects, excluded from the check.",
 		"- Lamp 11 has two bulbs under one Jackpot insert (the lamp matrix sheet's `(23) Jackpot (two)`). Its first placement "
 		"is checked against disc 11; the second is a documented projection onto the first, excluded from the check.",
-		f"- The 54 fixed G.I. sockets (65A-68Q) have no PinMAME output, so the definition has no device to carry them; "
-		f"`uncontrolled_lighting` places them. {gi['counts']['validated']} take the centre of the retained table's G.I. light "
-		f"that their own disc on the lamp drawing checks, and {gi['counts']['observed']} that the table does not model keep the "
-		"drawing's position, observed only, which is the record's blocker. See the fixed general illumination section below.",
+		f"- The fixed G.I. has no PinMAME output; the definition carries its strings in the profile's `physical.output.gi` group "
+		f"and `uncontrolled_lighting` lists the evidence for each socket. Of the 54 sockets the lamp drawing marks, "
+		f"{gi['counts']['validated']} take the centre of the retained table's G.I. light that their own disc checks and that a "
+		f"hole of the bare board scan confirms, {gi['counts']['cabinet_or_service']} are the coin door's lamps, and "
+		f"{gi['counts']['not_fitted']} are not on the production board. One socket the drawing does not letter stands in a hole "
+		"of the scan. See the fixed general illumination section below.",
 		"- Cabinet and backbox devices (coin switches, flipper and start buttons, slam and tilt, the knocker, the start lamp, the "
 		"diagnostic LEDs and the DMD) carry controlled `cabinet_or_service` records.",
 		"",
@@ -1942,14 +1968,15 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		f"(render double: {', '.join(f'{a} = {b}' for a, b in gi['render_doubles'].items())}); every one is paired. The "
 		f"backbox fluorescent {gi['backbox']['socket']} carries a `{gi['backbox']['reason']}` disposition.",
 		"",
-		"| Socket | Wire | x | y | Status | Coordinate source | Control offset | Callout offset |",
-		"| --- | --- | ---: | ---: | --- | --- | ---: | ---: |",
+		"| Socket | Wire | x | y | Status | Coordinate source | Control offset | Callout offset | Board hole offset |",
+		"| --- | --- | ---: | ---: | --- | --- | ---: | ---: | ---: |",
 	]
-	for entry in gi["sockets"]:
-		offsets = (f"{entry['control_offset']} | {entry['callout_offset']}" if entry["status"] == "validated" else "- | -")
-		lines.append(f"| {entry['socket']} | {entry['wire']} | {entry['x']} | {entry['y']} | {entry['status']} | {entry['coordinate_source']} | {offsets} |")
+	for entry in gi["sockets"] + [gi["unlettered_socket"]]:
+		position = f"{entry['x']} | {entry['y']}" if "x" in entry else "- | -"
+		offsets = " | ".join(str(entry.get(name, "-")) for name in ("control_offset", "callout_offset", "board_hole_offset"))
+		lines.append(f"| {entry['socket']} | {entry['wire']} | {position} | {entry['status']} | {entry.get('coordinate_source', '-')} | {offsets} |")
 	lines.append("")
-	lines += [f"- {entry['socket']}: {entry['note']}" for entry in gi["sockets"] if "note" in entry]
+	lines += [f"- {entry['socket']}: {entry['note']}" for entry in gi["sockets"] + [gi["unlettered_socket"]] if "note" in entry]
 	lines += [
 		"",
 		"## Retained evidence",
@@ -1978,8 +2005,7 @@ KNOWLEDGE_NOTE = """# Breakshot (Capcom, 1996)
 Breakshot is Capcom Coin-Op's billiards-themed pinball of May 1996 (IPDB 3784, model BRK3002, 1,000 built),
 designed by Greg Kmiec. It is a single-level playfield with no ramps, three flippers, three star bumpers, two drop-target
 banks, a captive ball with a Newton ball, and a centre feature: a post that rises in front of three pockets. This note
-collects what a table author needs beyond the structured definition `machines/partial/capcom/breakshot-1996.json`,
-which is partial only because seven fixed G.I. sockets have no checked position (see General illumination).
+collects what a table author needs beyond the structured definition `machines/author-ready/capcom/breakshot-1996.json`.
 
 ## Identity and drivers
 
@@ -2017,7 +2043,7 @@ repository's Capcom controller profile still describes an older mirror table (9 
 flasher range (28-32) is also older than the pinned source, which types only 28 as a bulb; this record follows the pinned
 source.
 
-Lamps 1-64 are one 8x8 matrix; 65 and 66 are the CPU and sound board LEDs. General illumination has no PinMAME output.
+Lamps 1-64 are one 8x8 matrix; 65 and 66 are the CPU and sound board LEDs. The fixed general illumination has no PinMAME output.
 The ROM's Lamp Test and the manual's lamp matrix sheet agree on every lamp's column, row and wire colours but print
 different connectors (the ROM J5/6 and J7/8, the sheet J9/10 and J4/5); the record's wiring follows the ROM. The sheet
 calls lamp 11 "Jackpot (two)": two bulbs, both under the one Jackpot insert below LIT POCKET AWARDS. No source shows where
@@ -2093,26 +2119,35 @@ Breakshot has to model the dispenser outside the emulator.
 ## General illumination
 
 The lamp table lists 54 #44 G.I. bulbs (LP00104) on four strings, 65A-65P (ORG/WHT, 14 bulbs), 66A-66N (BLU/WHT, 13),
-67A-67M (GRN/WHT, 12) and 68A-68Q (BLK/WHT, 15), lettered without I and O, and the backbox fluorescent 69. The ROM does
-not switch them and PinMAME has no output for them, so the structured definition has no device to carry them.
+67A-67M (GRN/WHT, 12) and 68A-68Q (BLK/WHT, 15), lettered without I and O, and the backbox fluorescent 69. The transformer
+feeds each string from its own winding, 6.9 VAC without load, through a 5 A slow-blow fuse (amendment PM00161, which corrects sheet 4 of
+the PB-6 wiring). Nothing switches them: they are lit whenever the machine is on, and PinMAME has no output for them. The
+definition carries them in the profile's `physical.output.gi` group, 1-4 for the strings, 5 for the coin door and 6 for the
+backbox tube; those numbers are this project's, not PinMAME addresses.
 
-The lamp drawing marks every socket with its string and letter, so the strings' membership is the machine's own. The
-retained table models 47 of the sockets as always-on lights of its `GI` collection, the bake sources of its G.I.
-lightmaps (gi014 repeats gi011 exactly). Each socket's disc was paired one-to-one, nearest first, with a table light
-and checked like the lamp placements: under the page's control fit and its callout fit on {GI_FIT_PAIRS} lamp discs,
-all 47 pairs land within the 0.07 callout limit, most within 0.01, and those sockets take the light's centre. 66L and
-66N are the loosest, about 0.057 from gi044 and gi045: the drawing prints their discs below 66K and 66M, while the
-table puts the two lights above. Seven sockets have no table light and keep their disc's position through the control
-fit, observed only: 67A, 67B and 67F across the top, 68B at the top right, 68K on the right, and 65A and 65B, printed
-just inside the outline's front edge beside disc 1 where the drawing shows no part. A disc is printed on or beside its
-socket and is about 0.05 of the playfield width across, so a drawing-only position is good to a few hundredths. The
-spatial report carries the same inventory with every offset (`uncontrolled_lighting` in
-`reports/spatial/capcom/breakshot-1996.json`).
+The machine does not carry every socket the manual lists. This is what stands where:
 
-Those seven sockets are why the record is `partial`, with `spatial_placement` its only missing requirement: a position
-read off a drawing alone is not a checked one, and the two at the front edge may not even light the playfield. A
-recreation that models them, or a drawing that locates them, checked against a photograph of a Breakshot playfield
-showing them (with the apron removed for 65A and 65B), would settle it.
+- **47 sockets** are on the playfield where the lamp drawing marks them. The retained table models each as an always-on light
+  of its `GI` collection (gi014 repeats gi011 exactly). Each socket's disc was paired one-to-one, nearest first, with a table
+  light and checked like the lamp placements: under the page's control fit and its callout fit on {GI_FIT_PAIRS} lamp discs,
+  all 47 pairs land within the 0.07 callout limit, most within 0.01. A scan of the bare board then shows a lamp hole within
+  0.006 of every one of the 47 lights. 66L and 66N are the loosest on the drawing, about 0.057 from gi044 and gi045: it
+  prints their discs below 66K and 66M, while the table and the board have them above.
+- **65A and 65B** are the coin door's two lamps, not playfield sockets. Sheet 4 marks string 65 "2 IN CABINET", sheet 5 takes
+  its wires to the coin door connector, and the drawing prints the two at the front edge beside the start button's disc.
+- **67A, 67B, 67F, 68B and 68K** are not on the production board. The drawing prints the first four beside the two rear gates
+  and 68K behind 68M. The bare scan has no hole for them, a second unused board shows none at the three it lets one judge,
+  the gate assemblies list no lamp, and photographs of complete machines show no bulb there. Do not model them.
+- **One socket the drawing does not letter** stands at the right rear, (0.955, 0.086), in a hole of the usual size. It is lit
+  on a photographed underside, on a black and a white lead, string 68's colours; the record counts it with that string.
+
+The board has one more, larger hole at the left rear, about (0.099, 0.042), which holds no socket on the photographed
+machine. The same machine, number 949, also leaves 66G and 66H empty although both are drawn and drilled; the record keeps
+them as the manual lists them.
+
+The spatial report carries the same inventory with every offset (`uncontrolled_lighting` in
+`reports/spatial/capcom/breakshot-1996.json`), and `evidence/excerpts/capcom.breakshot.1996/playfield-boards.md` says what
+each picture shows.
 
 {GI_SOCKETS}
 
@@ -2142,6 +2177,8 @@ second bulb is a documented projection onto its first, under the same Jackpot in
   (`evidence/runtime/capcom/breakshot-service-diagnostics.json`).
 - PinMAME `src/wpc/capgames.c`, `capcom.c`, `capcom.h`, `core.h` and `core.c` at the pinned revision.
 - VPW's Breakshot v1.1 table and its script, with the VPinMAME `Capcom.vbs` and `core.vbs` it loads.
+- A scan of the bare playfield and photographs of a second board, a wired underside, a lit machine and the right saucer
+  (`playfield-boards.md` in the excerpts).
 """
 
 
@@ -2171,26 +2208,28 @@ GI_LIGHTS = {
 }
 # gi014 repeats gi011 exactly (centre, height, falloff radius 57 and intensity 5): a render double of one light.
 GI_RENDER_DOUBLES = {"gi014": "gi011"}
-# The sockets no table light stands for, which keep the drawing's own position; gi_sockets refuses any other outcome.
-GI_DRAWING_ONLY = ("65A", "65B", "67A", "67B", "67F", "68B", "68K")
+# Hole centres on the bare board scan must agree with the table lights within this much.
+GI_HOLE_LIMIT = 0.01
+GI_CABINET = ("65A", "65B")
+GI_NOT_FITTED = ("67A", "67B", "67F", "68B", "68K")
 GI_NOTES = {
-	"65A": "Printed just inside the outline's front edge beside disc 1 (the start button), where the drawing shows no part and the table models no light, so what the bulb lights there, such as the apron, is not established.",
-	"65B": "Printed just inside the outline's front edge beside disc 1 (the start button), where the drawing shows no part and the table models no light, so what the bulb lights there, such as the apron, is not established.",
+	"65A": "One of the coin door's two lamps: sheet 4 of the PB-6 wiring marks this string '2 IN CABINET' and sheet 5 takes its wires to the coin door connector. The drawing prints it at the front edge beside disc 1, the start button.",
+	"65B": "The coin door's other lamp; see 65A.",
+	"66G": "Fitted as the manual lists it; its hole is drilled on the scan and on a second board, but stands open on the photographed machine 949.",
+	"66H": "Fitted as the manual lists it; its hole is drilled on the scan and on a second board, but stands open on the photographed machine 949.",
+	"67A": "Not on the production board: the scan and a second board are unbroken there, the left gate's assembly has no lamp, and a lit machine shows no bulb beside the gate.",
+	"67B": "Not on the production board: the scan is unbroken there, the left gate's assembly has no lamp, and a lit machine shows no bulb beside the gate.",
+	"67F": "Not on the production board: the scan is unbroken there, the right gate's assembly has no lamp, and neither a lit machine nor a wired underside shows a socket beside the gate.",
+	"68B": "Not on the production board: the drawn point is the corner of the right gate's cut-out, which the scan and a second board show without a hole of its own, the gate's assembly has no lamp, and a lit machine shows no bulb there.",
+	"68K": "Not on the production board: the scan and a second board are unbroken there, a wired underside shows bare board, and the saucer photographed without its plastics has only 68L and 68M.",
 }
-GI_BLOCKER = (
-	"Seven of the 54 fixed G.I. sockets the lamp location drawing P62400 (PDF 74) marks have no checked position: 67A, 67B "
-	"and 67F across the top arch, 68B at the top right and 68K on the right side, for which the retained table models no "
-	"light, and 65A and 65B, printed just inside the playfield outline's front edge beside the start button on no drawn "
-	"part, so what they light, the apron perhaps, is not established. Each keeps its disc's position through the drawing's "
-	"control fit, observed only, so the uncontrolled lighting of the playfield is not fully placed. Resolution path: a "
-	"recreation that models these sockets, or a drawing that locates them, checked against a photograph of a Breakshot "
-	"playfield showing them, with the apron removed for 65A and 65B, which any owner can take."
-)
+GI_UNLETTERED = "right-rear"
 PROMOTION_DECISION = (
-	"partial: seven fixed G.I. sockets have only the lamp drawing's position. Otherwise every switch, coil, lamp and "
-	"display address carries a validated placement or a controlled not-applicable record, every placement the factory "
-	"drawings mark agrees with its callout, the other 47 G.I. sockets sit on the table light their own disc checks, and the "
-	"definition carries no conflict."
+	"Author ready: every switch, coil, lamp and display address carries a validated placement or a controlled not-applicable "
+	"record, and every placement the factory drawings mark agrees with its callout. Of the 54 G.I. sockets the lamp drawing marks, "
+	"47 stand on a table light that their own disc and a hole of the bare board both check, two are the coin door's lamps, and "
+	"five are not on the production board, which two boards and photographs of complete machines show. The one socket the drawing "
+	"does not letter is measured at its hole. The definition carries no conflict."
 )
 GI_BACKBOX = {
 	"socket": "69",
@@ -2203,15 +2242,43 @@ GI_BACKBOX = {
 }
 
 
+def board_scan() -> dict[str, Any]:
+	seed = load_json(BOARD_SCAN_PATH)
+	if BOARD_SCAN_PATH.read_bytes() != canonical_bytes(seed) or seed["machine_id"] != MACHINE_ID:
+		raise RuntimeError(f"{BOARD_SCAN_PATH} is not this machine's canonical board scan seed")
+	return seed
+
+
+def board_point(seed: dict[str, Any], pixel: list[float]) -> tuple[float, float]:
+	width, height = seed["image"]["pixels"]
+	return pixel[0] / width, pixel[1] / height
+
+
+def unlettered_socket() -> dict[str, Any]:
+	"""The lit socket at the right rear that the lamp drawing does not letter, at its hole on the board scan."""
+	seed = board_scan()
+	x, y = board_point(seed, seed["unlettered_holes"][GI_UNLETTERED]["pixel"])
+	return {
+		"socket": GI_UNLETTERED, "wire": GI_STRINGS["68"][0], "x": round(x, 3), "y": round(y, 3), "status": "validated",
+		"coordinate_source": "hole on the bare board scan",
+		"note": (
+			"No disc on the lamp drawing. A lit socket stands in this hole on the photographed underside, on a black and a white "
+			"lead beside 68C, and a second board has the hole too. Its string is read from the lead colours and its neighbours, "
+			"all string 68; its bulb type is not printed anywhere."
+		),
+	}
+
+
 def gi_sockets(definition: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-	"""Every fixed G.I. socket the lamp drawing marks, on the table light its own disc checks or measured on the drawing.
+	"""Every fixed G.I. socket the lamp drawing marks, with what the drawing, the table and the bare board say of it.
 
 	Sockets and table lights pair one-to-one, nearest first under the page's control fit, the way
 	drawing_callouts pairs callouts with placements; a pair validates when the disc lands within the callout
-	limit of the light under both the control fit and the callout fit, and the socket then takes the light's
-	centre. A socket without such a light keeps its disc's position through the control fit, rounded to the
-	three decimals `drawing_callouts.measured` uses, and stays observed.
+	limit of the light under both the control fit and the callout fit and the board scan has a lamp hole at the
+	light. The socket then takes the light's centre. The sockets no table light stands for are the coin door's
+	and the ones the production board lacks; any other outcome is refused.
 	"""
+	board = board_scan()
 	seed = callout_seed()
 	page = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition))["pages"][GI_PAGE]
 	reads = {read["label"]: read for read in seed["pages"][GI_PAGE]["reads"] if read["label"][:2] in GI_STRINGS and not read["label"].isdigit()}
@@ -2240,37 +2307,117 @@ def gi_sockets(definition: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[s
 		offsets = (drawing_callouts.distance(by_controls, GI_LIGHTS[name]), drawing_callouts.distance(by_callouts, GI_LIGHTS[name])) if name else None
 		if offsets and max(offsets) <= drawing_callouts.LIMIT:
 			x, y = GI_LIGHTS[name]
+			if label not in board["holes"]:
+				raise RuntimeError(f"the board scan has no hole for G.I. socket {label}")
+			hole = drawing_callouts.distance(board_point(board, board["holes"][label]), (x, y))
+			if hole > GI_HOLE_LIMIT:
+				raise RuntimeError(f"the board scan's hole for G.I. socket {label} is {hole:.4f} from its light")
 			entry.update(x=x, y=y, status="validated", coordinate_source=f"Light.{name}",
-			             control_offset=round(offsets[0], 4), callout_offset=round(offsets[1], 4))
+			             control_offset=round(offsets[0], 4), callout_offset=round(offsets[1], 4), board_hole_offset=round(hole, 4))
 		else:
-			x, y = entry["drawing_point"]
-			entry.update(x=x, y=y, status="observed", coordinate_source=f"lamp drawing {GI_PAGE}, control fit")
-		if not (0.0 <= x <= 1.0 and 0.0 <= y <= 1.0):
-			raise RuntimeError(f"G.I. socket {label} falls outside the playfield: ({x}, {y})")
+			entry["status"] = "cabinet_or_service" if label in GI_CABINET else "not_fitted"
 		if label in GI_NOTES:
 			entry["note"] = GI_NOTES[label]
 		sockets.append(entry)
 	claimed = {entry["coordinate_source"].removeprefix("Light.") for entry in sockets if entry["status"] == "validated"}
 	if claimed != set(GI_LIGHTS):
 		raise RuntimeError(f"table G.I. lights no drawn socket checks: {sorted(set(GI_LIGHTS) - claimed)}")
-	drawing_only = tuple(entry["socket"] for entry in sockets if entry["status"] == "observed")
-	if drawing_only != GI_DRAWING_ONLY:
-		raise RuntimeError(f"the G.I. sockets without a table light changed: {drawing_only}")
+	unplaced = {status: tuple(entry["socket"] for entry in sockets if entry["status"] == status) for status in ("cabinet_or_service", "not_fitted")}
+	if unplaced != {"cabinet_or_service": GI_CABINET, "not_fitted": GI_NOT_FITTED} or set(board["drawn_sockets_without_a_hole"]) != set(GI_NOT_FITTED):
+		raise RuntimeError(f"the G.I. sockets without a table light changed: {unplaced}")
 	return sockets, page
+
+
+GI_FEEDS = {
+	"65": ("ORG", "P6-6", "P6-7"),
+	"66": ("BLU", "P6-1", "P6-2"),
+	"67": ("GRN", "P6-3", "P6-4"),
+	"68": ("BLK", "P6-8", "P6-9"),
+}
+GI_ALWAYS_ON = "Lit whenever the machine is on; nothing switches it, PinMAME has no output for it, and the binding is this record's own."
+
+
+def gi_outputs(sockets: list[dict[str, Any]]) -> list[dict[str, Any]]:
+	"""The transformer-fed lighting as devices of the profile's transport-less physical.output.gi group."""
+	def device(number: int, identifier: str, label: str, physical: dict[str, Any], wiring: dict[str, Any], spatial: dict[str, Any], refs: tuple[str, ...], *roles: str) -> dict[str, Any]:
+		return {
+			"id": identifier, "label": label, "kind": "gi", "availability": "used", "aliases": [],
+			"binding": {"group": "physical.output.gi", "device": number},
+			"physical": physical, "wiring": wiring, "spatial": spatial, "provenance": provenance(*refs), **({"roles": list(roles)} if roles else {}),
+		}
+
+	boards = (BOARD_SCAN_SOURCE, NOS_BOARD_SOURCE, UNDERSIDE_SOURCE)
+	devices = []
+	for number, (string, (stripe, count)) in enumerate(GI_STRINGS.items(), start=1):
+		feed, feed_pin, return_pin = GI_FEEDS[string]
+		identifier = f"gi.string-{string}"
+		mine = [entry for entry in sockets if entry["socket"][:2] == string]
+		placements = [
+			{"id": f"{identifier}.{entry['socket'].lower()}", "role": "emitter", "space": "playfield", "x": entry["x"], "y": entry["y"],
+			 "provenance": provenance(VPX_TABLE_SOURCE, MANUAL_SOURCE, CALLOUT_SOURCE, BOARD_SCAN_SOURCE)}
+			for entry in mine if entry["status"] == "validated"
+		]
+		refs: tuple[str, ...] = (MANUAL_SOURCE, VPX_TABLE_SOURCE, *boards)
+		notes = f"Manual lamp table: {count} #44 bulbs, {string}A-{string}{GI_LETTERS[count - 1]}, on {stripe}. {GI_ALWAYS_ON} The amendment PM00161 gives its winding 6.9 VAC without load (N/L) and its fuse, in the {feed} wire, 5 A slow blow."
+		if string == "65":
+			notes += " 65A and 65B are the coin door's lamps and have their own record."
+		absent = [entry["socket"] for entry in mine if entry["status"] == "not_fitted"]
+		if absent:
+			notes += f" The production board has no socket for {' or '.join([', '.join(absent[:-1]), absent[-1]] if len(absent) > 1 else absent)}, which the manual lists: the bare board has no hole for one, and photographed machines show none."
+			refs += (LIT_REAR_SOURCE, *((SAUCER_SOURCE,) if "68K" in absent else ()))
+		if string == "66":
+			notes += " The photographed machine 949 leaves the holes of 66G and 66H empty; they are kept as the manual lists them."
+		if string == "68":
+			extra = unlettered_socket()
+			placements.append({"id": f"{identifier}.{GI_UNLETTERED}", "role": "emitter", "space": "playfield", "x": extra["x"], "y": extra["y"], "provenance": provenance(*boards)})
+			notes += " One more socket, which the drawing does not letter, stands in a hole at the right rear and is lit on machine 949; its black and white leads and its neighbours put it on this string. The manual's part number LP00104 covers the 13 lettered bulbs; no source names this one's bulb."
+		notes += " Each placement is the centre of the table's always-on light, which the socket's own disc and its hole on the bare board check"
+		notes += ", except the unlettered socket's, measured at its hole." if string == "68" else "."
+		devices.append(device(
+			number, identifier, f"General Illumination String {string}",
+			{"location": "Playfield", **({} if string == "68" else {"part_number": "LP00104"}), "quantity": len(placements), "notes": notes},
+			{"board": "Transformer, uncontrolled", "nominal_voltage_v": 6.9, "voltage_type": "ac",
+			 "power_wire": feed, "power_connection": feed_pin, "return_wire": stripe, "return_connection": return_pin},
+			{"status": "validated", "placements": placements}, refs,
+		))
+	devices.append(device(
+		5, "gi.coin-door", "Coin Door Lamps",
+		{"location": "cabinet (coin door)", "part_number": "LP00104", "quantity": 2,
+		 "notes": (
+			f"65A and 65B of string 65, the two lamps sheet 4 of the PB-6 wiring marks '2 IN CABINET'. {GI_ALWAYS_ON} Sheet 5 takes the string's "
+			"ORG and ORG/WHT wires to pins 8 and 9 of the coin door connector and ties pin 10 to pin 9 on the cabinet's side. Sheet 9 draws "
+			"two lamps, 11A and 11B, on the two-entry doors, both between pin 8 (YEL/BRN on the door) and pin 9 (RED/BRN), and leaves pin 10 "
+			"unconnected there. A one-entry door has one lamp; the three-entry door has a third, which alone returns through pin 10. The winding's 6.9 VAC is the amendment's no-load (N/L) reading."
+		 )},
+		{"board": "Transformer, uncontrolled", "nominal_voltage_v": 6.9, "voltage_type": "ac",
+		 "power_wire": "ORG", "power_connection": "coin door connector pin 8", "return_wire": "ORG/WHT", "return_connection": "coin door connector pin 9"},
+		not_applicable("cabinet_or_service", MANUAL_SOURCE), (MANUAL_SOURCE,), "cabinet.coin-door",
+	))
+	devices.append(device(
+		6, "gi.backbox-fluorescent", "Backbox Fluorescent",
+		{"location": "Backbox", "part_number": "LP00102", "quantity": 1,
+		 "notes": f"Lamp 69, 'FLUORESCENT IN BACKBOX', a T815W tube fed from the transformer's primary side. {GI_ALWAYS_ON}"},
+		{"board": "Transformer, uncontrolled", "voltage_type": "ac", "power_wire": "WHT", "power_connection": "P3-2", "return_wire": "WHT/BLK", "return_connection": "P3-1"},
+		not_applicable("cabinet_or_service", MANUAL_SOURCE), (MANUAL_SOURCE,), "cabinet.backglass",
+	))
+	return devices
 
 
 def gi_inventory(definition: dict[str, Any]) -> dict[str, Any]:
 	sockets, page = gi_sockets(definition)
 	return {
-		"binding": "none: the ROM does not switch the G.I. and PinMAME publishes no output for it, so the definition has no device to carry these sockets",
+		"binding": "physical.output.gi 1-6, a group without a transport: the ROM does not switch this lighting and PinMAME publishes no output for it",
 		"inventory": "The lamp table (PDF 75): 54 #44 G.I. bulbs (LP00104) on strings 65 (ORG/WHT, 14), 66 (BLU/WHT, 13), 67 (GRN/WHT, 12) and 68 (BLK/WHT, 15), lettered without I and O, and the backbox fluorescent 69. The lamp drawing (PDF 74) marks each socket with its string and letter, so string membership is the machine's own, not the table's grouping.",
 		"rule": (
 			f"Each socket's disc on {GI_PAGE} pairs one-to-one, nearest first under the control fit, with a light of the retained table's GI "
 			f"collection. The socket takes the light's centre (status validated) when the disc lands within {drawing_callouts.LIMIT} normalized "
-			"of it under both the control fit and the callout fit; otherwise it keeps the disc's position through the control fit at three "
-			"decimals (status observed). A disc is printed on or beside its socket and is about 0.05 of the playfield width across."
+			f"of it under both the control fit and the callout fit and the bare board scan has a lamp hole within {GI_HOLE_LIMIT} of it. A disc "
+			"is printed on or beside its socket and is about 0.05 of the playfield width across. The remaining sockets are the coin door's "
+			"lamps (cabinet_or_service) or are missing from the production board (not_fitted); drawing_point keeps where the drawing "
+			"prints them."
 		),
-		"source_refs": [MANUAL_SOURCE, VPX_EXTRACTION_SOURCE, CALLOUT_SOURCE],
+		"source_refs": [MANUAL_SOURCE, VPX_EXTRACTION_SOURCE, CALLOUT_SOURCE, BOARD_SCAN_SOURCE, NOS_BOARD_SOURCE, UNDERSIDE_SOURCE, LIT_REAR_SOURCE, SAUCER_SOURCE],
+		"board_scan": {"seed": BOARD_SCAN_PATH.relative_to(ROOT).as_posix(), "seed_sha256": _file_sha256(BOARD_SCAN_PATH), "limit": GI_HOLE_LIMIT},
 		"drawing_page": GI_PAGE,
 		"control_fit_controls": page["controls"],
 		"callout_fit_pairs": page["callout_fit_pairs"],
@@ -2280,9 +2427,9 @@ def gi_inventory(definition: dict[str, Any]) -> dict[str, Any]:
 		"sockets": sockets,
 		"counts": {
 			"sockets": len(sockets),
-			"validated": sum(entry["status"] == "validated" for entry in sockets),
-			"observed": sum(entry["status"] == "observed" for entry in sockets),
+			**{status: sum(entry["status"] == status for entry in sockets) for status in ("validated", "cabinet_or_service", "not_fitted")},
 		},
+		"unlettered_socket": unlettered_socket(),
 		"backbox": GI_BACKBOX,
 	}
 
@@ -2290,11 +2437,15 @@ def gi_inventory(definition: dict[str, Any]) -> dict[str, Any]:
 def gi_socket_table(definition: dict[str, Any]) -> str:
 	sockets, _ = gi_sockets(definition)
 	lines = ["| Socket | String wire | x | y | Position from |", "| --- | --- | ---: | ---: | --- |"]
-	for entry in sockets:
-		if entry["status"] == "validated":
+	for entry in sockets + [unlettered_socket()]:
+		if entry["status"] != "validated":
+			basis = "coin door" if entry["status"] == "cabinet_or_service" else "not on the production board"
+			lines.append(f"| {entry['socket']} | {entry['wire']} | - | - | {basis} |")
+			continue
+		if "control_offset" in entry:
 			basis = f"table light {entry['coordinate_source'].removeprefix('Light.')}, disc within {max(entry['control_offset'], entry['callout_offset']):.3f}"
 		else:
-			basis = "drawing only (observed)"
+			basis = "its hole on the bare board scan; no letter on the drawing"
 		lines.append(f"| {entry['socket']} | {entry['wire']} | {entry['x']:.3f} | {entry['y']:.3f} | {basis} |")
 	return "\n".join(lines)
 
@@ -2365,8 +2516,8 @@ def artifacts() -> dict[Path, bytes]:
 
 
 def generate() -> Path:
-	if AUTHOR_READY_PATH.exists():
-		raise RuntimeError(f"refusing to write a partial record beside the author-ready one: {AUTHOR_READY_PATH.relative_to(ROOT).as_posix()}")
+	if PARTIAL_PATH.exists():
+		raise RuntimeError(f"refusing to write the author-ready record beside a partial one: {PARTIAL_PATH.relative_to(ROOT).as_posix()}")
 	for path, data in artifacts().items():
 		write_text(path, data.decode("utf-8"))
 	return DEFINITION_PATH
@@ -2376,8 +2527,8 @@ def check() -> None:
 	for path, data in artifacts().items():
 		if not path.is_file() or path.read_bytes() != data:
 			raise RuntimeError(f"Breakshot artifact drifted from its deterministic curator: {path.relative_to(ROOT).as_posix()}")
-	if AUTHOR_READY_PATH.exists():
-		raise RuntimeError(f"an author-ready copy of the partial record exists: {AUTHOR_READY_PATH.relative_to(ROOT).as_posix()}")
+	if PARTIAL_PATH.exists():
+		raise RuntimeError(f"a partial copy of the author-ready record exists: {PARTIAL_PATH.relative_to(ROOT).as_posix()}")
 	print("Breakshot definition, seed, knowledge note and spatial review, and the Pool Player record, match the deterministic curator.")
 
 

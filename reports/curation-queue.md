@@ -111,7 +111,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 105 | 1996 | Scared Stiff (D.01R Prototype) | Bally | partial | 19% |
 | 106 | 1996 | Airborne | Capcom | partial | 19% |
 | 107 | 1996 | Big Bang Bar | Capcom | author_ready | 100% |
-| 108 | 1996 | Breakshot | Capcom | partial | 94% |
+| 108 | 1996 | Breakshot | Capcom | author_ready | 100% |
 | 109 | 1996 | Flipper Football | Capcom | partial | 19% |
 | 110 | 1996 | Kingpin | Capcom | partial | 75% |
 | 111 | 1996 | Barb Wire | Gottlieb | partial | 13% |

@@ -1,7 +1,5 @@
 {
-  "blockers": [
-    "Seven of the 54 fixed G.I. sockets the lamp location drawing P62400 (PDF 74) marks have no checked position: 67A, 67B and 67F across the top arch, 68B at the top right and 68K on the right side, for which the retained table models no light, and 65A and 65B, printed just inside the playfield outline's front edge beside the start button on no drawn part, so what they light, the apron perhaps, is not established. Each keeps its disc's position through the drawing's control fit, observed only, so the uncontrolled lighting of the playfield is not fully placed. Resolution path: a recreation that models these sockets, or a drawing that locates them, checked against a photograph of a Breakshot playfield showing them, with the apron removed for 65A and 65B, which any owner can take."
-  ],
+  "blockers": [],
   "coordinate_convention": {
     "source_bounds": {
       "bottom": 2162.0,
@@ -103,7 +101,7 @@
     "total_bytes": 436686215,
     "vpxtool_version": "vpxtool"
   },
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
   "machine_id": "capcom.breakshot.1996",
   "not_applicable_inputs": {
     "cabinet_or_service": [
@@ -170,6 +168,14 @@
   },
   "not_applicable_outputs": {
     "cabinet_or_service": [
+      {
+        "address": 5,
+        "group": "physical.output.gi"
+      },
+      {
+        "address": 6,
+        "group": "physical.output.gi"
+      },
       {
         "address": 1,
         "group": "pinmame.output.lamp"
@@ -332,7 +338,7 @@
       }
     ]
   },
-  "placement_count": 127,
+  "placement_count": 175,
   "projections": [
     {
       "address": 35,
@@ -370,7 +376,7 @@
       "reason": "The second of the Jackpot's two bulbs (the lamp matrix sheet's '(23) Jackpot (two)'), placement lamp.matrix-11.emitter.2. Both bulbs sit under the one Jackpot insert, which the lamp drawing marks with a single disc 11 that checks the first placement, the centre of light l11; no source shows where the bulbs sit under the insert, so the second is projected onto the first and excluded from the callout check."
     }
   ],
-  "promotion_decision": "partial: seven fixed G.I. sockets have only the lamp drawing's position. Otherwise every switch, coil, lamp and display address carries a validated placement or a controlled not-applicable record, every placement the factory drawings mark agrees with its callout, the other 47 G.I. sockets sit on the table light their own disc checks, and the definition carries no conflict.",
+  "promotion_decision": "Author ready: every switch, coil, lamp and display address carries a validated placement or a controlled not-applicable record, and every placement the factory drawings mark agrees with its callout. Of the 54 G.I. sockets the lamp drawing marks, 47 stand on a table light that their own disc and a hole of the bare board both check, two are the coin door's lamps, and five are not on the production board, which two boards and photographs of complete machines show. The one socket the drawing does not letter is measured at its hole. The definition carries no conflict.",
   "resolved_input_addresses": [
     33,
     34,
@@ -415,6 +421,22 @@
     79
   ],
   "resolved_output_bindings": [
+    {
+      "address": 1,
+      "group": "physical.output.gi"
+    },
+    {
+      "address": 2,
+      "group": "physical.output.gi"
+    },
+    {
+      "address": 3,
+      "group": "physical.output.gi"
+    },
+    {
+      "address": 4,
+      "group": "physical.output.gi"
+    },
     {
       "address": 3,
       "group": "pinmame.output.lamp"
@@ -753,6 +775,7 @@
     }
   ],
   "source_hashes": {
+    "board_scan_sha256": "9ae84da357c35097b55d7aec186c7ed4716dfaa478a18cc7e7d89fba706d1247",
     "embedded_script_sha256": "4d231b5737073c4df944b495a7c9bfe3b175ff42420872edf437099f538a7178",
     "manual_sha256": "270a8c5ed8b8093696c242082aad47060ddffed7d6636cab95fb9e4cd6398e6d",
     "table_archive_sha256": "ea49fea1ad86eaba1d712f1231f9d2c76c4af80624efc2cad53f99c9da95ec09",
@@ -760,7 +783,7 @@
     "vpm_capcom_library_sha256": "03323ded224c5e67b0f7703978529889339e1fd7f73ebdd15002a4a6b794a95e",
     "vpm_core_library_sha256": "d380c476c555cdcc4c13e160841211a6aefb5bcb271d807fc04ec42a6945bd72"
   },
-  "status": "partial",
+  "status": "validated",
   "uncontrolled_lighting": {
     "backbox": {
       "bulb": "T815W",
@@ -771,11 +794,17 @@
       "socket": "69",
       "wire": "WHT/BLK"
     },
-    "binding": "none: the ROM does not switch the G.I. and PinMAME publishes no output for it, so the definition has no device to carry these sockets",
+    "binding": "physical.output.gi 1-6, a group without a transport: the ROM does not switch this lighting and PinMAME publishes no output for it",
+    "board_scan": {
+      "limit": 0.01,
+      "seed": "tools/seeds/capcom/breakshot-1996-board-scan.json",
+      "seed_sha256": "b34526186305aefe2fa06f498db0d9b2f3169ebac322727db4b417ac3a735eb3"
+    },
     "callout_fit_pairs": 62,
     "control_fit_controls": 9,
     "counts": {
-      "observed": 7,
+      "cabinet_or_service": 2,
+      "not_fitted": 5,
       "sockets": 54,
       "validated": 47
     },
@@ -785,11 +814,10 @@
     "render_doubles": {
       "gi014": "gi011"
     },
-    "rule": "Each socket's disc on pdf-74 pairs one-to-one, nearest first under the control fit, with a light of the retained table's GI collection. The socket takes the light's centre (status validated) when the disc lands within 0.07 normalized of it under both the control fit and the callout fit; otherwise it keeps the disc's position through the control fit at three decimals (status observed). A disc is printed on or beside its socket and is about 0.05 of the playfield width across.",
+    "rule": "Each socket's disc on pdf-74 pairs one-to-one, nearest first under the control fit, with a light of the retained table's GI collection. The socket takes the light's centre (status validated) when the disc lands within 0.07 normalized of it under both the control fit and the callout fit and the bare board scan has a lamp hole within 0.01 of it. A disc is printed on or beside its socket and is about 0.05 of the playfield width across. The remaining sockets are the coin door's lamps (cabinet_or_service) or are missing from the production board (not_fitted); drawing_point keeps where the drawing prints them.",
     "sockets": [
       {
         "bulb": "#44",
-        "coordinate_source": "lamp drawing pdf-74, control fit",
         "drawing_point": [
           0.218,
           0.987
@@ -798,17 +826,14 @@
           107.5,
           1277.0
         ],
-        "note": "Printed just inside the outline's front edge beside disc 1 (the start button), where the drawing shows no part and the table models no light, so what the bulb lights there, such as the apron, is not established.",
+        "note": "One of the coin door's two lamps: sheet 4 of the PB-6 wiring marks this string '2 IN CABINET' and sheet 5 takes its wires to the coin door connector. The drawing prints it at the front edge beside disc 1, the start button.",
         "part_number": "LP00104",
         "socket": "65A",
-        "status": "observed",
-        "wire": "ORG/WHT",
-        "x": 0.218,
-        "y": 0.987
+        "status": "cabinet_or_service",
+        "wire": "ORG/WHT"
       },
       {
         "bulb": "#44",
-        "coordinate_source": "lamp drawing pdf-74, control fit",
         "drawing_point": [
           0.278,
           0.987
@@ -817,15 +842,14 @@
           130.3,
           1276.3
         ],
-        "note": "Printed just inside the outline's front edge beside disc 1 (the start button), where the drawing shows no part and the table models no light, so what the bulb lights there, such as the apron, is not established.",
+        "note": "The coin door's other lamp; see 65A.",
         "part_number": "LP00104",
         "socket": "65B",
-        "status": "observed",
-        "wire": "ORG/WHT",
-        "x": 0.278,
-        "y": 0.987
+        "status": "cabinet_or_service",
+        "wire": "ORG/WHT"
       },
       {
+        "board_hole_offset": 0.005,
         "bulb": "#44",
         "callout_offset": 0.006,
         "control_offset": 0.0075,
@@ -846,6 +870,7 @@
         "y": 0.731173
       },
       {
+        "board_hole_offset": 0.0039,
         "bulb": "#44",
         "callout_offset": 0.0032,
         "control_offset": 0.0054,
@@ -866,6 +891,7 @@
         "y": 0.775839
       },
       {
+        "board_hole_offset": 0.0028,
         "bulb": "#44",
         "callout_offset": 0.003,
         "control_offset": 0.0026,
@@ -886,6 +912,7 @@
         "y": 0.811944
       },
       {
+        "board_hole_offset": 0.0022,
         "bulb": "#44",
         "callout_offset": 0.0049,
         "control_offset": 0.0016,
@@ -906,6 +933,7 @@
         "y": 0.83202
       },
       {
+        "board_hole_offset": 0.0019,
         "bulb": "#44",
         "callout_offset": 0.0037,
         "control_offset": 0.0023,
@@ -926,6 +954,7 @@
         "y": 0.832005
       },
       {
+        "board_hole_offset": 0.0017,
         "bulb": "#44",
         "callout_offset": 0.0037,
         "control_offset": 0.0018,
@@ -946,6 +975,7 @@
         "y": 0.811838
       },
       {
+        "board_hole_offset": 0.0017,
         "bulb": "#44",
         "callout_offset": 0.0033,
         "control_offset": 0.0037,
@@ -966,6 +996,7 @@
         "y": 0.776547
       },
       {
+        "board_hole_offset": 0.0018,
         "bulb": "#44",
         "callout_offset": 0.0045,
         "control_offset": 0.0038,
@@ -986,6 +1017,7 @@
         "y": 0.731663
       },
       {
+        "board_hole_offset": 0.0023,
         "bulb": "#44",
         "callout_offset": 0.0028,
         "control_offset": 0.0015,
@@ -1006,6 +1038,7 @@
         "y": 0.640573
       },
       {
+        "board_hole_offset": 0.0027,
         "bulb": "#44",
         "callout_offset": 0.0039,
         "control_offset": 0.0013,
@@ -1026,6 +1059,7 @@
         "y": 0.606177
       },
       {
+        "board_hole_offset": 0.0028,
         "bulb": "#44",
         "callout_offset": 0.0013,
         "control_offset": 0.0014,
@@ -1046,6 +1080,7 @@
         "y": 0.578318
       },
       {
+        "board_hole_offset": 0.0025,
         "bulb": "#44",
         "callout_offset": 0.0046,
         "control_offset": 0.0026,
@@ -1066,6 +1101,7 @@
         "y": 0.549037
       },
       {
+        "board_hole_offset": 0.0021,
         "bulb": "#44",
         "callout_offset": 0.0031,
         "control_offset": 0.0014,
@@ -1086,6 +1122,7 @@
         "y": 0.457784
       },
       {
+        "board_hole_offset": 0.0019,
         "bulb": "#44",
         "callout_offset": 0.0026,
         "control_offset": 0.0007,
@@ -1106,6 +1143,7 @@
         "y": 0.426514
       },
       {
+        "board_hole_offset": 0.0009,
         "bulb": "#44",
         "callout_offset": 0.0006,
         "control_offset": 0.0023,
@@ -1126,6 +1164,7 @@
         "y": 0.389273
       },
       {
+        "board_hole_offset": 0.0024,
         "bulb": "#44",
         "callout_offset": 0.0027,
         "control_offset": 0.0007,
@@ -1146,6 +1185,7 @@
         "y": 0.353739
       },
       {
+        "board_hole_offset": 0.0012,
         "bulb": "#44",
         "callout_offset": 0.0048,
         "control_offset": 0.0021,
@@ -1166,6 +1206,7 @@
         "y": 0.272008
       },
       {
+        "board_hole_offset": 0.0021,
         "bulb": "#44",
         "callout_offset": 0.0028,
         "control_offset": 0.002,
@@ -1186,6 +1227,7 @@
         "y": 0.134987
       },
       {
+        "board_hole_offset": 0.0014,
         "bulb": "#44",
         "callout_offset": 0.0037,
         "control_offset": 0.003,
@@ -1198,6 +1240,7 @@
           44.5,
           518.5
         ],
+        "note": "Fitted as the manual lists it; its hole is drilled on the scan and on a second board, but stands open on the photographed machine 949.",
         "part_number": "LP00104",
         "socket": "66G",
         "status": "validated",
@@ -1206,6 +1249,7 @@
         "y": 0.102863
       },
       {
+        "board_hole_offset": 0.0011,
         "bulb": "#44",
         "callout_offset": 0.0069,
         "control_offset": 0.0058,
@@ -1218,6 +1262,7 @@
           58.5,
           497.0
         ],
+        "note": "Fitted as the manual lists it; its hole is drilled on the scan and on a second board, but stands open on the photographed machine 949.",
         "part_number": "LP00104",
         "socket": "66H",
         "status": "validated",
@@ -1226,6 +1271,7 @@
         "y": 0.079979
       },
       {
+        "board_hole_offset": 0.0011,
         "bulb": "#44",
         "callout_offset": 0.0068,
         "control_offset": 0.0034,
@@ -1246,6 +1292,7 @@
         "y": 0.03267
       },
       {
+        "board_hole_offset": 0.001,
         "bulb": "#44",
         "callout_offset": 0.0037,
         "control_offset": 0.0035,
@@ -1266,6 +1313,7 @@
         "y": 0.373536
       },
       {
+        "board_hole_offset": 0.0015,
         "bulb": "#44",
         "callout_offset": 0.0562,
         "control_offset": 0.0566,
@@ -1286,6 +1334,7 @@
         "y": 0.345846
       },
       {
+        "board_hole_offset": 0.0029,
         "bulb": "#44",
         "callout_offset": 0.0038,
         "control_offset": 0.0029,
@@ -1306,6 +1355,7 @@
         "y": 0.373206
       },
       {
+        "board_hole_offset": 0.0014,
         "bulb": "#44",
         "callout_offset": 0.0551,
         "control_offset": 0.0565,
@@ -1327,7 +1377,6 @@
       },
       {
         "bulb": "#44",
-        "coordinate_source": "lamp drawing pdf-74, control fit",
         "drawing_point": [
           0.211,
           0.032
@@ -1336,16 +1385,14 @@
           104.5,
           458.0
         ],
+        "note": "Not on the production board: the scan and a second board are unbroken there, the left gate's assembly has no lamp, and a lit machine shows no bulb beside the gate.",
         "part_number": "LP00104",
         "socket": "67A",
-        "status": "observed",
-        "wire": "GRN/WHT",
-        "x": 0.211,
-        "y": 0.032
+        "status": "not_fitted",
+        "wire": "GRN/WHT"
       },
       {
         "bulb": "#44",
-        "coordinate_source": "lamp drawing pdf-74, control fit",
         "drawing_point": [
           0.285,
           0.023
@@ -1354,14 +1401,14 @@
           132.5,
           450.0
         ],
+        "note": "Not on the production board: the scan is unbroken there, the left gate's assembly has no lamp, and a lit machine shows no bulb beside the gate.",
         "part_number": "LP00104",
         "socket": "67B",
-        "status": "observed",
-        "wire": "GRN/WHT",
-        "x": 0.285,
-        "y": 0.023
+        "status": "not_fitted",
+        "wire": "GRN/WHT"
       },
       {
+        "board_hole_offset": 0.0018,
         "bulb": "#44",
         "callout_offset": 0.0076,
         "control_offset": 0.0069,
@@ -1382,6 +1429,7 @@
         "y": 0.016396
       },
       {
+        "board_hole_offset": 0.0015,
         "bulb": "#44",
         "callout_offset": 0.0062,
         "control_offset": 0.0042,
@@ -1402,6 +1450,7 @@
         "y": 0.017461
       },
       {
+        "board_hole_offset": 0.0023,
         "bulb": "#44",
         "callout_offset": 0.0032,
         "control_offset": 0.005,
@@ -1423,7 +1472,6 @@
       },
       {
         "bulb": "#44",
-        "coordinate_source": "lamp drawing pdf-74, control fit",
         "drawing_point": [
           0.63,
           0.022
@@ -1432,14 +1480,14 @@
           264.0,
           448.5
         ],
+        "note": "Not on the production board: the scan is unbroken there, the right gate's assembly has no lamp, and neither a lit machine nor a wired underside shows a socket beside the gate.",
         "part_number": "LP00104",
         "socket": "67F",
-        "status": "observed",
-        "wire": "GRN/WHT",
-        "x": 0.63,
-        "y": 0.022
+        "status": "not_fitted",
+        "wire": "GRN/WHT"
       },
       {
+        "board_hole_offset": 0.0006,
         "bulb": "#44",
         "callout_offset": 0.0049,
         "control_offset": 0.0042,
@@ -1460,6 +1508,7 @@
         "y": 0.136301
       },
       {
+        "board_hole_offset": 0.0005,
         "bulb": "#44",
         "callout_offset": 0.0094,
         "control_offset": 0.0096,
@@ -1480,6 +1529,7 @@
         "y": 0.131809
       },
       {
+        "board_hole_offset": 0.0011,
         "bulb": "#44",
         "callout_offset": 0.0028,
         "control_offset": 0.0023,
@@ -1500,6 +1550,7 @@
         "y": 0.205888
       },
       {
+        "board_hole_offset": 0.0009,
         "bulb": "#44",
         "callout_offset": 0.0025,
         "control_offset": 0.002,
@@ -1520,6 +1571,7 @@
         "y": 0.100363
       },
       {
+        "board_hole_offset": 0.0003,
         "bulb": "#44",
         "callout_offset": 0.0045,
         "control_offset": 0.0033,
@@ -1540,6 +1592,7 @@
         "y": 0.100163
       },
       {
+        "board_hole_offset": 0.0003,
         "bulb": "#44",
         "callout_offset": 0.0047,
         "control_offset": 0.0035,
@@ -1560,6 +1613,7 @@
         "y": 0.100163
       },
       {
+        "board_hole_offset": 0.0017,
         "bulb": "#44",
         "callout_offset": 0.0097,
         "control_offset": 0.0046,
@@ -1581,7 +1635,6 @@
       },
       {
         "bulb": "#44",
-        "coordinate_source": "lamp drawing pdf-74, control fit",
         "drawing_point": [
           0.755,
           0.039
@@ -1590,14 +1643,14 @@
           311.5,
           463.0
         ],
+        "note": "Not on the production board: the drawn point is the corner of the right gate's cut-out, which the scan and a second board show without a hole of its own, the gate's assembly has no lamp, and a lit machine shows no bulb there.",
         "part_number": "LP00104",
         "socket": "68B",
-        "status": "observed",
-        "wire": "BLK/WHT",
-        "x": 0.755,
-        "y": 0.039
+        "status": "not_fitted",
+        "wire": "BLK/WHT"
       },
       {
+        "board_hole_offset": 0.0008,
         "bulb": "#44",
         "callout_offset": 0.0038,
         "control_offset": 0.0031,
@@ -1618,6 +1671,7 @@
         "y": 0.05177
       },
       {
+        "board_hole_offset": 0.0007,
         "bulb": "#44",
         "callout_offset": 0.0024,
         "control_offset": 0.0026,
@@ -1638,6 +1692,7 @@
         "y": 0.080996
       },
       {
+        "board_hole_offset": 0.0005,
         "bulb": "#44",
         "callout_offset": 0.0038,
         "control_offset": 0.006,
@@ -1658,6 +1713,7 @@
         "y": 0.099964
       },
       {
+        "board_hole_offset": 0.0009,
         "bulb": "#44",
         "callout_offset": 0.002,
         "control_offset": 0.0023,
@@ -1678,6 +1734,7 @@
         "y": 0.141093
       },
       {
+        "board_hole_offset": 0.0004,
         "bulb": "#44",
         "callout_offset": 0.003,
         "control_offset": 0.0079,
@@ -1698,6 +1755,7 @@
         "y": 0.147564
       },
       {
+        "board_hole_offset": 0.0012,
         "bulb": "#44",
         "callout_offset": 0.0087,
         "control_offset": 0.0136,
@@ -1718,6 +1776,7 @@
         "y": 0.367124
       },
       {
+        "board_hole_offset": 0.002,
         "bulb": "#44",
         "callout_offset": 0.0248,
         "control_offset": 0.0297,
@@ -1739,7 +1798,6 @@
       },
       {
         "bulb": "#44",
-        "coordinate_source": "lamp drawing pdf-74, control fit",
         "drawing_point": [
           0.889,
           0.443
@@ -1748,14 +1806,14 @@
           362.5,
           809.5
         ],
+        "note": "Not on the production board: the scan and a second board are unbroken there, a wired underside shows bare board, and the saucer photographed without its plastics has only 68L and 68M.",
         "part_number": "LP00104",
         "socket": "68K",
-        "status": "observed",
-        "wire": "BLK/WHT",
-        "x": 0.889,
-        "y": 0.443
+        "status": "not_fitted",
+        "wire": "BLK/WHT"
       },
       {
+        "board_hole_offset": 0.0036,
         "bulb": "#44",
         "callout_offset": 0.0087,
         "control_offset": 0.0051,
@@ -1776,6 +1834,7 @@
         "y": 0.460388
       },
       {
+        "board_hole_offset": 0.004,
         "bulb": "#44",
         "callout_offset": 0.0129,
         "control_offset": 0.0105,
@@ -1796,6 +1855,7 @@
         "y": 0.456449
       },
       {
+        "board_hole_offset": 0.0038,
         "bulb": "#44",
         "callout_offset": 0.0086,
         "control_offset": 0.0042,
@@ -1816,6 +1876,7 @@
         "y": 0.576601
       },
       {
+        "board_hole_offset": 0.0038,
         "bulb": "#44",
         "callout_offset": 0.0062,
         "control_offset": 0.003,
@@ -1836,6 +1897,7 @@
         "y": 0.602208
       },
       {
+        "board_hole_offset": 0.0034,
         "bulb": "#44",
         "callout_offset": 0.008,
         "control_offset": 0.0033,
@@ -1859,13 +1921,27 @@
     "source_refs": [
       "manual.capcom.breakshot.1996",
       "vpx-extraction.breakshot-vpw-1-1",
-      "drawing-callouts.breakshot-1996"
+      "drawing-callouts.breakshot-1996",
+      "playfield-scan.breakshot.bare-board",
+      "photo.breakshot.nos-board-pinside-6120902",
+      "photo.breakshot.wired-underside-ipdb-26",
+      "photo.breakshot.lit-rear-pinside-3858744",
+      "photo.breakshot.saucer-pinside-4086698"
     ],
-    "table_lights": 47
+    "table_lights": 47,
+    "unlettered_socket": {
+      "coordinate_source": "hole on the bare board scan",
+      "note": "No disc on the lamp drawing. A lit socket stands in this hole on the photographed underside, on a black and a white lead beside 68C, and a second board has the hole too. Its string is read from the lead colours and its neighbours, all string 68; its bulb type is not printed anywhere.",
+      "socket": "right-rear",
+      "status": "validated",
+      "wire": "BLK/WHT",
+      "x": 0.955,
+      "y": 0.086
+    }
   },
   "unresolved": [],
   "unresolved_inputs": [],
   "unresolved_outputs": [],
-  "validated_placements": 127,
+  "validated_placements": 175,
   "version": 1
 }

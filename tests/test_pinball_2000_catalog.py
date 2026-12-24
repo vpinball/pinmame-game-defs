@@ -66,15 +66,16 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Joker Poker's curation moves one more partial to author_ready.
 		# Evel Knievel's too.
 		# Sinbad's likewise.
+		# Breakshot's lighting moves one more partial to author_ready.
 		# Star Wars Episode I's curation splits the 0.40 prototype code into a partial record of its own.
 		self.assertEqual(
 			{
-				"author_ready_count": 53,
+				"author_ready_count": 54,
 				"driver_count": 2981,
 				"game_count": 818,
 				"machine_count": 841,
 				"non_game_count": 23,
-				"partial_count": 762,
+				"partial_count": 761,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

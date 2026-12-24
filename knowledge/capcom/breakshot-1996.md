@@ -3,8 +3,7 @@
 Breakshot is Capcom Coin-Op's billiards-themed pinball of May 1996 (IPDB 3784, model BRK3002, 1,000 built),
 designed by Greg Kmiec. It is a single-level playfield with no ramps, three flippers, three star bumpers, two drop-target
 banks, a captive ball with a Newton ball, and a centre feature: a post that rises in front of three pockets. This note
-collects what a table author needs beyond the structured definition `machines/partial/capcom/breakshot-1996.json`,
-which is partial only because seven fixed G.I. sockets have no checked position (see General illumination).
+collects what a table author needs beyond the structured definition `machines/author-ready/capcom/breakshot-1996.json`.
 
 ## Identity and drivers
 
@@ -42,7 +41,7 @@ repository's Capcom controller profile still describes an older mirror table (9 
 flasher range (28-32) is also older than the pinned source, which types only 28 as a bulb; this record follows the pinned
 source.
 
-Lamps 1-64 are one 8x8 matrix; 65 and 66 are the CPU and sound board LEDs. General illumination has no PinMAME output.
+Lamps 1-64 are one 8x8 matrix; 65 and 66 are the CPU and sound board LEDs. The fixed general illumination has no PinMAME output.
 The ROM's Lamp Test and the manual's lamp matrix sheet agree on every lamp's column, row and wire colours but print
 different connectors (the ROM J5/6 and J7/8, the sheet J9/10 and J4/5); the record's wiring follows the ROM. The sheet
 calls lamp 11 "Jackpot (two)": two bulbs, both under the one Jackpot insert below LIT POCKET AWARDS. No source shows where
@@ -118,31 +117,40 @@ Breakshot has to model the dispenser outside the emulator.
 ## General illumination
 
 The lamp table lists 54 #44 G.I. bulbs (LP00104) on four strings, 65A-65P (ORG/WHT, 14 bulbs), 66A-66N (BLU/WHT, 13),
-67A-67M (GRN/WHT, 12) and 68A-68Q (BLK/WHT, 15), lettered without I and O, and the backbox fluorescent 69. The ROM does
-not switch them and PinMAME has no output for them, so the structured definition has no device to carry them.
+67A-67M (GRN/WHT, 12) and 68A-68Q (BLK/WHT, 15), lettered without I and O, and the backbox fluorescent 69. The transformer
+feeds each string from its own winding, 6.9 VAC without load, through a 5 A slow-blow fuse (amendment PM00161, which corrects sheet 4 of
+the PB-6 wiring). Nothing switches them: they are lit whenever the machine is on, and PinMAME has no output for them. The
+definition carries them in the profile's `physical.output.gi` group, 1-4 for the strings, 5 for the coin door and 6 for the
+backbox tube; those numbers are this project's, not PinMAME addresses.
 
-The lamp drawing marks every socket with its string and letter, so the strings' membership is the machine's own. The
-retained table models 47 of the sockets as always-on lights of its `GI` collection, the bake sources of its G.I.
-lightmaps (gi014 repeats gi011 exactly). Each socket's disc was paired one-to-one, nearest first, with a table light
-and checked like the lamp placements: under the page's control fit and its callout fit on 62 lamp discs,
-all 47 pairs land within the 0.07 callout limit, most within 0.01, and those sockets take the light's centre. 66L and
-66N are the loosest, about 0.057 from gi044 and gi045: the drawing prints their discs below 66K and 66M, while the
-table puts the two lights above. Seven sockets have no table light and keep their disc's position through the control
-fit, observed only: 67A, 67B and 67F across the top, 68B at the top right, 68K on the right, and 65A and 65B, printed
-just inside the outline's front edge beside disc 1 where the drawing shows no part. A disc is printed on or beside its
-socket and is about 0.05 of the playfield width across, so a drawing-only position is good to a few hundredths. The
-spatial report carries the same inventory with every offset (`uncontrolled_lighting` in
-`reports/spatial/capcom/breakshot-1996.json`).
+The machine does not carry every socket the manual lists. This is what stands where:
 
-Those seven sockets are why the record is `partial`, with `spatial_placement` its only missing requirement: a position
-read off a drawing alone is not a checked one, and the two at the front edge may not even light the playfield. A
-recreation that models them, or a drawing that locates them, checked against a photograph of a Breakshot playfield
-showing them (with the apron removed for 65A and 65B), would settle it.
+- **47 sockets** are on the playfield where the lamp drawing marks them. The retained table models each as an always-on light
+  of its `GI` collection (gi014 repeats gi011 exactly). Each socket's disc was paired one-to-one, nearest first, with a table
+  light and checked like the lamp placements: under the page's control fit and its callout fit on 62 lamp discs,
+  all 47 pairs land within the 0.07 callout limit, most within 0.01. A scan of the bare board then shows a lamp hole within
+  0.006 of every one of the 47 lights. 66L and 66N are the loosest on the drawing, about 0.057 from gi044 and gi045: it
+  prints their discs below 66K and 66M, while the table and the board have them above.
+- **65A and 65B** are the coin door's two lamps, not playfield sockets. Sheet 4 marks string 65 "2 IN CABINET", sheet 5 takes
+  its wires to the coin door connector, and the drawing prints the two at the front edge beside the start button's disc.
+- **67A, 67B, 67F, 68B and 68K** are not on the production board. The drawing prints the first four beside the two rear gates
+  and 68K behind 68M. The bare scan has no hole for them, a second unused board shows none at the three it lets one judge,
+  the gate assemblies list no lamp, and photographs of complete machines show no bulb there. Do not model them.
+- **One socket the drawing does not letter** stands at the right rear, (0.955, 0.086), in a hole of the usual size. It is lit
+  on a photographed underside, on a black and a white lead, string 68's colours; the record counts it with that string.
+
+The board has one more, larger hole at the left rear, about (0.099, 0.042), which holds no socket on the photographed
+machine. The same machine, number 949, also leaves 66G and 66H empty although both are drawn and drilled; the record keeps
+them as the manual lists them.
+
+The spatial report carries the same inventory with every offset (`uncontrolled_lighting` in
+`reports/spatial/capcom/breakshot-1996.json`), and `evidence/excerpts/capcom.breakshot.1996/playfield-boards.md` says what
+each picture shows.
 
 | Socket | String wire | x | y | Position from |
 | --- | --- | ---: | ---: | --- |
-| 65A | ORG/WHT | 0.218 | 0.987 | drawing only (observed) |
-| 65B | ORG/WHT | 0.278 | 0.987 | drawing only (observed) |
+| 65A | ORG/WHT | - | - | coin door |
+| 65B | ORG/WHT | - | - | coin door |
 | 65C | ORG/WHT | 0.719 | 0.731 | table light gi04, disc within 0.007 |
 | 65D | ORG/WHT | 0.681 | 0.776 | table light gi03, disc within 0.005 |
 | 65E | ORG/WHT | 0.750 | 0.812 | table light gi02, disc within 0.003 |
@@ -168,12 +176,12 @@ showing them (with the apron removed for 65A and 65B), would settle it.
 | 66L | BLU/WHT | 0.307 | 0.346 | table light gi044, disc within 0.057 |
 | 66M | BLU/WHT | 0.569 | 0.373 | table light gi046, disc within 0.004 |
 | 66N | BLU/WHT | 0.599 | 0.346 | table light gi045, disc within 0.057 |
-| 67A | GRN/WHT | 0.211 | 0.032 | drawing only (observed) |
-| 67B | GRN/WHT | 0.285 | 0.023 | drawing only (observed) |
+| 67A | GRN/WHT | - | - | not on the production board |
+| 67B | GRN/WHT | - | - | not on the production board |
 | 67C | GRN/WHT | 0.361 | 0.016 | table light gi022, disc within 0.008 |
 | 67D | GRN/WHT | 0.471 | 0.017 | table light gi023, disc within 0.006 |
 | 67E | GRN/WHT | 0.558 | 0.018 | table light gi024, disc within 0.005 |
-| 67F | GRN/WHT | 0.630 | 0.022 | drawing only (observed) |
+| 67F | GRN/WHT | - | - | not on the production board |
 | 67G | GRN/WHT | 0.211 | 0.136 | table light gi013, disc within 0.005 |
 | 67H | GRN/WHT | 0.254 | 0.132 | table light gi015, disc within 0.010 |
 | 67J | GRN/WHT | 0.253 | 0.206 | table light gi047, disc within 0.003 |
@@ -181,7 +189,7 @@ showing them (with the apron removed for 65A and 65B), would settle it.
 | 67L | GRN/WHT | 0.399 | 0.100 | table light gi11, disc within 0.004 |
 | 67M | GRN/WHT | 0.507 | 0.100 | table light gi10, disc within 0.005 |
 | 68A | BLK/WHT | 0.801 | 0.027 | table light gi025, disc within 0.010 |
-| 68B | BLK/WHT | 0.755 | 0.039 | drawing only (observed) |
+| 68B | BLK/WHT | - | - | not on the production board |
 | 68C | BLK/WHT | 0.882 | 0.052 | table light gi026, disc within 0.004 |
 | 68D | BLK/WHT | 0.657 | 0.081 | table light gi021, disc within 0.003 |
 | 68E | BLK/WHT | 0.614 | 0.100 | table light gi09, disc within 0.006 |
@@ -189,12 +197,13 @@ showing them (with the apron removed for 65A and 65B), would settle it.
 | 68G | BLK/WHT | 0.779 | 0.148 | table light gi13, disc within 0.008 |
 | 68H | BLK/WHT | 0.939 | 0.367 | table light gi028, disc within 0.014 |
 | 68J | BLK/WHT | 0.931 | 0.394 | table light gi029, disc within 0.030 |
-| 68K | BLK/WHT | 0.889 | 0.443 | drawing only (observed) |
+| 68K | BLK/WHT | - | - | not on the production board |
 | 68L | BLK/WHT | 0.792 | 0.460 | table light gi031, disc within 0.009 |
 | 68M | BLK/WHT | 0.881 | 0.456 | table light gi030, disc within 0.013 |
 | 68N | BLK/WHT | 0.850 | 0.577 | table light gi032, disc within 0.009 |
 | 68P | BLK/WHT | 0.831 | 0.602 | table light gi033, disc within 0.006 |
 | 68Q | BLK/WHT | 0.868 | 0.620 | table light gi034, disc within 0.008 |
+| right-rear | BLK/WHT | 0.955 | 0.086 | its hole on the bare board scan; no letter on the drawing |
 
 ## Defects in the retained table
 
@@ -222,3 +231,5 @@ second bulb is a documented projection onto its first, under the same Jackpot in
   (`evidence/runtime/capcom/breakshot-service-diagnostics.json`).
 - PinMAME `src/wpc/capgames.c`, `capcom.c`, `capcom.h`, `core.h` and `core.c` at the pinned revision.
 - VPW's Breakshot v1.1 table and its script, with the VPinMAME `Capcom.vbs` and `core.vbs` it loads.
+- A scan of the bare playfield and photographs of a second board, a wired underside, a lit machine and the right saucer
+  (`playfield-boards.md` in the excerpts).
