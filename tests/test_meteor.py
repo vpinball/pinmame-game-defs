@@ -2,7 +2,7 @@
 
 They lock down what was expensive to establish and cheap to lose: the physical-to-public solenoid pairing the ROM's own solenoid test proves, the
 METEOR knock-down coils and drop lamps the scripted game proves, the lamp decoder arithmetic, the coin chutes the bookkeeping counts identify, the
-fold of PinMAME's second root into this record, and the one conflict the retained evidence cannot settle. Fixtures that restate a printed sheet
+fold of PinMAME's second root into this record, the special awards that prove each three-bank's middle target, and the check of every placement on photographs of real boards. Fixtures that restate a printed sheet
 are read from the committed excerpts, not from the curator's data module: a test that checks the generator against its own input only proves the
 generator is self-consistent.
 """
@@ -26,8 +26,12 @@ from pinmame_game_defs.jsonio import canonical_bytes, load_json  # noqa: E402
 from pinmame_game_defs.conflicts import unresolved_conflicts  # noqa: E402
 
 import curate_meteor as curator  # noqa: E402
+import meteor_board as board  # noqa: E402
+import meteor_data as data  # noqa: E402
+import meteor_special_evidence as special  # noqa: E402
+import playfield_register  # noqa: E402
 
-DEFINITION_PATH = ROOT / "machines/partial/stern/meteor-1979.json"
+DEFINITION_PATH = ROOT / "machines/author-ready/stern/meteor-1979.json"
 SEED_PATH = ROOT / "tools/seeds/stern/meteor-1979.json"
 KNOWLEDGE_PATH = ROOT / "knowledge/stern/meteor-1979.md"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/stern/meteor-1979.json"
@@ -37,10 +41,11 @@ MACHINE_ID = "stern.meteor.1979"
 DRIVER_IDS = {"meteor", "meteora", "meteora2", "meteorb", "meteorbf", "meteorc", "meteord", "meteore", "meteore7", "meteorf", "meteorf7", "meteorfp", "meteorg",
 	"meteorg7", "meteorns"}
 SEVEN_DIGIT = {"meteorb", "meteorc", "meteord", "meteore7", "meteorf7", "meteorg7"}
-EXPECTED_MISSING = ["spatial_placement", "unresolved_conflicts"]
 CABINET_SWITCHES = (1, 2, 3, 6, 7, 8)
 UNUSED_SWITCHES = (17, 18, 25, 26)
-CONFLICTED_SWITCHES = (10, 11, 20, 21, 23, 24)
+# Bank -> its switches in matrix order, which the playfield sheet prints as the top, the lower and the middle target, and the table wall each stands at.
+THREE_BANKS = {"right": ((9, 10, 11), ("sw9", "sw11", "sw10")), "top-left": ((19, 20, 21), ("sw19", "sw21", "sw20")), "lower-left": ((22, 23, 24), ("sw22", "sw24", "sw23"))}
+SPECIAL_PATH = ROOT / "evidence/runtime/stern/meteor-three-bank-special.json"
 # SDU driver number -> public address, from the ROM's solenoid test (retained run).
 PHYSICAL_TO_PUBLIC = {1: 2, 2: 1, 3: 6, 4: 7, 5: 3, 6: 4, 7: 5, 8: 8, 9: 11, 10: 12, 11: 14, 12: 13, 13: 9, 14: 10, 15: 19, 16: 15, 17: 17, 18: 20, 19: 18}
 # Public address -> the words its label must carry, from the printed SDU load names via that pairing.
@@ -68,11 +73,11 @@ CROSS_SHEET_NOTE_PROSE = {
 		"lower star rollovers, switches 4, 38 and 40), and, after a drain, to restore each player's made targets (manual: `The status of the target is restored "
 		"for each player after the ball enters the outhole and the bonus is collected (memory).`; the retained single-player gameplay run fired the T, second E, O "
 		"and R knock-down coils after its first drain, the four targets then down, and exercised no player change). ",
-		"Placed on the METEOR target it knocks down (table `sw31`); the coil sits behind the target and has no object."),
+		"Placed at the retained table's Wall `sw31`, 0.003 from the middle of this target's sixth of the bank's slot, whose ends are read on 7 photographs of 4 real boards. That is where the coil acts, a projection: it sits behind its target under the board."),
 	"Q14": ("the self-test card lists solenoid 14 as `Right Sling-Shot`. The ROM's solenoid test shows 14 while public 10 fires. Fired when the right slingshot "
 		"switch (public 15) closes in the retained gameplay and variant runs, and not while the game is tilted. Neither known-working script has a SolCallback for "
 		"it: the table's slingshot kicks on its own hit. ",
-		"Placed at the mean of the right slingshot wall's drag points, the rubber the coil kicks; the coil sits under it."),
+		"Placed at the opening of the kicker's arm, read on 7 photographs of 4 real boards."),
 }
 # The board each class of wired record names.
 WIRING_BOARDS = {
@@ -228,7 +233,7 @@ class MeteorDefinitionTests(unittest.TestCase):
 		claimed = {driver["id"] for driver in catalog["drivers"] if driver.get("machine_id") == MACHINE_ID}
 		self.assertEqual(claimed, DRIVER_IDS)
 		record = next(item for item in catalog["machines"] if item["id"] == MACHINE_ID)
-		self.assertEqual(record["missing"], EXPECTED_MISSING)
+		self.assertEqual(record["missing"], [])
 
 	def test_the_meteora_residual_record_is_folded_in(self) -> None:
 		for path in curator.RETIRED_PATHS:
@@ -243,17 +248,40 @@ class MeteorDefinitionTests(unittest.TestCase):
 		self.assertEqual([(item["machine_id"], item["mapped_driver_count"]) for item in entries], [(MACHINE_ID, len(DRIVER_IDS))])
 		self.assertNotIn("stern.meteor.1979.meteora", (ROOT / "reports/opdb-incoherences.md").read_text(encoding="utf-8"))
 
-	def test_coverage_is_partial_with_exactly_the_documented_blockers(self) -> None:
+	def test_coverage_is_author_ready(self) -> None:
 		coverage = self.definition["coverage"]
-		self.assertEqual(coverage["status"], "partial")
-		self.assertEqual(coverage["missing"], EXPECTED_MISSING)
-		self.assertFalse((ROOT / "machines/author-ready/stern/meteor-1979.json").exists())
-		conflicts = unresolved_conflicts(self.definition)
-		self.assertEqual([conflict["id"] for conflict in conflicts], ["conflict.three-bank-middle-and-lower-target-switches"])
-		self.assertIn("Resolution path:", conflicts[0]["description"])
-		self.assertEqual(conflicts[0]["path"], "inputs[pinmame.input.switch:10|11|20|21|23|24]")
-		conflicted = {address for address, item in self.switches.items() if item["provenance"]["status"] == "conflicted"}
-		self.assertEqual(conflicted, set(CONFLICTED_SWITCHES))
+		self.assertEqual((coverage["status"], coverage["missing"]), ("author_ready", []))
+		self.assertEqual(set(coverage["dimensions"].values()), {"validated"})
+		self.assertFalse((ROOT / "machines/partial/stern/meteor-1979.json").exists())
+		self.assertEqual(self.definition["conflicts"], [])
+		for collection in ("inputs", "outputs"):
+			for item in self.definition[collection]:
+				self.assertEqual(item["provenance"]["status"], "validated", item["id"])
+
+	def test_the_special_proves_each_middle_target(self) -> None:
+		"""The manual puts a bank's special on its center target; only the switch the sheet calls MID. TARG. takes it, first or last."""
+		document = load_json(SPECIAL_PATH)
+		closures: dict[int, list[str]] = {}
+		for item in document["runtime"]["observations"]["named_action_observations"]:
+			closures.setdefault(item["input_address"], []).append(item["label"])
+		self.assertEqual(set(closures), {address for switches, _ in THREE_BANKS.values() for address in switches})
+		cells = matrix_cells()
+		points = board.table_points()
+		for bank, (switches, walls) in THREE_BANKS.items():
+			for address, wall, word in zip(switches, walls, ("top", "bottom", "middle")):
+				self.assertEqual(len(closures[address]), 2, address)
+				credited = ["one credit, the knocker fires" in label for label in closures[address]]
+				self.assertEqual(credited, [word == "middle"] * 2, address)
+				self.assertEqual("MID" in json.dumps(cells[address]), word == "middle", address)
+				self.assertEqual(self.switches[address]["id"], f"switch.{bank}-bank-{word}-target")
+				placement, = self.switches[address]["spatial"]["placements"]
+				self.assertEqual((placement["x"], placement["y"]), points[wall], address)
+				self.assertTrue({f"runtime.meteor.special-{bank}-{first}-first" for first in ("top", "middle")} <= set(self.switches[address]["provenance"]["source_refs"]), address)
+			# The middle target stands between the other two.
+			top, bottom, middle = (self.switches[address]["spatial"]["placements"][0]["y"] for address in switches)
+			self.assertTrue(top < middle < bottom, bank)
+		with mock.patch.object(curator, "CENTER_TARGETS", {**curator.CENTER_TARGETS, "right": 10}), self.assertRaisesRegex(RuntimeError, "center targets"):
+			curator.special_award_sources(ROOT)
 
 	def test_every_matrix_address_follows_the_playfield_sheet(self) -> None:
 		cells = matrix_cells()
@@ -817,7 +845,10 @@ class MeteorDefinitionTests(unittest.TestCase):
 			self.assertEqual(item["spatial"]["reason"], "cabinet_or_service")
 		for address, item in self.lamps.items():
 			if address not in BACKBOX_LAMPS:
-				self.assertNotIn("spatial", item, address)
+				lights = [board.table_points()[light] for light, _, _, _ in data.INSERT_LIGHTS[address]]
+				self.assertEqual([(placement["x"], placement["y"]) for placement in item["spatial"]["placements"]], lights, address)
+				if address != 11:
+					self.assertEqual(item["physical"]["quantity"], len(lights), address)
 		outside = set(self.observations["lamp_addresses_driven_outside_self_test"])
 		self.assertEqual(set(self.lamps) - outside, LAMPS_NOT_DRIVEN_IN_PLAY)
 		for address in LAMPS_NOT_DRIVEN_IN_PLAY:
@@ -839,7 +870,10 @@ class MeteorDefinitionTests(unittest.TestCase):
 		series = self.direct[6]
 		self.assertEqual((series["id"], series["normally_closed"], series["physical"]["quantity"]), ("switch.upper-right-flipper-series-eos-contact", False, 1))
 		self.assertEqual(series["aliases"], [{"namespace": "manual.address", "value": "E.O.S."}])
-		self.assertNotIn("spatial", series)
+		lower = self.solenoids[46]["spatial"]["placements"][0]
+		placement, = series["spatial"]["placements"]
+		self.assertEqual((placement["x"], placement["y"]), (lower["x"], lower["y"]))
+		self.assertTrue({"photo.meteor.e-underside", "photo.meteor.f-underside"} <= set(series["provenance"]["source_refs"]))
 		flippers = next(item for item in self.definition["mechanisms"] if item["id"] == "mech.flippers")
 		self.assertIn(series["id"], flippers["sensors"])
 
@@ -947,7 +981,9 @@ class MeteorDefinitionTests(unittest.TestCase):
 		for item in [self.switches[12], self.switches[13], gi]:
 			self.assertIn(curator.EXTRACTION_SOURCE, item["provenance"]["source_refs"], item["id"])
 			for placement in item["spatial"]["placements"]:
-				self.assertIn(curator.EXTRACTION_SOURCE, placement["provenance"]["source_refs"], placement["id"])
+				# The two rear corner bulbs stand at their openings and the bumper's bulb at the bumper; no mesh piece marks them.
+				mesh = placement["id"].rsplit(".", 1)[1] not in ("18", "19", "20")
+				self.assertEqual(curator.EXTRACTION_SOURCE in placement["provenance"]["source_refs"], mesh, placement["id"])
 		for address, item in self.switches.items():
 			if address not in (12, 13):
 				for placement in item.get("spatial", {}).get("placements", []):
@@ -1046,7 +1082,6 @@ class MeteorDefinitionTests(unittest.TestCase):
 			self.assertIn("a branch no lamp-list row uses; no bulb is asserted on it", self.lamps[address]["physical"]["notes"], address)
 
 	def test_connector_block_readings_are_the_excerpts(self) -> None:
-		import meteor_data as data
 		self.assertEqual(curator.excerpt_connector_blocks(ROOT), data.CONNECTOR_BLOCKS)
 		original = copy.deepcopy(data.CONNECTOR_BLOCKS)
 		misread = copy.deepcopy(original)
@@ -1166,52 +1201,100 @@ class MeteorDefinitionTests(unittest.TestCase):
 			self.assertNotIn("\r", text, path.name)
 			self.assertIsNone(re.search(r"\.png|crops/|Observations", text), path.name)
 
-	def test_spatial_report_states_the_blockers(self) -> None:
+	def test_spatial_report_places_every_device(self) -> None:
 		report = load_json(SPATIAL_REPORT_PATH)
-		self.assertEqual(report["readiness"]["missing"], EXPECTED_MISSING)
-		self.assertEqual(report["readiness"]["unresolved_conflicts"], 1)
-		unplaced = {(item["group"], item["address"]) for item in report["unplaced_records"]}
-		expected = {("pinmame.output.lamp", address) for address in set(self.lamps) - set(BACKBOX_LAMPS)}
-		expected |= {("pinmame.input.switch", 33), ("pinmame.output.solenoid", 15), ("physical.input.direct", 6)}
-		self.assertEqual(unplaced, expected)
-		self.assertTrue(any("No playfield lamp is placed (56 of the 60" in blocker for blocker in report["blockers"]))
+		self.assertEqual(report["readiness"], {"missing": [], "status": "author_ready", "unresolved_conflicts": 0})
+		self.assertEqual((report["unplaced_physical_devices"], report["unresolved"]), ([], []))
+		self.assertEqual(report["definition_sha256"], hashlib.sha256(DEFINITION_PATH.read_bytes()).hexdigest())
+		placements = {placement["id"] for collection in ("inputs", "outputs") for item in self.definition[collection] for placement in item["spatial"].get("placements", [])}
+		self.assertEqual({row["placement_id"] for row in report["placements"]}, placements)
+		self.assertEqual(report["placement_statuses"], {"validated": len(placements)})
 
-	def test_every_placement_is_inside_the_playfield(self) -> None:
+	def test_every_placement_is_checked_on_real_boards(self) -> None:
 		for collection in ("inputs", "outputs"):
 			for item in self.definition[collection]:
-				for placement in (item.get("spatial") or {}).get("placements", []):
+				for placement in item["spatial"].get("placements", []):
 					self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
-					expected = "conflicted" if item["binding"]["group"] == "pinmame.input.switch" and item["binding"]["device"] in CONFLICTED_SWITCHES else "observed"
-					self.assertEqual(placement["provenance"]["status"], expected, placement["id"])
+					self.assertEqual(placement["provenance"]["status"], "validated", placement["id"])
+					photographs = [ref for ref in placement["provenance"]["source_refs"] if ref.startswith("photo.meteor.")]
+					self.assertGreaterEqual(len(photographs), 6, placement["id"])
 		for address in range(1, 41):
-			spatial = self.switches[address].get("spatial")
+			spatial = self.switches[address]["spatial"]
 			if address in CABINET_SWITCHES:
 				self.assertEqual(spatial["reason"], "cabinet_or_service")
 			elif address in UNUSED_SWITCHES:
 				self.assertEqual(spatial["reason"], "unused")
-			elif address == 33:
-				self.assertIsNone(spatial)
 			else:
-				self.assertEqual(len(spatial["placements"]), 1, address)
-		gi = self.gi[1]
-		self.assertEqual(len(gi["spatial"]["placements"]), 17)
-		self.assertNotIn("quantity", gi["physical"])
+				self.assertEqual(len(spatial["placements"]), 2 if address in (15, 16) else 1, address)
 		# The METEOR bank reads M to R from left to right and from the lower left upwards.
 		x = lambda address: self.switches[address]["spatial"]["placements"][0]["x"]
 		self.assertEqual(sorted(range(27, 33), key=x), [32, 31, 30, 29, 28, 27])
 
-	def test_knowledge_note_states_the_blockers_and_the_translations(self) -> None:
+	def test_general_illumination_sockets(self) -> None:
+		gi = self.gi[1]
+		placements = {placement["id"].rsplit(".", 1)[1]: (placement["x"], placement["y"]) for placement in gi["spatial"]["placements"]}
+		self.assertEqual(gi["physical"]["quantity"], 19)
+		# Number 1 was the table's bulb at the left end of the arch, an opening without a socket; the others keep their published numbers.
+		self.assertEqual(set(placements), {str(number) for number in range(2, 21)})
+		openings = {(hole["x"], hole["y"]) for hole in curator.BOARD.register["open_holes"] if "arch" in hole["part"]}
+		self.assertEqual(len(openings), 2)
+		for point in placements.values():
+			for opening in openings:
+				self.assertGreater(playfield_register.distance(point, opening), 0.05)
+		self.assertEqual(placements["20"], (self.solenoids[2]["spatial"]["placements"][0]["x"], self.solenoids[2]["spatial"]["placements"][0]["y"]))
+
+	def test_the_register_refuses_what_it_cannot_confirm(self) -> None:
+		seed = load_json(ROOT / board.REGISTER_SEED_PATH)
+		points = board.table_points()
+		for name, position in seed["positions"].items():
+			self.assertGreaterEqual(len({seed["pages"][check["page"]]["board"] for check in position["checks"] if "page" in check} | {seed["pages"][position["page"]]["board"]}), 3, name)
+		moved = copy.deepcopy(seed)
+		page = moved["positions"]["special-r"]["page"]
+		moved["pages"][page]["reads"]["special-r"]["pixel"][0] += 100
+		with self.assertRaises(ValueError):
+			playfield_register.evaluate(moved, points)
+		# A target wall bound to its neighbour's share of the slot, or an insert light at another insert, is refused.
+		built = board.Board(ROOT)
+		built.points = {**points, "sw10": points["sw11"], "L50": points["L34"]}
+		for spec in ("target:sw10", "L50@r1-1"):
+			with self.assertRaises(RuntimeError, msg=spec):
+				built.locate(spec)
+
+	def test_retained_photographs_match_their_records(self) -> None:
+		root = os.environ.get("PINMAME_MANUALS_ROOT")
+		if not root:
+			self.skipTest("PINMAME_MANUALS_ROOT is not set")
+		seed = load_json(ROOT / board.REGISTER_SEED_PATH)
+		for folder, pinned, photographs in ((board.PINSIDE, board.PINSIDE_MANIFEST_SHA256, board.PINSIDE_PHOTOS), (board.IPDB_PICTURES, board.IPDB_PICTURES_MANIFEST_SHA256, board.IPDB_PHOTOS)):
+			manifest = Path(root) / folder / "manifest.json"
+			self.assertEqual(hashlib.sha256(manifest.read_bytes()).hexdigest(), pinned)
+			files = {item["path"]: item["sha256"] for item in load_json(manifest)["files"]}
+			for page, record in photographs.items():
+				self.assertEqual(files[record[0]], record[1], page)
+				self.assertEqual(hashlib.sha256((Path(root) / folder / record[0]).read_bytes()).hexdigest(), record[1], page)
+				if page in seed["pages"]:
+					self.assertEqual((seed["pages"][page]["image"]["sha256"], seed["pages"][page]["image"]["path"]), (record[1], f"{folder}/{record[0]}"), page)
+
+	def test_retained_special_runs_reproduce_their_evidence(self) -> None:
+		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not root:
+			self.skipTest("PINMAME_REVIEW_ARTIFACTS_ROOT is not set")
+		self.assertEqual(SPECIAL_PATH.read_bytes(), canonical_bytes(special.build(Path(root) / MACHINE_ID / "special")))
+
+	def test_knowledge_note_states_the_translations(self) -> None:
 		text = KNOWLEDGE_PATH.read_text(encoding="utf-8")
-		for phrase in ("1->2, 2->1, 3->6, 4->7", "16 * k + a + 1", "M 58, first E 42, T 26, second E 10, O 57, R 41", "meteora", "unresolved",
-				"## What would complete the record", "option switches 14, 31 and 32"):
+		for phrase in ("1->2, 2->1, 3->6, 4->7", "16 * k + a + 1", "M 58, first E 42, T 26, second E 10, O 57, R 41", "meteora", "author ready", "middle targets are 11, 21 and 24"):
 			self.assertIn(phrase, text)
+		for phrase in ("unresolved", "What would complete", "Not placed", "conflicted"):
+			self.assertNotIn(phrase, text)
 
 	def test_no_other_machines_leak_into_the_artifacts(self) -> None:
 		catalog = load_json(ROOT / "catalog/pinmame.json")
 		forbidden = {machine["id"] for machine in catalog["machines"]} - {MACHINE_ID}
 		# Short names of every other Stern driver, the family a copied sibling record would come from (other makers' names include plain words).
 		forbidden |= {driver["id"] for driver in catalog["drivers"] if driver.get("machine_id") != MACHINE_ID and str(driver.get("machine_id", "")).startswith("stern.")}
-		texts = [DEFINITION_PATH.read_text(encoding="utf-8"), KNOWLEDGE_PATH.read_text(encoding="utf-8")]
+		# A forum address holds the word `pinball`, which is also a driver's name.
+		texts = [re.sub(r"https://pinside\.com/pinball/", "", path.read_text(encoding="utf-8")) for path in (DEFINITION_PATH, KNOWLEDGE_PATH)]
 		texts += [path.read_text(encoding="utf-8") for path in EXCERPTS.glob("*.md")]
 		tokens = set()
 		for text in texts:
@@ -1340,7 +1423,6 @@ class MeteorRetainedEvidenceTests(unittest.TestCase):
 		root = os.environ.get("PINMAME_VPX_SOURCES_ROOT")
 		if not root:
 			self.skipTest("PINMAME_VPX_SOURCES_ROOT is not set")
-		import meteor_data as data
 		from pinmame_game_defs.spatial import _item_point
 		folder = Path(root) / curator.TABLE_RELATIVE
 		table = folder / curator.TABLE_FILENAME
@@ -1369,6 +1451,16 @@ class MeteorRetainedEvidenceTests(unittest.TestCase):
 		lights = {path.name: json.loads(path.read_text(encoding="utf-8"))["Light"] for path in (extraction / "gameitems").glob("Light.*.json")}
 		self.assertEqual(len(lights), 302)
 		self.assertFalse(any(light.get("show_bulb_mesh") for light in lights.values()))
+		# The insert lights are the script's own lamp bindings, each at its light's centre.
+		script = (extraction / "script.vbs").read_text(encoding="utf-8", errors="replace")
+		bound = {(int(lamp), light.lower()) for lamp, light in re.findall(r"^NFadeLm\s+(\d+)\s*,\s*(L\w+)", script, re.M)}
+		self.assertEqual({(address, light.lower()) for address, rows in data.INSERT_LIGHTS.items() for light, _, _, _ in rows}, bound)
+		for rows in data.INSERT_LIGHTS.values():
+			for name, x, y, _ in rows:
+				centre = lights[f"Light.{name}.json"]["center"]
+				self.assertEqual((centre["x"], centre["y"]), (x, y), name)
+		spinner = json.loads((extraction / "gameitems/Spinner.sw5.json").read_text(encoding="utf-8"))["Spinner"]
+		self.assertEqual((spinner["length"], spinner["rotation"]), (board.SPINNER_LENGTH, board.SPINNER_ROTATION))
 		for x, y, name in data.GI_BULBS:
 			light = lights[f"Light.{name}.json"]
 			self.assertLess(((light["center"]["x"] - x) ** 2 + (light["center"]["y"] - y) ** 2) ** 0.5, 3.6, name)
@@ -1383,7 +1475,6 @@ class MeteorRetainedEvidenceTests(unittest.TestCase):
 		root = os.environ.get("PINMAME_VPX_SOURCES_ROOT")
 		if not root:
 			self.skipTest("PINMAME_VPX_SOURCES_ROOT is not set")
-		import meteor_data as data
 		export = Path(root) / curator.WORLD_OBJ_RELATIVE
 		self.assertEqual(export.stat().st_size, curator.WORLD_OBJ_BYTES)
 		self.assertEqual(hashlib.sha256(export.read_bytes()).hexdigest(), curator.WORLD_OBJ_SHA256)
@@ -1422,7 +1513,6 @@ class MeteorRetainedEvidenceTests(unittest.TestCase):
 		root = os.environ.get("PINMAME_VPX_SOURCES_ROOT")
 		if not root:
 			self.skipTest("PINMAME_VPX_SOURCES_ROOT is not set")
-		import meteor_data as data
 		folder = Path(root) / curator.BUMPERS_VISIBLE_RELATIVE
 		table = folder / curator.BUMPERS_VISIBLE_VPX
 		self.assertEqual(table.stat().st_size, curator.BUMPERS_VISIBLE_VPX_BYTES)
@@ -1506,143 +1596,176 @@ class MeteorRetainedEvidenceTests(unittest.TestCase):
 # Every solenoid note as reviewed, word for word. The source checks above verify the wiring these notes quote against the excerpts; this pin makes any added,
 # removed or reworded statement fail, in whatever wording, so a claim cannot reach a note without the test changing with it.
 PINNED_SOLENOID_NOTES = {
-	1: ("SDU driver Q2, printed load `LEFT SLING-SHOT` (J2-4, BRN) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 02 as "
-		"`Left Sling Shot`. The ROM's solenoid test shows 02 while public 1 fires. Fired when the left slingshot switch (public 16) closes in the retained "
-		"gameplay and variant runs. The playfield coil sheet prints `LEFT SLING SHOT A3J2-4 (BRN-)`. Neither known-working script has a SolCallback for it: "
-		"the table's slingshot kicks on its own hit. Placed at the mean of the left slingshot wall's drag points, the rubber the coil kicks; the coil sits "
-		"under it."),
-	2: ("SDU driver Q1, printed load `CENTER THUMPER` (J2-9, PUR-W) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 01 as "
-		"`Thumper Bumper`. The ROM's solenoid test shows 01 while public 2 fires. Fired when the thumper switch (public 14) closes in the retained gameplay "
-		"and variant runs. The playfield coil sheet prints `THUMPER A3J2-4 (PUR-W)`; the wire colour is the SDU's J2-9 and the pin repeats the left "
-		"slingshot's, so the definition follows the SDU sheet's J2-9, a connector-pin reading only. Neither known-working script has a SolCallback for it: the "
-		"table's bumper kicks on its own hit. Placed on the retained table's Bumper `bumper1`, the thumper bumper whose own hit kicks the ball in that table."),
-	3: ("SDU driver Q5, printed load `LEFT TOP DROP TARGET` (J2-10, G-R) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 05 "
-		"as `3-Bank Drop Target (L. Top)`. The ROM's solenoid test shows 05 while public 3 fires. Raises the top left three-target bank (19-21; playfield coil "
-		"sheet `TOP LFT. 3-BANK DROP TARG.` on A3J2-10 (G-R)). Fired at every serve and when the bank's last target falls (retained gameplay run). Projected "
-		"onto the top left three-bank it resets: the mean of the table's own three target objects. The reset coil sits under the bank and has no object."),
-	4: ("SDU driver Q6, printed load `\"M\" TARGET` (J2-11, GREY) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 06 as `6-Bank "
+	1: (
+		"SDU driver Q2, printed load `LEFT SLING-SHOT` (J2-4, BRN) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 02 as `Left "
+		"Sling Shot`. The ROM's solenoid test shows 02 while public 1 fires. Fired when the left slingshot switch (public 16) closes in the retained gameplay "
+		"and variant runs. The playfield coil sheet prints `LEFT SLING SHOT A3J2-4 (BRN-)`. Neither known-working script has a SolCallback for it: the table's "
+		"slingshot kicks on its own hit. Placed at the opening of the kicker's arm, read on 7 photographs of 4 real boards."),
+	2: (
+		"SDU driver Q1, printed load `CENTER THUMPER` (J2-9, PUR-W) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 01 as "
+		"`Thumper Bumper`. The ROM's solenoid test shows 01 while public 2 fires. Fired when the thumper switch (public 14) closes in the retained gameplay and "
+		"variant runs. The playfield coil sheet prints `THUMPER A3J2-4 (PUR-W)`; the wire colour is the SDU's J2-9 and the pin repeats the left slingshot's, so "
+		"the definition follows the SDU sheet's J2-9, a connector-pin reading only. Neither known-working script has a SolCallback for it: the table's bumper "
+		"kicks on its own hit. Placed at the retained table's Bumper `bumper1`, 0.002 from the middle of the thumper bumper's opening, read on 7 photographs of "
+		"4 real boards."),
+	3: (
+		"SDU driver Q5, printed load `LEFT TOP DROP TARGET` (J2-10, G-R) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 05 as "
+		"`3-Bank Drop Target (L. Top)`. The ROM's solenoid test shows 05 while public 3 fires. Raises the top left three-target bank (19-21; playfield coil "
+		"sheet `TOP LFT. 3-BANK DROP TARG.` on A3J2-10 (G-R)). Fired at every serve and when the bank's last target falls (retained gameplay run). Placed at "
+		"the mean of the retained table's 3 target walls, 0.007 from the middle of the bank's slot, whose ends are read on 7 photographs of 4 real boards. That "
+		"is where the coil acts, a projection: it hangs under the bank and lifts all of its targets together."),
+	4: (
+		"SDU driver Q6, printed load `\"M\" TARGET` (J2-11, GREY) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 06 as `6-Bank "
 		"Drop Targets`. The ROM's solenoid test shows 06 while public 4 fires. Knocks down the METEOR M target (switch 32), one of the six `Drop Target Reset "
-		"(Each Target)` coils C1-34-3400 of the memory bank; the SDU sheet's load name and the playfield coil sheet's `6-DROP TARGETS` row agree on the "
-		"letter, and both known-working scripts drop target 32 from this address. The ROM fires it to spot the target, which a lit star rollover, return lane "
+		"(Each Target)` coils C1-34-3400 of the memory bank; the SDU sheet's load name and the playfield coil sheet's `6-DROP TARGETS` row agree on the letter, "
+		"and both known-working scripts drop target 32 from this address. The ROM fires it to spot the target, which a lit star rollover, return lane or the "
+		"stationary target awards (manual; the retained gameplay run exercised the stand-up target and the upper and lower star rollovers, switches 4, 38 and "
+		"40), and, after a drain, to restore each player's made targets (manual: `The status of the target is restored for each player after the ball enters "
+		"the outhole and the bonus is collected (memory).`; the retained single-player gameplay run fired the T, second E, O and R knock-down coils after its "
+		"first drain, the four targets then down, and exercised no player change). Placed at the retained table's Wall `sw32`, 0.003 from the middle of this "
+		"target's sixth of the bank's slot, whose ends are read on 7 photographs of 4 real boards. That is where the coil acts, a projection: it sits behind "
+		"its target under the board."),
+	5: (
+		"SDU driver Q7, printed load `M\"E\"T TARGET` (J2-12, Y-B) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 07 as `6-Bank "
+		"Drop Targets`. The ROM's solenoid test shows 07 while public 5 fires. Knocks down the METEOR first E target (switch 31), one of the six `Drop Target "
+		"Reset (Each Target)` coils C1-34-3400 of the memory bank; the SDU sheet's load name and the playfield coil sheet's `6-DROP TARGETS` row agree on the "
+		"letter, and both known-working scripts drop target 31 from this address. The ROM fires it to spot the target, which a lit star rollover, return lane "
 		"or the stationary target awards (manual; the retained gameplay run exercised the stand-up target and the upper and lower star rollovers, switches 4, "
 		"38 and 40), and, after a drain, to restore each player's made targets (manual: `The status of the target is restored for each player after the ball "
 		"enters the outhole and the bonus is collected (memory).`; the retained single-player gameplay run fired the T, second E, O and R knock-down coils "
-		"after its first drain, the four targets then down, and exercised no player change). Placed on the METEOR target it knocks down (table `sw32`); the "
-		"coil sits behind the target and has no object."),
-	5: ("SDU driver Q7, printed load `M\"E\"T TARGET` (J2-12, Y-B) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 07 as "
-		"`6-Bank Drop Targets`. The ROM's solenoid test shows 07 while public 5 fires. Knocks down the METEOR first E target (switch 31), one of the six `Drop "
-		"Target Reset (Each Target)` coils C1-34-3400 of the memory bank; the SDU sheet's load name and the playfield coil sheet's `6-DROP TARGETS` row agree "
-		"on the letter, and both known-working scripts drop target 31 from this address. The ROM fires it to spot the target, which a lit star rollover, "
-		"return lane or the stationary target awards (manual; the retained gameplay run exercised the stand-up target and the upper and lower star rollovers, "
-		"switches 4, 38 and 40), and, after a drain, to restore each player's made targets (manual: `The status of the target is restored for each player "
-		"after the ball enters the outhole and the bonus is collected (memory).`; the retained single-player gameplay run fired the T, second E, O and R "
-		"knock-down coils after its first drain, the four targets then down, and exercised no player change). The playfield coil sheet prints this coil's wire "
-		"as (Y-W) on A3-J2-12. A wire-colour reading only; the definition follows the SDU sheet. Placed on the METEOR target it knocks down (table `sw31`); "
-		"the coil sits behind the target and has no object."),
-	6: ("SDU driver Q3, printed load `KNOCKER` (J2-5, B-Y) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 03 as `Knocker`. "
-		"The ROM's solenoid test shows 03 while public 6 fires. In the cabinet: the cabinet sheet draws `KNOCKER` on drive A3J2-5 (B-Y) with a diode across "
-		"it, fed from the A2J2-2 (G) bus. In the retained gameplay run the ROM fired it once about 2.1 s after the last ball drained, as the final score's "
-		"last two digits matched the match number and the credits went up by one: a match award (option switch 21, ON at PinMAME's default). No other award "
-		"event was exercised."),
-	7: ("SDU driver Q4, printed load `LEFT BOTTOM DROP TARGET` (J1-5, BRN-Y) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid "
+		"after its first drain, the four targets then down, and exercised no player change). The playfield coil sheet prints this coil's wire as (Y-W) on "
+		"A3-J2-12. A wire-colour reading only; the definition follows the SDU sheet. Placed at the retained table's Wall `sw31`, 0.003 from the middle of this "
+		"target's sixth of the bank's slot, whose ends are read on 7 photographs of 4 real boards. That is where the coil acts, a projection: it sits behind "
+		"its target under the board."),
+	6: (
+		"SDU driver Q3, printed load `KNOCKER` (J2-5, B-Y) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 03 as `Knocker`. "
+		"The ROM's solenoid test shows 03 while public 6 fires. In the cabinet: the cabinet sheet draws `KNOCKER` on drive A3J2-5 (B-Y) with a diode across it, "
+		"fed from the A2J2-2 (G) bus. In the retained gameplay run the ROM fired it once about 2.1 s after the last ball drained, as the final score's last two "
+		"digits matched the match number and the credits went up by one: a match award (option switch 21, ON at PinMAME's default). No other award event was "
+		"exercised."),
+	7: (
+		"SDU driver Q4, printed load `LEFT BOTTOM DROP TARGET` (J1-5, BRN-Y) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid "
 		"04 as `3-Bank Drop Target (L. Bottom)`. The ROM's solenoid test shows 04 while public 7 fires. Raises the lower left three-target bank (22-24; "
 		"playfield coil sheet `LOWER LFT. 3-BANK DR. TARG.` on A3J1-5 (BRN-Y)). Fired at every serve and when the bank's last target falls (retained gameplay "
-		"run). Projected onto the lower left three-bank it resets: the mean of the table's own three target objects."),
-	8: ("SDU driver Q8, printed load `\"T\" TARGET` (J5-10, B-Y) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 08 as `6-Bank "
+		"run). Placed at the mean of the retained table's 3 target walls, 0.006 from the middle of the bank's slot, whose ends are read on 7 photographs of 4 "
+		"real boards. That is where the coil acts, a projection: it hangs under the bank and lifts all of its targets together."),
+	8: (
+		"SDU driver Q8, printed load `\"T\" TARGET` (J5-10, B-Y) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 08 as `6-Bank "
 		"Drop Targets`. The ROM's solenoid test shows 08 while public 8 fires. Knocks down the METEOR T target (switch 30), one of the six `Drop Target Reset "
-		"(Each Target)` coils C1-34-3400 of the memory bank; the SDU sheet's load name and the playfield coil sheet's `6-DROP TARGETS` row agree on the "
-		"letter, and both known-working scripts drop target 30 from this address. The ROM fires it to spot the target, which a lit star rollover, return lane "
+		"(Each Target)` coils C1-34-3400 of the memory bank; the SDU sheet's load name and the playfield coil sheet's `6-DROP TARGETS` row agree on the letter, "
+		"and both known-working scripts drop target 30 from this address. The ROM fires it to spot the target, which a lit star rollover, return lane or the "
+		"stationary target awards (manual; the retained gameplay run exercised the stand-up target and the upper and lower star rollovers, switches 4, 38 and "
+		"40), and, after a drain, to restore each player's made targets (manual: `The status of the target is restored for each player after the ball enters "
+		"the outhole and the bonus is collected (memory).`; the retained single-player gameplay run fired the T, second E, O and R knock-down coils after its "
+		"first drain, the four targets then down, and exercised no player change). Placed at the retained table's Wall `sw30`, 0.005 from the middle of this "
+		"target's sixth of the bank's slot, whose ends are read on 7 photographs of 4 real boards. That is where the coil acts, a projection: it sits behind "
+		"its target under the board."),
+	9: (
+		"SDU driver Q13, printed load `RT. DROP TARGET` (J5-12, O-B) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 13 as "
+		"`3-Bank Drop Target (Right)`. The ROM's solenoid test shows 13 while public 9 fires. Raises the right three-target bank (9-11; playfield coil sheet "
+		"`RIGHT 3-BANK DROP TARGET` on A3-J5-12 (O-B)). Fired at every serve and when the bank's last target falls; the ROM repeats it about every 1.2 s while "
+		"the host holds all three targets down (retained gameplay run). Placed at the mean of the retained table's 3 target walls, 0.004 from the middle of the "
+		"bank's slot, whose ends are read on 7 photographs of 4 real boards. That is where the coil acts, a projection: it hangs under the bank and lifts all "
+		"of its targets together."),
+	10: (
+		"SDU driver Q14, printed load `RT. SLING-SHOT` (J5-11, a struck-through `(-B-)` wire) on the Solenoid Driver schematic 12B-432-S113; the self-test card "
+		"lists solenoid 14 as `Right Sling-Shot`. The ROM's solenoid test shows 14 while public 10 fires. Fired when the right slingshot switch (public 15) "
+		"closes in the retained gameplay and variant runs, and not while the game is tilted. Neither known-working script has a SolCallback for it: the table's "
+		"slingshot kicks on its own hit. The playfield coil sheet prints `RIGHT SLING SHOT A3J5-11 (O-W)`, which the definition follows. A wire-colour reading "
+		"only. Placed at the opening of the kicker's arm, read on 7 photographs of 4 real boards."),
+	11: (
+		"SDU driver Q9, printed load `MET\"E\" TARGET` (J5-9, O-R) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 09 as `6-Bank "
+		"Drop Targets`. The ROM's solenoid test shows 09 while public 11 fires. Knocks down the METEOR second E target (switch 29), one of the six `Drop Target "
+		"Reset (Each Target)` coils C1-34-3400 of the memory bank; the SDU sheet's load name and the playfield coil sheet's `6-DROP TARGETS` row agree on the "
+		"letter, and both known-working scripts drop target 29 from this address. The ROM fires it to spot the target, which a lit star rollover, return lane "
 		"or the stationary target awards (manual; the retained gameplay run exercised the stand-up target and the upper and lower star rollovers, switches 4, "
 		"38 and 40), and, after a drain, to restore each player's made targets (manual: `The status of the target is restored for each player after the ball "
 		"enters the outhole and the bonus is collected (memory).`; the retained single-player gameplay run fired the T, second E, O and R knock-down coils "
-		"after its first drain, the four targets then down, and exercised no player change). Placed on the METEOR target it knocks down (table `sw30`); the "
-		"coil sits behind the target and has no object."),
-	9: ("SDU driver Q13, printed load `RT. DROP TARGET` (J5-12, O-B) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 13 as "
-		"`3-Bank Drop Target (Right)`. The ROM's solenoid test shows 13 while public 9 fires. Raises the right three-target bank (9-11; playfield coil sheet "
-		"`RIGHT 3-BANK DROP TARGET` on A3-J5-12 (O-B)). Fired at every serve and when the bank's last target falls; the ROM repeats it about every 1.2 s while "
-		"the host holds all three targets down (retained gameplay run). Projected onto the right three-bank it resets: the mean of the table's own three "
-		"target objects."),
-	10: ("SDU driver Q14, printed load `RT. SLING-SHOT` (J5-11, a struck-through `(-B-)` wire) on the Solenoid Driver schematic 12B-432-S113; the self-test "
-		"card lists solenoid 14 as `Right Sling-Shot`. The ROM's solenoid test shows 14 while public 10 fires. Fired when the right slingshot switch (public "
-		"15) closes in the retained gameplay and variant runs, and not while the game is tilted. Neither known-working script has a SolCallback for it: the "
-		"table's slingshot kicks on its own hit. The playfield coil sheet prints `RIGHT SLING SHOT A3J5-11 (O-W)`, which the definition follows. A wire-colour "
-		"reading only. Placed at the mean of the right slingshot wall's drag points, the rubber the coil kicks; the coil sits under it."),
-	11: ("SDU driver Q9, printed load `MET\"E\" TARGET` (J5-9, O-R) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 09 as "
-		"`6-Bank Drop Targets`. The ROM's solenoid test shows 09 while public 11 fires. Knocks down the METEOR second E target (switch 29), one of the six "
-		"`Drop Target Reset (Each Target)` coils C1-34-3400 of the memory bank; the SDU sheet's load name and the playfield coil sheet's `6-DROP TARGETS` row "
-		"agree on the letter, and both known-working scripts drop target 29 from this address. The ROM fires it to spot the target, which a lit star rollover, "
-		"return lane or the stationary target awards (manual; the retained gameplay run exercised the stand-up target and the upper and lower star rollovers, "
-		"switches 4, 38 and 40), and, after a drain, to restore each player's made targets (manual: `The status of the target is restored for each player "
-		"after the ball enters the outhole and the bonus is collected (memory).`; the retained single-player gameplay run fired the T, second E, O and R "
-		"knock-down coils after its first drain, the four targets then down, and exercised no player change). Placed on the METEOR target it knocks down "
-		"(table `sw29`); the coil sits behind the target and has no object."),
-	12: ("SDU driver Q10, printed load `\"O\" TARGET` (J5-15, B-BLU) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 10 as "
+		"after its first drain, the four targets then down, and exercised no player change). Placed at the retained table's Wall `sw29`, 0.006 from the middle "
+		"of this target's sixth of the bank's slot, whose ends are read on 7 photographs of 4 real boards. That is where the coil acts, a projection: it sits "
+		"behind its target under the board."),
+	12: (
+		"SDU driver Q10, printed load `\"O\" TARGET` (J5-15, B-BLU) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 10 as "
 		"`6-Bank Drop Targets`. The ROM's solenoid test shows 10 while public 12 fires. Knocks down the METEOR O target (switch 28), one of the six `Drop "
 		"Target Reset (Each Target)` coils C1-34-3400 of the memory bank; the SDU sheet's load name and the playfield coil sheet's `6-DROP TARGETS` row agree "
-		"on the letter, and both known-working scripts drop target 28 from this address. The ROM fires it to spot the target, which a lit star rollover, "
-		"return lane or the stationary target awards (manual; the retained gameplay run exercised the stand-up target and the upper and lower star rollovers, "
-		"switches 4, 38 and 40), and, after a drain, to restore each player's made targets (manual: `The status of the target is restored for each player "
-		"after the ball enters the outhole and the bonus is collected (memory).`; the retained single-player gameplay run fired the T, second E, O and R "
-		"knock-down coils after its first drain, the four targets then down, and exercised no player change). Placed on the METEOR target it knocks down "
-		"(table `sw28`); the coil sits behind the target and has no object."),
-	13: ("SDU driver Q12, printed load `METEOR DROP TARGET` (J5-13, O-W) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 12 as "
+		"on the letter, and both known-working scripts drop target 28 from this address. The ROM fires it to spot the target, which a lit star rollover, return "
+		"lane or the stationary target awards (manual; the retained gameplay run exercised the stand-up target and the upper and lower star rollovers, switches "
+		"4, 38 and 40), and, after a drain, to restore each player's made targets (manual: `The status of the target is restored for each player after the ball "
+		"enters the outhole and the bonus is collected (memory).`; the retained single-player gameplay run fired the T, second E, O and R knock-down coils "
+		"after its first drain, the four targets then down, and exercised no player change). Placed at the retained table's Wall `sw28`, 0.004 from the middle "
+		"of this target's sixth of the bank's slot, whose ends are read on 7 photographs of 4 real boards. That is where the coil acts, a projection: it sits "
+		"behind its target under the board."),
+	13: (
+		"SDU driver Q12, printed load `METEOR DROP TARGET` (J5-13, O-W) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 12 as "
 		"`6-Bank Drop Target (Reset)`. The ROM's solenoid test shows 12 while public 13 fires. Raises all six METEOR targets (27-32; the SDU sheet's `METEOR "
 		"DROP TARGET`, the card's `6-Bank Drop Target (Reset)`). The playfield coil sheet does not draw it. Fired at every serve and when the bank's last "
 		"target falls; the ROM repeats it about every 1.2 s while the host holds all six targets down (retained gameplay run). Each completion advances the "
-		"bonus multiplier (manual). The parts list counts four `Drop Target Reset` coils B-27-2300: the three three-bank resets and this one. Projected onto "
-		"the METEOR bank it resets: the mean of the table's own six target objects."),
-	14: ("SDU driver Q11, printed load `\"R\" TARGET` (J5-14, Y-BLU) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 11 as "
+		"bonus multiplier (manual). The parts list counts four `Drop Target Reset` coils B-27-2300: the three three-bank resets and this one. Placed at the "
+		"mean of the retained table's 6 target walls, 0.004 from the middle of the bank's slot, whose ends are read on 7 photographs of 4 real boards. That is "
+		"where the coil acts, a projection: it hangs under the bank and lifts all of its targets together."),
+	14: (
+		"SDU driver Q11, printed load `\"R\" TARGET` (J5-14, Y-BLU) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 11 as "
 		"`6-Bank Drop Targets`. The ROM's solenoid test shows 11 while public 14 fires. Knocks down the METEOR R target (switch 27), one of the six `Drop "
 		"Target Reset (Each Target)` coils C1-34-3400 of the memory bank; the SDU sheet's load name and the playfield coil sheet's `6-DROP TARGETS` row agree "
-		"on the letter, and both known-working scripts drop target 27 from this address. The ROM fires it to spot the target, which a lit star rollover, "
-		"return lane or the stationary target awards (manual; the retained gameplay run exercised the stand-up target and the upper and lower star rollovers, "
-		"switches 4, 38 and 40), and, after a drain, to restore each player's made targets (manual: `The status of the target is restored for each player "
-		"after the ball enters the outhole and the bonus is collected (memory).`; the retained single-player gameplay run fired the T, second E, O and R "
-		"knock-down coils after its first drain, the four targets then down, and exercised no player change). Placed on the METEOR target it knocks down "
-		"(table `sw27`); the coil sits behind the target and has no object."),
-	15: ("SDU driver Q16, printed load `OUT-HOLE` (J5-8, R-B) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 16 as "
-		"`Out-Hole`. The ROM's solenoid test shows 16 while public 15 fires. Kicks the ball resting on the outhole (public 33) into the shooter lane (`Outhole "
-		"Kicker (1) J-26-1100`; playfield coil sheet `OUT HOLE A3J5-8 (R-B)`). Fired when a game starts and to serve the next ball after a drain while play "
-		"continues. In the retained gameplay and variant runs the ROM follows each serve with the four bank resets (public 3, 7, 9 and 13) and repeats the "
-		"serve and the resets while 33 stays closed: about every 1.7 s at a game start and after the variant runs' drains. After the gameplay run's two drains "
-		"in play it also fires the T, second E, O and R knock-down coils (public 8, 11, 12 and 14) after the first serve, and the second serve follows about "
-		"3.0 s after the first (after the first drain as two kicks 0.10 s apart, followed by one set of bank resets). After the last ball's drain the retained "
-		"gameplay trace records no pulse of it in the 30 s the host then holds 33 closed before crediting the next game, so the game ends with the ball in the "
-		"outhole. Not placed: both known-working scripts and the retained table kick the ball from a virtual stack into the shooter lane with a `BallRelease` "
-		"kicker, so no table object marks the coil, and the playfield parts drawing does not show the outhole."),
-	17: ("SDU driver Q17, printed load `N/U` (J5-7) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists no solenoid 17. The ROM's solenoid "
+		"on the letter, and both known-working scripts drop target 27 from this address. The ROM fires it to spot the target, which a lit star rollover, return "
+		"lane or the stationary target awards (manual; the retained gameplay run exercised the stand-up target and the upper and lower star rollovers, switches "
+		"4, 38 and 40), and, after a drain, to restore each player's made targets (manual: `The status of the target is restored for each player after the ball "
+		"enters the outhole and the bonus is collected (memory).`; the retained single-player gameplay run fired the T, second E, O and R knock-down coils "
+		"after its first drain, the four targets then down, and exercised no player change). Placed at the retained table's Wall `sw27`, 0.005 from the middle "
+		"of this target's sixth of the bank's slot, whose ends are read on 7 photographs of 4 real boards. That is where the coil acts, a projection: it sits "
+		"behind its target under the board."),
+	15: (
+		"SDU driver Q16, printed load `OUT-HOLE` (J5-8, R-B) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 16 as `Out-Hole`. "
+		"The ROM's solenoid test shows 16 while public 15 fires. Kicks the ball resting on the outhole (public 33) into the shooter lane (`Outhole Kicker (1) "
+		"J-26-1100`; playfield coil sheet `OUT HOLE A3J5-8 (R-B)`). Fired when a game starts and to serve the next ball after a drain while play continues. In "
+		"the retained gameplay and variant runs the ROM follows each serve with the four bank resets (public 3, 7, 9 and 13) and repeats the serve and the "
+		"resets while 33 stays closed: about every 1.7 s at a game start and after the variant runs' drains. After the gameplay run's two drains in play it "
+		"also fires the T, second E, O and R knock-down coils (public 8, 11, 12 and 14) after the first serve, and the second serve follows about 3.0 s after "
+		"the first (after the first drain as two kicks 0.10 s apart, followed by one set of bank resets). After the last ball's drain the retained gameplay "
+		"trace records no pulse of it in the 30 s the host then holds 33 closed before crediting the next game, so the game ends with the ball in the outhole. "
+		"Placed at the middle of the outhole cut-out, read on 6 photographs of 3 real boards; it lies outside the controls of two of them, of different boards, "
+		"which agree within 0.0055 (see the spatial report). That is where the coil acts, a projection: its plunger lifts the ball out of the outhole. Both "
+		"known-working scripts and the retained table kick the ball from a virtual stack into the shooter lane with a `BallRelease` kicker, so no table object "
+		"marks it."),
+	17: (
+		"SDU driver Q17, printed load `N/U` (J5-7) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists no solenoid 17. The ROM's solenoid "
 		"test shows 17 while public 17 fires. A continuous-section driver (Q17, PIA PB4 on J4 pin 11 [Y-W]) that the SDU sheet wires only to J5 pin 7 marked "
 		"`N/U`; the self-test card lists no solenoid 17 and the parts list no load for it. In the retained runs the ROM drives it only in the power-up "
 		"initialisation pulse it gives all four continuous lines (at power-up and after a slam) and in its own burn-in and solenoid tests: it stays off in "
 		"attract mode, play, drain, tilt and game over. With no load fitted and that pulse explained, it is unused."),
-	18: ("SDU driver Q19, printed load `COIN LOCK-OUT` (J2-8, Y-W) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 19 as `Coin "
+	18: (
+		"SDU driver Q19, printed load `COIN LOCK-OUT` (J2-8, Y-W) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 19 as `Coin "
 		"Lock-Out`. The ROM's solenoid test shows 19 while public 18 fires. A continuous output (Q19, PIA PB5 on J4 pin 9 [BLU-O]) to J2 pin 8 [Y-W] `COIN "
 		"LOCK-OUT` (line label `COIN LD.`); the cabinet sheet draws the coil between the A2J2-2 (G) bus and A3J2-8 (Y-W) with a diode across it. The ROM "
 		"energizes it about 2.5 s after the power-up pulse and keeps it on in attract mode and play (retained gameplay run), and drops it when the credits "
 		"reach the maximum: in the retained coin-bookkeeping run it went off with the coin that brought the credits to 5, the maximum-credits setting at "
 		"PinMAME's default (switches 17-19 OFF)."),
-	19: ("SDU driver Q15, printed load `FLIPPER ENABLE RELAY` (J3-5, Y-W) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 15 "
-		"as `Flippers`. The ROM's solenoid test shows 15 while public 19 fires. A continuous output through driver Q15 (PIA PB6 on J4 pin 8 [BLU-W], `FLIPPER "
-		"DISABLE`) to the `FLIPPER ENABLE RELAY` on the SDU itself: Q15's collector drives coil terminal 8 on the board, and terminal 7 takes the 43 VDC "
-		"supply from J3 pin 5 [Y-W] (CR20 1N4004 across the coil), so the connector pin is the relay's supply, not its drive. The SDU sheet labels that pin "
-		"`TO A2J3-8`; the transformer sheet labels A2J3-9 the `FLIPPER ENABLE RE. BUS` and A2J3-8 11.9 VDC, and the interboard wiring diagram 12B-STD.-110-2 "
-		"wires A2J3-9 to A3J3-5 and A2J3-8 to A3J3-12, so the SDU sheet's `A2J3-8` is a misprint for A2J3-9. Its contacts connect each flipper button (J2-2 "
-		"[BLU] left, J2-1 [R] right) to its flipper coil (J1-8 [G] left, J1-9 [O] right). The ROM raises it when a game starts and drops it on a tilt and at "
-		"game over (retained runs). Neither known-working script gives 19 a SolCallback, but both set `UseSolenoids=2` and load the VPinMAME libraries with "
-		"`LoadVPM \"01000100\", \"Stern.VBS\", 1.2`: stern.vbs declares `Const GameOnSolenoid = 19`, and core.vbs then hands every change of this output to "
+	19: (
+		"SDU driver Q15, printed load `FLIPPER ENABLE RELAY` (J3-5, Y-W) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists solenoid 15 as "
+		"`Flippers`. The ROM's solenoid test shows 15 while public 19 fires. A continuous output through driver Q15 (PIA PB6 on J4 pin 8 [BLU-W], `FLIPPER "
+		"DISABLE`) to the `FLIPPER ENABLE RELAY` on the SDU itself: Q15's collector drives coil terminal 8 on the board, and terminal 7 takes the 43 VDC supply "
+		"from J3 pin 5 [Y-W] (CR20 1N4004 across the coil), so the connector pin is the relay's supply, not its drive. The SDU sheet labels that pin `TO "
+		"A2J3-8`; the transformer sheet labels A2J3-9 the `FLIPPER ENABLE RE. BUS` and A2J3-8 11.9 VDC, and the interboard wiring diagram 12B-STD.-110-2 wires "
+		"A2J3-9 to A3J3-5 and A2J3-8 to A3J3-12, so the SDU sheet's `A2J3-8` is a misprint for A2J3-9. Its contacts connect each flipper button (J2-2 [BLU] "
+		"left, J2-1 [R] right) to its flipper coil (J1-8 [G] left, J1-9 [O] right). The ROM raises it when a game starts and drops it on a tilt and at game "
+		"over (retained runs). Neither known-working script gives 19 a SolCallback, but both set `UseSolenoids=2` and load the VPinMAME libraries with `LoadVPM "
+		"\"01000100\", \"Stern.VBS\", 1.2`: stern.vbs declares `Const GameOnSolenoid = 19`, and core.vbs then hands every change of this output to "
 		"`vpmFlips.TiltSol`, whose `EnableFlippers` enables or disables the flippers and, with `TiltObjects` at its default of 1 (no script changes it), calls "
 		"`vpmNudge.SolGameOn` with the same state. So on a tilt the table's flippers go dead and the thresholds of `vpmNudge.TiltObj` (the thumper bumper and "
 		"both slingshots) rise to 100, so those three stop kicking; in the retained gameplay run the ROM fired nothing for the right slingshot while tilted, "
 		"the only one of the three it exercised. The library restores the thresholds when the game is on again. The scripts' `SolCallback(16) = "
 		"\"vpmNudge.SolGameOn\"` hangs on public 16, an address the MPU-200 never drives, so it never fires: a dead binding that the library makes redundant."),
-	20: ("SDU driver Q18, printed load `N/U` (J2-15) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists no solenoid 18. The ROM's solenoid "
+	20: (
+		"SDU driver Q18, printed load `N/U` (J2-15) on the Solenoid Driver schematic 12B-432-S113; the self-test card lists no solenoid 18. The ROM's solenoid "
 		"test shows 18 while public 20 fires. A continuous-section driver (Q18, PIA PB7 on J4 pin 10 [Y-R]) that the SDU sheet wires only to pins marked `N/U` "
 		"(J2 pin 15, J5 pin 3 and J3 pin 9); the self-test card lists no solenoid 18 and the parts list no load for it. In the retained runs the ROM drives it "
-		"only in the power-up initialisation pulse it gives all four continuous lines (at power-up and after a slam) and in its own burn-in and solenoid "
-		"tests: it stays off in attract mode, play, drain, tilt and game over. With no load fitted and that pulse explained, it is unused."),
-	45: ("PinMAME's synthetic power-winding state for the right side, asserted and released together with public 46 for the whole enabled button closure "
+		"only in the power-up initialisation pulse it gives all four continuous lines (at power-up and after a slam) and in its own burn-in and solenoid tests: "
+		"it stays off in attract mode, play, drain, tilt and game over. With no load fitted and that pulse explained, it is unused."),
+	45: (
+		"PinMAME's synthetic power-winding state for the right side, asserted and released together with public 46 for the whole enabled button closure "
 		"(retained gameplay and variant runs). It is not another coil and does not measure the power winding."),
-	46: ("The lower right flipper and the upper right flipper (parts list `Flipper Left & Right (2)` J-25-500/34-4500; `Flipper Top` J-25-600/34-4500) are "
+	46: (
+		"The lower right flipper and the upper right flipper (parts list `Flipper Left & Right (2)` J-25-500/34-4500; `Flipper Top` J-25-600/34-4500) are "
 		"dual-winding coils hard-wired from the +43 VDC flipper supply A2J1-6 (BLU-W) through the flipper enable relay's contact to the right cabinet button; "
 		"no numbered solenoid driver drives them. The SDU sheet prints the coil return as J1-9 [O] for the right and J1-8 [G] for the left flipper; the "
 		"playfield coil sheet prints the same colours on the other pins (`LEFT FLIPPER A3J1-9 (-G-)`, `RIGHT FLIPPER A3J1-8 (-O-)`), a connector-pin reading "
@@ -1650,15 +1773,21 @@ PINNED_SOLENOID_NOTES = {
 		"the right flipper's drive through a symbol labelled `E.O.S.`, so the right button and public 46 work both right flippers, and both known-working "
 		"scripts' right flipper callback moves both `RightFlipper` and `RightFlipper001`. Public 46 is PinMAME's synthetic held-coil output for the right side "
 		"(FLIP_SW(FLIP_L)); PinMAME also asserts public 45 for the same interval. Both outputs are button states, not measurements of any winding. Placed on "
-		"the retained table's `RightFlipper` and `RightFlipper001` pivots, which its flipper callback moves."),
-	47: ("PinMAME's synthetic power-winding state for the left side, asserted and released together with public 48 for the whole enabled button closure "
+		"the pivots, at the retained table's Flipper `RightFlipper`, 0.000 from the opening of the flipper's shaft, read on 7 photographs of 4 real boards; it "
+		"lies outside the controls of two of them, of different boards, which agree within 0.0042 (see the spatial report) and at the retained table's Flipper "
+		"`RightFlipper001`, 0.002 from the opening of the flipper's shaft, read on 7 photographs of 4 real boards."),
+	47: (
+		"PinMAME's synthetic power-winding state for the left side, asserted and released together with public 48 for the whole enabled button closure "
 		"(retained gameplay and variant runs). It is not another coil and does not measure the power winding."),
-	48: ("The left flipper (parts list `Flipper Left & Right (2)` J-25-500/34-4500) is a dual-winding coil hard-wired from the +43 VDC flipper supply A2J1-6 "
+	48: (
+		"The left flipper (parts list `Flipper Left & Right (2)` J-25-500/34-4500) is a dual-winding coil hard-wired from the +43 VDC flipper supply A2J1-6 "
 		"(BLU-W) through the flipper enable relay's contact to the left cabinet button; no numbered solenoid driver drives it. The SDU sheet prints the coil "
 		"return as J1-9 [O] for the right and J1-8 [G] for the left flipper; the playfield coil sheet prints the same colours on the other pins (`LEFT FLIPPER "
-		"A3J1-9 (-G-)`, `RIGHT FLIPPER A3J1-8 (-O-)`), a connector-pin reading only, and the definition follows the SDU sheet. Public 48 is PinMAME's "
-		"synthetic held-coil output for the left side (FLIP_SW(FLIP_L)); PinMAME also asserts public 47 for the same interval. Both outputs are button states, "
-		"not measurements of any winding. Placed on the retained table's `LeftFlipper` pivot, which its flipper callback moves."),
+		"A3J1-9 (-G-)`, `RIGHT FLIPPER A3J1-8 (-O-)`), a connector-pin reading only, and the definition follows the SDU sheet. Public 48 is PinMAME's synthetic "
+		"held-coil output for the left side (FLIP_SW(FLIP_L)); PinMAME also asserts public 47 for the same interval. Both outputs are button states, not "
+		"measurements of any winding. Placed on the pivot, at the retained table's Flipper `LeftFlipper`, 0.006 from the opening of the flipper's shaft, read "
+		"on 7 photographs of 4 real boards; it lies outside the controls of two of them, of different boards, which agree within 0.0018 (see the spatial "
+		"report)."),
 }
 
 

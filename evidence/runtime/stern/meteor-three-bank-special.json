@@ -1,0 +1,478 @@
+{
+  "driver_ids": [
+    "meteor"
+  ],
+  "extractor": {
+    "id": "tools/meteor_special_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.meteor.1979"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/frontier_dip_harness.py --dip-bank 3=0xC0 --library <libpinmame> --game meteor --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --scenario tools/harness-scenarios/stern/meteor-special-<bank>-<top|middle>-first.json --output <external-run.json>; handle-mechanics 0 and keyboard handling off. Bank 3 is S25-S32 with S31 as 0x40 and S32 as 0x80; the other banks keep the driver's defaults. The ROM starts the special on a place of its own choosing, so a run counts only when the special's lamp of the tested bank is lit just before the first of the three closures. Every switch write is a host stimulus, never a ROM observation. Scores and credits are the displays' seven-segment values read as digits, with the comma bit masked.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "meteor",
+    "observations": {
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            9
+          ],
+          "input_address": 9,
+          "input_kind": "switch",
+          "label": "right-top-first: switch 9 closed first, special lamp 23 lit: 7,000 points, no credit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "right-top-first: switch 10 closed second, special lamp 23 lit: 7,000 points, no credit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            6
+          ],
+          "host_stimulus_switch_addresses": [
+            11
+          ],
+          "input_address": 11,
+          "input_kind": "switch",
+          "label": "right-top-first: switch 11 closed third, special lamp 23 lit: 7,000 points, one credit, the knocker fires and the lamp goes out",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            6
+          ],
+          "host_stimulus_switch_addresses": [
+            11
+          ],
+          "input_address": 11,
+          "input_kind": "switch",
+          "label": "right-middle-first: switch 11 closed first, special lamp 23 lit: 7,000 points, one credit, the knocker fires and the lamp goes out",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            10
+          ],
+          "input_address": 10,
+          "input_kind": "switch",
+          "label": "right-middle-first: switch 10 closed second, special lamp 23 out: 7,000 points, no credit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            9
+          ],
+          "input_address": 9,
+          "input_kind": "switch",
+          "label": "right-middle-first: switch 9 closed third, special lamp 23 out: 7,000 points, no credit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            19
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "top-left-top-first: switch 19 closed first, special lamp 3 lit: 7,000 points, no credit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "top-left-top-first: switch 20 closed second, special lamp 3 lit: 7,000 points, no credit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            6
+          ],
+          "host_stimulus_switch_addresses": [
+            21
+          ],
+          "input_address": 21,
+          "input_kind": "switch",
+          "label": "top-left-top-first: switch 21 closed third, special lamp 3 lit: 7,000 points, one credit, the knocker fires and the lamp goes out",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            6
+          ],
+          "host_stimulus_switch_addresses": [
+            21
+          ],
+          "input_address": 21,
+          "input_kind": "switch",
+          "label": "top-left-middle-first: switch 21 closed first, special lamp 3 lit: 7,000 points, one credit, the knocker fires and the lamp goes out",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            20
+          ],
+          "input_address": 20,
+          "input_kind": "switch",
+          "label": "top-left-middle-first: switch 20 closed second, special lamp 3 out: 7,000 points, no credit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            19
+          ],
+          "input_address": 19,
+          "input_kind": "switch",
+          "label": "top-left-middle-first: switch 19 closed third, special lamp 3 out: 7,000 points, no credit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "lower-left-top-first: switch 22 closed first, special lamp 1 lit: 7,000 points, no credit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "lower-left-top-first: switch 23 closed second, special lamp 1 lit: 7,000 points, no credit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            6
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "lower-left-top-first: switch 24 closed third, special lamp 1 lit: 7,000 points, one credit, the knocker fires and the lamp goes out",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            6
+          ],
+          "host_stimulus_switch_addresses": [
+            24
+          ],
+          "input_address": 24,
+          "input_kind": "switch",
+          "label": "lower-left-middle-first: switch 24 closed first, special lamp 1 lit: 7,000 points, one credit, the knocker fires and the lamp goes out",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "lower-left-middle-first: switch 23 closed second, special lamp 1 out: 7,000 points, no credit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            22
+          ],
+          "input_address": 22,
+          "input_kind": "switch",
+          "label": "lower-left-middle-first: switch 22 closed third, special lamp 1 out: 7,000 points, no credit",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 36,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 33
+          }
+        ],
+        "name": "right-top-first",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/stern.meteor.1979/special/right-top-first/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/meteor-special-right-top-first.json",
+        "scenario_sha256": "90415d0bfe450c620ba292778045c560164f671e176d3979d3d1bf0995c1d419",
+        "self_test_pulses": 0,
+        "sha256": "1b261775a5d883b2397f1df2205dc65d38c242321d8c268aba15373ad221183a",
+        "snapshot_count": 37,
+        "watch_switches": [
+          2,
+          6,
+          9,
+          10,
+          11,
+          16,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          33
+        ]
+      },
+      {
+        "action_count": 36,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 33
+          }
+        ],
+        "name": "right-middle-first",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/stern.meteor.1979/special/right-middle-first/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/meteor-special-right-middle-first.json",
+        "scenario_sha256": "361f99348f00f094621bf6393c25080ca9490bc7a02663d8c253d65046b0e6c1",
+        "self_test_pulses": 0,
+        "sha256": "efe6871dc9d29b8469d0cd3e704b69fec941f685d22c3f33d434191bd6f48197",
+        "snapshot_count": 37,
+        "watch_switches": [
+          2,
+          6,
+          9,
+          10,
+          11,
+          16,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          33
+        ]
+      },
+      {
+        "action_count": 36,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 33
+          }
+        ],
+        "name": "top-left-top-first",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/stern.meteor.1979/special/top-left-top-first/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/meteor-special-top-left-top-first.json",
+        "scenario_sha256": "3ceb06efeaa859e650c08a17ae6d0406a09bf77ba2085d618a5205b70e011002",
+        "self_test_pulses": 0,
+        "sha256": "862f894868df99e8b9c5a672731c386b16a1307bdca3fb657450b91c2f047846",
+        "snapshot_count": 37,
+        "watch_switches": [
+          2,
+          6,
+          9,
+          10,
+          11,
+          16,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          33
+        ]
+      },
+      {
+        "action_count": 36,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 33
+          }
+        ],
+        "name": "top-left-middle-first",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/stern.meteor.1979/special/top-left-middle-first/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/meteor-special-top-left-middle-first.json",
+        "scenario_sha256": "c54c6f95e61b3c8cc7b2cdf3997eaa46f0e21895044d0e1a98047000025ed00f",
+        "self_test_pulses": 0,
+        "sha256": "aa999b20a093eff365cdfe6b7852695504116cc3b150979f9c4510889291efa8",
+        "snapshot_count": 37,
+        "watch_switches": [
+          2,
+          6,
+          9,
+          10,
+          11,
+          16,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          33
+        ]
+      },
+      {
+        "action_count": 36,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 33
+          }
+        ],
+        "name": "lower-left-top-first",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/stern.meteor.1979/special/lower-left-top-first/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/meteor-special-lower-left-top-first.json",
+        "scenario_sha256": "5c35b7d43dc03b533ab1a365e519caede5f0bc09a9da2a96a2de0f6c20cdbe7c",
+        "self_test_pulses": 0,
+        "sha256": "93a0b7473e049841067f509988f56e348c39abc50b9d8dc2aa148e5461139dad",
+        "snapshot_count": 37,
+        "watch_switches": [
+          2,
+          6,
+          9,
+          10,
+          11,
+          16,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          33
+        ]
+      },
+      {
+        "action_count": 36,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 33
+          }
+        ],
+        "name": "lower-left-middle-first",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/stern.meteor.1979/special/lower-left-middle-first/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/meteor-special-lower-left-middle-first.json",
+        "scenario_sha256": "648945b93ce6d1def9ed88a0adc533a9bbc3311c7e18dedbe9d7a8e34b86024a",
+        "self_test_pulses": 0,
+        "sha256": "678c3fbfbbcd2e031b8b87624c563bb018f4e55cea9b995513948f0a2860fe78",
+        "snapshot_count": 37,
+        "watch_switches": [
+          2,
+          6,
+          9,
+          10,
+          11,
+          16,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          33
+        ]
+      }
+    ],
+    "rom_archive_sha256": "ee849e28a5edd2832012c433e6e71713f8c8773c874139ea24bc6d4bb9529438"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "source.sha256 is a directory manifest digest, not a file hash: the SHA-256 recorded in manifest.sha256 beside manifest.json, built by tools/build_external_evidence_manifest.py. Individual run hashes are in runtime.raw_runs[].sha256.",
+    "path": "external:pinmame-review-artifacts/stern.meteor.1979/special",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "85230a2e86a01648767a5c41b722527f1d48ceb76620ccb4d76d69d183ad99ab"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

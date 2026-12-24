@@ -31,21 +31,25 @@ from pinmame_game_defs.jsonio import canonical_bytes, load_json  # noqa: E402
 from pinmame_game_defs.conflicts import unresolved_conflicts  # noqa: E402
 from pinmame_game_defs.schema_validation import validate_against_schema  # noqa: E402
 from pinmame_game_defs.validation import validate_machine  # noqa: E402
+import meteor_board as board  # noqa: E402
 import meteor_data as data  # noqa: E402
+import playfield_register  # noqa: E402
+import meteor_special_evidence as special  # noqa: E402
 import summarize_meteor_runtime as runtime_summary  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFINITION_PATH = Path("machines/partial/stern/meteor-1979.json")
-AUTHOR_READY_PATH = Path("machines/author-ready/stern/meteor-1979.json")
+DEFINITION_PATH = Path("machines/author-ready/stern/meteor-1979.json")
+RETIRED_PARTIAL_PATH = Path("machines/partial/stern/meteor-1979.json")
 SEED_PATH = Path("tools/seeds/stern/meteor-1979.json")
 KNOWLEDGE_PATH = Path("knowledge/stern/meteor-1979.md")
 SPATIAL_REPORT_PATH = Path("reports/spatial/stern/meteor-1979.json")
 SPATIAL_REPORT_MARKDOWN_PATH = Path("reports/spatial/stern/meteor-1979.md")
 RUNTIME_EVIDENCE_PATH = Path("evidence/runtime/stern/meteor-diagnostics-and-gameplay.json")
+SPECIAL_EVIDENCE_PATH = Path("evidence/runtime/stern/meteor-three-bank-special.json")
 EXCERPT_ROOT = "evidence/excerpts/stern.meteor.1979"
-# The residual record PinMAME's second root (meteora) had before this curation; this record carries that driver now.
-RETIRED_PATHS = (Path("machines/partial/stern/meteor-1979-meteora.json"), Path("knowledge/stern/meteor-1979-meteora.md"))
+# The path of the partial record, and the residual record PinMAME's second root (meteora) had before this curation; this record carries that driver now.
+RETIRED_PATHS = (RETIRED_PARTIAL_PATH, Path("machines/partial/stern/meteor-1979-meteora.json"), Path("knowledge/stern/meteor-1979-meteora.md"))
 
 MACHINE_ID = "stern.meteor.1979"
 PINMAME_REVISION = runtime_summary.PINMAME_REVISION
@@ -75,6 +79,8 @@ VPM_LIBRARY_FILES = {"stern.vbs": "b835ce5b0c11c6d268f58c92e534c1677e64cb47e103b
 RAW_RUN_FIELDS = {"action_count", "initial_switches", "name", "nvram_initialization", "scenario_path", "scenario_sha256", "self_test_pulses", "sha256", "snapshot_count", "watch_switches"}
 # SHA-256 of the committed compact runtime evidence, which summarize_meteor_runtime.py --check reproduces from the retained runs.
 RUNTIME_EVIDENCE_SHA256 = "fc93801dc6e255bafcd888576dfd690a98d406c102b76758d0be67bd0c7deac0"
+# SHA-256 of the committed evidence of the six special-award runs, which meteor_special_evidence.py --check reproduces from the retained runs.
+SPECIAL_EVIDENCE_SHA256 = "9bf287b0aabb6409070dea2229a55c0f0175d36f14351a803274a5ca5098f34e"
 # Every field summarize_meteor_runtime.py emits; the curator refuses a compact document that lacks one.
 DOCUMENT_FIELDS = {"driver_ids", "extractor", "format", "machine_ids", "mechanisms", "outputs", "recreation_notes", "runtime", "source", "states", "switches", "version"}
 RUNTIME_FIELDS = {"command_template", "emulator", "game", "observations", "raw_runs", "rom_archive_sha256"}
@@ -143,6 +149,8 @@ PINMAME_COMMITTED = "2026-10-25T20:16:49Z"
 CORPUS_COMMITTED = "2026-07-07T06:37:05Z"
 STANDALONE_COMMITTED = "2026-06-20T08:33:22Z"
 CONTROLLER_COMMITTED = "2026-11-06T12:02:14Z"
+# When the manifest of the special-award runs was written.
+SPECIAL_AT = "2026-12-24T21:56:02Z"
 # When each retained raw run finished (UTC, from the retained run files).
 RUN_AT = {
 	"self-test": "2026-11-20T08:34:15Z", "solenoid-test": "2026-11-20T08:35:59Z", "switch-test": "2026-11-20T08:40:15Z",
@@ -156,15 +164,19 @@ SWITCH_TEST_SOURCE = RUN_SOURCES["switch-test"]
 COIN_SOURCE = RUN_SOURCES["coin-bookkeeping"]
 GAMEPLAY_SOURCE = RUN_SOURCES["gameplay"]
 VARIANT_SOURCES = tuple(RUN_SOURCES[name] for name in runtime_summary.VARIANT_RUNS)
+SPECIAL_RUNS = tuple(special.RUNS)
+SPECIAL_SOURCES = {name: f"runtime.meteor.special-{name}" for name in SPECIAL_RUNS}
 
 BOARD_MPU = "MPU module M-200 A4"
 BOARD_SDU = "Solenoid Driver / Voltage Regulator module SDU B-432 A3"
 BOARD_LDA = "Lamp Driver module LDA-100 B-431 A5"
+# The photographs that show the lower right flipper's second pair of contact leaves, and those that show the general-illumination sockets and the thumper bumper's lit cap.
+SERIES_EOS_PHOTOS = ("photo.meteor.e-underside", "photo.meteor.f-underside")
+GI_PHOTOS = ("photo.meteor.e-sockets", "photo.meteor.d-underside", "photo.meteor.d-play-20", "photo.meteor.d-play-21")
 
-# The three-bank cells whose position the playfield sheet and the known-working scripts read the other way round (see the conflict record).
-CONFLICTED_SWITCHES = (10, 11, 20, 21, 23, 24)
-# Switch placements derived from an object rather than taken from its own centre: the slingshot walls' drag-point means and the dead bumpers' mesh centres.
-PROJECTED_SWITCHES = (12, 13, 15, 16)
+# The switch each three-bank's special is awarded on, which the manual calls the bank's center target: the proof that the playfield sheet's `MID. TARG.` cells are the middle targets.
+CENTER_TARGETS = {"right": 11, "top-left": 21, "lower-left": 24}
+CENTER_LAMPS = {"right": 23, "top-left": 3, "lower-left": 1}
 # Solenoids no known-working script mentions at all.
 UNSCRIPTED_SOLENOIDS = (17, 18, 20)
 # The SDU sheet's load name for each METEOR knock-down coil, by the target switch it drops.
@@ -187,21 +199,11 @@ def normalize(x: float, y: float) -> tuple[float, float]:
 	return round(x / data.TABLE_WIDTH, 6), round(y / data.TABLE_HEIGHT, 6)
 
 
-def object_point(names: list[str]) -> tuple[float, float]:
-	"""The mean of the named objects' raw centres; one name gives that object's own centre."""
-	points = [data.OBJECTS[name][1:3] for name in names]
-	return sum(x for x, _ in points) / len(points), sum(y for _, y in points) / len(points)
+BOARD = board.Board(ROOT)
 
 
-def located(identifier: str, role: str, groups: list[list[str]], *source_refs: str, status: str = "observed") -> dict[str, Any]:
-	"""One placement per object group; a group of several objects is placed at their mean (a projection)."""
-	placements = []
-	for index, names in enumerate(groups, start=1):
-		x, y = normalize(*object_point(names))
-		suffix = f".{index}" if len(groups) > 1 else ""
-		placements.append({"id": f"{identifier}.{role}{suffix}", "role": role, "space": "playfield", "x": x, "y": y,
-			"provenance": provenance(*source_refs, status=status)})
-	return {"status": status, "placements": placements}
+def placed(sentence: str) -> str:
+	return f" Placed {sentence}."
 
 
 def legacy_numeric(address: int) -> list[str]:
@@ -302,10 +304,6 @@ def switch_construction(address: int, cabinet: bool) -> str:
 	return text + "."
 
 
-def three_bank_provenance_status(address: int) -> str:
-	return "conflicted" if address in CONFLICTED_SWITCHES else "validated"
-
-
 def build_inputs(observations: dict[str, Any]) -> list[dict[str, Any]]:
 	inputs: list[dict[str, Any]] = []
 	for address, spec in sorted(data.SERVICE_SWITCHES.items()):
@@ -382,7 +380,8 @@ def build_inputs(observations: dict[str, Any]) -> list[dict[str, Any]]:
 		physical["notes"] = f"Self-test card: `{spec['card']}`; {sheet}. {switch_construction(address, cabinet)} " + spec["notes"]
 		if "quantity" in spec:
 			physical["quantity"] = spec["quantity"]
-		status = three_bank_provenance_status(address)
+		special_refs = [SPECIAL_SOURCES[name] for name in SPECIAL_RUNS if special.RUNS[name] == spec.get("bank")]
+		refs += special_refs
 		item: dict[str, Any] = {
 			"aliases": aliases,
 			"availability": "used",
@@ -392,7 +391,7 @@ def build_inputs(observations: dict[str, Any]) -> list[dict[str, Any]]:
 			"label": spec["label"],
 			"normally_closed": False,
 			"physical": physical,
-			"provenance": provenance(*refs, status=status),
+			"provenance": provenance(*refs),
 			"pulse": bool(spec.get("pulse", False)),
 			"wiring": matrix_wiring(address, cabinet),
 		}
@@ -403,23 +402,25 @@ def build_inputs(observations: dict[str, Any]) -> list[dict[str, Any]]:
 		if cabinet:
 			physical["location"] = spec.get("location", "Coin door and cabinet")
 			item["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE, SELF_TEST_CARD_SOURCE)
-		elif address in data.SWITCH_OBJECTS:
-			names, projection = data.SWITCH_OBJECTS[address]
-			# A baked-mesh primitive's centre comes from the world-space exports, which the extraction source pins.
-			mesh_refs = [EXTRACTION_SOURCE] if any(data.OBJECTS[name][0] == "Primitive" for name in names) else []
-			item["spatial"] = located(spec["id"], "sensor", [[name] for name in names], *TABLE_REFS, MANUAL_SOURCE, *mesh_refs,
-				status="conflicted" if address in CONFLICTED_SWITCHES else "observed")
-			item["provenance"]["source_refs"] = list(dict.fromkeys(item["provenance"]["source_refs"] + [TABLE_SCRIPT_SOURCE, *mesh_refs]))
-			if address in CONFLICTED_SWITCHES:
-				physical["notes"] += " " + projection
-			else:
-				physical["notes"] += " Placed on the retained table's " + " and ".join(f"{data.OBJECTS[name][0]} `{name}`" for name in names) + ", which its script binds to this address."
-				if projection:
-					physical["notes"] += " " + projection
 		else:
-			physical["location"] = "Outhole under the apron"
-			physical["notes"] += (" Not placed: both known-working scripts and the retained table model the outhole as a one-ball virtual stack (`bsTrough.Initsw 0,33,0,0,0,0,0,0`) that "
-				"their `DRAIN` kicker fills and their shooter-lane `BallRelease` kicker empties, so no table object marks this switch, and the playfield parts drawing does not show the outhole.")
+			places = board.SWITCH_PLACES[address]
+			item["spatial"], words = BOARD.place(spec["id"], "sensor", places, provenance, *([TABLE_SCRIPT_SOURCE] if address in data.SWITCH_OBJECTS else []), MANUAL_SOURCE)
+			if address in data.SWITCH_OBJECTS:
+				# A baked-mesh primitive's centre comes from the world-space exports, which the extraction source pins.
+				names, remark = data.SWITCH_OBJECTS[address]
+				mesh_refs = [EXTRACTION_SOURCE] if any(data.OBJECTS[name][0] == "Primitive" for name in names) else []
+				item["provenance"]["source_refs"] = list(dict.fromkeys(item["provenance"]["source_refs"] + [TABLE_SCRIPT_SOURCE, *mesh_refs]))
+			else:
+				remark = None
+			if len(places) > 1:
+				physical["quantity"] = len(places)
+				physical["notes"] += " Two leaf switches in parallel, one at each end of the rubber the ball hits. Rear contact: placed " + words[0] + ". Front contact: placed " + words[1] + "."
+			else:
+				physical["notes"] += placed(words[0])
+			if remark:
+				physical["notes"] += " " + remark
+			if address == 33:
+				physical["location"] = "Outhole under the apron"
 		inputs.append(item)
 
 	for address, (identifier, label, role, wire, connection) in sorted(data.FLIPPER_BUTTONS.items()):
@@ -493,6 +494,8 @@ def build_inputs(observations: dict[str, Any]) -> list[dict[str, Any]]:
 		identifier = f"switch.{side}-flipper-end-of-stroke-contact" + ("s" if side == "right" else "")
 		objects = data.DIRECT_OBJECTS[address]
 		quantity = len(objects)
+		spatial, words = BOARD.place(identifier, "sensor", tuple((f".{index}" if quantity > 1 else "", f"{name}@{board.FLIPPER_OPENINGS[name]}") for index, name in enumerate(objects, start=1)),
+			provenance, MANUAL_SOURCE)
 		extra = ("" if side == "left" else " The right button works two flippers: the sheet draws the upper right flipper with the same two windings and winding-shunt contact, and feeds it "
 			"from the right flipper's drive through a separate series contact labelled `E.O.S.` (physical direct input 6). These two winding-shunt contacts are unlabelled on the sheet.")
 		inputs.append({
@@ -507,15 +510,16 @@ def build_inputs(observations: dict[str, Any]) -> list[dict[str, Any]]:
 				"location": f"{side.title()} flipper assembl" + ("ies" if side == "right" else "y"),
 				"notes": "Hard-wired contact of the dual-winding flipper coil, not a PinMAME switch address. The playfield coil sheet draws each flipper as two windings in series with a contact "
 					"from the top node to the middle node, across the first winding: the end-of-stroke contact of a dual-winding flipper, which conducts at rest and opens at the end of the stroke "
-					f"to insert the hold winding (normally closed).{extra} Placed by projection on the retained table's " + " and ".join(f"`{name}`" for name in objects)
-					+ " pivot" + ("s" if quantity > 1 else "") + ", because the contact is mounted on its flipper assembly and has no object of its own.",
+					f"to insert the hold winding (normally closed).{extra} The contact is mounted on its flipper's assembly, so by projection it is placed " + " and ".join(words) + ".",
 				"quantity": quantity,
 				"switch_type": "leaf",
 			},
 			"provenance": provenance(MANUAL_SOURCE),
 			"pulse": False,
-			"spatial": located(identifier, "sensor", [[name] for name in objects], TABLE_SOURCE, MANUAL_SOURCE),
+			"spatial": spatial,
 		})
+	series = "switch.upper-right-flipper-series-eos-contact"
+	spatial, words = BOARD.place(series, "sensor", (("", "RightFlipper@flipper-right"),), provenance, *SERIES_EOS_PHOTOS, MANUAL_SOURCE)
 	inputs.append({
 		"aliases": [{"namespace": "manual.address", "value": "E.O.S."}],
 		"availability": "used",
@@ -527,15 +531,20 @@ def build_inputs(observations: dict[str, Any]) -> list[dict[str, Any]]:
 		"physical": {
 			"notes": "Hard-wired contact, not a PinMAME switch address. The playfield coil sheet draws the upper right flipper with no drive line of its own: its lower end joins the right "
 				"flipper's drive node (A3J1-8, O) through a contact labelled `E.O.S.`, the only contact on the sheet that carries a label, drawn with the open-contact symbol (two plates and a gap) "
-				"rather than the flag symbol of the winding-shunt contacts. The upper right coil is therefore energized only while this contact is closed (normally open as drawn). The sheet does "
-				"not say which flipper assembly carries it or when it closes; a contact that closes at the end of the lower right flipper's stroke would fire the upper right flipper just after "
-				"the lower one, but no retained source confirms that. PinMAME and both known-working scripts drive the two right flippers together from one callback, and nothing reports this "
-				"contact. Not placed: no source locates it.",
+				"rather than the flag symbol of the winding-shunt contacts. The upper right coil is therefore energized only while this contact is closed (normally open as drawn). "
+				"Photographs of two complete boards from below show which assembly carries it. On one the contact stack of the lower right flipper clearly holds two pairs of leaves, set apart on one wide "
+				"insulator, each pair in front of its own lug of the crank, while the lower left and the upper right flipper hold one pair each, their winding-shunt contact; on the other the lower right stack is just as wide, "
+				"its leaves less clear, and the upper right one again holds a single pair. The second pair on the lower right flipper is this contact. An open contact worked by that crank closes as the lower "
+				"right flipper swings up, so the upper right flipper follows the lower one; that is read from the drawing and the assembly, and how far into the stroke it closes was not measured. "
+				"PinMAME and both known-working scripts drive the two right flippers together from one callback, and nothing reports this contact. The contact is mounted on the lower right flipper's "
+				"assembly, so by projection it is placed " + words[0] + ".",
+			"location": "Lower right flipper assembly",
 			"quantity": 1,
 			"switch_type": "leaf",
 		},
-		"provenance": provenance(MANUAL_SOURCE),
+		"provenance": provenance(MANUAL_SOURCE, *SERIES_EOS_PHOTOS),
 		"pulse": False,
+		"spatial": spatial,
 	})
 	return inputs
 
@@ -604,24 +613,27 @@ def build_solenoid_outputs(observations: dict[str, Any]) -> list[dict[str, Any]]
 		elif spec.get("internal"):
 			physical["location"] = "Backbox"
 			item["spatial"] = not_applicable("internal_nonvisual", MANUAL_SOURCE)
-		elif address in data.SOLENOID_OBJECTS:
-			names, projection = data.SOLENOID_OBJECTS[address]
-			groups = [names] if projection and len(names) > 1 else [[name] for name in names]
-			item["spatial"] = located(spec["id"], "effect", groups, *TABLE_REFS, MANUAL_SOURCE)
-			item["provenance"]["source_refs"] = list(dict.fromkeys(item["provenance"]["source_refs"] + [TABLE_SOURCE, TABLE_SCRIPT_SOURCE]))
-			if projection:
-				physical["notes"] += " " + projection
-			else:
-				physical["notes"] += f" Placed on the retained table's {data.OBJECTS[names[0]][0]} `{names[0]}`, the thumper bumper whose own hit kicks the ball in that table."
 		else:
-			physical["location"] = "Outhole under the apron"
-			physical["notes"] += (" Not placed: both known-working scripts and the retained table kick the ball from a virtual stack into the shooter lane with a `BallRelease` kicker, so no "
-				"table object marks the coil, and the playfield parts drawing does not show the outhole.")
+			place = board.SOLENOID_PLACES[address]
+			item["spatial"], words = BOARD.place(spec["id"], "effect", (("", place),), provenance, MANUAL_SOURCE)
+			if not place.startswith("opening:"):
+				item["provenance"]["source_refs"] = list(dict.fromkeys(item["provenance"]["source_refs"] + [TABLE_SOURCE, TABLE_SCRIPT_SOURCE]))
+			physical["notes"] += placed(words[0])
+			if place.startswith("bank:"):
+				physical["notes"] += " That is where the coil acts, a projection: it hangs under the bank and lifts all of its targets together."
+			elif place.startswith("target:"):
+				physical["notes"] += " That is where the coil acts, a projection: it sits behind its target under the board."
+			elif address == 15:
+				physical["location"] = "Outhole under the apron"
+				physical["notes"] += (" That is where the coil acts, a projection: its plunger lifts the ball out of the outhole. Both known-working scripts and the retained table kick the ball from a virtual "
+					"stack into the shooter lane with a `BallRelease` kicker, so no table object marks it.")
 		outputs.append(item)
 
 	for address, spec in sorted(data.FLIPPERS.items()):
 		power = spec["power"]
 		right = spec["side"] == "right"
+		spatial, words = BOARD.place(spec["id"], "effect", tuple((f".{index}" if right else "", f"{name}@{board.FLIPPER_OPENINGS[name]}") for index, name in enumerate(spec["objects"], start=1)),
+			provenance, TABLE_SCRIPT_SOURCE, MANUAL_SOURCE)
 		pins = ("The SDU sheet prints the coil return as J1-9 [O] for the right and J1-8 [G] for the left flipper; the playfield coil sheet prints the same colours on the other pins "
 			"(`LEFT FLIPPER A3J1-9 (-G-)`, `RIGHT FLIPPER A3J1-8 (-O-)`), a connector-pin reading only, and the definition follows the SDU sheet.")
 		upper = (" The upper right flipper has no drive line of its own: the playfield coil sheet joins its lower end to the right flipper's drive through a symbol labelled `E.O.S.`, so the right "
@@ -644,10 +656,10 @@ def build_solenoid_outputs(observations: dict[str, Any]) -> list[dict[str, Any]]
 					+ ("are dual-winding coils" if right else "is a dual-winding coil") + " hard-wired from the +43 VDC flipper supply A2J1-6 (BLU-W) through the flipper enable relay's contact "
 					f"to the {spec['side']} cabinet button; no numbered solenoid driver drives {'them' if right else 'it'}. {pins}{upper} Public {address} is PinMAME's synthetic held-coil output "
 					f"for the {spec['side']} side (FLIP_SW(FLIP_L)); PinMAME also asserts public {power} for the same interval. Both outputs are button states, not measurements of any winding. "
-					"Placed on the retained table's " + " and ".join(f"`{name}`" for name in spec["objects"]) + " pivot" + ("s" if right else "") + ", which its flipper callback moves."),
+					"Placed on the pivot" + ("s" if right else "") + ", " + " and ".join(words) + "."),
 			},
 			"provenance": provenance(MANUAL_SOURCE, CORE_SOURCE, *runs_seeing_solenoid(observations, address), SCRIPT_SOURCE, STANDALONE_SOURCE, TABLE_SCRIPT_SOURCE),
-			"spatial": located(spec["id"], "effect", [[name] for name in spec["objects"]], *TABLE_REFS, MANUAL_SOURCE),
+			"spatial": spatial,
 			"wiring": {
 				"board": "Hard-wired flipper circuit gated by the flipper enable relay (public 19)",
 				"control_connection": spec["button_conn"],
@@ -828,19 +840,22 @@ def build_lamp_outputs(observations: dict[str, Any]) -> list[dict[str, Any]]:
 			item["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 			item["provenance"] = provenance(*refs, SCRIPT_SOURCE, STANDALONE_SOURCE)
 		else:
-			physical["notes"] += (" Not placed: the retained table, the only one available, draws its inserts with lights that show no bulb mesh, and the manual's playfield parts drawing draws "
-				"the insert circles without lamp numbers, so no source marks the socket.")
+			lights = data.INSERT_LIGHTS[address]
+			item["spatial"], words = BOARD.place(identifier, "emitter", tuple((f".{index}" if len(lights) > 1 else "", f"{light}@{opening}") for index, (light, _, _, opening) in enumerate(lights, start=1)),
+				provenance, TABLE_SCRIPT_SOURCE, MANUAL_SOURCE)
+			# The shoot-again output also lights a backglass bulb, so its bulbs are not counted here.
+			if address != 11:
+				physical["quantity"] = len(lights)
+			physical["notes"] += (" Placed " + " and ".join(words) + ". The script drives " + ("this light" if len(lights) == 1 else "both lights") + " from this lamp, and the feature at "
+				+ ("that opening" if len(lights) == 1 else "each opening") + " is the one the lamp list names.")
 			item["provenance"] = provenance(*refs, SCRIPT_SOURCE, STANDALONE_SOURCE, TABLE_SCRIPT_SOURCE)
 		outputs.append(item)
 	return outputs
 
 
 def build_gi() -> dict[str, Any]:
-	placements = []
-	for index, (x, y, _) in enumerate(sorted(data.GI_BULBS, key=lambda bulb: (bulb[1], bulb[0])), start=1):
-		nx, ny = normalize(x, y)
-		placements.append({"id": f"gi.general-illumination.emitter.{index}", "role": "emitter", "space": "playfield", "x": nx, "y": ny,
-			"provenance": provenance(TABLE_SOURCE, EXTRACTION_SOURCE, status="observed")})
+	spatial, _ = BOARD.place("gi.general-illumination", "emitter", tuple((f".{number}", place) for number, place in sorted(board.GI_PLACES.items())), provenance)
+	placements = spatial["placements"]
 	return {
 		"aliases": [],
 		"availability": "used",
@@ -853,11 +868,15 @@ def build_gi() -> dict[str, Any]:
 				"transformer schematic 12B-16B-6 takes the GEN. ILL. buses off its 7.3 VAC winding (terminals 17 and 18, fuse F5 20 A): the playfield bus on J1-8 (W), the cabinet bus on J2-1 "
 				"(Y-B, return J2-5 G-R) and the backbox buses on J3-10 (O) and J3-11 (R) (returns J3-1 G and J3-2 W). The two sheets print 6 VAC and 7.3 VAC for the same bus; no relay, "
 				"transistor or other switching device is drawn in any of these lines. No sheet prints a bulb count or position; the parts list gives only `Bulbs, #44` 8A-101. "
-				f"Placed on the {len(placements)} connected pieces of the retained table's baked bulb mesh `layer1bulbs`, each with one of its general-illumination lights (`Light<n>`) within 3.6 VPX "
-				"units of its centre; the table's grouping is render membership, not the machine's wiring, so no quantity is asserted, and its backbox and cabinet bulbs are not placed.",
+				f"The playfield has {len(placements)} bulbs, counted on a board photographed from below with its lamp sockets and lighting wires and without its mechanisms, and on complete boards from below: "
+				"two at the rear corners, two under the star at the upper right, two on the island behind the METEOR targets, one behind the stand-up target, four along the left side, three along the right side, "
+				"two beside each slingshot and the bulb in the thumper bumper's cap, whose lamp no controlled lamp output drives and which is lit on photographs of the machine at play. "
+				"Sixteen are placed at the bulbs of the retained table's baked mesh `layer1bulbs`, the two at the rear corners at their openings and the bumper's at the bumper. The table draws a seventeenth "
+				"bulb at the opening at the left end of the arch; that opening and its twin at the right end hold no socket on the boards photographed from below, so none is placed there.",
+			"quantity": len(placements),
 		},
-		"provenance": provenance(MANUAL_SOURCE, TABLE_SOURCE, EXTRACTION_SOURCE),
-		"spatial": {"status": "observed", "placements": placements},
+		"provenance": provenance(MANUAL_SOURCE, TABLE_SOURCE, EXTRACTION_SOURCE, *GI_PHOTOS),
+		"spatial": spatial,
 		"wiring": {"board": "Transformer/rectifier A2, uncontrolled general-illumination buses", "power_connection": "A2J1-8 (playfield); J2-1 (cabinet); J3-10, J3-11 (backbox)",
 			"return_connection": "A2J1-1; J2-5; J3-1, J3-2", "voltage_type": "ac", "nominal_voltage_v": 6},
 	}
@@ -927,11 +946,11 @@ def build_mechanisms() -> list[dict[str, Any]]:
 			f"Three drop targets (switches {switches[0]}, {switches[1]} and {switches[2]} in matrix order) on one reset coil (public {public}, B-27-2300) and no knock-down coils. The playfield "
 			f"parts drawing calls this bank `2-{callout}` and its list prints item 2 as `3-BANK TARGET D-580-1 to 3`, so this bank is D-580-{callout} (the dash number read by matching the "
 			"callout suffix, as the drawing pairs the bumper caps with `13A-32-1 & 3`)."
-			" Home state: all up. The playfield sheet prints the three cells as top, lower and middle target; the known-working scripts bind them as top, middle and lower, and "
-			"the conflict record keeps that open. Each hit advances one lamp of "
+			f" Home state: all up. In matrix order the three switches are the top, the lower and the middle target, as the playfield sheet prints them; the ROM awards the special on switch "
+			f"{CENTER_TARGETS[bank]}, the center target (retained special-award runs). The known-working scripts bind the middle and the lower target the other way round. Each hit advances one lamp of "
 			f"{row} and scores the advanced value; when all three are down the ROM fires the reset, and it repeats the reset about every 1.2 s while the host holds all three targets down (retained gameplay run). When all three missile values "
-			"are equal a rotating WOW (extra ball) lights, and the special the bank lights is awarded on its center target (manual).",
-			MANUAL_SOURCE, SCRIPT_SOURCE, STANDALONE_SOURCE, GAMEPLAY_SOURCE, part=f"D-580-{callout}",
+			f"are equal a rotating WOW (extra ball) lights, and the special that lamp {CENTER_LAMPS[bank]} shows is awarded on the bank's center target (manual). A hit scores what its missile then shows, up to 7,000.",
+			MANUAL_SOURCE, SCRIPT_SOURCE, STANDALONE_SOURCE, GAMEPLAY_SOURCE, *(SPECIAL_SOURCES[name] for name in SPECIAL_RUNS if special.RUNS[name] == bank), part=f"D-580-{callout}",
 		))
 	items += [
 		mechanism(
@@ -954,11 +973,11 @@ def build_mechanisms() -> list[dict[str, Any]]:
 			"dual-winding coil fed from +43 VDC (A2J1-6) through a contact of the flipper enable relay (public 19, SDU driver Q15, CR20 across its coil) to its cabinet button. "
 			"Each coil's winding-shunt end-of-stroke contact is closed at rest and opens at the end of the stroke to insert the hold winding. The upper right flipper has no button or drive line "
 			"of its own: the playfield coil sheet joins its lower end to the right flipper's drive (A3J1-8) through a separate contact labelled `E.O.S.`, drawn as an open contact, so the right "
-			"button works both and the upper right coil is energized only while that contact is closed. The sheet does not say which assembly carries the contact; a contact that closes at "
-			"the end of the lower right flipper's stroke would fire the upper right flipper just after the lower one, but no retained source confirms it. PinMAME and both scripts drive the two "
+			"button works both and the upper right coil is energized only while that contact is closed. The contact is the second pair of leaves on the lower right flipper's assembly (photographs "
+			"of real boards from below), so the upper right flipper follows the lower one; how far into the stroke it closes was not measured. PinMAME and both scripts drive the two "
 			"right flippers together from one callback. The ROM energizes the relay when a game starts and drops it on a tilt and at game over (retained runs). PinMAME publishes 46 (right) and "
 			"48 (left) with 45 and 47 alongside.",
-			MANUAL_SOURCE, CORE_SOURCE, SCRIPT_SOURCE, GAMEPLAY_SOURCE,
+			MANUAL_SOURCE, CORE_SOURCE, SCRIPT_SOURCE, GAMEPLAY_SOURCE, *SERIES_EOS_PHOTOS,
 		),
 		mechanism(
 			"mech.scoring-bumpers", "Two passive scoring bumpers", "other", [], [switch_id[12], switch_id[13]],
@@ -1015,19 +1034,7 @@ def build_relationships() -> list[dict[str, Any]]:
 
 
 def build_conflicts() -> list[dict[str, Any]]:
-	return [{
-		"description": "Which matrix position is the middle target of each three-target bank. The playfield sheet (manual PDF page 36) prints each bank's three cells, in matrix order, as the top, "
-			"lower and middle target: `RT. 3-BANK` `TOP TARG.` (9), `LOWER TARG.` (10) and `MID. TARG.` (11), and the same order for the top left bank (19, 20, 21) and the lower left bank (22, 23, "
-			"24). Both known-working scripts and the retained table bind them top, middle and lower: the object between each bank's top and bottom target writes 10, 20 and 23. Nothing else "
-			"retained names a position: the self-test card lists each bank as one group (`9-11 3-Bank Drop-Targets (Right)`), and the playfield parts drawing does not number the switches. A "
-			"recreation needs the answer because the special the ROM awards on a bank's center target (manual PDF page 15) follows the switch number. Resolution path: boot meteor with option "
-			"switches 14, 31 and 32 set to a special award (14, 31 and 32 all OFF, PinMAME's default, is `No Award`), light a bank's special lamp (1, 3 or 23) and close each of the bank's two lower switches "
-			"alone; the one that awards the special is the center target. tools/run_pinmame_harness.py cannot set option switches yet (libpinmame exports PinmameSetDIP), so the probe needs that "
-			"input added; an owner can also open the switch test and press the middle target of each bank.",
-		"id": "conflict.three-bank-middle-and-lower-target-switches",
-		"path": "inputs[pinmame.input.switch:10|11|20|21|23|24]",
-		"source_refs": [MANUAL_SOURCE, SCRIPT_SOURCE, STANDALONE_SOURCE, TABLE_SCRIPT_SOURCE],
-	}]
+	return []
 
 
 # --- Sources ------------------------------------------------------------------------------------------------------------
@@ -1163,7 +1170,7 @@ def build_sources(root: Path, runtime: dict[str, Any]) -> list[dict[str, Any]]:
 			"locator": f"Meteor by bord with a VR room by Uncle_Paulie, table version 1.0, December 2020 (its info names it `Meteor (Stern 1978)`), {TABLE_BYTES:,} bytes, from the archive "
 				f"`{TABLE_ARCHIVE_FILENAME}` (SHA-256 {TABLE_ARCHIVE_SHA256}) that the operator downloaded from VPUniverse for this curation. Exact playfield bounds left 0, top 0, right "
 				f"{data.TABLE_WIDTH}, bottom {data.TABLE_HEIGHT}; normalized coordinates are x/{data.TABLE_WIDTH} and y/{data.TABLE_HEIGHT}. The geometry source for every located placement. "
-				"Its 302 lights are all bulb-mode and none shows a bulb mesh; the 17 connected pieces of its baked `layer1bulbs` mesh are the general-illumination bulbs.",
+				"Its 302 lights are all bulb-mode and none shows a bulb mesh; the 17 connected pieces of its baked `layer1bulbs` mesh are general-illumination bulbs, one of them at an opening that holds no socket.",
 			"license": "NOASSERTION", "attribution": "bord, VR room by Uncle_Paulie; redistribution rights not granted", "rights": "NOASSERTION"},
 		{"id": TABLE_SCRIPT_SOURCE, "kind": "vpx_script", "uri": f"external:pinmame-vpx-sources/{(EXTRACTION_RELATIVE / 'script.vbs').as_posix()}", "original_filename": "script.vbs",
 			"sha256": TABLE_SCRIPT_SHA256, "acquired_at": "2026-11-20T08:39:39Z",
@@ -1205,12 +1212,39 @@ def build_sources(root: Path, runtime: dict[str, Any]) -> list[dict[str, Any]]:
 			"license": "NOASSERTION",
 			"attribution": "Generated locally from PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
 		})
+	sources += special_award_sources(root)
+	for page, (filename, digest, topic, acquired, shows) in board.PINSIDE_PHOTOS.items():
+		sources.append({"id": board.page_source(page), "kind": "human_review", "uri": f"{board.TOPIC}{topic}", "sha256": digest, "original_filename": filename, "acquired_at": acquired,
+			"locator": f"{shows}. Retained as external:pinmame-manuals/{board.PINSIDE}/{filename}.",
+			"license": "NOASSERTION", "rights": "Rights not asserted; retained locally for curation and not redistributed", "attribution": "Pinside contributor"})
+	for page, (filename, digest, acquired, shows) in board.IPDB_PHOTOS.items():
+		sources.append({"id": board.page_source(page), "kind": "human_review", "uri": f"https://www.ipdb.org/images/1580/{filename}", "sha256": digest, "original_filename": filename, "source_id": IPDB_SOURCE,
+			"acquired_at": acquired, "locator": f"{shows}. Retained as external:pinmame-manuals/{board.IPDB_PICTURES}/{filename}.",
+			"license": "NOASSERTION", "rights": "Rights not asserted; retained locally for curation and not redistributed", "attribution": "Internet Pinball Database picture contributor (Jim Palson)"})
 	return sources
+
+
+def special_award_sources(root: Path) -> list[dict[str, Any]]:
+	"""The six special-award runs, from their committed evidence; refused unless it is the reviewed document and shows the center target of every bank."""
+	payload = (root / SPECIAL_EVIDENCE_PATH).read_bytes()
+	if hashlib.sha256(payload).hexdigest() != SPECIAL_EVIDENCE_SHA256:
+		raise RuntimeError(f"{SPECIAL_EVIDENCE_PATH} is not the reviewed evidence (SHA-256 {SPECIAL_EVIDENCE_SHA256})")
+	if {bank: taker for bank, (_, _, taker) in special.BANK.items()} != CENTER_TARGETS or {bank: lamp for bank, (_, lamp, _) in special.BANK.items()} != CENTER_LAMPS:
+		raise RuntimeError("The special-award evidence disagrees with the center targets")
+	document = json.loads(payload.decode("utf-8"))
+	raw = {run["name"]: run for run in document["runtime"]["raw_runs"]}
+	return [{
+		"id": SPECIAL_SOURCES[name], "kind": "runtime_scenario", "uri": f"{special.RETAINED}/{name}/run.json", "sha256": raw[name]["sha256"], "acquired_at": SPECIAL_AT,
+		"locator": f"tools/frontier_dip_harness.py --dip-bank 3=0xC0 (option switches 31 and 32 ON) with pinmame64.dll SHA-256 {LIBRARY_SHA256} (built from {PINMAME_REVISION[:12]}), driver meteor, ROM archive "
+			f"SHA-256 {ROM_ARCHIVES['meteor']}; scenario {special.scenario_of(name)} (SHA-256 {raw[name]['scenario_sha256']}), fresh state directory. Run manifest SHA-256 {document['source']['sha256']}; compact "
+			f"derived evidence in {SPECIAL_EVIDENCE_PATH.as_posix()} (SHA-256 {SPECIAL_EVIDENCE_SHA256}). acquired_at is the time the run manifest was written.",
+		"license": "NOASSERTION", "attribution": "Generated locally from PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+	} for name in SPECIAL_RUNS]
 
 
 # --- Definition ---------------------------------------------------------------------------------------------------------
 
-MISSING = ["spatial_placement", "unresolved_conflicts"]
+MISSING: list[str] = []
 
 
 def build_drivers() -> list[dict[str, Any]]:
@@ -1272,12 +1306,12 @@ def build_unchecked_definition(root: Path, runtime: dict[str, Any]) -> dict[str,
 				"physical_wiring": "validated",
 				"recreation_knowledge": "validated",
 				"runtime_observation": "validated",
-				"semantic_naming": "conflicted",
-				"spatial_placement": "observed",
+				"semantic_naming": "validated",
+				"spatial_placement": "validated",
 				"variant_coverage": "validated",
 			},
 			"missing": list(MISSING),
-			"status": "partial",
+			"status": "author_ready",
 		},
 		"displays": [
 			{"controller_index": index, "id": identifier, "kind": "segment", "label": label, "provenance": provenance(CORE_SOURCE, MANUAL_SOURCE, GAMEPLAY_SOURCE), "segment_start": start,
@@ -1302,49 +1336,43 @@ def build_unchecked_definition(root: Path, runtime: dict[str, Any]) -> dict[str,
 
 
 def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
-	located_records: list[dict[str, Any]] = []
+	rows: list[dict[str, Any]] = []
 	not_applicable_records: dict[str, list[str]] = {}
-	unplaced: list[dict[str, Any]] = []
-	statuses: dict[str, int] = {}
+	unplaced: list[str] = []
 	for collection in ("inputs", "outputs", "displays"):
 		for item in definition[collection]:
 			spatial = item.get("spatial")
 			binding = item.get("binding", {})
-			record = {"id": item["id"], "group": binding.get("group", "display"), "address": binding.get("device", item.get("controller_index"))}
 			if spatial is None:
-				unplaced.append(record)
+				unplaced.append(item["id"])
 			elif spatial["status"] == "not_applicable":
 				not_applicable_records.setdefault(spatial["reason"], []).append(item["id"])
 			else:
-				located_records.append({**record, "placements": len(spatial["placements"])})
-				for placement in spatial["placements"]:
-					statuses[placement["provenance"]["status"]] = statuses.get(placement["provenance"]["status"], 0) + 1
-	projections = [{"address": address, "group": "pinmame.input.switch", "reason": data.SWITCH_OBJECTS[address][1]} for address in PROJECTED_SWITCHES]
-	projections += [{"address": address, "group": "pinmame.output.solenoid", "reason": reason} for address, (_, reason) in sorted(data.SOLENOID_OBJECTS.items()) if reason]
+				rows += [{"device_id": item["id"], "group": binding["group"], "address": binding["device"], "placement_id": placement["id"], "x": placement["x"], "y": placement["y"],
+					"status": placement["provenance"]["status"], "check": BOARD.checks[placement["id"]]} for placement in spatial["placements"]]
+	if unplaced:
+		raise RuntimeError(f"Meteor devices without a spatial record: {unplaced}")
+	if set(BOARD.openings) - BOARD.used:
+		raise RuntimeError(f"Meteor register positions that place nothing: {sorted(set(BOARD.openings) - BOARD.used)}")
+	projections = [{"address": address, "group": "pinmame.output.solenoid", "reason": "Placed at the middle of the targets it raises; the coil hangs under the bank."} for address in (3, 7, 9, 13)]
+	projections += [{"address": address, "group": "pinmame.output.solenoid", "reason": "Placed on the target it knocks down; the coil sits behind the target under the board."} for address in sorted(KNOCK_DOWN.values())]
+	projections += [{"address": 15, "group": "pinmame.output.solenoid", "reason": "Placed at the outhole, where its plunger lifts the ball."}]
 	projections += [{"address": address, "group": "physical.input.direct", "reason": reason} for address, reason in (
-		(1, "Placed on the left flipper pivot: the end-of-stroke contact is mounted on its flipper assembly."),
-		(2, "Placed on the right flipper pivots: each end-of-stroke contact is mounted on its flipper assembly."))]
-	unplaced_lamps = [item["address"] for item in unplaced if item["group"] == "pinmame.output.lamp"]
+		(1, "Placed at the left flipper's shaft: the end-of-stroke contact is mounted on its assembly."),
+		(2, "Placed at the right flippers' shafts: each end-of-stroke contact is mounted on its flipper's assembly."),
+		(6, "Placed at the lower right flipper's shaft: the contact is the second pair of leaves on that flipper's assembly."))]
+	statuses = {status: sum(row["status"] == status for row in rows) for status in sorted({row["status"] for row in rows})}
 	return {
-		"blockers": [
-			f"No playfield lamp is placed ({len(unplaced_lamps)} of the 60 lamp outputs; the other four are backbox lamps): the retained table, the only Meteor table available, draws every insert "
-			"with lights that show no bulb mesh, and the manual's playfield parts drawing draws the insert circles without lamp numbers, so no source marks a socket (docs/SPATIAL.md, Picking the bulb).",
-			"The outhole switch 33 and the outhole kicker (public 15) are not placed: both known-working scripts and the table model the outhole as a one-ball virtual stack with no object at "
-			"the switch, and the playfield parts drawing does not show the outhole.",
-			"The upper right flipper's series `E.O.S.` contact (physical direct input 6) is not placed: the playfield coil sheet draws it in the circuit only and does not say which flipper "
-			"assembly carries it.",
-			"Every switch, coil and general-illumination placement is `observed` from the one table; no factory-drawing callout check was made, and the manual has no switch or lamp location drawing.",
-			"The placements of the three-banks' middle and lower targets (switches 10, 11, 20, 21, 23 and 24) are `conflicted`: they follow the playfield sheet's matrix labels, which the "
-			"known-working scripts' bindings contradict (the record's conflict).",
-		],
 		"coordinate_convention": {"source_bounds": {"bottom": data.TABLE_HEIGHT, "left": 0.0, "right": data.TABLE_WIDTH, "top": 0.0}, "space": "playfield",
 			"x": f"x/{data.TABLE_WIDTH}; 0=left, 1=right", "y": f"y/{data.TABLE_HEIGHT}; 0=rear/backglass, 1=apron/player"},
+		"definition_sha256": hashlib.sha256(canonical_bytes(definition)).hexdigest(),
 		"excluded_object_classes": [
-			"L<n>, L<n>a and L<n>A lights: insert lights the scripts bind to lamp numbers; none of the table's 302 lights shows a bulb mesh, so none marks a socket",
-			"Light<n> lights: the general-illumination glows, placed through the `layer1bulbs` mesh piece each sits on, not on their own",
 			"LED<n> lights, the LED/led display-segment flashers, the FlBGL backglass flashers, the L13, L45, L61 and L63 and EMReel reels, and the VR room walls and ramps: backbox, desktop and "
 			"render helpers, not playfield devices",
+			"The Light<n> glows: each general-illumination bulb is placed at its piece of the `layer1bulbs` mesh, not on its glow",
+			"The `layer1bulbs` piece at the left end of the arch (Light002): the opening there holds no socket on the boards photographed from below",
 			"<target>y walls (sw9y and the like) and the psw<n> primitives: the drop targets' animation helpers; each target is placed on its own sw<n> wall",
+			"The leftslingshot and rightslingshot walls: the rubbers; the leaf switches and the kickers are placed at their openings",
 			"DRAIN and BallRelease kickers: the one-ball virtual stack's entry and its shooter-lane exit, not the physical outhole",
 			"Gate003 and Gate7 and the TriggerLF, TriggerRF and ballatplunger triggers: passive or helper objects with no controller binding",
 		],
@@ -1352,32 +1380,64 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"manifest_algorithm": "format pinmame-vpx-extraction-manifest v1: every file as sorted relative POSIX path, size and SHA-256, canonical JSON (tools/curate_meteor.py)",
 			"manifest_uri": f"external:pinmame-vpx-sources/{EXTRACTION_MANIFEST_RELATIVE.as_posix()}", "source_ref": EXTRACTION_SOURCE, "total_bytes": EXTRACTION_TOTAL_BYTES,
 			"table_sha256": TABLE_SHA256, "script_sha256": TABLE_SCRIPT_SHA256, "vpxtool_version": VPXTOOL_VERSION},
-		"format": "pinmame-spatial-blockers",
-		"located_records": sorted(located_records, key=lambda item: item["id"]),
+		"format": "pinmame-spatial-audit",
 		"machine_id": MACHINE_ID,
 		"not_applicable_records": {reason: sorted(ids) for reason, ids in sorted(not_applicable_records.items())},
-		"placement_statuses": dict(sorted(statuses.items())),
+		"photo_register": {"seed": board.REGISTER_SEED_PATH.as_posix(), "seed_sha256": hashlib.sha256((ROOT / board.REGISTER_SEED_PATH).read_bytes()).hexdigest(), "read_by": BOARD.seed["read_by"],
+			"manifests": {f"external:pinmame-manuals/{board.PINSIDE}/manifest.json": board.PINSIDE_MANIFEST_SHA256, f"external:pinmame-manuals/{board.IPDB_PICTURES}/manifest.json": board.IPDB_PICTURES_MANIFEST_SHA256},
+			**BOARD.register},
+		"placement_statuses": statuses,
+		"placements": rows,
 		"projections": projections,
 		"readiness": {"missing": definition["coverage"]["missing"], "status": definition["coverage"]["status"], "unresolved_conflicts": len(unresolved_conflicts(definition))},
-		"unplaced_records": sorted(unplaced, key=lambda item: item["id"]),
+		"script_binding_defects": [{"switches": [10, 11, 20, 21, 23, 24], "defect": "Both known-working scripts and the retained table bind the middle and the lower target of each three-bank the other way "
+			"round; the placements follow the playfield sheet and the ROM's special award"}],
+		"unplaced_physical_devices": [],
+		"unresolved": [],
 		"version": 1,
 	}
 
 
 def render_spatial_report(report: dict[str, Any]) -> str:
+	register = report["photo_register"]
+	pages = {page: BOARD.seed["pages"][page] for page in register["pages"]}
+	extrapolated = {name: item["extrapolation"] for name, item in register["positions"].items() if "extrapolation" in item}
 	lines = [
 		"# Meteor (Stern, 1979) spatial review",
 		"",
-		"Status: incomplete. No playfield lamp is placed, every placement is `observed` or `conflicted`, so the machine record stays `partial` at `machines/partial/stern/meteor-1979.json`.",
+		f"Coverage: **{report['readiness']['status']}**. {len(report['placements'])} placements on {len({row['device_id'] for row in report['placements']})} devices, all validated. Cabinet, backbox, option-switch, "
+		"virtual and unused devices carry controlled `not_applicable` records (" + ", ".join(f"{len(ids)} {reason}" for reason, ids in report["not_applicable_records"].items()) + ").",
 		"",
-		f"The geometry source is the retained `{TABLE_FILENAME}` (bord, 1.0, December 2020) at SHA-256 `{TABLE_SHA256}`; its embedded script (SHA-256 `{TABLE_SCRIPT_SHA256}`) is the pinned "
-		f"corpus script with whitespace differences. Exact playfield bounds are left 0, top 0, right {data.TABLE_WIDTH}, bottom {data.TABLE_HEIGHT}, and every canonical coordinate is "
+		"## Coordinate frame",
+		"",
+		f"The frame is the retained `{TABLE_FILENAME}` (bord, 1.0, December 2020) at SHA-256 `{TABLE_SHA256}`; its embedded script (SHA-256 `{TABLE_SCRIPT_SHA256}`) is the pinned "
+		f"corpus script with whitespace differences. Exact playfield bounds are left 0, top 0, right {data.TABLE_WIDTH}, bottom {data.TABLE_HEIGHT}, and a table object is "
 		f"x/{data.TABLE_WIDTH} and y/{data.TABLE_HEIGHT} rounded to six decimal places. Coordinate convention: x=0 left, x=1 right; y=0 rear/backglass, y=1 apron, in normalized VPX/player view.",
+		"",
+		f"Photographs of real boards are registered to that frame. {register['read_by']} Each photograph is fitted by the table objects its controls name (lane triggers, star rollovers, bumpers, flippers and lighting bulbs on "
+		"the bare boards, insert lights as well on the board with its sockets). A control at or near a position takes no part in measuring or checking it. "
+		"A placement is a table object that lies within 0.02 of its opening, or the opening itself; each opening is read on at least two photographs.",
+		"",
+		"## Fits of the photographs",
+		"",
+		"| Photograph | What it shows | Controls | Largest offset | Largest offset when left out |",
+		"| --- | --- | ---: | ---: | ---: |",
+		*(f"| {name} | {pages[name]['locator']} | {page['controls']} | {page['residual_max']} | {page['leave_one_out_max']} |" for name, page in register["pages"].items()),
 		"",
 		"## Evidence decisions",
 		"",
-		"- The script's bindings choose each switch's and coil's object. A switch sits on its trigger, target wall, bumper, stand-up target or spinner; a coil sits on the object it moves, or at "
-		"the mean of the targets a reset coil raises.",
+		f"- Lamps: the scripts bind {sum(len(lights) for lights in data.INSERT_LIGHTS.values())} insert lights to the {len(data.INSERT_LIGHTS)} playfield lamps. Each lies on one insert opening of the board, and the "
+		"feature printed or mounted there is the one the lamp list names. The bulb stands in its socket under the insert. Lamps 5, 9 and 25 light two inserts each, and 27 and 29 an outlane insert and a scoring bumper.",
+		"- Three-banks: the playfield sheet prints each bank's matrix cells top, lower and middle; the known-working scripts bind them top, middle and lower. In six retained runs the ROM awards the "
+		"special, which the manual puts on the center target, on 11, 21 and 24 only, the cells the sheet calls the middle ones. The placements follow the sheet; the crossed binding is a defect of the scripts.",
+		"- Drop targets: each stands in the slot of its bank, so its table wall is checked against its even share of the slot between the slot's two ends.",
+		"- Spinner: its table object is checked by the end of its wire at the round opening of the switch and by the four posts beside the lane that carry its bracket.",
+		"- Slingshots: each has two leaf switches in its two inner round openings and its kicker's arm in the opening between them; the outer two openings hold general-illumination bulbs.",
+		"- Outhole: the blade of the switch reaches into the cut-out from its bracket under the board, so the switch and the kicker's action are placed at the middle of the cut-out.",
+		"- The upper right flipper's series `E.O.S.` contact is the second pair of contact leaves on the lower right flipper's assembly. On one complete board seen from below that flipper's contact stack clearly holds two "
+		"pairs, each in front of its own lug of the crank, and the other two flippers' stacks one pair; on a second board its stack is as wide but its leaves are less clear.",
+		f"- General illumination: {len(board.GI_PLACES)} bulbs. One board photographed from below with only its sockets and lighting wires shows every board-mounted one. The openings at both ends of the arch hold no socket there, although the table "
+		"draws a bulb at the left one. The thumper bumper's cap has its own bulb: it is lit on two photographs of the machine at play, and no controlled lamp names it.",
 		f"- The world-space mesh source is the vpxtool {VPXTOOL_VERSION} `export obj --units vpu` export of the retained table, `{WORLD_OBJ_RELATIVE.as_posix()}` under the VPX sources "
 		f"root (SHA-256 `{WORLD_OBJ_SHA256}`, {WORLD_OBJ_BYTES} bytes, outside Git), whose x and y are playfield VPX units.",
 		"- The two passive scoring bumpers are baked-mesh primitives at the origin, invisible collidables that the export leaves out. Each is placed on the world-space bounding-box "
@@ -1387,32 +1447,43 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		f"`{BUMPERS_VISIBLE_OBJ_RELATIVE.as_posix()}` (SHA-256 `{BUMPERS_VISIBLE_OBJ_SHA256}`, {BUMPERS_VISIBLE_OBJ_BYTES} bytes), adds only those two objects to the table's, "
 		"every other object's vertices unchanged. The exported centres equal the primitive's position plus each local vertex times its size (185.274, no rotation) within 0.0001 VPX "
 		"units, and fall within 1.3 VPX units of each bumper's own light.",
-		"- Lamps are not placed. The table's 302 lights are all bulb-mode, but none shows a bulb mesh, and docs/SPATIAL.md requires a real bulb for a socket.",
-		"- General illumination is placed on the export's world-space bounding-box centres of the 17 connected pieces of the baked `layer1bulbs` mesh, each with a `Light<n>` "
-		"general-illumination light within 3.6 VPX units of its centre. The playfield sheet draws one `GEN. ILLUM` string (feed A2J1-8, return A2J1-1) as a single lamp symbol, so no "
-		"machine source gives the sockets' positions or count, and the placements stay `observed`.",
-		"- The playfield sheet labels each three-bank's matrix cells top, lower and middle; the table binds them top, middle and lower. The placements follow the sheet and are `conflicted` "
-		"until the record's conflict is settled.",
 		"",
 		"## Explicit projections",
 		"",
+		*(f"- {entry['group']} {entry['address']}: {entry['reason']}" for entry in report["projections"]),
+		"",
+		"## Openings outside the controls of a photograph",
+		"",
+		"Each is claimed on photographs of two different boards, whose fits predict the outermost controls when those are left out:",
+		"",
+		*(f"- `{name}`: the boards agree within {claim['disagreement']}; {playfield_register.extrapolation_figures(claim)}." for name, claim in sorted(extrapolated.items())),
+		"",
+		"## Openings that place nothing",
+		"",
+		*(f"- ({hole['x']}, {hole['y']}): {hole['part']}." for hole in register["open_holes"]),
+		"",
+		"## Openings of the board",
+		"",
+		"| Opening | x | y | Offsets of the checks |",
+		"| --- | ---: | ---: | --- |",
+		*(f"| {name} | {item['x']} | {item['y']} | {', '.join('%s %s' % (check.get('page', check.get('object')), check['offset']) for check in item['checks'])} |" for name, item in register["positions"].items()),
+		"",
+		"## Placements",
+		"",
+		"| Placement | x | y | Checked by |",
+		"| --- | ---: | ---: | --- |",
+		*(f"| `{row['placement_id']}` | {row['x']} | {row['y']} | {row['check']} |" for row in report["placements"]),
+		"",
+		"## Excluded table objects",
+		"",
+		*(f"- {entry}" for entry in report["excluded_object_classes"]),
+		"",
+		"## Retained evidence",
+		"",
+		f"- Extraction manifest `{report['extraction']['manifest_uri']}`, SHA-256 `{EXTRACTION_MANIFEST_SHA256}`, {EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES} bytes.",
+		*(f"- Photographs `{uri}`, SHA-256 `{digest}`." for uri, digest in register["manifests"].items()),
+		"",
 	]
-	lines += [f"- {entry['group']} {entry['address']}: {entry['reason']}" for entry in report["projections"]]
-	lines += ["", "## Counts", ""]
-	lines.append(f"- Placements: {sum(item['placements'] for item in report['located_records'])} ({', '.join(f'{count} {name}' for name, count in report['placement_statuses'].items())}) on {len(report['located_records'])} records")
-	for reason, ids in report["not_applicable_records"].items():
-		lines.append(f"- Records with a controlled `{reason}` record: {len(ids)}")
-	lines.append(f"- Records with no spatial key: {len(report['unplaced_records'])}")
-	lines += ["", "## Excluded table objects", ""]
-	lines += [f"- {entry}" for entry in report["excluded_object_classes"]]
-	lines += ["", "## Blockers", ""]
-	lines += [f"- {blocker}" for blocker in report["blockers"]]
-	lines += ["", "## Promotion decision", "",
-		"Promotion to `author_ready` is refused: no playfield lamp has a socket, the outhole has no physical object, every placement rests on one table with no factory-drawing check, and the "
-		"three-banks' middle and lower targets carry an unresolved conflict about their switch numbers. It stays `partial` with "
-		f"`coverage.missing = {json.dumps(report['readiness']['missing'])}`.", "",
-		"## Retained evidence", "",
-		f"- Extraction manifest `{report['extraction']['manifest_uri']}`, SHA-256 `{EXTRACTION_MANIFEST_SHA256}`, {EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES} bytes.", ""]
 	return "\n".join(lines)
 
 
@@ -1420,7 +1491,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 
 KNOWLEDGE = """# Meteor (Stern, 1979)
 
-Coverage: **partial - the controller inventory, wiring, mechanisms and rules are documented and the public addresses proved by the ROM's own tests; no playfield lamp is placed, and which switch is each three-bank's middle target is unresolved**
+Coverage: **author ready - the controller inventory, wiring, mechanisms and rules are documented, the public addresses are proved by the ROM's own tests, and every playfield device is placed and checked on photographs of real boards**
 
 ## Identity and evidence precedence
 
@@ -1444,7 +1515,7 @@ while `meteor`'s run restored the four it had down.
 
 Evidence order is the runbook's. The two pinned corpus scripts (whose `cGameName` is `meteorb`) give runtime bindings, this game's own 40-page manual and its self-test card give construction and
 wiring, pinned PinMAME gives the controller topology, and eleven retained harness runs (burn-in, solenoid test, switch test, a coin and bookkeeping run, a scripted game and one run of each other
-driver held) pair the printed numbers with public addresses and show the ROM's responses. The manual is a 300 dpi one-bit scan whose last pages are the schematic sheets lettered for METEOR.
+driver held) pair the printed numbers with public addresses and show the ROM's responses; six more show which target of each three-bank takes the special. The manual is a 300 dpi one-bit scan whose last pages are the schematic sheets lettered for METEOR.
 
 ## Address translations
 
@@ -1501,18 +1572,22 @@ retained run the final score 539,740 matched the match number 40, and the ROM fi
   notes is the only drop-target memory on the game). The retained single-player run restores T, second E, O and R after each of its first two drains (the second one tilted) and fires
   no restore after the last ball.
 - **Three-banks**: right (9-11, reset 9), top left (19-21, reset 3) and lower left (22-24, reset 7), no knock-downs. Each controls one missile row: right bank the right row (rocket 3), top left the
-  middle row (rocket 2), lower left the left row (rocket 1); each hit advances one lamp of its row.
+  middle row (rocket 2), lower left the left row (rocket 1); each hit advances one lamp of its row and scores what the missile then shows, up to 7,000. In matrix order the switches are the top, the lower
+  and the middle target, so the middle targets are 11, 21 and 24: only these take the bank's special (lamps 23, 3 and 1). A recreation that copies the known-working scripts must swap the middle and
+  the lower target of each bank.
 - **Thumper bumper** (14 fires 2), **slingshots** (16 fires 1, 15 fires 10), two passive **scoring bumpers** (12, 13), the **spinner** (5), the center **stationary target** (4) and a passive ball gate.
 - **Flippers**: three dual-winding coils on two buttons, gated by the flipper enable relay; the upper right flipper hangs off the right flipper's drive through a separate series contact labelled
-  `E.O.S.`, drawn open, so it is energized only while that contact is closed. The sheet does not say which assembly carries it; PinMAME and the scripts move both right flippers together. PinMAME
+  `E.O.S.`, drawn open, so it is energized only while that contact is closed. The contact is the second pair of leaves on the lower right flipper's assembly, worked by a lug of its crank, so the
+  upper flipper follows the lower one; how far into the stroke it closes was not measured. PinMAME and the scripts move both right flippers together. PinMAME
   publishes 46 (right) and 48 (left) with 45 and 47 alongside.
+- **Outhole**: the switch (33) hangs under the board with its blade in the cut-out below the apron; the kicker (15) lifts the ball from there into the shooter lane.
 
 ## Rules summary
 
 From the manual's feature pages: the METEOR end targets score 6,000 and the middle ones 2,000, and each down target adds 600 (end) or 200 (middle) to every spinner spin. Completing the bank advances the
 bonus multiplier 1X-7X (carried over up to 6X; after 7X it resets to 3X for the next ball); from the 5th or 6th reset (option switches 23-24) a lamp steps across the bank for an extra ball. Lit star
 rollovers (2,000 or 6,000), lit return lanes and the lit stationary target spot a METEOR target. Each three-bank hit advances its missile row and scores the value; three equal missile values light a
-rotating WOW (extra ball), and a bank's special is awarded on its center target. The scoring bumpers score 500 or the missile value and advance missile rows 1 and 3 when lit; the outlanes score 3,000
+rotating WOW (extra ball), and a bank's special is awarded on its center target (with option switches 31 and 32 ON the ROM gave one credit and fired the knocker). The scoring bumpers score 500 or the missile value and advance missile rows 1 and 3 when lit; the outlanes score 3,000
 plus 1,000 per missile lamp when lit; the thumper scores 1,000 (three-ball) or 100 (five-ball); the slingshots score 10 and move the lit features unless option switch 25 is ON.
 
 ## Option switches
@@ -1531,15 +1606,16 @@ sound commands add no playfield devices.
 
 ## Disagreements between this game's own documents
 
-- **Three-bank middle and lower targets (unresolved).** The playfield sheet prints each bank's cells top, lower, middle in matrix order (9, 10, 11; 19, 20, 21; 22, 23, 24); both known-working scripts
-  bind the middle object to 10, 20 and 23. The special a bank awards on its center target depends on it. A harness run with a special award set by option switches 14, 31 and 32 would settle it, but
-  `tools/run_pinmame_harness.py` cannot set option switches yet; an owner pressing each middle target in the switch test would also settle it.
 - The SDU sheet and the playfield coil sheet swap the flipper return pins (J1-8 and J1-9) while agreeing on the colours; the thumper's `A3J2-4` on the coil sheet repeats the left slingshot's pin where
   its colour is the SDU's J2-9; the first E knock-down is Y-B on the SDU sheet and Y-W on the coil sheet; the right slingshot's colour is struck through on the SDU sheet. Wiring-detail readings only;
   the SDU sheet is followed except where its own entry is struck out.
 - The lamp list and the lamp driver connector blocks disagree on several pins, and the list prints the lower left bank WOW twice and `2X` on another row's pin; each case is stated on its lamp.
 - The playfield sheet draws credit (6) and coin chute 1 without a diode where the cabinet sheet draws one; the cabinet sheet's chute numbers run opposite to the credit table's.
 - The playfield sheet prints the playfield G.I. string as 6 VAC; the transformer sheet's G.I. winding is 7.3 VAC.
+
+One disagreement is not between the documents: the playfield sheet prints each three-bank's cells top, lower, middle in matrix order (9, 10, 11; 19, 20, 21; 22, 23, 24), while both known-working scripts bind
+the middle object to 10, 20 and 23. The ROM settles it for the sheet. In six runs with a special award set (option switches 31 and 32 ON) and the special lit on one bank, it was awarded when 11, 21 or 24
+closed, whether that switch closed first or last, and never on the other two switches of the bank; the manual's chart puts the special on the center target.
 
 ## Recreation checklist
 
@@ -1550,23 +1626,21 @@ sound commands add no playfield devices.
 - Make each knock-down coil put its METEOR target down so that its switch closes; the ROM spots targets and restores each player's made targets after a drain with them.
 - Bind the right flipper callback to both right flippers.
 - Treat the manual's feature pages and the ROM as the rules authority; the community ROMs change rules or scoring, not hardware.
-- Placements: switches, coils and general illumination come from the retained table and are `observed` (the three-banks' middle and lower targets `conflicted`); lamps are unplaced until a table or
-  drawing marks their sockets.
-
-## What would complete the record
-
-- **Spatial placement**: a Meteor table that models its insert bulbs (or a lamp-location drawing), a second independent table or a factory-drawing callout check for the switches and coils, and an
-  outhole model with an object at 33.
-- **Three-bank middle targets**: the harness probe or owner check described above.
+- Fit nineteen general-illumination bulbs: two at the rear corners, two under the star at the upper right, two on the island behind the METEOR targets, one behind the stand-up target, four along the left
+  side, three along the right side, two beside each slingshot and one in the thumper bumper's cap. The round openings at the two ends of the arch are empty.
+- The lamp under a lit scoring bumper's cap is a controlled lamp: 27 lights the upper left bumper and the right outlane, 29 the upper right bumper and the left outlane.
+- Each slingshot has two leaf switches, one at each end of its rubber, on the one matrix position.
+- Placements come from the retained table where it has an object, and from the openings of real boards where it has none (slingshot switches and kickers, outhole, two rear lighting sockets). Every one is checked
+  on photographs of real boards; the spatial report lists the offsets.
 
 ## Retained table and its defects
 
 The geometry comes from `Meteor (Stern 1979).vpx` by bord with a VR room by Uncle_Paulie (1.0, December 2020), downloaded for this curation. Its script is the pinned corpus script with whitespace
-differences. Its defect, stated on the stand-up target: the target's handler also pulses switch 12 (the upper right scoring bumper) on every hit. With `UseSolenoids=2` the loaded VPinMAME
+differences. Its defects: the stand-up target's handler also pulses switch 12 (the upper right scoring bumper) on every hit, the middle and the lower target of each three-bank write each other's switch, and it draws
+a lighting bulb at the left end of the arch, where the boards have an empty opening. With `UseSolenoids=2` the loaded VPinMAME
 libraries (stern.vbs `GameOnSolenoid = 19`, core.vbs `vpmFlips.TiltSol` and `EnableFlippers`, `TiltObjects` left at 1) follow the flipper enable output 19, so on a tilt the table's flippers
 go dead and its thumper bumper and slingshots stop kicking; the retained run exercised only the right slingshot while tilted, and the ROM fired nothing for it.
-That makes the script's `SolCallback(16) = "vpmNudge.SolGameOn"` redundant; it hangs on an address the MPU-200 never drives and never fires. Its insert lights show no bulb mesh, so they place
-no lamp.
+That makes the script's `SolCallback(16) = "vpmNudge.SolGameOn"` redundant; it hangs on an address the MPU-200 never drives and never fires.
 
 ## Sources
 
@@ -1574,8 +1648,10 @@ no lamp.
   driver, lamp driver and lamp list, cabinet wiring and general illumination.
 - `manual.stern.meteor.self-test-card`: the self-test card's procedure and solenoid and switch lists.
 - `vpx-script.meteor-corpus` and `vpx-script.meteor-standalone`: the pinned known-working corpus scripts.
-- `vpx-table.meteor-bord-1-0`, its embedded script and its retained extraction: the geometry of every placement.
-- `runtime.meteor.*`: eleven isolated harness runs on the pinned `pinmame64.dll`, five of `meteor` (ROM archive SHA-256 `ee849e28a5edd2832012c433e6e71713f8c8773c874139ea24bc6d4bb9529438`) and one each of
+- `vpx-table.meteor-bord-1-0`, its embedded script and its retained extraction: the frame of every placement and most of its points.
+- `photo.meteor.*`: photographs of real boards from Pinside and IPDB, which check every placement.
+- `runtime.meteor.special-*`: six harness runs of `meteor` with option switches 31 and 32 ON, two for each three-bank.
+- The other `runtime.meteor.*` sources: eleven isolated harness runs on the pinned `pinmame64.dll`, five of `meteor` (ROM archive SHA-256 `ee849e28a5edd2832012c433e6e71713f8c8773c874139ea24bc6d4bb9529438`) and one each of
   `meteora`, `meteorb`, `meteorbf`, `meteorc`, `meteord` and `meteorfp`; ROM bytes and raw NVRAM remain outside the repository.
 - `pinmame.core.46e1a01a0f73`: driver declarations, MPU-200 implementation, public-address conversion and display layouts.
 """
@@ -1658,19 +1734,17 @@ def products(root: Path = ROOT) -> dict[Path, bytes]:
 
 
 def generate(root: Path = ROOT) -> None:
-	if (root / AUTHOR_READY_PATH).exists():
-		raise RuntimeError("Refusing to overwrite an author-ready Meteor artifact")
+	if (root / DEFINITION_PATH).exists():
+		raise RuntimeError("Refusing to overwrite the author-ready Meteor definition; delete it first to regenerate")
 	for path, payload in products(root).items():
 		(root / path).parent.mkdir(parents=True, exist_ok=True)
 		(root / path).write_bytes(payload)
 
 
 def check(root: Path = ROOT) -> None:
-	if (root / AUTHOR_READY_PATH).exists():
-		raise RuntimeError("A Meteor author-ready definition is present although the record is partial")
 	for path in RETIRED_PATHS:
 		if (root / path).exists():
-			raise RuntimeError(f"The retired Meteor residual artifact is still present: {path}")
+			raise RuntimeError(f"A retired Meteor artifact is still present: {path}")
 	for path, payload in products(root).items():
 		if not (root / path).is_file() or (root / path).read_bytes() != payload:
 			raise RuntimeError(f"Meteor deterministic artifact missing or drifted: {path}")

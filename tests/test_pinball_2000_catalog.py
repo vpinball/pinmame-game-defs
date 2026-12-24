@@ -98,12 +98,13 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# White Water's likewise.
 		self.assertEqual(
 			{
-				"author_ready_count": 102,
+		# Meteor's too.
+				"author_ready_count": 103,
 				"driver_count": 2981,
 				"game_count": 820,
 				"machine_count": 843,
 				"non_game_count": 23,
-				"partial_count": 715,
+				"partial_count": 714,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

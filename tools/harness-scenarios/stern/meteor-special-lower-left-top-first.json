@@ -1,0 +1,277 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "meteor",
+  "initial_switches": [
+    {
+      "switch": 33,
+      "state": 1
+    }
+  ],
+  "watch_switches": [
+    33
+  ],
+  "notes": "Which target of the lower-left bank takes the special. Run with option switches 31 and 32 on and 14 off (bank 3 = 0xC0), the manual's `Replay` for a special and 70,000 for a WOW. Completing each three-bank three times brings its missile row to 7K, which lights the special; the slingshots move it. Then the bank's targets are closed one at a time, switch 22 first.",
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 25,
+      "label": "power-up test and boot stabilization"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "center coin chute, coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "center coin chute, coin 2"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 6,
+      "channel": "solenoid",
+      "addresses": [
+        15
+      ],
+      "hold_ms": 150,
+      "settle_s": 6,
+      "max_pulses": 1,
+      "label": "credit button starts a game and the outhole kicker serves"
+    },
+    {
+      "type": "set_switch",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 3.0,
+      "label": "served ball leaves the outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "right bank, time 1: switch 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "right bank, time 1: switch 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "right bank, time 1: switch 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "right bank, time 2: switch 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "right bank, time 2: switch 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "right bank, time 2: switch 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 9,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "right bank, time 3: switch 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "right bank, time 3: switch 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "right bank, time 3: switch 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "top-left bank, time 1: switch 19"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "top-left bank, time 1: switch 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "top-left bank, time 1: switch 21"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "top-left bank, time 2: switch 19"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "top-left bank, time 2: switch 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "top-left bank, time 2: switch 21"
+    },
+    {
+      "type": "pulse",
+      "switch": 19,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "top-left bank, time 3: switch 19"
+    },
+    {
+      "type": "pulse",
+      "switch": 20,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "top-left bank, time 3: switch 20"
+    },
+    {
+      "type": "pulse",
+      "switch": 21,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "top-left bank, time 3: switch 21"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "lower-left bank, time 1: switch 22"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "lower-left bank, time 1: switch 23"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "lower-left bank, time 1: switch 24"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "lower-left bank, time 2: switch 22"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "lower-left bank, time 2: switch 23"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "lower-left bank, time 2: switch 24"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "lower-left bank, time 3: switch 22"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "lower-left bank, time 3: switch 23"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "lower-left bank, time 3: switch 24"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 16,
+      "channel": "lamp",
+      "addresses": [
+        1
+      ],
+      "hold_ms": 100,
+      "settle_s": 2.0,
+      "max_pulses": 30,
+      "label": "left slingshot until the special stands on the lower-left bank (lamp 1)"
+    },
+    {
+      "type": "pulse",
+      "switch": 22,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "special on the lower-left bank: switch 22"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "special on the lower-left bank: switch 23"
+    },
+    {
+      "type": "pulse",
+      "switch": 24,
+      "hold_ms": 100,
+      "settle_s": 2.5,
+      "label": "special on the lower-left bank: switch 24"
+    }
+  ]
+}

@@ -231,9 +231,9 @@ for _bank, _addresses in (("right", (9, 10, 11)), ("top-left", (19, 20, 21)), ("
 			"id": f"switch.{_bank}-bank-{_position}-target", "label": f"{_label} {_position} target", "type": "leaf", "drop": True, "card": _card, "matrix": f"{_printed} / {_suffix}",
 			"bank": _bank, "position": _position,
 			"notes": f"The {_position} target of the {_label.lower()} drop-target bank (playfield parts `3-BANK TARGET D-580-1 to 3`), raised by its reset coil ({_reset}); it has no knock-down coil. "
-				"Closed while the target is down. The playfield sheet prints the bank's three cells in matrix order as top, lower and middle target, which the known-working scripts bind as top, "
-				"middle and lower (see the conflict record). Each hit advances the bank's row of missile "
-				"lamps and scores the advanced value (manual); the special the bank lights is awarded on its center target (manual, special award chart)."
+				"Closed while the target is down. The playfield sheet prints the bank's three cells in matrix order as top, lower and middle target, and the ROM confirms the middle one: the special "
+				"the bank lights, which the manual (special award chart) puts on its center target, is awarded on the switch the sheet calls the middle target alone, whichever target falls first (six retained runs). Each hit advances the bank's row of missile "
+				"lamps and scores the advanced value (manual)."
 				+ (" In the retained gameplay run the host closed this address last of the bank's three, and the ROM fired the bank's reset coil." if _position == "middle" else ""),
 		}
 # The six-target METEOR bank: 32 is M, then E, T, E, O and R (27).
@@ -257,8 +257,8 @@ for _address in sorted(UNUSED_SWITCHES):
 
 # Flipper buttons: PinMAME synthetic switches 81-84 (FLIP_SW(FLIP_L)): right 82, left 84; 81/83 are the generic upper positions.
 FLIPPER_BUTTONS = {
-	82: ("switch.right-flipper-button", "Right flipper button", "flipper.button.right", "R", "A3J2-1"),
-	84: ("switch.left-flipper-button", "Left flipper button", "flipper.button.left", "BLU", "A3J2-2"),
+	82: ("switch.right-flipper-button", "Right flipper button", "flipper.lower.right.button", "R", "A3J2-1"),
+	84: ("switch.left-flipper-button", "Left flipper button", "flipper.lower.left.button", "BLU", "A3J2-2"),
 }
 UNUSED_FLIPPER_POSITIONS = {
 	81: ("switch.upper-right-flipper-position", "Upper right flipper button position (no separate button)"),
@@ -626,36 +626,81 @@ GI_BULBS: tuple[tuple[float, float, str], ...] = (
 	(227.648387088, 1433.167665867, "Light011"), (640.227461454, 1440.064861065, "Light010"),
 )
 
+# Lamp -> the table's insert lights that the scripts drive from it, with each light's centre and the register's name of its insert opening in the board.
+INSERT_LIGHTS: dict[int, tuple[tuple[str, float, float, str], ...]] = {
+	1: (("L1", 175.04298, 951.6016, "special-ll"),),
+	2: (("L2", 327.70132, 1016.99774, "r1-4"),),
+	3: (("L3", 199.71909, 614.71686, "special-tl"),),
+	4: (("L4", 372.95462, 1017.14374, "r2-4"),),
+	5: (("L5", 575.81683, 914.6301, "spot-su"), ("L5a", 275.92978, 251.94101, "star-middle"),),
+	6: (("L6", 420.6295, 1017.523, "r3-4"),),
+	7: (("L7", 574.75385, 757.98065, "special-su"),),
+	8: (("L8", 547.98785, 434.43478, "wow-e2"),),
+	9: (("L9", 737.6218, 1273.7815, "spot-right"), ("L9a", 218.04393, 317.64374, "star-lower"),),
+	10: (("L10", 505.46683, 378.72772, "drop-e2"),),
+	11: (("L11", 433.82108, 1467.5056, "shoot-again"),),
+	12: (("L12", 724.8382, 665.2352, "spinner-c"),),
+	14: (("L14", 575.0576, 834.02936, "wow-su"),),
+	15: (("L15", 595.75085, 1207.5775, "mult-1"),),
+	17: (("L17", 327.65503, 880.01715, "r1-7"),),
+	18: (("L18", 326.79117, 1066.8602, "r1-3"),),
+	19: (("L19", 374.1372, 880.16223, "r2-7"),),
+	20: (("L20", 372.04843, 1066.9076, "r2-3"),),
+	21: (("L21", 420.7195, 880.28705, "r3-7"),),
+	22: (("L22", 420.7502, 1067.8683, "r3-3"),),
+	23: (("L23", 700.2161, 958.676, "special-r"),),
+	24: (("L24", 502.19284, 466.05914, "wow-t"),),
+	25: (("L25", 129.37086, 1266.4386, "spot-left"), ("L25a", 335.38245, 188.94112, "star-upper"),),
+	26: (("L26", 460.1209, 410.17633, "drop-t"),),
+	27: (("L27", 811.26324, 1478.4413, "collect-right"), ("L27A", 94.79994, 326.324, "dead-left"),),
+	28: (("L28", 704.2958, 707.20044, "spinner-d"),),
+	29: (("L29", 57.74217, 1462.0681, "collect-left"), ("L29A", 649.38617, 223.35846, "dead-right"),),
+	30: (("L30", 722.61304, 1018.4568, "wow-r3"),),
+	31: (("L31", 594.9838, 1148.5682, "mult-2"),),
+	33: (("L33", 327.95856, 923.82947, "r1-6"),),
+	34: (("L34", 327.5079, 1111.0355, "r1-2"),),
+	35: (("L35", 373.28107, 923.9921, "r2-6"),),
+	36: (("L36", 373.02133, 1111.0256, "r2-2"),),
+	37: (("L37", 421.41016, 923.8617, "r3-6"),),
+	38: (("L38", 421.08585, 1110.9172, "r3-2"),),
+	39: (("L39", 639.2356, 370.25037, "wow-r"),),
+	40: (("L40", 457.68115, 497.91156, "wow-e1"),),
+	41: (("L41", 597.13416, 314.75403, "drop-r"),),
+	42: (("L42", 415.63983, 442.40555, "drop-e1"),),
+	43: (("L43", 764.627, 581.77374, "spinner-a"),),
+	44: (("L44", 684.6964, 748.6683, "spinner-e"),),
+	46: (("L46", 192.24284, 676.729, "wow-tl"),),
+	47: (("L47", 597.63, 1087.1205, "mult-4"),),
+	49: (("L49", 327.51022, 969.8958, "r1-5"),),
+	50: (("L50", 327.42236, 1157.946, "r1-1"),),
+	51: (("L51", 373.24362, 970.04425, "r2-5"),),
+	52: (("L52", 372.90698, 1157.8966, "r2-1"),),
+	53: (("L53", 420.80692, 969.7572, "r3-5"),),
+	54: (("L54", 420.8807, 1158.0145, "r3-1"),),
+	55: (("L55", 592.87604, 402.94626, "wow-o"),),
+	56: (("L56", 412.45, 530.24054, "wow-m"),),
+	57: (("L57", 550.6808, 347.29898, "drop-o"),),
+	58: (("L58", 370.3413, 474.46475, "drop-m"),),
+	59: (("L59", 744.2112, 624.2425, "spinner-b"),),
+	60: (("L60", 664.45734, 789.9526, "spinner-f"),),
+	62: (("L62", 154.11943, 1011.14844, "wow-ll"),),
+}
+
 # Matrix switch -> the table object(s) placed for it, and the note for a projection or a defective binding.
-_MID_LOW = ("The retained table and both known-working scripts bind the middle and the lower target of this bank the other way round: their object `{obj}` at the bank's {where} writes this "
-	"switch. The definition follows the playfield sheet's wiring and places this switch on the bank's {place} target object, but which reading is right is an open conflict (see the "
-	"conflict record): the special the ROM awards on a bank's center target follows the switch number.")
+_MID_LOW = ("The retained table and both known-working scripts bind the middle and the lower target of this bank the other way round, a defect of theirs: their object `{obj}` at the bank's {where} writes this "
+	"switch. This switch is the bank's {place} target: the playfield sheet prints it so, and the ROM awards the bank's special, which the manual puts on the center target, on the switch the sheet calls the middle one.")
 SWITCH_OBJECTS: dict[int, tuple[list[str], str | None]] = {
 	4: (["tsw4"], "The retained table's stand-up target handler also pulses switch 12 (`PrimStandupTgtHit 12, Tsw4, PrimT4` before `vpmTimer.PulseSw 4`), so in that table every hit on the stand-up "
 		"target also scores the upper right scoring bumper; a defect of the table."),
 	5: (["sw5"], None),
 	9: (["sw9"], None), 10: (["sw11"], _MID_LOW.format(obj="sw10", where="middle", place="bottom")), 11: (["sw10"], _MID_LOW.format(obj="sw11", where="bottom", place="middle")),
-	12: (["bumper2"], "Placed on the world-space centre of the table's collidable dead-bumper mesh `bumper2` (its `Bumper2_Hit` pulses 12), taken from the export of the visibility-only derivative that makes it visible; it coincides within 0.4 VPX units with the bumper's light `L29A`."),
-	13: (["bumper3"], "Placed on the world-space centre of the table's collidable dead-bumper mesh `bumper3` (its `Bumper3_Hit` pulses 13), taken from the export of the visibility-only derivative that makes it visible; it coincides within 1.3 VPX units with the bumper's light `L27A`."),
+	12: (["bumper2"], "That point is the world-space centre of the table's collidable dead-bumper mesh `bumper2` (its `Bumper2_Hit` pulses 12), taken from the export of the visibility-only derivative that makes it visible; it coincides within 0.4 VPX units with the bumper's light `L29A`."),
+	13: (["bumper3"], "That point is the world-space centre of the table's collidable dead-bumper mesh `bumper3` (its `Bumper3_Hit` pulses 13), taken from the export of the visibility-only derivative that makes it visible; it coincides within 1.3 VPX units with the bumper's light `L27A`."),
 	14: (["bumper1"], None),
-	15: (["rightslingshot"], "Placed at the mean of the right slingshot wall's own drag points, a projection onto the rubber, not a measured leaf-switch position; the script reports the switch from the wall's own slingshot event."),
-	16: (["leftslingshot"], "Placed at the mean of the left slingshot wall's own drag points, a projection onto the rubber, not a measured leaf-switch position; the script reports the switch from the wall's own slingshot event."),
 	19: (["sw19"], None), 20: (["sw21"], _MID_LOW.format(obj="sw20", where="middle", place="bottom")), 21: (["sw20"], _MID_LOW.format(obj="sw21", where="bottom", place="middle")),
 	22: (["sw22"], None), 23: (["sw24"], _MID_LOW.format(obj="sw23", where="middle", place="bottom")), 24: (["sw23"], _MID_LOW.format(obj="sw24", where="bottom", place="middle")),
 	**{address: ([f"sw{address}"], None) for address in range(27, 33)},
 	34: (["sw34"], None), 35: (["sw35"], None), 36: (["sw36"], None), 37: (["sw37"], None), 38: (["sw38"], None), 39: (["sw39"], None), 40: (["sw40"], None),
 }
-# Solenoid -> object(s) and, for a projection, why.
-SOLENOID_OBJECTS: dict[int, tuple[list[str], str | None]] = {
-	1: (["leftslingshot"], "Placed at the mean of the left slingshot wall's drag points, the rubber the coil kicks; the coil sits under it."),
-	2: (["bumper1"], None),
-	3: (["sw19", "sw20", "sw21"], "Projected onto the top left three-bank it resets: the mean of the table's own three target objects. The reset coil sits under the bank and has no object."),
-	7: (["sw22", "sw23", "sw24"], "Projected onto the lower left three-bank it resets: the mean of the table's own three target objects."),
-	9: (["sw9", "sw10", "sw11"], "Projected onto the right three-bank it resets: the mean of the table's own three target objects."),
-	10: (["rightslingshot"], "Placed at the mean of the right slingshot wall's drag points, the rubber the coil kicks; the coil sits under it."),
-	13: ([f"sw{n}" for n in range(27, 33)], "Projected onto the METEOR bank it resets: the mean of the table's own six target objects."),
-	**{address: ([f"sw{spec['letter']}"], f"Placed on the METEOR target it knocks down (table `sw{spec['letter']}`); the coil sits behind the target and has no object.")
-		for address, spec in SOLENOIDS.items() if "letter" in spec},
-}
-# Each side's end-of-stroke contacts are placed on that side's flipper pivots.
+# Each side's winding-shunt end-of-stroke contacts are placed at that side's flipper pivots.
 DIRECT_OBJECTS = {1: ("LeftFlipper",), 2: ("RightFlipper", "RightFlipper001")}

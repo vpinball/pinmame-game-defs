@@ -1,11 +1,4 @@
 {
-  "blockers": [
-    "No playfield lamp is placed (56 of the 60 lamp outputs; the other four are backbox lamps): the retained table, the only Meteor table available, draws every insert with lights that show no bulb mesh, and the manual's playfield parts drawing draws the insert circles without lamp numbers, so no source marks a socket (docs/SPATIAL.md, Picking the bulb).",
-    "The outhole switch 33 and the outhole kicker (public 15) are not placed: both known-working scripts and the table model the outhole as a one-ball virtual stack with no object at the switch, and the playfield parts drawing does not show the outhole.",
-    "The upper right flipper's series `E.O.S.` contact (physical direct input 6) is not placed: the playfield coil sheet draws it in the circuit only and does not say which flipper assembly carries it.",
-    "Every switch, coil and general-illumination placement is `observed` from the one table; no factory-drawing callout check was made, and the manual has no switch or lamp location drawing.",
-    "The placements of the three-banks' middle and lower targets (switches 10, 11, 20, 21, 23 and 24) are `conflicted`: they follow the playfield sheet's matrix labels, which the known-working scripts' bindings contradict (the record's conflict)."
-  ],
   "coordinate_convention": {
     "source_bounds": {
       "bottom": 1976.4706,
@@ -17,11 +10,13 @@
     "x": "x/952.9412; 0=left, 1=right",
     "y": "y/1976.4706; 0=rear/backglass, 1=apron/player"
   },
+  "definition_sha256": "c451413c5e6c050932cae63dcc21be1bfc7506b3d18ff532786e908032bb005c",
   "excluded_object_classes": [
-    "L<n>, L<n>a and L<n>A lights: insert lights the scripts bind to lamp numbers; none of the table's 302 lights shows a bulb mesh, so none marks a socket",
-    "Light<n> lights: the general-illumination glows, placed through the `layer1bulbs` mesh piece each sits on, not on their own",
     "LED<n> lights, the LED/led display-segment flashers, the FlBGL backglass flashers, the L13, L45, L61 and L63 and EMReel reels, and the VR room walls and ramps: backbox, desktop and render helpers, not playfield devices",
+    "The Light<n> glows: each general-illumination bulb is placed at its piece of the `layer1bulbs` mesh, not on its glow",
+    "The `layer1bulbs` piece at the left end of the arch (Light002): the opening there holds no socket on the boards photographed from below",
     "<target>y walls (sw9y and the like) and the psw<n> primitives: the drop targets' animation helpers; each target is placed on its own sw<n> wall",
+    "The leftslingshot and rightslingshot walls: the rubbers; the leaf switches and the kickers are placed at their openings",
     "DRAIN and BallRelease kickers: the one-ball virtual stack's entry and its shooter-lane exit, not the physical outhole",
     "Gate003 and Gate7 and the TriggerLF, TriggerRF and ballatplunger triggers: passive or helper objects with no controller binding"
   ],
@@ -37,291 +32,7 @@
     "total_bytes": 115729773,
     "vpxtool_version": "git:v0.33.3"
   },
-  "format": "pinmame-spatial-blockers",
-  "located_records": [
-    {
-      "address": 48,
-      "group": "pinmame.output.solenoid",
-      "id": "device.left-flipper",
-      "placements": 1
-    },
-    {
-      "address": 1,
-      "group": "pinmame.output.solenoid",
-      "id": "device.left-slingshot",
-      "placements": 1
-    },
-    {
-      "address": 7,
-      "group": "pinmame.output.solenoid",
-      "id": "device.lower-left-bank-reset",
-      "placements": 1
-    },
-    {
-      "address": 13,
-      "group": "pinmame.output.solenoid",
-      "id": "device.meteor-bank-reset",
-      "placements": 1
-    },
-    {
-      "address": 5,
-      "group": "pinmame.output.solenoid",
-      "id": "device.meteor-first-e-knock-down",
-      "placements": 1
-    },
-    {
-      "address": 4,
-      "group": "pinmame.output.solenoid",
-      "id": "device.meteor-m-knock-down",
-      "placements": 1
-    },
-    {
-      "address": 12,
-      "group": "pinmame.output.solenoid",
-      "id": "device.meteor-o-knock-down",
-      "placements": 1
-    },
-    {
-      "address": 14,
-      "group": "pinmame.output.solenoid",
-      "id": "device.meteor-r-knock-down",
-      "placements": 1
-    },
-    {
-      "address": 11,
-      "group": "pinmame.output.solenoid",
-      "id": "device.meteor-second-e-knock-down",
-      "placements": 1
-    },
-    {
-      "address": 8,
-      "group": "pinmame.output.solenoid",
-      "id": "device.meteor-t-knock-down",
-      "placements": 1
-    },
-    {
-      "address": 9,
-      "group": "pinmame.output.solenoid",
-      "id": "device.right-bank-reset",
-      "placements": 1
-    },
-    {
-      "address": 46,
-      "group": "pinmame.output.solenoid",
-      "id": "device.right-flippers",
-      "placements": 2
-    },
-    {
-      "address": 10,
-      "group": "pinmame.output.solenoid",
-      "id": "device.right-slingshot",
-      "placements": 1
-    },
-    {
-      "address": 2,
-      "group": "pinmame.output.solenoid",
-      "id": "device.thumper-bumper",
-      "placements": 1
-    },
-    {
-      "address": 3,
-      "group": "pinmame.output.solenoid",
-      "id": "device.top-left-bank-reset",
-      "placements": 1
-    },
-    {
-      "address": 1,
-      "group": "physical.output.gi",
-      "id": "gi.general-illumination",
-      "placements": 17
-    },
-    {
-      "address": 1,
-      "group": "physical.input.direct",
-      "id": "switch.left-flipper-end-of-stroke-contact",
-      "placements": 1
-    },
-    {
-      "address": 35,
-      "group": "pinmame.input.switch",
-      "id": "switch.left-outlane",
-      "placements": 1
-    },
-    {
-      "address": 37,
-      "group": "pinmame.input.switch",
-      "id": "switch.left-return-lane",
-      "placements": 1
-    },
-    {
-      "address": 16,
-      "group": "pinmame.input.switch",
-      "id": "switch.left-slingshot",
-      "placements": 1
-    },
-    {
-      "address": 23,
-      "group": "pinmame.input.switch",
-      "id": "switch.lower-left-bank-bottom-target",
-      "placements": 1
-    },
-    {
-      "address": 24,
-      "group": "pinmame.input.switch",
-      "id": "switch.lower-left-bank-middle-target",
-      "placements": 1
-    },
-    {
-      "address": 22,
-      "group": "pinmame.input.switch",
-      "id": "switch.lower-left-bank-top-target",
-      "placements": 1
-    },
-    {
-      "address": 40,
-      "group": "pinmame.input.switch",
-      "id": "switch.lower-rollover-button",
-      "placements": 1
-    },
-    {
-      "address": 31,
-      "group": "pinmame.input.switch",
-      "id": "switch.meteor-bank-first-e-target",
-      "placements": 1
-    },
-    {
-      "address": 32,
-      "group": "pinmame.input.switch",
-      "id": "switch.meteor-bank-m-target",
-      "placements": 1
-    },
-    {
-      "address": 28,
-      "group": "pinmame.input.switch",
-      "id": "switch.meteor-bank-o-target",
-      "placements": 1
-    },
-    {
-      "address": 27,
-      "group": "pinmame.input.switch",
-      "id": "switch.meteor-bank-r-target",
-      "placements": 1
-    },
-    {
-      "address": 29,
-      "group": "pinmame.input.switch",
-      "id": "switch.meteor-bank-second-e-target",
-      "placements": 1
-    },
-    {
-      "address": 30,
-      "group": "pinmame.input.switch",
-      "id": "switch.meteor-bank-t-target",
-      "placements": 1
-    },
-    {
-      "address": 39,
-      "group": "pinmame.input.switch",
-      "id": "switch.middle-rollover-button",
-      "placements": 1
-    },
-    {
-      "address": 10,
-      "group": "pinmame.input.switch",
-      "id": "switch.right-bank-bottom-target",
-      "placements": 1
-    },
-    {
-      "address": 11,
-      "group": "pinmame.input.switch",
-      "id": "switch.right-bank-middle-target",
-      "placements": 1
-    },
-    {
-      "address": 9,
-      "group": "pinmame.input.switch",
-      "id": "switch.right-bank-top-target",
-      "placements": 1
-    },
-    {
-      "address": 2,
-      "group": "physical.input.direct",
-      "id": "switch.right-flipper-end-of-stroke-contacts",
-      "placements": 2
-    },
-    {
-      "address": 34,
-      "group": "pinmame.input.switch",
-      "id": "switch.right-outlane",
-      "placements": 1
-    },
-    {
-      "address": 36,
-      "group": "pinmame.input.switch",
-      "id": "switch.right-return-lane",
-      "placements": 1
-    },
-    {
-      "address": 15,
-      "group": "pinmame.input.switch",
-      "id": "switch.right-slingshot",
-      "placements": 1
-    },
-    {
-      "address": 5,
-      "group": "pinmame.input.switch",
-      "id": "switch.spinner",
-      "placements": 1
-    },
-    {
-      "address": 4,
-      "group": "pinmame.input.switch",
-      "id": "switch.stand-up-target",
-      "placements": 1
-    },
-    {
-      "address": 14,
-      "group": "pinmame.input.switch",
-      "id": "switch.thumper-bumper",
-      "placements": 1
-    },
-    {
-      "address": 20,
-      "group": "pinmame.input.switch",
-      "id": "switch.top-left-bank-bottom-target",
-      "placements": 1
-    },
-    {
-      "address": 21,
-      "group": "pinmame.input.switch",
-      "id": "switch.top-left-bank-middle-target",
-      "placements": 1
-    },
-    {
-      "address": 19,
-      "group": "pinmame.input.switch",
-      "id": "switch.top-left-bank-top-target",
-      "placements": 1
-    },
-    {
-      "address": 13,
-      "group": "pinmame.input.switch",
-      "id": "switch.upper-left-scoring-bumper",
-      "placements": 1
-    },
-    {
-      "address": 12,
-      "group": "pinmame.input.switch",
-      "id": "switch.upper-right-scoring-bumper",
-      "placements": 1
-    },
-    {
-      "address": 38,
-      "group": "pinmame.input.switch",
-      "id": "switch.upper-rollover-button",
-      "placements": 1
-    }
-  ],
+  "format": "pinmame-spatial-audit",
   "machine_id": "stern.meteor.1979",
   "not_applicable_records": {
     "cabinet_or_service": [
@@ -401,406 +112,6157 @@
       "output.right-flipper-power-state"
     ]
   },
-  "placement_statuses": {
-    "conflicted": 6,
-    "observed": 59
+  "photo_register": {
+    "limit": 0.02,
+    "manifests": {
+      "external:pinmame-manuals/by-machine/stern.meteor.1979/ipdb-1580/manifest.json": "793a5f0690a39eb8d0b5947cdeaa6d8463a36f3eb64435e3d9208ef19015d884",
+      "external:pinmame-manuals/by-machine/stern.meteor.1979/pinside/manifest.json": "0d9689cccaf63039b84e1b85972923bd2fc9f5b7abc6f1bfa226a3140f91d536"
+    },
+    "open_holes": [
+      {
+        "page": "c-top",
+        "part": "the left end of the arch, an empty opening: no socket on three boards photographed from below",
+        "x": 0.06,
+        "y": 0.117
+      },
+      {
+        "page": "c-top",
+        "part": "the right end of the arch, an empty opening: no socket on three boards photographed from below",
+        "x": 0.947,
+        "y": 0.106
+      },
+      {
+        "page": "c-top",
+        "part": "a large hole in the rear right corner, whose use no source names",
+        "x": 0.942,
+        "y": 0.025
+      },
+      {
+        "page": "c-top",
+        "part": "a large hole under the apron at the front left; on one complete board from below a leaf switch with a weighted long blade hangs at it, a tilt or slam contact that no sheet locates",
+        "x": 0.122,
+        "y": 0.925
+      },
+      {
+        "page": "c-top",
+        "part": "a slot under the apron, right of the outhole, whose use no source names",
+        "x": 0.71,
+        "y": 0.969
+      },
+      {
+        "page": "c-top",
+        "part": "a round hole under the apron at the front right, whose use no source names",
+        "x": 0.778,
+        "y": 0.953
+      },
+      {
+        "page": "c-top",
+        "part": "a round hole at the front edge, whose use no source names",
+        "x": 0.523,
+        "y": 0.982
+      }
+    ],
+    "pages": {
+      "a-top": {
+        "controls": 19,
+        "leave_one_out_max": 0.0077,
+        "residual_max": 0.0054
+      },
+      "a-underside": {
+        "controls": 19,
+        "leave_one_out_max": 0.0062,
+        "residual_max": 0.0044
+      },
+      "b-top": {
+        "controls": 19,
+        "leave_one_out_max": 0.0056,
+        "residual_max": 0.004
+      },
+      "b-underside": {
+        "controls": 19,
+        "leave_one_out_max": 0.0055,
+        "residual_max": 0.0048
+      },
+      "c-top": {
+        "controls": 19,
+        "leave_one_out_max": 0.0058,
+        "residual_max": 0.0042
+      },
+      "c-underside": {
+        "controls": 19,
+        "leave_one_out_max": 0.0045,
+        "residual_max": 0.0039
+      },
+      "e-sockets": {
+        "controls": 42,
+        "leave_one_out_max": 0.0062,
+        "residual_max": 0.0053
+      }
+    },
+    "positions": {
+      "bumper-hole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "e-sockets"
+          },
+          {
+            "object": "bumper1",
+            "offset": 0.0019
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "bumper-hole",
+        "x": 0.351,
+        "y": 0.347
+      },
+      "clover": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "e-sockets"
+          },
+          {
+            "object": "tsw4",
+            "offset": 0.0062
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "clover",
+        "x": 0.602,
+        "y": 0.338
+      },
+      "clover-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "c-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "clover-rear",
+        "x": 0.602,
+        "y": 0.331
+      },
+      "collect-left": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0012,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0035,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0018,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0027,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0007,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L29",
+            "offset": 0.0004
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0012,
+          "pages": {
+            "a-top": {
+              "beyond_hull": 0.0439,
+              "held_out": 3,
+              "hold_out_distance": 0.2512,
+              "worst_held_out_error": 0.0068
+            },
+            "c-top": {
+              "beyond_hull": 0.0435,
+              "held_out": 3,
+              "hold_out_distance": 0.2512,
+              "worst_held_out_error": 0.005
+            }
+          }
+        },
+        "page": "c-top",
+        "read": "collect-left",
+        "x": 0.061,
+        "y": 0.74
+      },
+      "collect-right": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0018,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0037,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0027,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0004,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0022,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0036,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L27",
+            "offset": 0.0025
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0018,
+          "pages": {
+            "a-top": {
+              "beyond_hull": 0.0459,
+              "held_out": 3,
+              "hold_out_distance": 0.1319,
+              "worst_held_out_error": 0.0045
+            },
+            "c-top": {
+              "beyond_hull": 0.0447,
+              "held_out": 3,
+              "hold_out_distance": 0.1319,
+              "worst_held_out_error": 0.0043
+            }
+          }
+        },
+        "page": "c-top",
+        "read": "collect-right",
+        "x": 0.854,
+        "y": 0.748
+      },
+      "dead-left": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0019,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0005,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.001,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0027,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.002,
+            "page": "e-sockets"
+          },
+          {
+            "object": "bumper3",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0019,
+          "pages": {
+            "a-top": {
+              "beyond_hull": 0.0743,
+              "held_out": 4,
+              "hold_out_distance": 0.2562,
+              "worst_held_out_error": 0.01
+            },
+            "c-top": {
+              "beyond_hull": 0.0743,
+              "held_out": 4,
+              "hold_out_distance": 0.2562,
+              "worst_held_out_error": 0.0068
+            }
+          }
+        },
+        "page": "c-top",
+        "read": "dead-left",
+        "x": 0.102,
+        "y": 0.165
+      },
+      "dead-right": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0019,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0007,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0003,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0039,
+            "page": "e-sockets"
+          },
+          {
+            "object": "bumper2",
+            "offset": 0.003
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0019,
+          "pages": {
+            "a-top": {
+              "beyond_hull": 0.0425,
+              "held_out": 3,
+              "hold_out_distance": 0.1844,
+              "worst_held_out_error": 0.005
+            },
+            "c-top": {
+              "beyond_hull": 0.0425,
+              "held_out": 3,
+              "hold_out_distance": 0.1844,
+              "worst_held_out_error": 0.0058
+            }
+          }
+        },
+        "page": "c-top",
+        "read": "dead-right",
+        "x": 0.684,
+        "y": 0.113
+      },
+      "drop-e1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "c-underside"
+          },
+          {
+            "object": "L42",
+            "offset": 0.0016
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "drop-e1",
+        "x": 0.437,
+        "y": 0.225
+      },
+      "drop-e2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "c-underside"
+          },
+          {
+            "object": "L10",
+            "offset": 0.0019
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "drop-e2",
+        "x": 0.532,
+        "y": 0.192
+      },
+      "drop-m": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "c-underside"
+          },
+          {
+            "object": "L58",
+            "offset": 0.002
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "drop-m",
+        "x": 0.39,
+        "y": 0.241
+      },
+      "drop-o": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "c-underside"
+          },
+          {
+            "object": "L57",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "drop-o",
+        "x": 0.579,
+        "y": 0.175
+      },
+      "drop-r": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "c-underside"
+          },
+          {
+            "object": "L41",
+            "offset": 0.0013
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "drop-r",
+        "x": 0.628,
+        "y": 0.159
+      },
+      "drop-t": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "c-underside"
+          },
+          {
+            "object": "L26",
+            "offset": 0.0019
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "drop-t",
+        "x": 0.484,
+        "y": 0.209
+      },
+      "flipper-left": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0018,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0021,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0012,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0015,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0043,
+            "page": "e-sockets"
+          },
+          {
+            "object": "LeftFlipper",
+            "offset": 0.0058
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0018,
+          "pages": {
+            "a-top": {
+              "beyond_hull": 0.0729,
+              "held_out": 3,
+              "hold_out_distance": 0.2885,
+              "worst_held_out_error": 0.0055
+            },
+            "c-top": {
+              "beyond_hull": 0.0729,
+              "held_out": 3,
+              "hold_out_distance": 0.2885,
+              "worst_held_out_error": 0.0052
+            }
+          }
+        },
+        "page": "c-top",
+        "read": "flipper-left",
+        "x": 0.276,
+        "y": 0.811
+      },
+      "flipper-right": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0042,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0009,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0003,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.002,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0004,
+            "page": "e-sockets"
+          },
+          {
+            "object": "RightFlipper",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0042,
+          "pages": {
+            "a-top": {
+              "beyond_hull": 0.0734,
+              "held_out": 4,
+              "hold_out_distance": 0.2291,
+              "worst_held_out_error": 0.0107
+            },
+            "c-top": {
+              "beyond_hull": 0.0718,
+              "held_out": 4,
+              "hold_out_distance": 0.2291,
+              "worst_held_out_error": 0.0094
+            }
+          }
+        },
+        "page": "c-top",
+        "read": "flipper-right",
+        "x": 0.633,
+        "y": 0.815
+      },
+      "flipper-upper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "e-sockets"
+          },
+          {
+            "object": "RightFlipper001",
+            "offset": 0.0013
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "flipper-upper",
+        "x": 0.631,
+        "y": 0.287
+      },
+      "gi-island-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0065,
+            "page": "e-sockets"
+          },
+          {
+            "object": "Light017",
+            "offset": 0.0029
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "gi-island-1",
+        "x": 0.451,
+        "y": 0.118
+      },
+      "gi-island-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0069,
+            "page": "e-sockets"
+          },
+          {
+            "object": "Light019",
+            "offset": 0.0022
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "gi-island-2",
+        "x": 0.361,
+        "y": 0.157
+      },
+      "gi-left-1": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.003,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0023,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0034,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0029,
+            "page": "e-sockets"
+          },
+          {
+            "object": "Light005",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0011,
+          "pages": {
+            "a-top": {
+              "beyond_hull": 0.0101,
+              "held_out": 2,
+              "hold_out_distance": 0.1196,
+              "worst_held_out_error": 0.0036
+            },
+            "c-top": {
+              "beyond_hull": 0.0091,
+              "held_out": 2,
+              "hold_out_distance": 0.1196,
+              "worst_held_out_error": 0.0022
+            }
+          }
+        },
+        "page": "c-top",
+        "read": "gi-left-1",
+        "x": 0.07,
+        "y": 0.287
+      },
+      "gi-left-2": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0008,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0006,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0015,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.002,
+            "page": "e-sockets"
+          },
+          {
+            "object": "Light016",
+            "offset": 0.0014
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0008,
+          "pages": {
+            "a-top": {
+              "beyond_hull": 0.0037,
+              "held_out": 2,
+              "hold_out_distance": 0.0737,
+              "worst_held_out_error": 0.005
+            },
+            "c-top": {
+              "beyond_hull": 0.0032,
+              "held_out": 2,
+              "hold_out_distance": 0.0737,
+              "worst_held_out_error": 0.0037
+            }
+          }
+        },
+        "page": "c-top",
+        "read": "gi-left-2",
+        "x": 0.064,
+        "y": 0.374
+      },
+      "gi-left-3": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0005,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.001,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0012,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0032,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0021,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0026,
+            "page": "e-sockets"
+          },
+          {
+            "object": "Light015",
+            "offset": 0.0038
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0005,
+          "pages": {
+            "a-top": {
+              "beyond_hull": 0.0052,
+              "held_out": 2,
+              "hold_out_distance": 0.0719,
+              "worst_held_out_error": 0.0049
+            },
+            "c-top": {
+              "beyond_hull": 0.0052,
+              "held_out": 2,
+              "hold_out_distance": 0.0719,
+              "worst_held_out_error": 0.0041
+            }
+          }
+        },
+        "page": "c-top",
+        "read": "gi-left-3",
+        "x": 0.059,
+        "y": 0.449
+      },
+      "gi-left-4": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0006,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.001,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0028,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0025,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0033,
+            "page": "e-sockets"
+          },
+          {
+            "object": "Light014",
+            "offset": 0.0015
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0006,
+          "pages": {
+            "a-top": {
+              "beyond_hull": 0.0029,
+              "held_out": 2,
+              "hold_out_distance": 0.0719,
+              "worst_held_out_error": 0.0049
+            },
+            "c-top": {
+              "beyond_hull": 0.0023,
+              "held_out": 2,
+              "hold_out_distance": 0.0719,
+              "worst_held_out_error": 0.0041
+            }
+          }
+        },
+        "page": "c-top",
+        "read": "gi-left-4",
+        "x": 0.061,
+        "y": 0.582
+      },
+      "gi-rear-left": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0012,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0003,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0003,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0035,
+            "page": "e-sockets"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0014,
+          "pages": {
+            "a-top": {
+              "beyond_hull": 0.1065,
+              "held_out": 6,
+              "hold_out_distance": 0.3089,
+              "worst_held_out_error": 0.0164
+            },
+            "c-top": {
+              "beyond_hull": 0.1065,
+              "held_out": 6,
+              "hold_out_distance": 0.3089,
+              "worst_held_out_error": 0.009
+            }
+          }
+        },
+        "page": "c-top",
+        "read": "gi-rear-left",
+        "x": 0.128,
+        "y": 0.047
+      },
+      "gi-rear-right": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0005,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.001,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0003,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0022,
+            "page": "e-sockets"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0013,
+          "pages": {
+            "a-top": {
+              "beyond_hull": 0.1428,
+              "held_out": 8,
+              "hold_out_distance": 0.3457,
+              "worst_held_out_error": 0.0116
+            },
+            "c-top": {
+              "beyond_hull": 0.1428,
+              "held_out": 8,
+              "hold_out_distance": 0.3457,
+              "worst_held_out_error": 0.0045
+            }
+          }
+        },
+        "page": "c-top",
+        "read": "gi-rear-right",
+        "x": 0.885,
+        "y": 0.047
+      },
+      "gi-right-1": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "c-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0024,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.001,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0007,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "e-sockets"
+          },
+          {
+            "object": "Light009",
+            "offset": 0.0033
+          }
+        ],
+        "enclosed": true,
+        "page": "a-underside",
+        "read": "gi-right-1",
+        "x": 0.862,
+        "y": 0.401
+      },
+      "gi-right-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "e-sockets"
+          },
+          {
+            "object": "Light008",
+            "offset": 0.0038
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "gi-right-2",
+        "x": 0.86,
+        "y": 0.453
+      },
+      "gi-right-3": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0036,
+            "page": "c-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0031,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "e-sockets"
+          },
+          {
+            "object": "Light001",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "b-top",
+        "read": "gi-right-3",
+        "x": 0.857,
+        "y": 0.587
+      },
+      "gi-star-1": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0008,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0001,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0004,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0002,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0018,
+            "page": "e-sockets"
+          },
+          {
+            "object": "Light003",
+            "offset": 0.0018
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0008,
+          "pages": {
+            "a-top": {
+              "beyond_hull": 0.0181,
+              "held_out": 2,
+              "hold_out_distance": 0.1606,
+              "worst_held_out_error": 0.0032
+            },
+            "c-top": {
+              "beyond_hull": 0.0173,
+              "held_out": 2,
+              "hold_out_distance": 0.1606,
+              "worst_held_out_error": 0.0044
+            }
+          }
+        },
+        "page": "c-top",
+        "read": "gi-star-1",
+        "x": 0.847,
+        "y": 0.184
+      },
+      "gi-star-2": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0003,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0012,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0008,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0005,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0004,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.003,
+            "page": "e-sockets"
+          },
+          {
+            "object": "Light004",
+            "offset": 0.0014
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0003,
+          "pages": {
+            "a-top": {
+              "beyond_hull": 0.0172,
+              "held_out": 2,
+              "hold_out_distance": 0.1113,
+              "worst_held_out_error": 0.0033
+            },
+            "c-top": {
+              "beyond_hull": 0.0172,
+              "held_out": 2,
+              "hold_out_distance": 0.1113,
+              "worst_held_out_error": 0.0033
+            }
+          }
+        },
+        "page": "c-top",
+        "read": "gi-star-2",
+        "x": 0.866,
+        "y": 0.213
+      },
+      "gi-upper-flipper": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "e-sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "gi-upper-flipper",
+        "x": 0.764,
+        "y": 0.264
+      },
+      "lane-left-inner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "e-sockets"
+          },
+          {
+            "object": "sw37",
+            "offset": 0.0044
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "lane-left-inner",
+        "x": 0.133,
+        "y": 0.698
+      },
+      "lane-left-outer": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0007,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0012,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0008,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0025,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0015,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "e-sockets"
+          },
+          {
+            "object": "sw35",
+            "offset": 0.0037
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0007,
+          "pages": {
+            "a-top": {
+              "beyond_hull": 0.0749,
+              "held_out": 4,
+              "hold_out_distance": 0.1765,
+              "worst_held_out_error": 0.009
+            },
+            "c-top": {
+              "beyond_hull": 0.0742,
+              "held_out": 4,
+              "hold_out_distance": 0.1765,
+              "worst_held_out_error": 0.0065
+            }
+          }
+        },
+        "page": "c-top",
+        "read": "lane-left-outer",
+        "x": 0.059,
+        "y": 0.691
+      },
+      "lane-right-inner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "e-sockets"
+          },
+          {
+            "object": "sw36",
+            "offset": 0.0012
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "lane-right-inner",
+        "x": 0.779,
+        "y": 0.701
+      },
+      "lane-right-outer": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0074,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.002,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.001,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0005,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "e-sockets"
+          },
+          {
+            "object": "sw34",
+            "offset": 0.003
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0074,
+          "pages": {
+            "a-top": {
+              "beyond_hull": 0.0622,
+              "held_out": 3,
+              "hold_out_distance": 0.1899,
+              "worst_held_out_error": 0.0055
+            },
+            "c-top": {
+              "beyond_hull": 0.0622,
+              "held_out": 3,
+              "hold_out_distance": 0.1899,
+              "worst_held_out_error": 0.0064
+            }
+          }
+        },
+        "page": "c-top",
+        "read": "lane-right-outer",
+        "x": 0.857,
+        "y": 0.696
+      },
+      "ll-end-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0051,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "e-sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "ll-end-front",
+        "x": 0.084,
+        "y": 0.523
+      },
+      "ll-end-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "e-sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "ll-end-rear",
+        "x": 0.137,
+        "y": 0.453
+      },
+      "mult-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L15",
+            "offset": 0.0031
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "mult-1",
+        "x": 0.624,
+        "y": 0.614
+      },
+      "mult-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L31",
+            "offset": 0.0028
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "mult-2",
+        "x": 0.624,
+        "y": 0.584
+      },
+      "mult-4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L47",
+            "offset": 0.0047
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "mult-4",
+        "x": 0.624,
+        "y": 0.554
+      },
+      "outhole": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0055,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0028,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0081,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0106,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0082,
+            "page": "c-underside"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0055,
+          "pages": {
+            "a-top": {
+              "beyond_hull": 0.119,
+              "held_out": 6,
+              "hold_out_distance": 0.3712,
+              "worst_held_out_error": 0.0138
+            },
+            "c-top": {
+              "beyond_hull": 0.119,
+              "held_out": 6,
+              "hold_out_distance": 0.3712,
+              "worst_held_out_error": 0.0083
+            }
+          }
+        },
+        "page": "c-top",
+        "read": "outhole",
+        "x": 0.561,
+        "y": 0.934
+      },
+      "r1-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "c-underside"
+          },
+          {
+            "object": "L50",
+            "offset": 0.0033
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "r1-1",
+        "x": 0.341,
+        "y": 0.588
+      },
+      "r1-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "c-underside"
+          },
+          {
+            "object": "L34",
+            "offset": 0.0027
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "r1-2",
+        "x": 0.342,
+        "y": 0.565
+      },
+      "r1-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "c-underside"
+          },
+          {
+            "object": "L18",
+            "offset": 0.0014
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "r1-3",
+        "x": 0.343,
+        "y": 0.541
+      },
+      "r1-4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "c-underside"
+          },
+          {
+            "object": "L2",
+            "offset": 0.0036
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "r1-4",
+        "x": 0.342,
+        "y": 0.517
+      },
+      "r1-5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "c-underside"
+          },
+          {
+            "object": "L49",
+            "offset": 0.0041
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "r1-5",
+        "x": 0.341,
+        "y": 0.494
+      },
+      "r1-6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "c-underside"
+          },
+          {
+            "object": "L33",
+            "offset": 0.0049
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "r1-6",
+        "x": 0.341,
+        "y": 0.471
+      },
+      "r1-7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "c-underside"
+          },
+          {
+            "object": "L17",
+            "offset": 0.0026
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "r1-7",
+        "x": 0.342,
+        "y": 0.447
+      },
+      "r2-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "c-underside"
+          },
+          {
+            "object": "L52",
+            "offset": 0.0027
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "r2-1",
+        "x": 0.392,
+        "y": 0.588
+      },
+      "r2-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "c-underside"
+          },
+          {
+            "object": "L36",
+            "offset": 0.0022
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "r2-2",
+        "x": 0.392,
+        "y": 0.564
+      },
+      "r2-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "c-underside"
+          },
+          {
+            "object": "L20",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "r2-3",
+        "x": 0.393,
+        "y": 0.541
+      },
+      "r2-4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "c-underside"
+          },
+          {
+            "object": "L4",
+            "offset": 0.003
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "r2-4",
+        "x": 0.392,
+        "y": 0.518
+      },
+      "r2-5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "c-underside"
+          },
+          {
+            "object": "L51",
+            "offset": 0.0036
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "r2-5",
+        "x": 0.391,
+        "y": 0.494
+      },
+      "r2-6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "c-underside"
+          },
+          {
+            "object": "L35",
+            "offset": 0.0033
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "r2-6",
+        "x": 0.392,
+        "y": 0.471
+      },
+      "r2-7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "c-underside"
+          },
+          {
+            "object": "L19",
+            "offset": 0.0023
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "r2-7",
+        "x": 0.391,
+        "y": 0.447
+      },
+      "r3-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "c-underside"
+          },
+          {
+            "object": "L54",
+            "offset": 0.0026
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "r3-1",
+        "x": 0.442,
+        "y": 0.588
+      },
+      "r3-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "c-underside"
+          },
+          {
+            "object": "L38",
+            "offset": 0.0027
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "r3-2",
+        "x": 0.441,
+        "y": 0.565
+      },
+      "r3-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "c-underside"
+          },
+          {
+            "object": "L22",
+            "offset": 0.0013
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "r3-3",
+        "x": 0.441,
+        "y": 0.541
+      },
+      "r3-4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "c-underside"
+          },
+          {
+            "object": "L6",
+            "offset": 0.003
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "r3-4",
+        "x": 0.441,
+        "y": 0.518
+      },
+      "r3-5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "c-underside"
+          },
+          {
+            "object": "L53",
+            "offset": 0.0039
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "r3-5",
+        "x": 0.441,
+        "y": 0.495
+      },
+      "r3-6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "c-underside"
+          },
+          {
+            "object": "L37",
+            "offset": 0.0042
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "r3-6",
+        "x": 0.44,
+        "y": 0.471
+      },
+      "r3-7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "c-underside"
+          },
+          {
+            "object": "L21",
+            "offset": 0.002
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "r3-7",
+        "x": 0.441,
+        "y": 0.447
+      },
+      "rb-end-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.006,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "e-sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "rb-end-front",
+        "x": 0.838,
+        "y": 0.529
+      },
+      "rb-end-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0059,
+            "page": "e-sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "rb-end-rear",
+        "x": 0.782,
+        "y": 0.456
+      },
+      "shoot-again": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0052,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L11",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "shoot-again",
+        "x": 0.454,
+        "y": 0.743
+      },
+      "six-end-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "e-sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "six-end-left",
+        "x": 0.302,
+        "y": 0.205
+      },
+      "six-end-right": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0016,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.001,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0008,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0016,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0071,
+            "page": "e-sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "six-end-right",
+        "x": 0.577,
+        "y": 0.108
+      },
+      "sling-left-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "c-underside"
+          },
+          {
+            "object": "Light012",
+            "offset": 0.0014
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "sling-left-1",
+        "x": 0.197,
+        "y": 0.647
+      },
+      "sling-left-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "e-sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "sling-left-2",
+        "x": 0.222,
+        "y": 0.663
+      },
+      "sling-left-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "e-sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "sling-left-3",
+        "x": 0.25,
+        "y": 0.709
+      },
+      "sling-left-4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0058,
+            "page": "e-sockets"
+          },
+          {
+            "object": "Light011",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "sling-left-4",
+        "x": 0.241,
+        "y": 0.725
+      },
+      "sling-left-kicker": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "e-sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "sling-left-kicker",
+        "x": 0.23,
+        "y": 0.686
+      },
+      "sling-right-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "e-sockets"
+          },
+          {
+            "object": "Light013",
+            "offset": 0.0038
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "sling-right-1",
+        "x": 0.721,
+        "y": 0.651
+      },
+      "sling-right-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "e-sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "sling-right-2",
+        "x": 0.696,
+        "y": 0.666
+      },
+      "sling-right-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "e-sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "sling-right-3",
+        "x": 0.665,
+        "y": 0.712
+      },
+      "sling-right-4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "e-sockets"
+          },
+          {
+            "object": "Light010",
+            "offset": 0.0043
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "sling-right-4",
+        "x": 0.676,
+        "y": 0.728
+      },
+      "sling-right-kicker": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "e-sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "sling-right-kicker",
+        "x": 0.688,
+        "y": 0.685
+      },
+      "special-ll": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L1",
+            "offset": 0.0031
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "special-ll",
+        "x": 0.181,
+        "y": 0.483
+      },
+      "special-r": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L23",
+            "offset": 0.0044
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "special-r",
+        "x": 0.731,
+        "y": 0.488
+      },
+      "special-su": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L7",
+            "offset": 0.0034
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "special-su",
+        "x": 0.601,
+        "y": 0.386
+      },
+      "special-tl": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L3",
+            "offset": 0.0018
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "special-tl",
+        "x": 0.211,
+        "y": 0.312
+      },
+      "spinner-a": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L43",
+            "offset": 0.003
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "spinner-a",
+        "x": 0.8,
+        "y": 0.295
+      },
+      "spinner-b": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L59",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "spinner-b",
+        "x": 0.78,
+        "y": 0.316
+      },
+      "spinner-c": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L12",
+            "offset": 0.0013
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "spinner-c",
+        "x": 0.76,
+        "y": 0.337
+      },
+      "spinner-d": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L28",
+            "offset": 0.0022
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "spinner-d",
+        "x": 0.737,
+        "y": 0.359
+      },
+      "spinner-e": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L44",
+            "offset": 0.0038
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "spinner-e",
+        "x": 0.715,
+        "y": 0.381
+      },
+      "spinner-f": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L60",
+            "offset": 0.0029
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "spinner-f",
+        "x": 0.695,
+        "y": 0.401
+      },
+      "spinner-post-left-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "b-top"
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "spinner-post-left-front",
+        "x": 0.738,
+        "y": 0.281
+      },
+      "spinner-post-left-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "b-top"
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "spinner-post-left-rear",
+        "x": 0.732,
+        "y": 0.257
+      },
+      "spinner-post-right-front": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0025,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "b-top"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0025,
+          "pages": {
+            "a-top": {
+              "beyond_hull": 0.0213,
+              "held_out": 5,
+              "hold_out_distance": 0.0751,
+              "worst_held_out_error": 0.0064
+            },
+            "c-top": {
+              "beyond_hull": 0.0189,
+              "held_out": 5,
+              "hold_out_distance": 0.0751,
+              "worst_held_out_error": 0.0041
+            }
+          }
+        },
+        "page": "c-top",
+        "read": "spinner-post-right-front",
+        "x": 0.885,
+        "y": 0.289
+      },
+      "spinner-post-right-rear": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0002,
+            "page": "b-top"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0017,
+          "pages": {
+            "a-top": {
+              "beyond_hull": 0.0203,
+              "held_out": 5,
+              "hold_out_distance": 0.0751,
+              "worst_held_out_error": 0.0064
+            },
+            "c-top": {
+              "beyond_hull": 0.0191,
+              "held_out": 5,
+              "hold_out_distance": 0.0751,
+              "worst_held_out_error": 0.0041
+            }
+          }
+        },
+        "page": "c-top",
+        "read": "spinner-post-right-rear",
+        "x": 0.885,
+        "y": 0.266
+      },
+      "spot-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L25",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "spot-left",
+        "x": 0.136,
+        "y": 0.639
+      },
+      "spot-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L9",
+            "offset": 0.0004
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "spot-right",
+        "x": 0.774,
+        "y": 0.644
+      },
+      "spot-su": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L5",
+            "offset": 0.0034
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "spot-su",
+        "x": 0.601,
+        "y": 0.462
+      },
+      "star-lower": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "e-sockets"
+          },
+          {
+            "object": "sw40",
+            "offset": 0.0005
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "star-lower",
+        "x": 0.227,
+        "y": 0.161
+      },
+      "star-middle": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "e-sockets"
+          },
+          {
+            "object": "sw39",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "star-middle",
+        "x": 0.288,
+        "y": 0.127
+      },
+      "star-upper": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.001,
+            "page": "a-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0032,
+            "page": "b-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0035,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0005,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0056,
+            "page": "e-sockets"
+          },
+          {
+            "object": "sw38",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.001,
+          "pages": {
+            "a-top": {
+              "beyond_hull": 0.0473,
+              "held_out": 3,
+              "hold_out_distance": 0.1153,
+              "worst_held_out_error": 0.0043
+            },
+            "c-top": {
+              "beyond_hull": 0.0473,
+              "held_out": 3,
+              "hold_out_distance": 0.1153,
+              "worst_held_out_error": 0.0037
+            }
+          }
+        },
+        "page": "c-top",
+        "read": "star-upper",
+        "x": 0.351,
+        "y": 0.095
+      },
+      "tl-end-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "e-sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "tl-end-front",
+        "x": 0.128,
+        "y": 0.361
+      },
+      "tl-end-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "e-sockets"
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "tl-end-rear",
+        "x": 0.15,
+        "y": 0.285
+      },
+      "wow-e1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "c-underside"
+          },
+          {
+            "object": "L40",
+            "offset": 0.0015
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "wow-e1",
+        "x": 0.48,
+        "y": 0.253
+      },
+      "wow-e2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "c-underside"
+          },
+          {
+            "object": "L8",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "wow-e2",
+        "x": 0.576,
+        "y": 0.22
+      },
+      "wow-ll": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L62",
+            "offset": 0.0026
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "wow-ll",
+        "x": 0.159,
+        "y": 0.513
+      },
+      "wow-m": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "c-underside"
+          },
+          {
+            "object": "L56",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "wow-m",
+        "x": 0.431,
+        "y": 0.269
+      },
+      "wow-o": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "c-underside"
+          },
+          {
+            "object": "L55",
+            "offset": 0.0009
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "wow-o",
+        "x": 0.623,
+        "y": 0.204
+      },
+      "wow-r": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "c-underside"
+          },
+          {
+            "object": "L39",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "wow-r",
+        "x": 0.67,
+        "y": 0.187
+      },
+      "wow-r3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L30",
+            "offset": 0.0029
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "wow-r3",
+        "x": 0.756,
+        "y": 0.517
+      },
+      "wow-su": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L14",
+            "offset": 0.0034
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "wow-su",
+        "x": 0.6,
+        "y": 0.424
+      },
+      "wow-t": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "c-underside"
+          },
+          {
+            "object": "L24",
+            "offset": 0.0009
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "wow-t",
+        "x": 0.527,
+        "y": 0.237
+      },
+      "wow-tl": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "a-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "b-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "a-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "b-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "c-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0066,
+            "page": "e-sockets"
+          },
+          {
+            "object": "L46",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "c-top",
+        "read": "wow-tl",
+        "x": 0.2,
+        "y": 0.343
+      }
+    },
+    "read_by": "Every point was read from enlarged tiles of the photographs in a separate reading pass, without the coordinates of the table.",
+    "seed": "tools/seeds/stern/meteor-1979-photo-register.json",
+    "seed_sha256": "00f4cd5cbe4a6988ce9f21f379e2ab022ebeb98699b9295e076293acddd67821"
   },
-  "projections": [
+  "placement_statuses": {
+    "validated": 133
+  },
+  "placements": [
+    {
+      "address": 4,
+      "check": "opening clover: 0.0061",
+      "device_id": "switch.stand-up-target",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.stand-up-target.sensor",
+      "status": "validated",
+      "x": 0.602446,
+      "y": 0.344034
+    },
+    {
+      "address": 5,
+      "check": "left end at the switch's opening: 0.0070; middle of the four bracket posts: 0.0075",
+      "device_id": "switch.spinner",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.spinner.sensor",
+      "status": "validated",
+      "x": 0.816525,
+      "y": 0.277044
+    },
+    {
+      "address": 9,
+      "check": "share 1 of 3 of the slot rb-end-rear to rb-end-front: 0.0036",
+      "device_id": "switch.right-bank-top-target",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.right-bank-top-target.sensor",
+      "status": "validated",
+      "x": 0.787775,
+      "y": 0.468886
+    },
+    {
+      "address": 10,
+      "check": "share 3 of 3 of the slot rb-end-rear to rb-end-front: 0.0051",
+      "device_id": "switch.right-bank-bottom-target",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.right-bank-bottom-target.sensor",
+      "status": "validated",
+      "x": 0.824413,
+      "y": 0.519594
+    },
+    {
+      "address": 11,
+      "check": "share 2 of 3 of the slot rb-end-rear to rb-end-front: 0.0039",
+      "device_id": "switch.right-bank-middle-target",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.right-bank-middle-target.sensor",
+      "status": "validated",
+      "x": 0.806784,
+      "y": 0.494786
+    },
     {
       "address": 12,
+      "check": "opening dead-right: 0.0029",
+      "device_id": "switch.upper-right-scoring-bumper",
       "group": "pinmame.input.switch",
-      "reason": "Placed on the world-space centre of the table's collidable dead-bumper mesh `bumper2` (its `Bumper2_Hit` pulses 12), taken from the export of the visibility-only derivative that makes it visible; it coincides within 0.4 VPX units with the bumper's light `L29A`."
+      "placement_id": "switch.upper-right-scoring-bumper.sensor",
+      "status": "validated",
+      "x": 0.681092,
+      "y": 0.112977
     },
     {
       "address": 13,
+      "check": "opening dead-left: 0.0012",
+      "device_id": "switch.upper-left-scoring-bumper",
       "group": "pinmame.input.switch",
-      "reason": "Placed on the world-space centre of the table's collidable dead-bumper mesh `bumper3` (its `Bumper3_Hit` pulses 13), taken from the export of the visibility-only derivative that makes it visible; it coincides within 1.3 VPX units with the bumper's light `L27A`."
+      "placement_id": "switch.upper-left-scoring-bumper.sensor",
+      "status": "validated",
+      "x": 0.100851,
+      "y": 0.165344
+    },
+    {
+      "address": 14,
+      "check": "opening bumper-hole: 0.0023",
+      "device_id": "switch.thumper-bumper",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.thumper-bumper.sensor",
+      "status": "validated",
+      "x": 0.35287,
+      "y": 0.345608
     },
     {
       "address": 15,
+      "check": "opening sling-right-2",
+      "device_id": "switch.right-slingshot",
       "group": "pinmame.input.switch",
-      "reason": "Placed at the mean of the right slingshot wall's own drag points, a projection onto the rubber, not a measured leaf-switch position; the script reports the switch from the wall's own slingshot event."
+      "placement_id": "switch.right-slingshot.sensor",
+      "status": "validated",
+      "x": 0.696,
+      "y": 0.666
+    },
+    {
+      "address": 15,
+      "check": "opening sling-right-3",
+      "device_id": "switch.right-slingshot",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.right-slingshot.sensor-front",
+      "status": "validated",
+      "x": 0.665,
+      "y": 0.712
     },
     {
       "address": 16,
+      "check": "opening sling-left-2",
+      "device_id": "switch.left-slingshot",
       "group": "pinmame.input.switch",
-      "reason": "Placed at the mean of the left slingshot wall's own drag points, a projection onto the rubber, not a measured leaf-switch position; the script reports the switch from the wall's own slingshot event."
+      "placement_id": "switch.left-slingshot.sensor",
+      "status": "validated",
+      "x": 0.222,
+      "y": 0.663
+    },
+    {
+      "address": 16,
+      "check": "opening sling-left-3",
+      "device_id": "switch.left-slingshot",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.left-slingshot.sensor-front",
+      "status": "validated",
+      "x": 0.25,
+      "y": 0.709
+    },
+    {
+      "address": 19,
+      "check": "share 1 of 3 of the slot tl-end-rear to tl-end-front: 0.0079",
+      "device_id": "switch.top-left-bank-top-target",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.top-left-bank-top-target.sensor",
+      "status": "validated",
+      "x": 0.153977,
+      "y": 0.295787
+    },
+    {
+      "address": 20,
+      "check": "share 3 of 3 of the slot tl-end-rear to tl-end-front: 0.0067",
+      "device_id": "switch.top-left-bank-bottom-target",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.top-left-bank-bottom-target.sensor",
+      "status": "validated",
+      "x": 0.138334,
+      "y": 0.348773
+    },
+    {
+      "address": 21,
+      "check": "share 2 of 3 of the slot tl-end-rear to tl-end-front: 0.0075",
+      "device_id": "switch.top-left-bank-middle-target",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.top-left-bank-middle-target.sensor",
+      "status": "validated",
+      "x": 0.146498,
+      "y": 0.322846
+    },
+    {
+      "address": 22,
+      "check": "share 1 of 3 of the slot ll-end-rear to ll-end-front: 0.0080",
+      "device_id": "switch.lower-left-bank-top-target",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.lower-left-bank-top-target.sensor",
+      "status": "validated",
+      "x": 0.13591,
+      "y": 0.462591
+    },
+    {
+      "address": 23,
+      "check": "share 3 of 3 of the slot ll-end-rear to ll-end-front: 0.0057",
+      "device_id": "switch.lower-left-bank-bottom-target",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.lower-left-bank-bottom-target.sensor",
+      "status": "validated",
+      "x": 0.097662,
+      "y": 0.514451
+    },
+    {
+      "address": 24,
+      "check": "share 2 of 3 of the slot ll-end-rear to ll-end-front: 0.0068",
+      "device_id": "switch.lower-left-bank-middle-target",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.lower-left-bank-middle-target.sensor",
+      "status": "validated",
+      "x": 0.117304,
+      "y": 0.48839
+    },
+    {
+      "address": 27,
+      "check": "share 6 of 6 of the slot six-end-left to six-end-right: 0.0049",
+      "device_id": "switch.meteor-bank-r-target",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.meteor-bank-r-target.sensor",
+      "status": "validated",
+      "x": 0.558834,
+      "y": 0.117339
+    },
+    {
+      "address": 28,
+      "check": "share 5 of 6 of the slot six-end-left to six-end-right: 0.0045",
+      "device_id": "switch.meteor-bank-o-target",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.meteor-bank-o-target.sensor",
+      "status": "validated",
+      "x": 0.512357,
+      "y": 0.134032
+    },
+    {
+      "address": 29,
+      "check": "share 4 of 6 of the slot six-end-left to six-end-right: 0.0058",
+      "device_id": "switch.meteor-bank-second-e-target",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.meteor-bank-second-e-target.sensor",
+      "status": "validated",
+      "x": 0.467966,
+      "y": 0.150108
+    },
+    {
+      "address": 30,
+      "check": "share 3 of 6 of the slot six-end-left to six-end-right: 0.0046",
+      "device_id": "switch.meteor-bank-t-target",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.meteor-bank-t-target.sensor",
+      "status": "validated",
+      "x": 0.420828,
+      "y": 0.166237
+    },
+    {
+      "address": 31,
+      "check": "share 2 of 6 of the slot six-end-left to six-end-right: 0.0029",
+      "device_id": "switch.meteor-bank-first-e-target",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.meteor-bank-first-e-target.sensor",
+      "status": "validated",
+      "x": 0.372395,
+      "y": 0.183106
+    },
+    {
+      "address": 32,
+      "check": "share 1 of 6 of the slot six-end-left to six-end-right: 0.0028",
+      "device_id": "switch.meteor-bank-m-target",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.meteor-bank-m-target.sensor",
+      "status": "validated",
+      "x": 0.325571,
+      "y": 0.199655
+    },
+    {
+      "address": 33,
+      "check": "opening outhole",
+      "device_id": "switch.outhole",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.outhole.sensor",
+      "status": "validated",
+      "x": 0.561,
+      "y": 0.934
+    },
+    {
+      "address": 34,
+      "check": "opening lane-right-outer: 0.0029",
+      "device_id": "switch.right-outlane",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.right-outlane.sensor",
+      "status": "validated",
+      "x": 0.85452,
+      "y": 0.697438
+    },
+    {
+      "address": 35,
+      "check": "opening lane-left-outer: 0.0035",
+      "device_id": "switch.left-outlane",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.left-outlane.sensor",
+      "status": "validated",
+      "x": 0.062351,
+      "y": 0.689843
+    },
+    {
+      "address": 36,
+      "check": "opening lane-right-inner: 0.0009",
+      "device_id": "switch.right-return-lane",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.right-return-lane.sensor",
+      "status": "validated",
+      "x": 0.778239,
+      "y": 0.701525
+    },
+    {
+      "address": 37,
+      "check": "opening lane-left-inner: 0.0046",
+      "device_id": "switch.left-return-lane",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.left-return-lane.sensor",
+      "status": "validated",
+      "x": 0.136974,
+      "y": 0.70037
+    },
+    {
+      "address": 38,
+      "check": "opening star-upper: 0.0014",
+      "device_id": "switch.upper-rollover-button",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.upper-rollover-button.sensor",
+      "status": "validated",
+      "x": 0.351155,
+      "y": 0.096427
+    },
+    {
+      "address": 39,
+      "check": "opening star-middle: 0.0014",
+      "device_id": "switch.middle-rollover-button",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.middle-rollover-button.sensor",
+      "status": "validated",
+      "x": 0.287935,
+      "y": 0.128408
+    },
+    {
+      "address": 40,
+      "check": "opening star-lower: 0.0006",
+      "device_id": "switch.lower-rollover-button",
+      "group": "pinmame.input.switch",
+      "placement_id": "switch.lower-rollover-button.sensor",
+      "status": "validated",
+      "x": 0.227336,
+      "y": 0.161495
     },
     {
       "address": 1,
-      "group": "pinmame.output.solenoid",
-      "reason": "Placed at the mean of the left slingshot wall's drag points, the rubber the coil kicks; the coil sits under it."
+      "check": "opening flipper-left: 0.0062",
+      "device_id": "switch.left-flipper-end-of-stroke-contact",
+      "group": "physical.input.direct",
+      "placement_id": "switch.left-flipper-end-of-stroke-contact.sensor",
+      "status": "validated",
+      "x": 0.270252,
+      "y": 0.813319
+    },
+    {
+      "address": 2,
+      "check": "opening flipper-right: 0.0001",
+      "device_id": "switch.right-flipper-end-of-stroke-contacts",
+      "group": "physical.input.direct",
+      "placement_id": "switch.right-flipper-end-of-stroke-contacts.sensor.1",
+      "status": "validated",
+      "x": 0.6329,
+      "y": 0.815022
+    },
+    {
+      "address": 2,
+      "check": "opening flipper-upper: 0.0015",
+      "device_id": "switch.right-flipper-end-of-stroke-contacts",
+      "group": "physical.input.direct",
+      "placement_id": "switch.right-flipper-end-of-stroke-contacts.sensor.2",
+      "status": "validated",
+      "x": 0.632038,
+      "y": 0.285885
+    },
+    {
+      "address": 6,
+      "check": "opening flipper-right: 0.0001",
+      "device_id": "switch.upper-right-flipper-series-eos-contact",
+      "group": "physical.input.direct",
+      "placement_id": "switch.upper-right-flipper-series-eos-contact.sensor",
+      "status": "validated",
+      "x": 0.6329,
+      "y": 0.815022
+    },
+    {
+      "address": 1,
+      "check": "opening gi-island-1: 0.0029",
+      "device_id": "gi.general-illumination",
+      "group": "physical.output.gi",
+      "placement_id": "gi.general-illumination.emitter.2",
+      "status": "validated",
+      "x": 0.448407,
+      "y": 0.119192
+    },
+    {
+      "address": 1,
+      "check": "opening gi-island-2: 0.0018",
+      "device_id": "gi.general-illumination",
+      "group": "physical.output.gi",
+      "placement_id": "gi.general-illumination.emitter.3",
+      "status": "validated",
+      "x": 0.359815,
+      "y": 0.158299
+    },
+    {
+      "address": 1,
+      "check": "opening gi-star-1: 0.0018",
+      "device_id": "gi.general-illumination",
+      "group": "physical.output.gi",
+      "placement_id": "gi.general-illumination.emitter.4",
+      "status": "validated",
+      "x": 0.84681,
+      "y": 0.185759
+    },
+    {
+      "address": 1,
+      "check": "opening gi-star-2: 0.0016",
+      "device_id": "gi.general-illumination",
+      "group": "physical.output.gi",
+      "placement_id": "gi.general-illumination.emitter.5",
+      "status": "validated",
+      "x": 0.866748,
+      "y": 0.214423
+    },
+    {
+      "address": 1,
+      "check": "opening gi-left-1: 0.0022",
+      "device_id": "gi.general-illumination",
+      "group": "physical.output.gi",
+      "placement_id": "gi.general-illumination.emitter.6",
+      "status": "validated",
+      "x": 0.068094,
+      "y": 0.285808
+    },
+    {
+      "address": 1,
+      "check": "opening clover-rear: 0.0008",
+      "device_id": "gi.general-illumination",
+      "group": "physical.output.gi",
+      "placement_id": "gi.general-illumination.emitter.7",
+      "status": "validated",
+      "x": 0.602788,
+      "y": 0.330823
+    },
+    {
+      "address": 1,
+      "check": "opening gi-left-2: 0.0009",
+      "device_id": "gi.general-illumination",
+      "group": "physical.output.gi",
+      "placement_id": "gi.general-illumination.emitter.8",
+      "status": "validated",
+      "x": 0.064362,
+      "y": 0.373226
+    },
+    {
+      "address": 1,
+      "check": "opening gi-right-1: 0.0036",
+      "device_id": "gi.general-illumination",
+      "group": "physical.output.gi",
+      "placement_id": "gi.general-illumination.emitter.9",
+      "status": "validated",
+      "x": 0.865537,
+      "y": 0.4002
+    },
+    {
+      "address": 1,
+      "check": "opening gi-left-3: 0.0034",
+      "device_id": "gi.general-illumination",
+      "group": "physical.output.gi",
+      "placement_id": "gi.general-illumination.emitter.10",
+      "status": "validated",
+      "x": 0.062131,
+      "y": 0.447651
+    },
+    {
+      "address": 1,
+      "check": "opening gi-right-2: 0.0041",
+      "device_id": "gi.general-illumination",
+      "group": "physical.output.gi",
+      "placement_id": "gi.general-illumination.emitter.11",
+      "status": "validated",
+      "x": 0.864035,
+      "y": 0.452084
+    },
+    {
+      "address": 1,
+      "check": "opening gi-left-4: 0.0011",
+      "device_id": "gi.general-illumination",
+      "group": "physical.output.gi",
+      "placement_id": "gi.general-illumination.emitter.12",
+      "status": "validated",
+      "x": 0.061585,
+      "y": 0.581049
+    },
+    {
+      "address": 1,
+      "check": "opening gi-right-3: 0.0004",
+      "device_id": "gi.general-illumination",
+      "group": "physical.output.gi",
+      "placement_id": "gi.general-illumination.emitter.13",
+      "status": "validated",
+      "x": 0.85707,
+      "y": 0.587348
+    },
+    {
+      "address": 1,
+      "check": "opening sling-left-1: 0.0012",
+      "device_id": "gi.general-illumination",
+      "group": "physical.output.gi",
+      "placement_id": "gi.general-illumination.emitter.14",
+      "status": "validated",
+      "x": 0.196601,
+      "y": 0.645905
+    },
+    {
+      "address": 1,
+      "check": "opening sling-right-1: 0.0039",
+      "device_id": "gi.general-illumination",
+      "group": "physical.output.gi",
+      "placement_id": "gi.general-illumination.emitter.15",
+      "status": "validated",
+      "x": 0.717729,
+      "y": 0.648824
+    },
+    {
+      "address": 1,
+      "check": "opening sling-left-4: 0.0021",
+      "device_id": "gi.general-illumination",
+      "group": "physical.output.gi",
+      "placement_id": "gi.general-illumination.emitter.16",
+      "status": "validated",
+      "x": 0.23889,
+      "y": 0.725115
+    },
+    {
+      "address": 1,
+      "check": "opening sling-right-4: 0.0042",
+      "device_id": "gi.general-illumination",
+      "group": "physical.output.gi",
+      "placement_id": "gi.general-illumination.emitter.17",
+      "status": "validated",
+      "x": 0.671844,
+      "y": 0.728604
+    },
+    {
+      "address": 1,
+      "check": "opening gi-rear-left",
+      "device_id": "gi.general-illumination",
+      "group": "physical.output.gi",
+      "placement_id": "gi.general-illumination.emitter.18",
+      "status": "validated",
+      "x": 0.128,
+      "y": 0.047
+    },
+    {
+      "address": 1,
+      "check": "opening gi-rear-right",
+      "device_id": "gi.general-illumination",
+      "group": "physical.output.gi",
+      "placement_id": "gi.general-illumination.emitter.19",
+      "status": "validated",
+      "x": 0.885,
+      "y": 0.047
+    },
+    {
+      "address": 1,
+      "check": "opening bumper-hole: 0.0023",
+      "device_id": "gi.general-illumination",
+      "group": "physical.output.gi",
+      "placement_id": "gi.general-illumination.emitter.20",
+      "status": "validated",
+      "x": 0.35287,
+      "y": 0.345608
+    },
+    {
+      "address": 1,
+      "check": "opening special-ll: 0.0031",
+      "device_id": "lamp.lower-left-bank-special",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.lower-left-bank-special.emitter",
+      "status": "validated",
+      "x": 0.183687,
+      "y": 0.481465
+    },
+    {
+      "address": 2,
+      "check": "opening r1-4: 0.0031",
+      "device_id": "lamp.rocket-1-4k",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.rocket-1-4k.emitter",
+      "status": "validated",
+      "x": 0.343884,
+      "y": 0.514552
     },
     {
       "address": 3,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the top left three-bank it resets: the mean of the table's own three target objects. The reset coil sits under the bank and has no object."
+      "check": "opening special-tl: 0.0017",
+      "device_id": "lamp.top-left-bank-special",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.top-left-bank-special.emitter",
+      "status": "validated",
+      "x": 0.209582,
+      "y": 0.311017
     },
     {
       "address": 4,
-      "group": "pinmame.output.solenoid",
-      "reason": "Placed on the METEOR target it knocks down (table `sw32`); the coil sits behind the target and has no object."
+      "check": "opening r2-4: 0.0034",
+      "device_id": "lamp.rocket-2-4k",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.rocket-2-4k.emitter",
+      "status": "validated",
+      "x": 0.391372,
+      "y": 0.514626
     },
     {
       "address": 5,
+      "check": "opening spot-su: 0.0033",
+      "device_id": "lamp.middle-rollover-and-stand-up-spot-meteor",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.middle-rollover-and-stand-up-spot-meteor.emitter.1",
+      "status": "validated",
+      "x": 0.604252,
+      "y": 0.462759
+    },
+    {
+      "address": 5,
+      "check": "opening star-middle: 0.0016",
+      "device_id": "lamp.middle-rollover-and-stand-up-spot-meteor",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.middle-rollover-and-stand-up-spot-meteor.emitter.2",
+      "status": "validated",
+      "x": 0.289556,
+      "y": 0.12747
+    },
+    {
+      "address": 6,
+      "check": "opening r3-4: 0.0032",
+      "device_id": "lamp.rocket-3-4k",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.rocket-3-4k.emitter",
+      "status": "validated",
+      "x": 0.441401,
+      "y": 0.514818
+    },
+    {
+      "address": 7,
+      "check": "opening special-su: 0.0033",
+      "device_id": "lamp.stand-up-target-special",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.stand-up-target-special.emitter",
+      "status": "validated",
+      "x": 0.603137,
+      "y": 0.383502
+    },
+    {
+      "address": 8,
+      "check": "opening wow-e2: 0.0010",
+      "device_id": "lamp.meteor-wow-second-e",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.meteor-wow-second-e.emitter",
+      "status": "validated",
+      "x": 0.575049,
+      "y": 0.219803
+    },
+    {
+      "address": 9,
+      "check": "opening spot-right: 0.0005",
+      "device_id": "lamp.lower-rollover-and-right-return-lane",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.lower-rollover-and-right-return-lane.emitter.1",
+      "status": "validated",
+      "x": 0.774048,
+      "y": 0.644473
+    },
+    {
+      "address": 9,
+      "check": "opening star-lower: 0.0018",
+      "device_id": "lamp.lower-rollover-and-right-return-lane",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.lower-rollover-and-right-return-lane.emitter.2",
+      "status": "validated",
+      "x": 0.228812,
+      "y": 0.160713
+    },
+    {
+      "address": 10,
+      "check": "opening drop-e2: 0.0016",
+      "device_id": "lamp.meteor-drop-second-e",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.meteor-drop-second-e.emitter",
+      "status": "validated",
+      "x": 0.530428,
+      "y": 0.191618
+    },
+    {
+      "address": 11,
+      "check": "opening shoot-again: 0.0013",
+      "device_id": "lamp.shoot-again",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.shoot-again.emitter",
+      "status": "validated",
+      "x": 0.455244,
+      "y": 0.742488
+    },
+    {
+      "address": 12,
+      "check": "opening spinner-c: 0.0008",
+      "device_id": "lamp.spinner-4",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.spinner-4.emitter",
+      "status": "validated",
+      "x": 0.760633,
+      "y": 0.336577
+    },
+    {
+      "address": 14,
+      "check": "opening wow-su: 0.0040",
+      "device_id": "lamp.stand-up-target-wow",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.stand-up-target-wow.emitter",
+      "status": "validated",
+      "x": 0.603455,
+      "y": 0.421979
+    },
+    {
+      "address": 15,
+      "check": "opening mult-1: 0.0032",
+      "device_id": "lamp.multiplier-1x",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.multiplier-1x.emitter",
+      "status": "validated",
+      "x": 0.625171,
+      "y": 0.610977
+    },
+    {
+      "address": 17,
+      "check": "opening r1-7: 0.0025",
+      "device_id": "lamp.rocket-1-7k",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.rocket-1-7k.emitter",
+      "status": "validated",
+      "x": 0.343836,
+      "y": 0.445247
+    },
+    {
+      "address": 18,
+      "check": "opening r1-3: 0.0012",
+      "device_id": "lamp.rocket-1-3k",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.rocket-1-3k.emitter",
+      "status": "validated",
+      "x": 0.342929,
+      "y": 0.53978
+    },
+    {
+      "address": 19,
+      "check": "opening r2-7: 0.0023",
+      "device_id": "lamp.rocket-2-7k",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.rocket-2-7k.emitter",
+      "status": "validated",
+      "x": 0.392613,
+      "y": 0.44532
+    },
+    {
+      "address": 20,
+      "check": "opening r2-3: 0.0028",
+      "device_id": "lamp.rocket-2-3k",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.rocket-2-3k.emitter",
+      "status": "validated",
+      "x": 0.390421,
+      "y": 0.539804
+    },
+    {
+      "address": 21,
+      "check": "opening r3-7: 0.0017",
+      "device_id": "lamp.rocket-3-7k",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.rocket-3-7k.emitter",
+      "status": "validated",
+      "x": 0.441496,
+      "y": 0.445383
+    },
+    {
+      "address": 22,
+      "check": "opening r3-3: 0.0009",
+      "device_id": "lamp.rocket-3-3k",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.rocket-3-3k.emitter",
+      "status": "validated",
+      "x": 0.441528,
+      "y": 0.540291
+    },
+    {
+      "address": 23,
+      "check": "opening special-r: 0.0048",
+      "device_id": "lamp.right-bank-special",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.right-bank-special.emitter",
+      "status": "validated",
+      "x": 0.734795,
+      "y": 0.485044
+    },
+    {
+      "address": 24,
+      "check": "opening wow-t: 0.0012",
+      "device_id": "lamp.meteor-wow-t",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.meteor-wow-t.emitter",
+      "status": "validated",
+      "x": 0.526992,
+      "y": 0.235804
+    },
+    {
+      "address": 25,
+      "check": "opening spot-left: 0.0018",
+      "device_id": "lamp.upper-rollover-and-left-return-lane",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.upper-rollover-and-left-return-lane.emitter.1",
+      "status": "validated",
+      "x": 0.13576,
+      "y": 0.640758
+    },
+    {
+      "address": 25,
+      "check": "opening star-upper: 0.0011",
+      "device_id": "lamp.upper-rollover-and-left-return-lane",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.upper-rollover-and-left-return-lane.emitter.2",
+      "status": "validated",
+      "x": 0.351945,
+      "y": 0.095595
+    },
+    {
+      "address": 26,
+      "check": "opening drop-t: 0.0019",
+      "device_id": "lamp.meteor-drop-t",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.meteor-drop-t.emitter",
+      "status": "validated",
+      "x": 0.482843,
+      "y": 0.20753
+    },
+    {
+      "address": 27,
+      "check": "opening collect-right: 0.0027",
+      "device_id": "lamp.right-outlane-and-left-bumper",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.right-outlane-and-left-bumper.emitter.1",
+      "status": "validated",
+      "x": 0.851326,
+      "y": 0.748021
+    },
+    {
+      "address": 27,
+      "check": "opening dead-left: 0.0025",
+      "device_id": "lamp.right-outlane-and-left-bumper",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.right-outlane-and-left-bumper.emitter.2",
+      "status": "validated",
+      "x": 0.099481,
+      "y": 0.165104
+    },
+    {
+      "address": 28,
+      "check": "opening spinner-d: 0.0024",
+      "device_id": "lamp.spinner-3",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.spinner-3.emitter",
+      "status": "validated",
+      "x": 0.739076,
+      "y": 0.35781
+    },
+    {
+      "address": 29,
+      "check": "opening collect-left: 0.0005",
+      "device_id": "lamp.left-outlane-and-right-bumper",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.left-outlane-and-right-bumper.emitter.1",
+      "status": "validated",
+      "x": 0.060594,
+      "y": 0.739737
+    },
+    {
+      "address": 29,
+      "check": "opening dead-right: 0.0025",
+      "device_id": "lamp.left-outlane-and-right-bumper",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.left-outlane-and-right-bumper.emitter.2",
+      "status": "validated",
+      "x": 0.681455,
+      "y": 0.113009
+    },
+    {
+      "address": 30,
+      "check": "opening wow-r3: 0.0029",
+      "device_id": "lamp.right-bank-wow",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.right-bank-wow.emitter",
+      "status": "validated",
+      "x": 0.758298,
+      "y": 0.515291
+    },
+    {
+      "address": 31,
+      "check": "opening mult-2: 0.0029",
+      "device_id": "lamp.multiplier-2x",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.multiplier-2x.emitter",
+      "status": "validated",
+      "x": 0.624366,
+      "y": 0.581121
+    },
+    {
+      "address": 33,
+      "check": "opening r1-6: 0.0048",
+      "device_id": "lamp.rocket-1-6k",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.rocket-1-6k.emitter",
+      "status": "validated",
+      "x": 0.344154,
+      "y": 0.467414
+    },
+    {
+      "address": 34,
+      "check": "opening r1-2: 0.0033",
+      "device_id": "lamp.rocket-1-2k",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.rocket-1-2k.emitter",
+      "status": "validated",
+      "x": 0.343681,
+      "y": 0.562131
+    },
+    {
+      "address": 35,
+      "check": "opening r2-6: 0.0035",
+      "device_id": "lamp.rocket-2-6k",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.rocket-2-6k.emitter",
+      "status": "validated",
+      "x": 0.391715,
+      "y": 0.467496
+    },
+    {
+      "address": 36,
+      "check": "opening r2-2: 0.0020",
+      "device_id": "lamp.rocket-2-2k",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.rocket-2-2k.emitter",
+      "status": "validated",
+      "x": 0.391442,
+      "y": 0.562126
+    },
+    {
+      "address": 37,
+      "check": "opening r3-6: 0.0042",
+      "device_id": "lamp.rocket-3-6k",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.rocket-3-6k.emitter",
+      "status": "validated",
+      "x": 0.442221,
+      "y": 0.46743
+    },
+    {
+      "address": 38,
+      "check": "opening r3-2: 0.0031",
+      "device_id": "lamp.rocket-3-2k",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.rocket-3-2k.emitter",
+      "status": "validated",
+      "x": 0.44188,
+      "y": 0.562071
+    },
+    {
+      "address": 39,
+      "check": "opening wow-r: 0.0009",
+      "device_id": "lamp.meteor-wow-r",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.meteor-wow-r.emitter",
+      "status": "validated",
+      "x": 0.670803,
+      "y": 0.187329
+    },
+    {
+      "address": 40,
+      "check": "opening wow-e1: 0.0011",
+      "device_id": "lamp.meteor-wow-first-e",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.meteor-wow-first-e.emitter",
+      "status": "validated",
+      "x": 0.480283,
+      "y": 0.25192
+    },
+    {
+      "address": 41,
+      "check": "opening drop-r: 0.0014",
+      "device_id": "lamp.meteor-drop-r",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.meteor-drop-r.emitter",
+      "status": "validated",
+      "x": 0.626622,
+      "y": 0.159251
+    },
+    {
+      "address": 42,
+      "check": "opening drop-e1: 0.0014",
+      "device_id": "lamp.meteor-drop-first-e",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.meteor-drop-first-e.emitter",
+      "status": "validated",
+      "x": 0.436165,
+      "y": 0.223836
+    },
+    {
+      "address": 43,
+      "check": "opening spinner-a: 0.0025",
+      "device_id": "lamp.spinner-6",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.spinner-6.emitter",
+      "status": "validated",
+      "x": 0.802386,
+      "y": 0.29435
+    },
+    {
+      "address": 44,
+      "check": "opening spinner-e: 0.0041",
+      "device_id": "lamp.spinner-2",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.spinner-2.emitter",
+      "status": "validated",
+      "x": 0.718509,
+      "y": 0.378791
+    },
+    {
+      "address": 46,
+      "check": "opening wow-tl: 0.0018",
+      "device_id": "lamp.top-left-bank-wow",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.top-left-bank-wow.emitter",
+      "status": "validated",
+      "x": 0.201736,
+      "y": 0.342393
+    },
+    {
+      "address": 47,
+      "check": "opening mult-4: 0.0051",
+      "device_id": "lamp.multiplier-4x",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.multiplier-4x.emitter",
+      "status": "validated",
+      "x": 0.627143,
+      "y": 0.550031
+    },
+    {
+      "address": 49,
+      "check": "opening r1-5: 0.0042",
+      "device_id": "lamp.rocket-1-5k",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.rocket-1-5k.emitter",
+      "status": "validated",
+      "x": 0.343684,
+      "y": 0.490721
+    },
+    {
+      "address": 50,
+      "check": "opening r1-1: 0.0034",
+      "device_id": "lamp.rocket-1-1k",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.rocket-1-1k.emitter",
+      "status": "validated",
+      "x": 0.343591,
+      "y": 0.585866
+    },
+    {
+      "address": 51,
+      "check": "opening r2-5: 0.0033",
+      "device_id": "lamp.rocket-2-5k",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.rocket-2-5k.emitter",
+      "status": "validated",
+      "x": 0.391675,
+      "y": 0.490796
+    },
+    {
+      "address": 52,
+      "check": "opening r2-1: 0.0023",
+      "device_id": "lamp.rocket-2-1k",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.rocket-2-1k.emitter",
+      "status": "validated",
+      "x": 0.391322,
+      "y": 0.585841
+    },
+    {
+      "address": 53,
+      "check": "opening r3-5: 0.0044",
+      "device_id": "lamp.rocket-3-5k",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.rocket-3-5k.emitter",
+      "status": "validated",
+      "x": 0.441587,
+      "y": 0.490651
+    },
+    {
+      "address": 54,
+      "check": "opening r3-1: 0.0021",
+      "device_id": "lamp.rocket-3-1k",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.rocket-3-1k.emitter",
+      "status": "validated",
+      "x": 0.441665,
+      "y": 0.5859
+    },
+    {
+      "address": 55,
+      "check": "opening wow-o: 0.0009",
+      "device_id": "lamp.meteor-wow-o",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.meteor-wow-o.emitter",
+      "status": "validated",
+      "x": 0.622154,
+      "y": 0.203872
+    },
+    {
+      "address": 56,
+      "check": "opening wow-m: 0.0020",
+      "device_id": "lamp.meteor-wow-m",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.meteor-wow-m.emitter",
+      "status": "validated",
+      "x": 0.432818,
+      "y": 0.268276
+    },
+    {
+      "address": 57,
+      "check": "opening drop-o: 0.0013",
+      "device_id": "lamp.meteor-drop-o",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.meteor-drop-o.emitter",
+      "status": "validated",
+      "x": 0.577875,
+      "y": 0.175717
+    },
+    {
+      "address": 58,
+      "check": "opening drop-m: 0.0017",
+      "device_id": "lamp.meteor-drop-m",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.meteor-drop-m.emitter",
+      "status": "validated",
+      "x": 0.38863,
+      "y": 0.240057
+    },
+    {
+      "address": 59,
+      "check": "opening spinner-b: 0.0010",
+      "device_id": "lamp.spinner-5",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.spinner-5.emitter",
+      "status": "validated",
+      "x": 0.780962,
+      "y": 0.315837
+    },
+    {
+      "address": 60,
+      "check": "opening spinner-f: 0.0026",
+      "device_id": "lamp.spinner-1",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.spinner-1.emitter",
+      "status": "validated",
+      "x": 0.69727,
+      "y": 0.399678
+    },
+    {
+      "address": 62,
+      "check": "opening wow-ll: 0.0031",
+      "device_id": "lamp.lower-left-bank-wow",
+      "group": "pinmame.output.lamp",
+      "placement_id": "lamp.lower-left-bank-wow.emitter",
+      "status": "validated",
+      "x": 0.16173,
+      "y": 0.511593
+    },
+    {
+      "address": 1,
+      "check": "opening sling-left-kicker",
+      "device_id": "device.left-slingshot",
       "group": "pinmame.output.solenoid",
-      "reason": "Placed on the METEOR target it knocks down (table `sw31`); the coil sits behind the target and has no object."
+      "placement_id": "device.left-slingshot.effect",
+      "status": "validated",
+      "x": 0.23,
+      "y": 0.686
+    },
+    {
+      "address": 2,
+      "check": "opening bumper-hole: 0.0023",
+      "device_id": "device.thumper-bumper",
+      "group": "pinmame.output.solenoid",
+      "placement_id": "device.thumper-bumper.effect",
+      "status": "validated",
+      "x": 0.35287,
+      "y": 0.345608
+    },
+    {
+      "address": 3,
+      "check": "middle of the slot tl-end-rear to tl-end-front: 0.0073",
+      "device_id": "device.top-left-bank-reset",
+      "group": "pinmame.output.solenoid",
+      "placement_id": "device.top-left-bank-reset.effect",
+      "status": "validated",
+      "x": 0.14627,
+      "y": 0.322469
+    },
+    {
+      "address": 4,
+      "check": "share 1 of 6 of the slot six-end-left to six-end-right: 0.0028",
+      "device_id": "device.meteor-m-knock-down",
+      "group": "pinmame.output.solenoid",
+      "placement_id": "device.meteor-m-knock-down.effect",
+      "status": "validated",
+      "x": 0.325571,
+      "y": 0.199655
+    },
+    {
+      "address": 5,
+      "check": "share 2 of 6 of the slot six-end-left to six-end-right: 0.0029",
+      "device_id": "device.meteor-first-e-knock-down",
+      "group": "pinmame.output.solenoid",
+      "placement_id": "device.meteor-first-e-knock-down.effect",
+      "status": "validated",
+      "x": 0.372395,
+      "y": 0.183106
+    },
+    {
+      "address": 7,
+      "check": "middle of the slot ll-end-rear to ll-end-front: 0.0065",
+      "device_id": "device.lower-left-bank-reset",
+      "group": "pinmame.output.solenoid",
+      "placement_id": "device.lower-left-bank-reset.effect",
+      "status": "validated",
+      "x": 0.116959,
+      "y": 0.488477
+    },
+    {
+      "address": 8,
+      "check": "share 3 of 6 of the slot six-end-left to six-end-right: 0.0046",
+      "device_id": "device.meteor-t-knock-down",
+      "group": "pinmame.output.solenoid",
+      "placement_id": "device.meteor-t-knock-down.effect",
+      "status": "validated",
+      "x": 0.420828,
+      "y": 0.166237
+    },
+    {
+      "address": 9,
+      "check": "middle of the slot rb-end-rear to rb-end-front: 0.0041",
+      "device_id": "device.right-bank-reset",
+      "group": "pinmame.output.solenoid",
+      "placement_id": "device.right-bank-reset.effect",
+      "status": "validated",
+      "x": 0.806324,
+      "y": 0.494422
+    },
+    {
+      "address": 10,
+      "check": "opening sling-right-kicker",
+      "device_id": "device.right-slingshot",
+      "group": "pinmame.output.solenoid",
+      "placement_id": "device.right-slingshot.effect",
+      "status": "validated",
+      "x": 0.688,
+      "y": 0.685
+    },
+    {
+      "address": 11,
+      "check": "share 4 of 6 of the slot six-end-left to six-end-right: 0.0058",
+      "device_id": "device.meteor-second-e-knock-down",
+      "group": "pinmame.output.solenoid",
+      "placement_id": "device.meteor-second-e-knock-down.effect",
+      "status": "validated",
+      "x": 0.467966,
+      "y": 0.150108
+    },
+    {
+      "address": 12,
+      "check": "share 5 of 6 of the slot six-end-left to six-end-right: 0.0045",
+      "device_id": "device.meteor-o-knock-down",
+      "group": "pinmame.output.solenoid",
+      "placement_id": "device.meteor-o-knock-down.effect",
+      "status": "validated",
+      "x": 0.512357,
+      "y": 0.134032
+    },
+    {
+      "address": 13,
+      "check": "middle of the slot six-end-left to six-end-right: 0.0040",
+      "device_id": "device.meteor-bank-reset",
+      "group": "pinmame.output.solenoid",
+      "placement_id": "device.meteor-bank-reset.effect",
+      "status": "validated",
+      "x": 0.442992,
+      "y": 0.158413
+    },
+    {
+      "address": 14,
+      "check": "share 6 of 6 of the slot six-end-left to six-end-right: 0.0049",
+      "device_id": "device.meteor-r-knock-down",
+      "group": "pinmame.output.solenoid",
+      "placement_id": "device.meteor-r-knock-down.effect",
+      "status": "validated",
+      "x": 0.558834,
+      "y": 0.117339
+    },
+    {
+      "address": 15,
+      "check": "opening outhole",
+      "device_id": "device.outhole-kicker",
+      "group": "pinmame.output.solenoid",
+      "placement_id": "device.outhole-kicker.effect",
+      "status": "validated",
+      "x": 0.561,
+      "y": 0.934
+    },
+    {
+      "address": 46,
+      "check": "opening flipper-right: 0.0001",
+      "device_id": "device.right-flippers",
+      "group": "pinmame.output.solenoid",
+      "placement_id": "device.right-flippers.effect.1",
+      "status": "validated",
+      "x": 0.6329,
+      "y": 0.815022
+    },
+    {
+      "address": 46,
+      "check": "opening flipper-upper: 0.0015",
+      "device_id": "device.right-flippers",
+      "group": "pinmame.output.solenoid",
+      "placement_id": "device.right-flippers.effect.2",
+      "status": "validated",
+      "x": 0.632038,
+      "y": 0.285885
+    },
+    {
+      "address": 48,
+      "check": "opening flipper-left: 0.0062",
+      "device_id": "device.left-flipper",
+      "group": "pinmame.output.solenoid",
+      "placement_id": "device.left-flipper.effect",
+      "status": "validated",
+      "x": 0.270252,
+      "y": 0.813319
+    }
+  ],
+  "projections": [
+    {
+      "address": 3,
+      "group": "pinmame.output.solenoid",
+      "reason": "Placed at the middle of the targets it raises; the coil hangs under the bank."
     },
     {
       "address": 7,
       "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the lower left three-bank it resets: the mean of the table's own three target objects."
-    },
-    {
-      "address": 8,
-      "group": "pinmame.output.solenoid",
-      "reason": "Placed on the METEOR target it knocks down (table `sw30`); the coil sits behind the target and has no object."
+      "reason": "Placed at the middle of the targets it raises; the coil hangs under the bank."
     },
     {
       "address": 9,
       "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the right three-bank it resets: the mean of the table's own three target objects."
-    },
-    {
-      "address": 10,
-      "group": "pinmame.output.solenoid",
-      "reason": "Placed at the mean of the right slingshot wall's drag points, the rubber the coil kicks; the coil sits under it."
-    },
-    {
-      "address": 11,
-      "group": "pinmame.output.solenoid",
-      "reason": "Placed on the METEOR target it knocks down (table `sw29`); the coil sits behind the target and has no object."
-    },
-    {
-      "address": 12,
-      "group": "pinmame.output.solenoid",
-      "reason": "Placed on the METEOR target it knocks down (table `sw28`); the coil sits behind the target and has no object."
+      "reason": "Placed at the middle of the targets it raises; the coil hangs under the bank."
     },
     {
       "address": 13,
       "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the METEOR bank it resets: the mean of the table's own six target objects."
-    },
-    {
-      "address": 14,
-      "group": "pinmame.output.solenoid",
-      "reason": "Placed on the METEOR target it knocks down (table `sw27`); the coil sits behind the target and has no object."
-    },
-    {
-      "address": 1,
-      "group": "physical.input.direct",
-      "reason": "Placed on the left flipper pivot: the end-of-stroke contact is mounted on its flipper assembly."
-    },
-    {
-      "address": 2,
-      "group": "physical.input.direct",
-      "reason": "Placed on the right flipper pivots: each end-of-stroke contact is mounted on its flipper assembly."
-    }
-  ],
-  "readiness": {
-    "missing": [
-      "spatial_placement",
-      "unresolved_conflicts"
-    ],
-    "status": "partial",
-    "unresolved_conflicts": 1
-  },
-  "unplaced_records": [
-    {
-      "address": 15,
-      "group": "pinmame.output.solenoid",
-      "id": "device.outhole-kicker"
-    },
-    {
-      "address": 29,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.left-outlane-and-right-bumper"
-    },
-    {
-      "address": 1,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.lower-left-bank-special"
-    },
-    {
-      "address": 62,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.lower-left-bank-wow"
-    },
-    {
-      "address": 9,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.lower-rollover-and-right-return-lane"
-    },
-    {
-      "address": 42,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.meteor-drop-first-e"
-    },
-    {
-      "address": 58,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.meteor-drop-m"
-    },
-    {
-      "address": 57,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.meteor-drop-o"
-    },
-    {
-      "address": 41,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.meteor-drop-r"
-    },
-    {
-      "address": 10,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.meteor-drop-second-e"
-    },
-    {
-      "address": 26,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.meteor-drop-t"
-    },
-    {
-      "address": 40,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.meteor-wow-first-e"
-    },
-    {
-      "address": 56,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.meteor-wow-m"
-    },
-    {
-      "address": 55,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.meteor-wow-o"
-    },
-    {
-      "address": 39,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.meteor-wow-r"
-    },
-    {
-      "address": 8,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.meteor-wow-second-e"
-    },
-    {
-      "address": 24,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.meteor-wow-t"
-    },
-    {
-      "address": 5,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.middle-rollover-and-stand-up-spot-meteor"
-    },
-    {
-      "address": 15,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.multiplier-1x"
-    },
-    {
-      "address": 31,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.multiplier-2x"
-    },
-    {
-      "address": 47,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.multiplier-4x"
-    },
-    {
-      "address": 23,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.right-bank-special"
-    },
-    {
-      "address": 30,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.right-bank-wow"
-    },
-    {
-      "address": 27,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.right-outlane-and-left-bumper"
-    },
-    {
-      "address": 50,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.rocket-1-1k"
-    },
-    {
-      "address": 34,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.rocket-1-2k"
-    },
-    {
-      "address": 18,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.rocket-1-3k"
-    },
-    {
-      "address": 2,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.rocket-1-4k"
-    },
-    {
-      "address": 49,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.rocket-1-5k"
-    },
-    {
-      "address": 33,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.rocket-1-6k"
-    },
-    {
-      "address": 17,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.rocket-1-7k"
-    },
-    {
-      "address": 52,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.rocket-2-1k"
-    },
-    {
-      "address": 36,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.rocket-2-2k"
-    },
-    {
-      "address": 20,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.rocket-2-3k"
+      "reason": "Placed at the middle of the targets it raises; the coil hangs under the bank."
     },
     {
       "address": 4,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.rocket-2-4k"
+      "group": "pinmame.output.solenoid",
+      "reason": "Placed on the target it knocks down; the coil sits behind the target under the board."
     },
     {
-      "address": 51,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.rocket-2-5k"
+      "address": 5,
+      "group": "pinmame.output.solenoid",
+      "reason": "Placed on the target it knocks down; the coil sits behind the target under the board."
     },
     {
-      "address": 35,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.rocket-2-6k"
-    },
-    {
-      "address": 19,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.rocket-2-7k"
-    },
-    {
-      "address": 54,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.rocket-3-1k"
-    },
-    {
-      "address": 38,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.rocket-3-2k"
-    },
-    {
-      "address": 22,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.rocket-3-3k"
-    },
-    {
-      "address": 6,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.rocket-3-4k"
-    },
-    {
-      "address": 53,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.rocket-3-5k"
-    },
-    {
-      "address": 37,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.rocket-3-6k"
-    },
-    {
-      "address": 21,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.rocket-3-7k"
+      "address": 8,
+      "group": "pinmame.output.solenoid",
+      "reason": "Placed on the target it knocks down; the coil sits behind the target under the board."
     },
     {
       "address": 11,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.shoot-again"
-    },
-    {
-      "address": 60,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.spinner-1"
-    },
-    {
-      "address": 44,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.spinner-2"
-    },
-    {
-      "address": 28,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.spinner-3"
+      "group": "pinmame.output.solenoid",
+      "reason": "Placed on the target it knocks down; the coil sits behind the target under the board."
     },
     {
       "address": 12,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.spinner-4"
-    },
-    {
-      "address": 59,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.spinner-5"
-    },
-    {
-      "address": 43,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.spinner-6"
-    },
-    {
-      "address": 7,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.stand-up-target-special"
+      "group": "pinmame.output.solenoid",
+      "reason": "Placed on the target it knocks down; the coil sits behind the target under the board."
     },
     {
       "address": 14,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.stand-up-target-wow"
+      "group": "pinmame.output.solenoid",
+      "reason": "Placed on the target it knocks down; the coil sits behind the target under the board."
     },
     {
-      "address": 3,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.top-left-bank-special"
+      "address": 15,
+      "group": "pinmame.output.solenoid",
+      "reason": "Placed at the outhole, where its plunger lifts the ball."
     },
     {
-      "address": 46,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.top-left-bank-wow"
+      "address": 1,
+      "group": "physical.input.direct",
+      "reason": "Placed at the left flipper's shaft: the end-of-stroke contact is mounted on its assembly."
     },
     {
-      "address": 25,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.upper-rollover-and-left-return-lane"
-    },
-    {
-      "address": 33,
-      "group": "pinmame.input.switch",
-      "id": "switch.outhole"
+      "address": 2,
+      "group": "physical.input.direct",
+      "reason": "Placed at the right flippers' shafts: each end-of-stroke contact is mounted on its flipper's assembly."
     },
     {
       "address": 6,
       "group": "physical.input.direct",
-      "id": "switch.upper-right-flipper-series-eos-contact"
+      "reason": "Placed at the lower right flipper's shaft: the contact is the second pair of leaves on that flipper's assembly."
     }
   ],
+  "readiness": {
+    "missing": [],
+    "status": "author_ready",
+    "unresolved_conflicts": 0
+  },
+  "script_binding_defects": [
+    {
+      "defect": "Both known-working scripts and the retained table bind the middle and the lower target of each three-bank the other way round; the placements follow the playfield sheet and the ROM's special award",
+      "switches": [
+        10,
+        11,
+        20,
+        21,
+        23,
+        24
+      ]
+    }
+  ],
+  "unplaced_physical_devices": [],
+  "unresolved": [],
   "version": 1
 }

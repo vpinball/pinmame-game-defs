@@ -1,6 +1,6 @@
 # Meteor (Stern, 1979)
 
-Coverage: **partial - the controller inventory, wiring, mechanisms and rules are documented and the public addresses proved by the ROM's own tests; no playfield lamp is placed, and which switch is each three-bank's middle target is unresolved**
+Coverage: **author ready - the controller inventory, wiring, mechanisms and rules are documented, the public addresses are proved by the ROM's own tests, and every playfield device is placed and checked on photographs of real boards**
 
 ## Identity and evidence precedence
 
@@ -24,7 +24,7 @@ while `meteor`'s run restored the four it had down.
 
 Evidence order is the runbook's. The two pinned corpus scripts (whose `cGameName` is `meteorb`) give runtime bindings, this game's own 40-page manual and its self-test card give construction and
 wiring, pinned PinMAME gives the controller topology, and eleven retained harness runs (burn-in, solenoid test, switch test, a coin and bookkeeping run, a scripted game and one run of each other
-driver held) pair the printed numbers with public addresses and show the ROM's responses. The manual is a 300 dpi one-bit scan whose last pages are the schematic sheets lettered for METEOR.
+driver held) pair the printed numbers with public addresses and show the ROM's responses; six more show which target of each three-bank takes the special. The manual is a 300 dpi one-bit scan whose last pages are the schematic sheets lettered for METEOR.
 
 ## Address translations
 
@@ -81,18 +81,22 @@ retained run the final score 539,740 matched the match number 40, and the ROM fi
   notes is the only drop-target memory on the game). The retained single-player run restores T, second E, O and R after each of its first two drains (the second one tilted) and fires
   no restore after the last ball.
 - **Three-banks**: right (9-11, reset 9), top left (19-21, reset 3) and lower left (22-24, reset 7), no knock-downs. Each controls one missile row: right bank the right row (rocket 3), top left the
-  middle row (rocket 2), lower left the left row (rocket 1); each hit advances one lamp of its row.
+  middle row (rocket 2), lower left the left row (rocket 1); each hit advances one lamp of its row and scores what the missile then shows, up to 7,000. In matrix order the switches are the top, the lower
+  and the middle target, so the middle targets are 11, 21 and 24: only these take the bank's special (lamps 23, 3 and 1). A recreation that copies the known-working scripts must swap the middle and
+  the lower target of each bank.
 - **Thumper bumper** (14 fires 2), **slingshots** (16 fires 1, 15 fires 10), two passive **scoring bumpers** (12, 13), the **spinner** (5), the center **stationary target** (4) and a passive ball gate.
 - **Flippers**: three dual-winding coils on two buttons, gated by the flipper enable relay; the upper right flipper hangs off the right flipper's drive through a separate series contact labelled
-  `E.O.S.`, drawn open, so it is energized only while that contact is closed. The sheet does not say which assembly carries it; PinMAME and the scripts move both right flippers together. PinMAME
+  `E.O.S.`, drawn open, so it is energized only while that contact is closed. The contact is the second pair of leaves on the lower right flipper's assembly, worked by a lug of its crank, so the
+  upper flipper follows the lower one; how far into the stroke it closes was not measured. PinMAME and the scripts move both right flippers together. PinMAME
   publishes 46 (right) and 48 (left) with 45 and 47 alongside.
+- **Outhole**: the switch (33) hangs under the board with its blade in the cut-out below the apron; the kicker (15) lifts the ball from there into the shooter lane.
 
 ## Rules summary
 
 From the manual's feature pages: the METEOR end targets score 6,000 and the middle ones 2,000, and each down target adds 600 (end) or 200 (middle) to every spinner spin. Completing the bank advances the
 bonus multiplier 1X-7X (carried over up to 6X; after 7X it resets to 3X for the next ball); from the 5th or 6th reset (option switches 23-24) a lamp steps across the bank for an extra ball. Lit star
 rollovers (2,000 or 6,000), lit return lanes and the lit stationary target spot a METEOR target. Each three-bank hit advances its missile row and scores the value; three equal missile values light a
-rotating WOW (extra ball), and a bank's special is awarded on its center target. The scoring bumpers score 500 or the missile value and advance missile rows 1 and 3 when lit; the outlanes score 3,000
+rotating WOW (extra ball), and a bank's special is awarded on its center target (with option switches 31 and 32 ON the ROM gave one credit and fired the knocker). The scoring bumpers score 500 or the missile value and advance missile rows 1 and 3 when lit; the outlanes score 3,000
 plus 1,000 per missile lamp when lit; the thumper scores 1,000 (three-ball) or 100 (five-ball); the slingshots score 10 and move the lit features unless option switch 25 is ON.
 
 ## Option switches
@@ -111,15 +115,16 @@ sound commands add no playfield devices.
 
 ## Disagreements between this game's own documents
 
-- **Three-bank middle and lower targets (unresolved).** The playfield sheet prints each bank's cells top, lower, middle in matrix order (9, 10, 11; 19, 20, 21; 22, 23, 24); both known-working scripts
-  bind the middle object to 10, 20 and 23. The special a bank awards on its center target depends on it. A harness run with a special award set by option switches 14, 31 and 32 would settle it, but
-  `tools/run_pinmame_harness.py` cannot set option switches yet; an owner pressing each middle target in the switch test would also settle it.
 - The SDU sheet and the playfield coil sheet swap the flipper return pins (J1-8 and J1-9) while agreeing on the colours; the thumper's `A3J2-4` on the coil sheet repeats the left slingshot's pin where
   its colour is the SDU's J2-9; the first E knock-down is Y-B on the SDU sheet and Y-W on the coil sheet; the right slingshot's colour is struck through on the SDU sheet. Wiring-detail readings only;
   the SDU sheet is followed except where its own entry is struck out.
 - The lamp list and the lamp driver connector blocks disagree on several pins, and the list prints the lower left bank WOW twice and `2X` on another row's pin; each case is stated on its lamp.
 - The playfield sheet draws credit (6) and coin chute 1 without a diode where the cabinet sheet draws one; the cabinet sheet's chute numbers run opposite to the credit table's.
 - The playfield sheet prints the playfield G.I. string as 6 VAC; the transformer sheet's G.I. winding is 7.3 VAC.
+
+One disagreement is not between the documents: the playfield sheet prints each three-bank's cells top, lower, middle in matrix order (9, 10, 11; 19, 20, 21; 22, 23, 24), while both known-working scripts bind
+the middle object to 10, 20 and 23. The ROM settles it for the sheet. In six runs with a special award set (option switches 31 and 32 ON) and the special lit on one bank, it was awarded when 11, 21 or 24
+closed, whether that switch closed first or last, and never on the other two switches of the bank; the manual's chart puts the special on the center target.
 
 ## Recreation checklist
 
@@ -130,23 +135,21 @@ sound commands add no playfield devices.
 - Make each knock-down coil put its METEOR target down so that its switch closes; the ROM spots targets and restores each player's made targets after a drain with them.
 - Bind the right flipper callback to both right flippers.
 - Treat the manual's feature pages and the ROM as the rules authority; the community ROMs change rules or scoring, not hardware.
-- Placements: switches, coils and general illumination come from the retained table and are `observed` (the three-banks' middle and lower targets `conflicted`); lamps are unplaced until a table or
-  drawing marks their sockets.
-
-## What would complete the record
-
-- **Spatial placement**: a Meteor table that models its insert bulbs (or a lamp-location drawing), a second independent table or a factory-drawing callout check for the switches and coils, and an
-  outhole model with an object at 33.
-- **Three-bank middle targets**: the harness probe or owner check described above.
+- Fit nineteen general-illumination bulbs: two at the rear corners, two under the star at the upper right, two on the island behind the METEOR targets, one behind the stand-up target, four along the left
+  side, three along the right side, two beside each slingshot and one in the thumper bumper's cap. The round openings at the two ends of the arch are empty.
+- The lamp under a lit scoring bumper's cap is a controlled lamp: 27 lights the upper left bumper and the right outlane, 29 the upper right bumper and the left outlane.
+- Each slingshot has two leaf switches, one at each end of its rubber, on the one matrix position.
+- Placements come from the retained table where it has an object, and from the openings of real boards where it has none (slingshot switches and kickers, outhole, two rear lighting sockets). Every one is checked
+  on photographs of real boards; the spatial report lists the offsets.
 
 ## Retained table and its defects
 
 The geometry comes from `Meteor (Stern 1979).vpx` by bord with a VR room by Uncle_Paulie (1.0, December 2020), downloaded for this curation. Its script is the pinned corpus script with whitespace
-differences. Its defect, stated on the stand-up target: the target's handler also pulses switch 12 (the upper right scoring bumper) on every hit. With `UseSolenoids=2` the loaded VPinMAME
+differences. Its defects: the stand-up target's handler also pulses switch 12 (the upper right scoring bumper) on every hit, the middle and the lower target of each three-bank write each other's switch, and it draws
+a lighting bulb at the left end of the arch, where the boards have an empty opening. With `UseSolenoids=2` the loaded VPinMAME
 libraries (stern.vbs `GameOnSolenoid = 19`, core.vbs `vpmFlips.TiltSol` and `EnableFlippers`, `TiltObjects` left at 1) follow the flipper enable output 19, so on a tilt the table's flippers
 go dead and its thumper bumper and slingshots stop kicking; the retained run exercised only the right slingshot while tilted, and the ROM fired nothing for it.
-That makes the script's `SolCallback(16) = "vpmNudge.SolGameOn"` redundant; it hangs on an address the MPU-200 never drives and never fires. Its insert lights show no bulb mesh, so they place
-no lamp.
+That makes the script's `SolCallback(16) = "vpmNudge.SolGameOn"` redundant; it hangs on an address the MPU-200 never drives and never fires.
 
 ## Sources
 
@@ -154,7 +157,9 @@ no lamp.
   driver, lamp driver and lamp list, cabinet wiring and general illumination.
 - `manual.stern.meteor.self-test-card`: the self-test card's procedure and solenoid and switch lists.
 - `vpx-script.meteor-corpus` and `vpx-script.meteor-standalone`: the pinned known-working corpus scripts.
-- `vpx-table.meteor-bord-1-0`, its embedded script and its retained extraction: the geometry of every placement.
-- `runtime.meteor.*`: eleven isolated harness runs on the pinned `pinmame64.dll`, five of `meteor` (ROM archive SHA-256 `ee849e28a5edd2832012c433e6e71713f8c8773c874139ea24bc6d4bb9529438`) and one each of
+- `vpx-table.meteor-bord-1-0`, its embedded script and its retained extraction: the frame of every placement and most of its points.
+- `photo.meteor.*`: photographs of real boards from Pinside and IPDB, which check every placement.
+- `runtime.meteor.special-*`: six harness runs of `meteor` with option switches 31 and 32 ON, two for each three-bank.
+- The other `runtime.meteor.*` sources: eleven isolated harness runs on the pinned `pinmame64.dll`, five of `meteor` (ROM archive SHA-256 `ee849e28a5edd2832012c433e6e71713f8c8773c874139ea24bc6d4bb9529438`) and one each of
   `meteora`, `meteorb`, `meteorbf`, `meteorc`, `meteord` and `meteorfp`; ROM bytes and raw NVRAM remain outside the repository.
 - `pinmame.core.46e1a01a0f73`: driver declarations, MPU-200 implementation, public-address conversion and display layouts.

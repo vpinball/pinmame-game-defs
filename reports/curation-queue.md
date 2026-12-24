@@ -681,7 +681,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 675 | 1979 | Dracula | Stern | partial | 13% |
 | 676 | 1979 | Hot Hand | Stern | partial | 19% |
 | 677 | 1979 | Magic | Stern | partial | 19% |
-| 678 | 1979 | Meteor | Stern | partial | 88% |
+| 678 | 1979 | Meteor | Stern | author_ready | 100% |
 | 679 | 1979 | Trident | Stern | partial | 19% |
 | 680 | 1979 | Football | Taito | partial | 6% |
 | 681 | 1979 | Shock | Taito | partial | 6% |
