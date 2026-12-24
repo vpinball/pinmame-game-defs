@@ -3,7 +3,7 @@
   "version": 1,
   "machine_id": "sega.south-park.1999",
   "limit": 0.035,
-  "read_by": "One independent reader who saw gridded crops of one picture at a time and no table data; the pairing of the printed features of the film with those of the photograph was made by the curator.",
+  "read_by": "One independent reader who saw gridded crops of one picture at a time and no table data; the pairing of the printed features of the film with those of the photograph was made by the curator; the ends of the bar on the drawing were taken from its dark pixels, and its symbols are the reads of the callout seed.",
   "panel_height": 0.31,
   "plane_y": 0.001,
   "front": {
@@ -326,17 +326,39 @@
       }
     ]
   },
+  "drawing": {
+    "locator": "manual PDF page 5: the flash lamp location drawing (DR. 7, right half), which draws the panel from above as a bar along the rear edge of the playfield with the bulbs behind it",
+    "image": {
+      "root": "repository",
+      "path": "evidence/excerpts/sega.south-park.1999/coil-flash-locations.webp",
+      "sha256": "4c1c526499fe0a154de2206fcd789b2dde5ca17213e6bf7ef1a7f70bf773a753",
+      "width": 1448,
+      "height": 1482
+    },
+    "ends": {
+      "left": 760,
+      "right": 1342
+    },
+    "symbols": {
+      "18": 1070.0,
+      "F6-left": 1210.5,
+      "F6-right": 1242.0
+    }
+  },
   "positions": {
     "device.q18-top-vuk-flasher.emitter": {
       "read": "red-window-centre",
-      "object": "F18"
+      "object": "F18",
+      "symbol": "18"
     },
     "device.q30-kenny-and-back-panel-flashers.emitter.2": {
       "bulb": "left",
-      "object": "F6b"
+      "object": "F6b",
+      "symbol": "F6-left"
     },
     "device.q30-kenny-and-back-panel-flashers.emitter.3": {
-      "bulb": "right"
+      "bulb": "right",
+      "symbol": "F6-right"
     }
   }
 }

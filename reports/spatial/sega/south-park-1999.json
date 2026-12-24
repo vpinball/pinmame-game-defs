@@ -1,4 +1,7 @@
 {
+  "blockers": [
+    "The two #89 bulbs of Q30 behind the oblong window of the back panel (`device.q30-kenny-and-back-panel-flashers.emitter.2` and `.3`) are observed only. One machine photographed from behind has them at x 0.81 and 0.893, but its sockets hold replacement LEDs whose heads can be bent. A film of another machine shows the bright spots at 0.826 to 0.845 and 0.888 to 0.911, partly behind a post, and the manual's drawing of the flash lamps puts the bulbs at 0.774 and 0.828. The table's F6b, 0.002 from the left bulb, is no independent source. Resolution path: a photograph of the rear of a second machine's back panel that shows both sockets, the oblong window and the round red window or the panel's end."
+  ],
   "coordinate_convention": {
     "source_bounds": {
       "bottom": 2162.0,
@@ -15,6 +18,10 @@
       "film_leave_one_out_max": 0.0156,
       "limit": 0.035,
       "pictures": {
+        "drawing": {
+          "image_sha256": "4c1c526499fe0a154de2206fcd789b2dde5ca17213e6bf7ef1a7f70bf773a753",
+          "locator": "manual PDF page 5: the flash lamp location drawing (DR. 7, right half), which draws the panel from above as a bar along the rear edge of the playfield with the bulbs behind it"
+        },
         "film": {
           "image_sha256": "cfb176b89557d5d29b4ce60a2aeaf6718032f819eb28499d2ef9b646840fa828",
           "locator": "another machine in a film of a game, from in front and above: one clear frame, and five frames in which the bulbs behind the oblong window light up or die away"
@@ -31,35 +38,53 @@
       "positions": {
         "device.q18-top-vuk-flasher.emitter": {
           "checks": {
-            "object": 0.0067
+            "drawing": 0.0055,
+            "film": 0.0156
           },
+          "drawing_x": 0.533,
           "measured_x": 0.527,
           "object": "F18",
+          "object_offset": 0.0067,
+          "settled": true,
           "x": 0.520483,
           "y": 0.002775
         },
         "device.q30-kenny-and-back-panel-flashers.emitter.2": {
           "checks": {
-            "film": 0.035,
-            "object": 0.0018
+            "drawing": 0.0361,
+            "film": 0.035
           },
+          "drawing_x": 0.774,
+          "film_x": [
+            0.826,
+            0.845
+          ],
           "measured_x": 0.81,
           "object": "F6b",
+          "object_offset": 0.0018,
+          "settled": false,
           "x": 0.808298,
           "y": 0.001272
         },
         "device.q30-kenny-and-back-panel-flashers.emitter.3": {
           "checks": {
+            "drawing": 0.065,
             "film": 0.0176
           },
+          "drawing_x": 0.828,
+          "film_x": [
+            0.888,
+            0.911
+          ],
+          "settled": false,
           "x": 0.893,
           "y": 0.001
         }
       },
-      "read_by": "One independent reader who saw gridded crops of one picture at a time and no table data; the pairing of the printed features of the film with those of the photograph was made by the curator.",
+      "read_by": "One independent reader who saw gridded crops of one picture at a time and no table data; the pairing of the printed features of the film with those of the photograph was made by the curator; the ends of the bar on the drawing were taken from its dark pixels, and its symbols are the reads of the callout seed.",
       "rear_held_out_error": 0.0074,
       "seed": "tools/seeds/sega/south-park-1999-back-panel.json",
-      "sha256": "3d02a17be15a0fb5f42716df3878f2a5bc48b55b0ea9f7d6b27864a0fc575af0",
+      "sha256": "a428a80e9d34fb971596e958d2b62312d2ff087159c3a9ecfb8a5801dfbc726f",
       "windows": {
         "oblong": [
           0.759,
@@ -76,7 +101,7 @@
         "device.q1-trough-up-kicker.effect": "The printed number stands on the trough's long black bar, 0.2 from its right-hand end, so it does not mark the up-kicker; the opening is measured instead.",
         "device.q15-left-flipper.effect": "The printed number stands on the coil, away from the pivot at which a flipper is recorded; the pivot is measured instead.",
         "device.q16-right-flipper.effect": "The printed number stands on the coil, away from the pivot at which a flipper is recorded; the pivot is measured instead.",
-        "device.q18-top-vuk-flasher.emitter": "Drawn on the back panel, which the drawing shows face on behind the playfield; the panel is measured on photographs instead.",
+        "device.q18-top-vuk-flasher.emitter": "Drawn behind the bar that stands for the back panel, seen from above; compared along the panel instead (see the back panel).",
         "device.q25-stan-flashers-x2.emitter.1": "The printed number stands on the flasher's drawn body, 0.03 to 0.09 from the insert that the flasher lights; the insert is measured instead.",
         "device.q25-stan-flashers-x2.emitter.2": "The printed number stands on the flasher's drawn body, 0.03 to 0.09 from the insert that the flasher lights; the insert is measured instead.",
         "device.q26-chef-flashers-x2.emitter.1": "The printed number stands on the flasher's drawn body, 0.03 to 0.09 from the insert that the flasher lights; the insert is measured instead.",
@@ -87,8 +112,8 @@
         "device.q28-kyle-flashers-x2.emitter.2": "The printed number stands on the flasher's drawn body, 0.03 to 0.09 from the insert that the flasher lights; the insert is measured instead.",
         "device.q29-cartman-flashers-x2.emitter.1": "The printed number stands on the flasher's drawn body, 0.03 to 0.09 from the insert that the flasher lights; the insert is measured instead.",
         "device.q29-cartman-flashers-x2.emitter.2": "The printed number stands on the flasher's drawn body, 0.03 to 0.09 from the insert that the flasher lights; the insert is measured instead.",
-        "device.q30-kenny-and-back-panel-flashers.emitter.2": "Drawn on the back panel, which the drawing shows face on behind the playfield; the panel is measured on photographs instead.",
-        "device.q30-kenny-and-back-panel-flashers.emitter.3": "Drawn on the back panel, which the drawing shows face on behind the playfield; the panel is measured on photographs instead.",
+        "device.q30-kenny-and-back-panel-flashers.emitter.2": "Drawn behind the bar that stands for the back panel, seen from above; compared along the panel instead (see the back panel).",
+        "device.q30-kenny-and-back-panel-flashers.emitter.3": "Drawn behind the bar that stands for the back panel, seen from above; compared along the panel instead (see the back panel).",
         "device.q6-mr-hankey-latch.effect": "The printed number stands on the trip coil at the front left of the Mr. Hankey assembly, 0.07 to 0.09 from the figure at which both of that assembly's coils are recorded.",
         "switch.49-left-turbo-bumper.sensor": "The printed number stands on the switch's body beside the bumper, 0.1 to its right on all three; the bumper itself is measured instead.",
         "switch.50-right-turbo-bumper.sensor": "The printed number stands on the switch's body beside the bumper, 0.1 to its right on all three; the bumper itself is measured instead.",
@@ -1782,7 +1807,7 @@
       },
       "read_by": "Independent readers, each of whom saw gridded crops of one sheet at a time and no table data.",
       "seed": "tools/seeds/sega/south-park-1999-callouts.json",
-      "sha256": "acb9816ee2ed5560d9e52a111091d0cea3d0e4ec2d41dd254e60ec338953443b"
+      "sha256": "40289e799936fa36676195f0be66a671e6c706848ef455f9dd2148d209f5755f"
     },
     "measured_parts": {
       "device.q1-trough-up-kicker.effect": "the opening through which the trough serves a ball",
@@ -5480,7 +5505,7 @@
     "source_ref": "vpx-extraction.south-park-knorr-1-3",
     "total_bytes": 199952552
   },
-  "format": "pinmame-spatial-audit",
+  "format": "pinmame-spatial-blockers",
   "machine_id": "sega.south-park.1999",
   "not_applicable_inputs": {
     "cabinet_or_service": [
@@ -5705,7 +5730,8 @@
   "omitted_outputs": [],
   "placement_count": 172,
   "placement_status_counts": {
-    "validated": 172
+    "observed": 2,
+    "validated": 170
   },
   "projections": {
     "Mr. Hankey": "The coils Q6 and Q13 sit on one assembly below the toilet and act on one figure, at which both are recorded. DR. 7 prints 13 within 0.05 of it and 6 0.07 to 0.09 away, on the front left of the assembly, where the trip coil is mounted. No photograph shows either coil.",
@@ -6133,7 +6159,6 @@
     "spatial_seed_sha256": "6c00f0ab049c0db3981ee1bfb0a0ed88dfcbc975663e8c272c6378031c97586d",
     "table_sha256": "39075dcb6ca5fb8f164a9d48b6e4b393fef85eae3607892f19f28318a4f8d1a8"
   },
-  "status": "validated",
-  "unresolved": [],
+  "status": "partial",
   "version": 1
 }

@@ -25,8 +25,8 @@ from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, wri
 ROOT = Path(__file__).resolve().parents[1]
 
 MACHINE_ID = "sega.south-park.1999"
-DEFINITION_PATH = ROOT / "machines/author-ready/sega/south-park-1999.json"
-STALE_PARTIAL_PATH = ROOT / "machines/partial/sega/south-park-1999.json"
+DEFINITION_PATH = ROOT / "machines/partial/sega/south-park-1999.json"
+AUTHOR_READY_PATH = ROOT / "machines/author-ready/sega/south-park-1999.json"
 KNOWLEDGE_PATH = ROOT / "knowledge/sega/south-park-1999.md"
 KNOWLEDGE_SEED_PATH = ROOT / "tools/seeds/sega/south-park-1999.md"
 SPATIAL_SEED_PATH = ROOT / "tools/seeds/sega/south-park-1999-spatial.json"
@@ -1257,11 +1257,11 @@ def table_definition() -> dict[str, Any]:
 			"playfield": {"width": PLAYFIELD_WIDTH, "height": PLAYFIELD_HEIGHT, "units": "vpx"},
 		},
 		"coverage": {
-			"status": "author_ready",
-			"missing": [],
+			"status": "partial",
+			"missing": ["spatial_placement"],
 			"dimensions": {
 				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
-				"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "validated",
+				"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "observed",
 			},
 		},
 		"controller": {"platform": "pinmame.whitestar", "inversion_applied_by_emulator": True},
@@ -1359,6 +1359,12 @@ PROJECTIONS = {
 	"inserts": "A lamp or flasher under the playfield is recorded at the insert it lights. The two bulbs of Q25 to Q29 share their inserts with the lamps of the same face and arrow.",
 	"back panel": "Q18 and two bulbs of Q30 are on the back panel; their y is that of the panel. Their height on the panel is not recorded.",
 }
+BLOCKERS = [
+	"The two #89 bulbs of Q30 behind the oblong window of the back panel (`device.q30-kenny-and-back-panel-flashers.emitter.2` and `.3`) are observed only. One machine "
+	"photographed from behind has them at x 0.81 and 0.893, but its sockets hold replacement LEDs whose heads can be bent. A film of another machine shows the bright spots at 0.826 to 0.845 and "
+	"0.888 to 0.911, partly behind a post, and the manual's drawing of the flash lamps puts the bulbs at 0.774 and 0.828. The table's F6b, 0.002 from the left bulb, is no independent source. "
+	"Resolution path: a photograph of the rear of a second machine's back panel that shows both sockets, the oblong window and the round red window or the panel's end.",
+]
 
 
 def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
@@ -1367,7 +1373,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 	statuses = [item["provenance"]["status"] for item in placements]
 	reasons = sorted({device["spatial"]["reason"] for device in inputs + outputs if (device.get("spatial") or {}).get("status") == "not_applicable"})
 	return {
-		"format": "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID, "status": "validated",
+		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID, "status": "partial",
 		"coordinate_convention": {
 			"space": "playfield", "source_bounds": {"left": 0.0, "top": 0.0, "right": PLAYFIELD_WIDTH, "bottom": PLAYFIELD_HEIGHT},
 			"x": f"x/{PLAYFIELD_WIDTH:g}; 0=left, 1=right", "y": f"y/{PLAYFIELD_HEIGHT:g}; 0=rear/backglass, 1=apron/player",
@@ -1388,7 +1394,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"not_applicable_outputs": {reason: _addresses(outputs, reason) for reason in reasons if _addresses(outputs, reason)},
 		"omitted_outputs": sorted(device["id"] for device in outputs if device.get("spatial") is None),
 		"projections": PROJECTIONS,
-		"unresolved": [],
+		"blockers": BLOCKERS,
 		"evidence": spatial_evidence.summary(ROOT, placements_of(table_definition())),
 	}
 
@@ -1397,14 +1403,16 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	evidence = report["evidence"]
 	photos, drawings, panel = evidence["photo_register"], evidence["drawing_callouts"], evidence["back_panel"]
 	lines = [
-		"# South Park (Sega, 1999) spatial review", "",
-		f"Status: {report['status']}. The machine record is `author_ready` at `{DEFINITION_PATH.relative_to(ROOT).as_posix()}`.", "",
+		"# South Park (Sega, 1999) spatial blockers", "",
+		f"Status: {report['status']}. The machine record is `partial` at `{DEFINITION_PATH.relative_to(ROOT).as_posix()}`.", "",
 		f"The coordinates start from the retained table, SHA-256 `{TABLE_SHA256}`, whose embedded script (SHA-256 `{SCRIPT_SHA256}`) binds its objects "
 		f"to addresses. Bounds are `{TABLE_BOUNDS}`; a table coordinate is x/{PLAYFIELD_WIDTH:g} and y/{PLAYFIELD_HEIGHT:g}, rounded to at most six places. "
 		"Every placement is then checked against the machine.", "",
+		"## Blockers", "",
+		*(f"- {item}" for item in report["blockers"]), "",
 		"## Evidence decisions", "",
 		f"- A table coordinate stays when a measurement lies within {spatial_evidence.TABLE_AGREEMENT} of it or its printed number confirms it; otherwise the measured position is recorded.",
-		"- The location drawings of the manual only check points that the table or a photograph gave. No placement rests on two drawings.",
+		"- The location drawings of the manual only check points that the table or a photograph gave. No placement rests on two drawings. A part on the back panel needs the photographs of one machine and a separate source within 0.02 along the panel; the table is not one.",
 		f"- {len(evidence['moved_from_the_table'])} placements moved away from the table: " + ", ".join(f"`{name}` ({offset})" for name, offset in evidence["moved_from_the_table"].items()) + ".",
 		"- The table has no object for one of Q30's back-panel bulbs and for three G.I. sockets; those four placements are measured.",
 		"- The table's G.I. light Gis26 (0.019, 0.205) stands where the playfield picture and the photographs show neither hole nor socket. Its former placement `gi.relay.emitter.29` is withdrawn and the number is not used again.",
@@ -1424,10 +1432,16 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"", "## Back panel", "",
 		f"- Windows on the panel face on: red x {panel['windows']['red'][0]} to {panel['windows']['red'][1]}, oblong x {panel['windows']['oblong'][0]} to {panel['windows']['oblong'][1]}.",
 		f"- The photograph from behind puts the panel's right-hand edge {panel['rear_held_out_error']} from where it is; the film's largest leave-one-out error along the panel is {panel['film_leave_one_out_max']}.",
-		"- In the film a post stands between the two bright spots and may hide part of each, and the bulbs sit behind the panel, so the film is the weaker check: it shows the left spot 0.016 to 0.035 and the right one up to 0.018 from the bulbs. The table's F6b lies 0.002 from the left bulb.", "",
-		"| Placement | x | Checks |", "| --- | --- | --- |",
+		"- Two separate sources check these photographs: the film (YouTube 4LZqsTBkW9Y), which shows the machine of its maker and is fitted to nine features of that machine's panel, and the flash lamp drawing of DR. 7, which shows the panel from above as a bar with the bulbs behind it, so that x is the distance along the bar.",
+		"- The film's check for Q18 is the middle of the red window, predicted by a fit that leaves this window out. For Q30's bulbs it is the farthest of five frames; a post stands between the two bright spots and may hide part of each.",
+		f"- A placement is settled when one of the two lies within {spatial_evidence.PANEL_AGREEMENT} of the photographs and neither misses them by more than {panel['limit']}. The right bulb of Q30 is therefore not settled: the film is close enough, but the drawing contradicts it by 0.065, and the same film misses the left bulb by 0.035.", "",
+		"| Placement | x on the photographs | Film | Drawing | Table object | Status |", "| --- | --- | --- | --- | --- | --- |",
 	]
-	lines += [f"| `{name}` | {item['x']} | {', '.join(f'{key} {value}' for key, value in item['checks'].items())} |" for name, item in panel["positions"].items()]
+	lines += [
+		f"| `{name}` | {item.get('measured_x', item['x'])} | {item['checks']['film']} away | x {item['drawing_x']}, {item['checks']['drawing']} away | "
+		f"{item['object'] + ', ' + str(item['object_offset']) + ' away' if 'object' in item else 'none'} | {'validated' if item['settled'] else 'observed'} |"
+		for name, item in panel["positions"].items()
+	]
 	lines += ["", "## Projections", ""]
 	lines += [f"- **{name[0].upper()}{name[1:]}.** {text}" for name, text in report["projections"].items()]
 	lines += [
@@ -1450,8 +1464,8 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 
 # --- Generation ----------------------------------------------------------------------------------------
 def generate(root: Path = ROOT) -> Path:
-	if STALE_PARTIAL_PATH.exists():
-		raise RuntimeError(f"Refusing to write beside a partial South Park artifact: {STALE_PARTIAL_PATH}")
+	if AUTHOR_READY_PATH.exists():
+		raise RuntimeError(f"Refusing to write beside an author-ready South Park artifact: {AUTHOR_READY_PATH}")
 	definition = build()
 	write_json(DEFINITION_PATH, definition)
 	report = build_spatial_report(definition)
@@ -1463,8 +1477,8 @@ def generate(root: Path = ROOT) -> Path:
 
 
 def check(root: Path = ROOT) -> None:
-	if STALE_PARTIAL_PATH.exists():
-		raise RuntimeError(f"Stale South Park partial artifact: {STALE_PARTIAL_PATH}")
+	if AUTHOR_READY_PATH.exists():
+		raise RuntimeError(f"Stale South Park author-ready artifact: {AUTHOR_READY_PATH}")
 	definition = build()
 	report = build_spatial_report(definition)
 	expected = (

@@ -12,11 +12,13 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "validated",
+      "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
-    "missing": [],
-    "status": "author_ready"
+    "missing": [
+      "spatial_placement"
+    ],
+    "status": "partial"
   },
   "displays": [
     {
@@ -6404,7 +6406,7 @@
       "label": "Top VUK Flasher",
       "physical": {
         "location": "red dome at the top VUK",
-        "notes": "Coils Detailed Chart Table (DR. 6) row #18 \"FLASH TOP VUK ✻1\": drive transistor Q18, cell \"#89 Bulb / 165-5000-89\". Retained table script: SolCallback(18) = \"FlashTopVuk\": light F18, the red dome FlasherCapChef and Flasher sprites FlasherF18/FlasherF18a (lines 1201, 1336-1350). In the harness runs it flashed at the drain. Retained table object: Light F18. Position (see the spatial report): the table's F18 on the back panel; the middle of the panel's red window stands at x 0.527 on a photograph of the panel face on.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #18 \"FLASH TOP VUK ✻1\": drive transistor Q18, cell \"#89 Bulb / 165-5000-89\". Retained table script: SolCallback(18) = \"FlashTopVuk\": light F18, the red dome FlasherCapChef and Flasher sprites FlasherF18/FlasherF18a (lines 1201, 1336-1350). In the harness runs it flashed at the drain. Retained table object: Light F18. Position (see the spatial report): the table's F18 on the back panel; the middle of the panel's red window stands at x 0.527 on a photograph of the panel face on; the film of another machine puts the window 0.0156 from there, and the manual's drawing of the flash lamps puts the bulb at x 0.533, 0.0055 from there.",
         "part_number": "165-5000-89"
       },
       "provenance": {
@@ -6427,7 +6429,8 @@
               "source_refs": [
                 "vpx-table.south-park-knorr-1-3",
                 "vpx-script.south-park-knorr-1-3",
-                "photographs.south-park.owners"
+                "photographs.south-park.owners",
+                "manual.sega.south-park.1999"
               ],
               "status": "validated"
             },
@@ -7277,7 +7280,7 @@
       "label": "Kenny and Back Panel Flashers",
       "physical": {
         "location": "one #906 inside Kenny and two #89 on the back panel",
-        "notes": "Coils Detailed Chart Table (DR. 6) row #F6 \"FLASH KENNY ✻1 / BACK ✻2\": drive transistor Q30, cell \"#906 Bulb / 165-5004-00 and #89 Bulb / 165-5000-89\". The flash lamp location drawing marks F6 once on Kenny (white box, the #906 bulb inside the figure per the Kenny Assembly page) and twice side by side on the back panel at the top right. The two #89 bulbs stand behind the panel's oblong window. Retained table script: SolCallback(30) = \"FlashKennyAndBack\": light F6b at the back panel, the lit Kenny primitive KennyL and Flasher sprites FlasherF6/FlasherF6a (lines 1207, 1316-1334). In the harness runs it flashed from the Kenny opto (42), a ball on the top VUK (46) and at the drain, and on sprk_103 also from the under-trough switch 44. Retained table object: Primitive Kenny (projection: FlashKennyandBack swaps the Kenny primitive for its lit copy KennyL; the #906 bulb inside Kenny is projected onto the Kenny primitive), Light F6b (FlashKennyandBack also lights F6b, the flasher that the table draws on the back panel). Position (see the spatial report): (1) the table's own object; its number F6 on the flash lamp location drawing (DR. 7) stands 0.0182 away; (2) the table's F6b on the back panel; the bulb stands at x 0.81 on a photograph of the panel from behind, and the lit window of another machine in a film has its bright spot within 0.035 of that; (3) the bulb stands at x 0.893 on a photograph of the panel from behind, and the lit window of another machine in a film has its bright spot within 0.0176 of that; its y is that of the panel.",
+        "notes": "Coils Detailed Chart Table (DR. 6) row #F6 \"FLASH KENNY ✻1 / BACK ✻2\": drive transistor Q30, cell \"#906 Bulb / 165-5004-00 and #89 Bulb / 165-5000-89\". The flash lamp location drawing marks F6 once on Kenny (white box, the #906 bulb inside the figure per the Kenny Assembly page) and twice side by side on the back panel at the top right. The two #89 bulbs stand behind the panel's oblong window. Retained table script: SolCallback(30) = \"FlashKennyAndBack\": light F6b at the back panel, the lit Kenny primitive KennyL and Flasher sprites FlasherF6/FlasherF6a (lines 1207, 1316-1334). In the harness runs it flashed from the Kenny opto (42), a ball on the top VUK (46) and at the drain, and on sprk_103 also from the under-trough switch 44. Retained table object: Primitive Kenny (projection: FlashKennyandBack swaps the Kenny primitive for its lit copy KennyL; the #906 bulb inside Kenny is projected onto the Kenny primitive), Light F6b (FlashKennyandBack also lights F6b, the flasher that the table draws on the back panel). Position (see the spatial report): (1) the table's own object; its number F6 on the flash lamp location drawing (DR. 7) stands 0.0182 away; (2) the table's F6b on the back panel; the bulb stands at x 0.81 on a photograph of the panel from behind, but the bright spot in the lit window of another machine in a film lies at x 0.826 to 0.845 and the manual's drawing of the flash lamps puts the bulb at x 0.774, so the place is observed and not confirmed; (3) the bulb stands at x 0.893 on a photograph of the panel from behind, but the bright spot in the lit window of another machine in a film lies at x 0.888 to 0.911 and the manual's drawing of the flash lamps puts the bulb at x 0.828, so the place is observed and not confirmed; its y is that of the panel.",
         "part_number": "165-5000-89",
         "quantity": 3
       },
@@ -7318,7 +7321,7 @@
                 "vpx-script.south-park-knorr-1-3",
                 "photographs.south-park.owners"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7331,7 +7334,7 @@
               "source_refs": [
                 "photographs.south-park.owners"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7339,7 +7342,7 @@
             "y": 0.001
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "Whitestar I/O Power Driver board 520-5137-01",
@@ -13852,7 +13855,7 @@
           "method": "manual",
           "path": "evidence/excerpts/sega.south-park.1999/placement-method.md",
           "reviewed": true,
-          "sha256": "dca348a9722c1da9d2c8080d53db676f6cd46ee16cb969f2f960235ad85e552c",
+          "sha256": "b7f67ad79dbfed4a7728ce2ac8780094f5ef8493bb8933e89b1e50f83f6551d6",
           "transcribed_by": "curator"
         }
       ],

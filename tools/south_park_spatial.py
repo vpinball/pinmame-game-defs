@@ -25,8 +25,8 @@ MACHINE_ID = "sega.south-park.1999"
 GAME = "sprk"
 SEEDS = {
 	"register": (Path("tools/seeds/sega/south-park-1999-photo-register.json"), "0d4f2acf12c4558a8462e60babdb9969f5503b66a3b2c9bd826ec3fe7efd0471"),
-	"callouts": (Path("tools/seeds/sega/south-park-1999-callouts.json"), "acb9816ee2ed5560d9e52a111091d0cea3d0e4ec2d41dd254e60ec338953443b"),
-	"panel": (Path("tools/seeds/sega/south-park-1999-back-panel.json"), "3d02a17be15a0fb5f42716df3878f2a5bc48b55b0ea9f7d6b27864a0fc575af0"),
+	"callouts": (Path("tools/seeds/sega/south-park-1999-callouts.json"), "40289e799936fa36676195f0be66a671e6c706848ef455f9dd2148d209f5755f"),
+	"panel": (Path("tools/seeds/sega/south-park-1999-back-panel.json"), "a428a80e9d34fb971596e958d2b62312d2ff087159c3a9ecfb8a5801dfbc726f"),
 }
 TABLE_SEED = Path("tools/seeds/sega/south-park-1999-spatial.json")
 RETAINED = "south-park-1999"
@@ -37,6 +37,8 @@ FOLDERS = {
 }
 # A table coordinate stays when the measurement lies this close to it; otherwise the measurement is recorded.
 TABLE_AGREEMENT = 0.02
+# A part on the upright back panel needs a second source this close to the photographs of one machine; a table object is none.
+PANEL_AGREEMENT = 0.02
 
 TABLE_EXTRACTION = "vpx-extraction.south-park-knorr-1-3"
 MANUAL = "manual.sega.south-park.1999"
@@ -168,10 +170,12 @@ def _line(pairs: list[tuple[float, float]]) -> tuple[float, float, float]:
 
 
 def back_panel(seed: dict[str, Any], table: dict[str, tuple[float, float]]) -> dict[str, Any]:
-	"""The flashers on the back panel: x along the panel, from at least two machines.
+	"""The flashers on the back panel: x along the panel.
 
 	The first photograph shows a panel face on and gives its windows. The second shows a panel from behind, with
-	the bulbs in place. The film shows another machine while the two bulbs behind the oblong window light up.
+	the bulbs in place. Two separate sources check them: a film of another machine, in which the two bulbs behind
+	the oblong window light up, and the manual's drawing, which shows the panel from above. A position is settled
+	when one of them stands within ``PANEL_AGREEMENT`` of it and neither misses it by more than the seed's limit.
 	"""
 	limit, height = seed["limit"], seed["panel_height"]
 	front, rear, film = seed["front"], seed["rear"], seed["film"]
@@ -192,6 +196,10 @@ def back_panel(seed: dict[str, Any], table: dict[str, tuple[float, float]]) -> d
 	if max(left_out) > limit:
 		raise ValueError(f"the film misses a feature of the panel by {max(left_out):.4f}")
 	seen = register.homography(pairs)
+	window = {control["point"]: abs(register.project(register.homography(pairs[:index] + pairs[index + 1:]), pairs[index][0])[0] - pairs[index][1][0]) for index, control in enumerate(film["controls"])}
+	drawing_page = seed["drawing"]
+	first, last = drawing_page["ends"]["left"], drawing_page["ends"]["right"]
+	drawn = {name: (pixel - first) / (last - first) for name, pixel in drawing_page["symbols"].items()}
 	spots = {name: [register.project(seen, tuple(frame["bulbs"][name]))[0] for frame in film["frames"]] for name in rear["bulbs"]}
 
 	result: dict[str, Any] = {
@@ -201,17 +209,17 @@ def back_panel(seed: dict[str, Any], table: dict[str, tuple[float, float]]) -> d
 	for name, item in seed["positions"].items():
 		if "bulb" in item:
 			x = behind[item["bulb"]]
-			checks = {"film": round(max(abs(spot - x) for spot in spots[item["bulb"]]), 4)}
+			offsets = {"film": max(abs(spot - x) for spot in spots[item["bulb"]])}
 		else:
 			x = on_panel[item["read"]][0]
-			checks = {}
+			offsets = {"film": window[item["read"]]}
+		offsets["drawing"] = abs(drawn[item["symbol"]] - x)
+		settled = min(offsets.values()) <= PANEL_AGREEMENT and max(offsets.values()) <= limit
+		row = {"x": round(x, 3), "y": seed["plane_y"], "settled": settled, "checks": {key: round(value, 4) for key, value in offsets.items()}, "drawing_x": round(drawn[item["symbol"]], 3)}
+		if "bulb" in item:
+			row["film_x"] = [round(end(spots[item["bulb"]]), 3) for end in (min, max)]
 		if "object" in item:
-			checks["object"] = round(abs(table[item["object"]][0] - x), 4)
-		if not checks or max(checks.values()) > limit:
-			raise ValueError(f"{name}: the views of the back panel differ: {checks}")
-		row = {"x": round(x, 3), "y": seed["plane_y"], "checks": checks}
-		if "object" in item:
-			row.update(object=item["object"], x=table[item["object"]][0], y=table[item["object"]][1], measured_x=round(x, 3))
+			row.update(object=item["object"], object_offset=round(abs(table[item["object"]][0] - x), 4), x=table[item["object"]][0], y=table[item["object"]][1], measured_x=round(x, 3))
 		result["positions"][name] = row
 	return result
 
@@ -239,7 +247,7 @@ def resolve(seeds: dict[str, dict[str, Any]], table: dict[str, tuple[float, floa
 	for name, part in PIVOTS.items():
 		rows[name] = {**parts[part], "pivot": part}
 	for name, item in panel["positions"].items():
-		rows[name] = {"x": item["x"], "y": item["y"], "panel": item, "settled": True}
+		rows[name] = {"x": item["x"], "y": item["y"], "panel": item, "settled": item["settled"]}
 	for name in placed:
 		if name not in rows and name not in FOLLOWS:
 			rows[name] = {"x": placed[name][0], "y": placed[name][1], "from_table": True}
@@ -267,7 +275,7 @@ def references(row: dict[str, Any], origin: list[str]) -> list[str]:
 		for page in (row["measurement"]["page"], *(check["page"] for check in row["measurement"]["checks"] if "page" in check)):
 			refs.append(TABLE_EXTRACTION if page == "board" else PHOTOS)
 	if "panel" in row:
-		refs.append(PHOTOS)
+		refs += [PHOTOS, MANUAL] if row["panel"]["settled"] else [PHOTOS]
 	if "follows" in row or row.get("callout", {}).get("agrees"):
 		refs.append(MANUAL)
 	return list(dict.fromkeys(refs))
@@ -287,10 +295,16 @@ def sentence(name: str, row: dict[str, Any], placed: dict[str, tuple[float, floa
 		if "object" in item:
 			parts.append(f"the table's {item['object']} on the back panel")
 		if name == "device.q18-top-vuk-flasher.emitter":
-			parts.append(f"the middle of the panel's red window stands at x {item['measured_x']} on a photograph of the panel face on")
+			parts.append(
+				f"the middle of the panel's red window stands at x {item['measured_x']} on a photograph of the panel face on; the film of another machine puts the window "
+				f"{item['checks']['film']} from there, and the manual's drawing of the flash lamps puts the bulb at x {item['drawing_x']}, {item['checks']['drawing']} from there"
+			)
 		else:
 			at = item.get("measured_x", item["x"])
-			parts.append(f"the bulb stands at x {at} on a photograph of the panel from behind, and the lit window of another machine in a film has its bright spot within {item['checks']['film']} of that")
+			parts.append(
+				f"the bulb stands at x {at} on a photograph of the panel from behind, but the bright spot in the lit window of another machine in a film lies at x {item['film_x'][0]} to "
+				f"{item['film_x'][1]} and the manual's drawing of the flash lamps puts the bulb at x {item['drawing_x']}, so the place is observed and not confirmed"
+			)
 			if "object" not in item:
 				parts.append("its y is that of the panel")
 		return "; ".join(parts)
@@ -393,7 +407,7 @@ def summary(root: Path, placed: dict[str, tuple[float, float]]) -> dict[str, Any
 		},
 		"back_panel": {
 			**entry("panel"), "limit": panel["limit"], **results["panel"],
-			"pictures": {key: {"locator": panel[key]["locator"], "image_sha256": panel[key]["image"]["sha256"]} for key in ("front", "rear", "film")},
+			"pictures": {key: {"locator": panel[key]["locator"], "image_sha256": panel[key]["image"]["sha256"]} for key in ("front", "rear", "film", "drawing")},
 		},
 		"moved_from_the_table": {name: offset for name, offset in sorted(moved.items()) if offset > TABLE_AGREEMENT},
 		"measured_parts": MEASURED_PART,
@@ -410,7 +424,7 @@ def verify_external(root: Path, vpx_sources: Path | None, review_artifacts: Path
 			if check_manifest(review_artifacts / RETAINED / name, GAME) != digest:
 				raise RuntimeError(f"retained folder changed: {name}")
 	panel = seeds["panel"]
-	pages = [*seeds["register"]["pages"].values(), *seeds["callouts"]["pages"].values(), panel["front"], panel["rear"], panel["film"], *panel["film"]["frames"]]
+	pages = [*seeds["register"]["pages"].values(), *seeds["callouts"]["pages"].values(), panel["front"], panel["rear"], panel["film"], panel["drawing"], *panel["film"]["frames"]]
 	for page in pages:
 		folder = roots[page["image"]["root"]]
 		if folder is not None and sha(folder / page["image"]["path"]) != page["image"]["sha256"]:

@@ -21,8 +21,10 @@ import south_park_spatial as spatial  # noqa: E402
 import south_park_spatial_seed as seed_tool  # noqa: E402
 from drawing_callouts import distance, placements_of  # noqa: E402
 
-DEFINITION_PATH = ROOT / "machines" / "author-ready" / "sega" / "south-park-1999.json"
-PARTIAL_PATH = ROOT / "machines" / "partial" / "sega" / "south-park-1999.json"
+DEFINITION_PATH = ROOT / "machines" / "partial" / "sega" / "south-park-1999.json"
+AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "sega" / "south-park-1999.json"
+KENNY = "device.q30-kenny-and-back-panel-flashers"
+PANEL_BULBS = {f"{KENNY}.emitter.2", f"{KENNY}.emitter.3"}
 SEED_PATH = ROOT / "tools" / "seeds" / "sega" / "south-park-1999-spatial.json"
 EVIDENCE_103_PATH = ROOT / "evidence" / "runtime" / "whitestar" / "south-park-sprk-103-stacking-opto-and-gameplay.json"
 EVIDENCE_096_PATH = ROOT / "evidence" / "runtime" / "whitestar" / "south-park-sprk-096-gameplay.json"
@@ -59,14 +61,14 @@ class SouthParkTests(unittest.TestCase):
 	def device(self, group: str, address: int) -> dict:
 		return self.by_binding[(f"pinmame.{group}", address)]
 
-	def test_identity_drivers_and_the_gate(self) -> None:
+	def test_identity_drivers_and_the_honest_gate(self) -> None:
 		machine = self.definition["machine"]
 		self.assertEqual(("sega.south-park.1999", 4444, "G4qbD-MQpxv", 1999, "71"), (machine["id"], machine["ipdb_id"], machine["opdb_id"], machine["year"], machine["model_number"]))
 		compatibility = {driver["id"]: driver["physical_compatibility"] for driver in self.definition["drivers"]}
 		self.assertEqual({"sprk_103": "identical", "sprk_096": "identical", "sprk_090": "identical"}, compatibility)
-		self.assertEqual("author_ready", self.definition["coverage"]["status"])
-		self.assertEqual([], self.definition["coverage"]["missing"])
-		self.assertFalse(PARTIAL_PATH.exists())
+		self.assertEqual("partial", self.definition["coverage"]["status"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertFalse(AUTHOR_READY_PATH.exists())
 		self.assertEqual([], self.definition["conflicts"])
 		catalog = load(ROOT / "catalog/pinmame.json")
 		claimed = {driver["id"] for driver in catalog["drivers"] if driver["machine_id"] == "sega.south-park.1999"}
@@ -178,9 +180,9 @@ class SouthParkTests(unittest.TestCase):
 			spatial = item.get("spatial")
 			if not spatial or spatial["status"] == "not_applicable":
 				continue
-			self.assertEqual("validated", spatial["status"], item["id"])
+			self.assertEqual("observed" if item["id"] == KENNY else "validated", spatial["status"], item["id"])
 			for placement in spatial["placements"]:
-				self.assertEqual("validated", placement["provenance"]["status"], placement["id"])
+				self.assertEqual("observed" if placement["id"] in PANEL_BULBS else "validated", placement["provenance"]["status"], placement["id"])
 				placement_ids.append(placement["id"])
 				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
 		self.assertEqual(len(placement_ids), len(set(placement_ids)))
@@ -316,7 +318,7 @@ class SouthParkMeasurementTests(unittest.TestCase):
 
 	def test_every_placement_rests_on_a_check(self) -> None:
 		rows = self.resolve(self.seeds)
-		self.assertEqual({"validated"}, {row["status"] for row in rows.values()})
+		self.assertEqual(PANEL_BULBS, {name for name, row in rows.items() if row["status"] != "validated"})
 		self.assertEqual(set(), set(self.placed) - set(rows))
 		self.assertEqual(4, len(set(rows) - set(self.placed)))
 		moved = {name.split("-")[0] for name, row in rows.items() if name in self.placed and distance(self.placed[name], (row["x"], row["y"])) > spatial.TABLE_AGREEMENT}
@@ -362,14 +364,25 @@ class SouthParkMeasurementTests(unittest.TestCase):
 		with self.assertRaises(ValueError):
 			self.resolve(seeds)
 
-	def test_the_back_panel_needs_all_its_views_to_agree(self) -> None:
+	def test_a_back_panel_part_needs_a_second_source(self) -> None:
 		panel = spatial.back_panel(self.seeds["panel"], self.table)
-		self.assertEqual({"object", "film"}, set(panel["positions"]["device.q30-kenny-and-back-panel-flashers.emitter.2"]["checks"]))
-		self.assertEqual({"film"}, set(panel["positions"]["device.q30-kenny-and-back-panel-flashers.emitter.3"]["checks"]))
+		red = "device.q18-top-vuk-flasher.emitter"
+		settled = lambda seed: {name for name, item in spatial.back_panel(seed, self.table)["positions"].items() if item["settled"]}
+		self.assertEqual({red}, settled(self.seeds["panel"]))
+		self.assertEqual({red} | PANEL_BULBS, set(panel["positions"]))
+		for item in panel["positions"].values():
+			self.assertEqual({"film", "drawing"}, set(item["checks"]))
+		# The table's light lies 0.002 from the left bulb, which settles nothing.
+		self.assertLess(panel["positions"][f"{KENNY}.emitter.2"]["object_offset"], 0.002)
+		# One source within the agreement is enough, but none may contradict the photographs beyond the limit.
 		seed = copy.deepcopy(self.seeds["panel"])
-		seed["rear"]["bulbs"]["right"] -= 150
-		with self.assertRaisesRegex(ValueError, "views of the back panel differ"):
-			spatial.back_panel(seed, self.table)
+		seed["drawing"]["symbols"]["18"] += 15
+		self.assertEqual({red}, settled(seed))
+		seed["drawing"]["symbols"]["18"] += 15
+		self.assertEqual(set(), settled(seed))
+		seed = copy.deepcopy(self.seeds["panel"])
+		seed["drawing"]["symbols"]["F6-right"] = 1280
+		self.assertEqual({red, f"{KENNY}.emitter.3"}, settled(seed))
 		seed = copy.deepcopy(self.seeds["panel"])
 		seed["rear"]["held_out"]["pixel"] += 150
 		with self.assertRaisesRegex(ValueError, "right-hand edge"):

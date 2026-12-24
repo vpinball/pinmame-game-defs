@@ -13,9 +13,11 @@ over its width, y the row over its height. The table's lights and triggers lie o
    of the photographs' controls or between the controls of one board only, need their number.
 4. **Back panel.** A photograph of the panel face on gives its windows between its two ends. A photograph from behind shows the two
    bulbs behind the oblong window; it was fitted to the ends of that window and the middle of the red one, and puts the
-   panel's right-hand edge 0.007 from where it is. A film of a game shows another machine's window lit in five frames, with its two
-   bright spots within 0.035 and 0.018 of the bulbs. A post stands between the spots and may hide part of them. The table's
-   light at the left bulb lies 0.002 from it.
+   panel's right-hand edge 0.007 from where it is. Two separate sources check them within 0.02: a film of a game on another
+   machine, fitted to nine features of its panel, and the flash lamp drawing of DR. 7, which shows the panel from above as a bar
+   from pixel column 760 to 1342 with the bulbs behind it. For Q18 the film puts the red window 0.016 away and the drawing the
+   bulb 0.006 away. For Q30's bulbs the film's bright spots, partly behind a post, lie up to 0.035 and 0.018 away and the drawn
+   bulbs 0.036 and 0.065, so these two are not confirmed. The photographed sockets hold replacement LEDs with bendable heads.
 5. **General illumination.** The wiring drawing on printed page 83 letters 30 sockets. Fitted to the measured sockets, each letter
    lies within 0.018 of one of them, and that gives the strings.
 

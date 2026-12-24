@@ -1,7 +1,8 @@
 # South Park (Sega, 1999)
 
-Coverage: **author_ready - every I/O address, controller binding, polarity, wiring detail, mechanism, variant and
-recreation note is source-reconciled, and every playfield placement rests on two sources that agree**
+Coverage: **partial (missing `spatial_placement`) - every I/O address, controller binding, polarity, wiring detail,
+mechanism, variant and recreation note is source-reconciled, and every playfield placement rests on two sources that agree,
+except the two back-panel bulbs of Q30**
 
 ## Identity and evidence precedence
 
@@ -110,7 +111,7 @@ there.
 - **Flashers.** Q7 (four #89 around the turbo bumpers), Q18 (top VUK dome), Q25-Q29 (two #89 each, under each character's
   face and arrow inserts: Stan, Chef, Kenny, Kyle, Cartman), Q30 (one #906 inside Kenny and two #89 on the back panel), Q31
   (two at the toilet) and Q32 (super VUK dome). The two back-panel bulbs of Q30 stand side by side behind the oblong window at
-  the right of the panel, x 0.808 and 0.893; Q18 lights the panel's round red window at x 0.52.
+  the right of the panel, about x 0.81 and 0.89 (see the spatial status); Q18 lights the panel's round red window at x 0.52.
 - **G.I.** One relay switches four fused 6.3v AC strings: 31 #44 playfield bulbs and two #555 coin-door bulbs. The G.I.
   page warns that bulb quantities may change during production. The ROM blinks the G.I. on some events (the outlanes,
   the right ramp exit). The retained table does not bind G.I. 0; its own subs switch the G.I. on table events.
@@ -120,7 +121,7 @@ there.
 
 ## Spatial status
 
-Every placement is `validated`. The coordinates start from the retained table's script-bound objects, normalized against its
+Every placement is `validated` except Q30's two back-panel bulbs, which are `observed`. The coordinates start from the retained table's script-bound objects, normalized against its
 952 x 2162 bounds, and are checked against twelve photographs of five playfields, the location drawings of the manual and,
 for the back panel, two more photographs and a film. The method is in the `placement-method` excerpt; every offset is in the
 spatial report. What a table author should know:
@@ -132,6 +133,11 @@ spatial report. What a table author should know:
   move. No photograph shows either coil.
 - **G.I.** The table's light Gis26 at the upper left has no socket on the machine and is left out. The number
   `gi.relay.emitter.29` that it had is not used again.
+- **Back panel.** Q18's red window and bulb agree on the photographs, in the film of another machine and on the manual's
+  drawing. Q30's two bulbs do not: one machine photographed from behind has them at x 0.81 and 0.893, but with replacement
+  LEDs whose heads can be bent; the film shows the bright spots at about 0.84 and 0.90; the drawing puts them at 0.774 and
+  0.828. All lie behind the oblong window, x 0.759 to 0.948. A photograph of the rear of a second machine's panel, with both
+  sockets and both windows, would settle them.
 - **Heights.** Coordinates are x and y only. The two raised G.I. sockets, the bumper caps, Kenny, the toilet and the back
   panel are above the playfield.
 

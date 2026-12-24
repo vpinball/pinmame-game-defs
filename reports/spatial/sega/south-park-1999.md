@@ -1,13 +1,17 @@
-# South Park (Sega, 1999) spatial review
+# South Park (Sega, 1999) spatial blockers
 
-Status: validated. The machine record is `author_ready` at `machines/author-ready/sega/south-park-1999.json`.
+Status: partial. The machine record is `partial` at `machines/partial/sega/south-park-1999.json`.
 
 The coordinates start from the retained table, SHA-256 `39075dcb6ca5fb8f164a9d48b6e4b393fef85eae3607892f19f28318a4f8d1a8`, whose embedded script (SHA-256 `63881ced8ea42097d1dee146ee2df7b752160dbd9f04bbfd826b90b513e408bf`) binds its objects to addresses. Bounds are `left=0 top=0 right=952 bottom=2162`; a table coordinate is x/952 and y/2162, rounded to at most six places. Every placement is then checked against the machine.
+
+## Blockers
+
+- The two #89 bulbs of Q30 behind the oblong window of the back panel (`device.q30-kenny-and-back-panel-flashers.emitter.2` and `.3`) are observed only. One machine photographed from behind has them at x 0.81 and 0.893, but its sockets hold replacement LEDs whose heads can be bent. A film of another machine shows the bright spots at 0.826 to 0.845 and 0.888 to 0.911, partly behind a post, and the manual's drawing of the flash lamps puts the bulbs at 0.774 and 0.828. The table's F6b, 0.002 from the left bulb, is no independent source. Resolution path: a photograph of the rear of a second machine's back panel that shows both sockets, the oblong window and the round red window or the panel's end.
 
 ## Evidence decisions
 
 - A table coordinate stays when a measurement lies within 0.02 of it or its printed number confirms it; otherwise the measured position is recorded.
-- The location drawings of the manual only check points that the table or a photograph gave. No placement rests on two drawings.
+- The location drawings of the manual only check points that the table or a photograph gave. No placement rests on two drawings. A part on the back panel needs the photographs of one machine and a separate source within 0.02 along the panel; the table is not one.
 - 19 placements moved away from the table: `device.q1-trough-up-kicker.effect` (0.0232), `device.q14-kenny-pivot-dead.effect` (0.056), `device.q19-kenny-left.effect` (0.11), `device.q2-auto-launch.effect` (0.1225), `device.q20-kenny-right.effect` (0.1793), `device.q21-left-outlane-ball-deflector-uk-only.effect` (0.1077), `device.q22-right-outlane-ball-deflector-uk-only.effect` (0.1077), `device.q23-up-down-post-uk-only.effect` (0.059), `device.q5-toilet-seat-lid.effect` (0.0251), `switch.10-5-ball-trough-1-left.sensor` (0.2416), `switch.11-5-ball-trough-2.sensor` (0.1884), `switch.12-5-ball-trough-3.sensor` (0.138), `switch.13-5-ball-trough-4.sensor` (0.0792), `switch.14-5-ball-trough-vuk-opto.sensor` (0.0361), `switch.15-5-ball-stacking-opto.sensor` (0.0361), `switch.43-under-trough-toilet.sensor` (0.0986), `switch.44-under-trough-kenny.sensor` (0.1005), `switch.45-super-vuk.sensor` (0.0538), `switch.48-under-trough-super-vuk.sensor` (0.0981).
 - The table has no object for one of Q30's back-panel bulbs and for three G.I. sockets; those four placements are measured.
 - The table's G.I. light Gis26 (0.019, 0.205) stands where the playfield picture and the photographs show neither hole nor socket. Its former placement `gi.relay.emitter.29` is withdrawn and the number is not used again.
@@ -50,19 +54,21 @@ A number must stand within 0.07 of its placement. Placements that no number chec
 - `device.q1-trough-up-kicker.effect`: The printed number stands on the trough's long black bar, 0.2 from its right-hand end, so it does not mark the up-kicker; the opening is measured instead.
 - `switch.49-left-turbo-bumper.sensor`, `switch.50-right-turbo-bumper.sensor`, `switch.51-bottom-turbo-bumper.sensor`: The printed number stands on the switch's body beside the bumper, 0.1 to its right on all three; the bumper itself is measured instead.
 - `device.q25-stan-flashers-x2.emitter.1`, `device.q25-stan-flashers-x2.emitter.2`, `device.q26-chef-flashers-x2.emitter.1`, `device.q26-chef-flashers-x2.emitter.2`, `device.q27-kenny-flashers-x2.emitter.1`, `device.q27-kenny-flashers-x2.emitter.2`, `device.q28-kyle-flashers-x2.emitter.1`, `device.q28-kyle-flashers-x2.emitter.2`, `device.q29-cartman-flashers-x2.emitter.1`, `device.q29-cartman-flashers-x2.emitter.2`: The printed number stands on the flasher's drawn body, 0.03 to 0.09 from the insert that the flasher lights; the insert is measured instead.
-- `device.q18-top-vuk-flasher.emitter`, `device.q30-kenny-and-back-panel-flashers.emitter.2`, `device.q30-kenny-and-back-panel-flashers.emitter.3`: Drawn on the back panel, which the drawing shows face on behind the playfield; the panel is measured on photographs instead.
+- `device.q18-top-vuk-flasher.emitter`, `device.q30-kenny-and-back-panel-flashers.emitter.2`, `device.q30-kenny-and-back-panel-flashers.emitter.3`: Drawn behind the bar that stands for the back panel, seen from above; compared along the panel instead (see the back panel).
 
 ## Back panel
 
 - Windows on the panel face on: red x 0.487 to 0.567, oblong x 0.759 to 0.948.
 - The photograph from behind puts the panel's right-hand edge 0.0074 from where it is; the film's largest leave-one-out error along the panel is 0.0156.
-- In the film a post stands between the two bright spots and may hide part of each, and the bulbs sit behind the panel, so the film is the weaker check: it shows the left spot 0.016 to 0.035 and the right one up to 0.018 from the bulbs. The table's F6b lies 0.002 from the left bulb.
+- Two separate sources check these photographs: the film (YouTube 4LZqsTBkW9Y), which shows the machine of its maker and is fitted to nine features of that machine's panel, and the flash lamp drawing of DR. 7, which shows the panel from above as a bar with the bulbs behind it, so that x is the distance along the bar.
+- The film's check for Q18 is the middle of the red window, predicted by a fit that leaves this window out. For Q30's bulbs it is the farthest of five frames; a post stands between the two bright spots and may hide part of each.
+- A placement is settled when one of the two lies within 0.02 of the photographs and neither misses them by more than 0.035. The right bulb of Q30 is therefore not settled: the film is close enough, but the drawing contradicts it by 0.065, and the same film misses the left bulb by 0.035.
 
-| Placement | x | Checks |
-| --- | --- | --- |
-| `device.q18-top-vuk-flasher.emitter` | 0.520483 | object 0.0067 |
-| `device.q30-kenny-and-back-panel-flashers.emitter.2` | 0.808298 | film 0.035, object 0.0018 |
-| `device.q30-kenny-and-back-panel-flashers.emitter.3` | 0.893 | film 0.0176 |
+| Placement | x on the photographs | Film | Drawing | Table object | Status |
+| --- | --- | --- | --- | --- | --- |
+| `device.q18-top-vuk-flasher.emitter` | 0.527 | 0.0156 away | x 0.533, 0.0055 away | F18, 0.0067 away | validated |
+| `device.q30-kenny-and-back-panel-flashers.emitter.2` | 0.81 | 0.035 away | x 0.774, 0.0361 away | F6b, 0.0018 away | observed |
+| `device.q30-kenny-and-back-panel-flashers.emitter.3` | 0.893 | 0.0176 away | x 0.828, 0.065 away | none | observed |
 
 ## Projections
 
@@ -79,7 +85,7 @@ A number must stand within 0.07 of its placement. Placements that no number chec
 
 ## Counts
 
-- Placements: 172 (validated 172)
+- Placements: 172 (observed 2, validated 170)
 - Located input addresses: 40
 - Located output bindings: 91
 - Outputs with an omitted spatial key: 0
