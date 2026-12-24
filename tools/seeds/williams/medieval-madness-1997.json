@@ -4061,11 +4061,11 @@
       "id": "switch.generic-112",
       "kind": "switch",
       "label": "Lower Right Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "assembly_part_number": "A-17316",
         "location": "cabinet flipper button",
-        "notes": "Printed Fliptronic grounded switch F2. Printed as an opto that is typically closed. WPC-95 reads the flipper column through WPC_FLIPPERSW95 with a hardware inversion, so the public switch state is already normalized.",
+        "notes": "Printed Fliptronic grounded switch F2. Printed as \"OPTO, TYPICALLY CLOSED\", which marks its construction. WPC-95 reads the flipper column complemented (WPC_FLIPPERSW95 returns ~swMatrix) and mmGameData's inverted-switch mask is 0x00 there, so public 1 is the pressed button and the contact the column sees rests open: normally_closed is false. The public state is already normalized and must not be inverted again.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -4167,11 +4167,11 @@
       "id": "switch.generic-114",
       "kind": "switch",
       "label": "Lower Left Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "assembly_part_number": "A-17316",
         "location": "cabinet flipper button",
-        "notes": "Printed Fliptronic grounded switch F4. Printed as an opto that is typically closed. WPC-95 reads the flipper column through WPC_FLIPPERSW95 with a hardware inversion, so the public switch state is already normalized.",
+        "notes": "Printed Fliptronic grounded switch F4. Printed as \"OPTO, TYPICALLY CLOSED\", which marks its construction. WPC-95 reads the flipper column complemented (WPC_FLIPPERSW95 returns ~swMatrix) and mmGameData's inverted-switch mask is 0x00 there, so public 1 is the pressed button and the contact the column sees rests open: normally_closed is false. The public state is already normalized and must not be inverted again.",
         "switch_type": "opto"
       },
       "provenance": {

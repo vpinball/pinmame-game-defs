@@ -4684,11 +4684,11 @@
       "id": "switch.generic-112",
       "kind": "switch",
       "label": "Lower Right Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "assembly_part_number": "A-16384-1",
         "location": "cabinet flipper button",
-        "notes": "Printed Fliptronic grounded switch F2. Opto per the Flipper Opto PCB Assembly (A-16384-1, per the Section 3 TOC).",
+        "notes": "Printed Fliptronic grounded switch F2. Opto per the Flipper Opto PCB Assembly (A-16384-1, per the Section 3 TOC). WPC_FLIPPERS returns the complement of the flipper column and ijGameData's inverted-switch mask (0x70 there) does not cover this position, so public 1 is the pressed button and the contact the column sees rests open: normally_closed is false. The public state is already normalized and must not be inverted again.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -4790,11 +4790,11 @@
       "id": "switch.generic-114",
       "kind": "switch",
       "label": "Lower Left Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "assembly_part_number": "A-16384-1",
         "location": "cabinet flipper button",
-        "notes": "Printed Fliptronic grounded switch F4. Opto per the Flipper Opto PCB Assembly (A-16384-1, per the Section 3 TOC).",
+        "notes": "Printed Fliptronic grounded switch F4. Opto per the Flipper Opto PCB Assembly (A-16384-1, per the Section 3 TOC). WPC_FLIPPERS returns the complement of the flipper column and ijGameData's inverted-switch mask (0x70 there) does not cover this position, so public 1 is the pressed button and the contact the column sees rests open: normally_closed is false. The public state is already normalized and must not be inverted again.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -4847,7 +4847,7 @@
       "physical": {
         "assembly_part_number": "A-13609",
         "location": "flipper assembly",
-        "notes": "Printed Fliptronic grounded switch F5. Footnoted \"*Used as switches other than flipper switches in this game\" on the printed matrix page: this position is one of the three Center Drop Bank opto sensors (A-13609, \"3-bank Opto Drop Target\" per the Section 3 TOC), not an upper-flipper position. ijGameData declares only FLIP_SW(FLIP_L) (no FLIP_U), and pinned PinMAME's core_getSol falls back to the generic solenoids2-bit path for 33-36 because this driver never sets FLIP_SOL(FLIP_UR)/FLIP_SOL(FLIP_UL) either.",
+        "notes": "Printed Fliptronic grounded switch F5. Footnoted \"*Used as switches other than flipper switches in this game\" on the printed matrix page: this position is one of the three Center Drop Bank opto sensors (A-13609, \"3-bank Opto Drop Target\" per the Section 3 TOC), not an upper-flipper position. ijGameData declares only FLIP_SW(FLIP_L) (no FLIP_U), and pinned PinMAME's core_getSol falls back to the generic solenoids2-bit path for 33-36 because this driver never sets FLIP_SOL(FLIP_UR)/FLIP_SOL(FLIP_UL) either. ijGameData's inverted-switch mask for this column is 0x70, bits 4-6, so it inverts 115-117 before the complemented WPC_FLIPPERS read: the dropped target, public 1 in the retained script, is an open contact there, and the contact rests closed.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -4908,7 +4908,7 @@
       "physical": {
         "assembly_part_number": "A-13609",
         "location": "flipper assembly",
-        "notes": "Printed Fliptronic grounded switch F6. Footnoted \"*Used as switches other than flipper switches in this game\" on the printed matrix page: this position is one of the three Center Drop Bank opto sensors (A-13609, \"3-bank Opto Drop Target\" per the Section 3 TOC), not an upper-flipper position. ijGameData declares only FLIP_SW(FLIP_L) (no FLIP_U), and pinned PinMAME's core_getSol falls back to the generic solenoids2-bit path for 33-36 because this driver never sets FLIP_SOL(FLIP_UR)/FLIP_SOL(FLIP_UL) either.",
+        "notes": "Printed Fliptronic grounded switch F6. Footnoted \"*Used as switches other than flipper switches in this game\" on the printed matrix page: this position is one of the three Center Drop Bank opto sensors (A-13609, \"3-bank Opto Drop Target\" per the Section 3 TOC), not an upper-flipper position. ijGameData declares only FLIP_SW(FLIP_L) (no FLIP_U), and pinned PinMAME's core_getSol falls back to the generic solenoids2-bit path for 33-36 because this driver never sets FLIP_SOL(FLIP_UR)/FLIP_SOL(FLIP_UL) either. ijGameData's inverted-switch mask for this column is 0x70, bits 4-6, so it inverts 115-117 before the complemented WPC_FLIPPERS read: the dropped target, public 1 in the retained script, is an open contact there, and the contact rests closed.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -4969,7 +4969,7 @@
       "physical": {
         "assembly_part_number": "A-13609",
         "location": "flipper assembly",
-        "notes": "Printed Fliptronic grounded switch F7. Footnoted \"*Used as switches other than flipper switches in this game\" on the printed matrix page: this position is one of the three Center Drop Bank opto sensors (A-13609, \"3-bank Opto Drop Target\" per the Section 3 TOC), not an upper-flipper position. ijGameData declares only FLIP_SW(FLIP_L) (no FLIP_U), and pinned PinMAME's core_getSol falls back to the generic solenoids2-bit path for 33-36 because this driver never sets FLIP_SOL(FLIP_UR)/FLIP_SOL(FLIP_UL) either.",
+        "notes": "Printed Fliptronic grounded switch F7. Footnoted \"*Used as switches other than flipper switches in this game\" on the printed matrix page: this position is one of the three Center Drop Bank opto sensors (A-13609, \"3-bank Opto Drop Target\" per the Section 3 TOC), not an upper-flipper position. ijGameData declares only FLIP_SW(FLIP_L) (no FLIP_U), and pinned PinMAME's core_getSol falls back to the generic solenoids2-bit path for 33-36 because this driver never sets FLIP_SOL(FLIP_UR)/FLIP_SOL(FLIP_UL) either. ijGameData's inverted-switch mask for this column is 0x70, bits 4-6, so it inverts 115-117 before the complemented WPC_FLIPPERS read: the dropped target, public 1 in the retained script, is an open contact there, and the contact rests closed.",
         "switch_type": "opto"
       },
       "provenance": {

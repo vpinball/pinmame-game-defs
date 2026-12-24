@@ -187,9 +187,9 @@ class WhiteWaterDefinitionTests(unittest.TestCase):
 		for address in (117, 118):
 			self.assertEqual("unused", self.switches[address]["availability"], address)
 			self.assertEqual("unused", self.switches[address]["spatial"]["reason"], address)
-		self.assertTrue(self.switches[112]["normally_closed"])
-		self.assertTrue(self.switches[114]["normally_closed"])
-		self.assertTrue(self.switches[116]["normally_closed"])
+		self.assertFalse(self.switches[112]["normally_closed"])
+		self.assertFalse(self.switches[114]["normally_closed"])
+		self.assertFalse(self.switches[116]["normally_closed"])
 		self.assertFalse(self.switches[111]["normally_closed"])
 		self.assertFalse(self.switches[113]["normally_closed"])
 		self.assertFalse(self.switches[115]["normally_closed"])

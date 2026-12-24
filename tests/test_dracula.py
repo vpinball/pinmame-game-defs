@@ -115,6 +115,9 @@ class DraculaDefinitionTests(unittest.TestCase):
 	def test_no_upper_flippers_are_modeled_as_used(self) -> None:
 		for address in (111, 112, 113, 114):
 			self.assertEqual("used", self.switches[address]["availability"], address)
+			self.assertIs(False, self.switches[address]["normally_closed"], address)
+		for address in (112, 114):
+			self.assertEqual("opto", self.switches[address]["physical"]["switch_type"], address)
 		for address in (115, 116, 117, 118):
 			item = self.switches[address]
 			self.assertEqual("unused", item["availability"], address)

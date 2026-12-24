@@ -842,6 +842,18 @@ def source_records() -> list[dict[str, Any]]:
 					"image_derivation": f"Dracula_Bram_Stoker_OPS.pdf page 130, crop box 0.07,0.12,0.92,0.8, scanned page rendered at its native resolution (embedded image xref 570, 1650px across 11.00in), rendered at 150 dpi, grayscale, 1403x867 WebP quality 80; {RENDERER}",
 				},
 				{
+					"id": "excerpt.dracula.flipper-cabinet-switches",
+					"locator": "PDF page 132, printed page 3-20, Fliptronic II Flipper Cabinet Switches",
+					"path": f"{EXCERPT_BASE}/flipper-cabinet-switches.md",
+					"sha256": "80b93fa7b4b16f0956b9f2c8f7b1f12f94c2d8a43ffdf476429dae104141f8a8",
+					"method": "manual",
+					"transcribed_by": "curator, read from the rendered page",
+					"reviewed": True,
+					"image": f"{EXCERPT_BASE}/flipper-cabinet-switches.webp",
+					"image_sha256": EXCERPT_IMAGE_HASHES["flipper-cabinet-switches.webp"],
+					"image_derivation": f"Dracula_Bram_Stoker_OPS.pdf page 132, crop box 0.05,0.06,0.9,0.89, scanned page rendered at its native resolution (embedded image xref 580, 1650px across 11.00in), rendered at 118 dpi, capped to 1100px wide, grayscale, 1101x830 WebP quality 80; {RENDERER}",
+				},
+				{
 					"id": "excerpt.dracula.back-panel-assembly",
 					"locator": "PDF page 102, printed page 2-39, A-16399 Back Panel & Decal Assembly drawing and parts list",
 					"path": f"{EXCERPT_BASE}/back-panel-assembly.md",
@@ -1271,9 +1283,9 @@ def input_devices() -> list[dict[str, Any]]:
 
 	flipper_inputs = {
 		111: ("Lower Right Flipper EOS", "internal.flipper.lower.right.eos", "used", False, "leaf", "SW-1A-193", None),
-		112: ("Lower Right Flipper Button", "flipper.lower.right.button", "used", True, None, None, "5490-12451-00"),
+		112: ("Lower Right Flipper Button", "flipper.lower.right.button", "used", False, "opto", None, "5490-12451-00"),
 		113: ("Lower Left Flipper EOS", "internal.flipper.lower.left.eos", "used", False, "leaf", "SW-1A-193", None),
-		114: ("Lower Left Flipper Button", "flipper.lower.left.button", "used", True, None, None, "5490-12451-00"),
+		114: ("Lower Left Flipper Button", "flipper.lower.left.button", "used", False, "opto", None, "5490-12451-00"),
 		115: ("Not Fitted Upper Right Flipper EOS", "internal.unused.flipper", "unused", None, None, None, None),
 		116: ("Not Fitted Upper Right Flipper Button", "internal.unused.flipper", "unused", None, None, None, None),
 		117: ("Not Fitted Upper Left Flipper EOS", "internal.unused.flipper", "unused", None, None, None, None),
@@ -1302,6 +1314,14 @@ def input_devices() -> list[dict[str, Any]]:
 				"driver characteristic, not evidence of real hardware."
 			)
 			physical["location"] = "not installed"
+		elif role.endswith(".button"):
+			notes += (
+				" An opto on the cabinet's Flipper Opto Switch Board (printed 3-19 and 3-20). Page 3-20 states the "
+				"input's sense: the circuit is active low, tied to ground through the switch, and an open switch "
+				"reads Off, a closed one On. Pinned PinMAME agrees: WPC_FLIPPERS returns the complement of the "
+				"flipper column and dracGameData's inverted-switch mask is 0x00 there, so public 1 is the pressed "
+				"button and the contact rests open: normally_closed is false."
+			)
 		physical["notes"] = notes
 		extra = {
 			"aliases": [

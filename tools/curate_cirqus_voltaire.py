@@ -991,11 +991,11 @@ def input_devices() -> list[dict[str, Any]]:
 
 	flipper_inputs = {
 		111: ("Lower Right Flipper E.O.S.", "internal.flipper.lower.right.eos", "used", False, "leaf", "SW-1A-194", None, True),
-		112: ("Lower Right Flipper Opto", "flipper.lower.right.button", "used", True, "opto", None, "A-17316", True),
+		112: ("Lower Right Flipper Opto", "flipper.lower.right.button", "used", False, "opto", None, "A-17316", True),
 		113: ("Lower Left Flipper E.O.S.", "internal.flipper.lower.left.eos", "used", False, "leaf", "SW-1A-194", None, True),
-		114: ("Lower Left Flipper Opto", "flipper.lower.left.button", "used", True, "opto", None, "A-17316", True),
-		116: ("Not Used Upper Right Flipper Opto", "internal.unused.flipper", "unused", True, "opto", None, None, True),
-		118: ("Not Used Upper Left Flipper Opto", "internal.unused.flipper", "unused", True, "opto", None, None, True),
+		114: ("Lower Left Flipper Opto", "flipper.lower.left.button", "used", False, "opto", None, "A-17316", True),
+		116: ("Not Used Upper Right Flipper Opto", "internal.unused.flipper", "unused", None, "opto", None, None, True),
+		118: ("Not Used Upper Left Flipper Opto", "internal.unused.flipper", "unused", None, "opto", None, None, True),
 	}
 	for address, (label, role, availability, normally_closed, switch_type, part_number, assembly, keep_wiring) in flipper_inputs.items():
 		wire, connection = FLIPPER_SWITCH_WIRING[address]
@@ -1017,12 +1017,14 @@ def input_devices() -> list[dict[str, Any]]:
 				" The switch-matrix wiring page nonetheless shades this position as an opto with a real printed "
 				"wire color and J212 connector pin, matching the fitted lower-flipper button optos 112/114's "
 				"template -- the WPC-95 CPU board's own generic Fliptronic circuit, present on the board hardware "
-				"whether or not this machine populates it."
+				"whether or not this machine populates it. No contact is fitted, so no rest state is recorded."
 			)
 		elif switch_type == "opto":
 			notes += (
-				" Printed as an opto that is typically closed. WPC-95 reads the flipper column through "
-				"WPC_FLIPPERSW95 with a hardware inversion, so the public switch state is already normalized."
+				" Printed as \"OPTO, TYPICALLY CLOSED\", which marks its construction. WPC-95 reads the flipper "
+				"column complemented (WPC_FLIPPERSW95 returns ~swMatrix) and cvGameData's inverted-switch mask is 0x00 "
+				"there, so public 1 is the pressed button and the contact the column sees rests open: normally_closed "
+				"is false. The public state is already normalized and must not be inverted again."
 			)
 		physical["notes"] = notes
 		extra: dict[str, Any] = {
@@ -1037,8 +1039,6 @@ def input_devices() -> list[dict[str, Any]]:
 			extra["wiring"] = {"board": "WPC-95 CPU board", "drive_wire": wire, "drive_connection": connection}
 		if availability == "unused":
 			extra["spatial"] = not_applicable("unused", MANUAL_SOURCE)
-			if normally_closed is not None:
-				extra["normally_closed"] = bool(normally_closed)
 		else:
 			extra["normally_closed"] = bool(normally_closed)
 			extra["spatial"] = not_applicable(

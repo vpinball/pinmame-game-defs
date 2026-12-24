@@ -3983,10 +3983,10 @@
       "id": "switch.generic-112",
       "kind": "switch",
       "label": "Lower Right Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "location": "cabinet flipper button",
-        "notes": "Printed Fliptronic grounded switch F2. Board A-15894 (Flipper Opto Board) carries exactly two opto interrupters and is the cabinet-front flipper-button opto board. This generation's WPC_FLIPPERS register read unconditionally complements the flipper switch column regardless of hardware generation, so the public switch state is already normalized.",
+        "notes": "Printed Fliptronic grounded switch F2. Board A-15894 (Flipper Opto Board) carries exactly two opto interrupters and is the cabinet-front flipper-button opto board. This generation's WPC_FLIPPERS register read complements the flipper switch column, which ftGameData's inverted-switch mask leaves alone, so public 1 is the pressed button and the contact the column sees rests open: normally_closed is false. In the T.1 run (runtime.fish-tales.switch-edges) a host write of 1 to 112 fired the lower right flipper. The public state is already normalized and must not be inverted again.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -4089,10 +4089,10 @@
       "id": "switch.generic-114",
       "kind": "switch",
       "label": "Lower Left Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "location": "cabinet flipper button",
-        "notes": "Printed Fliptronic grounded switch F4. Board A-15894 (Flipper Opto Board) carries exactly two opto interrupters and is the cabinet-front flipper-button opto board. This generation's WPC_FLIPPERS register read unconditionally complements the flipper switch column regardless of hardware generation, so the public switch state is already normalized.",
+        "notes": "Printed Fliptronic grounded switch F4. Board A-15894 (Flipper Opto Board) carries exactly two opto interrupters and is the cabinet-front flipper-button opto board. This generation's WPC_FLIPPERS register read complements the flipper switch column, which ftGameData's inverted-switch mask leaves alone, so public 1 is the pressed button and the contact the column sees rests open: normally_closed is false. In the T.1 run (runtime.fish-tales.switch-edges) a host write of 1 to 112 fired the lower right flipper. The public state is already normalized and must not be inverted again.",
         "switch_type": "opto"
       },
       "provenance": {

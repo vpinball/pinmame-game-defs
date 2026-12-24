@@ -4047,11 +4047,11 @@
       "id": "switch.generic-112",
       "kind": "switch",
       "label": "Lower Right Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "assembly_part_number": "A-17316",
         "location": "cabinet flipper button",
-        "notes": "Printed Fliptronic grounded switch F2. Printed as an opto that is typically closed (shaded on the switch matrix, printed under the Opto Assembly Part Number column as A-17316 Flipper Opto PCB Assembly with a blank Switch Part Number). WPC-95 reads the flipper column through WPC_FLIPPERSW95 with a hardware inversion, so the public switch state is already normalized; this same claim holds for Medieval Madness, Attack From Mars, and Monster Bash, all of which leave this array index at 0x00 too.",
+        "notes": "Printed Fliptronic grounded switch F2. Shaded \"OPTO, TYPICALLY CLOSED\" on the switch matrix and printed under the Opto Assembly Part Number column as A-17316 Flipper Opto PCB Assembly with a blank Switch Part Number, which marks its construction. WPC-95 reads the flipper column complemented (WPC_FLIPPERSW95 returns ~swMatrix) and ccGameData's inverted-switch mask is 0x00 there, so public 1 is the pressed button and the contact the column sees rests open: normally_closed is false. The public state is already normalized and must not be inverted again.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -4161,11 +4161,11 @@
       "id": "switch.generic-114",
       "kind": "switch",
       "label": "Lower Left Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "assembly_part_number": "A-17316",
         "location": "cabinet flipper button",
-        "notes": "Printed Fliptronic grounded switch F4. Printed as an opto that is typically closed (shaded on the switch matrix, printed under the Opto Assembly Part Number column as A-17316 Flipper Opto PCB Assembly with a blank Switch Part Number). WPC-95 reads the flipper column through WPC_FLIPPERSW95 with a hardware inversion, so the public switch state is already normalized; this same claim holds for Medieval Madness, Attack From Mars, and Monster Bash, all of which leave this array index at 0x00 too.",
+        "notes": "Printed Fliptronic grounded switch F4. Shaded \"OPTO, TYPICALLY CLOSED\" on the switch matrix and printed under the Opto Assembly Part Number column as A-17316 Flipper Opto PCB Assembly with a blank Switch Part Number, which marks its construction. WPC-95 reads the flipper column complemented (WPC_FLIPPERSW95 returns ~swMatrix) and ccGameData's inverted-switch mask is 0x00 there, so public 1 is the pressed button and the contact the column sees rests open: normally_closed is false. The public state is already normalized and must not be inverted again.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -4267,7 +4267,6 @@
       "id": "switch.generic-116",
       "kind": "switch",
       "label": "Not Used Upper Right Flipper Button",
-      "normally_closed": true,
       "physical": {
         "location": "not installed",
         "notes": "Printed Fliptronic grounded switch F6. Cactus Canyon has no upper flippers: ccGameData declares FLIP_SOL(FLIP_L) only (lower-flipper coils), and the switch-locations parts list on manual page 2-38 marks both the assembly and switch part columns Not Used for this position.",
@@ -4359,7 +4358,6 @@
       "id": "switch.generic-118",
       "kind": "switch",
       "label": "Not Used Upper Left Flipper Button",
-      "normally_closed": true,
       "physical": {
         "location": "not installed",
         "notes": "Printed Fliptronic grounded switch F8. Cactus Canyon has no upper flippers: ccGameData declares FLIP_SOL(FLIP_L) only (lower-flipper coils), and the switch-locations parts list on manual page 2-38 marks both the assembly and switch part columns Not Used for this position.",
@@ -12945,7 +12943,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/bally.cactus-canyon.1998/switch-locations.md",
           "reviewed": true,
-          "sha256": "e182f7f597b90363608a6b2bdaac86852ee071f4d2e42183d8505cf93968c2c2",
+          "sha256": "ef5f1a045b1ccdf6ea5cdcbe1912db3a30f0fcb364b942811b0955bf97fe55d2",
           "transcribed_by": "curator, OCR text extracted then confirmed against the rendered page"
         },
         {

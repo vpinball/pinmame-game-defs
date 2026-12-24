@@ -686,7 +686,7 @@ def source_records() -> list[dict[str, Any]]:
 					"id": "excerpt.cactus-canyon.switch-locations",
 					"locator": "PDF pages 96-97, printed 2-38/2-39, switch-locations parts list plus opto sweep",
 					"path": "evidence/excerpts/bally.cactus-canyon.1998/switch-locations.md",
-					"sha256": "e182f7f597b90363608a6b2bdaac86852ee071f4d2e42183d8505cf93968c2c2",
+					"sha256": "ef5f1a045b1ccdf6ea5cdcbe1912db3a30f0fcb364b942811b0955bf97fe55d2",
 					"image": "evidence/excerpts/bally.cactus-canyon.1998/switch-locations.webp",
 					"image_sha256": "5a61ccb4506fd1e0a4b08f1b497fbaebc577491cf9dfa6e66371643811d26dd4",
 					"image_derivation": "Cactus_Canyon_Manual.pdf page 96, crop box 0.03,0.03,0.985,0.98, scanned page rendered at its native resolution (embedded image xref 395, 1551px across 7.76in), rendered at 200 dpi, 1482x2044 WebP quality 80",
@@ -989,13 +989,13 @@ def input_devices() -> list[dict[str, Any]]:
 
 	flipper_inputs = {
 		111: ("Lower Right Flipper EOS", "internal.flipper.lower.right.eos", "used", False, "leaf", "SW-1A-194", None, True),
-		112: ("Lower Right Flipper Button", "flipper.lower.right.button", "used", True, "opto", None, "A-17316", True),
+		112: ("Lower Right Flipper Button", "flipper.lower.right.button", "used", False, "opto", None, "A-17316", True),
 		113: ("Lower Left Flipper EOS", "internal.flipper.lower.left.eos", "used", False, "leaf", "SW-1A-194", None, True),
-		114: ("Lower Left Flipper Button", "flipper.lower.left.button", "used", True, "opto", None, "A-17316", True),
+		114: ("Lower Left Flipper Button", "flipper.lower.left.button", "used", False, "opto", None, "A-17316", True),
 		115: ("Not Used Upper Right Flipper EOS", "internal.unused.flipper", "unused", None, None, None, None, False),
-		116: ("Not Used Upper Right Flipper Button", "internal.unused.flipper", "unused", True, "opto", None, None, False),
+		116: ("Not Used Upper Right Flipper Button", "internal.unused.flipper", "unused", None, "opto", None, None, False),
 		117: ("Not Used Upper Left Flipper EOS", "internal.unused.flipper", "unused", None, None, None, None, False),
-		118: ("Not Used Upper Left Flipper Button", "internal.unused.flipper", "unused", True, "opto", None, None, False),
+		118: ("Not Used Upper Left Flipper Button", "internal.unused.flipper", "unused", None, "opto", None, None, False),
 	}
 	for address, (label, role, availability, normally_closed, switch_type, part_number, assembly, keep_wiring) in flipper_inputs.items():
 		wire, connection = FLIPPER_SWITCH_WIRING[address]
@@ -1016,11 +1016,12 @@ def input_devices() -> list[dict[str, Any]]:
 			physical["location"] = "not installed"
 		elif switch_type == "opto":
 			notes += (
-				" Printed as an opto that is typically closed (shaded on the switch matrix, printed under the Opto "
-				"Assembly Part Number column as A-17316 Flipper Opto PCB Assembly with a blank Switch Part Number). "
-				"WPC-95 reads the flipper column through WPC_FLIPPERSW95 with a hardware inversion, so the public "
-				"switch state is already normalized; this same claim holds for Medieval Madness, Attack From Mars, "
-				"and Monster Bash, all of which leave this array index at 0x00 too."
+				" Shaded \"OPTO, TYPICALLY CLOSED\" on the switch matrix and printed under the Opto Assembly Part "
+				"Number column as A-17316 Flipper Opto PCB Assembly with a blank Switch Part Number, which marks its "
+				"construction. WPC-95 reads the flipper column complemented (WPC_FLIPPERSW95 returns ~swMatrix) and "
+				"ccGameData's inverted-switch mask is 0x00 there, so public 1 is the pressed button and the contact "
+				"the column sees rests open: normally_closed is false. The public state is already normalized and "
+				"must not be inverted again."
 			)
 		physical["notes"] = notes
 		extra: dict[str, Any] = {
@@ -1035,8 +1036,6 @@ def input_devices() -> list[dict[str, Any]]:
 			extra["wiring"] = {"board": "WPC-95 CPU board", "drive_wire": wire, "drive_connection": connection}
 		if availability == "unused":
 			extra["spatial"] = not_applicable("unused", MANUAL_SOURCE)
-			if normally_closed is not None:
-				extra["normally_closed"] = bool(normally_closed)
 		else:
 			extra["normally_closed"] = bool(normally_closed)
 			if role.endswith(".button"):
@@ -1842,9 +1841,10 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"whenever OCR and the rendered page disagree.",
 		"- The opto sweep checked both manual cues (matrix shading and a populated Opto Assembly Part Number with "
 		"a blank Switch Part Number, cross-referenced against the board-assembly pages) column by column against "
-		"ccGameData's inverted-switch mask and found full agreement: every physically normally-closed opto switch "
-		"(31-37, 41-42, 71, 77, 78, plus the Fliptronic 112/114 button optos handled by WPC-95's own hardware "
-		"inversion) is normalized by the emulator. No `conflict.*-opto-not-normalized` entry was needed.",
+		"ccGameData's inverted-switch mask and found full agreement: every matrix opto that rests closed "
+		"(31-37, 41-42, 71, 77, 78) is normalized by the mask. The Fliptronic 112/114 button optos sit outside it: "
+		"WPC-95 complements that column on the read, so public 1 is the pressed button and their contacts rest "
+		"open. No `conflict.*-opto-not-normalized` entry was needed.",
 		"- Switches 71/72 (Train Encoder/Home) and 77/78 (Mine Home/Encoder) have no dedicated playfield trigger "
 		"object because on the physical-ROM (PROC=0) path the retained script registers VPinMAME cvpmMech objects "
 		"for the train (home 72 at step 0, encoder 71 for 3 of every 14 of 613 steps) and the mine sign (home 77 at "

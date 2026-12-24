@@ -105,7 +105,7 @@ switch assembly). These prove that "blank Switch Part Number" alone is not a rel
 the board-assembly pages are the tie-breaker.
 
 Union of cues A and B, excluding F6/F8 (unfitted, no upper flippers): {31, 32, 33, 34, 35, 36, 37, 41,
-42, 71, 77, 78, 112 (F2), 114 (F4)} — 14 physically normally-closed opto switches.
+42, 71, 77, 78, 112 (F2), 114 (F4)} — 14 optos.
 
 `ccGameData`'s inverted-switch mask (`src/wpc/sims/wpc/prelim/cc.c`):
 `{0x00, 0x00, 0x00, 0x7f, 0x03, 0x00, 0x00, 0xc1, 0x00, 0x00, 0x00, 0x00}` indexed `[Coin, col1, col2,

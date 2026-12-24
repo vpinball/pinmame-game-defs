@@ -301,9 +301,9 @@ class IndianaJonesDefinitionTests(unittest.TestCase):
 		for address in (111, 112, 113, 114, 115, 116, 117, 118):
 			self.assertEqual("used", self.switches[address]["availability"], address)
 		self.assertFalse(self.switches[111]["normally_closed"])
-		self.assertTrue(self.switches[112]["normally_closed"])
+		self.assertFalse(self.switches[112]["normally_closed"])
 		self.assertFalse(self.switches[113]["normally_closed"])
-		self.assertTrue(self.switches[114]["normally_closed"])
+		self.assertFalse(self.switches[114]["normally_closed"])
 		for address in (115, 116, 117):
 			self.assertTrue(self.switches[address]["normally_closed"], address)
 			self.assertEqual("Center Drop Bank", self.switches[address]["label"][:16])

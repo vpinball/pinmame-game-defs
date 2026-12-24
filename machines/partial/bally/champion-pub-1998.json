@@ -4112,10 +4112,10 @@
       "id": "switch.flipper-112",
       "kind": "switch",
       "label": "Lower Right Flipper Cabinet Opto",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "location": "cabinet side",
-        "notes": "Switch Locations 2-50 prints F1/F3 SW-1A-194 and F2/F4 A-17316; F5-F8 NOT USED. A-17316 opto assembly; WPC-95 complemented register exports active 1 from a normally-closed receiver contact.",
+        "notes": "Switch Locations 2-50 prints F1/F3 SW-1A-194 and F2/F4 A-17316; F5-F8 NOT USED. A-17316 opto assembly; the matrix page's gray fill marks that construction. WPC-95 reads the flipper column complemented (WPC_FLIPPERSW95 returns ~swMatrix) and cpGameData's mask byte for it is 0x00, so public 1 is the pressed button and the contact the column sees rests open: normally_closed is false.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -4209,10 +4209,10 @@
       "id": "switch.flipper-114",
       "kind": "switch",
       "label": "Lower Left Flipper Cabinet Opto",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "location": "cabinet side",
-        "notes": "Switch Locations 2-50 prints F1/F3 SW-1A-194 and F2/F4 A-17316; F5-F8 NOT USED. A-17316 opto assembly; WPC-95 complemented register exports active 1 from a normally-closed receiver contact.",
+        "notes": "Switch Locations 2-50 prints F1/F3 SW-1A-194 and F2/F4 A-17316; F5-F8 NOT USED. A-17316 opto assembly; the matrix page's gray fill marks that construction. WPC-95 reads the flipper column complemented (WPC_FLIPPERSW95 returns ~swMatrix) and cpGameData's mask byte for it is 0x00, so public 1 is the pressed button and the contact the column sees rests open: normally_closed is false.",
         "switch_type": "opto"
       },
       "provenance": {

@@ -213,14 +213,15 @@ class CirqusVoltaireDefinitionTests(unittest.TestCase):
 		for address in (116, 118):
 			self.assertEqual("unused", self.switches[address]["availability"], address)
 			self.assertEqual("unused", self.switches[address]["spatial"]["reason"], address)
-		self.assertTrue(self.switches[112]["normally_closed"])
-		self.assertTrue(self.switches[114]["normally_closed"])
+		self.assertFalse(self.switches[112]["normally_closed"])
+		self.assertFalse(self.switches[114]["normally_closed"])
 		self.assertFalse(self.switches[111]["normally_closed"])
 		self.assertFalse(self.switches[113]["normally_closed"])
 		# 116 and 118 are unfitted but the wiring page still shades them as optos; that printed
-		# construction is preserved even though the position is unused.
-		self.assertTrue(self.switches[116]["normally_closed"])
-		self.assertTrue(self.switches[118]["normally_closed"])
+		# construction is preserved, and with no contact fitted there is no rest state to record.
+		for address in (116, 118):
+			self.assertEqual("opto", self.switches[address]["physical"]["switch_type"])
+			self.assertNotIn("normally_closed", self.switches[address])
 
 	def test_spinner_left_right_labels_match_the_manual_and_geometry_not_the_legacy_record(self) -> None:
 		# F5 (public 115) is printed RIGHT SPINNER and F7 (public 117) is printed LEFT SPINNER; a

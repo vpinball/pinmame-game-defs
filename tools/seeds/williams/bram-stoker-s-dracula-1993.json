@@ -4060,11 +4060,12 @@
       "id": "switch.generic-112",
       "kind": "switch",
       "label": "Lower Right Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "location": "cabinet flipper button",
-        "notes": "Printed Fliptronic II grounded switch F2.",
-        "part_number": "5490-12451-00"
+        "notes": "Printed Fliptronic II grounded switch F2. An opto on the cabinet's Flipper Opto Switch Board (printed 3-19 and 3-20). Page 3-20 states the input's sense: the circuit is active low, tied to ground through the switch, and an open switch reads Off, a closed one On. Pinned PinMAME agrees: WPC_FLIPPERS returns the complement of the flipper column and dracGameData's inverted-switch mask is 0x00 there, so public 1 is the pressed button and the contact rests open: normally_closed is false.",
+        "part_number": "5490-12451-00",
+        "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
@@ -4165,11 +4166,12 @@
       "id": "switch.generic-114",
       "kind": "switch",
       "label": "Lower Left Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "location": "cabinet flipper button",
-        "notes": "Printed Fliptronic II grounded switch F4.",
-        "part_number": "5490-12451-00"
+        "notes": "Printed Fliptronic II grounded switch F4. An opto on the cabinet's Flipper Opto Switch Board (printed 3-19 and 3-20). Page 3-20 states the input's sense: the circuit is active low, tied to ground through the switch, and an open switch reads Off, a closed one On. Pinned PinMAME agrees: WPC_FLIPPERS returns the complement of the flipper column and dracGameData's inverted-switch mask is 0x00 there, so public 1 is the pressed button and the contact rests open: normally_closed is false.",
+        "part_number": "5490-12451-00",
+        "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
@@ -12412,6 +12414,18 @@
           "path": "evidence/excerpts/williams.bram-stoker-s-dracula.1993/fliptronic-flipper-circuits.md",
           "reviewed": true,
           "sha256": "ec919e11ba1442bb6606042e396343ef5a68bf17bc29f036f2fd41f7b1da2ba3",
+          "transcribed_by": "curator, read from the rendered page"
+        },
+        {
+          "id": "excerpt.dracula.flipper-cabinet-switches",
+          "image": "evidence/excerpts/williams.bram-stoker-s-dracula.1993/flipper-cabinet-switches.webp",
+          "image_derivation": "Dracula_Bram_Stoker_OPS.pdf page 132, crop box 0.05,0.06,0.9,0.89, scanned page rendered at its native resolution (embedded image xref 580, 1650px across 11.00in), rendered at 118 dpi, capped to 1100px wide, grayscale, 1101x830 WebP quality 80; rendered with tools/render_excerpt_image.py on PyMuPDF 1.26.3 and Pillow 12.3.0 (Python 3.12.9)",
+          "image_sha256": "c784cc5381f6d79131ed366d53a2a61490deb3124047980574e884e702f8a182",
+          "locator": "PDF page 132, printed page 3-20, Fliptronic II Flipper Cabinet Switches",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.bram-stoker-s-dracula.1993/flipper-cabinet-switches.md",
+          "reviewed": true,
+          "sha256": "80b93fa7b4b16f0956b9f2c8f7b1f12f94c2d8a43ffdf476429dae104141f8a8",
           "transcribed_by": "curator, read from the rendered page"
         },
         {

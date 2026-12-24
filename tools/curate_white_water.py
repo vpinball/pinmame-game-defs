@@ -1108,11 +1108,11 @@ def input_devices() -> list[dict[str, Any]]:
 
 	flipper_inputs = {
 		111: ("Lower Right Flipper EOS", "internal.flipper.lower.right.eos", "used", False, None, "SW-1A-193", None, True),
-		112: ("Lower Right Flipper Button", "flipper.lower.right.button", "used", True, "opto", None, "5490-12451-00", True),
+		112: ("Lower Right Flipper Button", "flipper.lower.right.button", "used", False, "opto", None, "5490-12451-00", True),
 		113: ("Lower Left Flipper EOS", "internal.flipper.lower.left.eos", "used", False, None, "SW-1A-193", None, True),
-		114: ("Lower Left Flipper Button", "flipper.lower.left.button", "used", True, "opto", None, "5490-12451-00", True),
+		114: ("Lower Left Flipper Button", "flipper.lower.left.button", "used", False, "opto", None, "5490-12451-00", True),
 		115: ("Upper Right Flipper EOS", "internal.flipper.upper.right.eos", "used", False, None, "SW-1A-193", None, True),
-		116: ("Upper Right Flipper Button", "flipper.upper.right.button", "used", True, "opto", None, "5490-12451-00", True),
+		116: ("Upper Right Flipper Button", "flipper.upper.right.button", "used", False, "opto", None, "5490-12451-00", True),
 		117: ("Not Used Upper Left Flipper EOS", "internal.unused.flipper", "unused", None, None, None, None, True),
 		118: ("Not Used Upper Left Flipper Button", "internal.unused.flipper", "unused", None, None, None, None, True),
 	}
@@ -1138,8 +1138,10 @@ def input_devices() -> list[dict[str, Any]]:
 		elif switch_type == "opto":
 			notes += (
 				" Printed as an opto/proximity sensor (5490-12451-00, the same part used by Bigfoot Opto "
-				"1/2). WPC Fliptronic reads the flipper column with an unconditional hardware complement, "
-				"so the public switch state is already normalized."
+				"1/2). WPC Fliptronic reads the flipper column complemented (WPC_FLIPPERS returns ~swMatrix) and "
+				"wwGameData's inverted-switch mask is 0x00 there, so public 1 is the pressed button and the "
+				"contact the column sees rests open: normally_closed is false. The public state is already "
+				"normalized and must not be inverted again."
 			)
 		physical["notes"] = notes
 		extra: dict[str, Any] = {

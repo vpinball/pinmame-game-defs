@@ -146,9 +146,12 @@ class AttackFromMarsDefinitionTests(unittest.TestCase):
 			for address, device in self.switches.items()
 			if device.get("normally_closed") is True
 		}
-		# Column 3 rows 1-7 are the printed optos; the two lower flipper cabinet optos are also
-		# normally closed but live on the Fliptronic addresses.
-		self.assertEqual(OPTO_ADDRESSES | {112, 114}, normally_closed)
+		# Column 3 rows 1-7 are the masked optos. The two lower flipper cabinet optos sit in the
+		# Fliptronic column, which is complemented on the read, so their contacts rest open.
+		self.assertEqual(OPTO_ADDRESSES, normally_closed)
+		for address in (112, 114):
+			self.assertEqual("opto", self.switches[address]["physical"]["switch_type"], address)
+			self.assertIs(False, self.switches[address]["normally_closed"], address)
 		for address in OPTO_ADDRESSES:
 			self.assertEqual("opto", self.switches[address]["physical"]["switch_type"], address)
 		# Switch 38 shares column 3 but is row 8 and is not an opto.

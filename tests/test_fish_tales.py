@@ -361,8 +361,8 @@ class FishTalesDefinitionTests(unittest.TestCase):
 			self.assertEqual("unused", self.switches[address]["availability"], address)
 			self.assertEqual("unused", self.switches[address]["spatial"]["reason"], address)
 			self.assertNotIn("wiring", self.switches[address], address)
-		self.assertTrue(self.switches[112]["normally_closed"])
-		self.assertTrue(self.switches[114]["normally_closed"])
+		self.assertFalse(self.switches[112]["normally_closed"])
+		self.assertFalse(self.switches[114]["normally_closed"])
 		self.assertFalse(self.switches[111]["normally_closed"])
 		self.assertFalse(self.switches[113]["normally_closed"])
 		for address in sorted(NOT_FITTED_UPPER_FLIPPER_SOLENOIDS):

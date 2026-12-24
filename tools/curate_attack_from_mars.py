@@ -1045,9 +1045,9 @@ def input_devices() -> list[dict[str, Any]]:
 
 	flipper_inputs = {
 		111: ("Lower Right Flipper EOS", "internal.flipper.lower.right.eos", "used", False, "leaf", "SW-1A-194", None),
-		112: ("Lower Right Flipper Button", "flipper.lower.right.button", "used", True, "opto", None, "A-17316"),
+		112: ("Lower Right Flipper Button", "flipper.lower.right.button", "used", False, "opto", None, "A-17316"),
 		113: ("Lower Left Flipper EOS", "internal.flipper.lower.left.eos", "used", False, "leaf", "SW-1A-194", None),
-		114: ("Lower Left Flipper Button", "flipper.lower.left.button", "used", True, "opto", None, "A-17316"),
+		114: ("Lower Left Flipper Button", "flipper.lower.left.button", "used", False, "opto", None, "A-17316"),
 		115: ("Not Used Upper Right Flipper EOS", "internal.unused.flipper", "unused", None, None, None, None),
 		116: ("Not Used Upper Right Flipper Button", "internal.unused.flipper", "unused", None, None, None, None),
 		117: ("Not Used Upper Left Flipper EOS", "internal.unused.flipper", "unused", None, None, None, None),
@@ -1075,8 +1075,10 @@ def input_devices() -> list[dict[str, Any]]:
 			physical["location"] = "not installed"
 		elif switch_type == "opto":
 			notes += (
-				" Printed as an opto that is typically closed. WPC-95 reads the flipper column through "
-				"WPC_FLIPPERSW95 with a hardware inversion, so the public switch state is already normalized."
+				" Printed as \"OPTO, TYPICALLY CLOSED\", which marks its construction. WPC-95 reads the flipper "
+				"column complemented (WPC_FLIPPERSW95 returns ~swMatrix) and afmGameData's inverted-switch mask is 0x00 "
+				"there, so public 1 is the pressed button and the contact the column sees rests open: normally_closed "
+				"is false. The public state is already normalized and must not be inverted again."
 			)
 		physical["notes"] = notes
 		extra: dict[str, Any] = {

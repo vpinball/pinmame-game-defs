@@ -125,8 +125,10 @@ class CactusCanyonDefinitionTests(unittest.TestCase):
 			self.assertEqual(address in OPTO_ADDRESSES, switch["normally_closed"], address)
 			if address in OPTO_ADDRESSES:
 				self.assertIn("opto", switch["physical"]["switch_type"], address)
+		# The Fliptronic column is complemented on the read, so its optos rest open.
 		for address in (112, 114):
-			self.assertTrue(self.switches[address]["normally_closed"], address)
+			self.assertEqual("opto", self.switches[address]["physical"]["switch_type"], address)
+			self.assertFalse(self.switches[address]["normally_closed"], address)
 
 	def test_always_closed_switch_is_constant(self) -> None:
 		switch = self.switches[24]

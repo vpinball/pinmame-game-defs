@@ -241,14 +241,14 @@ FLIPPER_SWITCH_WIRING = {
 	117: ("Black-Gray", "J906-5"), 118: ("Black-Blue", "J905-5"),
 }
 FLIPPER_LABELS = {
-	111: ("Lower Right Flipper EOS", "internal.flipper.lower.right.eos", False, "leaf", "SW-1A-194", None),
-	112: ("Lower Right Flipper Button", "flipper.lower.right.button", True, "opto", None, "A-16384-1"),
-	113: ("Lower Left Flipper EOS", "internal.flipper.lower.left.eos", False, "leaf", "SW-1A-194", None),
-	114: ("Lower Left Flipper Button", "flipper.lower.left.button", True, "opto", None, "A-16384-1"),
-	115: ("Center Drop Bank Left", "internal.dropbank.center.left", True, "opto", None, "A-13609"),
-	116: ("Center Drop Bank Middle", "internal.dropbank.center.middle", True, "opto", None, "A-13609"),
-	117: ("Center Drop Bank Right", "internal.dropbank.center.right", True, "opto", None, "A-13609"),
-	118: ("Left Ramp Made", "internal.ramp.left.made", False, "microswitch", "5647-12693-21", None),
+	111: ("Lower Right Flipper EOS", "internal.flipper.lower.right.eos", "leaf", "SW-1A-194", None),
+	112: ("Lower Right Flipper Button", "flipper.lower.right.button", "opto", None, "A-16384-1"),
+	113: ("Lower Left Flipper EOS", "internal.flipper.lower.left.eos", "leaf", "SW-1A-194", None),
+	114: ("Lower Left Flipper Button", "flipper.lower.left.button", "opto", None, "A-16384-1"),
+	115: ("Center Drop Bank Left", "internal.dropbank.center.left", "opto", None, "A-13609"),
+	116: ("Center Drop Bank Middle", "internal.dropbank.center.middle", "opto", None, "A-13609"),
+	117: ("Center Drop Bank Right", "internal.dropbank.center.right", "opto", None, "A-13609"),
+	118: ("Left Ramp Made", "internal.ramp.left.made", "microswitch", "5647-12693-21", None),
 }
 
 # --- Normalized playfield coordinates derived from the retained VPWmod v1.0 extraction
@@ -1168,7 +1168,7 @@ def input_devices() -> list[dict[str, Any]]:
 				)
 			)
 
-	for address, (label, role, opto, switch_type, part_number, assembly) in FLIPPER_LABELS.items():
+	for address, (label, role, switch_type, part_number, assembly) in FLIPPER_LABELS.items():
 		wire, connection = FLIPPER_SWITCH_WIRING[address]
 		physical: dict[str, Any] = {"location": "cabinet flipper button" if role.endswith(".button") else "flipper assembly"}
 		if switch_type:
@@ -1184,7 +1184,10 @@ def input_devices() -> list[dict[str, Any]]:
 				"this position is one of the three Center Drop Bank opto sensors (A-13609, \"3-bank Opto Drop Target\" "
 				"per the Section 3 TOC), not an upper-flipper position. ijGameData declares only FLIP_SW(FLIP_L) (no "
 				"FLIP_U), and pinned PinMAME's core_getSol falls back to the generic solenoids2-bit path for 33-36 "
-				"because this driver never sets FLIP_SOL(FLIP_UR)/FLIP_SOL(FLIP_UL) either."
+				"because this driver never sets FLIP_SOL(FLIP_UR)/FLIP_SOL(FLIP_UL) either. ijGameData's "
+				"inverted-switch mask for this column is 0x70, bits 4-6, so it inverts 115-117 before the "
+				"complemented WPC_FLIPPERS read: the dropped target, public 1 in the retained script, is an open "
+				"contact there, and the contact rests closed."
 			)
 		elif address == 118:
 			notes += (
@@ -1192,9 +1195,15 @@ def input_devices() -> list[dict[str, Any]]:
 				"Ramp Made sensor, not an upper-flipper position."
 			)
 		elif switch_type == "opto":
-			notes += " Opto per the Flipper Opto PCB Assembly (A-16384-1, per the Section 3 TOC)."
+			notes += (
+				" Opto per the Flipper Opto PCB Assembly (A-16384-1, per the Section 3 TOC). WPC_FLIPPERS returns the "
+				"complement of the flipper column and ijGameData's inverted-switch mask (0x70 there) does not cover "
+				"this position, so public 1 is the pressed button and the contact the column sees rests open: "
+				"normally_closed is false. The public state is already normalized and must not be inverted again."
+			)
 		physical["notes"] = notes
-		normally_closed = opto
+		# The complemented flipper-column read makes an unmasked position rest open and a masked one closed.
+		normally_closed = address in PINMAME_NORMALIZED_OPTO_SWITCHES
 		extra: dict[str, Any] = {
 			"aliases": [
 				{"namespace": "pinmame.switch", "value": str(address)},

@@ -1081,9 +1081,9 @@ def input_devices() -> list[dict[str, Any]]:
 
 	flipper_inputs = {
 		111: ("Lower Right Flipper EOS", "internal.flipper.lower.right.eos", "used", False, "leaf"),
-		112: ("Lower Right Flipper Button", "flipper.lower.right.button", "used", True, "opto"),
+		112: ("Lower Right Flipper Button", "flipper.lower.right.button", "used", False, "opto"),
 		113: ("Lower Left Flipper EOS", "internal.flipper.lower.left.eos", "used", False, "leaf"),
-		114: ("Lower Left Flipper Button", "flipper.lower.left.button", "used", True, "opto"),
+		114: ("Lower Left Flipper Button", "flipper.lower.left.button", "used", False, "opto"),
 		115: ("Not Fitted Upper Right Flipper EOS", "internal.unused.flipper", "unused", None, None),
 		116: ("Not Fitted Upper Right Flipper Button", "internal.unused.flipper", "unused", None, None),
 		117: ("Not Fitted Upper Left Flipper EOS", "internal.unused.flipper", "unused", None, None),
@@ -1128,8 +1128,10 @@ def input_devices() -> list[dict[str, Any]]:
 			notes += (
 				" Board A-15894 (Flipper Opto Board) carries exactly two opto interrupters and is the "
 				"cabinet-front flipper-button opto board. This generation's WPC_FLIPPERS register read "
-				"unconditionally complements the flipper switch column regardless of hardware generation, "
-				"so the public switch state is already normalized."
+				"complements the flipper switch column, which ftGameData's inverted-switch mask leaves alone, so "
+				"public 1 is the pressed button and the contact the column sees rests open: normally_closed is "
+				f"false. In the T.1 run ({RUNTIME_EDGES_SOURCE}) a host write of 1 to 112 fired the lower right "
+				"flipper. The public state is already normalized and must not be inverted again."
 			)
 		physical["notes"] = notes
 		extra["physical"] = physical
