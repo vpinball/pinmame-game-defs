@@ -1,10 +1,14 @@
 # Williams The Getaway: High Speed II (1992)
 
+Coverage: **partial**. Everything needed to rebuild the game is recorded except which of the playfield's
+G.I. sockets hang on string 1 and which on string 2. The Supercharger's three dome flashers, the three
+trough switches and lamps 66 and 67 have approximate or table-only positions.
+
 Sequel to Williams High Speed (1986, a different physical machine on an earlier, unrelated
 electromechanical/System-6 platform, and out of scope for this record). The Getaway: High Speed II
 runs on WPC-Fliptronic hardware (`GEN_WPCFLIPTRON`, pinned `src/wpc/sims/wpc/full/gw.c`) with a
-128x32 dot-matrix display, one lower flipper pair, and a single upper-right flipper feeding a
-motorized "Supercharger" accelerator loop.
+128x32 dot-matrix display, one lower flipper pair, and a single upper-right flipper feeding the
+"Supercharger", a loop in which three coils accelerate the ball.
 
 ## A note on the pinned driver's own reliability
 
@@ -27,32 +31,41 @@ other sources, and they run in opposite directions:
 
 ## The Supercharger accelerator loop
 
-The machine's signature mechanism is a motorized ball-accelerator loop at the upper-left of the
-playfield, built from the **A-15297 Accelerator (Entrance) Ramp Assembly**, the **A-15300 Accelerator
-Tray Assembly** (the three-wheel drive stack itself), and the **A-15293 Accelerator Return Assembly**
-feeding back down through a diverter to either the left ramp or another lap of the loop. Two dedicated
-PC boards instrument and drive it:
+The machine's signature mechanism is an electromagnetic accelerator at the rear left. Three coils
+(A-15685) stand in a row in the **A-15300 Accelerator Tray**, each around the ball path, and pull the ball
+through one after the other. A photograph with the cover open shows the three coils; there is no motor and
+no wheel. The ball runs through them from left to right, round the curve at the rear right and back along
+the rear edge to the diverter on the left.
 
-- **A-15189 Accelerator Board Assembly** carries the row/column switch-matrix return wiring for the
-  three wheel-position optos (switches 81, 82, 83 -- "Opto 1/2/3") *and* the power/drive wiring for
-  the three wheel-drive Enable relays (solenoids 25, 26, 28) *and* the Enable feedback lines routed
-  back through the Power Driver Board. One board, three opto sensors, three motor-enable relays.
-- **A-13901-1 Opto Ramp Switch Board Assembly** carries only switches 84 and 85 -- no solenoid wiring
-  at all -- one connector (J2) per address, each wired to its own opto LED/phototransistor pair.
+- Optos 81, 82 and 83 look across the path in front of coils 25, 26 and 28.
+- The **A-15189 Accelerator Board** carries the three opto circuits, the three coil drives and three
+  Enable inputs. The ROM's solenoid outputs 25, 26 and 28 are only those Enables: in a harness run they
+  stay on for the whole ball and drop on tilt. The board's schematic (printed 3-13) gates each coil drive with
+  its opto and its Enable and has no timer: a coil pulls while the ball breaks its beam and its Enable is on.
+  Do not wait for a ROM pulse per lap. No source gives the length of a pull.
+- Opto 85 (Opto Made Loop) marks a completed loop and 84 (Enter Left Ramp) a ball coming up the left ramp.
 
-The retained known-working table does not simulate real wheel-drive physics: its `SW81_Hit`,
-`SW82_Hit`, and `SW83_Hit` handlers each simply add ball X-velocity in ascending amounts (+11, +15,
-+19) as the ball trips each opto in turn, modeling acceleration through scripted velocity boosts
-rather than a driven mechanism. The three Enable relay solenoids (25/26/28) have no `SolCallback`
-entry in the script at all and are not visually implemented; this recreation's only visible feedback
-for the loop is the ball's own accelerating motion and, separately, the "Supercharger Flasher"
-(solenoid 18) and "Free Ride Flasher" (solenoid 20) lighting effects.
+The ROM looks after this mechanism, and a recreation should leave it the inputs to do so:
 
-At the base of the Accelerator Return Assembly sits a diverter (retained table objects `Wall29`/
-`sc_div`) controlled by solenoid 10 (Diverter Low, via the script's `SuperchargerDiverter` handler)
-that either sends the ball around the loop again or lets it continue. A second solenoid, 1 (Diverter
-High), is printed on the same physical assembly but has **no** script implementation at all in this
-recreation -- the retained table simply does not animate it.
+- If an opto stays open, the ROM reports "Opto #n is stuck open" and keeps that magnet off until it is fixed.
+- It checks the diverter against the ramp-entrance opto and the right ramp against its switch, and reports
+  "Diverter Error" or "Ramp Error" when they do not follow their coils. Adjustments A.2 15 and A.2 16 tell it
+  that the diverter or the ramp is broken. The ROM then never fires the diverter, so every ball runs on to the left
+  ramp and none enters the Supercharger, or it leaves the ramp up.
+- Service test T.12 steps through the eight combinations of enabled magnets and shows the three optos. T.13
+  times a circling ball; the manual says a "Last Time" steadily above 145 may point to a fault, and gives no unit.
+
+To recreate it, add speed as the ball passes each opto while the matching Enable is on. The retained script
+adds +11, +15 and +19 to the ball's sideways speed at 81, 82 and 83 and ignores the Enables.
+
+The diverter sits on the **A-15297 Accelerator Entrance Ramp**. One coil (A-14701) turns its pivot shaft.
+Diverter High (1) is the coil's high-power winding and Diverter Low (10) its low-power one, so they are
+one device to a recreation. The retained script moves the flap from solenoid 10 alone: on
+swings it across the exit and keeps the ball in the loop, off swings it 43 degrees away and lets the ball run on
+to the left ramp. The manual calls the loop position "open".
+
+Three red domes stand in a row on the cover, each with a #906 bulb. The retained script lights the left one
+with flasher 21, the middle one with 18 and the right one with 23.
 
 ### Switch 84/85 identity: settled by the ROM
 
@@ -78,9 +91,11 @@ carry the names transposed; each device's note says so.
 
 ## Ramp lift mechanism
 
-The **B-12576 Ramp Lifting Mechanism Assembly** raises and lowers the right ramp surface between a
-lowered position (routing the ball onto the Supercharger return path) and a raised position (routing
-it along the ordinary right ramp instead), driven by solenoids 2 (Up Ramp) and 3 (Down Ramp). Its own
+The **B-12576 Ramp Lifting Mechanism Assembly** raises and lowers the entrance of the right ramp, driven by
+solenoids 2 (Up Ramp) and 3 (Down Ramp). Lowered, it takes a ball coming round the upper loop onto the right
+ramp and over to the lock on the right; the ROM lowers it when a lock or the Jackpot is lit. Raised, it lets
+the ball pass underneath and finish the Speed Loop. The manual's shot maps (printed II, IV and V) show both
+positions, and PinMAME's `gw_handleBallState` simulates the same choice. Its own
 exploded-parts page lists a microswitch, part `5647-12001-00` -- the *exact* part the Switch Locations
 page prints for switch 54 (Ramp Down), confirming switch 54 is this mechanism's own built-in position
 sensor rather than a separate playfield object. The retained script's `SolRampUp`/`SolRampDown`
@@ -92,11 +107,11 @@ mechanism on this machine where the guessed driver and the manual agree complete
 
 ## Three-ball visible lock
 
-Balls can be held on the wire right ramp at Top/Middle/Bottom Lock (switches 74/75/76, all opto
-per the same A-13901-1-family construction pattern... no -- these three are *not* on either opto
-board; they use the ordinary `5647-12693-21`/A-15103 wire-ramp switch part, plain leaf construction).
-Solenoid 4 (Locker / Disappearing Post, A-15127 assembly) raises a post that releases the locked balls
-when fired. The retained script models this with the standard `cvpmVLock` helper class.
+Balls can be held on the wire right ramp at Top/Middle/Bottom Lock (switches 74/75/76). These are
+ordinary switches of the A-15103 wire ramp (`5647-12693-21`), not optos.
+A post holds them. Solenoid 4 (Locker / Disappearing Post, A-15127 assembly) pulls the post down and lets the
+balls go; it comes back up when the coil is off. The retained script drops it for 400 ms per pulse and models
+the lock with the standard `cvpmVLock` helper class.
 
 ## Kickback
 
@@ -106,7 +121,7 @@ the shooter-lane plunger, which is a separate `cvpmImpulseP` instance bound to s
 78. This confirms the B-11873 Kickback Assembly is a left-outlane mechanism, consistent with its
 manual placement.
 
-## Gear shifter: not modeled in this recreation
+## Gear shifter: a cabinet lever
 
 Switches 33 (Gear Shifter Low) and 34 (Gear Shifter High) belong to the **20-9710 Up-Down Shifter**, a
 cabinet-mounted gear-shift lever with its own internal microswitch and bayonet-base bulb. Its own
@@ -114,7 +129,10 @@ manual page carries no item-number balloons or parts table at all -- only the il
 "Cabinet shown for reference" caption -- and no object anywhere in the retained VPX extraction has
 "gear" or "shift" in its name. The retained script drives these two switches purely from two unrelated
 keyboard keys (`LeftMagnaSave` for 33, `PlungerKey` for 34); the physical lever mechanism has no table
-geometry in this recreation, and neither switch carries a spatial placement here as a result.
+geometry in this recreation. It hangs in a cutout of the cabinet front, where other games have the plunger,
+so neither switch has a playfield position. Moving the lever either way, up (34) or down (33), launches the
+ball at the start of each ball: there is no plunger rod, only the plunger kicker coil (solenoid 12). During
+play either way shifts gear, and in Video Mode up speeds the car up and down slows it.
 
 ## Upper-left flipper: confirmed not fitted
 
@@ -153,19 +171,34 @@ evidence `evidence/runtime/wpc-fliptronic/getaway-gw_l5-flipper-enable-31.json`)
 the ROM's own flipper response. In attract mode 31 is 0 and the Fliptronic lower-right button (112)
 fires nothing. Start raises 31 for ball 1, and the button then fires flipper power 45 and holds 46. The
 third plumb-bob pulse tilts the game and drops 31, and the button fires nothing again; when the ball
-drains and ball 2 begins, 31 rises and the button works once more. The wheel-drive Enable outputs 25,
+drains and ball 2 begins, 31 rises and the button works once more. The Supercharger's Enable outputs 25,
 26 and 28 rise and fall with it. So the script's binding reads exactly the state it expects, and a
 recreation can use public 31 as this game's flipper-enable signal.
 
 ## General illumination
 
-Five printed illumination strings: strings 1-2 (GI addresses 0-1) are wired exclusively to the
-playfield; strings 3-5 (GI addresses 2-4) are wired to the backbox insert panel, with string 5
-additionally reaching a cabinet connector. The retained script's `UpdateGI` routine ignores its own GI
-address parameter entirely and drives one shared 25-member playfield light collection for *any* GI
-address activation, so this recreation cannot distinguish which specific playfield bulbs belong to
-string 1 versus string 2 -- both addresses are left without an individually validated placement as a
-result, an honest gap rather than an invented split.
+Five printed illumination strings: strings 1 and 2 (public 0 and 1, #44 bulbs) feed the playfield only;
+strings 3 to 5 (public 2 to 4) feed the backbox insert panel, and string 5 also a cabinet connector.
+
+Which playfield socket hangs on string 1 and which on string 2 is open, so neither has a placement. The
+manual gives no list and the retained script lights one collection of 25 lights for both. Underside
+photographs show each string's own wires (string 1 brown and white-brown, string 2 orange and
+white-orange) at a few sockets only: the inner hole of the right guide plate is on string 2, and a socket
+beside the lower lamp board on string 1. The rest are chained with plain yellow wire.
+
+## Flashers
+
+The bare playfield has exactly nine large lamp holes, one for each #89 flasher bulb: 17 (two on the right),
+19 (left guide plate), 21 (two on the left), 22 (two on the left edge), 23 (right lane) and 24 (right guide
+plate). The Solenoid Table counts one bulb for 17, but the location drawing points two callouts 17 at two
+of these holes. The drawing's leaders for 19 and 24 end on the small hole of each guide plate; a photograph
+shows the flash socket in the large one, further out.
+
+## Traffic light
+
+Lamps 73, 74 and 75 are the red, orange and green lenses of the A-15283 Stop Light, one above the other in
+a housing that stands on the right of the playfield. They differ in height and share one playfield position, a projection:
+the pivot of the table's lenses. The bulbs sit on a board about an inch behind the lenses.
 
 ## Physical family
 
@@ -176,3 +209,16 @@ production firmware, five prototype ROMs (P-B, P-C, P-D, P-7, P-8),
 and `gw_l5c`, a 2017 community "Competition MOD" patch (rev. L-5 patch bc43) for the identical physical
 hardware. Every driver shares the same static `gwGameData`/`init_gw` pair; all fourteen are physically
 identical.
+
+## Recreation checklist
+
+- Start with three balls in the trough: switches 56, 57 and 58 on, 55 (outhole) off. The outhole coil (16)
+  sends a drained ball into the trough; the release coil (11) feeds the shooter lane (78).
+- The gear lever, not a plunger rod, launches the ball, moved either way: 34 is up, 33 is down.
+- Start with the coin door closed (22 on) and switch 24 on.
+- Drive the ramp from coils 2 (up) and 3 (down) and set 54 while it is down. Down leads to the right ramp and
+  the lock, up lets the ball finish the loop.
+- Hold up to three balls at 74, 75 and 76; coil 4 drops the post and releases them.
+- Speed the ball at 81, 82 and 83 while 25, 26 and 28 are on; steer it with the diverter (1 and 10).
+- Treat 81 to 85 as already normalized by PinMAME.
+- Use public 31 as the flipper-enable signal.

@@ -1,7 +1,9 @@
 {
   "blockers": [
-    "Switches 33/34 (Gear Shifter Low/High), 56/57/58 (Left/Center/Right Trough), and solenoids 1 (Diverter High) and 25/26/28 (Enable 1/2/3) have no VPX object anywhere in the retained extraction; this thin table (875 files, 39,497-byte script) does not model a physical position for any of them. Lamps 73/74/75 (the A-15283 Stop Light Assembly) are similarly unplaced.",
-    "GI addresses 0 and 1 (both playfield-wired per the manual) share one monolithic 25-member VPX collection with no way to attribute specific bulbs to one address versus the other, so neither carries a validated placement."
+    "G.I. strings 1 and 2 (public 0 and 1): no source says which playfield socket hangs on which string. The manual gives no list, the retained script lights one 25-member collection for both, and the underside photographs show a string's own wires at a few sockets only; the rest are chained with plain yellow wire. A closer set of underside photographs that follows each chain, or the ROM's G.I. test filmed on a real machine, would settle it.",
+    "Supercharger dome flashers 18, 21 and 23: the retained script alone says which of the three domes belongs to which flasher. A photograph of the cover's wiring, or the ROM's flasher test filmed on a real machine, would settle it.",
+    "Switches 56, 57 and 58: the drawing prints the numbers on the trough slot without leaders, so the positions are approximate. The retained underside photograph shows the switch bodies on the trough plate, but not the levers that sense the balls or which body is which number. A photograph into the trough from above, or of the numbered wires, would place them.",
+    "Lamps 66 and 67: the drawing prints both numbers between the two lamp boards of the left ramp, so only the table says which board is which. The ROM's single-lamp test on a real machine would settle it."
   ],
   "coordinate_convention": {
     "source_bounds": {
@@ -14,8 +16,209 @@
     "x": "x/964; 0=left, 1=right",
     "y": "y/2162; 0=rear/backglass, 1=apron/player"
   },
+  "drawing_callout_check": {
+    "checked": 90,
+    "limit": 0.07,
+    "not_validated": {},
+    "pages": {
+      "101": {
+        "callout_fit_pairs": 18,
+        "callout_loo_max": 0.0435,
+        "callout_pairs": 18,
+        "control_loo_max": 0.0233,
+        "control_rms": 0.0082,
+        "controls": 11,
+        "image": {
+          "height": 6284,
+          "path": "getaway/callout-check/p101-600.png",
+          "root": "review_artifacts",
+          "sha256": "296cf8d9a36b79a35a72f3dec51fb6c1e1d14b4e34f12b31b3942d1b6e3efe21",
+          "width": 4784
+        },
+        "locator": "printed page 2-40: Switch Locations drawing (PDF page 101)"
+      },
+      "102": {
+        "callout_fit_pairs": 55,
+        "callout_loo_max": 0.0395,
+        "callout_pairs": 55,
+        "control_loo_max": 0.0259,
+        "control_rms": 0.0089,
+        "controls": 10,
+        "image": {
+          "height": 6284,
+          "path": "getaway/callout-check/p102-600.png",
+          "root": "review_artifacts",
+          "sha256": "32b7fb346560416fc7dcb56a5d38c19add36f0022445fa26ad177c1fb58f5203",
+          "width": 4784
+        },
+        "locator": "printed page 2-41: Lamp Locations drawing (PDF page 102)"
+      },
+      "103": {
+        "callout_fit_pairs": 17,
+        "callout_loo_max": 0.0685,
+        "callout_pairs": 17,
+        "control_loo_max": 0.021,
+        "control_rms": 0.008,
+        "controls": 10,
+        "image": {
+          "height": 6284,
+          "path": "getaway/callout-check/p103-600.png",
+          "root": "review_artifacts",
+          "sha256": "fc9f253d8e1c2e0b40fe9dd8fcf8b6fe5be1bada8ee6745a903801c448120f54",
+          "width": 4784
+        },
+        "locator": "printed page 2-42: Solenoid/Flasher Locations drawing (PDF page 103)"
+      }
+    },
+    "read_by": {
+      "date": "2026-12-24",
+      "transcription": "every callout of the three location drawings, read on gridded tiles of the 600 dpi renders without sight of the table coordinates",
+      "verification": "the controls are the jet-bumper caps, the Drive Again insert, the corners of the board outline and the large holes and rear slot of the bare production playfield; together they enclose every measured point"
+    },
+    "retained_artifacts": {
+      "directory": "getaway/callout-check",
+      "manifest_sha256": "84a35b46b46cc20ee203cf99d74eb7ba4d93974dd997ec38f7934cbf2ebd7f66"
+    },
+    "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
+    "seed": "tools/seeds/williams/the-getaway-high-speed-ii-1992-callouts.json",
+    "seed_sha256": "6710604edabcf2b18160c707a6cdc32e0e02448ea87803c1caadd94651bc1119",
+    "validated": 90
+  },
+  "drawing_measurements": [
+    {
+      "normalized": [
+        0.304,
+        0.113
+      ],
+      "note": "Centre of the first coil outline of the accelerator tray, between the first and second opto strips; label 25 is printed on it.",
+      "page": "103",
+      "pixel": [
+        3037.2,
+        1105.5
+      ],
+      "placement": "device.enable-1.effect"
+    },
+    {
+      "normalized": [
+        0.418,
+        0.101
+      ],
+      "note": "Centre of the second coil outline; label 26 is printed on it.",
+      "page": "103",
+      "pixel": [
+        3267.8,
+        1047.2
+      ],
+      "placement": "device.enable-2.effect"
+    },
+    {
+      "normalized": [
+        0.531,
+        0.088
+      ],
+      "note": "Centre of the third coil outline; label 28 is printed on it.",
+      "page": "103",
+      "pixel": [
+        3496.5,
+        991.5
+      ],
+      "placement": "device.enable-3.effect"
+    },
+    {
+      "normalized": [
+        0.602,
+        0.936
+      ],
+      "note": "Centre of label 56, printed on the trough slot.",
+      "page": "101",
+      "pixel": [
+        3765.0,
+        4905.0
+      ],
+      "placement": "switch.matrix-56.sensor"
+    },
+    {
+      "normalized": [
+        0.712,
+        0.907
+      ],
+      "note": "Centre of label 57, printed on the trough slot.",
+      "page": "101",
+      "pixel": [
+        3990.0,
+        4770.0
+      ],
+      "placement": "switch.matrix-57.sensor"
+    },
+    {
+      "normalized": [
+        0.826,
+        0.876
+      ],
+      "note": "Centre of label 58, printed on the trough slot.",
+      "page": "101",
+      "pixel": [
+        4225.0,
+        4625.0
+      ],
+      "placement": "switch.matrix-58.sensor"
+    },
+    {
+      "normalized": [
+        0.247,
+        0.121
+      ],
+      "note": "Centre of the first opto bracket strip across the accelerator tray; label 81 is printed on its front end.",
+      "page": "101",
+      "pixel": [
+        3011.2,
+        1071.8
+      ],
+      "placement": "switch.matrix-81.sensor"
+    },
+    {
+      "normalized": [
+        0.361,
+        0.108
+      ],
+      "note": "Centre of the second opto bracket strip; label 82 is printed on its front end.",
+      "page": "101",
+      "pixel": [
+        3245.0,
+        1014.0
+      ],
+      "placement": "switch.matrix-82.sensor"
+    },
+    {
+      "normalized": [
+        0.475,
+        0.096
+      ],
+      "note": "Centre of the third opto bracket strip; label 83 is printed on its front end.",
+      "page": "101",
+      "pixel": [
+        3479.0,
+        956.5
+      ],
+      "placement": "switch.matrix-83.sensor"
+    },
+    {
+      "normalized": [
+        0.222,
+        0.322
+      ],
+      "note": "Midpoint of the opto bracket pair on both sides of the left ramp; label 84 is printed between the two brackets.",
+      "page": "101",
+      "pixel": [
+        2963.0,
+        2019.0
+      ],
+      "placement": "switch.matrix-84.sensor"
+    }
+  ],
   "excluded_object_classes": [
-    "dome118/dome121/dome123, supercharger_p, superramp_p Primitives -- all five sit at raw local-mesh origin (0,0) with a 90/180-degree rotation and ~1000-unit size, the same 'local-origin Primitive mesh is not a coordinate' pattern documented elsewhere in this project; excluded rather than promoted.",
+    "supercharger_p and superramp_p Primitives -- baked meshes of the whole Supercharger and ramp, too large to place a part. The three domes dome118/dome121/dome123 are baked the same way (position 0) and are placed at the centres of their world-space bounds (world_bounds).",
+    "The table's f117, f121, f122 and f123 lights -- wide glows 0.1 or more from the sockets of those flashers.",
     "f118a, f121a, f123a, f121c, f123c Flasher objects -- raw pos_x/pos_y values thousands of units outside the 0-964/0-2162 playfield bounds; excluded as unusable rather than clamped or guessed.",
     "f120a Light object -- co-located brightness-doubling duplicate of f120 (Free Ride Flasher), matching the render-doubling pattern documented on other curated titles."
   ],
@@ -44,6 +247,8 @@
       21,
       22,
       23,
+      33,
+      34,
       112,
       114,
       116
@@ -201,7 +406,7 @@
       }
     ]
   },
-  "placement_count": 136,
+  "placement_count": 148,
   "projections": [
     {
       "address": 31,
@@ -216,12 +421,17 @@
     {
       "address": 54,
       "group": "pinmame.input.switch",
-      "reason": "Projected onto the div_ramp Primitive (the ramp-lift flap object the retained script rotates in the same handler): SolRampUp/SolRampDown set Controller.Switch(54) directly in code (RampaMovil.Collidable / div_ramp.ObjRotY are toggled together in the same Sub), matching the manual's own finding that the physical sensor is the B-12576 Ramp Lifting Mechanism's own microswitch (part 5647-12001-00, identical to the part this manual prints for switch 54) rather than a separate playfield object."
+      "reason": "Projected onto the RampaMovil moving-ramp object, like solenoids 2 and 3; the factory drawing prints 54 at the same ramp lift, within 0.03. SolRampUp/SolRampDown set Controller.Switch(54) directly in code (RampaMovil.Collidable is toggled in the same Sub), matching the manual's own finding that the physical sensor is the B-12576 Ramp Lifting Mechanism's own microswitch (part 5647-12001-00, identical to the part this manual prints for switch 54) rather than a separate playfield object."
     },
     {
       "address": 55,
       "group": "pinmame.input.switch",
       "reason": "Projected onto the Kicker.Drain object (the retained table's drain/outhole entry kicker): the cvpmBallStack class (bsTrough.InitSw 55,58,57,56) manages switches 55-58 internally with no individually named trigger object per address; Kicker.Drain is the one physically-modeled object at the outhole/drain position."
+    },
+    {
+      "address": 1,
+      "group": "pinmame.output.solenoid",
+      "reason": "Projected onto the sc_div Primitive, like solenoid 10: the assembly has one coil, whose power winding this is. The factory drawing points callout 1 at the diverter's pivot post."
     },
     {
       "address": 2,
@@ -267,6 +477,21 @@
       "address": 12,
       "group": "pinmame.output.solenoid",
       "reason": "Projected onto the Trigger.ShooterLane position: the retained script's cvpmImpulseP plunger instance (plungerIM) is initialized against the ShooterLane object at the same physical shooter-lane location as switch 78."
+    },
+    {
+      "address": 73,
+      "group": "pinmame.output.lamp",
+      "reason": "One of three bulbs on one board in the raised traffic light, one above the other; all three are projected onto the pivot of the table's lenses, about an inch in front of the board."
+    },
+    {
+      "address": 74,
+      "group": "pinmame.output.lamp",
+      "reason": "One of three bulbs on one board in the raised traffic light, one above the other; all three are projected onto the pivot of the table's lenses, about an inch in front of the board."
+    },
+    {
+      "address": 75,
+      "group": "pinmame.output.lamp",
+      "reason": "One of three bulbs on one board in the raised traffic light, one above the other; all three are projected onto the pivot of the table's lenses, about an inch in front of the board."
     }
   ],
   "resolved_input_addresses": [
@@ -294,6 +519,9 @@
     53,
     54,
     55,
+    56,
+    57,
+    58,
     61,
     62,
     63,
@@ -514,6 +742,18 @@
       "group": "pinmame.output.lamp"
     },
     {
+      "address": 73,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 74,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 75,
+      "group": "pinmame.output.lamp"
+    },
+    {
       "address": 76,
       "group": "pinmame.output.lamp"
     },
@@ -556,6 +796,10 @@
     {
       "address": 88,
       "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 1,
+      "group": "pinmame.output.solenoid"
     },
     {
       "address": 2,
@@ -644,61 +888,6 @@
     {
       "address": 24,
       "group": "pinmame.output.solenoid"
-    }
-  ],
-  "source_hashes": {
-    "embedded_script_sha256": "4f91dbf71bf134b1113939a517900c27d87fa1a142109e79ad64306a40aeb78e",
-    "manual_sha256": "9d59b0d38fff9cf8b87cbee5defb205700ae42b79f00cdd509a1137a7ce96558",
-    "table_sha256": "22e7257316dcb3c414f62a0543f6a68063e8f50524ad9559f1ff98bd38184efc"
-  },
-  "status": "partial",
-  "unresolved": [
-    "switch.matrix-33",
-    "switch.matrix-34",
-    "switch.matrix-56",
-    "switch.matrix-57",
-    "switch.matrix-58",
-    "device.diverter-high",
-    "device.enable-1",
-    "device.enable-2",
-    "device.enable-3",
-    "lamp.matrix-73",
-    "lamp.matrix-74",
-    "lamp.matrix-75",
-    "gi.string-1",
-    "gi.string-2"
-  ],
-  "unresolved_input_addresses": [
-    33,
-    34,
-    56,
-    57,
-    58
-  ],
-  "unresolved_output_bindings": [
-    {
-      "address": 0,
-      "group": "pinmame.output.gi"
-    },
-    {
-      "address": 1,
-      "group": "pinmame.output.gi"
-    },
-    {
-      "address": 73,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 74,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 75,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 1,
-      "group": "pinmame.output.solenoid"
     },
     {
       "address": 25,
@@ -713,6 +902,42 @@
       "group": "pinmame.output.solenoid"
     }
   ],
+  "source_hashes": {
+    "callout_seed_sha256": "6710604edabcf2b18160c707a6cdc32e0e02448ea87803c1caadd94651bc1119",
+    "embedded_script_sha256": "4f91dbf71bf134b1113939a517900c27d87fa1a142109e79ad64306a40aeb78e",
+    "manual_sha256": "9d59b0d38fff9cf8b87cbee5defb205700ae42b79f00cdd509a1137a7ce96558",
+    "table_sha256": "22e7257316dcb3c414f62a0543f6a68063e8f50524ad9559f1ff98bd38184efc"
+  },
+  "status": "partial",
+  "stop_light_check": {
+    "label": "73, 74, 75",
+    "note": "One leader for all three numbers points at the housing of the raised traffic light. The pixel is the middle of the housing, not the leader's tip.",
+    "offset": 0.014,
+    "page": "102",
+    "pixel": [
+      4048.0,
+      1843.0
+    ],
+    "position": [
+      0.797884,
+      0.301751
+    ]
+  },
+  "unresolved": [
+    "gi.string-1",
+    "gi.string-2"
+  ],
+  "unresolved_input_addresses": [],
+  "unresolved_output_bindings": [
+    {
+      "address": 0,
+      "group": "pinmame.output.gi"
+    },
+    {
+      "address": 1,
+      "group": "pinmame.output.gi"
+    }
+  ],
   "version": 1,
   "visual_review_cache": {
     "root": "external:pinmame-manuals/rendered/williams.the-getaway-high-speed-ii.1992/",
@@ -720,5 +945,45 @@
       "path": "external:pinmame-review-artifacts/getaway/manual-transcription.md",
       "sha256": "a450922126d99280fb9accedbe3c40cf00a70fde102ad541fb322b0521f0743f"
     }
+  },
+  "world_bounds": {
+    "export": "vpxtool git:v0.33.3 export obj --units vpu of the retained table; world x and y are table x and y, z is minus height",
+    "export_sha256": "8f460807b45d047cb3bdd106dca71da290e71662e88696178bac7ae93fd922ee",
+    "objects": {
+      "dome118": {
+        "use": "middle dome, flasher 18",
+        "x": [
+          413.43198,
+          495.16995
+        ],
+        "y": [
+          283.53903,
+          354.51602
+        ]
+      },
+      "dome121": {
+        "use": "left dome, flasher 21",
+        "x": [
+          290.25198,
+          371.98898
+        ],
+        "y": [
+          317.28806,
+          388.26505
+        ]
+      },
+      "dome123": {
+        "use": "right dome, flasher 23",
+        "x": [
+          536.83,
+          618.568
+        ],
+        "y": [
+          249.67804,
+          320.65604
+        ]
+      }
+    },
+    "retained": "external:pinmame-review-artifacts/getaway/vpx-world-obj/gw.obj"
   }
 }

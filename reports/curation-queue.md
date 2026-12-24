@@ -212,7 +212,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 206 | 1992 | Bike Race | Sleic (Spain) | partial | 13% |
 | 207 | 1992 | Fish Tales | Williams | author_ready | 100% |
 | 208 | 1992 | Strike Master (L-4) | Williams | partial | 13% |
-| 209 | 1992 | The Getaway: High Speed II | Williams | partial | 88% |
+| 209 | 1992 | The Getaway: High Speed II | Williams | partial | 94% |
 | 210 | 1991 | A.G. Soccer-Ball | Alvin G | partial | 13% |
 | 211 | 1991 | Gilligan's Island | Bally | partial | 13% |
 | 212 | 1991 | Harley Davidson | Bally | partial | 13% |

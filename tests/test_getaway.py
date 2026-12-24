@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 import sys
 import unittest
+import unittest.mock
 from pathlib import Path
 
 
@@ -24,6 +26,10 @@ DRIVER_IDS = {
 MATRIX_ADDRESSES = {column * 10 + row for column in range(1, 9) for row in range(1, 9)}
 UNUSED_MATRIX_ADDRESSES = {11, 12, 35, 47, 48, 64, 66, 68}
 OPTO_ADDRESSES = {81, 82, 83, 84, 85}
+OBSERVED_DEVICES = {
+	"switch.matrix-56", "switch.matrix-57", "switch.matrix-58", "lamp.matrix-66", "lamp.matrix-67",
+	"device.supercharger-flasher", "device.left-ramp-flasher", "device.flipper-flasher",
+}
 PINNED_LIBRARY_SHA256 = "deb2c99f44af3ae669a716943e737aca4b6b5126d5a786544206d0e7bd77e83c"
 SWITCH_EDGES_SOURCES = {
 	"gw_l5": "runtime.getaway.gw-l5.switch-edges",
@@ -77,7 +83,7 @@ class GetawayDefinitionTests(unittest.TestCase):
 		self.assertEqual(2, self.definition["schema_version"])
 		self.assertEqual("partial", self.definition["coverage"]["status"])
 		self.assertEqual(
-			["recreation_notes", "spatial_placement"],
+			["spatial_placement"],
 			self.definition["coverage"]["missing"],
 		)
 		self.assertEqual("validated", self.definition["coverage"]["dimensions"]["semantic_naming"])
@@ -91,7 +97,8 @@ class GetawayDefinitionTests(unittest.TestCase):
 		self.assertEqual("pinmame.wpc-fliptronic", self.definition["controller"]["platform"])
 		self.assertEqual("0x8", self.definition["controller"]["hardware_generation"])
 		self.assertTrue(self.definition["controller"]["inversion_applied_by_emulator"])
-		self.assertEqual("partial", self.definition["knowledge"]["status"])
+		self.assertEqual("complete", self.definition["knowledge"]["status"])
+		self.assertEqual("validated", self.definition["coverage"]["dimensions"]["recreation_knowledge"])
 
 	def test_both_former_conflicts_are_settled_by_the_rom(self) -> None:
 		self.assertEqual([], self.definition["conflicts"])
@@ -159,10 +166,150 @@ class GetawayDefinitionTests(unittest.TestCase):
 		self.assertTrue(self.switches[24]["initial_active"])
 		self.assertEqual("constant", self.switches[24]["spatial"]["reason"])
 
-	def test_switches_with_no_vpx_geometry_have_no_spatial_key(self) -> None:
-		for address in (33, 34, 56, 57, 58):
-			self.assertNotIn("spatial", self.switches[address], address)
+	def test_the_gear_shifter_is_cabinet_hardware_and_the_trough_is_read_from_the_drawing(self) -> None:
+		for address in (33, 34):
 			self.assertEqual("used", self.switches[address]["availability"], address)
+			self.assertEqual("cabinet_or_service", self.switches[address]["spatial"]["reason"], address)
+			self.assertEqual("cabinet front, gear shift lever", self.switches[address]["physical"]["location"], address)
+			self.assertNotIn("cabinet side", self.switches[address]["physical"]["notes"], address)
+		# The numbers are printed on the trough slot without leaders, so the positions stay observed.
+		trough = [self.switches[address]["spatial"]["placements"][0] for address in (56, 57, 58)]
+		self.assertEqual({"observed"}, {placement["provenance"]["status"] for placement in trough})
+		self.assertLess(trough[0]["x"], trough[1]["x"])
+		self.assertLess(trough[1]["x"], trough[2]["x"])
+
+	def test_accelerator_coils_and_optos_alternate_along_the_tray(self) -> None:
+		placements = [
+			self.switches[81], self.solenoids[25], self.switches[82], self.solenoids[26],
+			self.switches[83], self.solenoids[28],
+		]
+		xs = [device["spatial"]["placements"][0]["x"] for device in placements]
+		self.assertEqual(sorted(xs), xs)
+		self.assertEqual({"validated"}, {device["spatial"]["status"] for device in placements})
+		loop = next(m for m in self.definition["mechanisms"] if m["id"] == "mechanism.supercharger-loop")
+		self.assertIn("There is no motor or wheel", loop["behavior"])
+
+	def test_the_diverter_is_one_coil_with_two_windings(self) -> None:
+		high, low = self.solenoids[1], self.solenoids[10]
+		self.assertEqual(high["physical"]["part_number"], low["physical"]["part_number"])
+		self.assertEqual(
+			[(p["x"], p["y"]) for p in high["spatial"]["placements"]],
+			[(p["x"], p["y"]) for p in low["spatial"]["placements"]],
+		)
+
+	def test_the_nine_flash_lamp_holes_hold_the_nine_89_bulbs(self) -> None:
+		import curate_getaway as curator
+
+		scan = curator.callout_seed()["playfield_scan"]
+		placements = {
+			placement["id"]: placement
+			for address in range(17, 25) for placement in self.solenoids[address]["spatial"]["placements"]
+		}
+		self.assertEqual(9, len(scan["flash_holes"]))
+		for placement_id, hole in scan["flash_holes"].items():
+			placement = placements[placement_id]
+			self.assertAlmostEqual(hole["pixel"][0] / scan["image"]["width"], placement["x"], places=6)
+			self.assertAlmostEqual(hole["pixel"][1] / scan["image"]["height"], placement["y"], places=6)
+			self.assertEqual("validated", placement["provenance"]["status"], placement_id)
+		# Every bulb has a hole of its own: a second placement moved onto its pair's socket is refused.
+		self.assertEqual([], curator.shared_flash_holes(scan))
+		first, second = "device.left-bank-flasher.emitter.1", "device.left-bank-flasher.emitter.2"
+		doubled = json.loads(json.dumps(curator.callout_seed()))
+		doubled["playfield_scan"]["flash_holes"][second] = doubled["playfield_scan"]["flash_holes"][first]
+		self.assertEqual([(first, second)], curator.shared_flash_holes(doubled["playfield_scan"]))
+		with unittest.mock.patch.object(curator, "callout_seed", return_value=doubled):
+			with self.assertRaisesRegex(RuntimeError, "share a socket hole"):
+				curator.build()
+		# The scan's frame is checked by switches the table places on its own.
+		switches = {p["id"]: p for device in self.switches.values() for p in device["spatial"].get("placements") or []}
+		for placement_id, control in scan["controls"].items():
+			self.assertAlmostEqual(control["pixel"][0] / scan["image"]["width"], switches[placement_id]["x"], delta=0.003)
+			self.assertAlmostEqual(control["pixel"][1] / scan["image"]["height"], switches[placement_id]["y"], delta=0.003)
+		# An underside photograph shows the flash sockets of 19 and 24 in the upper holes of the guide plates, not in the
+		# G.I. holes beside them that the drawing's leaders end on.
+		for placement_id, expected in {
+			"device.left-slingshot-flasher.emitter": (0.148711, 0.800682),
+			"device.right-slingshot-flasher.emitter": (0.759021, 0.799318),
+		}.items():
+			self.assertEqual(expected, (placements[placement_id]["x"], placements[placement_id]["y"]), placement_id)
+			self.assertIn(curator.UNDERSIDE_SOURCE, placements[placement_id]["provenance"]["source_refs"])
+		# The three dome bulbs rest on the script's binding alone.
+		self.assertEqual(
+			{"device.supercharger-flasher.emitter", "device.left-ramp-flasher.emitter.3", "device.flipper-flasher.emitter.2"},
+			{key for key, placement in placements.items() if placement["provenance"]["status"] == "observed"},
+		)
+
+	def test_the_stop_light_is_one_fixture_and_the_drawing_checks_no_single_bulb(self) -> None:
+		import curate_getaway as curator
+
+		seed = curator.callout_seed()
+		for address in (73, 74, 75):
+			placement = self.lamps[address]["spatial"]["placements"][0]
+			self.assertEqual(curator.STOP_LIGHT_POSITION, (placement["x"], placement["y"]), address)
+			self.assertNotIn(placement["id"], seed["checks"])
+			self.assertIn(placement["id"], seed["excluded_checks"])
+			self.assertIn("projected", self.lamps[address]["physical"]["notes"])
+		self.assertLess(curator.stop_light_offset(seed), 0.05)
+		projections = curator.build_spatial_report(self.definition)["projections"]
+		self.assertEqual({73, 74, 75}, {item["address"] for item in projections if item["group"] == "pinmame.output.lamp"})
+		# A housing drawn somewhere else is refused.
+		seed["fixtures"]["stop-light"]["pixel"][0] -= 600
+		self.assertGreater(curator.stop_light_offset(seed), seed["limit"])
+
+	def test_drawing_callouts_decide_the_checked_placements(self) -> None:
+		import curate_getaway as curator
+		import drawing_callouts
+
+		seed = curator.callout_seed()
+		decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(self.definition), seed["limit"])
+		self.assertEqual([], [key for key, decision in decisions["placements"].items() if not decision["agrees"]])
+		for page in decisions["pages"].values():
+			self.assertLess(page["control_loo_max"], 0.03)
+		self.assertFalse(set(seed["checks"]) & set(seed["measurements"]))
+		self.assertFalse(set(seed["checks"]) & set(seed["excluded_checks"]))
+		placements = drawing_callouts.placements_of(self.definition)
+		for placement_id in seed["measurements"]:
+			self.assertEqual(placements[placement_id], drawing_callouts.measured(seed, placement_id))
+			self.assertTrue(curator.within_controls(seed, placement_id, placements[placement_id]), placement_id)
+		self.assertFalse(curator.within_controls(seed, "switch.matrix-56.sensor", (1.02, 0.5)))
+		# A misplaced lamp is refused, so the check could have failed.
+		moved = {**placements, "lamp.matrix-71.emitter": (0.6, 0.3)}
+		self.assertFalse(drawing_callouts.evaluate(seed, moved, seed["limit"])["placements"]["lamp.matrix-71.emitter"]["agrees"])
+
+	def test_a_placement_without_its_callout_is_only_observed(self) -> None:
+		import curate_getaway as curator
+
+		seed = curator.callout_seed()
+		self.assertEqual(90, len(seed["checks"]))
+		placed = {p["id"] for d in curator.build()["inputs"] + curator.build()["outputs"] for p in (d.get("spatial") or {}).get("placements") or []}
+		self.assertTrue(curator.UNLABELLED_PLACEMENTS <= placed)
+		self.assertFalse(curator.UNLABELLED_PLACEMENTS & {*seed["checks"], *seed["excluded_checks"], *seed["measurements"]})
+		for placement_id in ("lamp.matrix-71.emitter", "switch.matrix-26.sensor"):
+			fewer = json.loads(json.dumps(seed))
+			del fewer["checks"][placement_id]
+			with unittest.mock.patch.object(curator, "callout_seed", return_value=fewer):
+				definition = curator.build()
+			statuses = {
+				p["id"]: p["provenance"]["status"]
+				for d in definition["inputs"] + definition["outputs"] for p in (d.get("spatial") or {}).get("placements") or []
+			}
+			self.assertEqual("observed", statuses[placement_id])
+
+	def test_retained_drawings_photographs_and_scan_match_their_hashes(self) -> None:
+		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not root:
+			self.skipTest("retained review artifacts are not configured")
+		import curate_getaway as curator
+		import drawing_callouts
+		from build_external_evidence_manifest import check_manifest, sha256_file
+
+		seed = curator.callout_seed()
+		self.assertGreater(drawing_callouts.verify_retained(seed, ROOT, None, Path(root)), 3)
+		image = seed["playfield_scan"]["image"]
+		self.assertEqual(image["sha256"], sha256_file(Path(root) / image["path"]))
+		folder = Path(root) / "getaway"
+		self.assertEqual(curator.UNDERSIDE_MANIFEST_SHA256, check_manifest(folder / "pinside-underside-8353865", "gw_l5"))
+		self.assertEqual(curator.GALLERY_MANIFEST_SHA256, check_manifest(folder / "pinside-gallery", "gw_l5"))
 
 	def test_upper_left_flipper_is_confirmed_unfitted_by_three_independent_sources(self) -> None:
 		for address in (111, 112, 113, 114, 115, 116):
@@ -182,8 +329,9 @@ class GetawayDefinitionTests(unittest.TestCase):
 		self.assertEqual(set(range(0, 5)), set(self.gi))
 		for address in range(17, 25):
 			self.assertEqual("flasher", self.solenoids[address]["kind"], address)
-		for address in (25, 26, 27, 28):
-			self.assertEqual("motor", self.solenoids[address]["kind"], address)
+		self.assertEqual("motor", self.solenoids[27]["kind"])
+		for address in (25, 26, 28):
+			self.assertEqual("coil", self.solenoids[address]["kind"], address)
 		for address in (29, 30, 31, 32, 37, 38, 39, 40, 41, 42, 43, 44, 49, 50):
 			self.assertEqual("virtual", self.solenoids[address]["kind"], address)
 			self.assertEqual("virtual", self.solenoids[address]["spatial"]["reason"], address)
@@ -214,11 +362,6 @@ class GetawayDefinitionTests(unittest.TestCase):
 		self.assertEqual("not_applicable", knocker["spatial"]["status"])
 		self.assertEqual("cabinet_or_service", knocker["spatial"]["reason"])
 
-	def test_solenoids_with_no_confirmed_vpx_object_have_no_spatial_key(self) -> None:
-		for address in (1, 25, 26, 28):
-			self.assertNotIn("spatial", self.solenoids[address], address)
-			self.assertEqual("used", self.solenoids[address]["availability"], address)
-
 	def test_gi_playfield_strings_are_undifferentiated_and_backbox_strings_are_cabinet(self) -> None:
 		for address in (0, 1):
 			self.assertNotIn("spatial", self.gi[address], address)
@@ -228,27 +371,32 @@ class GetawayDefinitionTests(unittest.TestCase):
 			self.assertEqual("cabinet_or_service", self.gi[address]["spatial"]["reason"], address)
 			self.assertEqual(["cabinet.insert-panel"], self.gi[address]["roles"], address)
 
-	def test_lamp_quantities_and_stop_light_gap_are_explicit(self) -> None:
+	def test_lamp_quantities_and_the_stop_light_are_explicit(self) -> None:
 		doubled = {16, 18, 35, 63, 64, 65}
 		for address in doubled:
 			self.assertEqual(2, self.lamps[address]["physical"]["quantity"], address)
 			self.assertEqual(2, len(self.lamps[address]["spatial"]["placements"]), address)
-		for address in sorted(MATRIX_ADDRESSES - doubled - {68, 73, 74, 75}):
+		for address in sorted(MATRIX_ADDRESSES - doubled - {68}):
 			self.assertEqual(1, self.lamps[address]["physical"]["quantity"], address)
 			self.assertEqual(1, len(self.lamps[address]["spatial"]["placements"]), address)
 		self.assertEqual("not_applicable", self.lamps[68]["spatial"]["status"])
 		self.assertEqual("cabinet_or_service", self.lamps[68]["spatial"]["reason"])
+		# The three lenses of the traffic light stand one above the other.
 		for address in (73, 74, 75):
-			self.assertNotIn("spatial", self.lamps[address], address)
+			placement = self.lamps[address]["spatial"]["placements"][0]
+			self.assertEqual(0.797884, placement["x"], address)
+			self.assertAlmostEqual(0.3017, placement["y"], delta=0.0002, msg=str(address))
+			self.assertEqual("validated", placement["provenance"]["status"], address)
 
-	def test_every_spatial_placement_is_validated_unique_and_in_range(self) -> None:
+	def test_every_spatial_placement_is_validated_or_observed_unique_and_in_range(self) -> None:
 		seen: set[str] = set()
 		located = 0
 		for device in list(self.definition["inputs"]) + list(self.definition["outputs"]):
 			spatial = device.get("spatial")
 			if spatial is None or spatial["status"] == "not_applicable":
 				continue
-			self.assertEqual("validated", spatial["status"], device["id"])
+			expected = "observed" if device["id"] in OBSERVED_DEVICES else "validated"
+			self.assertEqual(expected, spatial["status"], device["id"])
 			for placement in spatial["placements"]:
 				located += 1
 				self.assertNotIn(placement["id"], seen)
@@ -258,7 +406,7 @@ class GetawayDefinitionTests(unittest.TestCase):
 					self.assertGreaterEqual(placement[axis], 0.0)
 					self.assertLessEqual(placement[axis], 1.0)
 					self.assertLessEqual(len(str(placement[axis]).partition(".")[2]), 6)
-				self.assertEqual("validated", placement["provenance"]["status"])
+				self.assertIn(placement["provenance"]["status"], {"validated", expected})
 		report = load_json(SPATIAL_REPORT_PATH)
 		self.assertEqual(located, report["placement_count"])
 		self.assertEqual("partial", report["status"])
@@ -545,6 +693,18 @@ class GetawayCuratorTests(unittest.TestCase):
 			DEFINITION_PATH.write_bytes(original)
 		curator.check(ROOT)
 
+	def test_curator_check_mode_refuses_a_drifted_knowledge_note(self) -> None:
+		import curate_getaway as curator
+
+		original = KNOWLEDGE_PATH.read_bytes()
+		self.assertEqual(original, curator.KNOWLEDGE_SEED_PATH.read_bytes())
+		try:
+			KNOWLEDGE_PATH.write_bytes(original + b"\n")
+			with self.assertRaisesRegex(RuntimeError, "knowledge note"):
+				curator.check(ROOT)
+		finally:
+			KNOWLEDGE_PATH.write_bytes(original)
+
 	def test_spatial_report_is_regenerated_from_the_definition(self) -> None:
 		import curate_getaway as curator
 
@@ -564,6 +724,40 @@ class GetawayRetainedEvidenceTests(unittest.TestCase):
 		manifest = curator.verify_extraction_manifest(source_root)
 		self.assertEqual(curator.EXTRACTION_FILE_COUNT, len(manifest["files"]))
 
+	def test_domes_ramp_and_stop_light_sit_where_the_retained_table_has_them(self) -> None:
+		import curate_getaway as curator
+
+		source_root = curator.configured_vpx_sources_root(required=True)
+		items = source_root / curator.EXTRACTION_RELATIVE_PATH / "gameitems"
+		table = load_json(items.parent / "gamedata.json")
+		self.assertEqual((0, 0), (table["left"], table["top"]))
+		width, height = table["right"], table["bottom"]
+		placements = {
+			p["id"]: (p["x"], p["y"])
+			for d in curator.build()["inputs"] + curator.build()["outputs"] for p in (d.get("spatial") or {}).get("placements") or []
+		}
+		for placement_id, name in {
+			"device.supercharger-flasher.emitter": "dome118",
+			"device.left-ramp-flasher.emitter.3": "dome121",
+			"device.flipper-flasher.emitter.2": "dome123",
+		}.items():
+			# These meshes hold world coordinates: x = -1000 * mesh x, y = -1000 * mesh z.
+			rows = [line.split() for line in (items / f"Primitive.{name}.obj").read_text(encoding="utf-8").splitlines() if line.startswith("v ")]
+			spans = [sorted((-1000 * min(values), -1000 * max(values))) for values in ([float(row[axis]) for row in rows] for axis in (1, 3))]
+			for span, axis in zip(spans, "xy"):
+				for value, exported in zip(span, curator.WORLD_BOUNDS["objects"][name][axis]):
+					self.assertAlmostEqual(value, exported, delta=0.01, msg=name)
+			centre = [sum(curator.WORLD_BOUNDS["objects"][name][axis]) / 2 for axis in "xy"]
+			self.assertEqual((round(centre[0] / width, 6), round(centre[1] / height, 6)), placements[placement_id], name)
+		points = load_json(items / "Ramp.RampaMovil.json")["Ramp"]["drag_points"]
+		centre = [sum(point[axis] for point in points) / len(points) for axis in "xy"]
+		for placement_id in ("switch.matrix-54.sensor", "device.up-ramp.effect", "device.down-ramp.effect"):
+			self.assertEqual((round(centre[0] / width, 6), round(centre[1] / height, 6)), placements[placement_id], placement_id)
+		for address in (73, 74, 75):
+			lens = load_json(items / f"Primitive.dome{address - 72}.json")["Primitive"]["position"]
+			for value, placed in zip((lens["x"] / width, lens["y"] / height), placements[f"lamp.matrix-{address}.emitter"]):
+				self.assertAlmostEqual(value, placed, delta=0.0002)
+
 	def test_retained_table_and_script_hashes_match_the_definition(self) -> None:
 		import curate_getaway as curator
 
@@ -573,6 +767,75 @@ class GetawayRetainedEvidenceTests(unittest.TestCase):
 		script = source_root / "williams/the-getaway-high-speed-ii-1992/extracted-vpxtool/script.vbs"
 		self.assertEqual(curator.TABLE_SHA256, curator._file_sha256(table))
 		self.assertEqual(curator.SCRIPT_SHA256, curator._file_sha256(script))
+
+	def test_dome_bounds_come_from_the_retained_world_export(self) -> None:
+		import curate_getaway as curator
+
+		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not root:
+			self.skipTest("retained review-artifact root is not configured")
+		export = Path(root) / curator.WORLD_BOUNDS["retained"].split("/", 1)[1]
+		self.assertEqual(curator.WORLD_BOUNDS["export_sha256"], curator._file_sha256(export))
+		vertices: list[tuple[float, float]] = []
+		bounds: dict[str, list[tuple[float, float]]] = {}
+		name = ""
+		with export.open(encoding="utf-8", errors="replace") as stream:
+			for line in stream:
+				if line.startswith("o "):
+					name = line[2:].strip()
+				elif line.startswith("v "):
+					vertices.append(tuple(float(value) for value in line.split()[1:3]))
+				elif line.startswith("f ") and name in curator.WORLD_BOUNDS["objects"]:
+					bounds.setdefault(name, []).extend(vertices[int(item.split("/")[0]) - 1] for item in line.split()[1:])
+		self.assertEqual(set(curator.WORLD_BOUNDS["objects"]), set(bounds))
+		for name, points in bounds.items():
+			for axis, values in zip("xy", zip(*points)):
+				self.assertEqual(curator.WORLD_BOUNDS["objects"][name][axis], [min(values), max(values)], name)
+
+	def test_each_flash_hole_is_a_wide_hole_on_the_retained_scan(self) -> None:
+		import curate_getaway as curator
+
+		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not root or importlib.util.find_spec("PIL") is None:
+			self.skipTest("the retained playfield scan or Pillow is not available")
+		from PIL import Image
+
+		scan = curator.callout_seed()["playfield_scan"]
+		path = Path(root) / scan["image"]["path"]
+		self.assertEqual(scan["image"]["sha256"], curator._file_sha256(path))
+		with Image.open(path) as image:
+			grey = image.convert("L")
+
+		def hole(pixel: list[float]) -> tuple[float, float, int, int] | None:
+			"""Centre, width and height of the dark hole around a pixel, or None when the pixel is not in one."""
+			start = (round(pixel[0]), round(pixel[1]))
+			seen: set[tuple[int, int]] = set()
+			pending = [start]
+			while pending:
+				x, y = pending.pop()
+				if (x, y) in seen or max(abs(x - start[0]), abs(y - start[1])) > 60 or grey.getpixel((x, y)) > 60:
+					continue
+				seen.add((x, y))
+				pending += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+			if not seen:
+				return None
+			xs, ys = zip(*seen)
+			return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, max(xs) - min(xs) + 1, max(ys) - min(ys) + 1
+
+		def is_flash_hole(pixel: list[float]) -> bool:
+			found = hole(pixel)
+			return found is not None and max(abs(found[0] - pixel[0]), abs(found[1] - pixel[1])) <= 1 and (
+				max(abs(size - scan["flash_hole_width"]) for size in found[2:]) <= 4
+			)
+
+		for placement_id, item in scan["flash_holes"].items():
+			self.assertTrue(is_flash_hole(item["pixel"]), placement_id)
+		# The nine placements stand in nine different holes of the scan.
+		self.assertEqual(9, len({hole(item["pixel"]) for item in scan["flash_holes"].values()}))
+		# The G.I. hole and the screw hole beside flasher 19's socket are refused.
+		for pixel in scan["other_holes"].values():
+			self.assertIsNotNone(hole(pixel["pixel"]))
+			self.assertFalse(is_flash_hole(pixel["pixel"]))
 
 	def test_manual_transcription_matches_its_pinned_hash(self) -> None:
 		import curate_getaway as curator

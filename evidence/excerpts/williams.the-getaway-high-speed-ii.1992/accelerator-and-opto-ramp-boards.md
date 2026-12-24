@@ -24,12 +24,15 @@ Connector pin functions transcribed exactly as printed:
 - J7-1: Violet-Green (Power) from Power Driver Board J107-1. J7-3/4: Black (Ground) from Power Driver
   Board J131-1, 4 (both pins).
 - J8-1: Blue-Brown (Enable) from Power Driver Board J122-1. J8-2: Blue-Yellow (Enable) from Power
-  Driver Board J122-4. J8-4: Blue-Red (Enable) from Power Driver Board J112-4.
+  Driver Board J122-4. J8-4: Blue-Red (Enable) from Power Driver Board J112-4 (as printed; the Solenoid
+  Table, printed 3-6, and the circuit page, printed 3-20, give this output 26 as J122-2, driver Q24).
 
 The same physical board carries the switch-row/column return wiring for switches 81-83 (J2) *and* the
 power/drive wiring for solenoids 25/26/28 (J6) *and* the three Enable lines from solenoids 25/26/28
-routed back through Power Driver connectors J122-1/4 and J112-4 (J8) — i.e. this one board is the
-combined opto-sensor-plus-motor-driver electronics for the three motorized accelerator wheels.
+from the Power Driver Board (J8; for the third of them this page prints J112-4 where two other pages
+print J122-2) — i.e. this one board is the
+combined opto-sensor and coil-driver electronics for the three accelerator coils (A-15685, item 3 of
+the A-15300 Accelerator Tray Assembly, printed page 2-24). The Accelerator has no motor.
 
 ## A-13901-1 Opto Ramp Switch Board Assembly (switches 84, 85)
 
@@ -42,7 +45,7 @@ combined opto-sensor-plus-motor-driver electronics for the three motorized accel
   White-Green to Switch #85 Opto Transistor.
 - J4 through J7: Not Used.
 
-This board carries only switches 84 and 85 — no solenoid/motor wiring at all, unlike the Accelerator
+This board carries only switches 84 and 85 — no solenoid wiring at all, unlike the Accelerator
 Board above. Neither this page nor the Accelerator Board page states which physical location (ramp
 entrance versus loop-completion point) corresponds to J2 (switch 84) versus J3 (switch 85). The
 Switch Locations parts list (`switch-locations.md`) and the SWITCH MATRIX page (`switch-matrix.md`)

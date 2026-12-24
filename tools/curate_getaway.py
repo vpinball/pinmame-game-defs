@@ -2,7 +2,8 @@
 
 The builder is side-effect free and deterministic: it embeds every reviewed label, wiring
 detail, and normalized coordinate as a literal, so regeneration reproduces the canonical
-artifact byte-for-byte without reading the external evidence roots. ``--check`` refuses drift,
+artifact byte-for-byte without reading the external evidence roots; readings of the factory
+location drawings and of the bare playfield come from the committed callout seed. ``--check`` refuses drift,
 and ``--regenerate`` is the only path that writes the canonical definition and its pinned seed.
 """
 
@@ -15,6 +16,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+import drawing_callouts
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
 
@@ -23,6 +25,9 @@ PARTIAL_PATH = ROOT / "machines/partial/williams/the-getaway-high-speed-ii-1992.
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/williams/the-getaway-high-speed-ii-1992.json"
 DEFINITION_PATH = PARTIAL_PATH
 SEED_PATH = ROOT / "tools/seeds/williams/the-getaway-high-speed-ii-1992.json"
+KNOWLEDGE_PATH = ROOT / "knowledge/williams/the-getaway-high-speed-ii-1992.md"
+KNOWLEDGE_SEED_PATH = ROOT / "tools/seeds/williams/the-getaway-high-speed-ii-1992-knowledge.md"
+CALLOUT_SEED_PATH = ROOT / "tools/seeds/williams/the-getaway-high-speed-ii-1992-callouts.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/williams/the-getaway-high-speed-ii-1992.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/williams/the-getaway-high-speed-ii-1992.md"
 
@@ -35,6 +40,10 @@ MANUAL_SUPPORT_SOURCE = "manual-support.williams.the-getaway-high-speed-ii.1992"
 VPX_TABLE_SOURCE = "vpx-table.gw-v1.2"
 VPX_SCRIPT_SOURCE = "vpx-script.gw-v1.2"
 VPX_EXTRACTION_SOURCE = "vpx-extraction.gw-v1.2"
+CALLOUT_SOURCE = "drawing-callouts.getaway"
+SCAN_SOURCE = "playfield-scan.getaway"
+UNDERSIDE_SOURCE = "photographs.getaway.underside"
+GALLERY_SOURCE = "photographs.getaway.gallery"
 RUNTIME_PINMAME_REVISION = "8371478a7640f1896dcdf565aed340dc5df989ba"
 SWITCH_EDGES_SOURCES = {
 	"gw_l5": "runtime.getaway.gw-l5.switch-edges",
@@ -46,6 +55,11 @@ TABLE_SHA256 = "22e7257316dcb3c414f62a0543f6a68063e8f50524ad9559f1ff98bd38184efc
 SCRIPT_SHA256 = "4f91dbf71bf134b1113939a517900c27d87fa1a142109e79ad64306a40aeb78e"
 MANUAL_SHA256 = "9d59b0d38fff9cf8b87cbee5defb205700ae42b79f00cdd509a1137a7ce96558"
 MANUAL_TRANSCRIPTION_SHA256 = "a450922126d99280fb9accedbe3c40cf00a70fde102ad541fb322b0521f0743f"
+
+PHOTOGRAPHS_EXCERPT_SHA256 = "192ecdbf42bf7ca2251a46be950df50e61358b6f66b00d1af6a6f189172554bc"
+UNDERSIDE_MANIFEST_SHA256 = "ec0128038559dda82ff1d2c45132999086e3c4002c1ea3bc974e5d04f8c98d61"
+GALLERY_MANIFEST_SHA256 = "46e05f7e485b8b2629ea7bc6d6ccdf039cfd2af416320582767123063716de9b"
+PLAYFIELD_SCAN_SHA256 = "396b003e4a2f43040b5f512e62af3803a9f518ef390283761f85c5397654af9c"
 
 EXTRACTION_RELATIVE_PATH = Path("williams/the-getaway-high-speed-ii-1992/extracted-vpxtool")
 EXTRACTION_MANIFEST_RELATIVE_PATH = Path("williams/the-getaway-high-speed-ii-1992/extracted-vpxtool.manifest.json")
@@ -208,7 +222,7 @@ SOLENOID_KIND = {
 	9: "coil", 10: "coil", 11: "coil", 12: "coil", 13: "coil", 14: "coil", 15: "coil", 16: "coil",
 	17: "flasher", 18: "flasher", 19: "flasher", 20: "flasher", 21: "flasher", 22: "flasher",
 	23: "flasher", 24: "flasher",
-	25: "motor", 26: "motor", 27: "motor", 28: "motor",
+	25: "coil", 26: "coil", 27: "motor", 28: "coil",
 }
 # address -> {control_connection, driver_transistor, power_connection, part_number, printed_type}
 SOLENOID_WIRING = {
@@ -291,7 +305,7 @@ FLIPPER_SOLENOID_WIRING = {
 # (bulb description, total quantity per manual, playfield-count) transcribed from the Solenoid
 # Table's Flashlamp Type column (PL=playfield, BB=back-box).
 FLASHER_BULBS = {
-	17: ("#89 (1) on the playfield", 1, 1),
+	17: ("#89 on the playfield, one in the Solenoid Table and two on the location drawing", 2, 2),
 	18: ("#906 (1) on the playfield and #906 (1) on the insert panel", 2, 1),
 	19: ("#89 (1) on the playfield and #906 (1) on the insert panel", 2, 1),
 	20: ("#906 (1) on the playfield", 1, 1),
@@ -355,10 +369,19 @@ LAMP_ROW_WIRING = {
 }
 # Addresses whose retained VPX extraction carries only one of the two script-referenced Light
 # objects in-bounds (the second is a co-located brightness/render double or simply absent); see
-# knowledge doc. 66/67 keep only their "a"-suffixed object (l66a/l67a); 73/74/75 have no VPX Light
-# object at all (Stop Light Assembly appears to be implemented as a non-Light primitive not
-# resolved by this pass).
-LAMPS_WITHOUT_SPATIAL = {73, 74, 75}
+# knowledge doc. 66/67 keep only their "a"-suffixed object (l66a/l67a). 73/74/75 drive the
+# traffic-light lens Primitives dome1/dome2/dome3, one above the other.
+STOP_LIGHT_LAMPS = {73, 74, 75}
+# The three bulbs stand on one board in one raised housing, so they share one projected position: the pivot of the
+# upper two lenses (the third lies 0.0001 beside it).
+STOP_LIGHT_POSITION = (0.797884, 0.301751)
+STOP_LIGHT_PROJECTION = (
+	"One of three bulbs on one board in the raised traffic light, one above the other; all three are projected onto the "
+	"pivot of the table's lenses, about an inch in front of the board."
+)
+# The drawing prints 66 and 67 between the two ramp lamp boards without a leader, so nothing outside the
+# table says which board is which.
+OBSERVED_LAMPS = {66, 67}
 
 GI_STRINGS = {
 	0: ("Illumination String 1", "J120-1", "Q18", "J120-7", "#44", "playfield"),
@@ -378,31 +401,36 @@ SWITCH_POSITIONS = {
 	41: [(0.690698, 0.181362)], 42: [(0.465298, 0.31941)], 43: [(0.359699, 0.408544)],
 	44: [(0.819014, 0.61169)], 45: [(0.799966, 0.587513)], 46: [(0.780022, 0.562427)],
 	51: [(0.69797, 0.205045)], 52: [(0.518007, 0.327602)], 53: [(0.377434, 0.431496)],
-	54: [(0.784924, 0.050262)], 55: [(0.440943, 0.958516)],
+	54: [(0.668544, 0.0646)], 55: [(0.440943, 0.958516)],
 	61: [(0.523803, 0.182334)], 62: [(0.339658, 0.225013)], 63: [(0.513489, 0.273686)],
 	65: [(0.912589, 0.1893)], 67: [(0.045124, 0.308858)],
 	71: [(0.238926, 0.126799)], 72: [(0.148409, 0.177198)], 73: [(0.158552, 0.234861)],
 	74: [(0.909664, 0.473449)], 75: [(0.909664, 0.499351)], 76: [(0.909664, 0.524906)],
 	77: [(0.789379, 0.162012)], 78: [(0.93664, 0.897516)],
-	81: [(0.223615, 0.108331)], 82: [(0.419006, 0.078937)], 83: [(0.615362, 0.054731)],
-	84: [(0.275242, 0.418388)], 85: [(0.819328, 0.164328)],
+	85: [(0.819328, 0.164328)],
 	86: [(0.110346, 0.594496)], 87: [(0.128896, 0.571803)], 88: [(0.147195, 0.548912)],
 }
 SWITCH_PROJECTIONS = {
 	31: "Projected onto the Wall.LeftSlingshot collision wall's centroid: the retained script's LeftSlingShot_Slingshot handler pulses switch 31 on collision with this wall (vpmTimer.pulseSw 31), and no separate switch-31 trigger object exists.",
 	32: "Projected onto the Wall.RightSlingshot collision wall's centroid; see switch 31.",
-	54: "Projected onto the div_ramp Primitive (the ramp-lift flap object the retained script rotates in the same handler): SolRampUp/SolRampDown set Controller.Switch(54) directly in code (RampaMovil.Collidable / div_ramp.ObjRotY are toggled together in the same Sub), matching the manual's own finding that the physical sensor is the B-12576 Ramp Lifting Mechanism's own microswitch (part 5647-12001-00, identical to the part this manual prints for switch 54) rather than a separate playfield object.",
+	54: "Projected onto the RampaMovil moving-ramp object, like solenoids 2 and 3; the factory drawing prints 54 at the same ramp lift, within 0.03. SolRampUp/SolRampDown set Controller.Switch(54) directly in code (RampaMovil.Collidable is toggled in the same Sub), matching the manual's own finding that the physical sensor is the B-12576 Ramp Lifting Mechanism's own microswitch (part 5647-12001-00, identical to the part this manual prints for switch 54) rather than a separate playfield object.",
 	55: "Projected onto the Kicker.Drain object (the retained table's drain/outhole entry kicker): the cvpmBallStack class (bsTrough.InitSw 55,58,57,56) manages switches 55-58 internally with no individually named trigger object per address; Kicker.Drain is the one physically-modeled object at the outhole/drain position.",
 }
-# Switches with no VPX geometry at all in this thin retained table (keyboard-virtual, hardcoded,
-# or abstracted inside a ball-stack helper class with no per-address object). No spatial key is
-# recorded for these addresses; see coverage.missing and the spatial report's blockers.
-SWITCHES_WITHOUT_SPATIAL = {33, 34, 56, 57, 58}
+# The gear shifter hangs on the cabinet front.
+CABINET_SWITCHES = {33, 34}
+# Read from the factory drawing through the callout seed: the trough positions, which the table keeps
+# inside a ball-stack class, and the ramp and Supercharger optos, which it places 0.05-0.15 from the
+# drawn opto brackets.
+SWITCHES_ON_DRAWING = {56, 57, 58, 81, 82, 83, 84}
+# The trough labels are printed on the trough slot without a leader, so they fix the order and the
+# rough position only.
+OBSERVED_ON_DRAWING = {56, 57, 58}
 
 SOLENOID_POSITIONS = {
 	2: [(0.668544, 0.0646)], 3: [(0.668544, 0.0646)],
 	4: [(0.910327, 0.541782)],
 	5: [(0.207383, 0.732069)], 6: [(0.697878, 0.726677)],
+	1: [(0.164951, 0.098571)],
 	8: [(0.055546, 0.881569)], 9: [(0.789379, 0.162012)], 10: [(0.164951, 0.098571)],
 	11: [(0.858425, 0.872563)], 12: [(0.93664, 0.897516)],
 	13: [(0.523803, 0.182334)], 14: [(0.339658, 0.225013)], 15: [(0.513489, 0.273686)],
@@ -413,6 +441,43 @@ SOLENOID_POSITIONS = {
 	23: [(0.961835, 0.199201), (0.623098, 0.190513)],
 	24: [(0.757835, 0.801419)],
 }
+COILS_ON_DRAWING = {25, 26, 28}
+# Placements of the table's own part whose number neither reading of the location drawings holds.
+UNLABELLED_PLACEMENTS = {
+	"switch.matrix-37.sensor", "switch.matrix-42.sensor", "switch.matrix-52.sensor", "switch.matrix-71.sensor",
+	"switch.matrix-77.sensor", "switch.matrix-85.sensor",
+	"lamp.matrix-46.emitter", "lamp.matrix-47.emitter", "lamp.matrix-48.emitter",
+}
+# The three dome lenses are baked meshes, so their positions come from the world-space export.
+WORLD_BOUNDS = {
+	"export": "vpxtool git:v0.33.3 export obj --units vpu of the retained table; world x and y are table x and y, z is minus height",
+	"export_sha256": "8f460807b45d047cb3bdd106dca71da290e71662e88696178bac7ae93fd922ee",
+	"retained": "external:pinmame-review-artifacts/getaway/vpx-world-obj/gw.obj",
+	"objects": {
+		"dome118": {"x": [413.43198, 495.16995], "y": [283.53903, 354.51602], "use": "middle dome, flasher 18"},
+		"dome121": {"x": [290.25198, 371.98898], "y": [317.28806, 388.26505], "use": "left dome, flasher 21"},
+		"dome123": {"x": [536.83, 618.568], "y": [249.67804, 320.65604], "use": "right dome, flasher 23"},
+	},
+}
+
+
+def dome_centre(name: str) -> tuple[float, float]:
+	bounds = WORLD_BOUNDS["objects"][name]
+	return round(sum(bounds["x"]) / 2 / 964, 6), round(sum(bounds["y"]) / 2 / 2162, 6)
+
+
+# Socket by socket. "hole" is one of the nine 78-pixel holes of the bare production playfield; the
+# smaller 49-pixel holes take the #44 G.I. sockets. "dome" is a red lens on the Supercharger cover,
+# whose baked mesh centre the retained script lights with that flasher.
+FLASHER_SOCKETS: dict[int, list[tuple[str, str, tuple[float, float] | None]]] = {
+	17: [("", "hole", None), (".2", "hole", None)],
+	18: [("", "dome", dome_centre("dome118"))],
+	19: [("", "hole", None)],
+	21: [(".1", "hole", None), (".2", "hole", None), (".3", "dome", dome_centre("dome121"))],
+	22: [(".1", "hole", None), (".2", "hole", None)],
+	23: [(".1", "hole", None), (".2", "dome", dome_centre("dome123"))],
+	24: [("", "hole", None)],
+}
 SOLENOID_PROJECTIONS = {
 	2: "Projected onto the RampaMovil moving-ramp object's centroid: SolRampUp/SolRampDown directly toggle RampaMovil.Collidable and rotate the div_ramp flap in the same handler; there is no separate coil-plunger object modeled.",
 	3: "Projected onto the RampaMovil moving-ramp object's centroid; see solenoid 2.",
@@ -421,6 +486,7 @@ SOLENOID_PROJECTIONS = {
 	6: "Projected onto the Wall.RightSlingshot collision wall's centroid; see solenoid 5.",
 	8: "Projected onto the retained table's literal Plunger1 object (near the left outlane, raw x=53.5 next to switch 25's raw x=53.3): the retained script's SolKickback handler calls Plunger1.Fire/Plunger1.PullBack directly, confirming this VPX Plunger-type object -- not the shooter-lane plunger -- is the kickback mechanism.",
 	9: "Projected onto the Kicker.sw77 object, the same physical captive-ball saucer switch 77 senses.",
+	1: "Projected onto the sc_div Primitive, like solenoid 10: the assembly has one coil, whose power winding this is. The factory drawing points callout 1 at the diverter's pivot post.",
 	10: "Projected onto the sc_div Primitive (the visible Supercharger loop diverter flap the retained script's SuperchargerDiverter handler rotates); the companion Wall29 collision wall shares the same mechanism.",
 	12: "Projected onto the Trigger.ShooterLane position: the retained script's cvpmImpulseP plunger instance (plungerIM) is initialized against the ShooterLane object at the same physical shooter-lane location as switch 78.",
 }
@@ -449,6 +515,7 @@ LAMP_POSITIONS = {
 	65: [(0.728575, 0.59986), (0.197696, 0.583832)],
 	66: [(0.251575, 0.438209)], 67: [(0.312586, 0.43396)],
 	71: [(0.547348, 0.510309)], 72: [(0.636629, 0.529938)],
+	73: [STOP_LIGHT_POSITION], 74: [STOP_LIGHT_POSITION], 75: [STOP_LIGHT_POSITION],
 	76: [(0.263626, 0.531178)], 77: [(0.35043, 0.511399)], 78: [(0.450394, 0.504948)],
 	81: [(0.529939, 0.538977)], 82: [(0.598618, 0.554764)],
 	83: [(0.391876, 0.338578)], 84: [(0.444265, 0.345794)], 85: [(0.496127, 0.355325)],
@@ -519,11 +586,11 @@ def slug(value: str) -> str:
 	return re.sub(r"[^a-z0-9]+", "-", value.casefold()).strip("-") or "unnamed"
 
 
-def provenance(*source_refs: str) -> dict[str, Any]:
-	return {"status": "validated", "source_refs": list(source_refs)}
+def provenance(*source_refs: str, status: str = "validated") -> dict[str, Any]:
+	return {"status": status, "source_refs": list(source_refs)}
 
 
-def located(identifier: str, role: str, positions: list[tuple[float, float]], *source_refs: str) -> dict[str, Any]:
+def located(identifier: str, role: str, positions: list[tuple[float, float]], *source_refs: str, status: str = "validated") -> dict[str, Any]:
 	placements = []
 	for index, (x, y) in enumerate(positions, start=1):
 		suffix = f".{index}" if len(positions) > 1 else ""
@@ -534,14 +601,101 @@ def located(identifier: str, role: str, positions: list[tuple[float, float]], *s
 				"space": "playfield",
 				"x": x,
 				"y": y,
-				"provenance": provenance(*source_refs),
+				"provenance": provenance(*source_refs, status=status),
 			}
 		)
-	return {"status": "validated", "placements": placements}
+	return {"status": status, "placements": placements}
+
+
+def callout_seed() -> dict[str, Any]:
+	return load_json(CALLOUT_SEED_PATH)
+
+
+def _cross(o: tuple[float, float], a: tuple[float, float], b: tuple[float, float]) -> float:
+	return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+
+def within_controls(seed: dict[str, Any], placement_id: str, point: tuple[float, float]) -> bool:
+	"""Whether a drawing measurement lies strictly inside the convex hull of its page's controls."""
+	points = sorted({tuple(control["xy"]) for control in seed["pages"][seed["measurements"][placement_id]["page"]]["controls"]})
+	hull: list[tuple[float, float]] = []
+	for ordered in (points, points[::-1]):
+		chain: list[tuple[float, float]] = []
+		for candidate in ordered:
+			while len(chain) >= 2 and _cross(chain[-2], chain[-1], candidate) <= 0:
+				chain.pop()
+			chain.append(candidate)
+		hull += chain[:-1]
+	return all(_cross(a, b, point) > 0 for a, b in zip(hull, hull[1:] + hull[:1]))
+
+
+def measured_on_drawing(identifier: str, role: str, status: str = "validated") -> dict[str, Any]:
+	"""One placement read from a factory location drawing through that page's control fit."""
+	seed = callout_seed()
+	position = drawing_callouts.measured(seed, f"{identifier}.{role}")
+	if not within_controls(seed, f"{identifier}.{role}", position):
+		raise RuntimeError(f"The Getaway drawing measurement {identifier}.{role} lies outside its page's controls")
+	return located(identifier, role, [position], MANUAL_SOURCE, CALLOUT_SOURCE, status=status)
+
+
+def stop_light_offset(seed: dict[str, Any]) -> float:
+	"""How far the stop light's shared position lies from the middle of its housing on the location drawing."""
+	item = seed["fixtures"]["stop-light"]
+	controls = [(tuple(control["pixel"]), tuple(control["xy"])) for control in seed["pages"][item["page"]]["controls"]]
+	return drawing_callouts.distance(drawing_callouts.apply(drawing_callouts.fit(controls), item["pixel"]), STOP_LIGHT_POSITION)
+
+
+def shared_flash_holes(scan: dict[str, Any]) -> list[tuple[str, str]]:
+	"""The pairs of flash placements whose holes overlap: every bulb needs a socket hole of its own."""
+	holes = sorted((placement_id, item["pixel"]) for placement_id, item in scan["flash_holes"].items())
+	return [
+		(first, second)
+		for index, (first, a) in enumerate(holes) for second, b in holes[index + 1:]
+		if ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5 < scan["flash_hole_width"]
+	]
+
+
+def flash_hole(placement_id: str) -> tuple[float, float]:
+	"""The centre of a #89 socket hole on the scan of the bare playfield, which spans the whole board."""
+	scan = callout_seed()["playfield_scan"]
+	shared = shared_flash_holes(scan)
+	if shared:
+		raise RuntimeError(f"The Getaway flash placements share a socket hole: {shared}")
+	x, y = scan["flash_holes"][placement_id]["pixel"]
+	return round(x / scan["image"]["width"], 6), round(y / scan["image"]["height"], 6)
+
+
+def flasher_spatial(address: int, identifier: str) -> dict[str, Any]:
+	placements = []
+	for suffix, kind, dome in FLASHER_SOCKETS[address]:
+		placement_id = f"{identifier}.emitter{suffix}"
+		if kind == "hole":
+			position, status = flash_hole(placement_id), "validated"
+			refs = (SCAN_SOURCE, MANUAL_SOURCE) + ((UNDERSIDE_SOURCE,) if address in {19, 24} else ())
+		else:
+			position, status = dome, "observed"
+			refs = (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
+		placements.append({
+			"id": placement_id, "role": "emitter", "space": "playfield", "x": position[0], "y": position[1],
+			"provenance": provenance(*refs, status=status),
+		})
+	statuses = {placement["provenance"]["status"] for placement in placements}
+	return {"status": "observed" if "observed" in statuses else "validated", "placements": placements}
 
 
 def not_applicable(reason: str, *source_refs: str) -> dict[str, Any]:
 	return {"status": "not_applicable", "reason": reason, "provenance": provenance(*source_refs)}
+
+
+PHOTOGRAPHS_EXCERPT = {
+	"id": "excerpt.getaway.photographs",
+	"locator": "The photographs named in the text",
+	"path": "evidence/excerpts/williams.the-getaway-high-speed-ii.1992/photographs.md",
+	"sha256": PHOTOGRAPHS_EXCERPT_SHA256,
+	"method": "manual",
+	"transcribed_by": "curator; photographs read visually",
+	"reviewed": True,
+}
 
 
 def source_records() -> list[dict[str, Any]]:
@@ -680,17 +834,34 @@ def source_records() -> list[dict[str, Any]]:
 					"id": "excerpt.getaway.accelerator-and-opto-ramp-boards",
 					"locator": "PDF pages 117 and 119, printed 3-12 and 3-14, opto driver board assembly pages",
 					"path": "evidence/excerpts/williams.the-getaway-high-speed-ii.1992/accelerator-and-opto-ramp-boards.md",
-					"sha256": "1afa3d0d6716bba84ee42922a7ce9755dc8e333d3603112e66d762cd975780cb",
+					"sha256": "ef432cd517d81dcc20484d66a7a3fe44bcfd0488d1b495f5aea3ef68bcc1a930",
 					"image": "evidence/excerpts/williams.the-getaway-high-speed-ii.1992/accelerator-and-opto-ramp-boards.webp",
 					"image_sha256": "3728bfdc2b5be03052aa20f81a0cac7f4b94d4a21196d583bcb2a3980a3841ab",
 					"image_derivation": "Getaway_HSII_OPS.pdf page 117, crop box 0.04,0.04,0.96,0.92, scanned page rendered at its native resolution (embedded image xref 498, 4784px across 7.97in), rendered at 95 dpi, capped to 700px wide, 1001x881 WebP quality 70",
 					"method": "manual", "transcribed_by": "curator, read from the rendered page", "reviewed": True,
 				},
 				{
+					"id": "excerpt.getaway.accelerator-board-schematic",
+					"locator": "PDF page 118, printed 3-13, A-15189 Accelerator Board Schematic",
+					"path": "evidence/excerpts/williams.the-getaway-high-speed-ii.1992/accelerator-board-schematic.md",
+					"sha256": "92596c1b9b0f918f99a29390bb0e36f85605a5e7379f5cc1469f52b59a23b539",
+					"image": "evidence/excerpts/williams.the-getaway-high-speed-ii.1992/accelerator-board-schematic.webp",
+					"image_sha256": "941a730ab7cefb1f59f775c1f1fdfeb411ebf415eb2d2ff01f81001ee0851f87",
+					"image_derivation": "Getaway_HSII_OPS.pdf page 118, crop box 0.12,0.12,0.97,0.93, scanned page rendered at its native resolution (embedded image xref 502, 4857px across 8.10in), rendered at 199 dpi, capped to 1350px wide, grayscale, 1351x1691 WebP quality 40",
+					"method": "manual", "transcribed_by": "curator, read from the rendered page", "reviewed": True,
+				},
+				{
+					"id": "excerpt.getaway.supercharger-service",
+					"locator": "PDF pages 35, 36, 49, 56 and 57, printed 1-16, 1-17, 1-30, 1-37 and 1-38, service tests, adjustments and error messages",
+					"path": "evidence/excerpts/williams.the-getaway-high-speed-ii.1992/supercharger-service.md",
+					"sha256": "0009a5743117acc701540d076144f0312fa9fe3bf3579b02b719178533911fa1",
+					"method": "manual", "transcribed_by": "curator, copied from the text layer and checked against the rendered pages", "reviewed": True,
+				},
+				{
 					"id": "excerpt.getaway.ramp-locations",
 					"locator": "PDF page 105, printed 2-44, Ramp Locations parts list",
 					"path": "evidence/excerpts/williams.the-getaway-high-speed-ii.1992/ramp-locations.md",
-					"sha256": "50773a9279819bec845a5b1eafb1cc1f3756d1df3d4447b59148e5fb357df1a3",
+					"sha256": "66fac4a1557a094d693fff14989f411f336e45f85174eba82c1551e08b0da498",
 					"image": "evidence/excerpts/williams.the-getaway-high-speed-ii.1992/ramp-locations.webp",
 					"image_sha256": "084d5f83d22f0b39587f9456d3a9598f54ab2e16daeec6c3bc9196e6846e6de9",
 					"image_derivation": "Getaway_HSII_OPS.pdf page 105, crop box 0.05,0.05,0.95,0.9, scanned page rendered at its native resolution (embedded image xref 443, 4845px across 8.07in), rendered at 98 dpi, capped to 700px wide, 1001x869 WebP quality 70",
@@ -727,8 +898,7 @@ def source_records() -> list[dict[str, Any]]:
 				f"Retained known-working recreation, VPX version 10.4, credited flupper1/32assassin/ganjafarmer/"
 				f"nFozzy/bassgeige. Exact playfield bounds are {TABLE_BOUNDS}; normalized coordinates are x/964 and "
 				"y/2162. This is a comparatively thin table (875 extracted files, 39,497-byte script) and does not "
-				"model every physical device with a distinct table object; several addresses have no VPX geometry at "
-				"all (see coverage.missing and the spatial report)."
+				"model every physical device with a distinct table object."
 			),
 			"license": "NOASSERTION",
 			"attribution": "flupper1, 32assassin, ganjafarmer, nFozzy, bassgeige",
@@ -766,6 +936,68 @@ def source_records() -> list[dict[str, Any]]:
 			),
 			"license": "NOASSERTION",
 			"attribution": "vpxtool extraction",
+		},
+		{
+			"id": CALLOUT_SOURCE,
+			"kind": "human_review",
+			"uri": "internal:tools/seeds/williams/the-getaway-high-speed-ii-1992-callouts.json",
+			"sha256": _file_sha256(CALLOUT_SEED_PATH),
+			"locator": (
+				"2026-12-24 reading of the manual's switch, lamp and solenoid/flasher location drawings (printed "
+				"2-40 to 2-42). Each page is fitted to the jet bumpers, the board's corners and large holes of the "
+				"bare playfield, which enclose the whole drawing. The seed holds every callout, the placements it "
+				"checks (tools/drawing_callouts.py) and the positions measured on the drawing. Renders and readings "
+				"are retained at external:pinmame-review-artifacts/getaway/callout-check with a pinned manifest."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Williams Electronics Games, Inc. drawings; pinmame-game-defs curation",
+		},
+		{
+			"id": SCAN_SOURCE,
+			"kind": "human_review",
+			"uri": "external:pinmame-review-artifacts/getaway/callout-check/playfield-scan-1940x4400.jpg",
+			"original_filename": "The Getaway Playfield Scan.tif",
+			"sha256": callout_seed()["playfield_scan"]["image"]["sha256"],
+			"locator": (
+				"Flatbed scan of a bare production playfield (printed 36-50004 SP), reduced to 1940x4400 from the "
+				f"6099x13836 original with SHA-256 {PLAYFIELD_SCAN_SHA256}. It shows the board edge to edge. Seven "
+				"routed switch slots and holes lie within 0.003 of the table's own switches. The board has exactly "
+				"nine 78-pixel lamp holes, one for each #89 flasher socket the location drawing points at."
+			),
+			"license": "NOASSERTION",
+			"rights": "NOASSERTION; retained locally for curation and not redistributed",
+			"attribution": "Unknown scanner; local resource library",
+		},
+		{
+			"id": UNDERSIDE_SOURCE,
+			"kind": "human_review",
+			"uri": "https://pinside.com/pinball/forum/topic/playfield-undersides-pics-pics-pics",
+			"sha256": UNDERSIDE_MANIFEST_SHA256,
+			"acquired_at": "2026-12-24T11:48:00Z",
+			"locator": (
+				"Eight photographs of one raised playfield from post 8353865, retained at "
+				"external:pinmame-review-artifacts/getaway/pinside-underside-8353865; this record's digest is that "
+				"folder's manifest."
+			),
+			"license": "NOASSERTION",
+			"rights": "NOASSERTION; retained locally for curation and not redistributed",
+			"attribution": "Pinside forum contributor",
+			"excerpts": [PHOTOGRAPHS_EXCERPT],
+		},
+		{
+			"id": GALLERY_SOURCE,
+			"kind": "human_review",
+			"uri": "https://pinside.com/pinball/machine/getaway-high-speed-ii/gallery",
+			"sha256": GALLERY_MANIFEST_SHA256,
+			"acquired_at": "2026-12-24T12:07:33Z",
+			"locator": (
+				"Two owner photographs retained at external:pinmame-review-artifacts/getaway/pinside-gallery, one of "
+				"the opened Supercharger; this record's digest is that folder's manifest."
+			),
+			"license": "NOASSERTION",
+			"rights": "NOASSERTION; retained locally for curation and not redistributed",
+			"attribution": "Pinside gallery contributors",
+			"excerpts": [{**PHOTOGRAPHS_EXCERPT, "id": "excerpt.getaway.gallery-photographs"}],
 		},
 	] + [
 		{
@@ -950,19 +1182,24 @@ def input_devices() -> list[dict[str, Any]]:
 					extra["roles"] = ["cabinet.coin-door"]
 					extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 					physical["location"] = "coin door area (optional ticket dispenser)"
-				elif address in SWITCHES_WITHOUT_SPATIAL:
-					if address in {33, 34}:
-						physical["notes"] += (
-							" No VPX object models the physical Up-Down Shifter mechanism (20-9710) in this "
-							"recreation; the retained script drives this address purely from an unrelated keyboard "
-							"key (LeftMagnaSave for 33, PlungerKey for 34)."
-						)
-					else:
-						physical["notes"] += (
-							" The retained script's cvpmBallStack class manages this trough position internally "
-							"with no individually named table object for this specific address."
-						)
-					# No spatial key: no VPX geometry exists for this address in the retained thin table.
+				elif address in CABINET_SWITCHES:
+					extra["roles"] = ["cabinet.interior"]
+					extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
+					physical["location"] = "cabinet front, gear shift lever"
+					physical["notes"] += (
+						" The 20-9710 Up-Down Shifter stands on the cabinet front, as the shot map (printed V) shows. The retained script "
+						f"drives this address from a key ({'LeftMagnaSave' if address == 33 else 'PlungerKey'})."
+					)
+				elif address in SWITCHES_ON_DRAWING:
+					observed = address in OBSERVED_ON_DRAWING
+					extra["spatial"] = measured_on_drawing(identifier, "sensor", "observed" if observed else "validated")
+					physical["notes"] += (
+						" The position is read from the Switch Locations drawing, which prints this number on the "
+						"trough slot without a leader; the retained script keeps the trough inside a ball-stack class."
+						if observed else
+						" The position is read from the Switch Locations drawing, at the middle of the opto brackets "
+						"across the ball path. The retained table's trigger sits elsewhere along the same path."
+					)
 				else:
 					coordinate_refs = (VPX_TABLE_SOURCE, MANUAL_SOURCE) if address in SWITCH_PROJECTIONS else (VPX_TABLE_SOURCE,)
 					extra["spatial"] = located(identifier, "sensor", SWITCH_POSITIONS[address], *coordinate_refs)
@@ -1045,6 +1282,29 @@ def output_id(label: str) -> str:
 	return f"device.{slug(label)}"
 
 
+HOLE_NOTE = " The #89 socket{s} sit{v} at {w} of the nine flash-lamp holes of the bare playfield that the location drawing points at."
+DOME_NOTE = (
+	" The #906 bulb stands under the {which} of three red domes on the Supercharger cover, placed at the table's dome "
+	"that the retained script lights with this flasher; the order of the three domes rests on that script alone."
+)
+GUIDE_NOTE = (
+	" The #89 socket sits in the upper hole of the {side} guide plate: an underside photograph shows the large bayonet "
+	"socket there and a small G.I. socket in the lower hole, which is the narrower one on the bare playfield. The "
+	"location drawing's leader ends on the lower hole."
+)
+FLASHER_NOTES = {
+	17: HOLE_NOTE.format(s="s", v="", w="two") + (
+		" The Solenoid Table counts one bulb, but the drawing points two callouts at two flash-lamp holes, so two are recorded."
+	),
+	18: DOME_NOTE.format(which="middle"),
+	19: GUIDE_NOTE.format(side="left"),
+	21: HOLE_NOTE.format(s="s", v="", w="two") + DOME_NOTE.format(which="left"),
+	22: HOLE_NOTE.format(s="s", v="", w="two"),
+	23: HOLE_NOTE.format(s="", v="s", w="one") + DOME_NOTE.format(which="right"),
+	24: GUIDE_NOTE.format(side="right"),
+}
+
+
 def solenoid_outputs() -> list[dict[str, Any]]:
 	items: list[dict[str, Any]] = []
 	for address in range(1, 29):
@@ -1070,7 +1330,9 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			bulbs, quantity, playfield_emitters = FLASHER_BULBS[address]
 			physical["quantity"] = quantity
 			notes += f" Printed flashlamp complement: {bulbs}."
-			if address not in SOLENOID_POSITIONS or len(SOLENOID_POSITIONS.get(address, [])) < playfield_emitters:
+			if address in FLASHER_SOCKETS:
+				notes += FLASHER_NOTES[address]
+			elif address not in SOLENOID_POSITIONS or len(SOLENOID_POSITIONS.get(address, [])) < playfield_emitters:
 				placed = len(SOLENOID_POSITIONS.get(address, []))
 				notes += (
 					f" The retained table's script (SetLamp {100 + address}, dispatched from UpdateLamps) drives "
@@ -1096,17 +1358,22 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			notes += f" Retained script callback: {SOLENOID_CALLBACKS[address]}."
 		if address == 1:
 			notes += (
-				" The retained script's SolCallback table has no entry for solenoid 1 at all -- this recreation does "
-				"not visually implement the Diverter High coil, unlike Diverter Low (solenoid 10), which the script "
-				"drives via the SuperchargerDiverter sub."
+				" The A-15297 parts list has one coil, A-14701, for both Diverter High and Diverter Low (solenoid 10): "
+				"this is its high-power winding, and 10 the low-power one. The retained script has no entry for "
+				"solenoid 1 and moves the diverter from solenoid 10 alone."
 			)
 		if address in {25, 26, 28}:
 			notes += (
 				" Wired to the A-15189 Accelerator Board Assembly (same board carrying the switch 81-83 opto "
 				"circuits) and routed \"To Playfield\" on the Solenoid Circuits interboard wiring page (printed "
-				"3-20), engaging the motorized accelerator wheels; the retained script has no SolCallback entry for "
-				"this address and models the Supercharger loop's ball acceleration purely through the SW81/82/83 "
-				"Hit handlers instead, so no VPX object could be confirmed as this relay's own position."
+				"3-20), enabling one of the three accelerator coils around the ball path. The position is the centre of "
+				"that coil's outline on the Solenoid/Flasher Locations drawing. The retained script has no entry for "
+				"this address and speeds the ball up in its SW81/82/83 Hit handlers instead."
+			)
+		if address == 26:
+			notes += (
+				" The connection J122-2 and driver Q24 are the Solenoid Table's (printed 3-6) and the circuit page's "
+				"(printed 3-20); the Accelerator Board assembly page (printed 3-12) prints J112-4 for this Enable line."
 			)
 		if address == 27:
 			notes += (
@@ -1135,8 +1402,10 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		elif address == 7:
 			extra["roles"] = ["cabinet.interior"]
 			extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
-		elif address in {1, 25, 26, 28}:
-			pass  # No spatial key: no VPX geometry could be confirmed for this address.
+		elif address in COILS_ON_DRAWING:
+			extra["spatial"] = measured_on_drawing(identifier, "effect")
+		elif address in FLASHER_SOCKETS:
+			extra["spatial"] = flasher_spatial(address, identifier)
 		else:
 			role = "emitter" if kind == "flasher" else "effect"
 			positions = SOLENOID_POSITIONS[address]
@@ -1267,12 +1536,18 @@ def lamp_outputs() -> list[dict[str, Any]]:
 					" The retained table's UpdateLamps sub only references the \"a\"-suffixed Light object for this "
 					"address (l66a / l67a); no non-suffixed object exists for it in this recreation."
 				)
-			if address in LAMPS_WITHOUT_SPATIAL:
+			if address in OBSERVED_LAMPS:
+				notes += (
+					" The drawing prints 66 and 67 between the two lamp boards at the sides of the left ramp without "
+					"leaders, so which board is which rests on the table."
+				)
+			if address in STOP_LIGHT_LAMPS:
 				notes += (
 					" This address is part of the A-15283 Stop Light Assembly (a 3-lamp PC board behind red/orange/"
-					"green starburst inserts). No Light object named for this address exists in the retained "
-					"extraction; the mechanism appears to be implemented, if at all, through an object this pass "
-					"could not confidently attribute to a specific address, so no coordinate is recorded."
+					"green starburst inserts). The three lamps stand one above the other in the raised traffic light, so "
+					"they share one playfield position, projected onto the pivot of the table's lenses. The bulb board "
+					"sits about an inch behind the lenses. The location drawing has one leader for the three numbers, to the "
+					"housing, so it confirms where the fixture stands and not a single bulb."
 				)
 			physical["notes"] = notes
 
@@ -1296,10 +1571,10 @@ def lamp_outputs() -> list[dict[str, Any]]:
 			if address == 68:
 				extra["roles"] = ["cabinet.start"]
 				extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
-			elif address in LAMPS_WITHOUT_SPATIAL:
-				pass  # No spatial key: no VPX object could be confirmed for this address.
 			else:
-				extra["spatial"] = located(identifier, "emitter", LAMP_POSITIONS[address], VPX_TABLE_SOURCE)
+				refs = (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE, MANUAL_SOURCE, CALLOUT_SOURCE) if address in STOP_LIGHT_LAMPS else (VPX_TABLE_SOURCE,)
+				status = "observed" if address in OBSERVED_LAMPS else "validated"
+				extra["spatial"] = located(identifier, "emitter", LAMP_POSITIONS[address], *refs, status=status)
 			items.append(
 				_device(identifier, label, "lamp", "pinmame.output.lamp", address, "used", (MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE), **extra)
 			)
@@ -1330,7 +1605,10 @@ def gi_outputs() -> list[dict[str, Any]]:
 				"retained script's UpdateGI sub ignores its own GI-address parameter and drives one shared 25-member "
 				"\"GI\" object collection for every GI address uniformly, so this recreation cannot distinguish "
 				"which specific playfield bulb(s) belong to this string versus the other playfield string (GI "
-				"address 0 or 1); no per-address coordinate is recorded for either."
+				"address 0 or 1); no per-address coordinate is recorded for either. Underside photographs show the "
+				"string's own wires at a few sockets only: the lower hole of the right guide plate has string 2's orange "
+				"and white-orange, and one socket beside the lower lamp board string 1's brown and white-brown. The other "
+				"sockets are chained with plain yellow wire."
 			)
 			extra["roles"] = ["playfield.gi"]
 		else:
@@ -1380,36 +1658,40 @@ def mechanisms() -> list[dict[str, Any]]:
 
 	return [
 		mechanism(
-			"mechanism.supercharger-loop", "Motorized Supercharger accelerator loop", "motorized",
+			"mechanism.supercharger-loop", "Supercharger magnetic accelerator loop", "other",
 			[output_id("Enable 1"), output_id("Enable 2"), output_id("Enable 3")],
 			["switch.matrix-81", "switch.matrix-82", "switch.matrix-83"],
-			"Three motorized wheels (A-15300 Accelerator Tray Assembly, driven from the A-15189 Accelerator Board "
-			"Assembly) sit in sequence along the Accelerator Ramp Assembly (A-15297/A-15301) at the upper-left of "
-			"the playfield, forcibly accelerating a ball around a fixed loop track. Each wheel has its own opto "
-			"position sensor (switches 81, 82, 83, Opto 1/2/3) wired through the same board that also carries the "
-			"three wheel-drive Enable relays (solenoids 25, 26, 28). The retained known-working script's SW81_Hit/"
-			"SW82_Hit/SW83_Hit handlers each add ball velocity in sequence (velX += 11, +15, +19) as the ball "
-			"passes each wheel, modeling the physical acceleration purely through scripted velocity boosts rather "
-			"than true wheel-drive physics. No VPX object could be confidently attributed to the Enable relays' own "
-			"positions; the loop's physical location is anchored by the three opto switch positions instead.",
+			"Three coils (A-15685) stand in a row in the A-15300 Accelerator Tray, each around the ball path, and "
+			"pull the ball through one after the other. There is no motor or wheel. The path runs from the left "
+			"end of the tray to the right, then curves back round the rear of the playfield, so a ball laps it "
+			"several times. An opto pair stands across the path in front of each coil (switches 81, 82, 83). The "
+			"A-15189 board carries the three opto circuits, the three coil drives (its J6 pins to solenoids 25, 26 "
+			"and 28) and three Enable inputs from the CPU's solenoid outputs 25, 26 and 28. In a harness run the "
+			"ROM holds all three Enables on for the whole ball and drops them on tilt, so they arm the "
+			"accelerator. The board's schematic gates each coil drive with its opto and its Enable and has no timer, so "
+			"a coil pulls while the ball breaks its beam and its Enable is on; no source gives the length of a pull. "
+			"The ROM keeps a magnet off while its opto is stuck open. The retained "
+			"script instead adds speed in its SW81/SW82/SW83_Hit handlers (velX += 11, +15, +19).",
 			[
-				("wheel-1", "Accelerator wheel 1", ["switch.matrix-81"], "First wheel opto position."),
-				("wheel-2", "Accelerator wheel 2", ["switch.matrix-82"], "Second wheel opto position."),
-				("wheel-3", "Accelerator wheel 3", ["switch.matrix-83"], "Third wheel opto position."),
+				("wheel-1", "First coil", ["switch.matrix-81"], "Opto 1, in front of the coil of solenoid 25."),
+				("wheel-2", "Second coil", ["switch.matrix-82"], "Opto 2, in front of the coil of solenoid 26."),
+				("wheel-3", "Third coil", ["switch.matrix-83"], "Opto 3, in front of the coil of solenoid 28."),
 			],
-			CORE_SOURCE, MANUAL_SOURCE, VPX_SCRIPT_SOURCE,
+			CORE_SOURCE, MANUAL_SOURCE, VPX_SCRIPT_SOURCE, FLIPPER_ENABLE_SOURCE, GALLERY_SOURCE,
 			assembly_part_number="A-15300",
 		),
 		mechanism(
 			"mechanism.supercharger-diverter", "Supercharger loop entrance/return diverter", "gate",
 			[output_id("Diverter High"), output_id("Diverter Low")],
 			["switch.matrix-84", "switch.matrix-85"],
-			"A diverter flap (retained table objects Wall29/sc_div) at the base of the Accelerator Return Assembly "
-			"(A-15293) either sends a ball around the Supercharger loop again or lets it continue toward the left "
-			"ramp; solenoid 10 (Diverter Low) drives the retained script's SuperchargerDiverter handler, which "
-			"rotates sc_div and toggles Wall29's collidability. Solenoid 1 (Diverter High) has no SolCallback entry "
-			"in the retained script at all and is not visually implemented by this recreation. Switches 84 and 85 "
-			"sit on the dedicated A-13901-1 Opto Ramp Switch Board (one each) at this same mechanism. The ROM's own "
+			"A diverter flap (retained table objects Wall29/sc_div) on the A-15297 Accelerator Entrance Ramp either sends a ball "
+			"around the Supercharger loop again or lets it continue toward the left ramp. One coil (A-14701) turns "
+			"its pivot shaft; Diverter High (1) is the coil's high-power winding and Diverter Low (10) its "
+			"low-power one. Solenoid 10 (Diverter Low) drives the retained script's SuperchargerDiverter handler, which "
+			"rotates sc_div and toggles Wall29's collidability. The script ignores solenoid 1. While solenoid "
+			"10 is on, the script swings the flap across the exit, and Wall29 keeps the ball in the loop; when it drops, "
+			"the flap swings 43 degrees away and the ball runs on to the left ramp. Switches 84 and 85 "
+			"sit on the dedicated A-13901-1 Opto Ramp Switch Board (one each). The ROM's own "
 			"T.1 SWITCH EDGES test names 84 ENTER LEFT RAMP and 85 OPTO MADE LOOP, so 84 senses the ball entering "
 			"the left ramp and 85 the completed Supercharger loop; the manual's Switch Locations and SWITCH MATRIX "
 			"pages print the two names transposed. This recreation's SW81_Hit-style velocity boost does not extend "
@@ -1417,22 +1699,22 @@ def mechanisms() -> list[dict[str, Any]]:
 			"\"rollover\" sound.",
 			[],
 			CORE_SOURCE, MANUAL_SOURCE, VPX_SCRIPT_SOURCE, *SWITCH_EDGES_SOURCES.values(),
-			assembly_part_number="A-15293",
+			assembly_part_number="A-15297",
 		),
 		mechanism(
-			"mechanism.ramp-lift", "Motorized right ramp lift", "motorized",
+			"mechanism.ramp-lift", "Right ramp lift", "other",
 			[output_id("Up Ramp"), output_id("Down Ramp")],
 			["switch.matrix-54"],
-			"The B-12576 Ramp Lifting Mechanism Assembly raises and lowers the right ramp surface (RampaMovil) "
-			"between a lowered position (ball routes onto the Supercharger loop's return path) and a raised "
-			"position (ball routes along the right ramp instead), driven by solenoids 2 (Up Ramp) and 3 (Down "
-			"Ramp). The mechanism's own microswitch (part 5647-12001-00, identical to the part the Switch Locations "
+			"The B-12576 Ramp Lifting Mechanism Assembly raises and lowers the entrance of the right ramp "
+			"(RampaMovil), driven by solenoids 2 (Up Ramp) and 3 (Down Ramp). Lowered, it takes a ball coming "
+			"round the upper loop onto the right ramp and to the lock on the right; raised, it lets the ball pass "
+			"underneath and finish the loop. The mechanism's own microswitch (part 5647-12001-00, identical to the part the Switch Locations "
 			"page prints for switch 54) senses the lowered position; the retained script's SolRampUp/SolRampDown "
 			"handlers set Controller.Switch(54) directly in the same code that toggles RampaMovil.Collidable and "
 			"rotates the div_ramp flap object, with no separate trigger object for switch 54 in this recreation. "
 			"gw_handleMech in the pinned driver source independently confirms the same causal pairing "
 			"(core_setSw(swRampDown,...) keyed off core_getSol(sRampUp)/core_getSol(sRampDown)).",
-			[("down", "Ramp lowered", ["switch.matrix-54"], "Ball routes onto the Supercharger loop's return path.")],
+			[("down", "Ramp lowered", ["switch.matrix-54"], "Ball routes onto the right ramp and to the lock.")],
 			CORE_SOURCE, VPX_SCRIPT_SOURCE, MANUAL_SOURCE,
 			assembly_part_number="B-12576",
 		),
@@ -1443,8 +1725,8 @@ def mechanisms() -> list[dict[str, Any]]:
 			"Three balls can be held on the Wire Right Ramp (A-15103) at Top/Middle/Bottom Lock (switches 74/75/"
 			"76). The retained script's cvpmVLock class (visibleLock.InitVLock Array(sw76,sw75,sw74), "
 			"Array(k76,k75,k74), Array(76,75,74)) manages the visible three-ball lock; solenoid 4 (Locker/"
-			"Disappearing Post, A-15127 Disappear Post Assembly) raises/lowers a post (PosteArriba/postlock) that "
-			"releases the locked balls when fired, per the retained LockPost sub.",
+			"Disappearing Post, A-15127 Disappear Post Assembly) pulls down the post (PosteArriba/postlock) that "
+			"holds the balls and so releases them; the retained LockPost sub raises it again after 400 ms.",
 			[
 				("top", "Top lock", ["switch.matrix-74"], "Ball held nearest the ramp entrance."),
 				("middle", "Middle lock", ["switch.matrix-75"], "Second locked ball."),
@@ -1471,10 +1753,9 @@ def mechanisms() -> list[dict[str, Any]]:
 			["switch.matrix-55", "switch.matrix-56", "switch.matrix-57", "switch.matrix-58"],
 			"The retained script's cvpmBallStack class (bsTrough.InitSw 55,58,57,56) manages the outhole/trough "
 			"ball stack as an abstract queue rather than four individually named table objects. The two physically "
-			"modeled endpoints are Kicker.Drain (the drain/outhole entry point, solenoid 16 per bsTrough.InitKick "
-			"BallRelease,85,7 -- note the class also references public switch 85 and solenoid 7 as additional "
-			"trough-adjacent parameters) and Kicker.BallRelease (the ball-release exit point, solenoid 11). "
-			"Switches 56/57/58 (Left/Center/Right Trough) have no individual sensor geometry in this recreation.",
+			"modeled endpoints are Kicker.Drain (the drain/outhole entry point, solenoid 16) and Kicker.BallRelease (the ball-release exit point, solenoid 11). "
+			"The class fills 58 (Right Trough, next to the release) first, then 57 and 56. The balls rest in a row "
+			"along the sloping trough slot, 56 at its left end and 58 at its right.",
 			[("outhole", "Ball at the outhole", ["switch.matrix-55"], "Drain entry, modeled by Kicker.Drain.")],
 			VPX_SCRIPT_SOURCE, MANUAL_SOURCE,
 			assembly_part_number="C-9638",
@@ -1540,11 +1821,11 @@ def mechanisms() -> list[dict[str, Any]]:
 			"The 20-9710 Up-Down Shifter is a cabinet-mounted gear-shift lever (Gear Shift Assembly, A-15419) with "
 			"an internal microswitch mechanism and its own bayonet-base bulb; its own manual page (printed 2-33) "
 			"carries no item-number balloons or parts table at all, only a \"Cabinet shown for reference\" "
-			"illustration caption. No object anywhere in the retained VPX extraction has \"gear\" or \"shift\" in "
+			"illustration caption. No object in the retained VPX extraction has \"gear\" or \"shift\" in "
 			"its name -- this recreation does not model the lever's physical geometry at all, and instead drives "
 			"switches 33 (Gear Shifter Low) and 34 (Gear Shifter High) purely from two unrelated keyboard keys "
-			"(LeftMagnaSave and PlungerKey respectively) in Table1_KeyDown/KeyUp. No spatial placement is recorded "
-			"for either switch as a result.",
+			"(LeftMagnaSave and PlungerKey respectively) in Table1_KeyDown/KeyUp. The lever is cabinet "
+			"hardware, so neither switch has a playfield position.",
 			[
 				("low", "Gear shifted low", ["switch.matrix-33"], "Low-gear detent."),
 				("high", "Gear shifted high", ["switch.matrix-34"], "High-gear detent."),
@@ -1636,7 +1917,7 @@ def build() -> dict[str, Any]:
 		},
 		"coverage": {
 			"status": "partial",
-			"missing": ["recreation_notes", "spatial_placement"],
+			"missing": ["spatial_placement"],
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
@@ -1645,7 +1926,7 @@ def build() -> dict[str, Any]:
 				"output_semantics": "validated",
 				"mechanisms": "validated",
 				"variant_coverage": "validated",
-				"recreation_knowledge": "candidate",
+				"recreation_knowledge": "validated",
 				"spatial_placement": "candidate",
 			},
 		},
@@ -1661,9 +1942,20 @@ def build() -> dict[str, Any]:
 		"mechanisms": mechanisms(),
 		"relationships": relationships(),
 		"sources": source_records(),
-		"knowledge": {"path": "knowledge/williams/the-getaway-high-speed-ii-1992.md", "status": "partial"},
+		"knowledge": {"path": "knowledge/williams/the-getaway-high-speed-ii-1992.md", "status": "complete"},
 		"conflicts": conflicts(),
 	}
+	seed = callout_seed()
+	for device in definition["inputs"] + definition["outputs"]:
+		for placement in (device.get("spatial") or {}).get("placements") or []:
+			# A callout decides every placement, except where its number has no leader, the seed says why
+			# it cannot check it, or the flash socket is a hole on the playfield scan.
+			settled = {*seed["excluded_checks"], *seed["measurements"], *seed["playfield_scan"]["flash_holes"], *UNLABELLED_PLACEMENTS}
+			if placement["id"] in seed["checks"] or placement["id"] not in settled:
+				placement["provenance"]["status"] = "observed"
+	drawing_callouts.apply_to_definition(definition, seed, CALLOUT_SOURCE)
+	if stop_light_offset(seed) > seed["limit"]:
+		raise RuntimeError("The Getaway stop light does not stand where the location drawing points at its housing")
 	identifiers = [device["id"] for device in definition["inputs"] + definition["outputs"]]
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
 	if duplicates:
@@ -1703,19 +1995,28 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		spatial = device.get("spatial")
 		if spatial is not None and spatial["status"] != "not_applicable":
 			placement_count += len(spatial["placements"])
+	seed = callout_seed()
+	decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition), seed["limit"])
 	return {
 		"format": "pinmame-spatial-blockers",
 		"version": 1,
 		"machine_id": definition["machine"]["id"],
 		"status": "partial",
 		"blockers": [
-			"Switches 33/34 (Gear Shifter Low/High), 56/57/58 (Left/Center/Right Trough), and solenoids 1 "
-			"(Diverter High) and 25/26/28 (Enable 1/2/3) have no VPX object anywhere in the retained "
-			"extraction; this thin table (875 files, 39,497-byte script) does not model a physical position for "
-			"any of them. Lamps 73/74/75 (the A-15283 Stop Light Assembly) are similarly unplaced.",
-			"GI addresses 0 and 1 (both playfield-wired per the manual) share one monolithic 25-member VPX "
-			"collection with no way to attribute specific bulbs to one address versus the other, so neither "
-			"carries a validated placement.",
+			"G.I. strings 1 and 2 (public 0 and 1): no source says which playfield socket hangs on which string. "
+			"The manual gives no list, the retained script lights one 25-member collection for both, and the "
+			"underside photographs show a string's own wires at a few sockets only; the rest are chained with "
+			"plain yellow wire. A closer set of underside photographs that follows each chain, or the ROM's G.I. "
+			"test filmed on a real machine, would settle it.",
+			"Supercharger dome flashers 18, 21 and 23: the retained script alone says which of the three domes "
+			"belongs to which flasher. A photograph of the cover's wiring, or the ROM's flasher test filmed on a "
+			"real machine, would settle it.",
+			"Switches 56, 57 and 58: the drawing prints the numbers on the trough slot without leaders, so the "
+			"positions are approximate. The retained underside photograph shows the switch bodies on the trough "
+			"plate, but not the levers that sense the balls or which body is which number. A photograph into the "
+			"trough from above, or of the numbered wires, would place them.",
+			"Lamps 66 and 67: the drawing prints both numbers between the two lamp boards of the left ramp, so "
+			"only the table says which board is which. The ROM's single-lamp test on a real machine would settle it.",
 		],
 		"coordinate_convention": {
 			"space": "playfield",
@@ -1735,7 +2036,9 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"embedded_script_sha256": SCRIPT_SHA256,
 			"manual_sha256": MANUAL_SHA256,
 			"table_sha256": TABLE_SHA256,
+			"callout_seed_sha256": _file_sha256(CALLOUT_SEED_PATH),
 		},
+		"world_bounds": WORLD_BOUNDS,
 		"placement_count": placement_count,
 		"resolved_input_addresses": sorted(located_inputs),
 		"resolved_output_bindings": sorted(located_outputs, key=lambda item: (item["group"], item["address"])),
@@ -1752,6 +2055,19 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		] + [
 			{"group": "pinmame.output.solenoid", "address": address, "reason": reason}
 			for address, reason in sorted(SOLENOID_PROJECTIONS.items())
+		] + [
+			{"group": "pinmame.output.lamp", "address": address, "reason": STOP_LIGHT_PROJECTION}
+			for address in sorted(STOP_LIGHT_LAMPS)
+		],
+		"stop_light_check": {
+			**seed["fixtures"]["stop-light"], "position": list(STOP_LIGHT_POSITION), "offset": round(stop_light_offset(seed), 4),
+		},
+		"drawing_callout_check": drawing_callouts.summary(
+			seed, decisions, CALLOUT_SEED_PATH.relative_to(ROOT).as_posix(), _file_sha256(CALLOUT_SEED_PATH),
+		),
+		"drawing_measurements": [
+			{"placement": placement_id, "page": item["page"], "pixel": item["pixel"], "normalized": item["normalized"], "note": item["note"]}
+			for placement_id, item in sorted(seed["measurements"].items())
 		],
 		"visual_review_cache": {
 			"root": "external:pinmame-manuals/rendered/williams.the-getaway-high-speed-ii.1992/",
@@ -1761,18 +2077,17 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			},
 		},
 		"excluded_object_classes": [
-			"dome118/dome121/dome123, supercharger_p, superramp_p Primitives -- all five sit at raw local-mesh "
-			"origin (0,0) with a 90/180-degree rotation and ~1000-unit size, the same 'local-origin Primitive mesh "
-			"is not a coordinate' pattern documented elsewhere in this project; excluded rather than promoted.",
+			"supercharger_p and superramp_p Primitives -- baked meshes of the whole Supercharger and ramp, too "
+			"large to place a part. The three domes dome118/dome121/dome123 are baked the same way (position 0) and "
+			"are placed at the centres of their world-space bounds (world_bounds).",
+			"The table's f117, f121, f122 and f123 lights -- wide glows 0.1 or more from the sockets of those "
+			"flashers.",
 			"f118a, f121a, f123a, f121c, f123c Flasher objects -- raw pos_x/pos_y values thousands of units "
 			"outside the 0-964/0-2162 playfield bounds; excluded as unusable rather than clamped or guessed.",
 			"f120a Light object -- co-located brightness-doubling duplicate of f120 (Free Ride Flasher), matching "
 			"the render-doubling pattern documented on other curated titles.",
 		],
 		"unresolved": [
-			"switch.matrix-33", "switch.matrix-34", "switch.matrix-56", "switch.matrix-57", "switch.matrix-58",
-			output_id("Diverter High"), output_id("Enable 1"), output_id("Enable 2"), output_id("Enable 3"),
-			"lamp.matrix-73", "lamp.matrix-74", "lamp.matrix-75",
 			"gi.string-1", "gi.string-2",
 		],
 	}
@@ -1782,9 +2097,8 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines = [
 		"# The Getaway: High Speed II (Williams, 1992) spatial review",
 		"",
-		f"Status: {report['status']}. This is a comparatively thin retained table (875 extracted files, a "
-		"39,497-byte script) and several authoring-relevant addresses have no VPX geometry at all; see Blockers "
-		"below.",
+		f"Status: {report['status']}. The retained table is thin (875 extracted files, a 39,497-byte script), so the "
+		"factory location drawings, a scan of the bare playfield and owner photographs supply what it lacks.",
 		"",
 		"The matching source is the retained known-working `Getaway, The - High Speed II v1.2.vpx` at SHA-256 "
 		f"`{TABLE_SHA256}`. The retained `vpxtool` extraction produced the embedded script at SHA-256 "
@@ -1804,11 +2118,26 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"- The retained manual PDF carries an Adobe Acrobat Pro Paper Capture OCR text layer that is present but "
 		"garbled for the multi-column wiring tables. Every printed table used here was read from rendered pages "
 		"and transcribed into `external:pinmame-review-artifacts/getaway/manual-transcription.md`.",
-		"- Several addresses have no VPX geometry at all in this recreation: the gear-shifter switches (33/34) "
-		"are driven purely from unrelated keyboard keys with no modeled lever object; the individual trough "
-		"positions (56/57/58) are abstracted inside a ball-stack helper class; the Enable relay solenoids "
-		"(25/26/28) and Diverter High (1) have no SolCallback-bound visual object. These are recorded as named "
-		"gaps rather than projected or invented.",
+		"- The three location drawings were read callout by callout and fitted to the jet bumpers and to the "
+		"corners and large holes of the bare playfield. "
+		f"{report['drawing_callout_check']['checked']} placements have a callout with a leader or a marked part; "
+		f"{report['drawing_callout_check']['validated']} lie within 0.07 of it under both fits. Numbers printed "
+		"without a leader check nothing and are listed in the seed.",
+		"- The drawing itself places the three accelerator coils (25/26/28), their optos (81-83), the left-ramp "
+		"opto (84) and, roughly, the trough switches (56-58). The table's triggers for 83 and 84 lay 0.15 and "
+		"0.11 from the drawn optos.",
+		"- The bare playfield has exactly nine 78-pixel lamp holes, and the drawing points exactly nine #89 "
+		"callouts at the flashers (17 twice, 19, 21 twice, 22 twice, 23, 24). Seven leaders end on such a hole. "
+		"Those of 19 and 24 end on the small hole beside it, but an underside photograph shows the flash "
+		"sockets in the large ones.",
+		"- The three #906 bulbs of flashers 18, 21 and 23 sit under the domes on the Supercharger cover, at the "
+		"centres of the table's dome meshes in the world-space export; the dome order is the script's alone, so they are observed.",
+		"- Lamps 73-75 are the three bulbs of one raised traffic light, one above the other. They are projected onto "
+		"the pivot of the table's lenses, about an inch in front of the bulb board. The drawing has one leader for the three, "
+		f"to the housing. The middle of the housing it marks lies {report['stop_light_check']['offset']:.3f} from that position, so it "
+		"confirms the fixture, not a "
+		"single bulb.",
+		"- The gear shifter (33/34) is a lever on the cabinet front and has no playfield position.",
 		"- Switches 31/32 (slingshots) and solenoid 54's causing pair (2/3, the ramp lift) are documented "
 		"projections onto the mechanism object the retained script actually manipulates in the same event that "
 		"sets the switch/solenoid state, not onto an unrelated placeholder.",
@@ -1841,15 +2170,15 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"## Promotion decision",
 		"",
-		"This record stays `partial`. Its two former conflicts were settled by the ROM on 2026-10-01: the T.1 "
-		"SWITCH EDGES test names switch 84 ENTER LEFT RAMP and 85 OPTO MADE LOOP, and a gameplay run shows public "
-		"solenoid 31 tracking the ROM's own flipper enable. Several authoring-relevant addresses still have no "
-		"spatial placement at all in this thin retained table, and recreation knowledge remains candidate until "
-		"those spatial gaps are documented. `coverage.missing = [\"recreation_notes\", \"spatial_placement\"]` "
-		"names each gap explicitly.",
+		"This record stays `partial` with `coverage.missing = [\"spatial_placement\"]`. No source assigns the "
+		"playfield G.I. sockets to strings 1 and 2, and the dome flashers, the trough switches and lamps 66 and "
+		"67 are only `observed`. The blockers in the JSON report name what would settle each.",
 		"",
 		"## Retained evidence",
 		"",
+		"- Drawing renders, callout readings and the playfield scan: "
+		"`external:pinmame-review-artifacts/getaway/callout-check`; photographs: `pinside-underside-8353865` and "
+		"`pinside-gallery` beside it, each with a manifest.",
 		f"- Extraction manifest `{report['extraction']['manifest_uri']}`, {EXTRACTION_FILE_COUNT} files.",
 		f"- Human transcription of every printed table read from the rendered manual pages, SHA-256 "
 		f"`{MANUAL_TRANSCRIPTION_SHA256}`.",
@@ -1862,6 +2191,7 @@ def generate(root: Path = ROOT) -> Path:
 	definition = build()
 	write_json(root / DEFINITION_PATH.relative_to(ROOT), definition)
 	write_json(root / SEED_PATH.relative_to(ROOT), definition)
+	write_text(root / KNOWLEDGE_PATH.relative_to(ROOT), KNOWLEDGE_SEED_PATH.read_text(encoding="utf-8"))
 	report = build_spatial_report(definition)
 	write_json(root / SPATIAL_REPORT_PATH.relative_to(ROOT), report)
 	write_text(root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT), render_spatial_report(report))
@@ -1872,6 +2202,8 @@ def generate(root: Path = ROOT) -> Path:
 
 
 def check(root: Path = ROOT) -> None:
+	if not CALLOUT_SEED_PATH.is_file():
+		raise RuntimeError(f"The Getaway callout seed is missing: {CALLOUT_SEED_PATH}")
 	definition_path = root / DEFINITION_PATH.relative_to(ROOT)
 	seed_path = root / SEED_PATH.relative_to(ROOT)
 	stale_author_ready_path = root / AUTHOR_READY_PATH.relative_to(ROOT)
@@ -1887,6 +2219,9 @@ def check(root: Path = ROOT) -> None:
 		raise RuntimeError(f"The Getaway definition drifted from its deterministic curator: {definition_path}")
 	if seed_path.read_bytes() != expected:
 		raise RuntimeError(f"The Getaway seed is not byte-identical to the promoted definition: {seed_path}")
+	knowledge_path = root / KNOWLEDGE_PATH.relative_to(ROOT)
+	if not knowledge_path.is_file() or knowledge_path.read_bytes() != KNOWLEDGE_SEED_PATH.read_bytes():
+		raise RuntimeError(f"The Getaway knowledge note drifted from its seed: {knowledge_path}")
 	report = build_spatial_report(definition)
 	report_path = root / SPATIAL_REPORT_PATH.relative_to(ROOT)
 	markdown_path = root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT)
