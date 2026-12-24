@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
+import math
 import os
 import re
 import sys
@@ -17,7 +19,10 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import curate_elvis as curator  # noqa: E402
 import elvis_runtime_evidence as evidence_tool  # noqa: E402
+import elvis_register as register  # noqa: E402
 import elvis_spatial_seed as seed_tool  # noqa: E402
+import playfield_register  # noqa: E402
+import wiring_drawing as wiring  # noqa: E402
 
 MACHINE_ID = "stern.elvis.2004"
 DEFINITION_PATH = ROOT / "machines" / "partial" / "stern" / "elvis-2004.json"
@@ -230,26 +235,68 @@ class ElvisTests(unittest.TestCase):
 			spatial = item.get("spatial")
 			if not spatial or spatial["status"] == "not_applicable":
 				continue
-			self.assertEqual("observed", spatial["status"], item["id"])
+			validated = all(placement["provenance"]["status"] == "validated" for placement in spatial["placements"])
+			self.assertEqual("validated" if validated else "observed", spatial["status"], item["id"])
 			for placement in spatial["placements"]:
 				placement_ids.append(placement["id"])
 				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
 		self.assertEqual(len(placement_ids), len(set(placement_ids)))
-		missing = {(item["binding"]["group"], item["binding"]["device"]) for item in self.definition["inputs"] + self.definition["outputs"] if item.get("availability") in {"used", "optional"} and "spatial" not in item}
-		expected = {("pinmame.input.switch", 10)} | {("pinmame.output.solenoid", address) for address in (20, 21, 23, 31)} | {("pinmame.output.lamp", address) for address in range(1, 79)}
-		self.assertEqual(expected, missing)
-		self.assertEqual(sorted(self.by_binding[key]["id"] for key in expected), load(curator.SPATIAL_REPORT_PATH)["without_placements"])
-		# Every seeded lamp is an insert overlay the curator must not place.
+		self.assertEqual(211, len(placement_ids))
+		self.assertEqual([], [item["id"] for item in self.definition["inputs"] + self.definition["outputs"] if "spatial" not in item])
+		self.assertEqual([], load(curator.SPATIAL_REPORT_PATH)["without_placements"])
 		self.assertEqual({str(address) for address in list(range(1, 60)) + [63, 64]}, set(seed["lamp"]))
 		gi = self.device("output.gi", 0)
 		self.assertEqual(["gi10", "gi11", "gi13", "gi14", "gi27", "gi9"], [entry["object"] for entry in seed["gi"]["0"]])
-		self.assertEqual(6, len(gi["spatial"]["placements"]))
+		self.assertEqual([f"gi.relay.emitter.{number}" for number in range(1, 47)], [placement["id"] for placement in gi["spatial"]["placements"]])
+		# The published emitters 1-6 are still the sockets under the table's six bulbs.
+		for entry, placement in zip(seed["gi"]["0"], gi["spatial"]["placements"]):
+			self.assertLess(math.dist((entry["x"], entry["y"]), (placement["x"], placement["y"])), 0.02, placement["id"])
 		self.assertEqual(26, len(seed["gi_without_bulb"]["0"]))
 		self.assertEqual(48, gi["physical"]["quantity"])
-		self.assertEqual(2, len(self.device("output.solenoid", 32)["spatial"]["placements"]))
+		for address in (20, 23, 32):
+			self.assertEqual(2, len(self.device("output.solenoid", address)["spatial"]["placements"]), address)
 		self.assertEqual(2, self.device("output.solenoid", 23)["physical"]["quantity"])
 		for address in (79, 80):
 			self.assertEqual("not_applicable", self.device("output.lamp", address)["spatial"]["status"], address)
+
+	def test_only_a_table_object_or_the_board_validates_a_placement(self) -> None:
+		seed = load(ROOT / register.REGISTER_SEED)
+		observed = {placement["id"] for item in self.definition["inputs"] + self.definition["outputs"] for placement in item["spatial"].get("placements", []) if placement["provenance"]["status"] == "observed"}
+		self.assertEqual(61, len(observed))
+		self.assertEqual(observed, {item["id"] for item in load(curator.SPATIAL_REPORT_PATH)["unresolved_geometry"]})
+		for name, item in seed["positions"].items():
+			self.assertIn("board", {item["page"], *(check["page"] for check in item["checks"])}, name)
+			# No socket or opening that is checked helps to fit the page that checks it.
+			places = [(entry["page"], entry["read"]) for entry in (item, *item["checks"])]
+			for key, _ in places:
+				self.assertFalse([control for control in seed["pages"][key].get("controls", []) if (control.get("page"), control.get("read")) in places], name)
+		for address in (10, 11, 12, 13, 14, 15, 26, 27, 28, 30, 31, 33, 47, 63, 81, 83):
+			self.assertEqual("observed", self.device("input.switch", address)["spatial"]["status"], address)
+		# A part that only the drawings show cannot be entered as a measured position.
+		moved = copy.deepcopy(seed)
+		moved["positions"]["spot-light"] = {"page": "map-parts", "read": "spot-light", "checks": [{"page": "map-lamps", "read": "spot-light"}]}
+		objects = register.table_objects(load(SEED_PATH))
+		self.assertFalse(wiring.settled(moved, objects, playfield_register.evaluate(moved, objects)["positions"])["spot-light"])
+		board = copy.deepcopy(seed)
+		board["drawn"] = {"gi-3": seed["positions"]["gi-3"] | {"also": []}}
+		with self.assertRaisesRegex(ValueError, "the board shows it"):
+			register.drawn(board, objects)
+		far = copy.deepcopy(seed)
+		far["drawn"] = {"left-orbit-gate": {"page": "map-parts", "read": "26", "also": [{"page": "map-lamps", "read": "27"}]}}
+		with self.assertRaisesRegex(ValueError, "map-lamps places it"):
+			register.drawn(far, objects)
+
+	def test_a_swapped_number_is_refused(self) -> None:
+		seed, objects = load(ROOT / register.REGISTER_SEED), register.table_objects(load(SEED_PATH))
+		for name, wrong in (("lamp-1", "L16"), ("switch-19", "18"), ("switch-57", "S58")):
+			broken = copy.deepcopy(seed)
+			broken["confirmed"][name]["reads"][0]["read"] = wrong
+			with self.assertRaises(ValueError, msg=name):
+				wiring.confirm(broken, objects)
+
+	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review artifacts are not configured")
+	def test_the_retained_drawings_give_the_recorded_points(self) -> None:
+		register.verify_external(ROOT)
 
 	def test_the_curator_reproduces_every_artifact(self) -> None:
 		curator.check(ROOT)

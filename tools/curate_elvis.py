@@ -1,8 +1,8 @@
 """Curate the physical Stern Elvis (2004) machine definition.
 
 The builder is side-effect free and deterministic: it embeds every reviewed label, wiring detail and runtime-derived
-fact as a literal and reads two committed seeds, the placements (the retained table's object coordinates, rebuilt by
-tools/elvis_spatial_seed.py) and the pinned DMD frame readings of the ROM's own service tests (checked against the
+fact as a literal and reads three committed seeds, the placements (the retained table's object coordinates, rebuilt by
+tools/elvis_spatial_seed.py), the register of the manual's drawings and the bare board (tools/elvis_register.py) and the pinned DMD frame readings of the ROM's own service tests (checked against the
 retained frames by tools/elvis_runtime_evidence.py), so regeneration reproduces the canonical artifact byte-for-byte
 without reading the external evidence roots. ``--check`` refuses drift, and ``--regenerate`` is the only path that
 writes the definition, its knowledge note and its spatial report.
@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
+import elvis_register
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
 
@@ -48,6 +49,7 @@ VPX_EXTRACTION_SOURCE = "vpx-extraction.elvis-1-0-2"
 VPX_CORPUS_SOURCE = "vpx-script.3a91c538688f7243"
 VPM_LIBRARY_SOURCE = "vpm-script-library.sega-vbs"
 RUNTIME_SOURCE = "runtime.elvis.elvis-5-00"
+REGISTER_SOURCE = elvis_register.REGISTER_SOURCE
 ROM_SOURCE = "rom.stern.elvis.5-00"
 RUNTIME_LIBRARY_SHA256 = "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
 ROM_ARCHIVE_SHA256 = "41c03d0d0fab430d29ff382d86d091139f482e23e61964f43672c15fdf7eb34b"
@@ -405,7 +407,9 @@ def _spatial_seed() -> dict[str, Any]:
 
 
 def located(category: str, address: int, identifier: str, role: str) -> dict[str, Any] | None:
-	"""Observed spatial record for one device from the committed placement seed, or None."""
+	"""Observed spatial record for one device from the committed placement seed, or None; the register places its own devices."""
+	if (category, address) in elvis_register.PLAN:
+		return None
 	entries = _spatial_seed()[category].get(str(address))
 	if not entries:
 		return None
@@ -421,6 +425,8 @@ def located(category: str, address: int, identifier: str, role: str) -> dict[str
 
 def _placement_note(category: str, address: int) -> str:
 	entries = _spatial_seed()[category].get(str(address)) or []
+	if (category, address) in elvis_register.PLAN:
+		return ""
 	parts = []
 	for entry in entries:
 		text = f"{entry['type']} {entry['object']}"
@@ -540,7 +546,7 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 			"about ten times while its switch stays closed."
 		)
 	if address == 10:
-		notes += " The retained table contains no object for it, so it carries no placement."
+		notes += " The retained table contains no object for it."
 	if address == 25:
 		notes += " The manual's assembly pages carry no spinner switch drawing, so the switch type is left unknown."
 	if address in (28, 31):
@@ -994,18 +1000,18 @@ def _q_output(number: int) -> dict[str, Any]:
 		notes += (
 			" The Back Panel page lists three 2-Lug Stand-Up Short Sockets with #89 Bulb (Clear) Heavy Filament 165-5000-89-HF, "
 			"Q20's two and Q21's one. The retained table models them with Flupper domes on the back panel's plane behind the "
-			"playfield's rear edge and with backbox-space Flasher sprites, so the flasher is not placed."
+			"playfield's rear edge and with backbox-space Flasher sprites."
 		)
 	if number == 31:
 		notes += (
 			" That load name and bulb glyph disagree on the count, and the chart prints the bulb type only, so the record states no "
 			"quantity. The retained table "
-			"draws it only with the Flasher sprites f31 and f31a, render helpers that are not bulb sockets, so it is not placed."
+			"draws it only with the Flasher sprites f31 and f31a, render helpers that are not bulb sockets."
 		)
 	if number == 23:
 		notes += (
 			" The retained table's f23 and f23a are bulb-mode Lights that show no bulb mesh, and no primitive models a socket under "
-			"either, so they sit on no bulb and the flasher is not placed."
+			"either, so they sit on no bulb."
 		)
 	if number == 2:
 		notes += (
@@ -1280,17 +1286,17 @@ def _lamp_table_note(address: int) -> str:
 	if address <= 56 or address in (63, 64):
 		return (
 			f" Retained table script: the lamp fader drives the Light l{address} (UpdateLamps, lines 570-636; UseLamps = 0, line 39), "
-			"an insert overlay that draws an insert image with no bulb (is_bulb_light and show_bulb_mesh false), so the lamp is not placed."
+			"an insert overlay that draws an insert image with no bulb (is_bulb_light and show_bulb_mesh false)."
 		)
 	if address in (57, 58, 59):
 		return (
 			f" Retained table script: the lamp fader drives the Light l{address} and the Flasher sprite l{address}a (lines 626-631); the "
-			"Light is an insert overlay with no bulb and the Flasher a render helper, so the lamp is not placed."
+			"Light is an insert overlay with no bulb and the Flasher a render helper."
 		)
 	objects = LAMP_FLASHERS.get(address, (f"l{address}",))
 	return (
 		f" Retained table script: the lamp fader drives only the Flasher sprite{'s' if len(objects) > 1 else ''} "
-		f"{' and '.join(objects)} (lines 632-653), a render helper that is not a bulb socket, so the lamp is not placed."
+		f"{' and '.join(objects)} (lines 632-653), a render helper that is not a bulb socket."
 	)
 
 
@@ -1355,10 +1361,6 @@ def lamp_outputs() -> list[dict[str, Any]]:
 def gi_outputs() -> list[dict[str, Any]]:
 	entries = _spatial_seed()["gi"]["0"]
 	without_bulb = _spatial_seed()["gi_without_bulb"]["0"]
-	placements = [{
-		"id": f"gi.relay.emitter.{index}", "role": "emitter", "space": "playfield", "x": entry["x"], "y": entry["y"],
-		"provenance": provenance("observed", VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE),
-	} for index, entry in enumerate(entries, start=1)]
 	notes = (
 		"One G.I. relay on the I/O Power Driver Board 520-5137-01 (U206 74HCT273 data latch output 1Q from D0 through R254 1K to the "
 		"Q200 2N3904 relay driver, coil on 20v DC with D229 1N4004 across it) switches the 5.7v AC G.I. supply from J14 (YEL pins 1-3, "
@@ -1372,19 +1374,19 @@ def gi_outputs() -> list[dict[str, Any]]:
 		"bit is low). The harness runs saw it on in attract mode, off from Start until the served ball reached the shooter lane, and "
 		"blinking with the TC(B) target 24, the KIN(G) target 39, the scarf standup 40 and a ball arriving in either saucer or on the "
 		"hotel post. The retained table declares UseGI = 0 (line 40) and sets GICallback = GetRef(\"GIUpdate\") (line 1038), whose "
-		f"sub switches the aGiLights and aGiFlashers collections. The placements are the {len(entries)} members of aGiLights that "
-		f"draw their bulb mesh ({', '.join(entry['object'] for entry in entries)}), observed only; the drawing's circuit discs have "
-		f"not been matched to them, so no placement carries a string. The other {len(without_bulb)} members "
-		f"({', '.join(without_bulb)}) are bulb-mode Lights that show no bulb mesh, with no primitive modelling a socket under them, "
-		"so they sit on no bulb and make no socket. The rest of the 48, including the back panel's ten and the coin door's two, are "
-		"counted but not placed."
+		"sub switches the aGiLights and aGiFlashers collections. The placements are the 46 emitters off the coin door, numbered as in the "
+		"spatial report. Emitters 1-31 are sockets on the board; 32-34 are the bulbs under the bumper caps, placed at the bumpers' centres; 35 and 36 "
+		"are the raised reflectors at the left wire ramp and on the bracket of the shooter lane's gate; 37-46 are the back panel's ten, left to right. "
+		"PDF 120 letters every socket but one with its circuit; it shows five of circuit V's six, and the wiring drawing on PDF 122 shows the sixth, "
+		f"emitter 9, on a drilled hole of the board. Only {len(entries)} members of the table's aGiLights draw their bulb mesh "
+		f"({', '.join(entry['object'] for entry in entries)}); they stand at emitters 1-6. The other {len(without_bulb)} members "
+		f"({', '.join(without_bulb)}) show no bulb mesh and stand for no socket. The coin door's two bulbs are counted but not placed."
 	)
 	return [_device(
 		"gi.relay", "General Illumination Relay", "gi", GI_GROUP, 0, "used", (MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE, VPX_SCRIPT_SOURCE, VPX_TABLE_SOURCE, RUNTIME_SOURCE),
 		aliases=[{"namespace": "pinmame.gi", "value": "0"}],
 		physical={"location": "playfield, back panel and coin door", "quantity": 48, "notes": notes},
 		wiring={"board": "Whitestar I/O Power Driver board 520-5137-01 G.I. relay", "power_wire": "YEL / YEL-WHT 5.7v AC through F24-F27", "power_connection": "J14/J15", "nominal_voltage_v": 5.7, "voltage_type": "ac"},
-		spatial={"status": "observed", "placements": placements},
 	)]
 
 
@@ -1684,6 +1686,17 @@ def source_records() -> list[dict[str, Any]]:
 			"license": "NOASSERTION", "attribution": "vpxtool extraction",
 		},
 		{
+			"id": REGISTER_SOURCE, "kind": "human_review", "uri": f"internal:{elvis_register.REGISTER_SEED}", "sha256": _file_sha256(ROOT / elvis_register.REGISTER_SEED),
+			"locator": (
+				"2026-12-24 register of the playfield: the points of the wiring drawings on PDF 120 and 122, computed from their paths by "
+				"tools/wiring_drawing.py; the images of the location drawings and the assembly view on PDF 33, 35, 39 and 84; and the drilled holes, "
+				"openings and insert outlines of the table's picture of the bare board. tools/elvis_register.py fits every page and refuses a "
+				"position whose reads differ by more than 0.025. A place that only the manual's drawings show stays observed, because they repeat one "
+				"drawing. The images are retained under external:pinmame-review-artifacts/stern/elvis-2004 with a pinned manifest."
+			),
+			"license": "NOASSERTION", "attribution": "PinMAME game definitions contributors",
+		},
+		{
 			"id": VPX_CORPUS_SOURCE, "kind": "vpx_script",
 			"uri": f"https://github.com/sverrewl/vpxtable_scripts/blob/{VPXTABLE_REVISION}/" + quote(CORPUS_NAME, safe="/"),
 			"revision": VPXTABLE_REVISION, "sha256": CORPUS_SHA256,
@@ -1773,6 +1786,7 @@ def build() -> dict[str, Any]:
 		unknown = [item for item in named if item not in known]
 		if unknown:
 			raise RuntimeError(f"Elvis mechanism {mechanism['id']} names unknown devices: {unknown}")
+	elvis_register.apply(definition, elvis_register.measure(ROOT))
 	return definition
 
 
@@ -1819,6 +1833,8 @@ def write_extraction_manifest(source_root: Path) -> Path:
 # --- Spatial report ------------------------------------------------------------------------------------
 def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 	devices = definition["inputs"] + definition["outputs"]
+	measured = elvis_register.measure(ROOT)
+	unresolved = elvis_register.unresolved(definition, measured)
 	statuses: dict[str, list[str]] = {"validated": [], "observed": [], "candidate": []}
 	without: list[str] = []
 	not_applicable_count = 0
@@ -1840,7 +1856,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		},
 		"source_hashes": {
 			"table_sha256": TABLE_SHA256, "embedded_script_sha256": SCRIPT_SHA256, "manual_sha256": MANUAL_SHA256,
-			"spatial_seed_sha256": _file_sha256(SPATIAL_SEED_PATH),
+			"spatial_seed_sha256": _file_sha256(SPATIAL_SEED_PATH), "register_seed_sha256": _file_sha256(ROOT / elvis_register.REGISTER_SEED),
 		},
 		"extraction": {
 			"fail_closed": True, "file_count": EXTRACTION_FILE_COUNT, "total_bytes": EXTRACTION_TOTAL_BYTES, "manifest_sha256": EXTRACTION_MANIFEST_SHA256,
@@ -1849,41 +1865,32 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"placement_status": {name: sorted(items) for name, items in statuses.items()},
 		"not_applicable_device_count": not_applicable_count,
 		"without_placements": sorted(without),
-		"projection_classes": {
-			"switch": (
-				"The centre of the VPX object the embedded script binds to each switch (trigger, spinner, hit target, kicker, slingshot "
-				"wall, bumper, primitive). The trough switches 11-14 and the stacking opto 15, which the table does not model, are "
-				"projected onto the release kicker BallRelease; the home switch 33 onto the figure's stand primitive pStand, which the "
-				"mech moves; each end-of-stroke contact onto its flipper."
-			),
-			"lamp": "None: every lamp the table fades is an insert overlay Light with no bulb or a Flasher sprite, so no lamp is placed.",
-			"solenoid": (
-				"The kicker, slingshot wall, bumper, flipper, trigger, gate or wall the script fires; the drop-target reset on the mean of "
-				"its bank's five targets; the stepper phases 25-28 and the legs and arms coils 29 and 30 on the stand primitive pStand; "
-				"flashers 22 and 32 on the script-driven glow Lights centred on their modelled Flupper domes. Flasher 23 is not "
-				"placed: its faded Lights f23 and f23a show no bulb mesh and sit on no modelled socket."
-			),
-			"gi": (
-				f"The {len(_spatial_seed()['gi']['0'])} members of the table's aGiLights collection that draw their bulb mesh, after "
-				"collapsing co-located Lights; observed only, without per-string assignment. Members that show no bulb mesh sit on no "
-				"bulb and are not placed."
-			),
+		"placement_count": sum(len(device["spatial"].get("placements", [])) for device in devices),
+		"register": elvis_register.report(measured, ROOT),
+		"projections": {
+			"switches 14 and 15, trough up-kicker (1)": "The opto boards beside the up-kicker. They carry both beams, one above the other, and the up-kicker lifts the ball that rests in the lower one.",
+			"auto launch (2)": "The shooter-lane switch, where the ball the autoplunger strikes rests.",
+			"drop-target reset (3)": "The middle one of the bank's five targets.",
+			"slingshots (17, 18), flippers (13, 14, 46, 48), bumpers (9-11), saucers (6, 12)": "The part the coil moves or the hole it empties, not the coil body below the board.",
+			"home switch 33, stepper (25-28), legs (29), arms (30)": "The table's stand primitive under the figure, which moves along its track.",
+			"control gate (8), hotel door (19)": "The table's gate and door, not the coil's bracket below the board.",
+			"lamps 1-59, 63 and 64": "The centre of the table's insert light. The socket that the wiring drawing shows below it lies at most 0.013 away.",
+			"bumper G.I. emitters 32-34": "The bumper's centre; the bulb stands under its cap.",
+			"back panel": "The part's column along the upright panel and the plane of the panel. Lamps 60-62 stand one below the other and share one place.",
 		},
-		"unresolved_geometry": [
-			"Every lamp 1-78 is unplaced: the table draws 1-59, 63 and 64 with insert overlay Lights that have no bulb and 57-78 with Flasher sprites; placing them needs the lamp location drawing (DR. 5) fitted to the table by a callout check, or playfield photographs.",
-			"The back-panel flashers 20 and 21, the back-panel lamps 60-62 and 73-78 and the back panel's ten G.I. bulbs stand on the back panel behind the playfield's rear edge; the table models the flashers as Flupper domes on that plane outside the playfield bounds, so they need the back-panel elevation rule and a drawing fit.",
-			"The Elvis spot light 31 is drawn by the table only with Flasher sprites; DR. 7 draws it right of the stepper callouts.",
-			"The upper right flipper flasher 23 (two #906 bulbs) is drawn by the table only with bulb-mode Lights that show no bulb mesh and sit on no modelled socket; DR. 7 draws it twice along the right edge.",
-			"The shooter lane exit switch 10 has no table object.",
-			"The trough switches 11-15, the home switch 33, the stepper phases 25-28, the legs and arms coils 29 and 30, the drop-bank reset 3 and the end-of-stroke switches 81 and 83 are projections onto mechanism objects.",
-			"No placement has been checked against the factory location drawings (DR. 4, DR. 5, DR. 7) by a callout fit, so every placement stays observed.",
-			(
-				f"The table draws {len(_spatial_seed()['gi']['0'])} G.I. bulbs against the 48 the G.I. page counts; "
-				f"{len(_spatial_seed()['gi_without_bulb']['0'])} more aGiLights members show no bulb mesh and are not placed, and "
-				"matching the placed ones to the drawing's circuit discs is not done."
-			),
+		"disclosures": [
+			"The wiring drawings show the board from below with its front edge at the top. Their fits take the mirroring up.",
+			"The location drawings (PDF 33, 35, 39), the assembly view (PDF 84) and the wiring drawings (PDF 120, 122) count as one drawing, because nobody has measured that they differ. Their agreement finds a misread number and validates nothing.",
+			"Lamps, switches and coils are validated where a drawing and the retained table's object agree. The four sling contacts and 31 G.I. sockets are validated by the bare board's openings and drilled holes.",
+			"The discs of the G.I. drawing (PDF 120) are drawn beside their sockets, up to 0.016 away. The place is always the board's hole.",
+			"The retained table's switches 26, 27, 30, 31 and 47 and flasher 22 stood 0.025 to 0.083 from the drawn gates and the drawn dome. They now take the drawing's place.",
+			"The table's switch 28 lies where the switch location drawing prints the number 51, so the object may have been set by that number. No drawing shows the gate's flap clear of other lines, and the place stays the table's.",
+			"The location drawings print some numbers over their parts. The part's visible outline was read, never the number.",
+			"The IPDB photographs of the underside (42 and 43) show a prototype at 480 by 640 pixels, too coarse to read the trough or the flipper contacts.",
+			"The two coin-door G.I. bulbs are counted, not placed.",
 		],
-		"promotion_decision": "partial: unplaced lamps and back-panel devices, projections, and placements the drawings do not yet confirm keep spatial_placement in coverage.missing.",
+		"unresolved_geometry": unresolved,
+		"promotion_decision": elvis_register.DECISION.format(count=len(unresolved)),
 	}
 
 
@@ -1898,10 +1905,13 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		lines.append(f"- `{name}`: {len(items)} devices")
 	lines += [f"- controlled `not_applicable` records: {report['not_applicable_device_count']}", f"- used devices with no placement record: {len(report['without_placements'])}", ""]
 	lines += [f"  - `{item}`" for item in report["without_placements"]]
-	lines += ["", "## Projection classes", ""]
-	lines += [f"- **{name}:** {text}" for name, text in report["projection_classes"].items()]
-	lines += ["", "## Unresolved physical geometry", ""]
-	lines += [f"- {item}" for item in report["unresolved_geometry"]]
+	lines += [""] + elvis_register.report_markdown(report["register"])
+	lines += ["## Projections", ""]
+	lines += [f"- **{name}:** {text}" for name, text in report["projections"].items()]
+	lines += ["", "## Disclosures", ""]
+	lines += [f"- {item}" for item in report["disclosures"]]
+	lines += ["", "## Unresolved geometry", ""]
+	lines += [f"- `{item['id']}`: {item['reason']}." if not item["reason"].endswith(".") else f"- `{item['id']}`: {item['reason']}" for item in report["unresolved_geometry"]]
 	lines += ["", "## Promotion decision", "", report["promotion_decision"], ""]
 	return "\n".join(lines)
 
@@ -1943,7 +1953,7 @@ def main() -> None:
 	mode.add_argument("--check", action="store_true", help="Refuse drift between the curator and its generated artifacts")
 	mode.add_argument("--regenerate", action="store_true", help="Write the definition, knowledge note and spatial report")
 	mode.add_argument("--write-extraction-manifest", action="store_true", help="Write the retained full-file VPX extraction manifest")
-	mode.add_argument("--verify-extraction", action="store_true", help="Verify the retained extraction against its pinned manifest identity")
+	mode.add_argument("--verify-extraction", action="store_true", help="Verify the retained extraction and drawings against their pins")
 	args = parser.parse_args()
 	if args.write_extraction_manifest:
 		source_root = configured_vpx_sources_root(required=True)
@@ -1953,7 +1963,8 @@ def main() -> None:
 		source_root = configured_vpx_sources_root(required=True)
 		assert source_root is not None
 		verify_extraction_manifest(source_root)
-		print("Elvis retained extraction matches its pinned manifest identity.")
+		elvis_register.verify_external(ROOT)
+		print("The retained Elvis extraction and drawings match their pins.")
 	elif args.check:
 		check(ROOT)
 	else:

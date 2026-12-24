@@ -1,10 +1,9 @@
 # Elvis (Stern, 2004)
 
 Coverage: **partial - every I/O address, controller binding, polarity, wiring detail, mechanism, variant and
-recreation note is source-reconciled; `spatial_placement` is missing because every lamp the retained table binds is an
-insert overlay without a bulb, the back-panel flashers and lamps and the Elvis spot light have no bulb object on the
-playfield, the shooter-lane exit switch 10 has no table object, several mechanism parts are projections, and no
-placement has been checked against the factory location drawings**
+recreation note is source-reconciled; `spatial_placement` is missing because the trough, the end-of-stroke contacts,
+the ramp and orbit gates, the raised lamps and flashers, the figure and the back panel are placed by the manual's one
+drawing or by the table alone, with nothing to check them against**
 
 ## Identity and evidence precedence
 
@@ -230,20 +229,29 @@ home switch 33 is closed with Elvis home, "closest to the Upper Playfield".
 
 ## Spatial status and why the record stays partial
 
-Placements come from the retained table's object centres, normalized over its exact bounds 952 x 2115, and stay
-`observed`. Projections: the trough switches 11-15 onto the release kicker `BallRelease`; the home switch 33, the
-stepper phases 25-28 and the legs and arms coils 29 and 30 onto the figure's stand primitive `pStand`; the 5-bank
-reset Q3 onto the mean of its five targets; each E.O.S. switch onto its flipper. Flashers 22 and 32 sit on the glow
-Lights centred on their modelled Flupper domes. The G.I. relay carries the six members of the table's G.I. collection
-that draw their bulb mesh (`gi9`, `gi10`, `gi11`, `gi13`, `gi14`, `gi27`), with no circuit assignment.
+The [spatial report](../../reports/spatial/stern/elvis-2004.md) lists the measurement of every placement. The two wiring
+drawings (PDF 120 and 122) are line drawings of the board from below, and `tools/wiring_drawing.py` computes their
+points; the location drawings (PDF 33, 35, 39) and the assembly view (PDF 84) are fitted to the bare board in the
+retained table's playfield picture. All of them count as one drawing, so they do not check each other.
 
-Not placed: every lamp (the table fades insert Lights without a bulb, or draws 57-78 with Flasher overlays), the back
-panel flashers 20 and 21 (the table's Flupper domes `Flasherbase4`, `Flasherbase5` and `Flasherbase6` stand on the
-back panel's plane behind the playfield's rear edge), the upper right flipper flasher 23 and the other 26 G.I.
-collection members (bulb-mode Lights that show no bulb mesh and sit on no modelled socket), the Elvis spot light 31 (two
-Flasher overlays) and the shooter-lane exit switch 10 (no object). Completing the record needs the factory lamp, switch and coil location drawings (DR. 5,
-DR. 4 and DR. 7) fitted to the table by a callout check, the back panel placed by the elevation rule, and the G.I.
-sockets matched to the drawing's circuit discs.
+- **Validated:** the lamps 1-59, 63 and 64, the lane switches, targets, saucers, bumpers, flippers, slingshots, magnet
+  and hotel lock, where the retained table's object and a drawing agree; the four sling contacts and 31 G.I. sockets, where
+  a drawing meets an opening or a drilled hole of the bare board.
+- **Observed, placed by the drawings:** the shooter-lane exit gate 10, the trough 11-15 with Q1, the gates 26, 27, 30, 31 and
+  47, the end-of-stroke contacts 81 and 83, the flashers 20-23 and 31, the lamps 60-62 and 65-78, the two G.I. reflectors
+  and the back panel's ten G.I. bulbs. The retained table had put the trough on its release kicker, 0.06 to 0.17 away,
+  and the gates 0.03 to 0.08 away.
+- **Observed, placed by the table:** the right ramp exit 28, the figure (33, Q25-Q30), the hotel door (63, Q19) and the
+  control gate Q8. The table's switch 28 lies where the switch location drawing prints the number 51, so check it before
+  relying on it.
+
+The KING targets 36-39 are placed with the figure at home. The 46 G.I. emitters off the coin door make up the count the G.I.
+page prints; the coin door's two are not placed.
+
+Completing the record takes a sharp photograph of the underside of a production board with the trough and both lower
+flipper assemblies in view, and photographs from above, from two sides, of the ramps' gates, the hotel, the two plates with
+bulbs, the reflectors, the figure and the back panel. IPDB's underside photographs (42 and 43) show a prototype at 480 by
+640 pixels, too coarse for that.
 
 ## Author construction checklist
 
