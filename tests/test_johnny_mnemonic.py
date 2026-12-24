@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
+import math
 import os
 import re
 import sys
@@ -13,13 +15,19 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
-DEFINITION_PATH = ROOT / "machines" / "partial" / "williams" / "johnny-mnemonic-1995.json"
+DEFINITION_PATH = ROOT / "machines" / "author-ready" / "williams" / "johnny-mnemonic-1995.json"
 SEED_PATH = ROOT / "tools" / "seeds" / "williams" / "johnny-mnemonic-1995.json"
-AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "williams" / "johnny-mnemonic-1995.json"
+PARTIAL_PATH = ROOT / "machines" / "partial" / "williams" / "johnny-mnemonic-1995.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "williams" / "johnny-mnemonic-1995.md"
 SPATIAL_REPORT_PATH = ROOT / "reports" / "spatial" / "williams" / "johnny-mnemonic-1995.json"
 CATALOG_PATH = ROOT / "catalog" / "pinmame.json"
 MACHINE_ID = "williams.johnny-mnemonic.1995"
+NEW_SEEDS = {
+	"photo_register_seed_sha256": "johnny-mnemonic-1995-photo-register.json",
+	"camera_seed_sha256": "johnny-mnemonic-1995-cameras.json",
+	"underside_camera_seed_sha256": "johnny-mnemonic-1995-underside-cameras.json",
+	"callout_seed_sha256": "johnny-mnemonic-1995-callouts.json",
+}
 
 DRIVER_IDS = {"jm_12r", "jm_12b", "jm_05r"}
 MATRIX_ADDRESSES = {column * 10 + row for column in range(1, 9) for row in range(1, 9)}
@@ -58,18 +66,18 @@ class JohnnyMnemonicTests(unittest.TestCase):
 		cls.sources = {source["id"]: source for source in cls.definition["sources"]}
 		cls.mechanisms = {mechanism["id"]: mechanism for mechanism in cls.definition["mechanisms"]}
 
-	def test_identity_and_honest_partial_coverage(self) -> None:
+	def test_identity_and_author_ready_coverage(self) -> None:
 		machine = self.definition["machine"]
 		self.assertEqual((MACHINE_ID, "Johnny Mnemonic", "Williams", 1995), (machine["id"], machine["name"], machine["manufacturer"], machine["year"]))
 		self.assertEqual((3683, "GR6W8-Mb55B", "physical_pinball"), (machine["ipdb_id"], machine["opdb_id"], machine["kind"]))
 		coverage = self.definition["coverage"]
-		self.assertEqual("partial", coverage["status"])
-		self.assertEqual(["spatial_placement"], coverage["missing"])
-		self.assertEqual("observed", coverage["dimensions"]["spatial_placement"])
+		self.assertEqual("author_ready", coverage["status"])
+		self.assertEqual([], coverage["missing"])
+		self.assertEqual("validated", coverage["dimensions"]["spatial_placement"])
 		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual("pinmame.wpc-security", self.definition["controller"]["platform"])
 		self.assertEqual({"path": "knowledge/williams/johnny-mnemonic-1995.md", "status": "complete"}, self.definition["knowledge"])
-		self.assertFalse(AUTHOR_READY_PATH.exists())
+		self.assertFalse(PARTIAL_PATH.exists())
 
 	def test_catalog_maps_exactly_the_three_drivers_here(self) -> None:
 		catalog = load_json(CATALOG_PATH)
@@ -112,10 +120,18 @@ class JohnnyMnemonicTests(unittest.TestCase):
 			self.assertIn(f"copies public {source} into this address", device["physical"]["notes"])
 			self.assertIn(f"switch {address}", self.switches[source]["physical"]["notes"])
 
-	def test_hand_sensors_ride_the_hand(self) -> None:
-		for address in (12, 37, 74, 75, 76, 77):
-			self.assertEqual("internal_nonvisual", self.switches[address]["spatial"]["reason"])
-		self.assertEqual("internal_nonvisual", self.switches[115]["spatial"]["reason"])
+	def test_hand_sensors_stand_at_their_own_drive(self) -> None:
+		import curate_johnny_mnemonic as curator
+
+		expected = {12: (0.163, 0.016), 37: (0.237, 0.079), 74: (0.139, 0.022), 75: (0.139, 0.021), 76: (0.231, 0.022), 77: (0.231, 0.021)}
+		self.assertEqual(expected, {address: first_xy(self.switches[address]) for address in expected})
+		# The X pair shares the fixed bracket with the X home switch; the Y pair travels with the carriage.
+		seed = load_json(ROOT / curator.CALLOUT_SEED_RELATIVE)
+		self.assertEqual({74: "76", 75: "77", 76: "74", 77: "75"}, {address: seed["measurements"][f"switch.matrix-{address}.sensor"]["callout"] for address in (74, 75, 76, 77)})
+		for address in (74, 75, 76, 77):
+			self.assertIn("read as exchanged", self.switches[address]["physical"]["notes"])
+		self.assertEqual(first_xy(self.solenoids[6]), first_xy(self.switches[115]))
+		self.assertIn("no callout", self.switches[115]["physical"]["notes"])
 		self.assertEqual({"A-20533.1"}, {self.switches[address]["physical"]["part_number"] for address in (74, 75, 76, 77)})
 		self.assertEqual({"5647-12693-06"}, {self.switches[address]["physical"]["part_number"] for address in (12, 37)})
 
@@ -173,37 +189,45 @@ class JohnnyMnemonicTests(unittest.TestCase):
 		self.assertLess(first_xy(self.solenoids[47])[0], first_xy(self.solenoids[45])[0])
 		self.assertLess(first_xy(self.solenoids[19])[0], first_xy(self.solenoids[20])[0])
 
-	def test_observed_and_unplaced_records_are_exactly_the_disclosed_ones(self) -> None:
-		observed = set()
-		unplaced = set()
+	def test_every_device_is_placed_or_carries_a_controlled_reason(self) -> None:
 		ids = []
 		for device in self.definition["inputs"] + self.definition["outputs"]:
-			key = (device["binding"]["group"], device["binding"]["device"])
-			spatial = device.get("spatial")
-			if spatial is None:
-				unplaced.add(key)
-				continue
+			spatial = device["spatial"]
 			if spatial["status"] == "not_applicable":
 				continue
-			if spatial["status"] == "observed":
-				observed.add(key)
+			self.assertEqual("validated", spatial["status"], device["id"])
 			for placement in spatial["placements"]:
 				ids.append(placement["id"])
 				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
-				self.assertEqual(spatial["status"], placement["provenance"]["status"])
+				self.assertEqual("validated", placement["provenance"]["status"])
 		self.assertEqual(len(ids), len(set(ids)))
-		expected = {("pinmame.output.gi", 0), ("pinmame.output.gi", 1), ("pinmame.output.gi", 2), ("pinmame.input.switch", 31)}
-		expected |= {("pinmame.output.solenoid", address) for address in (5, 17, 18, 19, 20, 25, 26, 27, 28)}
-		self.assertEqual(expected, observed)
-		self.assertEqual({("pinmame.output.gi", 3)}, unplaced)
-		self.assertEqual((10, 11, 12), tuple(len(self.gis[address]["spatial"]["placements"]) for address in (0, 1, 2)))
 		self.assertEqual("cabinet_or_service", self.gis[4]["spatial"]["reason"])
 
-	def test_clear_matrix_coil_follows_its_drawing_callout(self) -> None:
-		device = self.solenoids[5]
-		self.assertEqual("observed", device["spatial"]["status"])
-		self.assertEqual((0.828, 0.038), first_xy(device))
-		self.assertNotEqual(first_xy(self.switches[62]), first_xy(device))
+	def test_playfield_gi_bulbs(self) -> None:
+		for address, count in {0: 11, 1: 11, 2: 12}.items():
+			placements = self.gis[address]["spatial"]["placements"]
+			self.assertEqual([f"gi.string-{address + 1}.emitter.{index}" for index in range(1, count + 1)], [item["id"] for item in placements])
+			self.assertEqual(count, self.gis[address]["physical"]["quantity"])
+		self.assertEqual(["gi.string-4.emitter"], [item["id"] for item in self.gis[3]["spatial"]["placements"]])
+		self.assertEqual((0.161, 0.249), first_xy(self.gis[3]))
+		self.assertEqual(1, self.gis[3]["physical"]["quantity"])
+		self.assertIn("hidden in every photograph", self.gis[3]["physical"]["notes"])
+		self.assertIn("by elimination", self.gis[0]["physical"]["notes"])
+		# The jet bumpers carry one bulb each, at the bumper's centre.
+		for string, index, coil in ((1, 11, 13), (2, 11, 12), (2, 12, 11)):
+			placement = self.gis[string]["spatial"]["placements"][index - 1]
+			self.assertEqual(first_xy(self.solenoids[coil]), (placement["x"], placement["y"]))
+			self.assertIn("do not settle", self.gis[string]["physical"]["notes"])
+
+	def test_the_gi_excerpt_has_one_row_per_published_bulb(self) -> None:
+		text = (ROOT / "evidence/excerpts" / MACHINE_ID / "gi-sockets-and-wires.md").read_text(encoding="utf-8")
+		rows = re.findall(r"(?m)^\| ([\d.]+) \| (\d) \|", text)
+		expected = [(f"{address + 1}.{index}", str(address + 1)) for address in (0, 1, 2) for index in range(1, len(self.gis[address]["spatial"]["placements"]) + 1)]
+		self.assertEqual([*expected, ("4", "4")], rows)
+
+	def test_clear_matrix_coil_is_not_a_matrix_hole(self) -> None:
+		self.assertEqual((0.852, 0.04), first_xy(self.solenoids[5]))
+		self.assertNotIn("hangs below", self.solenoids[5]["physical"]["notes"])
 
 	def test_connector_list_readings_are_disclosed(self) -> None:
 		self.assertIn("read as the device's name", self.solenoids[28]["physical"]["notes"])
@@ -213,12 +237,101 @@ class JohnnyMnemonicTests(unittest.TestCase):
 		self.assertIn("J134", self.lamps[11]["physical"]["notes"])
 		self.assertNotIn("quantity", self.lamps[88]["physical"])
 
-	def test_drawing_measured_flashers_cite_the_fit(self) -> None:
-		for address in (5, 17, 18, 19, 20, 25, 26, 27, 28):
+	def test_flashers_stand_where_their_measurements_put_them(self) -> None:
+		expected = {17: (0.279, 0.261), 18: (0.473, 0.329), 19: (0.198, 0.75), 20: (0.708, 0.751), 25: (0.058, 0.289), 26: (0.945, 0.196), 27: (0.283, 0.107), 28: (0.928, 0.037)}
+		self.assertEqual(expected, {address: first_xy(self.solenoids[address]) for address in expected})
+		for address in (5, *expected):
 			refs = self.solenoids[address]["spatial"]["placements"][0]["provenance"]["source_refs"]
-			self.assertIn("human-review.johnny-mnemonic.solenoid-drawing-fit", refs)
-			for value in first_xy(self.solenoids[address]):
-				self.assertEqual(value, round(value, 3))
+			self.assertIn("human-review.johnny-mnemonic.drawing-callouts", refs)
+		self.assertIn("hidden behind the sign", self.solenoids[18]["physical"]["notes"])
+		self.assertIn("only support it", self.solenoids[28]["physical"]["notes"])
+
+	def test_the_register_measures_every_socket_on_the_wood(self) -> None:
+		import curate_johnny_mnemonic as curator
+
+		register = curator.photo_register()
+		published = {item["id"]: (item["x"], item["y"]) for address in (0, 1, 2) for item in self.gis[address]["spatial"]["placements"]}
+		self.assertEqual(set(published) - set(curator.JET_BUMPER_BULBS), set(register["positions"]) - {"insert of flasher 17"})
+		for name, item in register["positions"].items():
+			self.assertTrue(item["enclosed"], name)
+			self.assertTrue(item["checks"], name)
+			self.assertLess(max(check["offset"] for check in item["checks"]), 0.0025, name)
+			if name in published:
+				self.assertLess(math.dist(published[name], (item["x"], item["y"])), 0.001, name)
+
+	def test_the_register_refuses_a_moved_hole_and_a_moved_bumper(self) -> None:
+		import curate_johnny_mnemonic as curator
+
+		original = load_json(ROOT / curator.REGISTER_SEED_RELATIVE)
+		seed = copy.deepcopy(original)
+		hole = seed["bumpers"]["gi.string-3.emitter.12"][0]
+		seed["pages"]["bare-top"]["reads"][hole]["pixel"][0] += 60
+		with self.assertRaises(RuntimeError):
+			curator.photo_register(seed)
+		seed = copy.deepcopy(original)
+		position = seed["positions"]["gi.string-1.emitter.8"]
+		seed["pages"][position["page"]]["reads"][position["read"]]["pixel"][1] += 90
+		with self.assertRaises((RuntimeError, ValueError)):
+			curator.photo_register(seed)
+
+	def test_the_cameras_refuse_a_moved_read_and_foreign_table_points(self) -> None:
+		import curate_johnny_mnemonic as curator
+
+		original = load_json(ROOT / curator.CAMERA_SEED_RELATIVE)
+		seed = copy.deepcopy(original)
+		seed["photos"]["13"]["reads"]["spotlight bulb"][0] += 200
+		with self.assertRaises(ValueError):
+			curator.camera_result(seed)
+		seed = copy.deepcopy(original)
+		seed["table_objects"]["dome 19"][0] += 0.01
+		with self.assertRaises(RuntimeError):
+			curator.camera_result(seed)
+		# The reads left out are named, and with them no part moves by more than 0.003.
+		parts = curator.camera_result()["parts"]
+		for name, omitted in original["omitted_reads"].items():
+			if name in parts:
+				self.assertFalse(set(omitted["photos"]) & set(original["parts"][name]["reads"]), name)
+				moved = max(abs(parts[name][axis] - omitted["with_them"][axis]) for axis in ("x", "y"))
+				self.assertLessEqual(round(moved, 3), 0.003, name)
+
+	def test_the_underside_cameras_refuse_a_moved_read(self) -> None:
+		import curate_johnny_mnemonic as curator
+
+		result = curator.underside_result()["parts"]
+		# The coil sits in its cutout, the globe hangs well below the wood.
+		self.assertLess(result["clear matrix coil"]["depth_range"][1], 0)
+		self.assertGreater(result["flasher 27 bulb"]["depth_range"][0], 100)
+		seed = load_json(ROOT / curator.UNDERSIDE_SEED_RELATIVE)
+		seed["photos"]["92"]["reads"]["coil centre"][0] += 80
+		with self.assertRaises(RuntimeError):
+			curator.underside_result(seed)
+
+	def test_moved_placements_are_refused(self) -> None:
+		import curate_johnny_mnemonic as curator
+
+		placements = curator.drawing_callouts.placements_of(self.definition)
+		curator.placement_checks(placements)
+		for name in (
+			"device.jets-flasher.emitter", "device.crazy-bobs-flasher.emitter", "device.left-ramp-flasher.emitter", "device.hand-popper-flasher.emitter",
+			"device.right-back-panel-flasher.emitter", "device.clear-matrix.effect", "gi.string-4.emitter", "switch.matrix-12.sensor", "switch.matrix-76.sensor",
+		):
+			moved = {**placements, name: (placements[name][0] + 0.03, placements[name][1])}
+			with self.assertRaises((RuntimeError, ValueError), msg=name):
+				curator.placement_checks(moved)
+		left, right = "device.left-slingshot-flasher.emitter", "device.right-slingshot-flasher.emitter"
+		with self.assertRaises((RuntimeError, ValueError)):
+			curator.placement_checks({**placements, left: placements[right], right: placements[left]})
+
+	def test_the_report_pins_the_seeds_and_names_the_weaker_points(self) -> None:
+		report = load_json(SPATIAL_REPORT_PATH)
+		self.assertEqual(("pinmame-spatial-audit", "validated", []), (report["format"], report["status"], report["blockers"]))
+		for key, name in NEW_SEEDS.items():
+			path = ROOT / "tools/seeds/williams" / name
+			self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), report["source_hashes"][key])
+			self.assertEqual(report["source_hashes"]["photographs_manifest_sha256"], load_json(path)["retained_artifacts"]["manifest_sha256"])
+		# A place measured on the photographs is not listed as confirmed by them.
+		self.assertFalse(set(report["placed_by_photographs"]) & set(report["second_measurements"]))
+		self.assertIn("## Weaker points", SPATIAL_REPORT_PATH.with_suffix(".md").read_text(encoding="utf-8"))
 
 	def test_every_used_actuator_belongs_to_a_mechanism(self) -> None:
 		actuators = {actuator for mechanism in self.definition["mechanisms"] for actuator in mechanism["actuators"]}
@@ -354,14 +467,17 @@ class JohnnyMnemonicRetainedEvidenceTests(unittest.TestCase):
 		):
 			self.assertEqual(digest, hashlib.sha256((root / name).read_bytes()).hexdigest(), name)
 
-	def test_drawing_measured_placements_equal_the_fit_output(self) -> None:
-		import curate_johnny_mnemonic as curator
-
-		root = self._root("PINMAME_REVIEW_ARTIFACTS_ROOT") / "johnny-mnemonic"
-		output = (root / "fit_solenoid_drawing.out.txt").read_text(encoding="utf-8")
-		measured = {int(number): (float(x), float(y)) for number, x, y in re.findall(r"(?m)^  (\d+): px \(\d+,\d+\) -> table \([^)]*\) normalized \(([\d.]+), ([\d.]+)\)", output)}
-		expected = {**{address: xy for address, (xy, _) in curator.DRAWING_FLASHER_POSITIONS.items()}, **{address: xy for address, (xy, _) in curator.DRAWING_COIL_POSITIONS.items()}}
-		self.assertEqual(expected, {address: measured[address] for address in expected})
+	def test_retained_photographs_match_the_seeds(self) -> None:
+		root = self._root("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		folder = root / "johnny-mnemonic" / "photographs"
+		digest = hashlib.sha256((folder / "manifest.json").read_bytes()).hexdigest()
+		for name in NEW_SEEDS.values():
+			seed = load_json(ROOT / "tools/seeds/williams" / name)
+			self.assertEqual({"directory": "johnny-mnemonic/photographs", "manifest_sha256": digest}, seed["retained_artifacts"])
+			for key, item in {**seed.get("pages", {}), **seed.get("photos", {})}.items():
+				self.assertEqual(item["image"]["sha256"], hashlib.sha256((root / item["image"]["path"]).read_bytes()).hexdigest(), key)
+		for item in load_json(folder / "manifest.json")["files"]:
+			self.assertEqual(item["sha256"], hashlib.sha256((folder / item["path"]).read_bytes()).hexdigest(), item["path"])
 
 	def test_retained_archive_table_hashes(self) -> None:
 		import curate_johnny_mnemonic as curator
@@ -374,13 +490,6 @@ class JohnnyMnemonicRetainedEvidenceTests(unittest.TestCase):
 		manifest = load_json(root / "extracted-vpxtool.manifest.json")
 		self.assertEqual(canonical_bytes(curator.build_extraction_manifest(root / "Johnny Mnemonic (Williams 1995)")), canonical_bytes(manifest))
 		self.assertEqual(curator.ARCHIVE_MANIFEST_SHA256, hashlib.sha256(canonical_bytes(manifest)).hexdigest())
-
-	def test_retained_drawing_fit_hashes(self) -> None:
-		import curate_johnny_mnemonic as curator
-
-		root = self._root("PINMAME_REVIEW_ARTIFACTS_ROOT") / "johnny-mnemonic"
-		self.assertEqual(curator.DRAWING_FIT_SHA256, hashlib.sha256((root / "fit_solenoid_drawing.py").read_bytes()).hexdigest())
-		self.assertEqual(curator.DRAWING_FIT_OUTPUT_SHA256, hashlib.sha256((root / "fit_solenoid_drawing.out.txt").read_bytes()).hexdigest())
 
 
 if __name__ == "__main__":

@@ -1,11 +1,11 @@
 # Johnny Mnemonic (Williams 1995)
 
-Coverage: **partial**. Every address is enumerated and named, and construction, polarity, mechanism
+Coverage: **author-ready**. Every address is enumerated and named; construction, polarity, mechanism
 and variant facts are validated from the factory operations manual, its service bulletins, pinned
-PinMAME and the retained known-working table, and no conflict is open. It stays partial on spatial
-placement alone: the retained table has no flasher sockets, so seven flashers and the Clear Matrix
-coil are measured on the manual's location drawing and stay observed; G.I. string 4 has no
-coordinate at all; and the playfield G.I. sockets come only from the table's G.I. collections.
+PinMAME and the retained known-working table; and no conflict is open. The table models neither the
+flashers nor the Clear Matrix coil nor the string 4 lamp at their places, so those come from the
+manual's location drawing and from photographs of real machines. The spatial report lists the weaker
+placements.
 
 ## Identity and drivers
 
@@ -33,6 +33,9 @@ coordinate at all; and the playfield G.I. sockets come only from the table's G.I
 - Pinned PinMAME `jm.c`, `wpc.c` and `core.c`.
 - The retained known-working VPW Johnny Mnemonic v1.2.2 table and its script, and, as corroboration
   from the same lineage, the corpus script `Johnny_Mnemonic_1.3.vbs`.
+- Photographs from nine Pinside topics: a bare playfield from both sides, three wired undersides and
+  close views of the raised parts. They place the G.I. sockets, the Clear Matrix coil, flashers 18 and
+  27 and the spotlight, and show which wires reach each socket.
 
 ## Controller facts a recreation needs
 
@@ -63,6 +66,11 @@ coordinate at all; and the playfield G.I. sockets come only from the table's G.I
   Violet); the White-colour pins are the 6.8Vac feeds. The connector list agrees (J121 to the playfield, J120 to the insert panel),
   except that it prints string 4's J121-5 return 'G.I. to insert panel'; every other J121 pin runs to
   the playfield, so that is read as a misprint.
+- G.I. bulbs on the playfield: 11 on string 1, 11 on string 2, 12 on string 3 and one on string 4. The
+  manual prints no bulb list, so these are counted on photographs. String 4's bulb is the spotlight on
+  the left ramp, a socket in a bracket aimed at the hand (04-10094 Reflector and Socket). The retained
+  table has no bulb for string 1's eleventh socket and parks string 4's light at the cabinet edge.
+  The excerpt `gi-sockets-and-wires.md` says how each bulb's string was settled.
 - The country DIP chart on the quick-reference sheet sets SW1/SW2 Off and SW3/SW4 On for every
   country; America is all On from SW3 to SW8.
 
@@ -110,7 +118,7 @@ lamp matrix numbers the nine lamps in the opposite order (lamp 51 is "Cyber Matr
 
 Per the rules, three locked balls start Cyberspace Multiball and the placement of the locked balls
 determines its jackpot shots. Solenoid 5, Clear Matrix, drives a plunger, link and pivot arm on the
-assembly's base, which rides two nylined bearings; the location drawing puts the coil at the matrix's
+assembly's base, which rides two nylined bearings; the coil sits in a cutout behind the matrix's
 right rear corner. The retained script models the stroke as kicking every held ball out.
 
 ### Diverters
@@ -137,6 +145,12 @@ sits at the top of the left orbit and its right diverter at the rear, just right
 - The switch matrix's row-6 header prints `U209-7`; every other row prints `J209-n`.
 - Switch 36's parts entry prints A-16909 for both LED and transistor; the popper assembly gives
   A-16908 (LED) and A-16909 (phototransistor).
+- The switch-locations drawing ends the callouts of encoders 74/75 (X) on the travelling carriage and
+  those of 76/77 (Y) at the fixed left bracket. The Hand Assembly drawing puts each encoder board on
+  its own motor, the X motor on the fixed bracket and the Y motor on the carriage, so the record reads
+  the two pairs of callouts as exchanged. The solenoid-locations drawing exchanges the motor lines
+  21/22 and 23/24 the same way. The retained script's left/right mechanism uses 21/22, 12, 74 and 75
+  together, which supports the reading. No photograph shows the boards.
 - The matrix labels F6-F8 with the generic upper-flipper names; the switch-locations list prints them
   Not Used.
 - Lamp 87's assembly is printed `20-663-21`, the switch list prints `20-9663-21`.
@@ -151,11 +165,21 @@ sits at the top of the left orbit and its right diverter at the rear, just right
   drive), and the flashlamp wiring page prints that wire BLK-ORG.
 - The solenoid table repeats the header 'Voltage Connections' over its drive-connection columns.
 
-## What would complete the record
+## Where the flashers stand
 
-A socket-level survey of a real machine (or a table that models the flasher and G.I. sockets) giving
-positions for flashers 17-20 and 25-28, the Clear Matrix coil and every playfield G.I. bulb by
-string, including string 4 (the table's string-4 lightmap covers the upper-left playfield, a region
-lead only). The location drawing shows an unlabelled dome at the far left beside the
-jets; the record places the Left Ramp Flasher (25) there because the 2020 archive table (Alessio) drives its
-solenoid-25 glow at the same spot, but no source confirms it.
+- 17 lights an insert between the left and right jet bumpers. 19 and 20 are red domes over the
+  slingshots, 25 a blue dome on the left ramp at the left rail, 26 a blue dome beside the right loop,
+  and 28 a red dome at the right end of the back panel.
+- 18 is hidden behind the upper right corner of the Crazy Bob's sign. The record places it at the rivet
+  there.
+- 27 hangs in the popper's frame three to four inches below the wood.
+- The location drawing prints no callout 25. Its one unlabelled circle stands where photographs show the
+  only dome on the left ramp, and the 2020 archive table (Alessio) drives its solenoid-25 glow there.
+
+## Open points that do not change a recreation much
+
+- String 1's bulb 8 is assigned by elimination, because the stripe on its white wires is too small to
+  name. The three jet bumper bulbs take their strings from the retained table.
+- String 4's lead is hidden for a short stretch between the cable passage and the ramp's edge.
+- One machine has a silver cone at the right slingshot. No other photographed machine has it, so it is
+  taken as an owner's addition and not recorded.

@@ -13,13 +13,11 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "observed",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -569,7 +567,7 @@
       "normally_closed": false,
       "physical": {
         "location": "hand assembly (A-20500)",
-        "notes": "Printed switch-matrix drive column 1, return row 2. Home switch of the X (left/right) hand drive: one of the two 5647-12693-06 mini micro switches of the A-20500 Hand Assembly. Service Bulletin SB 85 lists a home switch in each drive. With LibPinMAME's default of mechanics handling off, the host supplies this switch; with mechanics bits 0 (X) and 1 (Y) enabled, pinned jm_handleMech drives it from its own hand position every update. No playfield coordinate is recorded: the sensor rides the hand drive at the rear left.",
+        "notes": "Printed switch-matrix drive column 1, return row 2. Home switch of the X (left/right) hand drive: one of the two 5647-12693-06 mini micro switches of the A-20500 Hand Assembly. Service Bulletin SB 85 lists a home switch in each drive. With LibPinMAME's default of mechanics handling off, the host supplies this switch; with mechanics bits 0 (X) and 1 (Y) enabled, pinned jm_handleMech drives it from its own hand position every update. It stands on the fixed bracket at the left end of the back panel, where the switch-location drawing (printed 2-35) shows it; good to about 0.01.",
         "part_number": "5647-12693-06",
         "switch_type": "microswitch"
       },
@@ -583,14 +581,23 @@
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.williams.johnny-mnemonic.1995.operations-manual"
-          ],
-          "status": "validated"
-        },
-        "reason": "internal_nonvisual",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "switch.matrix-12.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.johnny-mnemonic.1995.operations-manual",
+                "human-review.johnny-mnemonic.drawing-callouts"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.163,
+            "y": 0.016
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-Security CPU board",
@@ -1400,7 +1407,7 @@
                 "vpx-table.johnny-mnemonic-vpw-1-2-2",
                 "manual.williams.johnny-mnemonic.1995.operations-manual"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1408,7 +1415,7 @@
             "y": 0.870418
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-Security CPU board",
@@ -1717,7 +1724,7 @@
       "normally_closed": false,
       "physical": {
         "location": "hand assembly (A-20500)",
-        "notes": "Printed switch-matrix drive column 3, return row 7. Home switch of the Y (in/out) hand drive: one of the two 5647-12693-06 mini micro switches of the A-20500 Hand Assembly. Service Bulletin SB 85 lists a home switch in each drive. With LibPinMAME's default of mechanics handling off, the host supplies this switch; with mechanics bits 0 (X) and 1 (Y) enabled, pinned jm_handleMech drives it from its own hand position every update. No playfield coordinate is recorded: the sensor rides the hand drive at the rear left.",
+        "notes": "Printed switch-matrix drive column 3, return row 7. Home switch of the Y (in/out) hand drive: one of the two 5647-12693-06 mini micro switches of the A-20500 Hand Assembly. Service Bulletin SB 85 lists a home switch in each drive. With LibPinMAME's default of mechanics handling off, the host supplies this switch; with mechanics bits 0 (X) and 1 (Y) enabled, pinned jm_handleMech drives it from its own hand position every update. It travels with the hand's carriage, so the placement is where the switch-location drawing (printed 2-35) shows it with the hand parked at the left; good to about 0.01.",
         "part_number": "5647-12693-06",
         "switch_type": "microswitch"
       },
@@ -1731,14 +1738,23 @@
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.williams.johnny-mnemonic.1995.operations-manual"
-          ],
-          "status": "validated"
-        },
-        "reason": "internal_nonvisual",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "switch.matrix-37.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.johnny-mnemonic.1995.operations-manual",
+                "human-review.johnny-mnemonic.drawing-callouts"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.237,
+            "y": 0.079
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-Security CPU board",
@@ -3341,7 +3357,7 @@
       "normally_closed": true,
       "physical": {
         "location": "hand assembly (A-20500)",
-        "notes": "Printed switch-matrix drive column 7, return row 4. Printed shaded \"Opto, Typically Closed\" on the switch matrix. Pinned PinMAME's jmGameData inverted-switch mask normalizes this address, so the public state is already normalized and must not be inverted again. One of the two Sharp GP1A52HR slotted interrupters on an A-20533 Position Encoder Board of the X (left/right) hand drive, reading the drive's opto wheel (04-10255); the two outputs of one board form a quadrature pair (manual printed 3-21). The matrix prints the Y pair as 76 'Encoder B' and 77 'Encoder A'. A quadrature channel has no resting state, so normally_closed records only the platform rule for masked WPC matrix inputs: PinMAME inverts this address, so the raw matrix contact is closed whenever the public state is 0. The hand motors circuit (printed 3-21) draws the encoder rows 4-7 on J209-5/6/7/8, while the switch matrix prints rows 4-7 on J209-4/5/7/8; the matrix is recorded. With LibPinMAME's default of mechanics handling off, the host supplies this switch; with mechanics bits 0 (X) and 1 (Y) enabled, pinned jm_handleMech drives it from its own hand position every update. No playfield coordinate is recorded: the sensor rides the hand drive at the rear left.",
+        "notes": "Printed switch-matrix drive column 7, return row 4. Printed shaded \"Opto, Typically Closed\" on the switch matrix. Pinned PinMAME's jmGameData inverted-switch mask normalizes this address, so the public state is already normalized and must not be inverted again. One of the two Sharp GP1A52HR slotted interrupters on an A-20533 Position Encoder Board of the X (left/right) hand drive, reading the drive's opto wheel (04-10255); the two outputs of one board form a quadrature pair (manual printed 3-21). The matrix prints the Y pair as 76 'Encoder B' and 77 'Encoder A'. A quadrature channel has no resting state, so normally_closed records only the platform rule for masked WPC matrix inputs: PinMAME inverts this address, so the raw matrix contact is closed whenever the public state is 0. The hand motors circuit (printed 3-21) draws the encoder rows 4-7 on J209-5/6/7/8, while the switch matrix prints rows 4-7 on J209-4/5/7/8; the matrix is recorded. With LibPinMAME's default of mechanics handling off, the host supplies this switch; with mechanics bits 0 (X) and 1 (Y) enabled, pinned jm_handleMech drives it from its own hand position every update. It stands on the fixed bracket at the left end of the back panel, where the switch-location drawing (printed 2-35) shows it; good to about 0.01. That drawing ends callouts 74/75 on the carriage and 76/77 at the fixed bracket. The Hand Assembly drawing (printed 2-27) puts each encoder board on its own motor, the X motor on the fixed bracket with the X home switch and the Y motor on the carriage, so the two pairs of callouts are read as exchanged. The solenoid location drawing (printed 2-37) exchanges the motor lines 21/22 and 23/24 the same way. The retained script moves the hand left and right with 21/22, 12, 74 and 75 as one mechanism, and only a fixed motor can turn the screw that moves the carriage.",
         "part_number": "A-20533.1",
         "switch_type": "opto"
       },
@@ -3355,14 +3371,23 @@
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.williams.johnny-mnemonic.1995.operations-manual"
-          ],
-          "status": "validated"
-        },
-        "reason": "internal_nonvisual",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "switch.matrix-74.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.johnny-mnemonic.1995.operations-manual",
+                "human-review.johnny-mnemonic.drawing-callouts"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.139,
+            "y": 0.022
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-Security CPU board",
@@ -3391,7 +3416,7 @@
       "normally_closed": true,
       "physical": {
         "location": "hand assembly (A-20500)",
-        "notes": "Printed switch-matrix drive column 7, return row 5. Printed shaded \"Opto, Typically Closed\" on the switch matrix. Pinned PinMAME's jmGameData inverted-switch mask normalizes this address, so the public state is already normalized and must not be inverted again. One of the two Sharp GP1A52HR slotted interrupters on an A-20533 Position Encoder Board of the X (left/right) hand drive, reading the drive's opto wheel (04-10255); the two outputs of one board form a quadrature pair (manual printed 3-21). The matrix prints the Y pair as 76 'Encoder B' and 77 'Encoder A'. A quadrature channel has no resting state, so normally_closed records only the platform rule for masked WPC matrix inputs: PinMAME inverts this address, so the raw matrix contact is closed whenever the public state is 0. The hand motors circuit (printed 3-21) draws the encoder rows 4-7 on J209-5/6/7/8, while the switch matrix prints rows 4-7 on J209-4/5/7/8; the matrix is recorded. With LibPinMAME's default of mechanics handling off, the host supplies this switch; with mechanics bits 0 (X) and 1 (Y) enabled, pinned jm_handleMech drives it from its own hand position every update. No playfield coordinate is recorded: the sensor rides the hand drive at the rear left.",
+        "notes": "Printed switch-matrix drive column 7, return row 5. Printed shaded \"Opto, Typically Closed\" on the switch matrix. Pinned PinMAME's jmGameData inverted-switch mask normalizes this address, so the public state is already normalized and must not be inverted again. One of the two Sharp GP1A52HR slotted interrupters on an A-20533 Position Encoder Board of the X (left/right) hand drive, reading the drive's opto wheel (04-10255); the two outputs of one board form a quadrature pair (manual printed 3-21). The matrix prints the Y pair as 76 'Encoder B' and 77 'Encoder A'. A quadrature channel has no resting state, so normally_closed records only the platform rule for masked WPC matrix inputs: PinMAME inverts this address, so the raw matrix contact is closed whenever the public state is 0. The hand motors circuit (printed 3-21) draws the encoder rows 4-7 on J209-5/6/7/8, while the switch matrix prints rows 4-7 on J209-4/5/7/8; the matrix is recorded. With LibPinMAME's default of mechanics handling off, the host supplies this switch; with mechanics bits 0 (X) and 1 (Y) enabled, pinned jm_handleMech drives it from its own hand position every update. It stands on the fixed bracket at the left end of the back panel, where the switch-location drawing (printed 2-35) shows it; good to about 0.01. That drawing ends callouts 74/75 on the carriage and 76/77 at the fixed bracket. The Hand Assembly drawing (printed 2-27) puts each encoder board on its own motor, the X motor on the fixed bracket with the X home switch and the Y motor on the carriage, so the two pairs of callouts are read as exchanged. The solenoid location drawing (printed 2-37) exchanges the motor lines 21/22 and 23/24 the same way. The retained script moves the hand left and right with 21/22, 12, 74 and 75 as one mechanism, and only a fixed motor can turn the screw that moves the carriage.",
         "part_number": "A-20533.1",
         "switch_type": "opto"
       },
@@ -3405,14 +3430,23 @@
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.williams.johnny-mnemonic.1995.operations-manual"
-          ],
-          "status": "validated"
-        },
-        "reason": "internal_nonvisual",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "switch.matrix-75.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.johnny-mnemonic.1995.operations-manual",
+                "human-review.johnny-mnemonic.drawing-callouts"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.139,
+            "y": 0.021
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-Security CPU board",
@@ -3441,7 +3475,7 @@
       "normally_closed": true,
       "physical": {
         "location": "hand assembly (A-20500)",
-        "notes": "Printed switch-matrix drive column 7, return row 6. The printed row-6 header reads 'U209-7'; every other row prints J209-n, so the connector is recorded as J209-7. Printed shaded \"Opto, Typically Closed\" on the switch matrix. Pinned PinMAME's jmGameData inverted-switch mask normalizes this address, so the public state is already normalized and must not be inverted again. One of the two Sharp GP1A52HR slotted interrupters on an A-20533 Position Encoder Board of the Y (in/out) hand drive, reading the drive's opto wheel (04-10255); the two outputs of one board form a quadrature pair (manual printed 3-21). The matrix prints the Y pair as 76 'Encoder B' and 77 'Encoder A'. A quadrature channel has no resting state, so normally_closed records only the platform rule for masked WPC matrix inputs: PinMAME inverts this address, so the raw matrix contact is closed whenever the public state is 0. The hand motors circuit (printed 3-21) draws the encoder rows 4-7 on J209-5/6/7/8, while the switch matrix prints rows 4-7 on J209-4/5/7/8; the matrix is recorded. With LibPinMAME's default of mechanics handling off, the host supplies this switch; with mechanics bits 0 (X) and 1 (Y) enabled, pinned jm_handleMech drives it from its own hand position every update. No playfield coordinate is recorded: the sensor rides the hand drive at the rear left.",
+        "notes": "Printed switch-matrix drive column 7, return row 6. The printed row-6 header reads 'U209-7'; every other row prints J209-n, so the connector is recorded as J209-7. Printed shaded \"Opto, Typically Closed\" on the switch matrix. Pinned PinMAME's jmGameData inverted-switch mask normalizes this address, so the public state is already normalized and must not be inverted again. One of the two Sharp GP1A52HR slotted interrupters on an A-20533 Position Encoder Board of the Y (in/out) hand drive, reading the drive's opto wheel (04-10255); the two outputs of one board form a quadrature pair (manual printed 3-21). The matrix prints the Y pair as 76 'Encoder B' and 77 'Encoder A'. A quadrature channel has no resting state, so normally_closed records only the platform rule for masked WPC matrix inputs: PinMAME inverts this address, so the raw matrix contact is closed whenever the public state is 0. The hand motors circuit (printed 3-21) draws the encoder rows 4-7 on J209-5/6/7/8, while the switch matrix prints rows 4-7 on J209-4/5/7/8; the matrix is recorded. With LibPinMAME's default of mechanics handling off, the host supplies this switch; with mechanics bits 0 (X) and 1 (Y) enabled, pinned jm_handleMech drives it from its own hand position every update. It travels with the hand's carriage, so the placement is where the switch-location drawing (printed 2-35) shows it with the hand parked at the left; good to about 0.01. That drawing ends callouts 74/75 on the carriage and 76/77 at the fixed bracket. The Hand Assembly drawing (printed 2-27) puts each encoder board on its own motor, the X motor on the fixed bracket with the X home switch and the Y motor on the carriage, so the two pairs of callouts are read as exchanged. The solenoid location drawing (printed 2-37) exchanges the motor lines 21/22 and 23/24 the same way. The retained script moves the hand left and right with 21/22, 12, 74 and 75 as one mechanism, and only a fixed motor can turn the screw that moves the carriage.",
         "part_number": "A-20533.1",
         "switch_type": "opto"
       },
@@ -3455,14 +3489,23 @@
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.williams.johnny-mnemonic.1995.operations-manual"
-          ],
-          "status": "validated"
-        },
-        "reason": "internal_nonvisual",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "switch.matrix-76.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.johnny-mnemonic.1995.operations-manual",
+                "human-review.johnny-mnemonic.drawing-callouts"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.231,
+            "y": 0.022
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-Security CPU board",
@@ -3491,7 +3534,7 @@
       "normally_closed": true,
       "physical": {
         "location": "hand assembly (A-20500)",
-        "notes": "Printed switch-matrix drive column 7, return row 7. Printed shaded \"Opto, Typically Closed\" on the switch matrix. Pinned PinMAME's jmGameData inverted-switch mask normalizes this address, so the public state is already normalized and must not be inverted again. One of the two Sharp GP1A52HR slotted interrupters on an A-20533 Position Encoder Board of the Y (in/out) hand drive, reading the drive's opto wheel (04-10255); the two outputs of one board form a quadrature pair (manual printed 3-21). The matrix prints the Y pair as 76 'Encoder B' and 77 'Encoder A'. A quadrature channel has no resting state, so normally_closed records only the platform rule for masked WPC matrix inputs: PinMAME inverts this address, so the raw matrix contact is closed whenever the public state is 0. The hand motors circuit (printed 3-21) draws the encoder rows 4-7 on J209-5/6/7/8, while the switch matrix prints rows 4-7 on J209-4/5/7/8; the matrix is recorded. With LibPinMAME's default of mechanics handling off, the host supplies this switch; with mechanics bits 0 (X) and 1 (Y) enabled, pinned jm_handleMech drives it from its own hand position every update. No playfield coordinate is recorded: the sensor rides the hand drive at the rear left.",
+        "notes": "Printed switch-matrix drive column 7, return row 7. Printed shaded \"Opto, Typically Closed\" on the switch matrix. Pinned PinMAME's jmGameData inverted-switch mask normalizes this address, so the public state is already normalized and must not be inverted again. One of the two Sharp GP1A52HR slotted interrupters on an A-20533 Position Encoder Board of the Y (in/out) hand drive, reading the drive's opto wheel (04-10255); the two outputs of one board form a quadrature pair (manual printed 3-21). The matrix prints the Y pair as 76 'Encoder B' and 77 'Encoder A'. A quadrature channel has no resting state, so normally_closed records only the platform rule for masked WPC matrix inputs: PinMAME inverts this address, so the raw matrix contact is closed whenever the public state is 0. The hand motors circuit (printed 3-21) draws the encoder rows 4-7 on J209-5/6/7/8, while the switch matrix prints rows 4-7 on J209-4/5/7/8; the matrix is recorded. With LibPinMAME's default of mechanics handling off, the host supplies this switch; with mechanics bits 0 (X) and 1 (Y) enabled, pinned jm_handleMech drives it from its own hand position every update. It travels with the hand's carriage, so the placement is where the switch-location drawing (printed 2-35) shows it with the hand parked at the left; good to about 0.01. That drawing ends callouts 74/75 on the carriage and 76/77 at the fixed bracket. The Hand Assembly drawing (printed 2-27) puts each encoder board on its own motor, the X motor on the fixed bracket with the X home switch and the Y motor on the carriage, so the two pairs of callouts are read as exchanged. The solenoid location drawing (printed 2-37) exchanges the motor lines 21/22 and 23/24 the same way. The retained script moves the hand left and right with 21/22, 12, 74 and 75 as one mechanism, and only a fixed motor can turn the screw that moves the carriage.",
         "part_number": "A-20533.1",
         "switch_type": "opto"
       },
@@ -3505,14 +3548,23 @@
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.williams.johnny-mnemonic.1995.operations-manual"
-          ],
-          "status": "validated"
-        },
-        "reason": "internal_nonvisual",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "switch.matrix-77.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.johnny-mnemonic.1995.operations-manual",
+                "human-review.johnny-mnemonic.drawing-callouts"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.231,
+            "y": 0.021
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-Security CPU board",
@@ -4165,7 +4217,7 @@
       "normally_closed": false,
       "physical": {
         "location": "hand assembly (A-20500), inside the magnet can",
-        "notes": "Printed Fliptronic grounded switch F5 'BALL IN HAND' (Black-Violet, J906-4); the switch-locations list leaves the part cell blank and the A-20500 Hand Assembly lists the A-20612 Hand Switch Assembly. Service Bulletin SB 85: a leaf switch in the magnet can that the ball closes by its own weight; once it closes the ROM duty-cycles the magnet. PinMAME's Fliptronic column read is complemented as a whole on this generation, so 1 = ball in the hand; the F5 bit is outside jmGameData's flipper mask, so the host's value is never overwritten. The retained script writes 115 while it holds a ball under the hand. No playfield coordinate is recorded: the switch rides the moving hand.",
+        "notes": "Printed Fliptronic grounded switch F5 'BALL IN HAND' (Black-Violet, J906-4); the switch-locations list leaves the part cell blank and the A-20500 Hand Assembly lists the A-20612 Hand Switch Assembly. Service Bulletin SB 85: a leaf switch in the magnet can that the ball closes by its own weight; once it closes the ROM duty-cycles the magnet. PinMAME's Fliptronic column read is complemented as a whole on this generation, so 1 = ball in the hand; the F5 bit is outside jmGameData's flipper mask, so the host's value is never overwritten. The retained script writes 115 while it holds a ball under the hand. Ball In Hand projected onto Kicker GloveMag with the Hand Magnet: the leaf switch sits inside the magnet can, which rides the moving hand. The switch-location drawing gives F5 no callout.",
         "part_number": "A-20612",
         "switch_type": "leaf"
       },
@@ -4179,14 +4231,24 @@
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.williams.johnny-mnemonic.1995.operations-manual"
-          ],
-          "status": "validated"
-        },
-        "reason": "internal_nonvisual",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "switch.generic-115.sensor",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.johnny-mnemonic-vpw-1-2-2",
+                "manual.williams.johnny-mnemonic.1995.operations-manual",
+                "service-bulletin.williams.johnny-mnemonic.sb85"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.369153,
+            "y": 0.09882
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II board",
@@ -5443,7 +5505,7 @@
       "label": "Clear Matrix",
       "physical": {
         "assembly_part_number": "A-20446",
-        "notes": "Printed solenoid/flasher table entry 05 (High Power). Retained script: DoClearMatrix (kicks every ball held in the nine Matrix kickers out of the matrix). AE-25-1000 coil of the A-20446 coil bracket under the A-20447 Cyber Space Assembly; its plunger and link drive the assembly's pivot arm (04-10213) on the Cyber Space base (04-10215), which rides two nylined bearings. The retained script models the stroke as kicking every held ball out of the matrix. Placement: measured on the solenoid/flashlamp location drawing (printed 2-37) at the end of callout 05's leader, on the coil drawn at the right rear corner of the matrix, through the least-squares affine fit of that drawing onto the retained table; observed only, rounded to three places. The matrix's centre hole is about 0.13 away. The point lies outside the fit's control-point extent (x 0.18-0.79, y 0.06-0.85), so it is extrapolated and the residual does not bound its error.",
+        "notes": "Printed solenoid/flasher table entry 05 (High Power). Retained script: DoClearMatrix (kicks every ball held in the nine Matrix kickers out of the matrix). AE-25-1000 coil of the A-20446 coil bracket under the A-20447 Cyber Space Assembly; its plunger and link drive the assembly's pivot arm (04-10213) on the Cyber Space base (04-10215), which rides two nylined bearings. The retained script models the stroke as kicking every held ball out of the matrix. Placement: the coil's centre, located on photographs of three wired undersides from cameras solved on the playfield's holes; it sits in a rectangular cutout behind the matrix's right rear corner. Callout 05 of the solenoid/flashlamp location drawing (printed 2-37) ends 0.02 away.",
         "part_number": "AE-25-1000"
       },
       "provenance": {
@@ -5461,18 +5523,21 @@
             "provenance": {
               "source_refs": [
                 "manual.williams.johnny-mnemonic.1995.operations-manual",
-                "human-review.johnny-mnemonic.solenoid-drawing-fit",
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.drawing-callouts",
+                "human-review.johnny-mnemonic.underside-cameras",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.828,
-            "y": 0.038
+            "x": 0.852,
+            "y": 0.04
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-Security power driver board",
@@ -6121,7 +6186,7 @@
       "label": "Jets Flasher",
       "physical": {
         "assembly_part_number": "A-17803",
-        "notes": "Printed solenoid/flasher table entry 17 (Flasher), flashlamp type #89. A-17803 jet flasher assembly; the jet bumpers are 11-13. Pinned wpc.c types the jm_ outputs 17-20 and 25-28 as #89 20V DC bulbs for its brightness model; the printed table gives #89 for 17 and 27 and #906 for the others, which is recorded. Retained script: Flash117 (SolModCallBack); its light l117 is a lightmap driver parked at the cabinet edge, not a socket. Placement: measured on the solenoid/flashlamp location drawing (printed 2-37) at the plain dome circle drawn between the two upper jet bumpers, mapped through the least-squares affine fit of that drawing onto the retained table (worst control residual 0.013); observed only, rounded to three places. The 2020 archive table (Alessio) drives a glow sprite F117 from this solenoid; its centre lies 0.005 from this measurement in that table's own normalized frame, whose rear area differs from the retained VPW table by up to about 0.06. A glow sprite shows where the table paints light, not a socket, so it only corroborates.",
+        "notes": "Printed solenoid/flasher table entry 17 (Flasher), flashlamp type #89. A-17803 jet flasher assembly; the jet bumpers are 11-13. Pinned wpc.c types the jm_ outputs 17-20 and 25-28 as #89 20V DC bulbs for its brightness model; the printed table gives #89 for 17 and 27 and #906 for the others, which is recorded. Retained script: Flash117 (SolModCallBack); its light l117 is a lightmap driver parked at the cabinet edge, not a socket. Placement: the plain circle the location drawing (printed 2-37) draws between the left and right jet bumpers, where callout 17 ends. The insert it lights lies 0.002 away on the bare playfield.",
         "quantity": 1
       },
       "provenance": {
@@ -6139,19 +6204,19 @@
             "provenance": {
               "source_refs": [
                 "manual.williams.johnny-mnemonic.1995.operations-manual",
-                "human-review.johnny-mnemonic.solenoid-drawing-fit",
-                "vpx-table.johnny-mnemonic-vpw-1-2-2",
-                "vpx-table.johnny-mnemonic-alessio-2020"
+                "human-review.johnny-mnemonic.drawing-callouts",
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.282,
-            "y": 0.259
+            "x": 0.279,
+            "y": 0.261
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-Security power driver board",
@@ -6182,7 +6247,7 @@
       "label": "Crazy Bob's Flasher",
       "physical": {
         "assembly_part_number": "A-17802",
-        "notes": "Printed solenoid/flasher table entry 18 (Flasher), flashlamp type #906. The same output also lights a #906 backbox insert-panel bulb (backbox drive J125-2; the locations list prints the second row 'Insert Panel', or 'Inset Panel' for 18). Only the playfield bulb is counted and placed. A-17802 flasher assembly at Crazy Bob's eject. Pinned wpc.c types the jm_ outputs 17-20 and 25-28 as #89 20V DC bulbs for its brightness model; the printed table gives #89 for 17 and 27 and #906 for the others, which is recorded. Retained script: Flash118 (SolModCallBack); its light l118 is a lightmap driver parked at the cabinet edge, not a socket. Placement: measured on the solenoid/flashlamp location drawing (printed 2-37) at the end of callout 18's leader at the upper right corner of the Crazy Bob's eject box, mapped through the least-squares affine fit of that drawing onto the retained table (worst control residual 0.013); observed only, rounded to three places. The 2020 archive table (Alessio) drives a glow sprite F118 from this solenoid; its centre lies 0.076 from this measurement in that table's own normalized frame, whose rear area differs from the retained VPW table by up to about 0.06. A glow sprite shows where the table paints light, not a socket, so it only corroborates.",
+        "notes": "Printed solenoid/flasher table entry 18 (Flasher), flashlamp type #906. The same output also lights a #906 backbox insert-panel bulb (backbox drive J125-2; the locations list prints the second row 'Insert Panel', or 'Inset Panel' for 18). Only the playfield bulb is counted and placed. A-17802 flasher assembly at Crazy Bob's eject. Pinned wpc.c types the jm_ outputs 17-20 and 25-28 as #89 20V DC bulbs for its brightness model; the printed table gives #89 for 17 and 27 and #906 for the others, which is recorded. Retained script: Flash118 (SolModCallBack); its light l118 is a lightmap driver parked at the cabinet edge, not a socket. Placement: the rivet at the upper right corner of the Crazy Bob's sign, located on eight photographs. The bulb is hidden behind the sign in every one: its red and dark grey leads go in there, and one sign is scorched there. Callout 18 of the location drawing (printed 2-37) ends 0.05 away.",
         "quantity": 1
       },
       "provenance": {
@@ -6200,19 +6265,22 @@
             "provenance": {
               "source_refs": [
                 "manual.williams.johnny-mnemonic.1995.operations-manual",
-                "human-review.johnny-mnemonic.solenoid-drawing-fit",
-                "vpx-table.johnny-mnemonic-vpw-1-2-2",
-                "vpx-table.johnny-mnemonic-alessio-2020"
+                "human-review.johnny-mnemonic.drawing-callouts",
+                "human-review.johnny-mnemonic.photo-cameras",
+                "photo.pinside.johnny-mnemonic-project-2",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-loaded",
+                "photo.pinside.johnny-mnemonic-5"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.471,
-            "y": 0.312
+            "x": 0.473,
+            "y": 0.329
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-Security power driver board",
@@ -6242,7 +6310,7 @@
       "kind": "flasher",
       "label": "Left Slingshot Flasher",
       "physical": {
-        "notes": "Printed solenoid/flasher table entry 19 (Flasher), flashlamp type #906. The locations list marks it '*USED WITH A-14266-13, RECEPTACLE AND SKIRT.' Pinned wpc.c types the jm_ outputs 17-20 and 25-28 as #89 20V DC bulbs for its brightness model; the printed table gives #89 for 17 and 27 and #906 for the others, which is recorded. Retained script: Flash119 (SolModCallBack); its light l119 is a lightmap driver parked at the cabinet edge, not a socket. Placement: measured on the solenoid/flashlamp location drawing (printed 2-37) at the dome circle drawn inside the left slingshot, mapped through the least-squares affine fit of that drawing onto the retained table (worst control residual 0.013); observed only, rounded to three places. The 2020 archive table (Alessio) drives a glow sprite F119 from this solenoid; its centre lies 0.021 from this measurement in that table's own normalized frame, whose rear area differs from the retained VPW table by up to about 0.06. A glow sprite shows where the table paints light, not a socket, so it only corroborates.",
+        "notes": "Printed solenoid/flasher table entry 19 (Flasher), flashlamp type #906. The locations list marks it '*USED WITH A-14266-13, RECEPTACLE AND SKIRT.' Pinned wpc.c types the jm_ outputs 17-20 and 25-28 as #89 20V DC bulbs for its brightness model; the printed table gives #89 for 17 and 27 and #906 for the others, which is recorded. Retained script: Flash119 (SolModCallBack); its light l119 is a lightmap driver parked at the cabinet edge, not a socket. Placement: the circle the location drawing (printed 2-37) draws inside the left slingshot. The red dome lies within 0.01 of it on photographs of real machines and in the retained table's mesh.",
         "quantity": 1
       },
       "provenance": {
@@ -6260,19 +6328,19 @@
             "provenance": {
               "source_refs": [
                 "manual.williams.johnny-mnemonic.1995.operations-manual",
-                "human-review.johnny-mnemonic.solenoid-drawing-fit",
-                "vpx-table.johnny-mnemonic-vpw-1-2-2",
-                "vpx-table.johnny-mnemonic-alessio-2020"
+                "human-review.johnny-mnemonic.drawing-callouts",
+                "human-review.johnny-mnemonic.photo-cameras",
+                "vpx-table.johnny-mnemonic-vpw-1-2-2"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.197,
+            "x": 0.198,
             "y": 0.75
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-Security power driver board",
@@ -6302,7 +6370,7 @@
       "kind": "flasher",
       "label": "Right Slingshot Flasher",
       "physical": {
-        "notes": "Printed solenoid/flasher table entry 20 (Flasher), flashlamp type #906. The same output also lights a #906 backbox insert-panel bulb (backbox drive J125-5; the locations list prints the second row 'Insert Panel', or 'Inset Panel' for 18). Only the playfield bulb is counted and placed. The locations list marks it '*USED WITH A-14266-13, RECEPTACLE AND SKIRT.' The connector list (printed 3-30) prints its backbox drive J125-5 as 'solenoid 21' with solenoid 20's Black-Yellow wire, and the flashlamp wiring page (printed 3-7) prints that backbox wire BLK-ORG; the solenoid table's Blk-Yel is recorded. Pinned wpc.c types the jm_ outputs 17-20 and 25-28 as #89 20V DC bulbs for its brightness model; the printed table gives #89 for 17 and 27 and #906 for the others, which is recorded. Retained script: Flash120 (SolModCallBack); its light l120 is a lightmap driver parked at the cabinet edge, not a socket. Placement: measured on the solenoid/flashlamp location drawing (printed 2-37) at the dome circle drawn inside the right slingshot, mapped through the least-squares affine fit of that drawing onto the retained table (worst control residual 0.013); observed only, rounded to three places. The 2020 archive table (Alessio) drives a glow sprite F120 from this solenoid; its centre lies 0.008 from this measurement in that table's own normalized frame, whose rear area differs from the retained VPW table by up to about 0.06. A glow sprite shows where the table paints light, not a socket, so it only corroborates.",
+        "notes": "Printed solenoid/flasher table entry 20 (Flasher), flashlamp type #906. The same output also lights a #906 backbox insert-panel bulb (backbox drive J125-5; the locations list prints the second row 'Insert Panel', or 'Inset Panel' for 18). Only the playfield bulb is counted and placed. The locations list marks it '*USED WITH A-14266-13, RECEPTACLE AND SKIRT.' The connector list (printed 3-30) prints its backbox drive J125-5 as 'solenoid 21' with solenoid 20's Black-Yellow wire, and the flashlamp wiring page (printed 3-7) prints that backbox wire BLK-ORG; the solenoid table's Blk-Yel is recorded. Pinned wpc.c types the jm_ outputs 17-20 and 25-28 as #89 20V DC bulbs for its brightness model; the printed table gives #89 for 17 and 27 and #906 for the others, which is recorded. Retained script: Flash120 (SolModCallBack); its light l120 is a lightmap driver parked at the cabinet edge, not a socket. Placement: the circle the location drawing (printed 2-37) draws inside the right slingshot. The red dome lies within 0.01 of it on photographs of real machines and in the retained table's mesh.",
         "quantity": 1
       },
       "provenance": {
@@ -6320,19 +6388,19 @@
             "provenance": {
               "source_refs": [
                 "manual.williams.johnny-mnemonic.1995.operations-manual",
-                "human-review.johnny-mnemonic.solenoid-drawing-fit",
-                "vpx-table.johnny-mnemonic-vpw-1-2-2",
-                "vpx-table.johnny-mnemonic-alessio-2020"
+                "human-review.johnny-mnemonic.drawing-callouts",
+                "human-review.johnny-mnemonic.photo-cameras",
+                "vpx-table.johnny-mnemonic-vpw-1-2-2"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.705,
-            "y": 0.755
+            "x": 0.708,
+            "y": 0.751
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-Security power driver board",
@@ -6570,7 +6638,7 @@
       "kind": "flasher",
       "label": "Left Ramp Flasher",
       "physical": {
-        "notes": "Printed solenoid/flasher table entry 25 (Gen. Purpose), flashlamp type #906. The same output also lights a #906 backbox insert-panel bulb (backbox drive J124-1; the locations list prints the second row 'Insert Panel', or 'Inset Panel' for 18). Only the playfield bulb is counted and placed. The locations list marks it '*USED WITH A-14266-13, RECEPTACLE AND SKIRT.' Pinned wpc.c types the jm_ outputs 17-20 and 25-28 as #89 20V DC bulbs for its brightness model; the printed table gives #89 for 17 and 27 and #906 for the others, which is recorded. Retained script: Flash125 (SolModCallBack); its light l125 is a lightmap driver parked at the cabinet edge, not a socket. Placement: measured on the solenoid/flashlamp location drawing (printed 2-37) at the centre of the unlabelled plain dome circle drawn at the far left beside the jet bumpers, mapped through the least-squares affine fit of that drawing onto the retained table (worst control residual 0.013); observed only, rounded to three places. The fit's control points span x 0.18-0.79 and y 0.06-0.85, so this point is extrapolated and the residual does not bound its error. The drawing gives this dome no callout and draws no callout 25 anywhere; the dome is taken to be the Left Ramp Flasher because the 2020 archive table (Alessio) drives its glow sprite F125 from solenoid 25 at the same spot, 0.021 away. Neither source is a socket record, so the placement stays observed.",
+        "notes": "Printed solenoid/flasher table entry 25 (Gen. Purpose), flashlamp type #906. The same output also lights a #906 backbox insert-panel bulb (backbox drive J124-1; the locations list prints the second row 'Insert Panel', or 'Inset Panel' for 18). Only the playfield bulb is counted and placed. The locations list marks it '*USED WITH A-14266-13, RECEPTACLE AND SKIRT.' Pinned wpc.c types the jm_ outputs 17-20 and 25-28 as #89 20V DC bulbs for its brightness model; the printed table gives #89 for 17 and 27 and #906 for the others, which is recorded. Retained script: Flash125 (SolModCallBack); its light l125 is a lightmap driver parked at the cabinet edge, not a socket. Placement: the circle the location drawing (printed 2-37) draws at the far left beside the jet bumpers. The drawing gives it no callout and draws no callout 25; it is the only dome on the left ramp, the parts list (printed 2-30) puts a Blue Mini-dome there, and the 2020 archive table drives its glow sprite there from solenoid 25. The blue dome lies within 0.01 of the circle on photographs of real machines and in the retained table's mesh.",
         "quantity": 1
       },
       "provenance": {
@@ -6588,19 +6656,20 @@
             "provenance": {
               "source_refs": [
                 "manual.williams.johnny-mnemonic.1995.operations-manual",
-                "human-review.johnny-mnemonic.solenoid-drawing-fit",
+                "human-review.johnny-mnemonic.drawing-callouts",
+                "human-review.johnny-mnemonic.photo-cameras",
                 "vpx-table.johnny-mnemonic-vpw-1-2-2",
                 "vpx-table.johnny-mnemonic-alessio-2020"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.061,
-            "y": 0.287
+            "x": 0.058,
+            "y": 0.289
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-Security power driver board",
@@ -6630,7 +6699,7 @@
       "kind": "flasher",
       "label": "Right Ramp Flasher",
       "physical": {
-        "notes": "Printed solenoid/flasher table entry 26 (Gen. Purpose), flashlamp type #906. The locations list marks it '*USED WITH A-14266-13, RECEPTACLE AND SKIRT.' Pinned wpc.c types the jm_ outputs 17-20 and 25-28 as #89 20V DC bulbs for its brightness model; the printed table gives #89 for 17 and 27 and #906 for the others, which is recorded. Retained script: Flash126 (SolModCallBack); its light l126 is a lightmap driver parked at the cabinet edge, not a socket. Placement: measured on the solenoid/flashlamp location drawing (printed 2-37) at the dome circle drawn at the right of the upper playfield, beside the right loop, mapped through the least-squares affine fit of that drawing onto the retained table (worst control residual 0.013); observed only, rounded to three places. The fit's control points span x 0.18-0.79 and y 0.06-0.85, so this point is extrapolated and the residual does not bound its error. The 2020 archive table (Alessio) drives a glow sprite F126 from this solenoid; its centre lies 0.044 from this measurement in that table's own normalized frame, whose rear area differs from the retained VPW table by up to about 0.06. A glow sprite shows where the table paints light, not a socket, so it only corroborates.",
+        "notes": "Printed solenoid/flasher table entry 26 (Gen. Purpose), flashlamp type #906. The locations list marks it '*USED WITH A-14266-13, RECEPTACLE AND SKIRT.' Pinned wpc.c types the jm_ outputs 17-20 and 25-28 as #89 20V DC bulbs for its brightness model; the printed table gives #89 for 17 and 27 and #906 for the others, which is recorded. Retained script: Flash126 (SolModCallBack); its light l126 is a lightmap driver parked at the cabinet edge, not a socket. Placement: the circle the location drawing (printed 2-37) draws beside the right loop. The blue dome lies within 0.01 of it on photographs of real machines and in the retained table's mesh.",
         "quantity": 1
       },
       "provenance": {
@@ -6648,19 +6717,19 @@
             "provenance": {
               "source_refs": [
                 "manual.williams.johnny-mnemonic.1995.operations-manual",
-                "human-review.johnny-mnemonic.solenoid-drawing-fit",
-                "vpx-table.johnny-mnemonic-vpw-1-2-2",
-                "vpx-table.johnny-mnemonic-alessio-2020"
+                "human-review.johnny-mnemonic.drawing-callouts",
+                "human-review.johnny-mnemonic.photo-cameras",
+                "vpx-table.johnny-mnemonic-vpw-1-2-2"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.936,
-            "y": 0.201
+            "x": 0.945,
+            "y": 0.196
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-Security power driver board",
@@ -6691,7 +6760,7 @@
       "label": "Hand Popper Flasher",
       "physical": {
         "assembly_part_number": "04-10280",
-        "notes": "Printed solenoid/flasher table entry 27 (Gen. Purpose), flashlamp type #89. Hand Popper Flasher, assembly 04-10280, at the popper mechanism at the rear left, below where the hand catches the ball. Pinned wpc.c types the jm_ outputs 17-20 and 25-28 as #89 20V DC bulbs for its brightness model; the printed table gives #89 for 17 and 27 and #906 for the others, which is recorded. Retained script: Flash127 (SolModCallBack); its light l127 is a lightmap driver parked at the cabinet edge, not a socket. Placement: measured on the solenoid/flashlamp location drawing (printed 2-37) at the end of callout 27's leader in the popper mechanism at the rear left, mapped through the least-squares affine fit of that drawing onto the retained table (worst control residual 0.013); observed only, rounded to three places. The 2020 archive table (Alessio) drives a glow sprite F127 from this solenoid; its centre lies 0.096 from this measurement in that table's own normalized frame, whose rear area differs from the retained VPW table by up to about 0.06. A glow sprite shows where the table paints light, not a socket, so it only corroborates.",
+        "notes": "Printed solenoid/flasher table entry 27 (Gen. Purpose), flashlamp type #89. Hand Popper Flasher, assembly 04-10280, at the popper mechanism at the rear left, below where the hand catches the ball. Pinned wpc.c types the jm_ outputs 17-20 and 25-28 as #89 20V DC bulbs for its brightness model; the printed table gives #89 for 17 and 27 and #906 for the others, which is recorded. Retained script: Flash127 (SolModCallBack); its light l127 is a lightmap driver parked at the cabinet edge, not a socket. Placement: the bulb's globe, located on photographs of three wired undersides from cameras solved on the playfield's holes. It hangs in the popper's frame three to four inches below the wood, so its place is good to about 0.01. Callout 27 of the location drawing (printed 2-37) ends 0.05 away, in linework that hides its tip.",
         "quantity": 1
       },
       "provenance": {
@@ -6709,19 +6778,21 @@
             "provenance": {
               "source_refs": [
                 "manual.williams.johnny-mnemonic.1995.operations-manual",
-                "human-review.johnny-mnemonic.solenoid-drawing-fit",
-                "vpx-table.johnny-mnemonic-vpw-1-2-2",
-                "vpx-table.johnny-mnemonic-alessio-2020"
+                "human-review.johnny-mnemonic.drawing-callouts",
+                "human-review.johnny-mnemonic.underside-cameras",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-mirror-blades"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.237,
-            "y": 0.078
+            "x": 0.283,
+            "y": 0.107
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-Security power driver board",
@@ -6751,7 +6822,7 @@
       "kind": "flasher",
       "label": "Right Back Panel Flasher",
       "physical": {
-        "notes": "Printed solenoid/flasher table entry 28 (Gen. Purpose), flashlamp type #906. The same output also lights a #906 backbox insert-panel bulb (backbox drive J124-5; the locations list prints the second row 'Insert Panel', or 'Inset Panel' for 18). Only the playfield bulb is counted and placed. Right end of the back panel. The A-20500 Hand Assembly, which carries the screened back panel, lists a #906 bulb in a red mini dome with a socket; Manual Addendum 1 adds insulation to the back-panel flash lamp terminals, which can short and blow fuse 111; and Service Bulletin SB 87's connector 'off the back panel assembly' carries a blue/yellow wire (solenoid 28's drive colour) with the red/white +20V flasher feed. The second bulb is counted as a backbox insert-panel bulb: the solenoid table gives it backbox connections (J106-5 supply, J124-5 drive), the locations list prints its row 'Insert Panel', the flashlamp wiring page draws it under BACKBOX FLASHLAMPS, and the connector list gives its J106-5 supply as '+20V to insert panel flashers'. The same list calls J124-5 'solenoid 28 drive to back panel flasher', which is read as the device's name, not a second back-panel socket. Pinned wpc.c types the jm_ outputs 17-20 and 25-28 as #89 20V DC bulbs for its brightness model; the printed table gives #89 for 17 and 27 and #906 for the others, which is recorded. Retained script: Flash128 (SolModCallBack); its light l128 is a lightmap driver parked at the cabinet edge, not a socket. Placement: measured on the solenoid/flashlamp location drawing (printed 2-37) at the end of callout 28's leader at the right end of the back panel, mapped through the least-squares affine fit of that drawing onto the retained table (worst control residual 0.013); observed only, rounded to three places. The fit's control points span x 0.18-0.79 and y 0.06-0.85, so this point is extrapolated and the residual does not bound its error. The 2020 archive table (Alessio) drives a glow sprite F128 from this solenoid; its centre lies 0.009 from this measurement in that table's own normalized frame, whose rear area differs from the retained VPW table by up to about 0.06. A glow sprite shows where the table paints light, not a socket, so it only corroborates.",
+        "notes": "Printed solenoid/flasher table entry 28 (Gen. Purpose), flashlamp type #906. The same output also lights a #906 backbox insert-panel bulb (backbox drive J124-5; the locations list prints the second row 'Insert Panel', or 'Inset Panel' for 18). Only the playfield bulb is counted and placed. Right end of the back panel. The A-20500 Hand Assembly, which carries the screened back panel, lists a #906 bulb in a red mini dome with a socket; Manual Addendum 1 adds insulation to the back-panel flash lamp terminals, which can short and blow fuse 111; and Service Bulletin SB 87's connector 'off the back panel assembly' carries a blue/yellow wire (solenoid 28's drive colour) with the red/white +20V flasher feed. The second bulb is counted as a backbox insert-panel bulb: the solenoid table gives it backbox connections (J106-5 supply, J124-5 drive), the locations list prints its row 'Insert Panel', the flashlamp wiring page draws it under BACKBOX FLASHLAMPS, and the connector list gives its J106-5 supply as '+20V to insert panel flashers'. The same list calls J124-5 'solenoid 28 drive to back panel flasher', which is read as the device's name, not a second back-panel socket. Pinned wpc.c types the jm_ outputs 17-20 and 25-28 as #89 20V DC bulbs for its brightness model; the printed table gives #89 for 17 and 27 and #906 for the others, which is recorded. Retained script: Flash128 (SolModCallBack); its light l128 is a lightmap driver parked at the cabinet edge, not a socket. Placement: the centre of the red dome the retained table models on its back panel. Callout 28 of the location drawing (printed 2-37) ends 0.02 away. Photographs of real machines show the dome at the panel's right end; from the front they put its base about 0.02 from the table's, outside their controls, so they only support it.",
         "quantity": 1
       },
       "provenance": {
@@ -6771,19 +6842,18 @@
             "provenance": {
               "source_refs": [
                 "manual.williams.johnny-mnemonic.1995.operations-manual",
-                "human-review.johnny-mnemonic.solenoid-drawing-fit",
-                "vpx-table.johnny-mnemonic-vpw-1-2-2",
-                "vpx-table.johnny-mnemonic-alessio-2020"
+                "human-review.johnny-mnemonic.drawing-callouts",
+                "vpx-table.johnny-mnemonic-vpw-1-2-2"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.941,
-            "y": 0.049
+            "x": 0.928,
+            "y": 0.037
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-Security power driver board",
@@ -11574,8 +11644,8 @@
       "kind": "gi",
       "label": "String 1",
       "physical": {
-        "notes": "Printed general-illumination string 01 'STRING 1'; printed lamps #44 playfield, #555 backbox. The triac switches the return pin (G.I. circuit, printed 3-10; connector list, printed 3-30), so the 6.8Vac feed is recorded as the power connection and the return as the control connection. The solenoid table prints the return pins under its 'Voltage Connections' columns and the feed pins and their White-colour wires under the drive columns. The power driver board connector list (printed 3-30) confirms the split: J121 pins go 'G.I. to playfield' and J120 pins 'G.I. to insert panel' (J121-1 is printed 'G.I. to' with no destination). The manual prints no per-string bulb list or count, so the quantity counts playfield sockets only and every coordinate comes from the retained table's GIString1 collection (l140a-l140j), which the retained script's UpdateGI dispatches for this string. These placements are observed, not validated: no factory source lists the sockets. The string's #555 backbox bulbs are not placed.",
-        "quantity": 10
+        "notes": "Printed general-illumination string 01 'STRING 1'; printed lamps #44 playfield, #555 backbox. The triac switches the return pin (G.I. circuit, printed 3-10; connector list, printed 3-30), so the 6.8Vac feed is recorded as the power connection and the return as the control connection. The solenoid table prints the return pins under its 'Voltage Connections' columns and the feed pins and their White-colour wires under the drive columns. The power driver board connector list (printed 3-30) confirms the split: J121 pins go 'G.I. to playfield' and J120 pins 'G.I. to insert panel' (J121-1 is printed 'G.I. to' with no destination). The manual prints no bulb list, so the quantity counts the playfield bulbs that photographs of three wired undersides show on the Brown and White-Brown wires or on jumpers from them. The positions are the socket holes of a bare playfield, measured from above and checked from below. The retained table's collection GIString1, which the script's UpdateGI dispatches for this string, holds the same bulbs except bulb 11. Bulb 8 is assigned by elimination, because its white wires carry a dark stripe too small to name. The string's #555 backbox bulbs are not placed.",
+        "quantity": 11
       },
       "provenance": {
         "source_refs": [
@@ -11591,134 +11661,191 @@
             "id": "gi.string-1.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.691818,
-            "y": 0.824338
+            "x": 0.69,
+            "y": 0.825
           },
           {
             "id": "gi.string-1.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.691413,
-            "y": 0.765101
+            "x": 0.691,
+            "y": 0.765
           },
           {
             "id": "gi.string-1.emitter.3",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.860572,
-            "y": 0.466277
+            "x": 0.86,
+            "y": 0.467
           },
           {
             "id": "gi.string-1.emitter.4",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.761617,
-            "y": 0.325188
+            "x": 0.763,
+            "y": 0.324
           },
           {
             "id": "gi.string-1.emitter.5",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.077028,
-            "y": 0.512886
+            "x": 0.076,
+            "y": 0.513
           },
           {
             "id": "gi.string-1.emitter.6",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.2318,
-            "y": 0.373803
+            "x": 0.232,
+            "y": 0.373
           },
           {
             "id": "gi.string-1.emitter.7",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.426855,
-            "y": 0.219043
+            "x": 0.427,
+            "y": 0.218
           },
           {
             "id": "gi.string-1.emitter.8",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.439021,
-            "y": 0.188615
+            "x": 0.437,
+            "y": 0.188
           },
           {
             "id": "gi.string-1.emitter.9",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.121911,
-            "y": 0.194193
+            "x": 0.122,
+            "y": 0.192
           },
           {
             "id": "gi.string-1.emitter.10",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.924476,
-            "y": 0.101077
+            "x": 0.924,
+            "y": 0.1
+          },
+          {
+            "id": "gi.string-1.emitter.11",
+            "provenance": {
+              "source_refs": [
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.791,
+            "y": 0.297
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-Security power driver board",
@@ -11749,7 +11876,7 @@
       "kind": "gi",
       "label": "String 2",
       "physical": {
-        "notes": "Printed general-illumination string 02 'STRING 2'; printed lamps #44 playfield, #555 backbox. The triac switches the return pin (G.I. circuit, printed 3-10; connector list, printed 3-30), so the 6.8Vac feed is recorded as the power connection and the return as the control connection. The solenoid table prints the return pins under its 'Voltage Connections' columns and the feed pins and their White-colour wires under the drive columns. The power driver board connector list (printed 3-30) confirms the split: J121 pins go 'G.I. to playfield' and J120 pins 'G.I. to insert panel' (J121-1 is printed 'G.I. to' with no destination). The manual prints no per-string bulb list or count, so the quantity counts playfield sockets only and every coordinate comes from the retained table's GIString2 collection (l141a-l141k (l141k sits in the right jet bumper)), which the retained script's UpdateGI dispatches for this string. These placements are observed, not validated: no factory source lists the sockets. The string's #555 backbox bulbs are not placed.",
+        "notes": "Printed general-illumination string 02 'STRING 2'; printed lamps #44 playfield, #555 backbox. The triac switches the return pin (G.I. circuit, printed 3-10; connector list, printed 3-30), so the 6.8Vac feed is recorded as the power connection and the return as the control connection. The solenoid table prints the return pins under its 'Voltage Connections' columns and the feed pins and their White-colour wires under the drive columns. The power driver board connector list (printed 3-30) confirms the split: J121 pins go 'G.I. to playfield' and J120 pins 'G.I. to insert panel' (J121-1 is printed 'G.I. to' with no destination). The manual prints no bulb list, so the quantity counts the playfield bulbs that photographs of three wired undersides show on the Orange and White-Orange wires or on jumpers from them. The positions are the socket holes of a bare playfield, measured from above and checked from below. The retained table's collection GIString2, which the script's UpdateGI dispatches for this string, holds the same bulbs. Bulb 11 is in the right jet bumper and is placed at the bumper's centre; the retained table assigns it to this string, and the photographs do not settle its wires. The string's #555 backbox bulbs are not placed.",
         "quantity": 11
       },
       "provenance": {
@@ -11766,147 +11893,191 @@
             "id": "gi.string-2.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.213867,
-            "y": 0.824701
+            "x": 0.215,
+            "y": 0.825
           },
           {
             "id": "gi.string-2.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.146994,
-            "y": 0.804855
+            "x": 0.147,
+            "y": 0.804
           },
           {
             "id": "gi.string-2.emitter.3",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.756134,
-            "y": 0.803203
+            "x": 0.757,
+            "y": 0.805
           },
           {
             "id": "gi.string-2.emitter.4",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.720391,
-            "y": 0.724885
+            "x": 0.719,
+            "y": 0.724
           },
           {
             "id": "gi.string-2.emitter.5",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.875926,
-            "y": 0.491633
+            "x": 0.877,
+            "y": 0.491
           },
           {
             "id": "gi.string-2.emitter.6",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.04641,
-            "y": 0.410373
+            "x": 0.047,
+            "y": 0.41
           },
           {
             "id": "gi.string-2.emitter.7",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.172193,
-            "y": 0.289508
+            "x": 0.17,
+            "y": 0.288
           },
           {
             "id": "gi.string-2.emitter.8",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.346276,
-            "y": 0.180434
+            "x": 0.345,
+            "y": 0.179
           },
           {
             "id": "gi.string-2.emitter.9",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.58369,
-            "y": 0.142526
+            "x": 0.584,
+            "y": 0.141
           },
           {
             "id": "gi.string-2.emitter.10",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.059183,
-            "y": 0.06013
+            "x": 0.06,
+            "y": 0.059
           },
           {
             "id": "gi.string-2.emitter.11",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "vpx-table.johnny-mnemonic-vpw-1-2-2",
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.386983,
-            "y": 0.269666
+            "x": 0.385499,
+            "y": 0.268581
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-Security power driver board",
@@ -11937,7 +12108,7 @@
       "kind": "gi",
       "label": "String 3",
       "physical": {
-        "notes": "Printed general-illumination string 03 'STRING 3'; printed lamps #44 playfield, #555 backbox. The triac switches the return pin (G.I. circuit, printed 3-10; connector list, printed 3-30), so the 6.8Vac feed is recorded as the power connection and the return as the control connection. The solenoid table prints the return pins under its 'Voltage Connections' columns and the feed pins and their White-colour wires under the drive columns. The power driver board connector list (printed 3-30) confirms the split: J121 pins go 'G.I. to playfield' and J120 pins 'G.I. to insert panel' (J121-1 is printed 'G.I. to' with no destination). The manual prints no per-string bulb list or count, so the quantity counts playfield sockets only and every coordinate comes from the retained table's GIString3 collection (l142a-l142l (l142k and l142l sit in the bottom and left jet bumpers)), which the retained script's UpdateGI dispatches for this string. These placements are observed, not validated: no factory source lists the sockets. The string's #555 backbox bulbs are not placed.",
+        "notes": "Printed general-illumination string 03 'STRING 3'; printed lamps #44 playfield, #555 backbox. The triac switches the return pin (G.I. circuit, printed 3-10; connector list, printed 3-30), so the 6.8Vac feed is recorded as the power connection and the return as the control connection. The solenoid table prints the return pins under its 'Voltage Connections' columns and the feed pins and their White-colour wires under the drive columns. The power driver board connector list (printed 3-30) confirms the split: J121 pins go 'G.I. to playfield' and J120 pins 'G.I. to insert panel' (J121-1 is printed 'G.I. to' with no destination). The manual prints no bulb list, so the quantity counts the playfield bulbs that photographs of three wired undersides show on the Yellow and White-Yellow wires or on jumpers from them. The positions are the socket holes of a bare playfield, measured from above and checked from below. The retained table's collection GIString3, which the script's UpdateGI dispatches for this string, holds the same bulbs. Bulbs 11 and 12 are in the bottom and left jet bumpers and are placed at the bumpers' centres; the retained table assigns them to this string, and the photographs do not settle their wires. The string's #555 backbox bulbs are not placed.",
         "quantity": 12
       },
       "provenance": {
@@ -11954,160 +12125,208 @@
             "id": "gi.string-3.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.212305,
-            "y": 0.765404
+            "x": 0.213,
+            "y": 0.765
           },
           {
             "id": "gi.string-3.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.183037,
-            "y": 0.72481
+            "x": 0.183,
+            "y": 0.724
           },
           {
             "id": "gi.string-3.emitter.3",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.88887,
-            "y": 0.611733
+            "x": 0.889,
+            "y": 0.612
           },
           {
             "id": "gi.string-3.emitter.4",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.043127,
-            "y": 0.572262
+            "x": 0.043,
+            "y": 0.572
           },
           {
             "id": "gi.string-3.emitter.5",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.070844,
-            "y": 0.47258
+            "x": 0.07,
+            "y": 0.472
           },
           {
             "id": "gi.string-3.emitter.6",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.262922,
-            "y": 0.418641
+            "x": 0.263,
+            "y": 0.418
           },
           {
             "id": "gi.string-3.emitter.7",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.69612,
-            "y": 0.311818
+            "x": 0.696,
+            "y": 0.311
           },
           {
             "id": "gi.string-3.emitter.8",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.709041,
-            "y": 0.283673
+            "x": 0.709,
+            "y": 0.283
           },
           {
             "id": "gi.string-3.emitter.9",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.253676,
-            "y": 0.171655
+            "x": 0.252,
+            "y": 0.171
           },
           {
             "id": "gi.string-3.emitter.10",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-bare-playfield",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.514509,
-            "y": 0.096093
+            "x": 0.515,
+            "y": 0.095
           },
           {
             "id": "gi.string-3.emitter.11",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "vpx-table.johnny-mnemonic-vpw-1-2-2",
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.223895,
-            "y": 0.317724
+            "x": 0.223952,
+            "y": 0.317187
           },
           {
             "id": "gi.string-3.emitter.12",
             "provenance": {
               "source_refs": [
-                "vpx-table.johnny-mnemonic-vpw-1-2-2"
+                "vpx-table.johnny-mnemonic-vpw-1-2-2",
+                "human-review.johnny-mnemonic.photo-register",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-better-than-new"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.175678,
-            "y": 0.240579
+            "x": 0.176482,
+            "y": 0.240365
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-Security power driver board",
@@ -12138,13 +12357,37 @@
       "kind": "gi",
       "label": "String 4",
       "physical": {
-        "notes": "Printed general-illumination string 04 'STRING 4'; printed lamps #44 playfield. The triac switches the return pin (G.I. circuit, printed 3-10; connector list, printed 3-30), so the 6.8Vac feed is recorded as the power connection and the return as the control connection. The solenoid table prints the return pins under its 'Voltage Connections' columns and the feed pins and their White-colour wires under the drive columns. Recorded as a playfield string: the solenoid table gives it only playfield connections and a #44 playfield lamp type, and its J121-10 feed is 'White-Green, 6.8Vac, G.I. to playfield'. The connector list prints its J121-5 return 'Green, return, G.I. to insert panel', which is read as a misprint because every other J121 pin runs to the playfield and every insert-panel G.I. pin is on J120. The retained script dispatches it to the single light l143a, a lightmap driver parked at the cabinet edge whose baked lightmaps cover the hand, its rail, the right diverter, other parts and an upper-left region of the playfield (LM_GI4_Playfield spans x 0-585 and y 0-760 table units), a lead for where the string lights but not socket positions; no factory source lists its sockets, so no coordinate is recorded."
+        "notes": "Printed general-illumination string 04 'STRING 4'; printed lamps #44 playfield. The triac switches the return pin (G.I. circuit, printed 3-10; connector list, printed 3-30), so the 6.8Vac feed is recorded as the power connection and the return as the control connection. The solenoid table prints the return pins under its 'Voltage Connections' columns and the feed pins and their White-colour wires under the drive columns. A playfield string: the solenoid table gives it only playfield connections and a #44 playfield lamp type, and its J121-10 feed is 'White-Green, 6.8Vac, G.I. to playfield'. The connector list prints its J121-5 return 'Green, return, G.I. to insert panel', which is read as a misprint because every other J121 pin runs to the playfield and every insert-panel G.I. pin is on J120. It lights one bulb, the spotlight that is bolted to the left ramp and aimed at the hand. No socket on the wood is wired with green. On two machines the green pair ends in its own two-pin connector, whose lead goes up through the cable passage below that ramp; on another machine the spotlight's two leads follow the ramp's edge towards the passage. The short stretch between them is hidden in every photograph. The parts list (printed 2-30) names the lamp under Not Shown as 04-10094 Reflector and Socket. The placement is the bulb, located on five photographs. The retained script dispatches the string to the light l143a, which is parked at the cabinet edge.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.williams.johnny-mnemonic.1995.operations-manual",
           "vpx-script.johnny-mnemonic-vpw-1-2-2",
           "pinmame.core.8371478a7640"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.string-4.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.johnny-mnemonic.1995.operations-manual",
+                "human-review.johnny-mnemonic.photo-cameras",
+                "photo.pinside.johnny-mnemonic-project",
+                "photo.pinside.johnny-mnemonic-project-2",
+                "photo.pinside.johnny-mnemonic-playfield-with-harness",
+                "photo.pinside.johnny-mnemonic-loaded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.161,
+            "y": 0.249
+          }
         ],
         "status": "validated"
       },
@@ -12541,6 +12784,15 @@
           "transcribed_by": "curator, read from the native-resolution render"
         },
         {
+          "id": "excerpt.johnny-mnemonic.upper-playfield-parts",
+          "locator": "PDF page 98, printed page 2-30, Upper Playfield Parts list",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.johnny-mnemonic.1995/upper-playfield-parts.md",
+          "reviewed": true,
+          "sha256": "8cfdcd121205bc8e34211cac6d047d9363a3ac0bce59cb77fd0776a464d836d4",
+          "transcribed_by": "curator, read from the native-resolution render"
+        },
+        {
           "id": "excerpt.johnny-mnemonic.game-rules",
           "locator": "PDF pages 13-18, rules section: Cyberspace Matrix Shots, Skill Shot, Mnemonic Recovery, Access Jet Bumpers, Video Mode, Cyberspace Multiball and Powerdown Multiball paragraphs",
           "method": "manual",
@@ -12676,20 +12928,159 @@
       "id": "vpx-table.johnny-mnemonic-alessio-2020",
       "kind": "vpx_table",
       "license": "NOASSERTION",
-      "locator": "The contributor's archived 2020 Johnny Mnemonic table by Alessio (VPX 10.4; its info block still carries another table's title), whose script (SHA-256 c66790ffbc7a1b91799563797d4eeef56652df986fa6cb22c134d87c0bc6edaf) runs jm_12r and binds SolCallback 17-20 and 25-28 to setLamp 117-128, which AddLamp maps onto the glow sprites F117-F128. Bounds 952x1974. Used only to corroborate the drawing-measured flasher placements by the centres of those sprites (external:pinmame-review-artifacts/johnny-mnemonic/vpx-geometry-archive2020.tsv and the drawing-fit output); no placement takes its coordinates. Extraction manifest SHA-256 e94fce3afda18382b04e010d45cb58585ab5b36131cd7316b836c14d88c6670f, 814 files, 78611022 bytes, vpxtool git:v0.33.3.",
+      "locator": "The contributor's archived 2020 Johnny Mnemonic table by Alessio (VPX 10.4; its info block still carries another table's title), whose script (SHA-256 c66790ffbc7a1b91799563797d4eeef56652df986fa6cb22c134d87c0bc6edaf) runs jm_12r and binds SolCallback 17-20 and 25-28 to setLamp 117-128, which AddLamp maps onto the glow sprites F117-F128. Bounds 952x1974. It drives the sprite F125 at the far left from solenoid 25, which names the drawing's one circle without a callout; no placement takes its coordinates (external:pinmame-review-artifacts/johnny-mnemonic/vpx-geometry-archive2020.tsv). Extraction manifest SHA-256 e94fce3afda18382b04e010d45cb58585ab5b36131cd7316b836c14d88c6670f, 814 files, 78611022 bytes, vpxtool git:v0.33.3.",
       "original_filename": "Johnny Mnemonic (Williams 1995).vpx",
       "rights": "NOASSERTION",
       "sha256": "45ca049ef65852c5eb01076c4b19cdc3e92e5a7beb98fee8e2d77b87334485e6",
       "uri": "external:pinmame-vpx-sources/williams/johnny-mnemonic-1995/archive-2020/Johnny Mnemonic (Williams 1995).vpx"
     },
     {
-      "attribution": "pinmame-game-defs curator",
-      "id": "human-review.johnny-mnemonic.solenoid-drawing-fit",
+      "attribution": "pinmame-game-defs curation",
+      "id": "human-review.johnny-mnemonic.drawing-callouts",
       "kind": "human_review",
       "license": "NOASSERTION",
-      "locator": "Least-squares affine fit of the solenoid/flashlamp location drawing (printed 2-37, PDF page 105 rendered at 300 dpi, 2550x3300) onto the retained table's coordinates through nine shared features: the four corner matrix holes, the two upper jet bumper centres, both flipper pivots and the Crazy Bob's eject box. Pixel readings were taken on 25px gridded 2x zooms. Worst control residual 0.013 normalized. Output retained beside it as fit_solenoid_drawing.out.txt (SHA-256 5be04b8cdc5643c829b793cec16b27efa4cedb2852c2fd637cee7084e8e58cf0).",
-      "sha256": "b7b8d812e2072bbb7190836b9956123a7191d41ca2c76a63c03390dbdf86ea4d",
-      "uri": "external:pinmame-review-artifacts/johnny-mnemonic/fit_solenoid_drawing.py"
+      "locator": "Pixel reads of the solenoid/flashlamp location drawing (printed 2-37, PDF page 105 at 300 dpi), fitted to the retained table by 16 controls that miss by at most 0.005 when left out: the jet bumpers, the flipper pivots, the outlane slots and the matrix holes. It gives the plain circles of flashers 17, 19, 20, 25 and 26 and checks 13 other placements by their callouts. The switch-location drawing (printed 2-35, PDF page 103), fitted the same way with the playfield's rear corners as further controls, gives the callout ends of the hand's switches 12, 37 and 74-77.",
+      "sha256": "daf423cd70bb70111957747c720bf67ecbd9114c5bff2cf8a62ecd5d0a79bf2f",
+      "uri": "internal:tools/seeds/williams/johnny-mnemonic-1995-callouts.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "id": "human-review.johnny-mnemonic.photo-register",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pixel reads of the socket holes in a bare playfield, from above and from below, fitted to the retained table's flat playfield picture by tools/playfield_register.py. Every hole is measured from above and checked on one or both photographs from below, whose controls enclose it; no check misses by more than 0.002.",
+      "sha256": "d036a8cde362c39fb1a9d01e05b65ef7abc86612123c9059a5bb76183e6c6eed",
+      "uri": "internal:tools/seeds/williams/johnny-mnemonic-1995-photo-register.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "id": "human-review.johnny-mnemonic.photo-cameras",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Cameras of 19 photographs from above, each solved from 20 points of the playfield artwork by tools/photo_cameras.py, and pixel reads of the flasher domes, the rivet of the Crazy Bob's sign and the spotlight on the left ramp.",
+      "sha256": "8a7a5df53f1b9a16343fe6cded05f5af482c47a0ad5d439f8443e9dcec883ac6",
+      "uri": "internal:tools/seeds/williams/johnny-mnemonic-1995-cameras.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "id": "human-review.johnny-mnemonic.underside-cameras",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Cameras of four photographs of three wired undersides and one more, each solved from holes of the bare underside at four focal lengths, and pixel reads of the globe of flasher 27 and of the Clear Matrix coil.",
+      "sha256": "085a59bb8b114370ff11261472699ed21eaa8e5763f1c809925891a362a4d1ee",
+      "uri": "internal:tools/seeds/williams/johnny-mnemonic-1995-underside-cameras.json"
+    },
+    {
+      "acquired_at": "2026-12-24T15:02:28Z",
+      "attribution": "Pinside contributor caylegeorge",
+      "id": "photo.pinside.johnny-mnemonic-bare-playfield",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of a bare playfield offered for sale: the whole upper side and the whole underside without any part, so every hole shows. The photographs, their addresses and the pixel reads are retained as external:pinmame-review-artifacts/johnny-mnemonic/photographs, manifest SHA-256 e9d167367ab8f3bd65bda3c07e1d8a4e2645d01141adc80408fecc490a523cf1.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/johnny-mnemonic-playfield-nice-jm#post-5629562"
+    },
+    {
+      "acquired_at": "2026-12-24T15:09:38Z",
+      "attribution": "Pinside contributor herbertbsharp",
+      "excerpts": [
+        {
+          "id": "excerpt.johnny-mnemonic.gi-sockets-and-wires",
+          "locator": "Photographs 3931763, 3931764 and 3931765, compared with 3253192, 4232238, 4603105, 4603106 and 4231456 of the other topics",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.johnny-mnemonic.1995/gi-sockets-and-wires.md",
+          "reviewed": true,
+          "sha256": "b343388dad790e9a4088983bfa0f7e26660b82b685e571d80cd9e4eecd26d33c",
+          "transcribed_by": "curator, described from the photographs"
+        }
+      ],
+      "id": "photo.pinside.johnny-mnemonic-project",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of a machine offered for sale: three of the wired underside and close views of the upper side. The photographs, their addresses and the pixel reads are retained as external:pinmame-review-artifacts/johnny-mnemonic/photographs, manifest SHA-256 e9d167367ab8f3bd65bda3c07e1d8a4e2645d01141adc80408fecc490a523cf1.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/for-sale-johnny-mnemonic-project-1#post-8212671"
+    },
+    {
+      "acquired_at": "2026-12-24T15:02:43Z",
+      "attribution": "Pinside contributor JIMAKOST",
+      "id": "photo.pinside.johnny-mnemonic-playfield-with-harness",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Two photographs of a playfield offered with all its parts and wiring, from above and from below. The photographs, their addresses and the pixel reads are retained as external:pinmame-review-artifacts/johnny-mnemonic/photographs, manifest SHA-256 e9d167367ab8f3bd65bda3c07e1d8a4e2645d01141adc80408fecc490a523cf1.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/johnny-mnemonic-playfield-plug-n-play#post-7411529"
+    },
+    {
+      "acquired_at": "2026-12-24T15:02:21Z",
+      "attribution": "Pinside contributor EStroh",
+      "id": "photo.pinside.johnny-mnemonic-better-than-new",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of a restored machine, among them one of the wired underside. The photographs, their addresses and the pixel reads are retained as external:pinmame-review-artifacts/johnny-mnemonic/photographs, manifest SHA-256 e9d167367ab8f3bd65bda3c07e1d8a4e2645d01141adc80408fecc490a523cf1.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/better-than-new-johnny-mnemonic#post-8556457"
+    },
+    {
+      "acquired_at": "2026-12-24T15:10:02Z",
+      "attribution": "Pinside contributor D_Rock",
+      "excerpts": [
+        {
+          "id": "excerpt.johnny-mnemonic.raised-lamps-photographs",
+          "locator": "The photographs of all nine topics cited here",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.johnny-mnemonic.1995/raised-lamps-photographs.md",
+          "reviewed": true,
+          "sha256": "1ede0434d1968277303e133a10952dc6f4b792dabd688fffac78c29d26306bca",
+          "transcribed_by": "curator, described from the photographs"
+        }
+      ],
+      "id": "photo.pinside.johnny-mnemonic-loaded",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of a machine offered for sale: close views of the slingshots, the Crazy Bob's sign and the spotlight with its leads. The photographs, their addresses and the pixel reads are retained as external:pinmame-review-artifacts/johnny-mnemonic/photographs, manifest SHA-256 e9d167367ab8f3bd65bda3c07e1d8a4e2645d01141adc80408fecc490a523cf1.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/for-sale-johnny-mnemonicloaded#post-8984520"
+    },
+    {
+      "acquired_at": "2026-12-24T15:09:56Z",
+      "attribution": "Pinside contributor qbass187",
+      "id": "photo.pinside.johnny-mnemonic-project-2",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Close views of the spotlight and of the wires behind the Crazy Bob's sign. The photographs, their addresses and the pixel reads are retained as external:pinmame-review-artifacts/johnny-mnemonic/photographs, manifest SHA-256 e9d167367ab8f3bd65bda3c07e1d8a4e2645d01141adc80408fecc490a523cf1.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/for-sale-johnny-mnemonic-project-2#post-8555400"
+    },
+    {
+      "acquired_at": "2026-12-24T15:21:33Z",
+      "attribution": "Pinside contributor, name not retained",
+      "id": "photo.pinside.johnny-mnemonic-mirror-blades",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of a machine offered for sale: the wired underside at the rear and the wires behind the Crazy Bob's sign. The photographs, their addresses and the pixel reads are retained as external:pinmame-review-artifacts/johnny-mnemonic/photographs, manifest SHA-256 e9d167367ab8f3bd65bda3c07e1d8a4e2645d01141adc80408fecc490a523cf1.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/johnny-mnemonic-w-mirror-blades-amp-pinstadiums#post-8645532"
+    },
+    {
+      "acquired_at": "2026-12-24T15:21:46Z",
+      "attribution": "Pinside contributor, name not retained",
+      "id": "photo.pinside.johnny-mnemonic-4",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "A close view of the spotlight and its bolt. The photographs, their addresses and the pixel reads are retained as external:pinmame-review-artifacts/johnny-mnemonic/photographs, manifest SHA-256 e9d167367ab8f3bd65bda3c07e1d8a4e2645d01141adc80408fecc490a523cf1.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/johnny-mnemonic-4#post-7264333"
+    },
+    {
+      "acquired_at": "2026-12-24T15:21:42Z",
+      "attribution": "Pinside contributor, name not retained",
+      "id": "photo.pinside.johnny-mnemonic-5",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Views of the slingshots, the right ramp and the Crazy Bob's sign. The photographs, their addresses and the pixel reads are retained as external:pinmame-review-artifacts/johnny-mnemonic/photographs, manifest SHA-256 e9d167367ab8f3bd65bda3c07e1d8a4e2645d01141adc80408fecc490a523cf1.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/johnny-mnemonic-5#post-8839667"
     }
   ]
 }

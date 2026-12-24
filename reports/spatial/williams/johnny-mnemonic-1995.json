@@ -1,11 +1,5 @@
 {
-  "blockers": [
-    "The Clear Matrix coil (5) and flashers 17-20 and 25-28 have no table object at their location: the retained VPW table drives its flasher lightmaps from lights parked at the cabinet edge. Their coordinates are measured on the manual's solenoid/flashlamp location drawing through a nine-point least-squares fit (worst residual 0.013) and stay observed. Promotion needs a socket survey of a real machine or a retained table with modelled flasher sockets.",
-    "The Left Ramp Flasher (25) has no callout on the location drawing; it is placed on an unlabelled dome the drawing shows at the far left, identified by the 2020 archive table's solenoid-25 glow sprite 0.021 away, and stays observed.",
-    "G.I. string 4 (public 3) is a playfield-only string with no factory socket list and no placed table light, so it has no coordinate.",
-    "Playfield G.I. strings 1-3 have no factory socket list; every coordinate comes from the retained table's GIString1-3 collections and stays observed.",
-    "Trough Jam (31) has no table object and is projected onto the Trough Ball 1 kicker, so it stays observed."
-  ],
+  "blockers": [],
   "coordinate_convention": {
     "source_bounds": {
       "bottom": 2162.0,
@@ -18,6 +12,7 @@
     "y": "y/2162; 0=rear/backglass, 1=apron/player"
   },
   "coordinate_origins": {
+    "baked_mesh": "flasher 28, the centre of the dome in Primitive.BM_Parts",
     "drag_point_means": [
       "Wall Leftslingshot (switch 25, solenoid 9)",
       "Wall Rightslingshot (switch 26, solenoid 10)",
@@ -26,13 +21,15 @@
       "Wall LeftDiverterOpen (solenoids 33/34)",
       "Wall RightDiverterOpen (solenoids 35/36)"
     ],
-    "drawing_measurements": "flashers 17-20 and 25-28 and the Clear Matrix coil (5), rounded to three places",
-    "object_centers": "every other table placement uses its retained object's own center"
+    "drawing_measurements": "flashers 17, 19, 20, 25 and 26, the plain circles of the solenoid drawing, and the hand's switches 12, 37 and 74-77, the callout ends of the switch drawing, rounded to three places",
+    "object_centers": "every other table placement uses its retained object's own center",
+    "photograph_measurements": "the G.I. sockets on the wood, the spotlight of G.I. string 4, flashers 18 and 27 and the Clear Matrix coil (5), rounded to three places"
   },
   "excluded_object_classes": [
     "Flasher lights l117-l128 and G.I. light l143a: lightmap drivers parked in a row at the cabinet edge (y 2129), not sockets.",
     "Cabinet-button lights l86-l88, placed in the same cabinet-edge row.",
-    "Baked Blender primitives (BM_*/LM_*), whose object origins are not device positions.",
+    "Baked Blender primitives (BM_*/LM_*), whose object origins are not device positions; only the domes in BM_Parts are used, by their own vertices.",
+    "The cone reflector at the right slingshot on one photographed machine, an owner's addition.",
     "The LeftDiverterClosed/RightDiverterClosed walls, which the table raises only while the diverter coil is on."
   ],
   "extraction": {
@@ -45,17 +42,57 @@
     "total_bytes": 729809766,
     "vpxtool_version": "vpxtool git:v0.33.3"
   },
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
   "machine_id": "williams.johnny-mnemonic.1995",
   "manual_reconciliation": {
-    "artifact": "external:pinmame-review-artifacts/johnny-mnemonic/fit_solenoid_drawing.py",
-    "artifact_sha256": "b7b8d812e2072bbb7190836b9956123a7191d41ca2c76a63c03390dbdf86ea4d",
-    "coil_callouts": "Coil callouts measured through the same fit (pixel readings in the artifact): 01 ends 0.051 from its trough eject kicker, 02 0.003 from its autoplunger trigger, 33 (Left Diverter) 0.060 from the table's left diverter walls, and 05 (Clear Matrix) on the coil at the matrix's right rear corner, 0.129 from the centre hole, which is where solenoid 5 is placed. The other coil leaders were not measured.",
-    "extrapolation": "The control points span x 0.18-0.79 and y 0.06-0.85; flashers 25, 26 and 28 and the Clear Matrix coil (5) lie outside that range, so their placements are extrapolated and the residual does not bound their error.",
-    "output": "external:pinmame-review-artifacts/johnny-mnemonic/fit_solenoid_drawing.out.txt",
-    "output_sha256": "5be04b8cdc5643c829b793cec16b27efa4cedb2852c2fd637cee7084e8e58cf0",
-    "switch_drawing": "The switch-location drawing (printed 2-35) was compared by eye: every placed switch's callout reaches the feature its table object stands on, and the drawing's Cyber Space Assy. inset puts 51/52/53 on the rear row and 71/72/73 at the front, as the script binds the Matrix kickers.",
-    "transform": "Least-squares affine fit of the 300 dpi render of printed 2-37 onto table coordinates through nine shared features (four corner matrix holes, two upper jet bumper centres, both flipper pivots, the Crazy Bob's eject box); worst control residual 0.013 normalized."
+    "left_diverter": "The drawing's callout 33 ends about 0.06 from the table's left diverter walls, which the script swings.",
+    "solenoid_drawing": {
+      "checked": 13,
+      "limit": 0.07,
+      "not_validated": {},
+      "pages": {
+        "2-35": {
+          "callout_pairs": 0,
+          "control_loo_max": 0.0066,
+          "control_rms": 0.0017,
+          "controls": 18,
+          "image": {
+            "height": 3300,
+            "path": "johnny-mnemonic/photographs/manual-pdf-page-103-300dpi.png",
+            "root": "review_artifacts",
+            "sha256": "cf26385be557e249415b12164f391bab3bea721c63f611b1ffd77f0ae7d5d8ae",
+            "width": 2550
+          },
+          "locator": "manual PDF page 103, printed 2-35: Switch Locations"
+        },
+        "2-37": {
+          "callout_fit_pairs": 13,
+          "callout_loo_max": 0.0522,
+          "callout_pairs": 13,
+          "control_loo_max": 0.0045,
+          "control_rms": 0.0014,
+          "controls": 16,
+          "image": {
+            "height": 3300,
+            "path": "johnny-mnemonic/photographs/manual-pdf-page-105-300dpi.png",
+            "root": "review_artifacts",
+            "sha256": "d05152e9046af4a37265ded4a8995aa1f31084d5a0b2371596202a54b197bd02",
+            "width": 2550
+          },
+          "locator": "manual PDF page 105, printed 2-37: Solenoid/Flashlamp Locations"
+        }
+      },
+      "read_by": "a separate reading pass over the gridded drawing, without table data",
+      "retained_artifacts": {
+        "directory": "johnny-mnemonic/photographs",
+        "manifest_sha256": "e9d167367ab8f3bd65bda3c07e1d8a4e2645d01141adc80408fecc490a523cf1"
+      },
+      "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
+      "seed": "tools/seeds/williams/johnny-mnemonic-1995-callouts.json",
+      "seed_sha256": "daf423cd70bb70111957747c720bf67ecbd9114c5bff2cf8a62ecd5d0a79bf2f",
+      "validated": 13
+    },
+    "switch_drawing": "The switch-location drawing (printed 2-35) was compared by eye: every placed switch's callout reaches the feature its table object stands on, and the drawing's Cyber Space Assy. inset puts 51/52/53 on the rear row and 71/72/73 at the front, as the script binds the Matrix kickers."
   },
   "not_applicable_inputs": {
     "cabinet_or_service": [
@@ -92,15 +129,8 @@
       8
     ],
     "internal_nonvisual": [
-      12,
-      37,
-      74,
-      75,
-      76,
-      77,
       111,
-      113,
-      115
+      113
     ],
     "unused": [
       81,
@@ -232,60 +262,852 @@
       }
     ]
   },
-  "observed_input_addresses": [
-    31
-  ],
-  "observed_output_bindings": [
-    {
-      "address": 0,
-      "group": "pinmame.output.gi"
+  "photo_cameras": {
+    "limit": 0.0125,
+    "parts": {
+      "dome 19 base": {
+        "height": 87,
+        "largest_pixels": 16.4,
+        "photos": 4,
+        "x": 0.198,
+        "y": 0.749
+      },
+      "dome 19 top": {
+        "height": 143,
+        "largest_pixels": 17.3,
+        "object": "dome 19",
+        "offset": 0.006,
+        "photos": 4,
+        "x": 0.196,
+        "y": 0.751
+      },
+      "dome 20 base": {
+        "height": 96,
+        "largest_pixels": 16.1,
+        "photos": 4,
+        "x": 0.708,
+        "y": 0.749
+      },
+      "dome 20 top": {
+        "height": 145,
+        "largest_pixels": 6.4,
+        "object": "dome 20",
+        "offset": 0.008,
+        "photos": 4,
+        "x": 0.704,
+        "y": 0.75
+      },
+      "dome 25 top": {
+        "height": 182,
+        "largest_pixels": 18.5,
+        "object": "dome 25",
+        "offset": 0.007,
+        "photos": 4,
+        "x": 0.055,
+        "y": 0.287
+      },
+      "dome 26 base": {
+        "height": 181,
+        "largest_pixels": 7.2,
+        "object": "dome 26",
+        "offset": 0.002,
+        "photos": 3,
+        "x": 0.945,
+        "y": 0.198
+      },
+      "sign right rivet": {
+        "height": 107,
+        "largest_pixels": 15.8,
+        "photos": 8,
+        "x": 0.473,
+        "y": 0.329
+      },
+      "spotlight bolt": {
+        "height": 159,
+        "largest_pixels": 18.5,
+        "object": "spotlight bolt",
+        "offset": 0.002,
+        "photos": 8,
+        "x": 0.146,
+        "y": 0.273
+      },
+      "spotlight bulb": {
+        "height": 134,
+        "largest_pixels": 15.2,
+        "photos": 5,
+        "x": 0.161,
+        "y": 0.249
+      }
     },
-    {
-      "address": 1,
-      "group": "pinmame.output.gi"
-    },
-    {
-      "address": 2,
-      "group": "pinmame.output.gi"
-    },
-    {
-      "address": 5,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 17,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 18,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 19,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 20,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 25,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 26,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 27,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 28,
-      "group": "pinmame.output.solenoid"
+    "photos": {
+      "10": {
+        "controls": 20,
+        "largest_pixels": 3.2,
+        "rms_pixels": 1.9
+      },
+      "1002": {
+        "controls": 20,
+        "largest_pixels": 3.3,
+        "rms_pixels": 1.8
+      },
+      "1023": {
+        "controls": 20,
+        "largest_pixels": 2.6,
+        "rms_pixels": 1.4
+      },
+      "1027": {
+        "controls": 20,
+        "largest_pixels": 2.3,
+        "rms_pixels": 1.4
+      },
+      "105": {
+        "controls": 20,
+        "largest_pixels": 3.3,
+        "rms_pixels": 1.8
+      },
+      "106": {
+        "controls": 20,
+        "largest_pixels": 3.5,
+        "rms_pixels": 1.6
+      },
+      "107": {
+        "controls": 20,
+        "largest_pixels": 3.2,
+        "rms_pixels": 1.7
+      },
+      "111": {
+        "controls": 20,
+        "largest_pixels": 3.1,
+        "rms_pixels": 1.9
+      },
+      "13": {
+        "controls": 20,
+        "largest_pixels": 2.5,
+        "rms_pixels": 1.8
+      },
+      "14": {
+        "controls": 20,
+        "largest_pixels": 2.7,
+        "rms_pixels": 1.5
+      },
+      "15": {
+        "controls": 20,
+        "largest_pixels": 2.8,
+        "rms_pixels": 1.4
+      },
+      "17": {
+        "controls": 20,
+        "largest_pixels": 3.2,
+        "rms_pixels": 1.7
+      },
+      "21": {
+        "controls": 20,
+        "largest_pixels": 2.4,
+        "rms_pixels": 1.5
+      },
+      "22": {
+        "controls": 20,
+        "largest_pixels": 2.5,
+        "rms_pixels": 1.6
+      },
+      "24": {
+        "controls": 20,
+        "largest_pixels": 2.9,
+        "rms_pixels": 1.9
+      },
+      "71": {
+        "controls": 20,
+        "largest_pixels": 2.9,
+        "rms_pixels": 1.6
+      },
+      "72": {
+        "controls": 20,
+        "largest_pixels": 3.2,
+        "rms_pixels": 1.9
+      },
+      "9": {
+        "controls": 20,
+        "largest_pixels": 2.8,
+        "rms_pixels": 1.4
+      },
+      "93": {
+        "controls": 20,
+        "largest_pixels": 2.8,
+        "rms_pixels": 1.8
+      }
     }
+  },
+  "photo_register": {
+    "bumpers": {
+      "gi.string-2.emitter.11": {
+        "holes": [
+          "right jet bumper hole, rear",
+          "right jet bumper hole, front"
+        ],
+        "offset": 0.0007
+      },
+      "gi.string-3.emitter.11": {
+        "holes": [
+          "bottom jet bumper hole, rear",
+          "bottom jet bumper hole, front"
+        ],
+        "offset": 0.0002
+      },
+      "gi.string-3.emitter.12": {
+        "holes": [
+          "left jet bumper hole, rear",
+          "left jet bumper hole, front"
+        ],
+        "offset": 0.0007
+      }
+    },
+    "limit": 0.0125,
+    "open_holes": [
+      {
+        "page": "bare-top",
+        "part": "open hole without a socket: empty beside fitted sockets on the wired undersides",
+        "x": 0.44,
+        "y": 0.238
+      },
+      {
+        "page": "bare-top",
+        "part": "left sling switch",
+        "x": 0.203,
+        "y": 0.713
+      },
+      {
+        "page": "bare-top",
+        "part": "left sling switch",
+        "x": 0.238,
+        "y": 0.754
+      },
+      {
+        "page": "bare-top",
+        "part": "right sling switch",
+        "x": 0.7,
+        "y": 0.713
+      },
+      {
+        "page": "bare-top",
+        "part": "right sling switch",
+        "x": 0.668,
+        "y": 0.754
+      },
+      {
+        "page": "bare-top",
+        "part": "leads of the left slingshot flasher",
+        "x": 0.207,
+        "y": 0.75
+      },
+      {
+        "page": "bare-top",
+        "part": "leads of the right slingshot flasher",
+        "x": 0.696,
+        "y": 0.749
+      },
+      {
+        "page": "bare-top",
+        "part": "cable passage",
+        "x": 0.052,
+        "y": 0.493
+      },
+      {
+        "page": "bare-top",
+        "part": "cable passage",
+        "x": 0.199,
+        "y": 0.357
+      },
+      {
+        "page": "bare-top",
+        "part": "cable passage",
+        "x": 0.817,
+        "y": 0.277
+      },
+      {
+        "page": "bare-top",
+        "part": "left flipper shaft",
+        "x": 0.283,
+        "y": 0.845
+      },
+      {
+        "page": "bare-top",
+        "part": "right flipper shaft",
+        "x": 0.622,
+        "y": 0.846
+      },
+      {
+        "page": "bare-top",
+        "part": "switch 38",
+        "x": 0.86,
+        "y": 0.594
+      },
+      {
+        "page": "bare-top",
+        "part": "cable passage in the rear left corner, wider than a socket hole",
+        "x": 0.063,
+        "y": 0.027
+      },
+      {
+        "page": "bare-top",
+        "part": "cable passage in the rear right corner, wider than a socket hole",
+        "x": 0.934,
+        "y": 0.028
+      },
+      {
+        "page": "bare-top",
+        "part": "left jet bumper",
+        "x": 0.17,
+        "y": 0.225
+      },
+      {
+        "page": "bare-top",
+        "part": "left jet bumper",
+        "x": 0.182,
+        "y": 0.256
+      },
+      {
+        "page": "bare-top",
+        "part": "bottom jet bumper",
+        "x": 0.218,
+        "y": 0.302
+      },
+      {
+        "page": "bare-top",
+        "part": "bottom jet bumper",
+        "x": 0.23,
+        "y": 0.332
+      },
+      {
+        "page": "bare-top",
+        "part": "right jet bumper",
+        "x": 0.379,
+        "y": 0.254
+      },
+      {
+        "page": "bare-top",
+        "part": "right jet bumper",
+        "x": 0.394,
+        "y": 0.283
+      }
+    ],
+    "pages": {
+      "bare-top": {
+        "controls": 0
+      },
+      "drawing-2-37": {
+        "controls": 16,
+        "leave_one_out_max": 0.0042,
+        "residual_max": 0.0028
+      },
+      "under-front": {
+        "controls": 41,
+        "leave_one_out_max": 0.006,
+        "residual_max": 0.0036
+      },
+      "under-rear": {
+        "controls": 43,
+        "leave_one_out_max": 0.0016,
+        "residual_max": 0.0015
+      }
+    },
+    "positions": {
+      "gi.string-1.emitter.1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "under-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-1.emitter.1",
+        "x": 0.69,
+        "y": 0.825
+      },
+      "gi.string-1.emitter.10": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "under-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-1.emitter.10",
+        "x": 0.924,
+        "y": 0.1
+      },
+      "gi.string-1.emitter.11": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "under-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-1.emitter.11",
+        "x": 0.791,
+        "y": 0.297
+      },
+      "gi.string-1.emitter.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "under-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-1.emitter.2",
+        "x": 0.691,
+        "y": 0.765
+      },
+      "gi.string-1.emitter.3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "under-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-1.emitter.3",
+        "x": 0.86,
+        "y": 0.467
+      },
+      "gi.string-1.emitter.4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "under-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-1.emitter.4",
+        "x": 0.763,
+        "y": 0.324
+      },
+      "gi.string-1.emitter.5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "under-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-1.emitter.5",
+        "x": 0.076,
+        "y": 0.513
+      },
+      "gi.string-1.emitter.6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "under-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-1.emitter.6",
+        "x": 0.232,
+        "y": 0.373
+      },
+      "gi.string-1.emitter.7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "under-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-1.emitter.7",
+        "x": 0.427,
+        "y": 0.218
+      },
+      "gi.string-1.emitter.8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "under-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-1.emitter.8",
+        "x": 0.437,
+        "y": 0.188
+      },
+      "gi.string-1.emitter.9": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "under-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-1.emitter.9",
+        "x": 0.122,
+        "y": 0.192
+      },
+      "gi.string-2.emitter.1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "under-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-2.emitter.1",
+        "x": 0.215,
+        "y": 0.825
+      },
+      "gi.string-2.emitter.10": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "under-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-2.emitter.10",
+        "x": 0.06,
+        "y": 0.059
+      },
+      "gi.string-2.emitter.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "under-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-2.emitter.2",
+        "x": 0.147,
+        "y": 0.804
+      },
+      "gi.string-2.emitter.3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "under-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-2.emitter.3",
+        "x": 0.757,
+        "y": 0.805
+      },
+      "gi.string-2.emitter.4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "under-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-2.emitter.4",
+        "x": 0.719,
+        "y": 0.724
+      },
+      "gi.string-2.emitter.5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "under-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-2.emitter.5",
+        "x": 0.877,
+        "y": 0.491
+      },
+      "gi.string-2.emitter.6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "under-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-2.emitter.6",
+        "x": 0.047,
+        "y": 0.41
+      },
+      "gi.string-2.emitter.7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "under-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-2.emitter.7",
+        "x": 0.17,
+        "y": 0.288
+      },
+      "gi.string-2.emitter.8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "under-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-2.emitter.8",
+        "x": 0.345,
+        "y": 0.179
+      },
+      "gi.string-2.emitter.9": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "under-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-2.emitter.9",
+        "x": 0.584,
+        "y": 0.141
+      },
+      "gi.string-3.emitter.1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "under-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-3.emitter.1",
+        "x": 0.213,
+        "y": 0.765
+      },
+      "gi.string-3.emitter.10": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "under-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-3.emitter.10",
+        "x": 0.515,
+        "y": 0.095
+      },
+      "gi.string-3.emitter.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "under-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-3.emitter.2",
+        "x": 0.183,
+        "y": 0.724
+      },
+      "gi.string-3.emitter.3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "under-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-3.emitter.3",
+        "x": 0.889,
+        "y": 0.612
+      },
+      "gi.string-3.emitter.4": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.001,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "under-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-3.emitter.4",
+        "x": 0.043,
+        "y": 0.572
+      },
+      "gi.string-3.emitter.5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "under-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-3.emitter.5",
+        "x": 0.07,
+        "y": 0.472
+      },
+      "gi.string-3.emitter.6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "under-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "under-front"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-3.emitter.6",
+        "x": 0.263,
+        "y": 0.418
+      },
+      "gi.string-3.emitter.7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "under-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-3.emitter.7",
+        "x": 0.696,
+        "y": 0.311
+      },
+      "gi.string-3.emitter.8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "under-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-3.emitter.8",
+        "x": 0.709,
+        "y": 0.283
+      },
+      "gi.string-3.emitter.9": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "under-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "bare-top",
+        "read": "gi.string-3.emitter.9",
+        "x": 0.252,
+        "y": 0.171
+      },
+      "insert of flasher 17": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "drawing-2-37"
+          }
+        ],
+        "enclosed": true,
+        "page": "under-rear",
+        "read": "insert of flasher 17",
+        "x": 0.278,
+        "y": 0.26
+      }
+    }
+  },
+  "placed_by_photographs": [
+    "clear matrix coil",
+    "flasher 27 bulb",
+    "sign right rivet",
+    "spotlight bulb"
   ],
-  "placement_count": 163,
+  "placement_count": 172,
   "projections": [
     {
       "address": 31,
@@ -293,57 +1115,33 @@
       "reason": "Projected onto the trough eject kicker (Kicker sw32, the Trough Ball 1 position): the retained table models no Trough Jam object and its SolRelease pulses 31 on every eject, while the manual's switch drawing puts callout 31 at the shooter end of the trough beyond callout 32."
     },
     {
+      "address": 115,
+      "group": "pinmame.input.switch",
+      "reason": "Ball In Hand projected onto Kicker GloveMag with the Hand Magnet: the leaf switch sits inside the magnet can, which rides the moving hand. The switch-location drawing gives F5 no callout."
+    },
+    {
       "address": 6,
       "group": "pinmame.output.solenoid",
       "reason": "Hand Magnet projected onto Kicker GloveMag, where the retained table's hand catches the ball the popper (Kicker KickToGlove) shoots up: the magnet rides the moving hand. Service Bulletin SB 85's troubleshooting asks the technician to verify that the magnet is positioned approximately over the ball popper when it fails to catch."
     },
     {
-      "address": 5,
-      "group": "pinmame.output.solenoid",
-      "reason": "Measured on the location drawing at the end of callout 05's leader, on the coil drawn at the right rear corner of the matrix through the affine fit; not a table object."
-    },
-    {
-      "address": 17,
-      "group": "pinmame.output.solenoid",
-      "reason": "Measured on the location drawing at the plain dome circle drawn between the two upper jet bumpers through the affine fit; not a table object."
-    },
-    {
       "address": 18,
       "group": "pinmame.output.solenoid",
-      "reason": "Measured on the location drawing at the end of callout 18's leader at the upper right corner of the Crazy Bob's eject box through the affine fit; not a table object."
+      "reason": "The bulb is hidden behind the Crazy Bob's sign; placed at the sign's rivet beside which its leads enter."
     },
     {
-      "address": 19,
-      "group": "pinmame.output.solenoid",
-      "reason": "Measured on the location drawing at the dome circle drawn inside the left slingshot through the affine fit; not a table object."
+      "address": 1,
+      "group": "pinmame.output.gi",
+      "reason": "Bulb 11 stands in the right jet bumper and is placed at its centre."
     },
     {
-      "address": 20,
-      "group": "pinmame.output.solenoid",
-      "reason": "Measured on the location drawing at the dome circle drawn inside the right slingshot through the affine fit; not a table object."
-    },
-    {
-      "address": 25,
-      "group": "pinmame.output.solenoid",
-      "reason": "Measured on the location drawing at the centre of the unlabelled plain dome circle drawn at the far left beside the jet bumpers through the affine fit; not a table object."
-    },
-    {
-      "address": 26,
-      "group": "pinmame.output.solenoid",
-      "reason": "Measured on the location drawing at the dome circle drawn at the right of the upper playfield, beside the right loop through the affine fit; not a table object."
-    },
-    {
-      "address": 27,
-      "group": "pinmame.output.solenoid",
-      "reason": "Measured on the location drawing at the end of callout 27's leader in the popper mechanism at the rear left through the affine fit; not a table object."
-    },
-    {
-      "address": 28,
-      "group": "pinmame.output.solenoid",
-      "reason": "Measured on the location drawing at the end of callout 28's leader at the right end of the back panel through the affine fit; not a table object."
+      "address": 2,
+      "group": "pinmame.output.gi",
+      "reason": "Bulbs 11 and 12 stand in the bottom and left jet bumpers and are placed at their centres."
     }
   ],
   "resolved_input_addresses": [
+    12,
     15,
     16,
     17,
@@ -352,11 +1150,13 @@
     26,
     27,
     28,
+    31,
     32,
     33,
     34,
     35,
     36,
+    37,
     38,
     41,
     42,
@@ -383,9 +1183,30 @@
     71,
     72,
     73,
-    78
+    74,
+    75,
+    76,
+    77,
+    78,
+    115
   ],
   "resolved_output_bindings": [
+    {
+      "address": 0,
+      "group": "pinmame.output.gi"
+    },
+    {
+      "address": 1,
+      "group": "pinmame.output.gi"
+    },
+    {
+      "address": 2,
+      "group": "pinmame.output.gi"
+    },
+    {
+      "address": 3,
+      "group": "pinmame.output.gi"
+    },
     {
       "address": 11,
       "group": "pinmame.output.lamp"
@@ -639,6 +1460,10 @@
       "group": "pinmame.output.solenoid"
     },
     {
+      "address": 5,
+      "group": "pinmame.output.solenoid"
+    },
+    {
       "address": 6,
       "group": "pinmame.output.solenoid"
     },
@@ -675,6 +1500,38 @@
       "group": "pinmame.output.solenoid"
     },
     {
+      "address": 17,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 18,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 19,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 20,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 25,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 26,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 27,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 28,
+      "group": "pinmame.output.solenoid"
+    },
+    {
       "address": 33,
       "group": "pinmame.output.solenoid"
     },
@@ -707,17 +1564,74 @@
       "group": "pinmame.output.solenoid"
     }
   ],
+  "second_measurements": {
+    "dome 19 base": 0.001,
+    "dome 19 top": 0.002,
+    "dome 20 base": 0.002,
+    "dome 20 top": 0.004,
+    "dome 25 top": 0.004,
+    "dome 26 base": 0.002,
+    "jets flasher, insert on the bare underside": 0.0014
+  },
   "source_hashes": {
+    "callout_seed_sha256": "daf423cd70bb70111957747c720bf67ecbd9114c5bff2cf8a62ecd5d0a79bf2f",
+    "camera_seed_sha256": "8a7a5df53f1b9a16343fe6cded05f5af482c47a0ad5d439f8443e9dcec883ac6",
     "embedded_script_sha256": "1a70a6128f293072261657597b4b62c404d16d5e88e50080a3bc163b2fe1d5ef",
     "manual_sha256": "5dfa8c788011a3e1177668eb0815ed081dbd2c96ca4859f3525bf040b9f01519",
-    "table_sha256": "234c81299f3bff614fee39f9fa5594f060dbc06f49d96f8e68673fb07c03acf8"
+    "photo_register_seed_sha256": "d036a8cde362c39fb1a9d01e05b65ef7abc86612123c9059a5bb76183e6c6eed",
+    "photographs_manifest_sha256": "e9d167367ab8f3bd65bda3c07e1d8a4e2645d01141adc80408fecc490a523cf1",
+    "table_sha256": "234c81299f3bff614fee39f9fa5594f060dbc06f49d96f8e68673fb07c03acf8",
+    "underside_camera_seed_sha256": "085a59bb8b114370ff11261472699ed21eaa8e5763f1c809925891a362a4d1ee"
   },
-  "status": "observed",
-  "unplaced_output_bindings": [
-    {
-      "address": 3,
-      "group": "pinmame.output.gi"
+  "status": "validated",
+  "underside_cameras": {
+    "focal_lengths": [
+      0.66,
+      0.72,
+      0.78,
+      0.84
+    ],
+    "largest_control_pixels": 8.7,
+    "parts": {
+      "clear matrix coil": {
+        "depth_range": [
+          -28,
+          -24
+        ],
+        "largest_pixels": 3.6,
+        "photos": 3,
+        "placement": "device.clear-matrix.effect",
+        "x": 0.852,
+        "x_range": [
+          0.8516,
+          0.8527
+        ],
+        "y": 0.04,
+        "y_range": [
+          0.0397,
+          0.0403
+        ]
+      },
+      "flasher 27 bulb": {
+        "depth_range": [
+          167,
+          203
+        ],
+        "largest_pixels": 12.0,
+        "photos": 3,
+        "placement": "device.hand-popper-flasher.emitter",
+        "x": 0.283,
+        "x_range": [
+          0.2821,
+          0.2836
+        ],
+        "y": 0.107,
+        "y_range": [
+          0.1055,
+          0.1076
+        ]
+      }
     }
-  ],
+  },
   "version": 1
 }
