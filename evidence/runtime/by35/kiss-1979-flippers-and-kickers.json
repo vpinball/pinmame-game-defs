@@ -1,0 +1,523 @@
+{
+  "driver_ids": [
+    "kiss"
+  ],
+  "extractor": {
+    "id": "tools/by35_flipper_and_kicker_summary.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.kiss.1979"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game kiss --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --scenario tools/harness-scenarios/by35/kiss-flippers-and-tilt.json --output <external-run.json>; handle-mechanics 0 and keyboard handling off. Every switch write is a host stimulus, never a ROM observation.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "kiss",
+    "observations": {
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "right button (public 82) held in attract mode: no output changes",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "left button (public 84) held in attract mode: no output changes",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "top thumper bumper switch (public 38) closed in attract mode: no output changes",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "left thumper bumper switch (public 40) closed in attract mode: no output changes",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            39
+          ],
+          "input_address": 39,
+          "input_kind": "switch",
+          "label": "right thumper bumper switch (public 39) closed in attract mode: no output changes",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "bottom thumper bumper switch (public 37) closed in attract mode: no output changes",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "left slingshot switch (public 36) closed in attract mode: no output changes",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "right slingshot switch (public 35) closed in attract mode: no output changes",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            45,
+            46
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "right button (public 82) held in play: 45 and 46 rise together and fall on release",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            45,
+            46
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19,
+            47,
+            48
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "left button (public 84) held in play: 47 and 48 rise together and fall on release",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            47,
+            48
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "top thumper bumper switch (public 38) closed in play: the ROM pulses its coil, 8",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            8
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "left thumper bumper switch (public 40) closed in play: the ROM pulses its coil, 9",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            9
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            39
+          ],
+          "input_address": 39,
+          "input_kind": "switch",
+          "label": "right thumper bumper switch (public 39) closed in play: the ROM pulses its coil, 10",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            10
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "bottom thumper bumper switch (public 37) closed in play: the ROM pulses its coil, 11",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            11
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "left slingshot switch (public 36) closed in play: the ROM pulses its coil, 12",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18,
+            19
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "right slingshot switch (public 35) closed in play: the ROM pulses its coil, 13",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            13
+          ]
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            82
+          ],
+          "input_address": 82,
+          "input_kind": "switch",
+          "label": "right button (public 82) held after the tilt: no output changes",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            84
+          ],
+          "input_address": 84,
+          "input_kind": "switch",
+          "label": "left button (public 84) held after the tilt: no output changes",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            38
+          ],
+          "input_address": 38,
+          "input_kind": "switch",
+          "label": "top thumper bumper switch (public 38) closed after the tilt: no output changes",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            40
+          ],
+          "input_address": 40,
+          "input_kind": "switch",
+          "label": "left thumper bumper switch (public 40) closed after the tilt: no output changes",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            39
+          ],
+          "input_address": 39,
+          "input_kind": "switch",
+          "label": "right thumper bumper switch (public 39) closed after the tilt: no output changes",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            37
+          ],
+          "input_address": 37,
+          "input_kind": "switch",
+          "label": "bottom thumper bumper switch (public 37) closed after the tilt: no output changes",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            36
+          ],
+          "input_address": 36,
+          "input_kind": "switch",
+          "label": "left slingshot switch (public 36) closed after the tilt: no output changes",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "right slingshot switch (public 35) closed after the tilt: no output changes",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [
+            17,
+            18
+          ],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "tilt switch (public 7) closed in play: the ROM drops the flipper-enable relay, 19",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            19
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "every thumper bumper and slingshot switch closed in play: exactly one of public lamps 26 and 42, the two bumper circuits, is lit, and each closure swaps them",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 42,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "run-1",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/kiss-1979/harness-flippers/kiss/run-1.json",
+        "scenario_path": "tools/harness-scenarios/by35/kiss-flippers-and-tilt.json",
+        "scenario_sha256": "1bca333196a2f537aa544e05d9ede17882d4ead43c46b517825d6b181c9c290e",
+        "self_test_pulses": 0,
+        "sha256": "b7c3889de8c49a630361cdcb720fbb03b149ce861e2b3b43d709bfc3749d7d3a",
+        "snapshot_count": 43,
+        "watch_switches": [
+          6,
+          7,
+          8,
+          10,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          82,
+          84
+        ]
+      },
+      {
+        "action_count": 42,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "run-2",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/kiss-1979/harness-flippers/kiss/run-2.json",
+        "scenario_path": "tools/harness-scenarios/by35/kiss-flippers-and-tilt.json",
+        "scenario_sha256": "1bca333196a2f537aa544e05d9ede17882d4ead43c46b517825d6b181c9c290e",
+        "self_test_pulses": 0,
+        "sha256": "2ceaa06ecf8df8e4963d1311b09c282d7672085248184539db3b36ea75539c88",
+        "snapshot_count": 43,
+        "watch_switches": [
+          6,
+          7,
+          8,
+          10,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          82,
+          84
+        ]
+      }
+    ],
+    "rom_archive_sha256": "282a41bab4fcfae9dc6678f565a8d4ceca8007c7cd1d030e718423b2a400f83c"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/kiss-1979/harness-flippers/kiss",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "b7c3889de8c49a630361cdcb720fbb03b149ce861e2b3b43d709bfc3749d7d3a"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

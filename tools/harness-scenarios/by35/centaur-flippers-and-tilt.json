@@ -1,0 +1,290 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "centaur",
+  "notes": "Flipper buttons on PinMAME's flipper column in attract mode, in play and after a tilt, with public lamp 1, the gate of the playfield's general illumination, watched throughout, and the switch of each thumper bumper and slingshot closed in each of the three states. The first closure of the tilt switch lights the tilt warning, so the scenario closes it until the game tilts.",
+  "initial_switches": [
+    {
+      "switch": 1,
+      "state": 1
+    },
+    {
+      "switch": 2,
+      "state": 1
+    },
+    {
+      "switch": 8,
+      "state": 1
+    },
+    {
+      "switch": 17,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "label": "boot and power-up lamp check",
+      "seconds": 25
+    },
+    {
+      "type": "set_switch",
+      "label": "right button held in attract mode",
+      "switch": 82,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "right button released in attract mode",
+      "switch": 82,
+      "state": 0,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "left button held in attract mode",
+      "switch": 84,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "left button released in attract mode",
+      "switch": 84,
+      "state": 0,
+      "settle_s": 0.8
+    },
+    {
+      "type": "pulse",
+      "label": "left thumper bumper (public 40) in attract mode",
+      "switch": 40,
+      "hold_ms": 200,
+      "settle_s": 0.8
+    },
+    {
+      "type": "pulse",
+      "label": "right thumper bumper (public 39) in attract mode",
+      "switch": 39,
+      "hold_ms": 200,
+      "settle_s": 0.8
+    },
+    {
+      "type": "pulse",
+      "label": "left slingshot (public 38) in attract mode",
+      "switch": 38,
+      "hold_ms": 200,
+      "settle_s": 0.8
+    },
+    {
+      "type": "pulse",
+      "label": "right slingshot (public 37) in attract mode",
+      "switch": 37,
+      "hold_ms": 200,
+      "settle_s": 0.8
+    },
+    {
+      "type": "pulse",
+      "label": "coin chute (public 10)",
+      "switch": 10,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "credit button (public 6)",
+      "switch": 6,
+      "hold_ms": 200,
+      "settle_s": 0
+    },
+    {
+      "type": "wait_until_output",
+      "label": "outhole kicker serves the ball",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "timeout_s": 30
+    },
+    {
+      "type": "set_switch",
+      "label": "the ball leaves the outhole (public 8)",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "wait_until_output",
+      "label": "the ball kick sends the ball up the launch chute",
+      "channel": "solenoid",
+      "addresses": [
+        14
+      ],
+      "timeout_s": 30
+    },
+    {
+      "type": "pulse",
+      "label": "the ball passes the end-of-trough contact in the chute (public 33)",
+      "switch": 33,
+      "hold_ms": 200,
+      "settle_s": 0
+    },
+    {
+      "type": "wait",
+      "label": "play",
+      "seconds": 4
+    },
+    {
+      "type": "pulse",
+      "label": "top left lane (public 5)",
+      "switch": 5,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "wait",
+      "label": "control: no input",
+      "seconds": 8
+    },
+    {
+      "type": "set_switch",
+      "label": "right button held in play",
+      "switch": 82,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "right button released in play",
+      "switch": 82,
+      "state": 0,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "left button held in play",
+      "switch": 84,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "left button released in play",
+      "switch": 84,
+      "state": 0,
+      "settle_s": 0.8
+    },
+    {
+      "type": "pulse",
+      "label": "left thumper bumper (public 40) in play",
+      "switch": 40,
+      "hold_ms": 200,
+      "settle_s": 0.8
+    },
+    {
+      "type": "pulse",
+      "label": "right thumper bumper (public 39) in play",
+      "switch": 39,
+      "hold_ms": 200,
+      "settle_s": 0.8
+    },
+    {
+      "type": "pulse",
+      "label": "left slingshot (public 38) in play",
+      "switch": 38,
+      "hold_ms": 200,
+      "settle_s": 0.8
+    },
+    {
+      "type": "pulse",
+      "label": "right slingshot (public 37) in play",
+      "switch": 37,
+      "hold_ms": 200,
+      "settle_s": 0.8
+    },
+    {
+      "type": "pulse",
+      "label": "tilt closure 1 (public 15)",
+      "switch": 15,
+      "hold_ms": 200,
+      "settle_s": 3
+    },
+    {
+      "type": "pulse",
+      "label": "tilt closure 2 (public 15)",
+      "switch": 15,
+      "hold_ms": 200,
+      "settle_s": 3
+    },
+    {
+      "type": "pulse",
+      "label": "tilt closure 3 (public 15)",
+      "switch": 15,
+      "hold_ms": 200,
+      "settle_s": 3
+    },
+    {
+      "type": "pulse",
+      "label": "tilt closure 4 (public 15)",
+      "switch": 15,
+      "hold_ms": 200,
+      "settle_s": 3
+    },
+    {
+      "type": "set_switch",
+      "label": "right button held after the tilt",
+      "switch": 82,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "right button released after the tilt",
+      "switch": 82,
+      "state": 0,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "left button held after the tilt",
+      "switch": 84,
+      "state": 1,
+      "settle_s": 0.8
+    },
+    {
+      "type": "set_switch",
+      "label": "left button released after the tilt",
+      "switch": 84,
+      "state": 0,
+      "settle_s": 0.8
+    },
+    {
+      "type": "pulse",
+      "label": "left thumper bumper (public 40) after the tilt",
+      "switch": 40,
+      "hold_ms": 200,
+      "settle_s": 0.8
+    },
+    {
+      "type": "pulse",
+      "label": "right thumper bumper (public 39) after the tilt",
+      "switch": 39,
+      "hold_ms": 200,
+      "settle_s": 0.8
+    },
+    {
+      "type": "pulse",
+      "label": "left slingshot (public 38) after the tilt",
+      "switch": 38,
+      "hold_ms": 200,
+      "settle_s": 0.8
+    },
+    {
+      "type": "pulse",
+      "label": "right slingshot (public 37) after the tilt",
+      "switch": 37,
+      "hold_ms": 200,
+      "settle_s": 0.8
+    }
+  ]
+}

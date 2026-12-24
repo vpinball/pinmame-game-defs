@@ -97,12 +97,17 @@ driven coil.
 Centaur's flipper coils are switched by the K1 relay rather than by a driver-board output, which is
 why they carry no solenoid number of their own and why energising that relay is effectively the
 game-on signal. The retained standalone script uses public 19 exactly that way, for nudge handling.
-Both flipper buttons are wired to the single matrix address 21, so both buttons do the same thing:
-in play, each press moves the lit top lane one place. PinMAME also maintains a generic
-flipper-button column at 81-88, but Centaur declares `FLIP_SW(FLIP_L)` with no `FLIP_SWNO`, so
-`FLIP_SWL` and `FLIP_SWR` are zero, `core_updateSw` never copies that column into the game matrix,
-and the ROM - which strobes only columns 1-6 - never reads it. Those addresses are not a mirror of
-21 and nothing populates them; they are retained only because the legacy corpus bound them.
+Each cabinet button has two contacts, which the cabinet sheet (manual with schematics, PDF page 45)
+draws separately:
+
+- The flipper contacts run to the solenoid driver (A3J2-1 right, A3J2-2 left) and work the coils
+  through the K1 relay. The ROM never sees them. PinMAME reads them from its own flipper column at
+  public 82 (right) and 84 (left) and, while public 19 is up, raises 45 and 46 or 47 and 48. A harness
+  run confirms it: the buttons raise those outputs in play and nothing in attract mode or after a tilt.
+- The lane-change contacts of both buttons share the matrix address 21. In play, each press of either
+  button moves the lit top lane one place.
+
+A recreation therefore closes 82 or 84 for the flipper and 21 with either of them for the lane change.
 
 ## Shared switch addresses
 
@@ -126,8 +131,8 @@ left it generic, and the manual prints nothing there because tilt is position 15
 
 ## Displays
 
-`dispBy7`: four seven-digit player score displays and two two-digit displays for credits and for
-match/ball-in-play. The parts list matches, with one AS-2518-54 and four AS-2518-58 display driver
+`dispBy7`: four seven-digit player score displays, whose digits start at PinMAME's segments 1, 9, 17
+and 25, and two two-digit displays for credits and for match/ball-in-play at 35 and 38. The parts list matches, with one AS-2518-54 and four AS-2518-58 display driver
 modules. PinMAME also publishes a seventh display, a 128x32 composite it renders from the segment
 data; that is an emulator artifact and not a physical device, so the definition declares six.
 
@@ -141,12 +146,21 @@ produces is the gaps at 16, 32, 48 and 64, which are unreachable decoder slots r
 lamps.
 
 Public lamp 1 is not a lamp: its SCR feeds the **Aux. Driver (G.I. Flasher)** A17 (AS-2518-68),
-whose optocoupler fires a triac on the power module that flashes the playfield general
-illumination. The retained table models that by flashing its upper G.I. from address 1.
+whose optocoupler fires the triac E-585-67 on the power module. The triac stands in both returns of
+the playfield's general illumination, so the whole string burns only while lamp 1 is on. In play the
+ROM holds it on; in attract mode and in the launch and other light effects it blinks it several times
+a second. A recreation must drive the playfield's general illumination from lamp 1 and leave the back
+box and the coin door on. The retained table flashes only its upper G.I. from address 1.
+
+The flasher sheet draws one #44 lamp across that driver. It is a load for the SCR, out of the
+player's sight, and needs no light in a recreation.
 
 Centaur also carries an **Auxiliary Lamp Driver A9** (AS-2518-43), which `centaurGameData` declares
 as `lampCol = 8`. That reserves a second board's worth of addresses at 65-79, 81-95, 97-111 and
-113-127, of which only sixteen are reachable: 65-68, 81-84, 97-100 and 113-116.
+113-127. The board brings only two selector bits to its decoders, so on the hardware the selectors 4
+to 14 repeat the first four; and the ROM's lamp loop, the same in all three sets, strobes only the
+selectors 0 to 3. The addresses 65-68, 81-84, 97-100 and 113-116 are therefore the only ones PinMAME
+ever reports, and the definition records the rest as unused mirrors.
 
 The board's schematic is printed in the Centaur manual itself, on page 51 of the *Installation and
 General Game Operation Instructions* (drawing W-1207-11). Each lamp data line enables one MC14555B
@@ -155,7 +169,8 @@ select Q0, Q1 or Q2 of that half. **Q3 is marked N/U on all four halves**, which
 times three outputs is the twelve SCRs the parts list counts, and why latched address 3 reaches no
 bulb on any data line. Public 68, 84, 100 and 116 are therefore bare matrix positions with no socket
 behind them. The retained community table drives playfield star inserts from three of those
-addresses; that is the table author's invention, not something the board can light.
+addresses, which the board cannot do. On a machine those three stars, in the left half of the
+playfield, have sockets of the general illumination string.
 
 | public | decoder | SCR | A9J2 | wire | what it lights |
 | --- | --- | --- | --- | --- | --- |
@@ -223,11 +238,24 @@ presumably why Bally left the pin unconnected. A recreation should bind nothing 
 An earlier draft of this record placed 113 at the centroid of the three top-lane inserts and called
 that validated; it was never observed, and it was withdrawn before this resolution.
 
+## General illumination
+
+The playfield string has 22 bulbs, all of them switched together by lamp 1 as described above. Their
+sockets were counted on the underside of a stripped board and measured on photographs of it and of a
+reproduction board.
+The back box has 28 more behind the glass, besides the eight switched caption lamps, and the coin door
+three; both stay on whenever the machine is on.
+
 ## Spatial placement
 
-All placements come from the retained known-working table *Centaur (Bally 1981) v2.0.0*, taken from
-the objects its script binds, and are reconciled against Figure V and the board sheets:
-`reports/spatial/bally/centaur-1981.md` lists them. The slingshot lamps are the table's bulb meshes
+Most placements come from the retained known-working table *Centaur (Bally 1981) v2.0.0*, taken from
+the objects its script binds, and are reconciled against Figure V and the board sheets. Photographs of
+bare boards and undersides, fitted to the openings in the table's playfield picture, confirm them and
+give the positions the table does not have or has wrong: the general illumination, the outhole, the
+panel tilt, both contacts of each slingshot and the slingshot kickers.
+`reports/spatial/bally/centaur-1981.md` lists them. The two trough coils sit where the ball lies that
+each acts on: the kick coil at the right front corner under the shooter lane, the release coil at the
+right end of the row of waiting balls. The slingshot lamps are the table's bulb meshes
 under each slingshot plastic, because its light objects for 66 and 82 are invisible placeholders in a
 row along the bottom edge; the thumper-bumper lamps are the bumper centres; each chamber pair is the
 two bulbs the table drives for that address.

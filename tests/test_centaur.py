@@ -62,6 +62,8 @@ UNUSED_SWITCH_ADDRESSES = (7, 13, 14, 23, 35, 36)
 
 # addresses the manual prints with a parenthesised physical quantity
 SHARED_SWITCH_QUANTITIES = {12: 4, 15: 3, 16: 2, 18: 2, 21: 2, 34: 5}
+# two leaf switches behind each slingshot rubber, counted on photographs
+SLINGSHOT_SWITCHES = (37, 38)
 
 
 def load_json(path: Path) -> dict:
@@ -239,6 +241,8 @@ class CentaurDefinitionTests(unittest.TestCase):
 				device.get("physical", {}).get("quantity"),
 				f"switch {address} should record {quantity} physical contacts",
 			)
+		for address in SLINGSHOT_SWITCHES:
+			self.assertEqual(2, self.inputs[address]["physical"]["quantity"], address)
 
 	def test_legacy_switch_label_conflicts_are_resolved_from_the_manual(self) -> None:
 		"""All seven inherited conflicts; the platform source was right in every case."""
@@ -260,6 +264,8 @@ class CentaurDefinitionTests(unittest.TestCase):
 	def test_display_inventory_matches_dispby7(self) -> None:
 		displays = {item["controller_index"]: item for item in self.definition["displays"]}
 		self.assertEqual(set(range(6)), set(displays))
+		# dispBy7 in the pinned by35games.c.
+		self.assertEqual([(1, 7), (9, 7), (17, 7), (25, 7), (35, 2), (38, 2)], [(displays[i]["segment_start"], displays[i]["width"]) for i in range(6)])
 		for index in range(4):
 			self.assertIn("Player", displays[index]["label"])
 			self.assertIn("seven digits", displays[index]["label"])
@@ -329,6 +335,15 @@ class CentaurDefinitionTests(unittest.TestCase):
 		for address in (46, 48):
 			self.assertEqual("coil", self.solenoids[address]["kind"])
 			self.assertEqual("used", self.solenoids[address]["availability"])
+		for address in (45, 47):
+			self.assertEqual("virtual", self.solenoids[address]["kind"])
+
+	def test_each_flipper_button_has_a_contact_of_its_own_beside_the_shared_lane_change(self) -> None:
+		for address, side in ((82, "right"), (84, "left")):
+			device = self.inputs[address]
+			self.assertEqual(("used", [f"flipper.lower.{side}.button"]), (device["availability"], device["roles"]))
+			self.assertIn("matrix switch 21", device["physical"]["notes"])
+		self.assertEqual(2, self.inputs[21]["physical"]["quantity"])
 
 	def test_unenumerated_dips_are_admitted_rather_than_implied_complete(self) -> None:
 		"""The MPU has 32 physical option switches and this record enumerates none."""
@@ -522,6 +537,10 @@ class CentaurDefinitionTests(unittest.TestCase):
 			if item["binding"]["group"] == "pinmame.output.lamp"
 		}
 		self.assertEqual("control_signal", lamps[1]["kind"])
+		self.assertIn(
+			("direct", "lamp.unnamed-1", "gi.general-illumination"),
+			{(rel["kind"], rel["source"], rel["destination"]) for rel in self.definition["relationships"]},
+		)
 
 	def test_coverage_is_author_ready_with_nothing_open(self) -> None:
 		coverage = self.definition["coverage"]
@@ -642,6 +661,9 @@ class CentaurDefinitionTests(unittest.TestCase):
 		device = self.solenoids[14]
 		self.assertIn("Solenoid Expander A15", device["physical"]["notes"])
 		self.assertIn("schematics.centaur-ii-reprint.bally.centaur.1981", device["provenance"]["source_refs"])
+		# Figure V: the kick coil at the right edge under the shooter lane, the release coil left of it.
+		kick, release = (self.solenoids[address]["spatial"]["placements"][0] for address in (14, 15))
+		self.assertGreater(kick["x"], release["x"] + 0.05)
 
 	def test_rebound_switch_places_all_five_contacts(self) -> None:
 		device = self.inputs[34]
@@ -683,7 +705,10 @@ class CentaurDefinitionTests(unittest.TestCase):
 		for item in self.definition["inputs"] + self.definition["outputs"]:
 			placements = (item.get("spatial") or {}).get("placements")
 			quantity = (item.get("physical") or {}).get("quantity")
-			if placements and quantity is not None:
+			if item["id"] == "switch.tilt":
+				# The plumb bob and the ball tilt share the address but hang in the cabinet.
+				self.assertEqual((3, ["switch.tilt.panel"]), (quantity, [p["id"] for p in placements]))
+			elif placements and quantity is not None:
 				self.assertEqual(quantity, len(placements), item["id"])
 
 	def test_stacked_render_objects_are_not_separate_contacts(self) -> None:
@@ -868,7 +893,7 @@ class CentaurRuntimeVerifierTests(unittest.TestCase):
 		gameitems = Path(root) / report.EXTRACTION / "gameitems"
 		definition = load_json(DEFINITION_PATH)
 		report.verify_geometry(definition, gameitems)
-		for collection, group, address in (("inputs", "pinmame.input.switch", 34), ("outputs", "pinmame.output.lamp", 66), ("outputs", "pinmame.output.lamp", 99)):
+		for collection, group, address in (("inputs", "pinmame.input.switch", 34), ("outputs", "pinmame.output.lamp", 66), ("outputs", "pinmame.output.lamp", 99), ("outputs", "pinmame.output.solenoid", 14), ("outputs", "pinmame.output.solenoid", 15)):
 			mutated = copy.deepcopy(definition)
 			item = next(i for i in mutated[collection] if i["binding"] == {"device": address, "group": group})
 			item["spatial"]["placements"][-1]["x"] = round(item["spatial"]["placements"][-1]["x"] + 0.05, 6)

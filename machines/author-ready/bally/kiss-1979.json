@@ -698,7 +698,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -802,15 +805,16 @@
       "label": "Tilt",
       "normally_closed": false,
       "physical": {
-        "location": "cabinet",
-        "notes": "The switch identification table prints (3) against this entry: 3 physical contacts are wired in parallel onto one controller address, so the definition cannot distinguish which one closed. The manual's assembly-adjustment section states that all switch assemblies are leaf springs and that \"all leaf springs are adjusted for a 1/16\\\" gap in the open position and .010\\\" overtravel or wipe in the closed position\". No retained source names a normally-closed exception on this machine.",
+        "location": "Panel tilt under the playfield, at the front left; plumb bob and ball tilt on the left cabinet side near the front door",
+        "notes": "The manual's installation page lists three normally open tilt switches: the panel tilt on the bottom of the playfield panel, the plumb bob on the left side of the cabinet near the front door, and the ball tilt above the plumb bob. The cabinet sheet draws TILT PLUMB BOB and TILT ROLL CAGE in parallel between ST0 (A4J3-2, wire 13) and I6 (A4J3-15, wire 27), with a .05 capacitor across them. The placement is the panel tilt, screwed under the wood at the front left and measured on photographs of two boards' wired undersides; the other two contacts have no playfield position. A closure in play makes the ROM drop the flipper-enable relay (19) and light the Tilt lamp (61). The switch identification table prints (3) against this entry: 3 physical contacts are wired in parallel onto one controller address, so the definition cannot distinguish which one closed. The manual's assembly-adjustment section states that all switch assemblies are leaf springs and that \"all leaf springs are adjusted for a 1/16\\\" gap in the open position and .010\\\" overtravel or wipe in the closed position\". No retained source names a normally-closed exception on this machine.",
         "quantity": 3,
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.bally.kiss.1979",
-          "runtime.kiss.solenoid-self-test"
+          "runtime.kiss.solenoid-self-test",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -818,14 +822,25 @@
         "cabinet.tilt"
       ],
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.bally.kiss.1979"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "switch.tilt.panel",
+            "provenance": {
+              "source_refs": [
+                "photo.kiss.wired-underside",
+                "photo.kiss.rebuilt-underside-front",
+                "photo.kiss.stripped-underside",
+                "manual.bally.kiss.1979"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.111,
+            "y": 0.823
+          }
+        ],
+        "status": "validated"
       }
     },
     {
@@ -861,7 +876,7 @@
       "label": "Outhole",
       "normally_closed": false,
       "physical": {
-        "notes": "The manual's assembly-adjustment section states that all switch assemblies are leaf springs and that \"all leaf springs are adjusted for a 1/16\\\" gap in the open position and .010\\\" overtravel or wipe in the closed position\". No retained source names a normally-closed exception on this machine.",
+        "notes": "The placement is the middle of the ball cut-out of the outhole between the flippers, measured on photographs of two boards. The retained table's BallRelease kicker, which its script moves the ball to, stands in the shooter lane and is not the outhole. The manual's assembly-adjustment section states that all switch assemblies are leaf springs and that \"all leaf springs are adjusted for a 1/16\\\" gap in the open position and .010\\\" overtravel or wipe in the closed position\". No retained source names a normally-closed exception on this machine.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -881,14 +896,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.wired-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front",
                 "manual.bally.kiss.1979"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.834114,
-            "y": 0.861795
+            "x": 0.464,
+            "y": 0.961
           }
         ],
         "status": "validated"
@@ -1633,7 +1653,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -1692,7 +1715,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -1751,7 +1777,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -1810,7 +1839,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -1870,7 +1902,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -1898,7 +1933,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -1957,7 +1995,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -2016,7 +2057,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.wired-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -2328,7 +2373,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.wired-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -2387,7 +2436,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.wired-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -2429,13 +2483,16 @@
       "label": "Right Slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "The manual's assembly-adjustment section states that all switch assemblies are leaf springs and that \"all leaf springs are adjusted for a 1/16\\\" gap in the open position and .010\\\" overtravel or wipe in the closed position\". No retained source names a normally-closed exception on this machine.",
+        "location": "Slingshot, two leaf switches behind the rubber",
+        "notes": "The switch table prints no count, but two separate leaf switches are fitted, one at each hole behind the rubber. The placements are the two holes, measured on photographs of two boards. The ROM fires the right slingshot coil (13) for a closure in play, and nothing in attract mode or after a tilt. The manual's assembly-adjustment section states that all switch assemblies are leaf springs and that \"all leaf springs are adjusted for a 1/16\\\" gap in the open position and .010\\\" overtravel or wipe in the closed position\". No retained source names a normally-closed exception on this machine.",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.bally.kiss.1979",
-          "runtime.kiss.solenoid-self-test"
+          "runtime.kiss.solenoid-self-test",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -2446,14 +2503,34 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
                 "manual.bally.kiss.1979"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.6706,
-            "y": 0.7198
+            "x": 0.688,
+            "y": 0.7
+          },
+          {
+            "id": "switch.right-slingshot.sensor-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
+                "manual.bally.kiss.1979"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.649,
+            "y": 0.745
           }
         ],
         "status": "validated"
@@ -2488,13 +2565,16 @@
       "label": "Left Slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "The manual's assembly-adjustment section states that all switch assemblies are leaf springs and that \"all leaf springs are adjusted for a 1/16\\\" gap in the open position and .010\\\" overtravel or wipe in the closed position\". No retained source names a normally-closed exception on this machine.",
+        "location": "Slingshot, two leaf switches behind the rubber",
+        "notes": "The switch table prints no count, but two separate leaf switches are fitted, one at each hole behind the rubber. The placements are the two holes, measured on photographs of two boards. The ROM fires the left slingshot coil (12) for a closure in play, and nothing in attract mode or after a tilt. The manual's assembly-adjustment section states that all switch assemblies are leaf springs and that \"all leaf springs are adjusted for a 1/16\\\" gap in the open position and .010\\\" overtravel or wipe in the closed position\". No retained source names a normally-closed exception on this machine.",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.bally.kiss.1979",
-          "runtime.kiss.solenoid-self-test"
+          "runtime.kiss.solenoid-self-test",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -2505,14 +2585,36 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front",
                 "manual.bally.kiss.1979"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.2368,
-            "y": 0.7199
+            "x": 0.209,
+            "y": 0.697
+          },
+          {
+            "id": "switch.left-slingshot.sensor-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front",
+                "manual.bally.kiss.1979"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.252,
+            "y": 0.741
           }
         ],
         "status": "validated"
@@ -2547,13 +2649,14 @@
       "label": "Bottom Thumper Bumper",
       "normally_closed": false,
       "physical": {
-        "notes": "The manual's assembly-adjustment section states that all switch assemblies are leaf springs and that \"all leaf springs are adjusted for a 1/16\\\" gap in the open position and .010\\\" overtravel or wipe in the closed position\". No retained source names a normally-closed exception on this machine.",
+        "notes": "The ROM fires this bumper's coil (11) for a closure in play, and nothing in attract mode or after a tilt. The manual's assembly-adjustment section states that all switch assemblies are leaf springs and that \"all leaf springs are adjusted for a 1/16\\\" gap in the open position and .010\\\" overtravel or wipe in the closed position\". No retained source names a normally-closed exception on this machine.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.bally.kiss.1979",
-          "runtime.kiss.solenoid-self-test"
+          "runtime.kiss.solenoid-self-test",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -2564,7 +2667,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -2606,13 +2712,14 @@
       "label": "Top Thumper Bumper",
       "normally_closed": false,
       "physical": {
-        "notes": "The manual's assembly-adjustment section states that all switch assemblies are leaf springs and that \"all leaf springs are adjusted for a 1/16\\\" gap in the open position and .010\\\" overtravel or wipe in the closed position\". No retained source names a normally-closed exception on this machine.",
+        "notes": "The ROM fires this bumper's coil (8) for a closure in play, and nothing in attract mode or after a tilt. The manual's assembly-adjustment section states that all switch assemblies are leaf springs and that \"all leaf springs are adjusted for a 1/16\\\" gap in the open position and .010\\\" overtravel or wipe in the closed position\". No retained source names a normally-closed exception on this machine.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.bally.kiss.1979",
-          "runtime.kiss.solenoid-self-test"
+          "runtime.kiss.solenoid-self-test",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -2623,7 +2730,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -2665,13 +2775,14 @@
       "label": "Right Thumper Bumper",
       "normally_closed": false,
       "physical": {
-        "notes": "The manual's assembly-adjustment section states that all switch assemblies are leaf springs and that \"all leaf springs are adjusted for a 1/16\\\" gap in the open position and .010\\\" overtravel or wipe in the closed position\". No retained source names a normally-closed exception on this machine.",
+        "notes": "The ROM fires this bumper's coil (10) for a closure in play, and nothing in attract mode or after a tilt. The manual's assembly-adjustment section states that all switch assemblies are leaf springs and that \"all leaf springs are adjusted for a 1/16\\\" gap in the open position and .010\\\" overtravel or wipe in the closed position\". No retained source names a normally-closed exception on this machine.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.bally.kiss.1979",
-          "runtime.kiss.solenoid-self-test"
+          "runtime.kiss.solenoid-self-test",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -2682,7 +2793,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -2724,13 +2838,14 @@
       "label": "Left Thumper Bumper",
       "normally_closed": false,
       "physical": {
-        "notes": "The manual's assembly-adjustment section states that all switch assemblies are leaf springs and that \"all leaf springs are adjusted for a 1/16\\\" gap in the open position and .010\\\" overtravel or wipe in the closed position\". No retained source names a normally-closed exception on this machine.",
+        "notes": "The ROM fires this bumper's coil (9) for a closure in play, and nothing in attract mode or after a tilt. The manual's assembly-adjustment section states that all switch assemblies are leaf springs and that \"all leaf springs are adjusted for a 1/16\\\" gap in the open position and .010\\\" overtravel or wipe in the closed position\". No retained source names a normally-closed exception on this machine.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.bally.kiss.1979",
-          "runtime.kiss.solenoid-self-test"
+          "runtime.kiss.solenoid-self-test",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -2741,7 +2856,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -3129,33 +3247,42 @@
           "value": "082"
         }
       ],
-      "availability": "unused",
+      "availability": "used",
       "binding": {
         "device": 82,
         "group": "pinmame.input.switch"
       },
       "id": "switch.unused-flipper-mirror-82",
       "kind": "switch",
-      "label": "Unused emulator flipper-column position 82",
+      "label": "Right flipper button",
+      "normally_closed": false,
       "physical": {
-        "notes": "PinMAME publishes a generic flipper switch column at 81-88 for BY35 games. Kiss declares FLIP_SW(FLIP_L) and its flipper buttons are not matrix switches at all - on this generation they are wired directly through the K1 flipper-enable relay - so this address is an emulator mirror with no physical contact behind it."
+        "location": "Cabinet side",
+        "notes": "Public 82 is the right cabinet flipper button. This contact is not in the switch matrix: the cabinet sheet wires it from A3J2-1 (wire 10) to A2J2-9 (wire 70), and it reaches its coil line only through a contact of the K1 flipper-enable relay. PinMAME keeps a generic flipper column at internal column 11 (CORE_FLIPPERSWCOL), which core_swSeq2m publishes at 81-88 (public = matrix index - 7), so public 82 is bit 0x02, CORE_SWLRFLIPBUTBIT. The driver declares FLIP_SW(FLIP_L) without FLIP_SOL or FLIP_SWNO, so core_updateSw raises the right flipper outputs 45 and 46 from this bit while the button is held and the relay (19) is up, and never copies it into the game matrix: the ROM never reads it. In play, holding 82 raised 45 and 46; in attract mode and after a tilt it raised nothing. The id keeps the name under which an earlier version of this record listed the address.",
+        "switch_type": "button"
       },
       "provenance": {
         "source_refs": [
+          "pinmame.core.46e1a01a0f73",
           "controller-profile.pinmame-by35",
-          "pinmame.core.4ec52ff0ac13"
+          "manual.bally.kiss.1979",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
+      "pulse": false,
+      "roles": [
+        "flipper.lower.right.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
-            "controller-profile.pinmame-by35",
-            "pinmame.core.4ec52ff0ac13"
+            "pinmame.core.46e1a01a0f73",
+            "manual.bally.kiss.1979"
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "cabinet_or_service",
         "status": "not_applicable"
       }
     },
@@ -3174,33 +3301,42 @@
           "value": "084"
         }
       ],
-      "availability": "unused",
+      "availability": "used",
       "binding": {
         "device": 84,
         "group": "pinmame.input.switch"
       },
       "id": "switch.unused-flipper-mirror-84",
       "kind": "switch",
-      "label": "Unused emulator flipper-column position 84",
+      "label": "Left flipper button",
+      "normally_closed": false,
       "physical": {
-        "notes": "PinMAME publishes a generic flipper switch column at 81-88 for BY35 games. Kiss declares FLIP_SW(FLIP_L) and its flipper buttons are not matrix switches at all - on this generation they are wired directly through the K1 flipper-enable relay - so this address is an emulator mirror with no physical contact behind it."
+        "location": "Cabinet side",
+        "notes": "Public 84 is the left cabinet flipper button. This contact is not in the switch matrix: the cabinet sheet wires it from A3J2-2 (wire 20) to A2J2-9 (wire 70), and it reaches its coil line only through a contact of the K1 flipper-enable relay. PinMAME keeps a generic flipper column at internal column 11 (CORE_FLIPPERSWCOL), which core_swSeq2m publishes at 81-88 (public = matrix index - 7), so public 84 is bit 0x08, CORE_SWLLFLIPBUTBIT. The driver declares FLIP_SW(FLIP_L) without FLIP_SOL or FLIP_SWNO, so core_updateSw raises the left flipper outputs 47 and 48 from this bit while the button is held and the relay (19) is up, and never copies it into the game matrix: the ROM never reads it. In play, holding 84 raised 47 and 48; in attract mode and after a tilt it raised nothing. The id keeps the name under which an earlier version of this record listed the address.",
+        "switch_type": "button"
       },
       "provenance": {
         "source_refs": [
+          "pinmame.core.46e1a01a0f73",
           "controller-profile.pinmame-by35",
-          "pinmame.core.4ec52ff0ac13"
+          "manual.bally.kiss.1979",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
+      "pulse": false,
+      "roles": [
+        "flipper.lower.left.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
-            "controller-profile.pinmame-by35",
-            "pinmame.core.4ec52ff0ac13"
+            "pinmame.core.46e1a01a0f73",
+            "manual.bally.kiss.1979"
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "cabinet_or_service",
         "status": "not_applicable"
       }
     },
@@ -4543,7 +4679,7 @@
         "device.bottom-thumper-bumper"
       ],
       "assembly_part_number": "AN-26-1200",
-      "behavior": "Four thumper bumpers arranged as a diamond in the upper middle of the playfield: top and bottom on the centre line, left and right either side below the top one. Each has its own skirt switch and its own AN-26-1200 coil, and the printed switch table notes that the thumper bumper coils energize when the switch is made, so the pairing is direct rather than software-mediated. The top and bottom pair share one illumination lamp on A5J1-11 and the left and right pair share another on A5J3-20.",
+      "behavior": "Four thumper bumpers arranged as a diamond in the upper middle of the playfield: top and bottom on the centre line, left and right either side below the top one. Each has its own skirt switch and its own AN-26-1200 coil, and in play the ROM fires the coil as soon as the switch closes. The printed switch table says the coils energize when the switch is made, but the switches are ordinary matrix contacts: with the game over or tilted, closing one fires nothing. The top and bottom bumpers' lamps share public 26 (A5J1-11) and the left and right ones public 42 (A5J3-20); in play one pair is lit at a time and every hit of a bumper or slingshot swaps them.",
       "id": "mech.thumper-bumpers",
       "kind": "other",
       "label": "Four thumper bumpers",
@@ -4552,7 +4688,8 @@
           "manual.bally.kiss.1979",
           "ipdb.1386",
           "vpx-table.kiss-2-0-0",
-          "runtime.kiss.solenoid-self-test"
+          "runtime.kiss.solenoid-self-test",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -4569,7 +4706,7 @@
         "device.right-slingshot"
       ],
       "assembly_part_number": "AN-26-1200",
-      "behavior": "The usual pair of slingshots above the flippers. As with the thumper bumpers the printed switch table notes that the slingshot coils energize when the switch is made, so each kicks directly off its own switch.",
+      "behavior": "The usual pair of slingshots above the flippers. Each has two leaf switches in parallel behind the rubber, one near each end, and one coil between them. In play the ROM fires the coil as soon as a switch closes. As with the thumper bumpers, the printed switch table says the coils energize when the switch is made, but with the game over or tilted a closure fires nothing.",
       "id": "mech.slingshots",
       "kind": "other",
       "label": "Two slingshots",
@@ -4577,7 +4714,8 @@
         "source_refs": [
           "manual.bally.kiss.1979",
           "ipdb.1386",
-          "vpx-table.kiss-2-0-0"
+          "vpx-table.kiss-2-0-0",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -4630,7 +4768,7 @@
         "device.outhole-kicker"
       ],
       "assembly_part_number": "AN-26-1200",
-      "behavior": "A single-ball outhole at the bottom right. The outhole switch closes when a drained ball settles in it and the AN-26-1200 outhole kicker throws the ball up the shooter lane. This is a 1979 machine with no ball trough in the later sense: one ball, one switch, one kicker. Both retained scripts model it as a trough-to-plunger-lane release bound to public 7.",
+      "behavior": "A single-ball outhole between and below the flippers. The outhole switch closes when a drained ball settles in it and the AN-26-1200 outhole kicker throws the ball across to the shooter lane, where the plunger waits. This is a 1979 machine with no ball trough in the later sense: one ball, one switch, one kicker. Both retained scripts model it as a trough-to-plunger-lane release bound to public 7, which skips the kick and puts the ball into the shooter lane.",
       "id": "mech.outhole",
       "kind": "kicker",
       "label": "Outhole and ball release",
@@ -4677,9 +4815,599 @@
         "status": "validated"
       },
       "sensors": []
+    },
+    {
+      "actuators": [
+        "device.flipper-lower-left",
+        "device.flipper-lower-right",
+        "device.k1-flipper-relay"
+      ],
+      "assembly_part_number": "AQ-25-500/34-4500",
+      "behavior": "Two lower flippers. Each cabinet button works its own coil through the K1 relay, which the ROM raises (public 19) from game start to game over and drops at a tilt. The buttons are not in the switch matrix; PinMAME reads them from its own flipper column at public 82 (right) and 84 (left) and raises the outputs 45/46 or 47/48 while the relay is up, so a table moves the flippers from 46 and 48.",
+      "id": "mech.flippers",
+      "kind": "other",
+      "label": "Lower flippers and K1 enable relay",
+      "provenance": {
+        "source_refs": [
+          "manual.bally.kiss.1979",
+          "vpx-script.kiss-2-0-0",
+          "runtime.kiss.flippers-and-kickers"
+        ],
+        "status": "validated"
+      },
+      "sensors": [
+        "switch.unused-flipper-mirror-84",
+        "switch.unused-flipper-mirror-82"
+      ]
     }
   ],
   "outputs": [
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 1,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.general-illumination",
+      "kind": "gi",
+      "label": "General illumination",
+      "physical": {
+        "location": "Playfield",
+        "notes": "The playfield string: 25 bulbs, the lamp sockets that no lamp driver output lights, counted on a stripped underside and found again on a photograph of a reproduction board. They stand under the plastics, beside the lanes and behind the slingshots. It is on whenever the machine is on; no driver and no PinMAME output switches it, so its binding is the controller profile's own identity for the string and not an output address.",
+        "quantity": 25
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.bally.kiss.1979",
+          "photo.kiss.stripped-underside",
+          "controller-profile.pinmame-by35"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.general-illumination.k-target",
+            "provenance": {
+              "source_refs": [
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.059,
+            "y": 0.549
+          },
+          {
+            "id": "gi.general-illumination.left-side-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.072,
+            "y": 0.07
+          },
+          {
+            "id": "gi.general-illumination.left-side-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.054,
+            "y": 0.244
+          },
+          {
+            "id": "gi.general-illumination.left-side-3",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.052,
+            "y": 0.345
+          },
+          {
+            "id": "gi.general-illumination.left-side-4",
+            "provenance": {
+              "source_refs": [
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.077,
+            "y": 0.408
+          },
+          {
+            "id": "gi.general-illumination.left-side-5",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.048,
+            "y": 0.48
+          },
+          {
+            "id": "gi.general-illumination.left-slingshot-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.239,
+            "y": 0.756
+          },
+          {
+            "id": "gi.general-illumination.left-slingshot-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.wired-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.177,
+            "y": 0.703
+          },
+          {
+            "id": "gi.general-illumination.lower-s-target",
+            "provenance": {
+              "source_refs": [
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.844,
+            "y": 0.551
+          },
+          {
+            "id": "gi.general-illumination.rear-left",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.181,
+            "y": 0.035
+          },
+          {
+            "id": "gi.general-illumination.rear-right",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.818,
+            "y": 0.035
+          },
+          {
+            "id": "gi.general-illumination.right-side-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.899,
+            "y": 0.071
+          },
+          {
+            "id": "gi.general-illumination.right-side-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.87,
+            "y": 0.195
+          },
+          {
+            "id": "gi.general-illumination.right-side-3",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.85,
+            "y": 0.245
+          },
+          {
+            "id": "gi.general-illumination.right-side-4",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.847,
+            "y": 0.36
+          },
+          {
+            "id": "gi.general-illumination.right-side-5",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.832,
+            "y": 0.413
+          },
+          {
+            "id": "gi.general-illumination.right-side-6",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.852,
+            "y": 0.48
+          },
+          {
+            "id": "gi.general-illumination.right-slingshot-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.68,
+            "y": 0.752
+          },
+          {
+            "id": "gi.general-illumination.right-slingshot-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.722,
+            "y": 0.694
+          },
+          {
+            "id": "gi.general-illumination.top-lanes-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.181,
+            "y": 0.17
+          },
+          {
+            "id": "gi.general-illumination.top-lanes-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.296,
+            "y": 0.172
+          },
+          {
+            "id": "gi.general-illumination.top-lanes-3",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.402,
+            "y": 0.166
+          },
+          {
+            "id": "gi.general-illumination.top-lanes-4",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.506,
+            "y": 0.166
+          },
+          {
+            "id": "gi.general-illumination.top-lanes-5",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.61,
+            "y": 0.173
+          },
+          {
+            "id": "gi.general-illumination.top-lanes-6",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.reproduction-board"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.722,
+            "y": 0.171
+          }
+        ],
+        "status": "validated"
+      },
+      "wiring": {
+        "board": "Transformer and rectifier A2, uncontrolled",
+        "nominal_voltage_v": 5.9,
+        "power_connection": "A2J1-8, A2J1-5",
+        "power_wire": "10 (A2J1-8), 70 (A2J1-5)",
+        "return_connection": "A2J1-2, A2J1-1",
+        "return_wire": "40 (A2J1-2), 50 (A2J1-1)",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 2,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.back-box-first",
+      "kind": "gi",
+      "label": "Back box general illumination, first string",
+      "physical": {
+        "location": "Back box insert A1",
+        "notes": "The two back box strings together have 24 bulbs, counted on photographs of the light board behind the glass, painted and bare and then with its sockets and the drawn runs of the bus wires. The other sockets of that board are the seventeen of the K-I-S-S letters and the eleven of the switched caption lamps. How the bulbs divide between the strings is not recorded: the A1 insert block of the plug-connector sheet draws each string as one lamp symbol with blank count parentheses, and joins the two feeds and the two returns at junction dots. Both are on together whenever the machine is on, so the division changes nothing a player sees. It is on whenever the machine is on; no driver and no PinMAME output switches it, so its binding is the controller profile's own identity for the string and not an output address."
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.bally.kiss.1979",
+          "photo.kiss.back-box-board",
+          "photo.kiss.back-box-sockets",
+          "photo.kiss.back-box-wired",
+          "controller-profile.pinmame-by35"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.backglass"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.bally.kiss.1979"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "Transformer and rectifier A2, uncontrolled",
+        "nominal_voltage_v": 5.9,
+        "power_connection": "A2J3-11",
+        "power_wire": "10",
+        "return_connection": "A2J3-2",
+        "return_wire": "50",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 3,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.back-box-second",
+      "kind": "gi",
+      "label": "Back box general illumination, second string",
+      "physical": {
+        "location": "Back box insert A1",
+        "notes": "The two back box strings together have 24 bulbs, counted on photographs of the light board behind the glass, painted and bare and then with its sockets and the drawn runs of the bus wires. The other sockets of that board are the seventeen of the K-I-S-S letters and the eleven of the switched caption lamps. How the bulbs divide between the strings is not recorded: the A1 insert block of the plug-connector sheet draws each string as one lamp symbol with blank count parentheses, and joins the two feeds and the two returns at junction dots. Both are on together whenever the machine is on, so the division changes nothing a player sees. It is on whenever the machine is on; no driver and no PinMAME output switches it, so its binding is the controller profile's own identity for the string and not an output address."
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.bally.kiss.1979",
+          "photo.kiss.back-box-board",
+          "photo.kiss.back-box-sockets",
+          "photo.kiss.back-box-wired",
+          "controller-profile.pinmame-by35"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.backglass"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.bally.kiss.1979"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "Transformer and rectifier A2, uncontrolled",
+        "nominal_voltage_v": 5.9,
+        "power_connection": "A2J3-10",
+        "power_wire": "70",
+        "return_connection": "A2J3-1",
+        "return_wire": "40",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [],
+      "availability": "used",
+      "binding": {
+        "device": 4,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.coin-door",
+      "kind": "gi",
+      "label": "Coin door general illumination",
+      "physical": {
+        "location": "Coin door",
+        "notes": "The cabinet sheet draws three lamps in parallel between these two pins, on the GEN. ILL. BUS. It is on whenever the machine is on; no driver and no PinMAME output switches it, so its binding is the controller profile's own identity for the string and not an output address.",
+        "quantity": 3
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.bally.kiss.1979",
+          "controller-profile.pinmame-by35"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.coin-door"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.bally.kiss.1979"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "Transformer and rectifier A2, uncontrolled",
+        "nominal_voltage_v": 5.9,
+        "power_connection": "A2J2-1",
+        "power_wire": "38",
+        "return_connection": "A2J2-5",
+        "return_wire": "41",
+        "voltage_type": "ac"
+      }
+    },
     {
       "aliases": [
         {
@@ -4713,7 +5441,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -4759,7 +5490,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -4805,7 +5539,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -4851,7 +5588,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -4897,7 +5637,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -4943,7 +5687,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -4989,7 +5737,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -5035,7 +5786,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -5081,7 +5835,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -5095,7 +5852,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.wired-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -5141,7 +5903,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -5228,7 +5993,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -5335,13 +6103,14 @@
       "kind": "lamp",
       "label": "40,000 Bonus",
       "physical": {
-        "notes": "Lamp Driver A5 to A5J2-14. This circuit lights two sockets, not one. The lamp driver schematic marks the A5J2 connector TO BACKBOX, but the plug-connector sheet's Table B routes this pin onward through the panel-to-back-cab plug to a playfield insert as well, and the retained table models that insert as an ordinary playfield light. The backglass socket has no coordinate of its own; the playfield insert is placed. The AS-2518-23 fans an SCR out to more than one connector branch, and which branch a game's harness plugs is game-specific, so the connector endpoint must be read from this game's own lamp driver schematic rather than carried over from another machine.",
-        "quantity": 2
+        "notes": "Lamp Driver A5 to A5J2-14. One playfield insert. The lamp driver schematic marks the A5J2 connector TO BACKBOX, but the plug-connector sheet's Table B routes this pin through the panel-to-back-cab plug to the playfield. The same sheet's A1 insert block also lists the pin, without a function, while it names the six caption lamps; its note 2 says that wires are shown for all connector pins and some may not be used in all games. The light board of a machine has no socket for it: photographs show 52 sockets, 24 on the general illumination strings, 17 in the K-I-S-S letters and 11 on six feed wires, one for each caption. The AS-2518-23 fans an SCR out to more than one connector branch, and which branch a game's harness plugs is game-specific, so the connector endpoint must be read from this game's own lamp driver schematic rather than carried over from another machine.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.bally.kiss.1979",
-          "vpx-table.kiss-2-0-0"
+          "vpx-table.kiss-2-0-0",
+          "photo.kiss.back-box-wired"
         ],
         "status": "validated"
       },
@@ -5352,7 +6121,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.wired-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -5398,7 +6172,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -5444,7 +6221,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -5490,7 +6270,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -5536,7 +6319,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -5582,7 +6368,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -5628,7 +6418,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -5674,7 +6468,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -5720,7 +6517,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -5766,7 +6566,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -5780,7 +6583,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -5809,13 +6615,15 @@
       "kind": "lamp",
       "label": "Top & Bottom Thumper Bumper",
       "physical": {
-        "notes": "Lamp Driver A5, SCR Q17 to A5J1-11, which the plug-connector sheet reads \"Top & Bottom Thumper Bumper\". The address decomposes as public = 16*k + lampadr + 1, where k is the lamp data line PD0-PD3 and lampadr is the latched lamp address; that follows algebraically from by35_lampStrobe in the pinned PinMAME source, and lampadr 15 is skipped, which is why 16, 32, 48 and 64 are unreachable decoder slots rather than unused lamps. On the AS-2518-23 the decoder output drives one of sixty SCRs. Decoder-output-to-SCR is a property of the board and is the same on every machine that carries one, but the SCR does not necessarily reach a single connector pin: W-1182-14 fans eight of them out to two branches, and which branch a game's harness plugs is game-specific. Kiss's own schematic gives the endpoints and its plug-connector sheet gives the function printed against each pin.",
-        "quantity": 1
+        "notes": "Two bulbs, one inside the top thumper bumper and one inside the bottom, as the printed name says; the placements are the centres of the two bumpers, top first. The retained script lights Bumper1 and Bumper4 from this address, while its own light object for the address is only a placeholder in the apron. In play the ROM alternates this lamp with 42 and swaps the two at every hit of a bumper or slingshot. Lamp Driver A5, SCR Q17 to A5J1-11, which the plug-connector sheet reads \"Top & Bottom Thumper Bumper\". The address decomposes as public = 16*k + lampadr + 1, where k is the lamp data line PD0-PD3 and lampadr is the latched lamp address; that follows algebraically from by35_lampStrobe in the pinned PinMAME source, and lampadr 15 is skipped, which is why 16, 32, 48 and 64 are unreachable decoder slots rather than unused lamps. On the AS-2518-23 the decoder output drives one of sixty SCRs. Decoder-output-to-SCR is a property of the board and is the same on every machine that carries one, but the SCR does not necessarily reach a single connector pin: W-1182-14 fans eight of them out to two branches, and which branch a game's harness plugs is game-specific. Kiss's own schematic gives the endpoints and its plug-connector sheet gives the function printed against each pin.",
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
           "manual.bally.kiss.1979",
-          "vpx-table.kiss-2-0-0"
+          "vpx-table.kiss-2-0-0",
+          "vpx-script.kiss-2-0-0",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -5826,14 +6634,30 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
+                "vpx-script.kiss-2-0-0",
                 "manual.bally.kiss.1979"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.112087,
-            "y": 0.949991
+            "x": 0.4541,
+            "y": 0.2788
+          },
+          {
+            "id": "lamp.top-bottom-thumper-bumper.emitter-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "vpx-script.kiss-2-0-0",
+                "manual.bally.kiss.1979"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.4544,
+            "y": 0.4382
           }
         ],
         "status": "validated"
@@ -5913,7 +6737,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -5983,13 +6810,14 @@
       "kind": "lamp",
       "label": "Light A Line When Lit",
       "physical": {
-        "notes": "Lamp Driver A5 to A5J2-20. This circuit lights two sockets, not one. The lamp driver schematic marks the A5J2 connector TO BACKBOX, but the plug-connector sheet's Table B routes this pin onward through the panel-to-back-cab plug to a playfield insert as well, and the retained table models that insert as an ordinary playfield light. The backglass socket has no coordinate of its own; the playfield insert is placed. The AS-2518-23 fans an SCR out to more than one connector branch, and which branch a game's harness plugs is game-specific, so the connector endpoint must be read from this game's own lamp driver schematic rather than carried over from another machine.",
-        "quantity": 2
+        "notes": "Lamp Driver A5 to A5J2-20. One playfield insert. The lamp driver schematic marks the A5J2 connector TO BACKBOX, but the plug-connector sheet's Table B routes this pin through the panel-to-back-cab plug to the playfield. The same sheet's A1 insert block also lists the pin, without a function, while it names the six caption lamps; its note 2 says that wires are shown for all connector pins and some may not be used in all games. The light board of a machine has no socket for it: photographs show 52 sockets, 24 on the general illumination strings, 17 in the K-I-S-S letters and 11 on six feed wires, one for each caption. The AS-2518-23 fans an SCR out to more than one connector branch, and which branch a game's harness plugs is game-specific, so the connector endpoint must be read from this game's own lamp driver schematic rather than carried over from another machine.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.bally.kiss.1979",
-          "vpx-table.kiss-2-0-0"
+          "vpx-table.kiss-2-0-0",
+          "photo.kiss.back-box-wired"
         ],
         "status": "validated"
       },
@@ -6000,7 +6828,9 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside"
               ],
               "status": "validated"
             },
@@ -6029,13 +6859,14 @@
       "kind": "lamp",
       "label": "80,000 Colossal",
       "physical": {
-        "notes": "Lamp Driver A5 to A5J2-15. This circuit lights two sockets, not one. The lamp driver schematic marks the A5J2 connector TO BACKBOX, but the plug-connector sheet's Table B routes this pin onward through the panel-to-back-cab plug to a playfield insert as well, and the retained table models that insert as an ordinary playfield light. The backglass socket has no coordinate of its own; the playfield insert is placed. The AS-2518-23 fans an SCR out to more than one connector branch, and which branch a game's harness plugs is game-specific, so the connector endpoint must be read from this game's own lamp driver schematic rather than carried over from another machine.",
-        "quantity": 2
+        "notes": "Lamp Driver A5 to A5J2-15. One playfield insert. The lamp driver schematic marks the A5J2 connector TO BACKBOX, but the plug-connector sheet's Table B routes this pin through the panel-to-back-cab plug to the playfield. The same sheet's A1 insert block also lists the pin, without a function, while it names the six caption lamps; its note 2 says that wires are shown for all connector pins and some may not be used in all games. The light board of a machine has no socket for it: photographs show 52 sockets, 24 on the general illumination strings, 17 in the K-I-S-S letters and 11 on six feed wires, one for each caption. The AS-2518-23 fans an SCR out to more than one connector branch, and which branch a game's harness plugs is game-specific, so the connector endpoint must be read from this game's own lamp driver schematic rather than carried over from another machine.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.bally.kiss.1979",
-          "vpx-table.kiss-2-0-0"
+          "vpx-table.kiss-2-0-0",
+          "photo.kiss.back-box-wired"
         ],
         "status": "validated"
       },
@@ -6046,7 +6877,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -6092,7 +6927,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -6138,7 +6976,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -6184,7 +7025,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -6230,7 +7074,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -6276,7 +7123,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -6322,7 +7173,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -6368,7 +7223,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -6414,7 +7272,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -6460,7 +7322,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -6474,7 +7339,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -6503,13 +7371,15 @@
       "kind": "lamp",
       "label": "Left & Right Thumper Bumper",
       "physical": {
-        "notes": "Lamp Driver A5, SCR Q41 to A5J3-20, which the plug-connector sheet reads \"Left & Right Thumper Bumper\". The address decomposes as public = 16*k + lampadr + 1, where k is the lamp data line PD0-PD3 and lampadr is the latched lamp address; that follows algebraically from by35_lampStrobe in the pinned PinMAME source, and lampadr 15 is skipped, which is why 16, 32, 48 and 64 are unreachable decoder slots rather than unused lamps. On the AS-2518-23 the decoder output drives one of sixty SCRs. Decoder-output-to-SCR is a property of the board and is the same on every machine that carries one, but the SCR does not necessarily reach a single connector pin: W-1182-14 fans eight of them out to two branches, and which branch a game's harness plugs is game-specific. Kiss's own schematic gives the endpoints and its plug-connector sheet gives the function printed against each pin.",
-        "quantity": 1
+        "notes": "Two bulbs, one inside the left thumper bumper and one inside the right, as the printed name says; the placements are the centres of the two bumpers, left first. The retained script lights Bumper2 and Bumper3 from this address, while its own light object for the address is only a placeholder in the apron. In play the ROM alternates this lamp with 26 and swaps the two at every hit of a bumper or slingshot. Lamp Driver A5, SCR Q41 to A5J3-20, which the plug-connector sheet reads \"Left & Right Thumper Bumper\". The address decomposes as public = 16*k + lampadr + 1, where k is the lamp data line PD0-PD3 and lampadr is the latched lamp address; that follows algebraically from by35_lampStrobe in the pinned PinMAME source, and lampadr 15 is skipped, which is why 16, 32, 48 and 64 are unreachable decoder slots rather than unused lamps. On the AS-2518-23 the decoder output drives one of sixty SCRs. Decoder-output-to-SCR is a property of the board and is the same on every machine that carries one, but the SCR does not necessarily reach a single connector pin: W-1182-14 fans eight of them out to two branches, and which branch a game's harness plugs is game-specific. Kiss's own schematic gives the endpoints and its plug-connector sheet gives the function printed against each pin.",
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
           "manual.bally.kiss.1979",
-          "vpx-table.kiss-2-0-0"
+          "vpx-table.kiss-2-0-0",
+          "vpx-script.kiss-2-0-0",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -6520,14 +7390,30 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
+                "vpx-script.kiss-2-0-0",
                 "manual.bally.kiss.1979"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.145432,
-            "y": 0.949547
+            "x": 0.3134,
+            "y": 0.3584
+          },
+          {
+            "id": "lamp.left-right-thumper-bumper.emitter-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "vpx-script.kiss-2-0-0",
+                "manual.bally.kiss.1979"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.5938,
+            "y": 0.3584
           }
         ],
         "status": "validated"
@@ -6566,7 +7452,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.wired-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -6612,7 +7503,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -6682,13 +7577,14 @@
       "kind": "lamp",
       "label": "Open Gate When Lit",
       "physical": {
-        "notes": "Lamp Driver A5 to A5J2-6. This circuit lights two sockets, not one. The lamp driver schematic marks the A5J2 connector TO BACKBOX, but the plug-connector sheet's Table B routes this pin onward through the panel-to-back-cab plug to a playfield insert as well, and the retained table models that insert as an ordinary playfield light. The backglass socket has no coordinate of its own; the playfield insert is placed. The AS-2518-23 fans an SCR out to more than one connector branch, and which branch a game's harness plugs is game-specific, so the connector endpoint must be read from this game's own lamp driver schematic rather than carried over from another machine.",
-        "quantity": 2
+        "notes": "Lamp Driver A5 to A5J2-6. One playfield insert. The lamp driver schematic marks the A5J2 connector TO BACKBOX, but the plug-connector sheet's Table B routes this pin through the panel-to-back-cab plug to the playfield. The same sheet's A1 insert block also lists the pin, without a function, while it names the six caption lamps; its note 2 says that wires are shown for all connector pins and some may not be used in all games. The light board of a machine has no socket for it: photographs show 52 sockets, 24 on the general illumination strings, 17 in the K-I-S-S letters and 11 on six feed wires, one for each caption. The AS-2518-23 fans an SCR out to more than one connector branch, and which branch a game's harness plugs is game-specific, so the connector endpoint must be read from this game's own lamp driver schematic rather than carried over from another machine.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.bally.kiss.1979",
-          "vpx-table.kiss-2-0-0"
+          "vpx-table.kiss-2-0-0",
+          "photo.kiss.back-box-wired"
         ],
         "status": "validated"
       },
@@ -6699,7 +7595,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -6728,13 +7627,14 @@
       "kind": "lamp",
       "label": "Kiss Special",
       "physical": {
-        "notes": "Lamp Driver A5 to A5J2-2. This circuit lights two sockets, not one. The lamp driver schematic marks the A5J2 connector TO BACKBOX, but the plug-connector sheet's Table B routes this pin onward through the panel-to-back-cab plug to a playfield insert as well, and the retained table models that insert as an ordinary playfield light. The backglass socket has no coordinate of its own; the playfield insert is placed. The AS-2518-23 fans an SCR out to more than one connector branch, and which branch a game's harness plugs is game-specific, so the connector endpoint must be read from this game's own lamp driver schematic rather than carried over from another machine.",
-        "quantity": 2
+        "notes": "Lamp Driver A5 to A5J2-2. One playfield insert. The lamp driver schematic marks the A5J2 connector TO BACKBOX, but the plug-connector sheet's Table B routes this pin through the panel-to-back-cab plug to the playfield. The same sheet's A1 insert block also lists the pin, without a function, while it names the six caption lamps; its note 2 says that wires are shown for all connector pins and some may not be used in all games. The light board of a machine has no socket for it: photographs show 52 sockets, 24 on the general illumination strings, 17 in the K-I-S-S letters and 11 on six feed wires, one for each caption. The AS-2518-23 fans an SCR out to more than one connector branch, and which branch a game's harness plugs is game-specific, so the connector endpoint must be read from this game's own lamp driver schematic rather than carried over from another machine.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.bally.kiss.1979",
-          "vpx-table.kiss-2-0-0"
+          "vpx-table.kiss-2-0-0",
+          "photo.kiss.back-box-wired"
         ],
         "status": "validated"
       },
@@ -6745,7 +7645,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.wired-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -6791,7 +7695,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -6837,7 +7744,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -6883,7 +7793,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -6929,7 +7842,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -6975,7 +7891,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -7021,7 +7941,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -7067,7 +7991,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -7113,7 +8040,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -7159,7 +8090,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -7173,7 +8107,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -7219,7 +8157,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -7265,7 +8206,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.wired-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -7311,7 +8256,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.wired-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -7381,13 +8331,14 @@
       "kind": "lamp",
       "label": "A-B-C-D Special",
       "physical": {
-        "notes": "Lamp Driver A5 to A5J2-7. This circuit lights two sockets, not one. The lamp driver schematic marks the A5J2 connector TO BACKBOX, but the plug-connector sheet's Table B routes this pin onward through the panel-to-back-cab plug to a playfield insert as well, and the retained table models that insert as an ordinary playfield light. The backglass socket has no coordinate of its own; the playfield insert is placed. The AS-2518-23 fans an SCR out to more than one connector branch, and which branch a game's harness plugs is game-specific, so the connector endpoint must be read from this game's own lamp driver schematic rather than carried over from another machine.",
-        "quantity": 2
+        "notes": "Lamp Driver A5 to A5J2-7. One playfield insert. The lamp driver schematic marks the A5J2 connector TO BACKBOX, but the plug-connector sheet's Table B routes this pin through the panel-to-back-cab plug to the playfield. The same sheet's A1 insert block also lists the pin, without a function, while it names the six caption lamps; its note 2 says that wires are shown for all connector pins and some may not be used in all games. The light board of a machine has no socket for it: photographs show 52 sockets, 24 on the general illumination strings, 17 in the K-I-S-S letters and 11 on six feed wires, one for each caption. The AS-2518-23 fans an SCR out to more than one connector branch, and which branch a game's harness plugs is game-specific, so the connector endpoint must be read from this game's own lamp driver schematic rather than carried over from another machine.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.bally.kiss.1979",
-          "vpx-table.kiss-2-0-0"
+          "vpx-table.kiss-2-0-0",
+          "photo.kiss.back-box-wired"
         ],
         "status": "validated"
       },
@@ -7398,7 +8349,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -7427,13 +8382,14 @@
       "kind": "lamp",
       "label": "2X Bonus",
       "physical": {
-        "notes": "Lamp Driver A5 to A5J2-1. This circuit lights two sockets, not one. The lamp driver schematic marks the A5J2 connector TO BACKBOX, but the plug-connector sheet's Table B routes this pin onward through the panel-to-back-cab plug to a playfield insert as well, and the retained table models that insert as an ordinary playfield light. The backglass socket has no coordinate of its own; the playfield insert is placed. The AS-2518-23 fans an SCR out to more than one connector branch, and which branch a game's harness plugs is game-specific, so the connector endpoint must be read from this game's own lamp driver schematic rather than carried over from another machine.",
-        "quantity": 2
+        "notes": "Lamp Driver A5 to A5J2-1. One playfield insert. The lamp driver schematic marks the A5J2 connector TO BACKBOX, but the plug-connector sheet's Table B routes this pin through the panel-to-back-cab plug to the playfield. The same sheet's A1 insert block also lists the pin, without a function, while it names the six caption lamps; its note 2 says that wires are shown for all connector pins and some may not be used in all games. The light board of a machine has no socket for it: photographs show 52 sockets, 24 on the general illumination strings, 17 in the K-I-S-S letters and 11 on six feed wires, one for each caption. The AS-2518-23 fans an SCR out to more than one connector branch, and which branch a game's harness plugs is game-specific, so the connector endpoint must be read from this game's own lamp driver schematic rather than carried over from another machine.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.bally.kiss.1979",
-          "vpx-table.kiss-2-0-0"
+          "vpx-table.kiss-2-0-0",
+          "photo.kiss.back-box-wired"
         ],
         "status": "validated"
       },
@@ -7444,7 +8400,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.wired-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front"
               ],
               "status": "validated"
             },
@@ -7630,6 +8591,424 @@
       "aliases": [
         {
           "namespace": "pinmame.lamp",
+          "value": "69"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 69,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-69",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 65",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 4 drives output Q0 of U2A, that of selector 0, public lamp 65. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "70"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 70,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-70",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 66",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 5 drives output Q1 of U2A, that of selector 1, public lamp 66. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "71"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 71,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-71",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 67",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 6 drives output Q2 of U2A, that of selector 2, public lamp 67. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "72"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 72,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-72",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 68",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 7 drives output Q3 of U2A, as selector 3 does, which is marked N/U and has no SCR. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "73"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 73,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-73",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 65",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 8 drives output Q0 of U2A, that of selector 0, public lamp 65. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "74"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 74,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-74",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 66",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 9 drives output Q1 of U2A, that of selector 1, public lamp 66. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "75"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 75,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-75",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 67",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 10 drives output Q2 of U2A, that of selector 2, public lamp 67. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "76"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 76,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-76",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 68",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 11 drives output Q3 of U2A, as selector 3 does, which is marked N/U and has no SCR. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "77"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 77,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-77",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 65",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 12 drives output Q0 of U2A, that of selector 0, public lamp 65. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "78"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 78,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-78",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 66",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 13 drives output Q1 of U2A, that of selector 1, public lamp 66. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "79"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 79,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-79",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 67",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 14 drives output Q2 of U2A, that of selector 2, public lamp 67. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
           "value": "81"
         }
       ],
@@ -7788,6 +9167,424 @@
           "source_refs": [
             "schematic.as-2518-43-auxiliary-lamp-driver",
             "runtime.kiss.solenoid-self-test"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "85"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 85,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-85",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 81",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 4 drives output Q0 of U2B, that of selector 0, public lamp 81. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "86"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 86,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-86",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 82",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 5 drives output Q1 of U2B, that of selector 1, public lamp 82. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "87"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 87,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-87",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 83",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 6 drives output Q2 of U2B, that of selector 2, public lamp 83. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "88"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 88,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-88",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 84",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 7 drives output Q3 of U2B, as selector 3 does, which is marked N/U and has no SCR. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "89"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 89,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-89",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 81",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 8 drives output Q0 of U2B, that of selector 0, public lamp 81. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "90"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 90,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-90",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 82",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 9 drives output Q1 of U2B, that of selector 1, public lamp 82. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "91"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 91,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-91",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 83",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 10 drives output Q2 of U2B, that of selector 2, public lamp 83. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "92"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 92,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-92",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 84",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 11 drives output Q3 of U2B, as selector 3 does, which is marked N/U and has no SCR. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "93"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 93,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-93",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 81",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 12 drives output Q0 of U2B, that of selector 0, public lamp 81. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "94"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 94,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-94",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 82",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 13 drives output Q1 of U2B, that of selector 1, public lamp 82. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "95"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 95,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-95",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 83",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 14 drives output Q2 of U2B, that of selector 2, public lamp 83. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
           ],
           "status": "validated"
         },
@@ -7968,6 +9765,424 @@
       "aliases": [
         {
           "namespace": "pinmame.lamp",
+          "value": "101"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 101,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-101",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 97",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 4 drives output Q0 of U3A, that of selector 0, public lamp 97. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "102"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 102,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-102",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 98",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 5 drives output Q1 of U3A, that of selector 1, public lamp 98. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "103"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 103,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-103",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 99",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 6 drives output Q2 of U3A, that of selector 2, public lamp 99. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "104"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 104,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-104",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 100",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 7 drives output Q3 of U3A, as selector 3 does, which is marked N/U and has no SCR. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "105"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 105,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-105",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 97",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 8 drives output Q0 of U3A, that of selector 0, public lamp 97. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "106"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 106,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-106",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 98",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 9 drives output Q1 of U3A, that of selector 1, public lamp 98. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "107"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 107,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-107",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 99",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 10 drives output Q2 of U3A, that of selector 2, public lamp 99. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "108"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 108,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-108",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 100",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 11 drives output Q3 of U3A, as selector 3 does, which is marked N/U and has no SCR. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "109"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 109,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-109",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 97",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 12 drives output Q0 of U3A, that of selector 0, public lamp 97. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "110"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 110,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-110",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 98",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 13 drives output Q1 of U3A, that of selector 1, public lamp 98. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "111"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 111,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-111",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 99",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 14 drives output Q2 of U3A, that of selector 2, public lamp 99. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
           "value": "113"
         }
       ],
@@ -8126,6 +10341,424 @@
           "source_refs": [
             "schematic.as-2518-43-auxiliary-lamp-driver",
             "runtime.kiss.solenoid-self-test"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "117"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 117,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-117",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 113",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 4 drives output Q0 of U3B, that of selector 0, public lamp 113. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "118"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 118,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-118",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 114",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 5 drives output Q1 of U3B, that of selector 1, public lamp 114. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "119"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 119,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-119",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 115",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 6 drives output Q2 of U3B, that of selector 2, public lamp 115. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "120"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 120,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-120",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 116",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 7 drives output Q3 of U3B, as selector 3 does, which is marked N/U and has no SCR. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "121"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 121,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-121",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 113",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 8 drives output Q0 of U3B, that of selector 0, public lamp 113. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "122"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 122,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-122",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 114",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 9 drives output Q1 of U3B, that of selector 1, public lamp 114. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "123"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 123,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-123",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 115",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 10 drives output Q2 of U3B, that of selector 2, public lamp 115. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "124"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 124,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-124",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 116",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 11 drives output Q3 of U3B, as selector 3 does, which is marked N/U and has no SCR. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "125"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 125,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-125",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 113",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 12 drives output Q0 of U3B, that of selector 0, public lamp 113. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "126"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 126,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-126",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 114",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 13 drives output Q1 of U3B, that of selector 1, public lamp 114. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.lamp",
+          "value": "127"
+        }
+      ],
+      "availability": "unused",
+      "binding": {
+        "device": 127,
+        "group": "pinmame.output.lamp"
+      },
+      "id": "lamp.unused-auxiliary-output-127",
+      "kind": "lamp",
+      "label": "Unused Mirror of Lamp 115",
+      "physical": {
+        "notes": "No output of its own. The auxiliary lamp driver AS-2518-43 brings two selector bits to its decoders, so on the board selector 14 drives output Q2 of U3B, that of selector 2, public lamp 115. PinMAME keeps four selector bits and would report the lamp here if a program strobed the selector. No Kiss program that was available for the check does: in the ROM sets kiss, kissb, kissc and kissd the only loop that writes lamp data to this board counts the selectors from 0 to 3."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.as-2518-43-auxiliary-lamp-driver",
+          "pinmame.core.46e1a01a0f73",
+          "rom-static.kiss.auxiliary-lamp-loop"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.as-2518-43-auxiliary-lamp-driver",
+            "rom-static.kiss.auxiliary-lamp-loop"
           ],
           "status": "validated"
         },
@@ -8467,7 +11100,7 @@
       "kind": "coil",
       "label": "Outhole Kicker",
       "physical": {
-        "notes": "Printed Self Test #01. The printed Self Test # is a test order, not a controller address; the manual's own troubleshooting section says a number is flashed on the player score displays as each solenoid is pulsed. Pairing each pulsed public address with that number across five identical complete cycles of the retained runtime trace gives this mapping."
+        "notes": "The placement is the middle of the ball cut-out of the outhole between the flippers, measured on photographs of two boards. The retained table's BallRelease kicker, which its script moves the ball to, stands in the shooter lane and is not the outhole. Printed Self Test #01. The printed Self Test # is a test order, not a controller address; the manual's own troubleshooting section says a number is flashed on the player score displays as each solenoid is pulsed. Pairing each pulsed public address with that number across five identical complete cycles of the retained runtime trace gives this mapping."
       },
       "provenance": {
         "source_refs": [
@@ -8487,14 +11120,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.wired-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front",
                 "manual.bally.kiss.1979"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.8341,
-            "y": 0.8618
+            "x": 0.464,
+            "y": 0.961
           }
         ],
         "status": "validated"
@@ -8538,7 +11176,8 @@
         "source_refs": [
           "manual.bally.kiss.1979",
           "runtime.kiss.solenoid-self-test",
-          "vpx-script.kiss-2-1"
+          "vpx-script.kiss-2-1",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -8549,7 +11188,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -8600,7 +11242,8 @@
         "source_refs": [
           "manual.bally.kiss.1979",
           "runtime.kiss.solenoid-self-test",
-          "vpx-script.kiss-2-1"
+          "vpx-script.kiss-2-1",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -8611,7 +11254,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -8658,7 +11304,8 @@
         "source_refs": [
           "manual.bally.kiss.1979",
           "runtime.kiss.solenoid-self-test",
-          "vpx-script.kiss-2-1"
+          "vpx-script.kiss-2-1",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -8669,7 +11316,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -8716,7 +11366,8 @@
         "source_refs": [
           "manual.bally.kiss.1979",
           "runtime.kiss.solenoid-self-test",
-          "vpx-script.kiss-2-1"
+          "vpx-script.kiss-2-1",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -8727,7 +11378,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -8768,13 +11422,14 @@
       "kind": "coil",
       "label": "Left Slingshot",
       "physical": {
-        "notes": "Printed Self Test #08. The printed Self Test # is a test order, not a controller address; the manual's own troubleshooting section says a number is flashed on the player score displays as each solenoid is pulsed. Pairing each pulsed public address with that number across five identical complete cycles of the retained runtime trace gives this mapping."
+        "notes": "Fired by the ROM when switch 36 closes in play. The placement is the opening behind the rubber through which the kicker arm works, measured on photographs of two boards. Printed Self Test #08. The printed Self Test # is a test order, not a controller address; the manual's own troubleshooting section says a number is flashed on the player score displays as each solenoid is pulsed. Pairing each pulsed public address with that number across five identical complete cycles of the retained runtime trace gives this mapping."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.kiss.1979",
           "runtime.kiss.solenoid-self-test",
-          "vpx-script.kiss-2-1"
+          "vpx-script.kiss-2-1",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -8785,14 +11440,18 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
+                "photo.kiss.rebuilt-underside-front",
                 "manual.bally.kiss.1979"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.2368,
-            "y": 0.7199
+            "x": 0.224,
+            "y": 0.725
           }
         ],
         "status": "validated"
@@ -8826,13 +11485,14 @@
       "kind": "coil",
       "label": "Right Slingshot",
       "physical": {
-        "notes": "Printed Self Test #09. The printed Self Test # is a test order, not a controller address; the manual's own troubleshooting section says a number is flashed on the player score displays as each solenoid is pulsed. Pairing each pulsed public address with that number across five identical complete cycles of the retained runtime trace gives this mapping."
+        "notes": "Fired by the ROM when switch 35 closes in play. The placement is the opening behind the rubber through which the kicker arm works, measured on photographs of two boards. Printed Self Test #09. The printed Self Test # is a test order, not a controller address; the manual's own troubleshooting section says a number is flashed on the player score displays as each solenoid is pulsed. Pairing each pulsed public address with that number across five identical complete cycles of the retained runtime trace gives this mapping."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.kiss.1979",
           "runtime.kiss.solenoid-self-test",
-          "vpx-script.kiss-2-1"
+          "vpx-script.kiss-2-1",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -8843,14 +11503,17 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
                 "manual.bally.kiss.1979"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.6706,
-            "y": 0.7198
+            "x": 0.682,
+            "y": 0.723
           }
         ],
         "status": "validated"
@@ -8901,7 +11564,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -9004,7 +11670,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.kiss-2-0-0",
-                "manual.bally.kiss.1979"
+                "manual.bally.kiss.1979",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board"
               ],
               "status": "validated"
             },
@@ -9167,6 +11836,188 @@
         "reason": "unused",
         "status": "not_applicable"
       }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.coil",
+          "value": "45"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 45,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.right-flipper-synthetic-duplicate",
+      "kind": "virtual",
+      "label": "Right flipper synthetic duplicate",
+      "physical": {
+        "notes": "Synthetic pair 45/46 (right) or 47/48 (left) rises together for the enabled cabinet-button closure; neither is physical winding/EOS telemetry. In play, holding 82 raised 45 with 46; the known-working script binds nothing to 45."
+      },
+      "provenance": {
+        "source_refs": [
+          "pinmame.core.46e1a01a0f73",
+          "controller-profile.pinmame-by35",
+          "runtime.kiss.flippers-and-kickers"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "pinmame.core.46e1a01a0f73",
+            "runtime.kiss.flippers-and-kickers"
+          ],
+          "status": "validated"
+        },
+        "reason": "virtual",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.coil",
+          "value": "46"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 46,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.flipper-lower-right",
+      "kind": "coil",
+      "label": "Lower right flipper",
+      "physical": {
+        "location": "Lower right flipper assembly",
+        "notes": "The parts list counts \"Flipper Left & Right (2)\", AQ-25-500/34-4500. The coil is not on a driver transistor and has no Self Test number: the plug-connector sheet runs it to A3J1-9 \"R. FLIP COIL\" (wire 70) and the right button to A3J2-1, switched through the K1 flipper-enable relay (19). PinMAME publishes the generic flipper output 46 while the right button (82) is held with the relay up, and raises 45 with it; the known-working script moves the right flipper from 46. The placement is the flipper's bushing hole, measured on photographs of two boards.",
+        "part_number": "AQ-25-500/34-4500"
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.bally.kiss.1979",
+          "vpx-script.kiss-2-0-0",
+          "pinmame.core.46e1a01a0f73",
+          "controller-profile.pinmame-by35",
+          "runtime.kiss.flippers-and-kickers"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.flipper-lower-right.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
+                "manual.bally.kiss.1979"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.626,
+            "y": 0.833
+          }
+        ],
+        "status": "validated"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.coil",
+          "value": "47"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 47,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.left-flipper-synthetic-duplicate",
+      "kind": "virtual",
+      "label": "Left flipper synthetic duplicate",
+      "physical": {
+        "notes": "Synthetic pair 45/46 (right) or 47/48 (left) rises together for the enabled cabinet-button closure; neither is physical winding/EOS telemetry. In play, holding 84 raised 47 with 48; the known-working script binds nothing to 47."
+      },
+      "provenance": {
+        "source_refs": [
+          "pinmame.core.46e1a01a0f73",
+          "controller-profile.pinmame-by35",
+          "runtime.kiss.flippers-and-kickers"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "pinmame.core.46e1a01a0f73",
+            "runtime.kiss.flippers-and-kickers"
+          ],
+          "status": "validated"
+        },
+        "reason": "virtual",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "pinmame.coil",
+          "value": "48"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 48,
+        "group": "pinmame.output.solenoid"
+      },
+      "id": "device.flipper-lower-left",
+      "kind": "coil",
+      "label": "Lower left flipper",
+      "physical": {
+        "location": "Lower left flipper assembly",
+        "notes": "The parts list counts \"Flipper Left & Right (2)\", AQ-25-500/34-4500. The coil is not on a driver transistor and has no Self Test number: the plug-connector sheet runs it to A3J1-8 \"L. FLIP COIL\" (wire 40) and the left button to A3J2-2, switched through the K1 flipper-enable relay (19). PinMAME publishes the generic flipper output 48 while the left button (84) is held with the relay up, and raises 47 with it; the known-working script moves the left flipper from 48. The placement is the flipper's bushing hole, measured on photographs of two boards.",
+        "part_number": "AQ-25-500/34-4500"
+      },
+      "provenance": {
+        "source_refs": [
+          "manual.bally.kiss.1979",
+          "vpx-script.kiss-2-0-0",
+          "pinmame.core.46e1a01a0f73",
+          "controller-profile.pinmame-by35",
+          "runtime.kiss.flippers-and-kickers"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.flipper-lower-left.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.kiss-2-0-0",
+                "photo.kiss.stripped-board",
+                "photo.kiss.stripped-underside",
+                "photo.kiss.reproduction-board",
+                "manual.bally.kiss.1979"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.281,
+            "y": 0.833
+          }
+        ],
+        "status": "validated"
+      }
     }
   ],
   "relationships": [
@@ -9176,7 +12027,8 @@
       "kind": "direct",
       "provenance": {
         "source_refs": [
-          "manual.bally.kiss.1979"
+          "manual.bally.kiss.1979",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -9188,7 +12040,8 @@
       "kind": "direct",
       "provenance": {
         "source_refs": [
-          "manual.bally.kiss.1979"
+          "manual.bally.kiss.1979",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -9200,7 +12053,8 @@
       "kind": "direct",
       "provenance": {
         "source_refs": [
-          "manual.bally.kiss.1979"
+          "manual.bally.kiss.1979",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -9212,7 +12066,8 @@
       "kind": "direct",
       "provenance": {
         "source_refs": [
-          "manual.bally.kiss.1979"
+          "manual.bally.kiss.1979",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -9224,7 +12079,8 @@
       "kind": "direct",
       "provenance": {
         "source_refs": [
-          "manual.bally.kiss.1979"
+          "manual.bally.kiss.1979",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
@@ -9236,11 +12092,38 @@
       "kind": "direct",
       "provenance": {
         "source_refs": [
-          "manual.bally.kiss.1979"
+          "manual.bally.kiss.1979",
+          "runtime.kiss.flippers-and-kickers"
         ],
         "status": "validated"
       },
       "source": "switch.left-thumper-bumper"
+    },
+    {
+      "destination": "device.flipper-lower-right",
+      "id": "rel.right-flipper",
+      "kind": "relay_gated",
+      "provenance": {
+        "source_refs": [
+          "manual.bally.kiss.1979",
+          "runtime.kiss.flippers-and-kickers"
+        ],
+        "status": "validated"
+      },
+      "source": "switch.unused-flipper-mirror-82"
+    },
+    {
+      "destination": "device.flipper-lower-left",
+      "id": "rel.left-flipper",
+      "kind": "relay_gated",
+      "provenance": {
+        "source_refs": [
+          "manual.bally.kiss.1979",
+          "runtime.kiss.flippers-and-kickers"
+        ],
+        "status": "validated"
+      },
+      "source": "switch.unused-flipper-mirror-84"
     }
   ],
   "schema_version": 2,
@@ -9340,6 +12223,33 @@
           "reviewed": true,
           "sha256": "822a59cdc0eb6f4956771283820f4630c1f834db9c14625679bfd6a65072cc9b",
           "transcribed_by": "curator, read from the rendered page"
+        },
+        {
+          "id": "excerpt.kiss.manual-tilt-switches",
+          "locator": "PDF page 5: the three tilt switches in the installation steps",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.kiss.1979/manual-tilt-switches.md",
+          "reviewed": true,
+          "sha256": "211eeb2401570756176f5d1d81faf99e4b67e1a7540fdfbe3847cfd08d7daf92",
+          "transcribed_by": "curator, read from the rendered page"
+        },
+        {
+          "id": "excerpt.kiss.schematic-cabinet-wiring",
+          "locator": "PDF page 42: cabinet wiring W-1186-2, the coin door switches and lamps, tilts, slams, flipper buttons, knocker and coin lockout",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.kiss.1979/schematic-cabinet-wiring.md",
+          "reviewed": true,
+          "sha256": "05ed79bd08f59d76f755006928d31132ee0b04cc3aa80037fb1f067fc537844b",
+          "transcribed_by": "curator, read from the rendered page"
+        },
+        {
+          "id": "excerpt.kiss.schematic-gi-and-flipper-connectors",
+          "locator": "PDF pages 40 and 53: the general illumination strings and the connectors of the transformer and the solenoid driver",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.kiss.1979/schematic-gi-and-flipper-connectors.md",
+          "reviewed": true,
+          "sha256": "cb4a801e120c0c473a06106554a99d1ace33f060ad7168d82874d270f111cd3f",
+          "transcribed_by": "curator, read from the rendered page"
         }
       ],
       "id": "manual.bally.kiss.1979",
@@ -9353,6 +12263,102 @@
       "uri": "external:pinmame-manuals/by-machine/bally.kiss.1979/Bally_1979_Kiss_Manual.pdf"
     },
     {
+      "acquired_at": "2026-12-24T17:48:39Z",
+      "attribution": "Pinside contributor",
+      "id": "photo.kiss.back-box-board",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photo in Pinside post 6102901: the light board behind the back glass, painted and bare. Retained as external:pinmame-manuals/by-machine/bally.kiss.1979/pinside/back-box-insert-bare-6102901.jpg.",
+      "original_filename": "back-box-insert-bare-6102901.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "502587b387bc7fccdf664c4b093efb9b57b95bafbf6614a8c293a97de33cf82c",
+      "uri": "https://pinside.com/pinball/forum/topic/bally-kiss-restoration-1"
+    },
+    {
+      "acquired_at": "2026-12-24T17:48:41Z",
+      "attribution": "Pinside contributor",
+      "id": "photo.kiss.back-box-sockets",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photo in Pinside post 6102901: the same light board with its lamp sockets and the drawn runs of the bus wires. Retained as external:pinmame-manuals/by-machine/bally.kiss.1979/pinside/back-box-insert-lamps-6102901.jpg.",
+      "original_filename": "back-box-insert-lamps-6102901.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "ba807e49754f96bbdd1a261f8c541839d432b8ba8f43aa8d27d778994254b8b0",
+      "uri": "https://pinside.com/pinball/forum/topic/bally-kiss-restoration-1"
+    },
+    {
+      "acquired_at": "2026-12-24T17:48:35Z",
+      "attribution": "Pinside contributor",
+      "id": "photo.kiss.back-box-wired",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photo in Pinside post 6109276: the same light board from behind, wired and with its harness. Retained as external:pinmame-manuals/by-machine/bally.kiss.1979/pinside/back-box-insert-rear-6109276.jpg.",
+      "original_filename": "back-box-insert-rear-6109276.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "9cce57b45f008e7fc787fdb24c86f3bcac404386f4e727eebfbd12ea7089c47d",
+      "uri": "https://pinside.com/pinball/forum/topic/bally-kiss-restoration-1"
+    },
+    {
+      "acquired_at": "2026-12-24T17:50:37Z",
+      "attribution": "Pinside contributor",
+      "id": "photo.kiss.rebuilt-underside-front",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photo in Pinside post 6053814: the front of the reproduction board's underside with the harness and mechanisms moved over. Retained as external:pinmame-manuals/by-machine/bally.kiss.1979/pinside/underside-rebuilt-front-6053814.jpg. The pixel reads and the fit are in tools/seeds/bally/kiss-1979-photo-register.json.",
+      "original_filename": "underside-rebuilt-front-6053814.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "245343595438af5e3b4a09bdbb229c72ac020de45b2445ed20812e27a59585b7",
+      "uri": "https://pinside.com/pinball/forum/topic/bally-kiss-restoration-1"
+    },
+    {
+      "acquired_at": "2026-12-24T17:49:03Z",
+      "attribution": "Pinside contributor",
+      "id": "photo.kiss.reproduction-board",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photo in Pinside post 5957242: the reproduction board that replaced it, from above, bare. Retained as external:pinmame-manuals/by-machine/bally.kiss.1979/pinside/playfield-reproduction-5957242.jpg. The pixel reads and the fit are in tools/seeds/bally/kiss-1979-photo-register.json.",
+      "original_filename": "playfield-reproduction-5957242.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "5453b8a4f7d637465e2313da44d984516e9aa80c044331e9438f02b947208dfd",
+      "uri": "https://pinside.com/pinball/forum/topic/bally-kiss-restoration-1"
+    },
+    {
+      "acquired_at": "2026-12-24T17:49:04Z",
+      "attribution": "Pinside contributor",
+      "id": "photo.kiss.stripped-board",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photo in Pinside post 5960705: the machine's original board from above, stripped. Retained as external:pinmame-manuals/by-machine/bally.kiss.1979/pinside/playfield-bare-5960705.jpg. The pixel reads and the fit are in tools/seeds/bally/kiss-1979-photo-register.json.",
+      "original_filename": "playfield-bare-5960705.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "bc428771e33a202f73047d2ef80dac8e7c9dc30c6ad712a0d9fceb0060e07be1",
+      "uri": "https://pinside.com/pinball/forum/topic/bally-kiss-restoration-1"
+    },
+    {
+      "acquired_at": "2026-12-24T17:49:00Z",
+      "attribution": "Pinside contributor",
+      "id": "photo.kiss.stripped-underside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photo in Pinside post 5957241: the underside of the same board, stripped to its lamp sockets. Retained as external:pinmame-manuals/by-machine/bally.kiss.1979/pinside/underside-stripped-5957241.jpg. The pixel reads and the fit are in tools/seeds/bally/kiss-1979-photo-register.json.",
+      "original_filename": "underside-stripped-5957241.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "b42fc174ca2aad0f08e64785f0151a1ea38a21da3062c40d2bbe4684a7ec73a3",
+      "uri": "https://pinside.com/pinball/forum/topic/bally-kiss-restoration-1"
+    },
+    {
+      "acquired_at": "2026-12-24T17:48:58Z",
+      "attribution": "Pinside contributor",
+      "id": "photo.kiss.wired-underside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photo in Pinside post 5957241: the same underside before it was stripped, wired and with its mechanisms. Retained as external:pinmame-manuals/by-machine/bally.kiss.1979/pinside/underside-wired-5957241.jpg. The pixel reads and the fit are in tools/seeds/bally/kiss-1979-photo-register.json.",
+      "original_filename": "underside-wired-5957241.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "007f732498063af1401e8e87de7c4eb0adca0e7dd5d12e80faa1e2dac02e2721",
+      "uri": "https://pinside.com/pinball/forum/topic/bally-kiss-restoration-1"
+    },
+    {
       "attribution": "PinMAME contributors",
       "id": "pinmame.catalog.4ec52ff0ac13",
       "kind": "pinmame_catalog",
@@ -9363,12 +12369,43 @@
     },
     {
       "attribution": "PinMAME contributors",
+      "id": "pinmame.core.46e1a01a0f73",
+      "kind": "pinmame_core",
+      "license": "BSD-3-Clause",
+      "locator": "src/wpc/by35games.c: the display layouts, kiss's FLIP_SW(FLIP_L) without FLIP_SOL or FLIP_SWNO and its lampCol; src/wpc/by35.c by35_lampStrobe, which skips only selector 15; src/wpc/core.c core_updateSw, which raises solenoid outputs 45-48 from the flipper column while the game-on solenoid is up, and core_swSeq2m, which publishes that column at 81-88",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "uri": "https://github.com/vpinball/pinmame"
+    },
+    {
+      "attribution": "PinMAME contributors",
       "id": "pinmame.core.4ec52ff0ac13",
       "kind": "pinmame_core",
       "license": "BSD-3-Clause",
       "locator": "src/wpc/by35games.c kissGameData GEN_BY35 with dispBy6, FLIP_SW(FLIP_L), lampCol=8 and SNDBRD_BY50, plus the kissb, kissc, kissd, kisse and kissf clone entries; src/wpc/by35.c pia1b_w solenoid selector, by35_lampStrobe column stride and the VBLANK solenoid accumulation.",
       "revision": "4ec52ff0ac133ac251681518aed2249e19fe26eb",
       "uri": "https://github.com/vpinball/pinmame"
+    },
+    {
+      "acquired_at": "2026-12-24T18:30:00Z",
+      "attribution": "Local analysis of the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "rom-static.kiss.auxiliary-lamp-loop",
+      "kind": "rom_static_analysis",
+      "license": "NOASSERTION",
+      "locator": "tools/by35_auxiliary_lamp_scan.py over the program ROMs of kiss, kissb, kissc and kissd, whose CRC32 it checks: the only loop that writes lamp data to the auxiliary board counts its selectors from 0 to 3. The ROMs of kisse and kissf were not available. acquired_at is when the result was generated",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "73f26f0928668a87bfd39ab978e16b44d496fb66afc3bd35e300a1e17d8c7a5d",
+      "uri": "internal:tools/seeds/bally/kiss-1979-auxiliary-lamp-scan.json"
+    },
+    {
+      "acquired_at": "2026-12-24T19:20:00Z",
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.kiss.flippers-and-kickers",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "Two pinned LibPinMAME runs of kiss from empty NVRAM, summarized by tools/by35_flipper_and_kicker_summary.py: both flipper buttons held on public 82 and 84 and every thumper bumper and slingshot switch closed, in attract mode, in play and after a tilt; and the two bumper lamp circuits in play",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "82f4c714bf630f707871a3cd25e6e8e76685106ee82969146305a5c5047de747",
+      "uri": "internal:evidence/runtime/by35/kiss-1979-flippers-and-kickers.json"
     },
     {
       "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",

@@ -20,6 +20,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
+
+import bally_board_register as register  # noqa: E402
+
+REGISTER_SEED = "tools/seeds/bally/centaur-1981-photo-register.json"
 DEFINITION = ROOT / "machines" / "author-ready" / "bally" / "centaur-1981.json"
 REPORT_JSON = ROOT / "reports" / "spatial" / "bally" / "centaur-1981.json"
 REPORT_MD = ROOT / "reports" / "spatial" / "bally" / "centaur-1981.md"
@@ -72,9 +77,9 @@ DERIVED = [
 		"right.",
 	),
 	(
-		"pinmame.output.solenoid:12, pinmame.output.solenoid:13",
-		"Slingshot coils: the drag-point centroids of the LeftSlingshot and RightSlingshot walls; switches 38 and 37 share them, because the "
-		"slingshot switch is the wall itself.",
+		"pinmame.input.switch:37, 38; pinmame.output.solenoid:12, 13",
+		"Slingshots, measured on photographs of the boards: each switch at the two holes behind the rubber where its two leaf switches "
+		"stand, and each coil at the opening between them through which the kicker arm works. The table models a slingshot as one wall.",
 	),
 	(
 		"pinmame.output.solenoid:1, 2, 3, 4, 5, 8, 9",
@@ -83,16 +88,30 @@ DERIVED = [
 		"within 0.001 of the corresponding primitive positions or their mean, which this report checks.",
 	),
 	(
-		"pinmame.output.solenoid:7, 14, 15, 20",
-		"Kicker and magnet coils at the table's own objects for them: the outhole kicker at Drain (switch 8 shares it), the ball kick at "
-		"BallRelease, the ball release at SubBallRelease, and the magnet at RMagTrig.",
+		"pinmame.input.switch:8; pinmame.output.solenoid:7",
+		"Outhole: the middle of its ball cut-out, measured on photographs of two boards. The table's Drain object lies in front of the hole.",
+	),
+	(
+		"pinmame.input.switch:15",
+		"Tilt: the panel tilt, the one of its three contacts that is on the playfield, measured on photographs of two undersides.",
+	),
+	(
+		"pinmame.output.solenoid:14, 15, 20",
+		"The ball kick at SubBallRelease and the ball release at Slot1, the places from which the table's script takes the ball for each, and "
+		"the magnet at RMagTrig. Figure V prints the kick coil's test number 15 at the right edge and the release coil's 14 left of it, and a "
+		"photograph of a Centaur II shows the kick coil on the side plate at the right front corner.",
+	),
+	(
+		"physical.output.gi:1",
+		"The 22 playfield sockets of the general illumination, measured on the boards; the table draws its illumination with light helpers "
+		"that are not sockets.",
 	),
 ]
 
 EXCLUDED = [
 	"Light objects parked in a row along the bottom edge (l1, l66, l68, l82, l84, l98, l100, l114), which are invisible placeholders for "
 	"addresses the table lights through other objects or not at all",
-	"l68a, l84a and l100a, playfield star inserts the table drives from the bare matrix positions 68, 84 and 100, which the AS-2518-43 cannot light",
+	"l68a, l84a and l100a, playfield star inserts the table drives from the bare matrix positions 68, 84 and 100, which the AS-2518-43 cannot light; on a machine they are general illumination",
 	"render doubles stacked on a placed object: l<n>a beside each main-board l<n>, l<n>mid and l<n>top beside each chamber bulb, and the "
 	"sw<n>p, sw<n>a and sw<n>o primitives on each target",
 	"bumperbiglight and bumpersmalllight helpers, whose timer_interval values are not lamp bindings, and the cabinet UndercabLight",
@@ -153,6 +172,7 @@ def build(definition: dict) -> dict:
 		"machine_id": "bally.centaur.1981",
 		"not_applicable_inputs": grouped(definition, "inputs"),
 		"not_applicable_outputs": grouped(definition, "outputs"),
+		"photo_register": register.report(definition, register.load("centaur-1981")),
 		"placement_count": placements,
 		"resolved_input_addresses": inputs,
 		"resolved_output_bindings": outputs,
@@ -167,6 +187,8 @@ def build(definition: dict) -> dict:
 			"manual with schematics PDF page 46, native scan: G.I. flasher W-1253 b (its OCR layer carries page 54's text)",
 			"Centaur II schematics PDF page 15, rendered: solenoid expander W-1251-1 b for game 1239",
 			"Pinside thread 303903 post 4 photographs: the A9 board's J2 connector and the top-lane sockets from below",
+			"manual with schematics PDF pages 45, 47 and 50, rendered: cabinet wiring, playfield wiring and the back box insert block",
+			"photographs of a stripped board from above and below, a wired underside, a reproduction board, the trough and the back box light board",
 		],
 	}
 
@@ -191,9 +213,9 @@ def markdown(report: dict, definition: dict) -> str:
 		"",
 		"- The Bally game #1239 manual and its schematic set are the physical inventory, wiring and connector authority; the ROM's own "
 		"solenoid self test and a gameplay run of the pinned LibPinMAME harness own the printed-to-public solenoid mapping and which lamp "
-		"each auxiliary circuit is in play; pinned PinMAME owns controller topology; and the retained table supplies geometry, taken from the "
-		"objects its script binds.",
-		"- Every placement names one physical object: a bulb, a trigger, a target, a bumper, a kicker or a wall. None is a centroid of "
+		"each auxiliary circuit is in play; pinned PinMAME owns controller topology; the retained table supplies geometry, taken from the "
+		"objects its script binds; and photographs of real boards confirm that geometry or replace it.",
+		"- Every placement names one physical object: a bulb, a trigger, a target, a contact, a bumper, a kicker or a wall. None is a centroid of "
 		"several devices. The one split is switch 34, whose two faces per side triangle the table models as one wall.",
 		"- The top lanes follow the ROM over the A9 sheet's labels. The sheet prints TOP LEFT LANE at A9J2-7 (public 65) and TOP RIGHT LANE "
 		"at A9J2-18 (public 97), but in play the ROM lights 97 for the top left rollover (switch 5) and 65 for the top right (switch 3); the "
@@ -204,7 +226,10 @@ def markdown(report: dict, definition: dict) -> str:
 		"- Public lamp 113 is an unwired circuit: the A9 sheet's harness list and a photograph of a Centaur's A9 board both show no wire at "
 		"A9J2-11. It carries a controlled `unused` record, and its runtime state is the top-lane register's carry bit.",
 		"- Public 68, 84, 100 and 116 are bare matrix positions with no SCR behind them (`unused`); the table's star inserts on three of them "
-		"are its author's addition.",
+		"stand for the general illumination that lights those stars on a machine. The addresses 69-79, 85-95, 101-111 and 117-127 repeat the "
+		"first four selectors on the board and are never strobed, so they are `unused` too.",
+		"- The playfield's general illumination string has 22 bulbs, counted on a stripped underside. It is switched as a whole by lamp 1.",
+		"- Both flipper buttons are on public 82 and 84 and take `cabinet_or_service`; 45 and 47 double 46 and 48 and are `virtual`.",
 		"- Backbox lamps, the displays, the knocker, the coin lockout, the K1 flipper relay and the cabinet switches take controlled "
 		"`cabinet_or_service` records; the G.I. flasher feed (lamp 1), the trough switches and the sixth switch-column strobe (solenoid 17) "
 		"are `internal_nonvisual`.",
@@ -214,7 +239,8 @@ def markdown(report: dict, definition: dict) -> str:
 	]
 	for item in report["derived_placements"]:
 		lines.append(f"- `{item['bindings']}`: {item['method']}")
-	lines += ["", "## Excluded table objects", ""]
+	lines += ["", *register.report_lines(report["photo_register"], REGISTER_SEED)]
+	lines += ["## Excluded table objects", ""]
 	lines += [f"- {entry}" for entry in report["excluded_object_classes"]]
 	lines += ["", "## Unresolved", "", "None.", ""]
 	return "\n".join(lines)
@@ -294,6 +320,8 @@ def verify_geometry(definition: dict, gameitems: Path) -> None:
 		points = [point("Primitive", name, "position") for name in targets]
 		mean = (sum(p[0] for p in points) / 4, sum(p[1] for p in points) / 4)
 		checks.append((placed(f"pinmame.output.solenoid:{coil}")[0], mean, 0.001))
+	checks.append((placed("pinmame.output.solenoid:14")[0], point("Kicker", "SubBallRelease", "center"), 1e-6))
+	checks.append((placed("pinmame.output.solenoid:15")[0], point("Kicker", "Slot1", "center"), 1e-6))
 	for index, (actual, expected, tolerance) in enumerate(checks):
 		if not near(actual, expected, tolerance):
 			raise SystemExit(f"derived placement check {index} failed: {actual} is not within {tolerance} of {expected}")

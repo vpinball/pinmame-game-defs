@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic curator for Bally Kiss (1979).
 
-Regenerates ``machines/partial/bally/kiss-1979.json`` and its knowledge note from the
+Regenerates ``machines/author-ready/bally/kiss-1979.json`` and its knowledge note from the
 tables embedded below, so the artifact can be reproduced byte-for-byte and drift can be
 detected. ``--check`` refuses drift and never writes; ``--regenerate`` writes.
 
@@ -69,12 +69,9 @@ def build_definition() -> dict:
 		}
 		if "normally_closed" in spec:
 			item["normally_closed"] = spec["normally_closed"]
-		if "physical" in spec:
-			item["physical"] = spec["physical"]
-		if "roles" in spec:
-			item["roles"] = spec["roles"]
-		if "spatial" in spec:
-			item["spatial"] = spec["spatial"]
+		for field in ("physical", "pulse", "roles", "spatial"):
+			if field in spec:
+				item[field] = spec[field]
 		inputs.append(item)
 
 	for key, spec in sorted(DATA.get("dips", {}).items(), key=lambda item: int(item[0])):
@@ -118,10 +115,9 @@ def build_definition() -> dict:
 			"physical": spec["physical"],
 			"provenance": spec["provenance"],
 		}
-		if "roles" in spec:
-			coil["roles"] = spec["roles"]
-		if "spatial" in spec:
-			coil["spatial"] = spec["spatial"]
+		for field in ("roles", "spatial", "wiring"):
+			if field in spec:
+				coil[field] = spec[field]
 		outputs.append(coil)
 
 	for key, spec in sorted(DATA["lamps"].items(), key=lambda item: int(item[0])):
@@ -146,6 +142,9 @@ def build_definition() -> dict:
 		if "spatial" in spec:
 			item["spatial"] = spec["spatial"]
 		outputs.append(item)
+
+	# No PinMAME output carries the general illumination, so its strings are stored as complete devices.
+	outputs += DATA["gi"]
 
 	outputs.sort(key=lambda item: (item["binding"]["group"], item["binding"]["device"]))
 

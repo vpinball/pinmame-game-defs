@@ -171,10 +171,12 @@ class KissDefinitionTests(unittest.TestCase):
 			)
 
 	def test_flipper_buttons_are_not_matrix_switches(self) -> None:
-		"""On this generation they are wired through the K1 relay, so 81-88 are emulator mirrors."""
-		for address in (82, 84):
+		"""They work the coils through the K1 relay; PinMAME reads them from its own flipper column."""
+		for address, side in ((82, "right"), (84, "left")):
 			device = self.switches[address]
-			self.assertEqual("unused", device["availability"], address)
+			self.assertEqual("used", device["availability"], address)
+			self.assertEqual([f"flipper.lower.{side}.button"], device["roles"])
+			self.assertIn("not in the switch matrix", device["physical"]["notes"], address)
 			self.assertIn("K1 flipper-enable relay", device["physical"]["notes"], address)
 
 	def test_parallel_contact_counts_match_their_placements(self) -> None:
@@ -183,6 +185,11 @@ class KissDefinitionTests(unittest.TestCase):
 		self.assertEqual(2, self.switches[16]["physical"]["quantity"])  # Slam (2)
 		self.assertEqual(3, self.switches[25]["physical"]["quantity"])  # Drop Target and 2 Rebs.
 		self.assertEqual(3, len(self.switches[25]["spatial"]["placements"]))
+		# Of the three tilts only the panel tilt is on the playfield.
+		self.assertEqual(["switch.tilt.panel"], [p["id"] for p in self.switches[7]["spatial"]["placements"]])
+		for address in (35, 36):
+			self.assertEqual(2, self.switches[address]["physical"]["quantity"], address)
+			self.assertEqual(2, len(self.switches[address]["spatial"]["placements"]), address)
 
 	def test_top_rollovers_spell_the_title_left_to_right(self) -> None:
 		"""24 K, 23 I, 22 inner S, 21 outer S must run left to right across the top.
@@ -203,16 +210,17 @@ class KissDefinitionTests(unittest.TestCase):
 
 	# ----------------------------------------------------------------- lamps --
 	def test_lamp_inventory_splits_exactly(self) -> None:
-		"""53 placed, 18 back box only, 5 dead = 76 = 60 main board + 16 auxiliary.
+		"""53 placed, 18 back box only, 5 dead = 76 = 60 main board + 16 auxiliary, and 44 mirrors.
 
-		The 53 placed addresses are 46 playfield-only plus the 7 that light a backglass socket and a
-		playfield insert. The retained table models exactly 53 lamp objects, and that exact agreement
+		The retained table models exactly 53 lamp objects, and that exact agreement
 		is the check that the derivation is right. An earlier pass read only one connector endpoint
 		per SCR, arrived at 45, and explained away the difference; the difference was real.
 		"""
 		playfield = backbox = unused = 0
-		for device in self.lamps.values():
-			spatial = device["spatial"]
+		mirrors = {address for address in self.lamps if address > 64 and (address - 65) % 16 > 3}
+		self.assertEqual(44, len(mirrors))
+		for address in set(self.lamps) - mirrors:
+			spatial = self.lamps[address]["spatial"]
 			if spatial["status"] == "validated":
 				playfield += 1
 			elif spatial.get("reason") == "cabinet_or_service":
@@ -222,7 +230,7 @@ class KissDefinitionTests(unittest.TestCase):
 		self.assertEqual(53, playfield)
 		self.assertEqual(18, backbox)
 		self.assertEqual(5, unused)
-		self.assertEqual(76, len(self.lamps))
+		self.assertEqual(120, len(self.lamps))
 
 	def test_scr_fan_out_is_read_from_this_game_s_schematic(self) -> None:
 		"""An SCR reaches more than one connector branch, so endpoints are game-specific.
@@ -237,17 +245,20 @@ class KissDefinitionTests(unittest.TestCase):
 		self.assertEqual("validated", device["spatial"]["status"])
 		self.assertIn("A5J3-22", device["physical"]["notes"])
 
-	def test_mixed_backglass_and_playfield_lamps_are_placed(self) -> None:
-		"""Table B routes seven A5J2 pins onward to playfield inserts through the panel plug."""
+	def test_playfield_lamps_on_the_back_box_connector_are_single_bulbs(self) -> None:
+		"""Table B routes seven A5J2 pins to playfield inserts; the light board has no socket for them."""
 		for address in (15, 30, 31, 46, 47, 62, 63):
 			device = self.lamps[address]
-			self.assertEqual(2, device["physical"]["quantity"], address)
+			self.assertEqual(1, device["physical"]["quantity"], address)
 			self.assertEqual("validated", device["spatial"]["status"], address)
 			self.assertEqual(1, len(device["spatial"]["placements"]), address)
 			self.assertIn("panel-to-back-cab", device["physical"]["notes"], address)
 
-	def test_hardware_switch_to_coil_pairings_are_recorded(self) -> None:
-		"""The printed table says these coils energize when their switch makes."""
+	def test_bumper_and_slingshot_pairings_are_recorded_and_belong_to_the_rom(self) -> None:
+		"""The ROM fires each coil for its switch, and only in play, whatever the printed table suggests."""
+		for mechanism in self.definition["mechanisms"]:
+			if mechanism["id"] in ("mech.thumper-bumpers", "mech.slingshots"):
+				self.assertIn("in play the ROM fires the coil", mechanism["behavior"].replace("In play", "in play"))
 		pairs = {
 			("switch.right-slingshot", "device.right-slingshot"),
 			("switch.left-slingshot", "device.left-slingshot"),
@@ -306,24 +317,18 @@ class KissDefinitionTests(unittest.TestCase):
 		self.assertEqual("used", self.lamps[43]["availability"])
 
 	def test_every_placed_lamp_has_as_many_placements_as_bulbs(self) -> None:
-		"""Placements must equal the bulb count, and the only shortfall is declared.
-
-		The seven mixed addresses drive two sockets - one on the backglass and one on the playfield -
-		but only the playfield insert has a coordinate, so they carry one placement for a quantity of
-		two. Nothing else may fall short.
-		"""
-		mixed = {15, 30, 31, 46, 47, 62, 63}
+		"""Placements must equal the bulb count; the four rollover circuits and the two bumper circuits have two bulbs."""
 		for address, device in self.lamps.items():
-			spatial = device["spatial"]
-			if spatial["status"] != "validated":
-				continue
-			quantity = device["physical"]["quantity"]
-			placed = len(spatial["placements"])
-			if address in mixed:
-				self.assertEqual(2, quantity, address)
-				self.assertEqual(1, placed, address)
-			else:
-				self.assertEqual(quantity, placed, address)
+			if device["spatial"]["status"] == "validated":
+				self.assertEqual(2 if address in (9, 25, 26, 41, 42, 57) else 1, device["physical"]["quantity"], address)
+				self.assertEqual(device["physical"]["quantity"], len(device["spatial"]["placements"]), address)
+
+	def test_bumper_lamps_sit_in_the_bumpers_their_name_gives(self) -> None:
+		def points(device: dict) -> list[tuple[float, float]]:
+			return [(p["x"], p["y"]) for p in device["spatial"]["placements"]]
+
+		for lamp, coils in ((26, (8, 11)), (42, (9, 10))):
+			self.assertEqual([points(self.solenoids[coil])[0] for coil in coils], points(self.lamps[lamp]))
 
 	def test_no_two_placements_describe_the_same_point(self) -> None:
 		"""A render primitive stacked on a device is not a second physical location."""
