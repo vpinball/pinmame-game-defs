@@ -1,0 +1,226 @@
+"""Locate raised parts from several photographs of one playfield.
+
+A homography (``playfield_register.py``) places only what lies on the playfield. A ramp dome, a sign bulb or a wire gate
+stands above it, so its place needs two or more views. A camera seed records, for each photograph, its SHA-256, its size
+and the pixel of every part an independent reader found on it, and which of those reads are ``controls``: insert windows,
+whose table lights lie on the insert artwork of the playfield plane.
+
+Each camera is a pinhole with one radial distortion term and its centre in the middle of the image. ``solve_camera`` fits its
+eight values (focal length, distortion, rotation vector, translation) to the controls by damped least squares from the start
+values in the seed. ``locate`` then finds the point in space whose images lie nearest the part's reads. Playfield units are
+the table's: x and y normalized, height in table units above the playfield.
+
+``parts`` names what was read of each raised part. A part with an ``object`` is a check and must land within the seed's limit
+of that table object. A part that ``agrees_with`` another is the same part on other photographs and must land within the limit
+of it and nearer to it than to any other. Any other part is measured: it has to lie inside the convex hull of the controls and the checked
+parts, so nothing is placed beyond ground where the cameras were tested. The largest distance between a part's reads and the
+images of the located point is reported and limited, so reads of different features cannot pass as one part. ``rejected_reads``
+of a photograph are places that a reader looked at and found to be something else; no part may be read within
+``REJECTED_RADIUS`` pixels of one.
+
+Where a part names a ``placement``, ``check_placements`` compares it with the position that was published for that ID, whatever
+object the position came from. ``refuse_swaps`` serves every kind of measurement: two placements whose measurements fit better
+the other way round are refused, even where both lie within the limit.
+"""
+
+from __future__ import annotations
+
+import math
+import re
+from typing import Any
+
+from playfield_register import hull, inside
+
+FORMAT = "pinmame-photo-cameras"
+REJECTED_RADIUS = 25
+MIN_CONTROLS = 12
+
+Vector = list[float]
+
+
+def _linear(matrix: list[Vector], values: Vector) -> Vector:
+	size = len(values)
+	rows = [list(row) + [value] for row, value in zip(matrix, values)]
+	for col in range(size):
+		pivot = max(range(col, size), key=lambda row: abs(rows[row][col]))
+		rows[col], rows[pivot] = rows[pivot], rows[col]
+		if abs(rows[col][col]) < 1e-18:
+			raise ValueError("degenerate camera system")
+		for row in range(size):
+			if row != col and rows[row][col]:
+				factor = rows[row][col] / rows[col][col]
+				rows[row] = [a - factor * b for a, b in zip(rows[row], rows[col])]
+	return [rows[i][size] / rows[i][i] for i in range(size)]
+
+
+def least_squares(residuals: Any, start: Vector, steps: Vector) -> Vector:
+	"""Levenberg-Marquardt with a numeric Jacobian; ``steps`` are the difference steps and set each value's scale."""
+	values = list(start)
+	current = residuals(values)
+	cost = sum(r * r for r in current)
+	damping = 1e-3
+	for _ in range(200):
+		columns = []
+		for i, step in enumerate(steps):
+			ahead, behind = list(values), list(values)
+			ahead[i] += step
+			behind[i] -= step
+			columns.append([(a - b) / 2 for a, b in zip(residuals(ahead), residuals(behind))])
+		normal = [[sum(a * b for a, b in zip(p, q)) for q in columns] for p in columns]
+		gradient = [sum(a * r for a, r in zip(column, current)) for column in columns]
+		gain = 0.0
+		while damping < 1e12:
+			damped = [[value * (1 + damping) if i == j else value for j, value in enumerate(row)] for i, row in enumerate(normal)]
+			change = _linear(damped, [-g for g in gradient])
+			trial = [value + delta * step for value, delta, step in zip(values, change, steps)]
+			seen = residuals(trial)
+			total = sum(r * r for r in seen)
+			if total < cost:
+				gain = cost - total
+				values, current, cost, damping = trial, seen, total, damping / 5
+				break
+			damping *= 5
+		if gain < 1e-10 * (1 + cost):
+			break
+	return values
+
+
+def _rotate(vector: Vector, point: Vector) -> Vector:
+	angle = math.sqrt(sum(v * v for v in vector))
+	if angle < 1e-12:
+		return list(point)
+	x, y, z = (v / angle for v in vector)
+	c, s = math.cos(angle), math.sin(angle)
+	dot = (x * point[0] + y * point[1] + z * point[2]) * (1 - c)
+	return [
+		point[0] * c + (y * point[2] - z * point[1]) * s + x * dot,
+		point[1] * c + (z * point[0] - x * point[2]) * s + y * dot,
+		point[2] * c + (x * point[1] - y * point[0]) * s + z * dot,
+	]
+
+
+def image_of(camera: Vector, size: tuple[float, float], point: Vector) -> tuple[float, float]:
+	"""The pixel of a point given in table units, with z counted downwards so that heights are negative."""
+	x, y, z = (a + 1000 * b for a, b in zip(_rotate(camera[2:5], point), camera[5:8]))
+	u, v = x / z, y / z
+	scale = (1 + camera[1] * (u * u + v * v)) * camera[0] * 1000
+	return u * scale + size[0] / 2, v * scale + size[1] / 2
+
+
+CAMERA_STEPS = [1e-4, 1e-4, 1e-5, 1e-5, 1e-5, 1e-4, 1e-4, 1e-4]
+
+
+def solve_camera(start: Vector, size: tuple[float, float], controls: list[tuple[tuple[float, float], Vector]]) -> Vector:
+	def residuals(camera: Vector) -> Vector:
+		result = []
+		for pixel, point in controls:
+			seen = image_of(camera, size, point)
+			result += [seen[0] - pixel[0], seen[1] - pixel[1]]
+		return result
+	return least_squares(residuals, start, CAMERA_STEPS)
+
+
+def locate(views: list[tuple[Vector, tuple[float, float], tuple[float, float]]], bounds: tuple[float, float]) -> tuple[Vector, float]:
+	"""The (x, y, height) seen at the views' pixels and the largest distance in pixels from a read to its image."""
+	def residuals(point: Vector) -> Vector:
+		result = []
+		for camera, size, pixel in views:
+			seen = image_of(camera, size, point)
+			result += [seen[0] - pixel[0], seen[1] - pixel[1]]
+		return result
+	point = min(
+		(least_squares(residuals, [bounds[0] * x, bounds[1] * y, -100.0], [1.0, 1.0, 1.0]) for x in (0.25, 0.75) for y in (0.15, 0.55)),
+		key=lambda value: sum(r * r for r in residuals(value)),
+	)
+	offsets = residuals(point)
+	return [point[0] / bounds[0], point[1] / bounds[1], -point[2]], max(math.hypot(offsets[i], offsets[i + 1]) for i in range(0, len(offsets), 2))
+
+
+def evaluate(seed: dict[str, Any], objects: dict[str, tuple[float, float]]) -> dict[str, Any]:
+	"""Solve every camera and locate every part; ``objects`` holds the table objects' normalized points."""
+	if seed.get("format") != FORMAT:
+		raise ValueError("not a photo camera seed")
+	bounds = tuple(seed["bounds"])
+	limit = seed["limit"]
+	if len({photo["image"]["sha256"] for photo in seed["photos"].values()}) != len(seed["photos"]):
+		raise ValueError("two photographs of a camera seed are the same image")
+	cameras: dict[str, tuple[Vector, tuple[float, float]]] = {}
+	result: dict[str, Any] = {"limit": limit, "photos": {}, "parts": {}}
+	ground: list[tuple[float, float]] = []
+	for key, photo in seed["photos"].items():
+		if not re.fullmatch(r"[0-9a-f]{64}", photo["image"]["sha256"]):
+			raise ValueError(f"{key}: the image digest is not a lower-case SHA-256")
+		size = (photo["image"]["width"], photo["image"]["height"])
+		controls = [(tuple(photo["reads"][read]), [objects[name][0] * bounds[0], objects[name][1] * bounds[1], 0.0]) for read, name in photo["controls"].items()]
+		if len(controls) < MIN_CONTROLS:
+			raise ValueError(f"{key}: a camera needs at least {MIN_CONTROLS} controls")
+		camera = solve_camera(photo["start"], size, controls)
+		offsets = [math.dist(image_of(camera, size, point), pixel) for pixel, point in controls]
+		if max(offsets) > photo.get("pixel_limit", seed["pixel_limit"]):
+			raise ValueError(f"{key}: a control lies {max(offsets):.1f} pixels from its image")
+		cameras[key] = (camera, size)
+		ground += [tuple(objects[name]) for name in photo["controls"].values()]
+		result["photos"][key] = {"controls": len(controls), "rms_pixels": round(math.sqrt(sum(o * o for o in offsets) / len(offsets)), 1), "largest_pixels": round(max(offsets), 1)}
+	places: dict[str, Vector] = {}
+	for name, part in seed["parts"].items():
+		if len(part["reads"]) < 2:
+			raise ValueError(f"{name}: a raised part needs reads on two photographs")
+		if any(read in seed["photos"][key]["controls"] for key, read in part["reads"].items()):
+			raise ValueError(f"{name}: a control may not be located")
+		for key, read in part["reads"].items():
+			for reason, pixel in seed["photos"][key].get("rejected_reads", {}).items():
+				if math.dist(seed["photos"][key]["reads"][read], pixel) < REJECTED_RADIUS:
+					raise ValueError(f"{name}: its read on {key} is {reason}")
+		place, spread = locate([(*cameras[key], tuple(seed["photos"][key]["reads"][read])) for key, read in part["reads"].items()], bounds)
+		if spread > seed["pixel_limit"]:
+			raise ValueError(f"{name}: its reads disagree by {spread:.1f} pixels")
+		places[name] = place
+		entry = {"x": round(place[0], 3), "y": round(place[1], 3), "height": round(place[2]), "photos": len(part["reads"]), "largest_pixels": round(spread, 1)}
+		if "object" in part:
+			entry["object"] = part["object"]
+			entry["offset"] = round(math.dist(place[:2], objects[part["object"]]), 3)
+			if entry["offset"] > limit:
+				raise ValueError(f"{name}: {entry['offset']} from {part['object']}")
+			ground.append((place[0], place[1]))
+		result["parts"][name] = entry
+	for name, part in seed["parts"].items():
+		if "agrees_with" in part:
+			other = part["agrees_with"]
+			if set(part["reads"]) & set(seed["parts"][other]["reads"]):
+				raise ValueError(f"{name}: it shares a photograph with {other}")
+			entry = result["parts"][name]
+			entry["agrees_with"] = other
+			entry["offset"] = round(math.dist(places[name][:2], places[other][:2]), 3)
+			nearest = min((key for key, value in seed["parts"].items() if "agrees_with" not in value), key=lambda key: math.dist(places[name][:2], places[key][:2]))
+			if entry["offset"] > limit or nearest != other:
+				raise ValueError(f"{name}: {entry['offset']} from {other}, nearest to {nearest}")
+	corners = hull(ground)
+	for name, part in seed["parts"].items():
+		if "object" not in part and "agrees_with" not in part and not inside((places[name][0], places[name][1]), corners):
+			raise ValueError(f"{name}: it lies outside the controls and the checked parts")
+	return result
+
+
+def refuse_swaps(measured: list[tuple[str, tuple[float, float]]], placements: dict[str, tuple[float, float]]) -> None:
+	"""Refuse two placements when each lies nearer the other's measurement; ``measured`` pairs IDs with measured points."""
+	for i, (first, p) in enumerate(measured):
+		for second, q in measured[i + 1:]:
+			if first == second:
+				continue
+			own = math.dist(p, placements[first]) + math.dist(q, placements[second])
+			swapped = math.dist(p, placements[second]) + math.dist(q, placements[first])
+			if swapped < own:
+				raise ValueError(f"{first} and {second} fit better the other way round ({swapped:.4f} against {own:.4f})")
+
+
+def check_placements(seed: dict[str, Any], result: dict[str, Any], placements: dict[str, tuple[float, float]]) -> dict[str, float]:
+	"""Compare every located part with the published position of its ``placement``; returns the offsets by part."""
+	offsets = {}
+	for name, part in seed["parts"].items():
+		entry = result["parts"][name]
+		offsets[name] = round(math.dist((entry["x"], entry["y"]), placements[part["placement"]]), 3)
+		if offsets[name] > seed["limit"]:
+			raise ValueError(f"{part['placement']}: {offsets[name]} from the photographs' {name}")
+	for photos in {tuple(part["reads"]) for part in seed["parts"].values()}:
+		refuse_swaps([(part["placement"], (result["parts"][name]["x"], result["parts"][name]["y"])) for name, part in seed["parts"].items() if set(part["reads"]) & set(photos)], placements)
+	return offsets

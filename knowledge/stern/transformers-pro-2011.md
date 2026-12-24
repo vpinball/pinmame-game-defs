@@ -1,7 +1,6 @@
 # Transformers Pro (Stern, 2011)
 
-Coverage: **partial — normalized spatial placements pending.**
-Previously validated non-spatial scope: **physical inventory, PinMAME bindings, mechanism behavior, and edition differences validated**
+Coverage: **author-ready - physical inventory, PinMAME bindings, mechanism behavior, edition differences, and spatial placements validated**
 
 ## Identity and evidence precedence
 
@@ -31,6 +30,24 @@ The Allspark saucer holds a ball on switch 3 and ejects through output 22. Outpu
 
 Switches 4/10 bracket the left ramp. The Pro right ramp uses entrance 35, back-door 13, and exit 14. The left orbit uses 5/6, right orbit 12, top lanes 7/8, and center lane 11. Energon standups are 2/46/49, the right two-bank is 37/50, and Bumblebee is 1. All 80 lamp addresses are explicit: 1-55 and 57-62 are used according to the Pro chart; 56 and 63-80 are unused. Flashers and toy/ball-device outputs are enumerated separately from lamps so authors do not infer physical type from PinMAME transport group.
 
+## Lighting
+
+One relay switches the whole general illumination (public GI 0). The lighting page of the manual (PDF page 102) splits it into four fused circuits: B at the upper left and middle (ten #44 bulbs), Y at the lower left (six #44 and one #555), V on the right (nine #44 and one #555) and G on the back panel, with #555 bulbs in the coin door, two for the United States and three for Europe. The definition places 29 playfield sockets and the Pro's six back-panel bulbs. It finds ten sockets for B and seven for Y, as printed, and eleven for V, where the page prints ten; the page itself warns that quantities may change during production. A further bulb, which no page draws, shines up through the opening beside the captive ball on the undersides of two machines. The row beside the right orbit has two more holes, at 0.896, 0.414 and 0.896, 0.458, that carry sockets on the Limited Edition and lights in the table; wiring hides both on the photographs of the Pro, so the definition does not count them. The page is shared with the Limited Edition and draws ten back-panel bulbs. It says that the #555 bulbs of Y and V stand above the playfield but not where, so the definition does not say which sockets carry them.
+
+Three lamps stand behind or inside the Megatron figure and are easily confused: lamp 58 lights the head from inside, lamp 57 is a red #555 at the exit of the ball trap under the figure, and flasher 28 is a bulb behind the figure. Flasher 20 is a chrome cone spotlight on a clear post beside the right ramp entrance, aimed left at Bumblebee; its position is the rim of the reflector. Flasher 17 lights the Decepticon emblem cut out of the left ramp from behind, and flasher 25 shares the OPTIMUS PRIME CHALLENGE insert with lamp 59. Flashers 18, 23, 26 and 27 are domes on the ramps and slingshots, and flasher 32 lights the Allspark cube.
+
+## Spatial coordinate model
+
+Positions are normalized: x 0 is left and 1 right, y 0 the rear and 1 the apron. Most come from the VPW table, whose playfield measures 952 by 2164 units, and are confirmed by the callouts of the three factory location drawings. Three kinds of part needed other evidence:
+
+- Parts above the playfield whose drawing label is a box set aside in free space: photographs of one Pro from three directions, the factory flyer and a photograph of another machine place them. That covers the ramp gates, the Energon targets, Optimus Prime, the domes, the sign lamps 53 and 55, the light in Megatron's head (58), and flashers 20 and 28. For lamp 58 the position is the figure's head, which hides the lamp.
+- General-illumination sockets: the drilled holes of a bare playfield place them. The photographed undersides of two Pros show 25 of the 29 lit; the other four, at the return lanes, rest on the factory drawing of the playfield bottom, the holes and the table.
+- Parts no source draws individually: the trough and ball-trap contacts are spread along the drawn assemblies, the end switches of the ramp stand at its motor, and the end-of-stroke contacts at the flipper pivots. Where the ramp's relay is mounted is not documented; its position is a projection onto the motor it switches, not a mounting place.
+
+`reports/spatial/stern/transformers-pro-2011.md` lists every offset and every reason.
+
+Two table details not to copy: the script drives the right-hand slingshot dome from output 26 and the left-hand one from 27, the reverse of the manual, and the table's lights for lamps 53, 55 and 58 and flashers 20 and 28 are pools of light on the playfield, not the bulbs.
+
 ## Author construction checklist
 
 - Build the four-ball trough, shooter/manual plunger, auto launcher, Megatron four-ball stack/eject, Allspark eject, single orbit gate, motorized Optimus ramp with two limits, Optimus bash toy, Bumblebee captive-ball area, two flippers, three pops, two slings, spinner, both ramps, both orbits, top lanes, center lane, targets, and optional shaker.
@@ -38,17 +55,12 @@ Switches 4/10 bracket the left ramp. The Pro right ramp uses entrance 35, back-d
 - Preserve ball occupancy and endpoint causality. Do not replace the Megatron stack with a pulse-only toy or the Optimus ramp with a cosmetic animation.
 - Use the proven VPX force, timing, and animation choices as starting values while keeping the service-manual wiring and physical edition boundary.
 
-## Spatial review disposition
-
-Spatial promotion is fail-closed. The portable record is `evidence/vpx/transformers-pro-2011-sg1bson-candidate-register.json`, SHA-256 `5068b5a2b97957b22bc464830d3186cfe87eee189ea9ff9693216c3c96662756`. It retains both table objects driven by Q20: `Lampm 120, f20` and `Flash 120, f20a`; no canonical Q20 placement is asserted because both remain render candidates and the complete physical emitter inventory is not reconciled, and the prior BallRelease anchor is rejected. Q32 maps to f32, and `Flasher.f32.json` retains its complete four-point polygon. No Q32 placement is emitted because f32's declared origin disagrees with that polygon, the flasher is a render surface rather than an observed socket, and official coil/flasher location PDF page 132 remains unreconciled.
-
-The table's `aGiLights` collection has 88 members. Its deterministic candidate register contains 80 `gi*` anchors at 48 distinct positions. Every non-`gi` collection member remains explicitly unresolved: `ApronLight`, `EdgeLeftLighting`, `EdgeLeftLightCast`, `RedApronLight`, `EdgeRightLighting`, `EdgeRightLightCast`, `PurpleApronLight`, `OptimusLight`. The retained Pro supplement is incomplete: footer pages 6-8, 11, 14 are missing. Therefore GI quantity and placements remain unresolved: no physical GI count is asserted and no GI render helper is promoted as a physical emitter. Restore author-ready status only after the exact member list, physical-object classification, manual multiplicity, and every deduplication decision are recorded and tested.
-
 ## Sources
 
-- `evidence/vpx/transformers-pro-2011-sg1bson-candidate-register.json`: portable spatial candidate register, SHA-256 `5068b5a2b97957b22bc464830d3186cfe87eee189ea9ff9693216c3c96662756`; records exact artifact hashes, coordinate spaces, and unresolved Q20/Q32/GI dispositions.
-- `manual.transformers-pro-le.2011`: official combined Stern manual, SHA-256 `9a4ff4cc3f5391bf730d226eb969c855c7c8c0f429c33e66d846d4069c7898b8`; Pro switch chart/locations, coil-flasher chart/locations, and lamp chart/locations are PDF pages 129/130, 131/132, and 133/134 respectively.
+- `manual.transformers-pro-le.2011`: official combined Stern manual, SHA-256 `9a4ff4cc3f5391bf730d226eb969c855c7c8c0f429c33e66d846d4069c7898b8`; Pro switch chart/locations, coil-flasher chart/locations, and lamp chart/locations are PDF pages 129/130, 131/132, and 133/134 respectively; the general illumination wiring is page 102.
 - `vpx.transformers-pro-vpw-2.3.1`: known-working Pro script at revision `0c036bb61b4b4e8c778c37559f6795df8cd1521e`, SHA-256 `987b8cae80fbe6cb00c652507fba2eaf422afef8a57852a7e4c59d5b3f9e157b`.
-- `vpx-table.transformers-pro-sg1bson-mod-of-jpsalas-1.0.0`: retained SG1bsoN Mod derivative of JP's 1.0.0, SHA-256 `c4615c93a4cb16b794308d65867015805a58b332b4f93fb995209c05107242cc`; a 2022 save revision 156 geometry candidate, not asserted known-working.
+- `vpx-table.transformers-pro-vpw-2.3.1`: the VPW Pro table 2.3.1, SHA-256 `e33eea31994e327bc11dec5348e66618f7713486680e302f3e87a7cbdde67469`, retained outside the repository.
+- `photo.transformers-pro.pinside-1184` and `scan.transformers-playfield`: photographs of a Pro and a scan of the bare playfield, retained outside the repository with their addresses and hashes.
+- `evidence.transformers-pro-drawing-callouts`, `evidence.transformers-pro-photo-cameras` and `evidence.transformers-pro-lamp-sockets`: the reads and checks behind the positions, under `tools/seeds/stern/`.
 - `review.pinball-news.transformers.2011`: contemporaneous physical mechanism and edition-difference review.
 - `pinmame.core.4ec52ff0ac13`: pinned SAM implementation and driver family.

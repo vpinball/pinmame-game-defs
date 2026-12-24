@@ -1,4 +1,4 @@
-"""Build fail-closed Transformers Pro and Limited Edition partial definitions."""
+"""Hold the Transformers Pro and Limited Edition inventories and build the fail-closed Limited Edition partial."""
 
 from __future__ import annotations
 
@@ -16,9 +16,8 @@ for import_root in (SOURCE_ROOT, TOOLS):
 	if str(import_root) not in sys.path:
 		sys.path.insert(0, str(import_root))
 
-from pinmame_game_defs.jsonio import file_sha256, write_json, write_text
-from pinmame_game_defs.spatial import SPATIAL_RETROFIT_PENDING_MACHINE_IDS, fail_closed_spatial_knowledge, fail_closed_spatial_partial, spatial_partial_path
-from transformers_pro_spatial_evidence import CANDIDATE_REGISTER_RELATIVE_PATH, load_candidate_register, spatial_review_markdown
+from pinmame_game_defs.jsonio import write_json, write_text
+from pinmame_game_defs.spatial import SPATIAL_RETROFIT_PENDING_MACHINE_IDS, fail_closed_spatial_knowledge, fail_closed_spatial_partial
 
 
 CATALOG = json.loads((ROOT / "catalog/pinmame.json").read_text(encoding="utf-8"))
@@ -36,11 +35,7 @@ MANUAL_SOURCE = "manual.transformers-pro-le.2011"
 EXCERPT_ROOT = REPOSITORY_ROOT / "evidence/excerpts/stern.transformers-pro.2011"
 LE_EXCERPT_ROOT = REPOSITORY_ROOT / "evidence/excerpts/stern.transformers-limited-edition.2011"
 PRO_VPX_SOURCE = "vpx.transformers-pro-vpw-2.3.1"
-PRO_VPX_TABLE_SOURCE = "vpx-table.transformers-pro-sg1bson-mod-of-jpsalas-1.0.0"
-PRO_SPATIAL_REGISTER_SOURCE = "evidence.transformers-pro-spatial-candidate-register"
-PRO_VPX_TABLE_SHA256 = "c4615c93a4cb16b794308d65867015805a58b332b4f93fb995209c05107242cc"
-PRO_VPX_TABLE_URI = "external:pinmame-vpx-sources/stern/transformers-pro-2011/source/Transformers (Stern 2011) SG1bsoN Mod.vpx"
-PRO_MANUAL_LOCATOR = "Combined official 134-page Stern manual: Pro switch chart PDF page 129 and switch locations 130, coil/flasher chart 131 and coil/flasher locations 132, lamp matrix chart 133 and physical lamp locations 134; physical inventory and multiplicity authority"
+PRO_MANUAL_LOCATOR = "Combined official 134-page Stern manual: Pro switch chart PDF page 129 and switch locations 130, coil/flasher chart 131 and coil/flasher locations 132, lamp matrix chart 133 and physical lamp locations 134; general illumination wiring 102; physical inventory and multiplicity authority"
 REVIEW_SOURCE = "review.pinball-news.transformers.2011"
 PRODUCT_SOURCE = "stern.transformers-product-page"
 PRO_RUNTIME_SOURCE = "runtime.transformers-pro.boot-start"
@@ -423,6 +418,7 @@ def transformers_manual_source(limited_edition: bool) -> dict[str, object]:
 			(EXCERPT_ROOT, "pro-coil-locations", "excerpt.transformers-pro.pro-coil-locations", "PDF page 132, PRO COIL & FLASH LAMP LOCATIONS", "Transformers-Manual.pdf page 132, crop box 0.03,0.04,0.97,0.94, scanned page rendered at its native resolution (embedded image xref 607, 1190px across 8.26in), rendered at 84 dpi, capped to 650px wide, grayscale, 651x881 WebP quality 24"),
 			(EXCERPT_ROOT, "pro-lamp-matrix", "excerpt.transformers-pro.pro-lamp-matrix", "PDF page 133, PRO LAMP MATRIX GRID", "Transformers-Manual.pdf page 133, crop box 0.04,0.06,0.96,0.78, scanned page rendered at its native resolution (embedded image xref 612, 1684px across 11.69in), rendered at 74 dpi, capped to 800px wide, grayscale, 801x444 WebP quality 30"),
 			(EXCERPT_ROOT, "pro-lamp-locations", "excerpt.transformers-pro.pro-lamp-locations", "PDF page 134, PRO LAMP LOCATIONS", "Transformers-Manual.pdf page 134, crop box 0.03,0.04,0.97,0.94, scanned page rendered at its native resolution (embedded image xref 617, 1190px across 8.26in), rendered at 84 dpi, capped to 650px wide, grayscale, 651x881 WebP quality 24"),
+			(EXCERPT_ROOT, "general-illumination-wiring", "excerpt.transformers-pro.general-illumination-wiring", "PDF page 102, General Illumination Circuit Detailed Wiring Diagram", "Transformers-Manual.pdf page 102, crop box 0.11,0.12,0.47,0.93, scanned page rendered at its native resolution (embedded image xref 303, 1190px across 8.26in), rendered at 144 dpi, grayscale, 430x1365 WebP quality 35"),
 		]
 	excerpts = []
 	for excerpt_root, stem, excerpt_id, locator, derivation in entries:
@@ -524,52 +520,11 @@ Switches 4/10 bracket the left ramp. The Pro right ramp uses entrance 35, back-d
 
 ## Sources
 
-- `manual.transformers-pro-le.2011`: official combined Stern manual, SHA-256 `9a4ff4cc3f5391bf730d226eb969c855c7c8c0f429c33e66d846d4069c7898b8`; Pro switch chart/locations, coil-flasher chart/locations, and lamp chart/locations are PDF pages 129/130, 131/132, and 133/134 respectively.
+- `manual.transformers-pro-le.2011`: official combined Stern manual, SHA-256 `9a4ff4cc3f5391bf730d226eb969c855c7c8c0f429c33e66d846d4069c7898b8`; Pro switch chart/locations, coil-flasher chart/locations, and lamp chart/locations are PDF pages 129/130, 131/132, and 133/134 respectively; the general illumination wiring is page 102.
 - `vpx.transformers-pro-vpw-2.3.1`: known-working Pro script at revision `0c036bb61b4b4e8c778c37559f6795df8cd1521e`, SHA-256 `987b8cae80fbe6cb00c652507fba2eaf422afef8a57852a7e4c59d5b3f9e157b`.
-- `vpx-table.transformers-pro-sg1bson-mod-of-jpsalas-1.0.0`: retained SG1bsoN Mod derivative of JP's 1.0.0, SHA-256 `c4615c93a4cb16b794308d65867015805a58b332b4f93fb995209c05107242cc`; a 2022 save revision 156 geometry candidate, not asserted known-working.
 - `review.pinball-news.transformers.2011`: contemporaneous physical mechanism and edition-difference review.
 - `pinmame.core.4ec52ff0ac13`: pinned SAM implementation and driver family.
 """
-
-
-def curated_pro_partial(root: Path = ROOT) -> dict[str, object]:
-	"""Build the single canonical fail-closed Pro output owned by this curator."""
-	load_candidate_register(root)
-	definition = build(False)
-	definition["sources"].append({
-		"id": PRO_VPX_TABLE_SOURCE,
-		"kind": "vpx_table",
-		"uri": PRO_VPX_TABLE_URI,
-		"sha256": PRO_VPX_TABLE_SHA256,
-		"locator": "SG1bsoN Mod derivative of JP's Transformers v1.0.0 by jpsalas: table save revision 156, saved 2022-02-08; embedded tf_180 Pro table; exact 952 by 2164 playfield bounds; extracted read-only with vpxtool git:v0.33.3. The retained derivative is geometry candidate evidence only; no cited observation establishes it as known-working.",
-		"license": "NOASSERTION",
-		"attribution": "JP Salas original v1.0.0; SG1bsoN 2022 lighting-mod derivative and credited table authors",
-		"original_filename": "Transformers (Stern 2011) SG1bsoN Mod.vpx",
-		"rights": "NOASSERTION",
-		"known_working": False,
-	})
-	definition["sources"].append({
-		"id": PRO_SPATIAL_REGISTER_SOURCE,
-		"kind": "human_review",
-		"uri": f"evidence:{CANDIDATE_REGISTER_RELATIVE_PATH.relative_to('evidence').as_posix()}",
-		"sha256": file_sha256(root / CANDIDATE_REGISTER_RELATIVE_PATH),
-		"locator": "Portable fail-closed register for the exact SG1bsoN VPX extraction, including both Q20 render candidates, Q32 raw geometry, GI candidate anchors, coordinate-space labels, manual supplement gaps, and unresolved dispositions.",
-		"license": "NOASSERTION",
-		"attribution": "Generated from the retained user-authorized VPX extraction and official Stern manual",
-	})
-	return fail_closed_spatial_partial(definition)
-
-
-def curated_pro_knowledge(root: Path = ROOT) -> str:
-	"""Build the canonical fail-closed Pro knowledge note."""
-	return fail_closed_spatial_knowledge(
-		"stern.transformers-pro.2011",
-		PRO_KNOWLEDGE.replace(
-			"## Sources\n\n",
-			f"{spatial_review_markdown(root)}## Sources\n\n- `{CANDIDATE_REGISTER_RELATIVE_PATH.as_posix()}`: portable spatial candidate register, SHA-256 `{file_sha256(root / CANDIDATE_REGISTER_RELATIVE_PATH)}`; records exact artifact hashes, coordinate spaces, and unresolved Q20/Q32/GI dispositions.\n",
-			1,
-		),
-	)
 
 
 LE_KNOWLEDGE = """# Transformers Limited Edition (Stern, 2011)
@@ -641,24 +596,13 @@ def runtime_evidence(limited_edition: bool) -> dict[str, object]:
 	}
 
 
-def write_pending_machine(limited_edition: bool, root: Path) -> None:
-	filename = "transformers-limited-edition-2011.json" if limited_edition else "transformers-pro-2011.json"
-	machine_id = "stern.transformers-limited-edition.2011" if limited_edition else "stern.transformers-pro.2011"
-	if machine_id not in SPATIAL_RETROFIT_PENDING_MACHINE_IDS:
-		return
-	if (root / "machines/author-ready/stern" / filename).exists():
-		return
-	definition_path = spatial_partial_path(root / "machines/partial/stern" / filename)
-	definition = fail_closed_spatial_partial(build(True)) if limited_edition else curated_pro_partial(root)
-	knowledge_filename = filename.removesuffix(".json") + ".md"
-	knowledge = fail_closed_spatial_knowledge(machine_id, LE_KNOWLEDGE) if limited_edition else curated_pro_knowledge(root)
-	write_json(definition_path, definition)
-	write_text(root / "knowledge/stern" / knowledge_filename, knowledge)
-
-
 def regenerate(root: Path) -> None:
-	write_pending_machine(False, root)
-	write_pending_machine(True, root)
+	"""Write the Limited Edition while its positions are pending; tools/curate_transformers_pro_spatial.py owns the Pro."""
+	slug_name = "transformers-limited-edition-2011"
+	machine_id = "stern.transformers-limited-edition.2011"
+	if machine_id in SPATIAL_RETROFIT_PENDING_MACHINE_IDS and not (root / f"machines/author-ready/stern/{slug_name}.json").exists():
+		write_json(root / f"machines/partial/stern/{slug_name}.json", fail_closed_spatial_partial(build(True)))
+		write_text(root / f"knowledge/stern/{slug_name}.md", fail_closed_spatial_knowledge(machine_id, LE_KNOWLEDGE))
 	write_json(root / "evidence/runtime/sam/transformers-pro-boot-start.json", runtime_evidence(False))
 	write_json(root / "evidence/runtime/sam/transformers-limited-edition-boot-start.json", runtime_evidence(True))
 

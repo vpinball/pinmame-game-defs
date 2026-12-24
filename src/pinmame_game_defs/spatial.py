@@ -28,7 +28,6 @@ SPATIAL_RETROFIT_PENDING_MACHINE_IDS = (
 	"stern.batman-the-dark-knight-standard-home-edition.2010",
 	"stern.ripley-s-believe-it-or-not.2004",
 	"stern.transformers-limited-edition.2011",
-	"stern.transformers-pro.2011",
 	"stern.twenty-four.2009",
 	"stern.x-men-pro.2012",
 )

@@ -304,6 +304,13 @@ class DeviceAssemblyCoLocationTests(unittest.TestCase):
 				"from above confirms. The scoring contact is in the stack behind it, measured in the photograph of "
 				"the underside (IPDB 74416) at (0.479, 0.242), inside the points that hold it.",
 		},
+		"stern.transformers-pro.2011": {
+			(f"switch.{side}-slingshot", f"device.{side}-slingshot"):
+				"CORRECT: verified 2026-12-24. The two leaf contacts stand at the ends of the rubber, each in "
+				"its own routed opening of the bare board, and the first of them is compared here. The coil stands behind "
+				"the middle of the rubber, on the inner side, where the coil drawing and the photograph of the underside show it."
+			for side in ("left", "right")
+		},
 		"gottlieb.sinbad.1978": {
 			("switch.outhole", "coil.outhole"):
 				"CORRECT: verified 2026-12-24. The same mechanism as on Joker Poker, measured in the photograph "

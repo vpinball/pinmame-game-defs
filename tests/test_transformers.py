@@ -1,28 +1,33 @@
 from __future__ import annotations
 
+import copy
 import json
-import hashlib
 import importlib.util
 import os
-import re
-import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
-from pinmame_game_defs import spatial
-from pinmame_game_defs.jsonio import canonical_bytes, content_sha256
-from pinmame_game_defs.schema_validation import validate_against_schema
+from pinmame_game_defs.jsonio import canonical_bytes
+from pinmame_game_defs.spatial import SPATIAL_RETROFIT_PENDING_MACHINE_IDS
+from pinmame_game_defs.validation import validate_machine
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PRO_PATH = ROOT / "machines" / "partial" / "stern" / "transformers-pro-2011.json"
+sys.path.insert(0, str(ROOT / "tools"))
+
+import curate_transformers_pro_spatial as pro_spatial  # noqa: E402
+import drawing_callouts  # noqa: E402
+import lamp_sockets  # noqa: E402
+import photo_cameras  # noqa: E402
+
+PRO_PATH = ROOT / "machines" / "author-ready" / "stern" / "transformers-pro-2011.json"
 LE_PATH = ROOT / "machines" / "partial" / "stern" / "transformers-limited-edition-2011.json"
 PRO_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "transformers-pro-boot-start.json"
 LE_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "transformers-limited-edition-boot-start.json"
-CANDIDATE_REGISTER_PATH = ROOT / "evidence" / "vpx" / "transformers-pro-2011-sg1bson-candidate-register.json"
 
 
 def load_json(path: Path) -> dict[str, object]:
@@ -49,20 +54,6 @@ def load_curator_module() -> object:
 	return module
 
 
-def load_spatial_curator_module() -> object:
-	spec = importlib.util.spec_from_file_location("curate_transformers_pro_spatial_test", ROOT / "tools" / "curate_transformers_pro_spatial.py")
-	assert spec is not None and spec.loader is not None
-	module = importlib.util.module_from_spec(spec)
-	spec.loader.exec_module(module)
-	return module
-
-
-def copy_candidate_register(root: Path) -> None:
-	destination = root / CANDIDATE_REGISTER_PATH.relative_to(ROOT)
-	destination.parent.mkdir(parents=True, exist_ok=True)
-	shutil.copyfile(CANDIDATE_REGISTER_PATH, destination)
-
-
 class TransformersDefinitionTests(unittest.TestCase):
 	@classmethod
 	def setUpClass(cls) -> None:
@@ -71,81 +62,6 @@ class TransformersDefinitionTests(unittest.TestCase):
 		cls.pro_evidence = load_json(PRO_EVIDENCE_PATH)
 		cls.le_evidence = load_json(LE_EVIDENCE_PATH)
 
-	def test_both_editions_are_fail_closed_for_spatial_retrofit(self) -> None:
-		for definition in (self.pro, self.le):
-			self.assertEqual(2, definition["schema_version"])
-			self.assertEqual("partial", definition["coverage"]["status"])
-			self.assertIn("spatial_placement", definition["coverage"]["missing"])
-			self.assertEqual("complete", definition["knowledge"]["status"])
-			self.assertEqual([], definition["conflicts"])
-			self.assertFalse(any("spatial" in device for device in definition["inputs"] + definition["outputs"]))
-		self.assertFalse((ROOT / "machines" / "stubs" / "tf_180h.json").exists())
-		self.assertFalse((ROOT / "knowledge" / "stubs" / "tf_180h.md").exists())
-		knowledge = (ROOT / self.le["knowledge"]["path"]).read_text(encoding="utf-8")
-		self.assertIn("## Spatial retrofit blocker register", knowledge)
-		self.assertIn("cannot be located from the Pro frame", knowledge)
-
-	def test_pro_spatial_review_remains_fail_closed_for_q20_q32_and_gi(self) -> None:
-		spatial_curator = load_spatial_curator_module()
-		register = spatial_curator.load_candidate_register()
-		disposition = spatial_curator.spatial_review_disposition()
-		q20 = disposition["q20"]
-		q32 = disposition["q32"]
-		gi = disposition["gi"]
-		self.assertIsNone(q20["canonical_placement"])
-		self.assertEqual("vpx_table_units", register["bounds_coordinate_space"])
-		self.assertEqual("vpx_table_units", q20["coordinate_space"])
-		self.assertEqual({"f20", "f20a"}, {item["name"] for item in q20["objects"]})
-		self.assertEqual({"Lampm 120, f20", "Flash 120, f20a"}, {item["expression"] for item in q20["script_mappings"]})
-		self.assertEqual("vpx_table_units", q32["coordinate_space"])
-		self.assertIsNone(q32["canonical_placement"])
-		self.assertEqual("f32", q32["object"]["name"])
-		self.assertEqual(4, len(q32["object"]["polygon"]))
-		self.assertGreater(q32["object"]["declared_origin"]["x"], register["bounds"]["right"])
-		self.assertEqual(132, q32["manual_location"]["pdf_page"])
-		self.assertEqual("unreconciled", q32["manual_location"]["status"])
-		self.assertEqual(len(register["review"]["gi"]["members"]), gi["member_count"])
-		self.assertEqual("normalized_playfield_0_1", register["review"]["gi"]["coordinate_space"])
-		self.assertEqual(len(register["review"]["gi"]["candidate_anchors"]), gi["anchor_count"])
-		self.assertEqual(len({(anchor["x"], anchor["y"]) for anchor in register["review"]["gi"]["candidate_anchors"]}), gi["distinct_position_count"])
-		self.assertEqual(88, gi["member_count"])
-		self.assertEqual(80, gi["anchor_count"])
-		self.assertEqual(48, gi["distinct_position_count"])
-		expected_unresolved = (
-			"ApronLight", "EdgeLeftLighting", "EdgeLeftLightCast", "RedApronLight",
-			"EdgeRightLighting", "EdgeRightLightCast", "PurpleApronLight", "OptimusLight",
-		)
-		self.assertEqual(expected_unresolved, gi["unresolved_members"])
-		self.assertEqual((6, 7, 8, 11, 14), gi["missing_footer_pages"])
-		sources = {source["id"]: source for source in self.pro["sources"]}
-		table = sources["vpx-table.transformers-pro-sg1bson-mod-of-jpsalas-1.0.0"]
-		candidate_register_source = sources["evidence.transformers-pro-spatial-candidate-register"]
-		self.assertEqual("vpx_table", table["kind"])
-		self.assertEqual("c4615c93a4cb16b794308d65867015805a58b332b4f93fb995209c05107242cc", table["sha256"])
-		self.assertFalse(table["known_working"])
-		self.assertEqual("evidence:vpx/transformers-pro-2011-sg1bson-candidate-register.json", candidate_register_source["uri"])
-		self.assertEqual(hashlib.sha256(CANDIDATE_REGISTER_PATH.read_bytes()).hexdigest(), candidate_register_source["sha256"])
-		self.assertEqual("tf_180", register["source"]["table"]["vpxtool_romname"])
-		self.assertEqual("manual.transformers-pro-le.2011", register["source"]["manual"]["source_id"])
-		self.assertEqual("9a4ff4cc3f5391bf730d226eb969c855c7c8c0f429c33e66d846d4069c7898b8", register["source"]["manual"]["sha256"])
-		self.assertEqual(register["source"]["manual"]["source_id"], q32["manual_location"]["source_ref"])
-		self.assertEqual(register["source"]["manual"]["source_id"], register["review"]["gi"]["manual_supplement"]["source_ref"])
-		self.assertIn("SG1bsoN Mod derivative", table["locator"])
-		self.assertIn("table save revision 156", table["locator"])
-		self.assertIn("saved 2022-02-08", table["locator"])
-		knowledge = (ROOT / self.pro["knowledge"]["path"]).read_text(encoding="utf-8")
-		self.assertIn("evidence/vpx/transformers-pro-2011-sg1bson-candidate-register.json", knowledge)
-		self.assertIn(hashlib.sha256(CANDIDATE_REGISTER_PATH.read_bytes()).hexdigest(), knowledge)
-		self.assertIn("`Flash 120, f20a`", knowledge)
-		self.assertIn("no canonical Q20 placement is asserted", knowledge)
-		self.assertIn("complete four-point polygon", knowledge)
-		self.assertIn("coil/flasher location PDF page 132 remains unreconciled", knowledge)
-		self.assertIn("80 `gi*` anchors at 48 distinct positions", knowledge)
-		for member in expected_unresolved:
-			self.assertIn(f"`{member}`", knowledge)
-		self.assertIn("footer pages 6-8, 11, 14 are missing", knowledge)
-		self.assertIn("no physical GI count is asserted", knowledge)
-
 	def test_pro_manual_locator_cites_every_pro_chart_and_location_page(self) -> None:
 		curator = load_curator_module()
 		sources = {source["id"]: source for source in self.pro["sources"]}
@@ -153,67 +69,6 @@ class TransformersDefinitionTests(unittest.TestCase):
 		self.assertIn("switch chart PDF page 129 and switch locations 130", curator.PRO_MANUAL_LOCATOR)
 		self.assertIn("coil/flasher chart 131 and coil/flasher locations 132", curator.PRO_MANUAL_LOCATOR)
 		self.assertIn("lamp matrix chart 133 and physical lamp locations 134", curator.PRO_MANUAL_LOCATOR)
-
-	def test_retained_pro_table_and_vpxtool_extraction_rebuild_candidate_register(self) -> None:
-		spatial_curator = load_spatial_curator_module()
-		register = load_json(CANDIDATE_REGISTER_PATH)
-		source_root = external_root("PINMAME_VPX_SOURCES_ROOT")
-		table_path = source_root / "stern" / "transformers-pro-2011" / "source" / register["source"]["table"]["original_filename"]
-		self.assertTrue(table_path.is_file(), table_path)
-		digest = hashlib.sha256()
-		with table_path.open("rb") as stream:
-			for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-				digest.update(chunk)
-		self.assertEqual(register["source"]["table"]["sha256"], digest.hexdigest())
-		self.assertEqual(register, spatial_curator.build_candidate_register(source_root))
-		vpxtool = shutil.which("vpxtool")
-		self.assertIsNotNone(vpxtool, "vpxtool is required to confirm the retained extraction")
-		fresh_candidates = spatial.extract_from_vpx(table_path, Path(vpxtool))
-		self.assertEqual("vpxtool git:v0.33.3", fresh_candidates["source"]["vpxtool_version"])
-		expected_gi_anchors = {
-			anchor["name"]: (anchor["x"], anchor["y"])
-			for anchor in register["review"]["gi"]["candidate_anchors"]
-		}
-		actual_gi_anchors = {
-			anchor["name"]: (anchor["x"], anchor["y"])
-			for anchor in fresh_candidates["objects"]
-			if anchor["name"] in expected_gi_anchors
-		}
-		self.assertEqual(expected_gi_anchors, actual_gi_anchors)
-
-	def test_spatial_candidate_register_schema_is_generic_and_fail_closed(self) -> None:
-		register = load_json(CANDIDATE_REGISTER_PATH)
-		schema_path = ROOT / "schemas" / "vpx-spatial-candidate-register.schema.json"
-		self.assertEqual([], validate_against_schema(register, schema_path, "transformers-register"))
-		generic = json.loads(json.dumps(register))
-		generic["machine_id"] = "example.generic-machine.2000"
-		generic["source"].pop("manual")
-		generic["source"]["table"].pop("derivative")
-		generic["review"] = {"q4": {"canonical_placement": None, "disposition": "unresolved", "reason": "Unreconciled candidate"}}
-		self.assertEqual([], validate_against_schema(generic, schema_path, "generic-register"))
-		generic["review"]["q4"]["disposition"] = "validated"
-		self.assertTrue(validate_against_schema(generic, schema_path, "invalid-register"))
-		generic["review"]["q4"]["disposition"] = "unresolved"
-		generic["review"]["q4"]["canonical_placement"] = {"x": 0.25, "y": 0.75}
-		self.assertTrue(validate_against_schema(generic, schema_path, "non-null-placement-register"))
-		generic["review"]["q4"]["canonical_placement"] = None
-		generic["review"]["q4"]["coordinate_space"] = "screen_pixels"
-		self.assertTrue(validate_against_schema(generic, schema_path, "invalid-coordinate-space-register"))
-
-	def test_changed_transformers_files_contain_no_developer_absolute_paths(self) -> None:
-		for path in (
-			ROOT / "catalog" / "pinmame.json",
-			CANDIDATE_REGISTER_PATH,
-			ROOT / "knowledge" / "stern" / "transformers-pro-2011.md",
-			PRO_PATH,
-			ROOT / "schemas" / "vpx-spatial-candidate-register.schema.json",
-			ROOT / "src" / "pinmame_game_defs" / "validation.py",
-			ROOT / "tests" / "test_transformers.py",
-			ROOT / "tools" / "curate_transformers.py",
-			ROOT / "tools" / "curate_transformers_pro_spatial.py",
-			ROOT / "tools" / "transformers_pro_spatial_evidence.py",
-		):
-			self.assertNotRegex(path.read_text(encoding="utf-8"), re.compile(r"(?i)\b[a-z]:[\\/]"), path)
 
 	def test_editions_exhaustively_split_the_supported_driver_family(self) -> None:
 		pro = {driver["id"] for driver in self.pro["drivers"]}
@@ -321,105 +176,6 @@ class TransformersDefinitionTests(unittest.TestCase):
 				ids = [item["id"] for item in collection]
 				self.assertEqual(len(ids), len(set(ids)))
 
-	def test_generator_build_is_deterministic_and_preserves_edition_boundary(self) -> None:
-		curator = load_curator_module()
-		pro = curator.curated_pro_partial()
-		limited_edition = curator.fail_closed_spatial_partial(curator.build(True))
-		self.assertEqual(canonical_bytes(pro), canonical_bytes(curator.curated_pro_partial()))
-		self.assertEqual(canonical_bytes(limited_edition), canonical_bytes(curator.fail_closed_spatial_partial(curator.build(True))))
-		self.assertEqual(2, pro["schema_version"])
-		self.assertEqual(2, limited_edition["schema_version"])
-		self.assertEqual("partial", limited_edition["coverage"]["status"])
-		self.assertIn("spatial_placement", limited_edition["coverage"]["missing"])
-		self.assertFalse(any("spatial" in device for device in limited_edition["inputs"] + limited_edition["outputs"]))
-		self.assertEqual({driver["id"] for driver in self.pro["drivers"]}, {driver["id"] for driver in pro["drivers"]})
-		self.assertEqual({driver["id"] for driver in self.le["drivers"]}, {driver["id"] for driver in limited_edition["drivers"]})
-		self.assertEqual(self.pro, pro)
-		self.assertEqual((ROOT / self.pro["knowledge"]["path"]).read_text(encoding="utf-8"), curator.curated_pro_knowledge())
-
-	def test_spatial_then_base_regeneration_is_idempotent(self) -> None:
-		curator = load_curator_module()
-		spatial_curator = load_spatial_curator_module()
-		with tempfile.TemporaryDirectory() as temporary:
-			root = Path(temporary)
-			copy_candidate_register(root)
-			spatial_curator.promote(root)
-			pro_path = root / "machines/partial/stern/transformers-pro-2011.json"
-			knowledge_path = root / "knowledge/stern/transformers-pro-2011.md"
-			spatial_result = (pro_path.read_bytes(), knowledge_path.read_bytes())
-			curator.regenerate(root)
-			self.assertEqual(spatial_result, (pro_path.read_bytes(), knowledge_path.read_bytes()))
-			self.assertEqual(curator.curated_pro_partial(), load_json(pro_path))
-			self.assertEqual(curator.curated_pro_knowledge(root), knowledge_path.read_text(encoding="utf-8"))
-
-	def test_spatial_review_validates_the_requested_root_candidate_register(self) -> None:
-		spatial_curator = load_spatial_curator_module()
-		with tempfile.TemporaryDirectory() as temporary:
-			root = Path(temporary)
-			copy_candidate_register(root)
-			register_path = root / CANDIDATE_REGISTER_PATH.relative_to(ROOT)
-			register = load_json(register_path)
-			register["machine_id"] = "stern.transformers-pro-tampered.2011"
-			register_path.write_text(json.dumps(register), encoding="utf-8")
-			with self.assertRaisesRegex(RuntimeError, "unexpected identity"):
-				spatial_curator.promote(root)
-			self.assertFalse((root / "machines/partial/stern/transformers-pro-2011.json").exists())
-
-	def test_spatial_review_rejects_empty_manual_gap_before_writing_outputs(self) -> None:
-		spatial_curator = load_spatial_curator_module()
-		with tempfile.TemporaryDirectory() as temporary:
-			root = Path(temporary)
-			copy_candidate_register(root)
-			register_path = root / CANDIDATE_REGISTER_PATH.relative_to(ROOT)
-			register = load_json(register_path)
-			register["review"]["gi"]["manual_supplement"]["missing_footer_pages"] = []
-			register_path.write_text(json.dumps(register), encoding="utf-8")
-			with self.assertRaisesRegex(RuntimeError, "manual supplement gap is malformed"):
-				spatial_curator.promote(root)
-			self.assertFalse((root / "machines/partial/stern/transformers-pro-2011.json").exists())
-			self.assertFalse((root / "knowledge/stern/transformers-pro-2011.md").exists())
-
-	def test_base_regeneration_refuses_a_registerless_output_root(self) -> None:
-		curator = load_curator_module()
-		with tempfile.TemporaryDirectory() as temporary:
-			root = Path(temporary)
-			with self.assertRaisesRegex(RuntimeError, "candidate register is missing"):
-				curator.regenerate(root)
-			self.assertFalse((root / "machines/partial/stern/transformers-pro-2011.json").exists())
-
-	def test_catalog_hash_matches_canonical_pro_regeneration(self) -> None:
-		curator = load_curator_module()
-		catalog = load_json(ROOT / "catalog" / "pinmame.json")
-		machine = next(item for item in catalog["machines"] if item["id"] == "stern.transformers-pro.2011")
-		self.assertEqual(content_sha256(curator.curated_pro_partial()), machine["definition_sha256"])
-
-	def test_spatial_review_refuses_to_clobber_author_ready_definition(self) -> None:
-		spatial_curator = load_spatial_curator_module()
-		with tempfile.TemporaryDirectory() as temporary:
-			root = Path(temporary)
-			author_ready = root / "machines/author-ready/stern/transformers-pro-2011.json"
-			author_ready.parent.mkdir(parents=True)
-			author_ready.write_bytes(b"canonical author-ready bytes")
-			with self.assertRaisesRegex(RuntimeError, "Refusing to overwrite author-ready definition"):
-				spatial_curator.promote(root)
-			self.assertEqual(b"canonical author-ready bytes", author_ready.read_bytes())
-			self.assertFalse((root / "machines/partial/stern/transformers-pro-2011.json").exists())
-
-	def test_spatial_review_refuses_to_run_after_pending_gate_is_removed(self) -> None:
-		spatial_curator = load_spatial_curator_module()
-		original_pending_ids = tuple(spatial_curator.SPATIAL_RETROFIT_PENDING_MACHINE_IDS)
-		spatial_curator.SPATIAL_RETROFIT_PENDING_MACHINE_IDS = tuple(
-			identifier for identifier in original_pending_ids if identifier != "stern.transformers-pro.2011"
-		)
-		try:
-			with tempfile.TemporaryDirectory() as temporary:
-				root = Path(temporary)
-				with self.assertRaisesRegex(RuntimeError, "no longer pending"):
-					spatial_curator.promote(root)
-				self.assertFalse((root / "machines/partial/stern/transformers-pro-2011.json").exists())
-		finally:
-			spatial_curator.SPATIAL_RETROFIT_PENDING_MACHINE_IDS = original_pending_ids
-
 	def test_curator_source_path_shim_is_cwd_independent(self) -> None:
 		environment = os.environ.copy()
 		environment.pop("PYTHONPATH", None)
@@ -473,50 +229,416 @@ assert str(source_root) in sys.path
 			)
 		self.assertEqual(0, result.returncode, result.stderr)
 
-	def test_generator_skips_removed_pending_editions_without_author_ready(self) -> None:
+	def test_limited_edition_is_fail_closed_for_spatial_retrofit(self) -> None:
+		self.assertEqual(2, self.le["schema_version"])
+		self.assertEqual("partial", self.le["coverage"]["status"])
+		self.assertEqual(["spatial_placement"], self.le["coverage"]["missing"])
+		self.assertEqual([], self.le["conflicts"])
+		self.assertFalse(any("spatial" in device for device in self.le["inputs"] + self.le["outputs"]))
+		self.assertIn("stern.transformers-limited-edition.2011", SPATIAL_RETROFIT_PENDING_MACHINE_IDS)
+		self.assertFalse((ROOT / "machines" / "stubs" / "tf_180h.json").exists())
+		knowledge = (ROOT / self.le["knowledge"]["path"]).read_text(encoding="utf-8")
+		self.assertIn("## Spatial retrofit blocker register", knowledge)
 		curator = load_curator_module()
-		original_pending_ids = tuple(curator.SPATIAL_RETROFIT_PENDING_MACHINE_IDS)
-		original_spatial_pending_ids = tuple(spatial.SPATIAL_RETROFIT_PENDING_MACHINE_IDS)
-		for limited_edition in (False, True):
-			with self.subTest(edition="limited edition" if limited_edition else "pro"):
-				filename = "transformers-limited-edition-2011.json" if limited_edition else "transformers-pro-2011.json"
-				machine_id = "stern.transformers-limited-edition.2011" if limited_edition else "stern.transformers-pro.2011"
-				knowledge_filename = filename.removesuffix(".json") + ".md"
-				evidence_filename = "transformers-limited-edition-boot-start.json" if limited_edition else "transformers-pro-boot-start.json"
-				with tempfile.TemporaryDirectory() as temporary:
-					curator.ROOT = Path(temporary)
-					copy_candidate_register(curator.ROOT)
-					removed_pending_ids = tuple(identifier for identifier in original_pending_ids if identifier != machine_id)
-					curator.SPATIAL_RETROFIT_PENDING_MACHINE_IDS = removed_pending_ids
-					spatial.SPATIAL_RETROFIT_PENDING_MACHINE_IDS = removed_pending_ids
-					try:
-						curator.main()
-					finally:
-						curator.SPATIAL_RETROFIT_PENDING_MACHINE_IDS = original_pending_ids
-						spatial.SPATIAL_RETROFIT_PENDING_MACHINE_IDS = original_spatial_pending_ids
-					self.assertFalse((curator.ROOT / "machines/partial/stern" / filename).exists())
-					self.assertFalse((curator.ROOT / "knowledge/stern" / knowledge_filename).exists())
-					self.assertTrue((curator.ROOT / "evidence/runtime/sam" / evidence_filename).exists())
+		self.assertEqual(canonical_bytes(self.le), canonical_bytes(curator.fail_closed_spatial_partial(curator.build(True))))
 
-	def test_generator_does_not_clobber_a_promoted_edition(self) -> None:
+	def test_inventory_curator_writes_no_pro_record_and_keeps_a_promoted_limited_edition(self) -> None:
 		curator = load_curator_module()
-		for limited_edition in (False, True):
-			with self.subTest(edition="limited edition" if limited_edition else "pro"):
-				filename = "transformers-limited-edition-2011.json" if limited_edition else "transformers-pro-2011.json"
-				knowledge_filename = filename.removesuffix(".json") + ".md"
-				with tempfile.TemporaryDirectory() as temporary:
-					curator.ROOT = Path(temporary)
-					copy_candidate_register(curator.ROOT)
-					promoted_definition = curator.ROOT / "machines/author-ready/stern" / filename
-					promoted_definition.parent.mkdir(parents=True)
-					promoted_definition.write_text('{"promoted": true}\n', encoding="utf-8")
-					promoted_knowledge = curator.ROOT / "knowledge/stern" / knowledge_filename
-					promoted_knowledge.parent.mkdir(parents=True)
-					promoted_knowledge.write_text("promoted spatial knowledge\n", encoding="utf-8")
-					curator.main()
-					self.assertEqual('{"promoted": true}\n', promoted_definition.read_text(encoding="utf-8"))
-					self.assertEqual("promoted spatial knowledge\n", promoted_knowledge.read_text(encoding="utf-8"))
-					self.assertFalse((curator.ROOT / "machines/partial/stern" / filename).exists())
+		with tempfile.TemporaryDirectory() as temporary:
+			root = Path(temporary)
+			curator.regenerate(root)
+			self.assertEqual(["transformers-limited-edition-2011.json"], [path.name for path in (root / "machines").rglob("*.json")])
+			self.assertFalse((root / "knowledge/stern/transformers-pro-2011.md").exists())
+		with tempfile.TemporaryDirectory() as temporary:
+			root = Path(temporary)
+			promoted = root / "machines/author-ready/stern/transformers-limited-edition-2011.json"
+			promoted.parent.mkdir(parents=True)
+			promoted.write_bytes(b"{}")
+			curator.regenerate(root)
+			self.assertEqual([promoted], list((root / "machines").rglob("*.json")))
+
+
+def pro_placements(definition: dict[str, object]) -> dict[str, dict[str, object]]:
+	return {placement["id"]: placement for device in definition["inputs"] + definition["outputs"] for placement in device["spatial"].get("placements", [])}
+
+
+class TransformersProSpatialTests(unittest.TestCase):
+	@classmethod
+	def setUpClass(cls) -> None:
+		cls.pro = load_json(PRO_PATH)
+		cls.places = pro_placements(cls.pro)
+		cls.evidence = pro_spatial.Evidence()
+
+	def seed(self, name: str) -> dict[str, object]:
+		return load_json(ROOT / f"tools/seeds/stern/transformers-pro-2011-{name}.json")
+
+	def test_pro_is_author_ready_and_reproduces(self) -> None:
+		self.assertEqual("author_ready", self.pro["coverage"]["status"])
+		self.assertEqual([], self.pro["coverage"]["missing"])
+		self.assertEqual([], validate_machine(self.pro, ROOT))
+		self.assertNotIn("stern.transformers-pro.2011", SPATIAL_RETROFIT_PENDING_MACHINE_IDS)
+		self.assertFalse(pro_spatial.STALE_PARTIAL_PATH.exists())
+		pro_spatial.check()
+
+	def test_every_device_has_a_validated_position_or_a_reason(self) -> None:
+		for device in self.pro["inputs"] + self.pro["outputs"] + self.pro["displays"]:
+			spatial = device["spatial"]
+			with self.subTest(device=device["id"]):
+				if spatial["status"] == "not_applicable":
+					if device.get("availability") == "used":
+						self.assertIn(spatial["reason"], {"cabinet_or_service", "dip_switch", "virtual"})
+				else:
+					self.assertEqual("validated", spatial["status"])
+					self.assertIn(device["availability"], {"used", "optional"})
+					self.assertTrue(all(placement["provenance"]["status"] == "validated" for placement in spatial["placements"]))
+		cabinet = {device["id"] for device in self.pro["outputs"] if device["spatial"].get("reason") == "cabinet_or_service"}
+		self.assertEqual({"device.shaker-motor", "device.coin-meter", *(device["id"] for device in self.pro["outputs"] if device["binding"] in ({"group": "pinmame.output.lamp", "device": 1}, {"group": "pinmame.output.lamp", "device": 2}))}, cabinet)
+
+	def test_positions_of_parts_the_table_draws_elsewhere(self) -> None:
+		at = lambda identifier: (self.places[identifier]["x"], self.places[identifier]["y"])  # noqa: E731
+		self.assertEqual((0.766, 0.294), at("device.bumblebee-flasher.emitter"))
+		self.assertEqual((0.339, 0.268), at("device.megatron-flasher.emitter"))
+		self.assertEqual((0.38, 0.324), at("lamp.megatron-top-58.emitter"))
+		self.assertEqual((0.847, 0.457), at(next(identifier for identifier in self.places if identifier.startswith("lamp.") and identifier.endswith("-53.emitter"))))
+		self.assertLess(at("device.left-slingshot-flasher.emitter")[0], 0.5)
+		self.assertGreater(at("device.right-slingshot-flasher.emitter")[0], 0.5)
+		self.assertLess(at("lamp.megatron-bottom-57.emitter")[0], at("lamp.megatron-top-58.emitter")[0])
+		trough = [at(f"switch.trough-{name}.sensor")[0] for name in ("4-left", "3", "2", "1-right", "jam")]
+		self.assertTrue(all(a < b for a, b in zip(trough, trough[1:])), trough)
+		lock = [at(f"switch.megatron-lock-{name}.sensor")[1] for name in ("jam", "1", "2", "3", "4")]
+		self.assertTrue(all(a < b for a, b in zip(lock, lock[1:])), lock)
+
+	def test_general_illumination_inventory(self) -> None:
+		gi = next(device for device in self.pro["outputs"] if device["id"] == "gi.master")
+		names = [placement["id"].rsplit(".", 1)[1] for placement in gi["spatial"]["placements"]]
+		self.assertEqual({"b": 10, "y": 7, "v": 11, "x": 1, "g": 6}, {letter: sum(name.startswith(letter) for name in names) for letter in "byvxg"})
+		self.assertEqual(len(names) + 2, gi["physical"]["quantity"])
+		self.assertEqual({0.0}, {placement["y"] for placement in gi["spatial"]["placements"] if ".g" in placement["id"].removeprefix("gi.")})
+		unseen = {name for name, entry in self.evidence.sockets["sockets"].items() if entry.get("unseen")}
+		self.assertEqual({"y6", "y7", "v10", "v11"}, unseen)
+
+	def test_every_placement_is_checked_or_explained(self) -> None:
+		seed = self.seed("callouts")
+		unlisted = set(self.places) - set(seed["checks"]) - set(seed["excluded_checks"])
+		self.assertTrue(all(identifier.startswith("gi.master.") for identifier in unlisted))
+		decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(self.pro), seed["limit"])
+		self.assertTrue(all(decision["agrees"] for decision in decisions["placements"].values()))
+		self.assertEqual(set(seed["checks"]), set(decisions["placements"]))
+
+	def test_a_moved_or_swapped_part_is_refused(self) -> None:
+		objects = pro_spatial.table_objects()
+		for name, error, message in (("f17", ValueError, "left-ramp-emblem"), ("li60", (ValueError, RuntimeError), "top-pop-bumper")):
+			with self.subTest(name), mock.patch.object(pro_spatial, "table_objects", return_value={**objects, name: (0.5, 0.6)}):
+				with self.assertRaisesRegex(error, message):
+					pro_spatial.build_definition()
+		swapped = {**pro_spatial.OUTPUT_OBJECTS, 26: "Flasherbase1", 27: "Flasherbase2"}
+		with mock.patch.object(pro_spatial, "OUTPUT_OBJECTS", swapped), mock.patch.object(pro_spatial, "check_bindings"):
+			with self.assertRaisesRegex(ValueError, "slingshot-flasher.*from the photographs'"):
+				pro_spatial.build_definition()
+
+	def test_an_object_of_another_address_is_refused(self) -> None:
+		cases = (("SWITCH_OBJECTS", {4: "sw10", 10: "sw4"}), ("LAMP_OBJECTS", {49: "li52", 52: "li49"}), ("LAMP_OBJECTS", {57: "li3"}), ("OUTPUT_OBJECTS", {17: "f25", 25: "f17"}))
+		for name, swapped in cases:
+			with self.subTest(swapped=swapped), mock.patch.object(pro_spatial, name, {**getattr(pro_spatial, name), **swapped}):
+				with self.assertRaisesRegex(ValueError, "the table ties it to"):
+					pro_spatial.build_definition()
+
+	def test_swapped_positions_are_refused_without_the_bindings(self) -> None:
+		cases = (
+			("SWITCH_OBJECTS", {4: "sw10", 10: "sw4"}, "from the photographs'"),
+			("LAMP_OBJECTS", {49: "li52", 52: "li49"}, "the other way round|unconfirmed|on the board"),
+			("LAMP_OBJECTS", {13: "li14", 14: "li13"}, "the other way round|unconfirmed"),
+		)
+		for name, swapped, message in cases:
+			with self.subTest(swapped=swapped), mock.patch.object(pro_spatial, "check_bindings"), mock.patch.object(pro_spatial, name, {**getattr(pro_spatial, name), **swapped}):
+				with self.assertRaisesRegex((ValueError, RuntimeError), message):
+					pro_spatial.build_definition()
+
+	def test_a_binding_override_needs_a_use(self) -> None:
+		with mock.patch.object(pro_spatial, "BINDING_OVERRIDES", {**pro_spatial.BINDING_OVERRIDES, ("lamp", 3): "no reason"}):
+			with self.assertRaisesRegex(ValueError, "without a use"):
+				pro_spatial.check_bindings()
+
+	def test_a_binding_override_names_its_object(self) -> None:
+		cases = (("SWITCH_OBJECTS", {81: "LeftFlipper", 83: "RightFlipper"}), ("OUTPUT_OBJECTS", {26: "gi41"}), ("OUTPUT_OBJECTS", {27: "gi46"}))
+		for name, swapped in cases:
+			with self.subTest(swapped=swapped), mock.patch.object(pro_spatial, name, {**getattr(pro_spatial, name), **swapped}):
+				with self.assertRaisesRegex(ValueError, "the table ties it to"):
+					pro_spatial.build_definition()
+
+	def test_a_label_that_marks_no_part_confirms_nothing(self) -> None:
+		seed = self.seed("callouts")
+		self.assertEqual(set(seed["excluded_checks"]), set(pro_spatial.OTHER_CHECKS))
+		decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(self.pro), seed["limit"])
+		self.assertEqual([], [identifier for identifier, decision in decisions["placements"].items() if decision["point"] == "label_beside"])
+
+	def test_a_lost_check_is_refused(self) -> None:
+		cameras, sockets = self.seed("cameras"), self.seed("sockets")
+		del cameras["parts"]["left-ramp-entry-wire"]
+		del sockets["board_checks"]["switch.shooter-lane.sensor"]
+		load = pro_spatial._load
+		for path, seed, message in ((pro_spatial.CAMERA_SEED_PATH, cameras, "left-ramp-entrance.*photographs"), (pro_spatial.SOCKET_SEED_PATH, sockets, "shooter-lane.*board")):
+			with self.subTest(message), mock.patch.object(pro_spatial, "_load", side_effect=lambda wanted, path=path, seed=seed: seed if wanted == path else load(wanted)):
+				with self.assertRaisesRegex(ValueError, message):
+					pro_spatial.build_definition()
+
+	def test_a_projection_without_a_note_is_refused(self) -> None:
+		with mock.patch.dict(pro_spatial.OUTPUT_NOTES, {31: "Beside the figure."}):
+			with self.assertRaisesRegex(ValueError, "optimus-prime-flasher.*projection"):
+				pro_spatial.build_definition()
+
+	def refuse(self, path: Path, seed: dict, message: str) -> None:
+		load = pro_spatial._load
+		with mock.patch.object(pro_spatial, "_load", side_effect=lambda wanted: seed if wanted == path else load(wanted)):
+			with self.assertRaisesRegex((ValueError, RuntimeError), message):
+				pro_spatial.build_definition()
+
+	def test_contacts_away_from_their_assembly_are_refused(self) -> None:
+		for row, message in (("trough", "trough: its balls|outside the controls|shows it"), ("ball-trap", "ball-trap: its balls|shows it")):
+			seed = self.seed("sockets")
+			end = seed["rows"][row]["ends"][1]
+			seed["rows"][row]["ends"][1] = [end[0] + 60, end[1] - 150]
+			with self.subTest(row):
+				self.refuse(pro_spatial.SOCKET_SEED_PATH, seed, message)
+		seed = self.seed("sockets")
+		seed["rows"]["trough"]["points"].reverse()
+		self.refuse(pro_spatial.SOCKET_SEED_PATH, seed, "in order|shows it")
+		seed = self.seed("sockets")
+		seed["points"]["switch.trough-3"] = {"page": "wiring", "pixel": [601.2, 460.4]}
+		self.assertEqual(self.evidence.point("switch.trough-3"), tuple(lamp_sockets.evaluate(seed, self.evidence.objects)["points"]["switch.trough-3"][axis] for axis in "xy"))
+
+	def test_a_lost_or_added_lighting_socket_is_refused(self) -> None:
+		seed = self.seed("sockets")
+		del seed["sockets"]["b4"]
+		self.refuse(pro_spatial.SOCKET_SEED_PATH, seed, "not those found fitted.*b4")
+
+	def test_a_board_read_of_another_insert_is_refused(self) -> None:
+		seed = self.seed("sockets")
+		seed["board_checks"]["lamp.top-lane-purple-top-51.emitter"]["read"] = seed["board_checks"]["lamp.top-lane-purple-bottom-50.emitter"]["read"]
+		self.refuse(pro_spatial.SOCKET_SEED_PATH, seed, "already belongs to")
+
+	def test_the_end_of_the_cannon_is_not_the_lamp_behind_megatron(self) -> None:
+		seed = self.seed("cameras")
+		seed["photos"]["C"]["reads"]["tank-lamp"] = [788, 228]
+		seed["parts"]["megatron-lamp"]["reads"]["C"] = "tank-lamp"
+		self.refuse(pro_spatial.CAMERA_SEED_PATH, seed, "other photographs than those reviewed")
+		with self.assertRaisesRegex(ValueError, "squared end of the cannon"):
+			photo_cameras.evaluate(seed, self.evidence.objects)
+
+	def test_a_read_that_marks_no_part_is_refused(self) -> None:
+		seed = self.seed("callouts")
+		check = seed["checks"]["lamp.roll-out-3.emitter"]
+		reads = [read for read in seed["pages"][check["page"]]["reads"] if read["label"] == check["label"]]
+		self.assertTrue(reads)
+		for read in reads:
+			read["point"] = "label_beside"
+		self.refuse(pro_spatial.CALLOUT_SEED_PATH, seed, "marks no part.*roll-out")
+
+		for value in (None, "somewhere"):
+			for read in reads:
+				read["point"] = value
+			self.refuse(pro_spatial.CALLOUT_SEED_PATH, seed, "marks no part.*roll-out")
+		for read in reads:
+			del read["point"]
+		with self.subTest("missing"):
+			self.refuse(pro_spatial.CALLOUT_SEED_PATH, seed, "marks no part.*roll-out")
+
+	def test_a_changed_read_is_refused(self) -> None:
+		seed = self.seed("cameras")
+		part = seed["parts"]["megatron-lamp"]["reads"]
+		for photo in part:
+			moved = copy.deepcopy(seed)
+			moved["photos"][photo]["reads"][part[photo]][1] += 15
+			with self.subTest(photo):
+				self.refuse(pro_spatial.CAMERA_SEED_PATH, moved, "seeds other than those reviewed|megatron")
+
+	def test_a_compressed_ball_trap_is_refused(self) -> None:
+		seed = self.seed("sockets")
+		row = seed["rows"]["ball-trap"]
+		middle = [sum(axis) / 2 for axis in zip(*row["ends"])]
+		row["ends"] = [[(a + b) / 2 for a, b in zip(end, middle)] for end in row["ends"]]
+		self.refuse(pro_spatial.SOCKET_SEED_PATH, seed, "ball-trap: its balls")
+
+	def test_every_row_contact_carries_the_point_of_its_own_id(self) -> None:
+		for name in pro_spatial.ROWS:
+			place = self.places[f"{name}.sensor"]
+			self.assertEqual(self.evidence.point(name), (place["x"], place["y"]))
+		for first, second in (("switch.trough-2", "switch.trough-3"), ("switch.megatron-lock-2", "switch.megatron-lock-3")):
+			seed = self.seed("sockets")
+			points = next(row["points"] for row in seed["rows"].values() if first in row["points"])
+			i, j = points.index(first), points.index(second)
+			points[i], points[j] = points[j], points[i]
+			self.refuse(pro_spatial.SOCKET_SEED_PATH, seed, "in order")
+
+	def test_a_copied_board_pixel_is_refused(self) -> None:
+		seed = self.seed("sockets")
+		reads, checks = seed["pages"]["board"]["reads"], seed["board_checks"]
+		reads[checks["lamp.top-lane-purple-top-51.emitter"]["read"]] = list(reads[checks["lamp.top-lane-purple-bottom-50.emitter"]["read"]])
+		self.refuse(pro_spatial.SOCKET_SEED_PATH, seed, "already belongs to")
+		seed = self.seed("sockets")
+		seed["shared_reads"]["optimus-challenge"]["placements"].pop()
+		self.refuse(pro_spatial.SOCKET_SEED_PATH, seed, "already belongs to")
+
+	def test_the_seeds_hold_the_retained_reads(self) -> None:
+		root = external_root("PINMAME_REVIEW_ARTIFACTS_ROOT") / pro_spatial.MACHINE_ID
+		sockets, cameras = self.seed("sockets"), self.seed("cameras")
+		drawn = load_json(root / "callout-check/reads-drawings.json")["p48"]
+		self.assertEqual({entry["name"]: entry["pixel"] for entry in drawn["sockets"]}, sockets["pages"]["bottom"]["sockets"])
+		inserts = load_json(root / "photo-reads/reads-board.json")["inserts"]
+		for identifier, check in sockets["board_checks"].items():
+			if check["read"] in inserts:
+				read = inserts[check["read"]]
+				centre = [sum(axis) / len(read["corners"]) for axis in zip(*read["corners"])] if read.get("corners") else [(read["edges"]["left"] + read["edges"]["right"]) / 2, (read["edges"]["top"] + read["edges"]["bottom"]) / 2]
+				self.assertLess(max(abs(a - b) for a, b in zip(centre, sockets["pages"]["board"]["reads"][check["read"]])), 0.06, identifier)
+		lights = load_json(root / "photo-reads/reads-lights.json")
+		self.assertIn(sockets["sockets"]["x1"]["underside"], [entry["pixel"] for entry in lights["U"]["lit"]] if isinstance(lights["U"].get("lit"), list) else [])
+		self.assertEqual(lights["C"]["emblem"]["pixel"], cameras["photos"]["C"]["reads"]["left-ramp-emblem"])
+
+	def test_a_measurement_outside_its_drawings_controls_is_refused(self) -> None:
+		page = self.evidence.callouts["pages"]["p132"]
+		inner = [control for control in page["controls"] if "corner" not in control]
+		with mock.patch.dict(page, {"controls": inner}):
+			with mock.patch.object(drawing_callouts, "measured", return_value=(0.957, 0.882)):
+				with self.assertRaisesRegex(ValueError, "outside the controls"):
+					self.evidence.measured("device.auto-launch.effect")
+
+	def test_retained_evidence(self) -> None:
+		self.assertGreater(pro_spatial.verify_retained(external_root("PINMAME_REVIEW_ARTIFACTS_ROOT")), 300)
+
+	def test_geometry_seed_matches_the_retained_table(self) -> None:
+		import transformers_pro_2011_spatial_seed as geometry
+		directory = external_root("PINMAME_VPX_SOURCES_ROOT") / pro_spatial.TABLE_DIRECTORY
+		self.assertEqual(self.seed("spatial"), geometry.build(directory / "extracted", directory / pro_spatial.TABLE_NAME))
+
+
+class PhotoCameraTests(unittest.TestCase):
+	def setUp(self) -> None:
+		self.seed = load_json(ROOT / "tools/seeds/stern/transformers-pro-2011-cameras.json")
+		self.objects = pro_spatial.table_objects()
+
+	def test_a_known_point_is_recovered_from_two_views(self) -> None:
+		size = (2048, 1536)
+		cameras = [self.seed["photos"][key]["start"] for key in "AB"]
+		point = [300.0, 700.0, -120.0]
+		place, spread = photo_cameras.locate([(camera, size, photo_cameras.image_of(camera, size, point)) for camera in cameras], (952, 2164))
+		self.assertAlmostEqual(300 / 952, place[0], 4)
+		self.assertAlmostEqual(700 / 2164, place[1], 4)
+		self.assertAlmostEqual(120, place[2], 1)
+		self.assertLess(spread, 0.1)
+
+	def test_wrong_reads_are_refused(self) -> None:
+		photo = self.seed["photos"]["A"]
+		control = next(iter(photo["controls"]))
+		original = photo["reads"][control]
+		photo["reads"][control] = [original[0] + 60, original[1]]
+		with self.assertRaisesRegex(ValueError, "pixels from its image"):
+			photo_cameras.evaluate(self.seed, self.objects)
+		photo["reads"][control] = original
+		photo["reads"]["cube"] = [photo["reads"]["cube"][0] + 80, photo["reads"]["cube"][1]]
+		with self.assertRaisesRegex(ValueError, "cube"):
+			photo_cameras.evaluate(self.seed, self.objects)
+
+	def test_one_photograph_does_not_place_a_raised_part(self) -> None:
+		self.seed["parts"]["sign-special"]["reads"] = {"A": "sign-special"}
+		with self.assertRaisesRegex(ValueError, "two photographs"):
+			photo_cameras.evaluate(self.seed, self.objects)
+
+	def test_the_same_image_twice_is_refused(self) -> None:
+		self.seed["photos"]["B"]["image"]["sha256"] = self.seed["photos"]["A"]["image"]["sha256"]
+		with self.assertRaisesRegex(ValueError, "same image"):
+			photo_cameras.evaluate(self.seed, self.objects)
+
+
+	def test_a_part_seen_elsewhere_on_other_photographs_is_refused(self) -> None:
+		self.seed["parts"]["sign-extra-ball, other machines"]["agrees_with"] = "sign-special"
+		with self.assertRaisesRegex(ValueError, "nearest to sign-extra-ball"):
+			photo_cameras.evaluate(self.seed, self.objects)
+
+	def test_a_published_position_away_from_its_part_is_refused(self) -> None:
+		result = photo_cameras.evaluate(self.seed, self.objects)
+		placements = drawing_callouts.placements_of(load_json(PRO_PATH))
+		photo_cameras.check_placements(self.seed, result, placements)
+		for identifier, position in (("lamp.megatron-top-58.emitter", self.objects["li3"]), ("device.megatron-flasher.emitter", self.objects["Bumper2"])):
+			with self.subTest(identifier), self.assertRaisesRegex(ValueError, identifier):
+				photo_cameras.check_placements(self.seed, result, {**placements, identifier: position})
+
+	def test_two_positions_that_fit_better_swapped_are_refused(self) -> None:
+		measured = [("a", (0.5, 0.5)), ("b", (0.5, 0.53))]
+		photo_cameras.refuse_swaps(measured, {"a": (0.5, 0.51), "b": (0.5, 0.54)})
+		with self.assertRaisesRegex(ValueError, "other way round"):
+			photo_cameras.refuse_swaps(measured, {"a": (0.5, 0.54), "b": (0.5, 0.51)})
+
+
+class LampSocketTests(unittest.TestCase):
+	def setUp(self) -> None:
+		self.seed = load_json(ROOT / "tools/seeds/stern/transformers-pro-2011-sockets.json")
+		self.objects = pro_spatial.table_objects()
+
+	def test_a_read_away_from_its_socket_is_refused(self) -> None:
+		self.seed["sockets"]["b6"]["underside"][0] += 60
+		with self.assertRaisesRegex(ValueError, "b6"):
+			lamp_sockets.evaluate(self.seed, self.objects)
+
+	def test_one_read_may_not_serve_two_sockets(self) -> None:
+		self.seed["sockets"]["b5"]["underside"] = self.seed["sockets"]["b6"]["underside"]
+		with self.assertRaises(ValueError):
+			lamp_sockets.evaluate(self.seed, self.objects)
+
+	def test_few_controls_are_refused(self) -> None:
+		self.seed["pages"]["underside"]["controls"] = self.seed["pages"]["underside"]["controls"][:5]
+		with self.assertRaisesRegex(ValueError, "controls"):
+			lamp_sockets.evaluate(self.seed, self.objects)
+
+	def test_a_nut_is_not_a_socket(self) -> None:
+		self.seed["sockets"]["v1"]["bottom"] = [1231, 1370]
+		with self.assertRaises((ValueError, TypeError)):
+			lamp_sockets.evaluate(self.seed, self.objects)
+		self.seed["sockets"]["v1"]["bottom"] = "socket-18"
+		self.seed["pages"]["bottom"]["sockets"]["socket-18"] = [1231, 1300]
+		with self.assertRaisesRegex(ValueError, "socket-18 lies on a nut"):
+			lamp_sockets.evaluate(self.seed, self.objects)
+
+	def test_two_points_may_not_share_a_read(self) -> None:
+		self.seed["points"]["switch.left-slingshot.upper"] = self.seed["points"]["switch.left-slingshot.lower"]
+		with self.assertRaisesRegex(ValueError, "its read already belongs to"):
+			lamp_sockets.evaluate(self.seed, self.objects)
+
+	def test_an_insert_away_from_its_lamp_is_refused(self) -> None:
+		placements = drawing_callouts.placements_of(load_json(PRO_PATH))
+		lamp_sockets.check_board(self.seed, self.objects, placements)
+		with self.assertRaisesRegex(ValueError, "on the board"):
+			lamp_sockets.check_board(self.seed, self.objects, {**placements, "lamp.roll-out-3.emitter": (0.5, 0.8)})
+
+	def test_a_hole_without_a_drawn_or_photographed_socket_is_refused(self) -> None:
+		del self.seed["sockets"]["v11"]["bottom"]
+		with self.assertRaisesRegex(ValueError, "v11: no photograph or drawing"):
+			lamp_sockets.evaluate(self.seed, self.objects)
+
+	def test_a_point_outside_the_controls_is_refused(self) -> None:
+		page = self.seed["pages"]["wiring"]
+		page["controls"] = [control for control in page["controls"] if "object" in control]
+		with self.assertRaisesRegex(ValueError, "outside the controls"):
+			lamp_sockets.evaluate(self.seed, self.objects)
+
+	def test_extrapolated_sockets_say_so(self) -> None:
+		sockets = lamp_sockets.evaluate(self.seed, self.objects)["sockets"]
+		self.assertGreater(sockets["b4"]["beyond_controls"]["underside"], 0.3)
+		self.assertEqual({}, sockets["y4"]["beyond_controls"])
+
+	def test_a_socket_that_only_photographs_show_needs_controls_around_it(self) -> None:
+		sockets = lamp_sockets.evaluate(self.seed, self.objects)["sockets"]
+		self.assertNotIn("board", sockets["x1"]["beyond_controls"])
+		self.assertLess(sockets["x1"]["bracket_offset"], 0.02)
+		board = self.seed["pages"]["board"]
+		control = board["controls"].pop()
+		self.assertEqual("gi65", control["object"])
+		with self.assertRaisesRegex(ValueError, "x1: .*outside the controls of the board"):
+			lamp_sockets.evaluate(self.seed, self.objects)
+		board["controls"].append(control)
+		for name in [name for name in self.seed["sockets"] if name[0] in "bv" and "bottom" in self.seed["sockets"][name]]:
+			self.seed["sockets"][name].pop("underside", None)
+		with self.assertRaisesRegex(ValueError, "x1: .*none surrounds it"):
+			lamp_sockets.evaluate(self.seed, self.objects)
 
 
 if __name__ == "__main__":
