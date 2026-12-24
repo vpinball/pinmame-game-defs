@@ -6,6 +6,6 @@ Visual inspection of `jeff-z-shop-20.jpg` shows two flash bulbs and sockets on t
 
 The log reports a disconnected left lower-flipper auxiliary contact and a right contact wired to matrix 48, agreeing with the factory and `FLIP_SWNO(0,48)`.
 
-The owner describes series-paired flash lamps without A/C multiplexing, but does not assign every pair to an address. Complete quantities for outputs 7, 13 and 19 remain unsettled. `jeff-z-shop-16.jpg` shows the insert panel's front, without circuit wiring.
+The owner describes series-paired flash lamps without A/C multiplexing, but does not assign every pair to an address. `owner-photographs.md` counts them. `jeff-z-shop-16.jpg` shows the insert panel's front, without circuit wiring.
 
 Method: visual inspection and paraphrase. Transcribed by: primary curator. Reviewed: true. The source discloses replacement bulbs and repairs; photographed parts are not assumed factory-original.

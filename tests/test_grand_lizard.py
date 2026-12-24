@@ -1,8 +1,9 @@
-"""Grand Lizard's complete address contract and honest remaining coverage gates."""
+"""Grand Lizard's complete address contract, counts and evidence guards."""
 from __future__ import annotations
 
 import copy
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -19,7 +20,7 @@ import grand_lizard_data as data
 class GrandLizardTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.definition = load_json(ROOT / curator.DEFINITION)
+        cls.definition = load_json(ROOT / curator.AUTHOR_READY)
         cls.inputs = {d["binding"]["device"]: d for d in cls.definition["inputs"] if d["binding"]["group"].endswith("switch")}
         cls.solenoids = {d["binding"]["device"]: d for d in cls.definition["outputs"] if d["binding"]["group"].endswith("solenoid")}
         cls.lamps = {d["binding"]["device"]: d for d in cls.definition["outputs"] if d["binding"]["group"].endswith("lamp")}
@@ -65,18 +66,15 @@ class GrandLizardTests(unittest.TestCase):
             if 1 <= n <= 64:
                 self.assertIn({"namespace": "pinmame.switch", "value": f"{n:03}"}, d["aliases"])
 
-    def test_playfield_tilt_is_unplaced_without_cabinet_exemption(self):
+    def test_playfield_tilt_is_a_playfield_device(self):
         switch = self.inputs[9]
         self.assertEqual("used", switch["availability"])
         self.assertEqual("SW-1A-117", switch["physical"]["part_number"])
         self.assertEqual("tilt", switch["physical"]["switch_type"])
         self.assertFalse(switch["normally_closed"])
-        self.assertNotIn("spatial", switch)
         self.assertFalse(any(role.startswith("cabinet.") for role in switch.get("roles", [])))
-        self.assertIn("spatial-placement gap", switch["physical"]["notes"])
-        report = load_json(ROOT / curator.REPORT)
-        self.assertIn("switch.matrix-9", {item["id"] for item in report["unplaced"]})
-        self.assertEqual({"output_semantics", "spatial_placement"}, set(self.definition["coverage"]["missing"]))
+        [place] = switch["spatial"]["placements"]
+        self.assertTrue(place["x"] < 0.2 and place["y"] > 0.85)
 
     def test_flipper_zero_sentinel_and_synthetic_states(self):
         self.assertIn("no left matrix copy", self.inputs[84]["physical"]["notes"])
@@ -104,9 +102,10 @@ class GrandLizardTests(unittest.TestCase):
         self.assertEqual("relay", self.solenoids[9]["kind"])
         self.assertEqual("relay", self.solenoids[10]["kind"])
 
-    def test_coin_lockout_windings_do_not_guess_physical_unit_quantity(self):
+    def test_coin_lockout_is_two_coils(self):
         lockout = self.solenoids[16]
-        self.assertNotIn("quantity", lockout["physical"])
+        self.assertEqual(2, lockout["physical"]["quantity"])
+        self.assertIn(curator.PHOTOS, lockout["provenance"]["source_refs"])
         self.assertEqual("relay", lockout["kind"])
         self.assertEqual("404603-2", lockout["physical"]["part_number"])
         self.assertEqual({"group": "pinmame.output.solenoid", "device": 16}, lockout["binding"])
@@ -114,22 +113,29 @@ class GrandLizardTests(unittest.TestCase):
                          tuple(lockout["wiring"][k] for k in ("drive_connection", "return_connection", "driver_transistor")))
         self.assertEqual("cabinet_or_service", lockout["spatial"]["reason"])
         self.assertIn(curator.PRELIMINARY, lockout["provenance"]["source_refs"])
-        self.assertIn("two parallel coil branches", lockout["physical"]["notes"])
+        self.assertIn("Two lockout coils in parallel", lockout["physical"]["notes"])
         source = next(s for s in self.definition["sources"] if s["id"] == curator.PRELIMINARY)
         excerpt = next(e for e in source["excerpts"] if e["id"] == "coin-lockout-wiring")
-        self.assertEqual("55458c8ebffa552a249f7b09dcc64ff4003dde53dae2ee0f5056313efc607274", excerpt["sha256"])
+        self.assertEqual(curator.EXCERPT_DIGESTS["coin-lockout-wiring.md"], excerpt["sha256"])
         self.assertEqual("930ca9ea36421bc74c12de4fb3e705240480ad8a6cc79f9018f0e0bac18fa1d1", excerpt["image_sha256"])
         for field, digest in (("path", "sha256"), ("image", "image_sha256")):
             self.assertEqual(excerpt[digest], curator.sha256(ROOT / excerpt[field]))
         self.assertIn("page 14, crop box 0.335,0.245,0.45,0.44", excerpt["image_derivation"])
         self.assertTrue(excerpt["reviewed"])
-        blockers = load_json(ROOT / curator.REPORT)["readiness"]["blockers"]
-        self.assertTrue(any("output 16 physical actuator quantity unresolved" in b for b in blockers))
 
     def test_physical_corrected_targets_and_magna_save_side(self):
         self.assertEqual("A Stationary Target", self.inputs[38]["label"])
         self.assertEqual("D Stationary Target", self.inputs[40]["label"])
-        self.assertGreater(self.inputs[38]["spatial"]["placements"][0]["x"], self.inputs[40]["spatial"]["placements"][0]["x"])
+        # The three wires, the inserts and the table all run 38, 39, 40 from the rear left to the front right.
+        for group in (self.inputs, self.lamps):
+            places = [group[n]["spatial"]["placements"][0] for n in (38, 39, 40)]
+            self.assertEqual(places, sorted(places, key=lambda p: p["x"]))
+            self.assertEqual(places, sorted(places, key=lambda p: p["y"]))
+        for n in (38, 40):
+            self.assertIn("exchanges the balloons", self.inputs[n]["physical"]["notes"])
+            self.assertIn(curator.PHOTOS, self.inputs[n]["provenance"]["source_refs"])
+        script = (ROOT / curator.EXCERPTS / "script-contract.md").read_text(encoding="utf-8")
+        self.assertIn("table pulses 38, 39, 40 from the rear left to the front right", script)
         for left, right in ((42, 45), (43, 46), (44, 47)):
             self.assertLess(self.lamps[left]["spatial"]["placements"][0]["x"], 0.5)
             self.assertGreater(self.lamps[right]["spatial"]["placements"][0]["x"], 0.5)
@@ -152,40 +158,48 @@ class GrandLizardTests(unittest.TestCase):
         self.assertEqual(["solenoid.5"], mechs["mech.lock"]["actuators"])
         self.assertTrue(all(d["source"].startswith("switch.") for d in self.definition["relationships"]))
 
-    def test_honest_partial_and_provenance_fail_closed(self):
-        self.assertEqual({"output_semantics", "spatial_placement"}, set(self.definition["coverage"]["missing"]))
-        self.assertEqual("partial", self.definition["coverage"]["status"])
-        self.assertEqual(2, self.solenoids[6]["physical"]["quantity"])
-        for n in (7, 12, 13, 19):
-            self.assertNotIn("quantity", self.solenoids[n]["physical"])
-        self.assertNotIn("quantity", self.solenoids[11]["physical"])
-        self.assertTrue(all("quantity" not in self.lamps[n]["physical"] for n in range(1, 7)))
-        altered = copy.deepcopy(self.definition)
-        altered["coverage"]["status"] = "author_ready"
-        altered["coverage"]["missing"] = []
-        self.assertTrue(validate_machine(altered, ROOT))
+    def test_bulb_counts_and_gate(self):
+        self.assertEqual(("author_ready", []), (self.definition["coverage"]["status"], self.definition["coverage"]["missing"]))
+        self.assertEqual({6: 2, 7: 2, 11: 37, 12: 2, 13: 4, 16: 2, 19: 2}, {n: d["physical"]["quantity"] for n, d in self.solenoids.items() if d["physical"].get("quantity", 1) != 1})
+        for n in (6, 7, 12, 13, 19):
+            self.assertEqual(2, len(self.solenoids[n]["spatial"]["placements"]), n)
+            self.assertIn(curator.PHOTOS, self.solenoids[n]["provenance"]["source_refs"])
+        self.assertEqual([2, 1, 1, 1, 1, 1], [self.lamps[n]["physical"]["quantity"] for n in range(1, 7)])
+        self.assertEqual({1}, {self.lamps[n]["physical"]["quantity"] for n in range(7, 65) if n != 51})
+        self.assertEqual({10, *range(12, 15), *range(20, 24), *range(25, 28), *range(32, 35), 42},
+                         {n for n, d in self.inputs.items() if d["physical"].get("switch_type") == "microswitch"})
+        self.assertEqual([], self.definition["conflicts"])
         self.assertEqual([], validate_machine(self.definition, ROOT))
+        broken = copy.deepcopy(self.definition)
+        broken["outputs"][5]["spatial"]["placements"][0]["provenance"]["status"] = "observed"
+        self.assertTrue(validate_machine(broken, ROOT))
+        self.assertFalse((ROOT / curator.DEFINITION).exists())
+        self.assertTrue(next(s for s in self.definition["sources"] if s["id"] == curator.CORPUS)["known_working"])
         curator.verify_excerpts(ROOT)
 
-    def test_determinism_and_author_ready_guard(self):
+    def test_lock_is_not_fed_by_the_ramp(self):
+        mechs = {d["id"]: d["behavior"] for d in self.definition["mechanisms"]}
+        self.assertIn("It is not fed by the ramp", mechs["mech.lock"])
+        self.assertIn("the following 42 completes the ramp", mechs["mech.ramps"])
+
+    def test_determinism_and_drift_guards(self):
         curator.check(ROOT)
         expected = canonical_bytes(curator.build(ROOT))
         self.assertEqual(expected, (ROOT / curator.SEED).read_bytes())
-        self.assertEqual(expected, (ROOT / curator.DEFINITION).read_bytes())
+        self.assertEqual(expected, (ROOT / curator.AUTHOR_READY).read_bytes())
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            target = root / curator.AUTHOR_READY
+            target = root / curator.DEFINITION
             target.parent.mkdir(parents=True)
-            target.write_text("existing", encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, "author-ready"):
-                curator.generate(root)
-            with self.assertRaisesRegex(RuntimeError, "author-ready"):
+            target.write_text("stale", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, "stale partial"):
                 curator.check(root)
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            target = root / curator.EXCERPTS / "switch-matrix.md"
-            target.parent.mkdir(parents=True)
-            target.write_text("drift", encoding="utf-8")
+            shutil.copytree(ROOT / curator.EXCERPTS, root / curator.EXCERPTS)
+            curator.verify_excerpts(root)
+            target = root / curator.EXCERPTS / "owner-photographs.md"
+            target.write_bytes(target.read_bytes().replace(b"WHT-GRY", b"WHT-BLU"))
             with self.assertRaisesRegex(RuntimeError, "excerpt drifted"):
                 curator.verify_excerpts(root)
 

@@ -57,6 +57,12 @@ the driver's left `FLIP_SWNO` argument is zero, but both factory switch lists
 explicitly mark 47 Not Used. That table write establishes no fitted left lane-change
 contact and must not be reproduced as one without separate evidence.
 
+Standup targets pulse 35-41 through `myTargetHit`. The A-R-D handlers are
+`TargetD_7M_Hit` for 38, `TargetR_7M_Hit` for 39 and `TargetA_7M_Hit` for 40. The
+objects' names carry the letters in reverse; `TargetD_7M` is the one at the rear left
+(368.8, 862.1) and `TargetA_7M` the one at the front right (440.8, 939.7), so the
+table pulses 38, 39, 40 from the rear left to the front right.
+
 The `Lights()` assignment block binds public lamps 2,7-50,52-64 to same-numbered
 `Light` objects. Assignments 1,3,4,5,6 and 51 are commented out, so their absence
 from this table's light array says nothing about fitment. Flasher callbacks drive

@@ -5,12 +5,8 @@ grand_l3 and grand_l4 share physical hardware. The L-4 root retains U26 L-3
 and U27 L-4; L-3 changes U27 and L-1 uses its own game pair. All share the same
 CPU/sound topology and physical playfield. OPDB identity is G4XPZ-M7Zob.
 
-This definition remains **partial**. Complete flasher, backglass matrix-lamp
-and controlled GI bulb counts are not established. Emitter/socket coordinates,
-some mechanism sensor projections and the unswitched playfield GI inventory
-remain incomplete.
-Observed VPX geometry is useful authoring evidence but is not automatically
-validated by matching object names or by a second table of shared ancestry.
+The definition is complete: every device is named, counted and placed. The
+"Settled questions" section says how the last open points were closed.
 
 ## Controller and physical construction
 
@@ -20,8 +16,9 @@ GEN_S11X chooses the System 11 controller contract, eight matrix columns,
 or sound-overlay expansion. Every public switch/solenoid/lamp address has an
 explicit disposition, including unused ranges. Switches are ordinary contact
 circuits; s11's uninverted read with no invSw mask presents a closure at 1.
-Factory switch parts identify leafs/buttons/tilts and drop-target microswitches;
-normally_closed is never inferred from a table object's initial occupancy.
+Factory switch parts and photographs identify leafs, buttons, tilts and
+microswitches; normally_closed is never inferred from a table object's initial
+occupancy.
 
 Cabinet buttons 82 (right) / 84 (left) drive the synthetic flipper states.
 FLIP_SWNO(0,48) copies only right 82 to lane-change 48; zero means no left copy.
@@ -39,15 +36,15 @@ These are backbox devices.
 
 ## Ball handling and mechanisms
 
-Playfield Tilt switch 9 (SW-1A-117) is fitted, but its precise contact center
-remains unplaced. The retained evidence does not establish a cabinet/service
-location, so it is not exempted from spatial coverage by its numeric range.
-
 Three balls begin in the trough. Outhole 10 and kicker 1 collect the drain;
 positions 12 (feed end lower-right), 13 (center), 14 (rear upper-left) advance as
 balls roll; feed 8 serves shooter 11 for the mechanical plunger. The parts list
 reverses Left/Right words for 12/14 against the explicit matrix positions;
-the list and its spelling remain transcribed, not silently overwritten.
+the list and its spelling remain transcribed. The wires on the machine follow
+the matrix.
+
+Playfield Tilt 9 is a long leaf with a weight at its end, below the front left
+corner of the playfield. A hard nudge closes it.
 
 The four-target flash bank D-10883 has two independent pair resets 3/4 for
 20/21 and 22/23. The rear three-bank D-9355 has one reset 2 for 25-27. Targets
@@ -55,13 +52,27 @@ latch down and keep their switches closed until physically raised. Reset
 plungers/plates, guides, retract springs and microswitch adjustment determine
 actual recovery; no electrical coil-to-sensor relationship is invented.
 
-The A-ramp lock under the left ramp holds up to three balls at 32/33/34.
+The lock lies under the left (A) ramp but is a shot of its own. The ball passes the
+three LOCK arrows to the right of the ramp's mouth, follows the bend round under the
+ramp and rolls forward down the lane at the left wall. The first ball rests in the
+eject hole on 34, the next two behind it on 33 and 32.
 Output 5 drives the release-end C-8492 eject cam. Three locked balls, or one/two
 plus top release target 24, starts multiball. The ROM supplies retries/rules;
 the recreation must move balls and update serial occupancy realistically.
+32 and 33 are microswitches whose bent wires reach into the slot of the lane, 34 has
+a flat lever over the eject hole.
 The script's sw34 kick direction/speed and magnet strength 12 are tuning,
 not physical factory measurements. Held sensors may trigger retries or startup
 switch reports; the game can compensate scoring after 60 balls without a switch.
+
+The lizard head stands over the point where the two ramps meet. Below it a
+U-shaped bracket carries the two eye flash bulbs, outside its sides, and the
+microswitch of the ramp tongue (42). A ball shot into the left ramp opens the
+gate of switch 31 at its front end, one shot into the right ramp that of 29. Either
+climbs to the rear, turns into the head, runs over the switch's wire and comes out of
+the mouth down the forked tongue onto the upper playfield. The rules award the ramp
+only when the ball has gone up "and through the Lizard head", so 31 or 29 comes
+first and 42 completes the shot. A ball that falls back closes only the first one.
 
 Slingshots 17/18 have physical trigger contacts separate from scoring 43/44.
 PinMAME's ssSw map deliberately uses the scoring bits to emulate the triggers
@@ -78,67 +89,92 @@ table visual bindings place those number groups on the wrong sides; physical
 side/order follow the matrix, rule descriptions, separate relay responses and
 the corrected lamp map. Do not reproduce the mirrored visual shortcut.
 
-The retained table also swaps A/D target callbacks 38/40. Both factory matrix
-and parts/drawing agree 38=A and 40=D; the physical mesh anchors follow those
-letters. This is a table defect, not unresolved machine identity.
+## Lamps, flash lamps and general illumination
 
-## Lamps, flashers and general illumination
-
-Lamps 1-6 are backglass indicators and 51 is unfitted. Their individual circuit
-bulb quantities are unspecified in the retained lists, so no quantity defaults
-to one. The table comments out
+Lamps 1-6 are backglass indicators and 51 is unfitted. Game Over (1) has two
+bulbs in parallel, the other five one each. The table comments out
 five backglass assignments and 51; commented code does not establish absence.
 Lamp row/column connectors, transistor identifiers and all 64 literal matrix
 labels are preserved in the excerpts. Light overlays and copied LightNb glow
-helpers are not observed bulb sockets and do not establish physical quantity.
+helpers in the table are not bulb sockets.
 
-The factory flasher map shows two sockets on 6 (lock), one symbol for 12 (three-bank), and
-one identifiable 7 symbol. Other 7/19 leaders end on plastic outlines and cannot
-be counted as sockets. 13 spans the head and backbox:
-B-10823 head mounting shows two head sockets, but the backbox count remains
-unknown. The single 12 symbol also fails to establish its complete circuit
-count: the owner describes series-paired flashers without mapping each pair.
-These count gaps prevent full output-semantics completion. Clear wiring or
-continuity evidence for outputs 7/12/19 and the original eye-flasher panel
-can settle the remaining counts.
-The retained Jeff-Z owner repair photograph corroborates two head lamps and
-the disconnected left auxiliary flipper contact. It does not show complete
-original flasher circuits; repair/replacement parts are disclosed in its source.
+| Output | Bulbs | Where |
+| ---: | ---: | --- |
+| 6 | 2 | beside the lock lane under the left ramp |
+| 7 | 2 | behind the L-I-Z targets; beside the left return lane |
+| 12 | 2 | rear left corner; in front of the three drop targets |
+| 13 | 4 | two behind the lizard's eyes; two at the top centre of the backbox insert board |
+| 19 | 2 | behind the right standup target; beside the right return lane |
 
 GI 11 interrupts backbox/cabinet lighting through power-supply relay contacts
-and 3J8-6/7. The playfield GI branches 3J8-8/9 to 8J4 bypass that relay. The
-table's PFGI dims the playfield rendering as an artistic shortcut; no
-playfield lamp coordinate is attributed to GI 11. Its complete backbox/cabinet
-socket inventory and quantity also remain unquantified. Unswitched playfield GI has
-no PinMAME callback to bind; its physical socket inventory/positions still
-need complete underside evidence and are an explicit spatial blocker.
+and 3J8-6/7. It switches 35 bulbs of the insert board and one bulb above each of
+the two coin mechanisms. The playfield GI branches 3J8-8/9 to 8J4 bypass that
+relay. The table's PFGI dims the playfield rendering as an artistic shortcut.
 
-Coin-lockout output 16 remains a fitted Coinco 404603-2 relay circuit.
-Preliminary PDF 14 draws two parallel coil/diode branches under 7L16 at
-7J4 pins 3/4. This establishes two windings, but not their mechanical unit
-identities. The production table has no quantity column; its one channel
-row does not establish one assembly. Physical unit quantity remains
-unspecified and is an output-semantics blocker. A complete coin-door
-assembly drawing or original, traced photograph can settle the actuator count.
+The playfield's own general illumination is always lit while the machine is on.
+No output switches it, so the definition has no device for it. Its 27 sockets
+are here for a recreation that wants them (x from the left, y from the rear):
 
-## Evidence and readiness
+| Socket | x | y |
+| --- | ---: | ---: |
+| gi-g01 | 0.414 | 0.038 |
+| gi-g02 | 0.729 | 0.044 |
+| gi-g03 | 0.872 | 0.037 |
+| gi-g04 | 0.531 | 0.062 |
+| gi-g05 | 0.651 | 0.072 |
+| gi-g06 | 0.172 | 0.079 |
+| gi-g07 | 0.15 | 0.11 |
+| gi-g08 | 0.853 | 0.119 |
+| gi-g09 | 0.916 | 0.159 |
+| gi-g10 | 0.076 | 0.171 |
+| gi-g12 | 0.194 | 0.221 |
+| gi-g14 | 0.774 | 0.256 |
+| gi-g15 | 0.857 | 0.28 |
+| gi-g16 | 0.84 | 0.329 |
+| gi-g17 | 0.674 | 0.334 |
+| gi-g18 | 0.121 | 0.34 |
+| gi-g20 | 0.447 | 0.375 |
+| gi-g21 | 0.374 | 0.389 |
+| gi-g22 | 0.639 | 0.381 |
+| gi-g23 | 0.783 | 0.41 |
+| gi-g24 | 0.441 | 0.439 |
+| gi-g25 | 0.067 | 0.441 |
+| gi-g27 | 0.862 | 0.561 |
+| gi-g28 | 0.182 | 0.67 |
+| gi-g29 | 0.216 | 0.738 |
+| gi-g30 | 0.729 | 0.67 |
+| gi-g31 | 0.696 | 0.739 |
+
+Coin-lockout output 16 drives two lockout coils in parallel, Coinco 404603-2,
+one beside each of the two coin mechanisms.
+
+## Settled questions
+
+- **Order of the A-R-D targets.** The manual's switch drawing puts 40 at the rear
+  left and 38 at the front right. The row wires on three machines, the inserts and
+  the retained table all say the reverse: 38 (A) rear left, 39 (R) middle, 40 (D)
+  front right. The table's objects carry the letters in reverse, but they pulse the
+  right addresses.
+- **Flash bulbs.** The manual's drawing does not count them. Photographs of three wired
+  undersides show two sockets on each of 6, 7, 12 and 19, joined by a wire. Four insert
+  boards show the two bulbs of 13 in the backbox. One owner has written the bulb
+  types beside the holes of the bare board, with the same result.
+- **Coin lockout.** The cabinet diagram draws two windings. Four photographed coin doors
+  have two coin mechanisms with a lockout coil each.
+- **Ramp tongue switch.** The head hides its wire on every photograph. The manual draws the
+  bracket and the ramps to one scale, and cameras fitted to two machines locate the
+  parts around it. The table's trigger lies 0.017 from the result.
+
+## Evidence
 
 The production 52-page manual and preliminary 34-page schematic manual are
 retained with immutable hashes under the external manuals root. Full matrix
 and parts tables, source-contract excerpts and tightly cropped wiring regions
-travel with this contribution. The two retained local VPX builds share the
-3rdaxis/Slydog43 ancestry. Neither exact build was launched or independently
-verified playable in this contribution. Their script mappings were checked
-against the manual and independent ROM runs; geometry remains observed.
-Exact extraction manifests record every relative path, size and SHA256 in
-case-sensitive path order, using canonical UTF8 JSON bytes plus
-newline; vpxtool reported a malformed scratched-glass PNG dimension warning.
-That warning is retained and does not change successful object extraction.
+travel with this contribution. Two retained local VPX builds share the
+3rdaxis/Slydog43 ancestry, so they do not confirm each other. Their script mappings
+agree with the pinned corpus script, the manual and the ROM runs.
 
-The spatial report inventories every located, unplaced and not-applicable
-record, raw geometry/drawing evidence, projections and remaining dimensions.
-Curator generation is independent of external paths; evidence-enabled checks
-recompute exact sources, manifests and geometry. Runtime traces use fresh
-state directories and legal existing ROMs; host-written switch readback is
-not presented as ROM evidence. Full source locators and trace hashes are in
-the definition and compact runtime evidence. Author-ready promotion is refused.
+Positions come from owners' photographs of bare boards, undersides and assembled
+machines, fitted to a flat picture of a bare playfield and each confirmed on a second
+page. The spatial report lists every read, check and projection. Runtime traces use fresh
+state directories; host-written switch readback is not presented as ROM evidence.

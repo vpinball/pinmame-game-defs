@@ -394,7 +394,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 388 | 1986 | Space Ship | Stargame | partial | 13% |
 | 389 | 1986 | Break | Video Dens | partial | 6% |
 | 390 | 1986 | Papillon | Video Dens | partial | 6% |
-| 391 | 1986 | Grand Lizard | Williams | partial | 88% |
+| 391 | 1986 | Grand Lizard | Williams | author_ready | 100% |
 | 392 | 1986 | High Speed | Williams | author_ready | 100% |
 | 393 | 1986 | Pinbot | Williams | author_ready | 100% |
 | 394 | 1986 | Road Kings | Williams | partial | 19% |

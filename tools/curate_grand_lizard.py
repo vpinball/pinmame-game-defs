@@ -1,13 +1,11 @@
-"""Reproduce Grand Lizard's partial, physical definition from reviewed evidence.
+"""Reproduce Grand Lizard's definition from reviewed evidence.
 
-The tables and spatial seed are deterministic repository inputs. External roots
-are optional for generation and mandatory for --verify-evidence. The curator
-never promotes the record or overwrites an existing author-ready artifact.
+The tables, photo register and camera reads are deterministic repository inputs.
+External roots are optional for generation and mandatory for --verify-evidence.
 """
 from __future__ import annotations
 
 import argparse
-import copy
 import hashlib
 import os
 from pathlib import Path
@@ -19,6 +17,7 @@ from pinmame_flipper_column import (
     flipper_column_inputs, flipper_column_relationships, vpm_staged_flipper_notes,
 )
 import grand_lizard_data as data
+import grand_lizard_spatial as spatial
 
 ROOT = Path(__file__).resolve().parents[1]
 MACHINE_ID = "williams.grand-lizard.1986"
@@ -26,7 +25,6 @@ REV = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
 DEFINITION = Path("machines/partial/williams/grand-lizard-1986.json")
 AUTHOR_READY = Path("machines/author-ready/williams/grand-lizard-1986.json")
 SEED = Path("tools/seeds/williams/grand-lizard-1986.json")
-SPATIAL = Path("tools/seeds/williams/grand-lizard-1986-spatial.json")
 KNOWLEDGE = Path("knowledge/williams/grand-lizard-1986.md")
 REPORT = Path("reports/spatial/williams/grand-lizard-1986.json")
 REPORT_MD = Path("reports/spatial/williams/grand-lizard-1986.md")
@@ -41,7 +39,11 @@ PRELIMINARY = MANUAL + ".preliminary"
 IPDB = "ipdb.1070"
 PROFILE = "controller-profile.pinmame-system-11"
 SCRIPT = "vpx-script.grand-lizard.build-01"
-TABLE = "vpx-table.grand-lizard.build-01"
+TABLE = spatial.TABLE
+PHOTOS = spatial.PHOTOS
+CORPUS = "vpx-script.grand-lizard.corpus"
+CORPUS_REVISION = "0c036bb61b4b4e8c778c37559f6795df8cd1521e"
+CORPUS_SHA256 = "3eab3100fb8bfc84f3f5e5cebf953ccf138c7f3397789700336f584eb74b06fb"
 RUNTIME_SOURCE = "runtime.grand-lizard.l4-service-and-gameplay"
 MANUAL_HASH = "2c1e492c12d2bc03acf05095bb3dc8f9bca0c9f80dde9a02282a151faacda527"
 PRELIMINARY_HASH = "ba75a70cb4d14fd1edea9631ee603796500f3e3a7ad78fea1fa9ce2bb52ff4ac"
@@ -51,24 +53,40 @@ PRELIMINARY_ACQUIRED = "2026-11-06T13:38:01.388424+00:00"
 VPX_INVENTORY_AT = "2026-11-06T13:44:31.736622+00:00"
 # Filled with the final reviewed transcription byte identities, never refreshed by regeneration.
 EXCERPT_DIGESTS: dict[str, str] = {
-    "coin-lockout-wiring.md": "55458c8ebffa552a249f7b09dcc64ff4003dde53dae2ee0f5056313efc607274",
+    "coin-lockout-wiring.md": "cab06238df37333969709a2526bf0c782d1e0e2a2bf4345b220673215e2c7af2",
     "coin-lockout-wiring.webp": "930ca9ea36421bc74c12de4fb3e705240480ad8a6cc79f9018f0e0bac18fa1d1",
-    "owner-repair.md": "66a6ad049e3567109cfeb768d696a783be4954ac78a4acc078118509f3d008ce",
+    "owner-photographs.md": "0f8771262813a8003ba6ed2c59fe340c14d9c4e5383ce1c9c8d1cc26eef7453a",
+    "owner-repair.md": "62dcfc5abe7901ca2943cd1d0fae93519f64d0ad16b5326d6f5eba24069b47f9",
     "flipper-wiring.md": "6dc9ec824bc8d4c80a157e40c5f3f174856517a6b83110a5220177f529e81a9f",
     "flipper-wiring.webp": "595b1c01cc1298b054999457cfd2e186c3aa4d546e777e00b0054a34b24aacb4",
     "gi-wiring.webp": "2eeb09a3988796671a0b9c25a65a63c1ab55b1e0a0519788c89bde63fef8d5c4",
+    "head-assembly.webp": "5ab58f3f5c77cdd204e22939c89f7cbf229a368e4c7af5c27f2143cbe59d64b8",
     "lamp-matrix.md": "853334f48d9180118c7f6d181cb42fd076b06398486bfe94ac677bbac1aefec7",
+    "location-diagrams.md": "e70c7ee52f5c8711bdfe1844a0c4d9bb455052fc9d7fcb62b6d0f534bd4c59ed",
     "location-lists.md": "a2c3b96cfa4edad7130f54a5474f0a3a21c6b5100350a468ff426a287011256a",
     "operation-and-mechanisms.md": "de77e4bfc22afb32d09a5698caa2e1ff26b271c1960318f71fd1e169ebe52990",
     "physical-wiring.md": "ee924d302899bd2c907ea959a98854a755e2799a90302c1fb5938cc319223d0e",
     "pinmame-contract.md": "319125d8e21611d75b92cdac7be38b2574f835a06d385f12bb877c7f4856749c",
-    "script-contract.md": "8f03d2290ca758134691f9670d8ce5b1f68b1082a11a451f40fb2ded352faddb",
+    "script-contract.md": "6f499c1b1bbf8baddb98ab8971614097a577de2cf4358a741611ae4f437520f6",
     "script-library.md": "50fbaa4855af491f74e80f28bbbcd803f2dc38ccee0168d1f69833f0de2f4505",
     "solenoid-table.md": "a349bf7c96da02db4c82744febd7fd85bd7871ae5b4f4358ed8702dd0f82f996",
     "spatial-flashers.webp": "eaf1c8106f44062463be78c595b8569abce057a605d16a534b6ee4b35b464c7c",
     "spatial-lamps.webp": "8f26b17ec63d7a67d4c53c46e640ed8d73a1929da1a0a01eef977ed41dded83e",
-    "spatial-measurements.md": "209b84dfef0e84fbd7493f1fb80ae2a0bacce546308296507eb4a39f91c9eced",
+    "spatial-method.md": "62aeef4c4147567bf4b70682225fd083f7377fbda7ab2f1d6ed7f291adbdd65f",
     "switch-matrix.md": "5723785b1123bfa8b9c8fa15cc94a7c5bb9ff6b08e03f03bbb28a367007a75f5",
+}
+
+
+# Lever switches with a wire or flat actuator; the parts list and the photographs agree.
+MICROSWITCHES = {10, 12, 13, 14, 20, 21, 22, 23, 25, 26, 27, 32, 33, 34, 42}
+# Switches whose row wire is read on an owner's photograph of the underside.
+ROW_WIRES_SEEN = {10, 12, 13, 14, 21, 22, 23, 26, 34, 37, 38, 39, 40}
+FLASH_BULBS = {
+    6: " Two flash bulbs stand beside the lock lane under the left ramp.",
+    7: " Two flash bulbs, one behind the L-I-Z targets and one beside the left return lane. The location drawing ends the second leader on a plastic; the photographs show its socket and the wire between the two.",
+    12: " Two flash bulbs, one in the rear left corner and one in front of the three drop targets. The location drawing shows only the second; a wire joins their sockets.",
+    13: " Four flash bulbs: two on the sides of bracket B-10823 behind the lizard's eyes, and two at the top centre of the backbox insert board. Only the two in the head have a playfield position.",
+    19: " Two flash bulbs, one behind the right standup target and one beside the right return lane. The location drawing ends both leaders on plastics; the photographs show the sockets.",
 }
 
 
@@ -113,13 +131,13 @@ def build_inputs() -> list[dict]:
         physical = {"notes": f"Printed column {col + 1}, row {row + 1}."}
         if not unused:
             physical["part_number"] = data.SWITCH_PARTS[n - 1]
-            physical["switch_type"] = "microswitch" if n in (*range(20, 24), 25, 26, 27) else "button" if n in (3, 8, 45, 46) else "tilt" if n in (1, 2, 7, 9) else "leaf"
+            physical["switch_type"] = "microswitch" if n in MICROSWITCHES else "button" if n in (3, 8, 45, 46) else "tilt" if n in (1, 2, 7, 9) else "leaf"
         if n == 9:
-            physical["notes"] += " Factory parts list identifies SW-1A-117 as Playfield Tilt. The retained evidence does not establish a precise contact center or a cabinet/service location, so this fitted switch remains an explicit spatial-placement gap."
+            physical["notes"] += " SW-1A-117: a long leaf with a weight at its end, below the front left corner of the playfield. It is on the playfield, not in the cabinet."
         if n in (12, 14):
-            physical["notes"] += " The parts list reverses the Left/Right trough words against the matrix's explicit lower-right/upper-left numbered positions; the numbered matrix and runtime stack order identify this position. Both printed readings are retained in the excerpts."
+            physical["notes"] += " The parts list calls 12 the left and 14 the right trough switch, the matrix prints 12 Lower Right and 14 Upper Left. The wires on the machine agree with the matrix: 12 (WHT-YEL) is at the feed end, 14 (WHT-BLU) at the outhole end."
         if n in (38, 40):
-            physical["notes"] += " The retained table swaps the A and D target callbacks: TargetD pulses 38 and TargetA pulses 40. The machine's matrix and parts/location drawing agree on 38=A, 40=D; physical positions follow that evidence and the meshes, not the erroneous table callbacks."
+            physical["notes"] += " The manual's switch drawing exchanges the balloons of 38 and 40. On three photographed machines the wires show the order 38, 39, 40 from the rear left to the front right, as the inserts A, R, D and the retained table have it."
         if n in (43, 44):
             physical["notes"] += f" This is the matrix scoring contact. The manual separately names an A-4834-H/B-8734 special actuating contact; PinMAME synthesizes output {17 if n == 43 else 18} from this scoring bit through ssSw while enable 23 is active."
         if n == 47:
@@ -135,6 +153,8 @@ def build_inputs() -> list[dict]:
             if n in (*range(1, 9), 45, 46):
                 kwargs["spatial"] = na("cabinet_or_service", MANUAL, CORE)
                 kwargs["roles"] = ["cabinet.tilt" if n in (1, 2, 7) else "cabinet.coin" if n in (4, 5, 6) else "cabinet.service" if n <= 8 else "cabinet.magna-save"]
+        if n in ROW_WIRES_SEEN:
+            kwargs["refs"] = (MANUAL, CORE, SCRIPT, PHOTOS)
         items.append(device(f"switch.matrix-{n}", label, "switch", "pinmame.input.switch", n,
                             "unused" if unused else "used", **kwargs))
     flippers = flipper_column_inputs(flip_swno=(0, 48), flip_swno_text="FLIP_SWNO(0,48)",
@@ -156,31 +176,31 @@ def build_outputs() -> list[dict]:
     result = []
     for n, label, kind, wire, cpu, harness, q, part in data.SOLENOIDS:
         physical = {"part_number": part, "notes": "Factory solenoid number equals the public address; CPU-plug and harness-plug names remain distinct."}
-        if n == 6:
-            physical["quantity"] = 2
-            physical["notes"] += " The location drawing has two separate leaders ending on two lamp symbols."
-        elif n == 12:
-            physical["notes"] += " One identifiable circle supplies a placement, not a complete circuit count. The owner repair source describes series-paired flash lamps without mapping each pair to an output; a partner socket may be absent from this location drawing. Total quantity remains unresolved."
-        elif n in (7, 19):
-            physical["notes"] += " Some location leaders end on plastic outlines rather than separate lamp symbols. A measured symbol establishes one lamp for output 7, but the complete circuit bulb count is unresolved; no count is invented from leader count."
-        elif n == 13:
-            physical["notes"] += " Production PDF 41 B-10823 shows two playfield head sockets, and the table also names a backbox branch; the total backbox eye-bulb count remains undocumented here. Two playfield sockets do not establish total circuit quantity."
+        if n in FLASH_BULBS:
+            physical["quantity"] = 4 if n == 13 else 2
+            physical["notes"] += FLASH_BULBS[n]
+        elif n == 11:
+            physical["quantity"] = 37
         elif n == 16:
-            physical["notes"] += " Preliminary PDF 14 shows two parallel coil branches, each with an antiparallel diode, under 7L16 COIN LOCKOUT at 7J4 pins 3/4. These are two electrical windings; the drawing does not identify their physical assemblies or independently acting units. Total physical unit quantity remains unresolved."
-        elif kind not in ("gi", "flasher"):
+            physical["quantity"] = 2
+            physical["notes"] += " Two lockout coils in parallel, one beside each of the two coin mechanisms, each with an antiparallel diode (preliminary PDF 14, 7L16 at 7J4 pins 3/4; photographs of four coin doors)."
+        else:
             physical["quantity"] = 1
         if n in (9, 10):
             physical["notes"] += " Factory parts list calls this a magnet relay (5580-09613-00); contacts power the A-8447 magnetic assembly. An effect anchor locates its magnetic ball interaction, not the relay coil."
         if n == 11:
-            physical["notes"] += " Preliminary Power Wiring Diagram routes its contacts through the backbox/cabinet GI supply branches 3J8-6/7. The playfield branches 8/9 are unswitched. VPX PFGI dims playfield render lights as a shortcut; no proxy coordinate is used. Active output interrupts GI."
+            physical["notes"] += " Preliminary Power Wiring Diagram routes its contacts through the backbox/cabinet GI supply branches 3J8-6/7. The playfield branches 8/9 are unswitched. VPX PFGI dims playfield render lights as a shortcut; no proxy coordinate is used. Active output interrupts GI. It switches 37 bulbs: 35 on the bare-wire strings of the backbox insert board and one above each of the two coin mechanisms."
         if n == 16:
             physical["notes"] += " Fitted Coinco lockout relay; energized permits coins, de-energized rejects coins at maximum credits."
         extra = {"physical": physical, "wiring": {"board": "System 11 CPU board", "drive_wire": wire,
                  "drive_connection": cpu, "return_connection": harness, "driver_transistor": q}}
         if n in (11, 14, 15, 16):
             extra["spatial"] = na("cabinet_or_service", MANUAL, PRELIMINARY)
-        if n == 16:
-            extra["refs"] = (MANUAL, PRELIMINARY, CORE, SCRIPT)
+            extra["roles"] = [{11: "cabinet.general-illumination", 14: "cabinet.knocker", 15: "cabinet.bell", 16: "cabinet.coin-lockout"}[n]]
+        if n in FLASH_BULBS:
+            extra["refs"] = (MANUAL, CORE, SCRIPT, PHOTOS)
+        elif n in (11, 16):
+            extra["refs"] = (MANUAL, PRELIMINARY, CORE, SCRIPT, PHOTOS)
         result.append(device(f"solenoid.{n}", label, kind, "pinmame.output.solenoid", n, **extra))
     for n in range(20, 65):
         if n == 23:
@@ -196,7 +216,7 @@ def build_outputs() -> list[dict]:
                     if n <= 22 else "No per-game source: mux=0 disables 25-32; gameSpecific flags=0 disable 37-44; 33-36 are not served on GEN_S11X; 49 is an uninstalled simulator slot; 24/50 are gaps; custSol=0 disables 51-64.")
         result.append(device(f"solenoid.{n}", label, "virtual", "pinmame.output.solenoid", n, availability,
                              refs=(CORE, PROFILE, MANUAL) if n <= 22 else (CORE, PROFILE),
-                             physical={"notes": note}, spatial=na("virtual" if availability == "used" else "unused", CORE, PROFILE)))
+                             physical={"notes": note}, spatial=na("virtual", CORE, PROFILE)))
     for n, label in enumerate(data.LAMP_LABELS, 1):
         col, row = divmod(n - 1, 8)
         dw, dc, dq = data.LAMP_COLUMNS[col]
@@ -209,7 +229,13 @@ def build_outputs() -> list[dict]:
             extra["spatial"] = na("unused", MANUAL)
         elif n <= 6:
             physical["location"] = "backglass"
-            extra["spatial"] = na("cabinet_or_service", MANUAL)
+            physical["quantity"] = 2 if n == 1 else 1
+            physical["notes"] += " Two sockets wired in parallel on the backbox insert board." if n == 1 else " One socket on the backbox insert board."
+            extra["roles"] = ["cabinet.backglass-indicator"]
+            extra["refs"] = (MANUAL, CORE, SCRIPT, PHOTOS)
+            extra["spatial"] = na("cabinet_or_service", MANUAL, PHOTOS)
+        if n > 6 and n != 51:
+            physical["quantity"] = 1
         if n in range(42, 48):
             physical["notes"] += " Matrix and parts list agree 42-44=Left, 45-47=Right; the ROM's separate Magna-Save depletion probes confirm those groups. The manual location drawing numbers and table visual bindings are mirrored across the playfield for these six lamps; physical placements follow the corrected side and lower/middle/upper order."
         result.append(device(f"lamp.matrix-{n}", label, "lamp", "pinmame.output.lamp", n, "unused" if n == 51 else "used", **extra))
@@ -231,16 +257,16 @@ def build_mechanisms() -> list[dict]:
         ("trough", "Three-ball Trough, Outhole and Manual Shooter", "kicker", [1, 8], [10, 11, 12, 13, 14], "A drained ball closes 10; output 1 kicks it into the three-position trough. Output 8 feeds the next ball to shooter 11; the manual plunger launches it. The retained stack starts with three balls and uses 12, 13, 14 in feed-to-rear order. A ball holds its occupied contact; update occupancy as real balls roll, rather than toggling all sensors from the coil. Held/stuck contacts can provoke retries or switch diagnostics. Eject spring/cam and ball friction are table-owned tuning; C-8492 identifies the feed assembly."),
         ("three-bank", "Three-Target Drop Bank", "drop_target_bank", [2], [25, 26, 27], "D-9355 has three individually latching spring-retracted targets, one switch each and one common reset plunger/plate. A struck target drops and holds its contact until output 2 raises the bank and releases it. The table uses cvpmDropTarget 25-27. Game rules advance cave value, extra ball and special across completions. Reset retries, dirty contacts, binding guides and weak springs can cause stuck/dropped-target reports; no factory numeric reset duration is specified."),
         ("four-bank", "Four-Target Flash Bank with Two Pair Resets", "drop_target_bank", [3, 4], [20, 21, 22, 23], "D-10883 contains four latching targets with four microswitches and two reset plungers/plates. Output 3 raises only the left pair 20/21, output 4 only right 22/23; the table uses separate two-target cvpmDropTarget instances. A hit starts the timed completion score sweep; physical targets stay down until reset. Do not model one common four-target reset. Sticking guides, switches or pair reset linkage can leave individual targets down."),
-        ("lock", "Three-Ball Lock under A Ramp", "kicker", [5], [32, 33, 34], "The A ramp feeds a serial three-ball lock sensed by 32, 33, 34, and output 5 drives the C-8492 eject cam at the release end. The retained script kicks from sw34. One/two locked balls plus top release target 24, or three locked balls, starts multiball and releases the lock; 2-ball scores 2X and 3-ball scores 3X. Sensors follow ball occupancy, not an electrical coil-to-switch relationship. Ball motion queues and jam/retry handling belong to the recreation; no exact ejection speed or delay is asserted."),
+        ("lock", "Three-Ball Lock under A Ramp", "kicker", [5], [32, 33, 34], "A shot past the LOCK arrows, to the right of the A ramp's mouth, runs round a bend under the ramp and forward down the lane at the left wall. It is not fed by the ramp. The first ball rests in the eject hole on 34, the next behind it on 33 and the third on 32. Output 5 drives the C-8492 eject cam at the release end. The retained script kicks from sw34. One/two locked balls plus top release target 24, or three locked balls, starts multiball and releases the lock; 2-ball scores 2X and 3-ball scores 3X. Sensors follow ball occupancy, not an electrical coil-to-switch relationship. Ball motion queues and jam/retry handling belong to the recreation; no exact ejection speed or delay is asserted."),
         ("slingshots", "Left and Right Slingshot Kickers", "other", [17, 18], [43, 44], "Factory leaf scoring switches 43/44 are distinct from the special-solenoid trigger contacts. PinMAME deliberately uses 43/44 in ssSw to synthesize 17/18 while enable 23 is on. A ball flexes the sling rubber, closes the contact and the kicker accelerates it away; spring/linkage return releases the contact. The table animates each sling from its hit event. Rubber tension, leaf gaps and rebound are table tuning."),
         ("left-magna-save", "Left Magna-Save", "other", [9], [45], "Left cabinet button 45 requests magnetic rescue when a left charge is available. Output 9 energizes the 5580-09613-00 relay powering A-8447; the magnetic field acts on the ball near the left outlane. L-I-Z completion earns left units. The script uses cvpmMagnet LeftMagnet with grab-center disabled; its strength 12 is table tuning. The field stops when the ROM releases the relay or a charge expires. No position sensor or homing cycle exists."),
         ("right-magna-save", "Right Magna-Save", "other", [10], [46], "Right button 46 requests rescue and output 10 switches the right A-8447 through its relay. A-R-D completion earns right units. Right charge lamps 45-47 are depleted by separate presses, and output 19 flashes with the rescue. Ball response is force-based, not a held kicker. The script's magnet strength and event region are tuning, not factory measurements."),
         ("flippers", "Four Cabinet-Wired Flippers", "other", [45, 46, 47, 48], [82, 84, 48], "Both right flippers follow the right cabinet button 82, both left follow 84. Outputs 45/46 and 47/48 are paired synthetic state, not four independent CPU coils or measured power/hold windings. Only the right lane-change contact is in the matrix at 48, copied from 82 by core_updateSw; there is no left matrix contact 47. Physical coils include lower FL23/600-30/2600 and upper FL24/600-30/2600, with return springs and separate physical EOS contacts. EOS contacts open at full stroke; the emulator models no EOS timing here."),
-        ("ramps", "A/B Ramps, Cave, Turnaround and Ramp Tongue", "other", [], [15, 24, 28, 29, 30, 31, 41, 42], "Two passive ramp paths pass through the lizard head: left A 31 feeds the lock, right B 29 returns via the right route; 30 detects the right chute to the upper field and 42 the ramp tongue. Turnaround 15 scores the cave, and the top-right stationary target 24 serves the speed/release role. Spinner 28 pulses once per spin. The manual's numbered switch map and retained gates locate these contacts; ramp paths, passive gates and ball dwell require geometry rather than invented extra controller coils."),
+        ("ramps", "A/B Ramps, Cave, Turnaround and Ramp Tongue", "other", [], [15, 24, 28, 29, 30, 31, 41, 42], "Two passive ramps climb to the rear and end in the lizard head. A ball enters the left ramp (A) through the gate of 31, the right ramp (B) through the gate of 29, turns into the head, runs over the wire of 42 and comes down the forked tongue onto the upper playfield. 31 or 29 alone is an attempt; the following 42 completes the ramp. 30 detects the right chute to the upper field. Turnaround 15 scores the cave, and the top-right stationary target 24 serves the speed/release role. Spinner 28 pulses once per spin. The manual's numbered switch map and retained gates locate these contacts; ramp paths, passive gates and ball dwell require geometry rather than invented extra controller coils."),
     ]
     return [{"id": f"mech.{key}", "label": label, "kind": kind, "actuators": [f"solenoid.{n}" for n in coils],
              "sensors": [f"switch.flipper-column-{n}" if n >= 81 else f"switch.matrix-{n}" for n in switches],
-             "behavior": behavior, "provenance": prov(MANUAL, SCRIPT, CORE, RUNTIME_SOURCE)} for key, label, kind, coils, switches, behavior in rows]
+             "behavior": behavior, "provenance": prov(MANUAL, SCRIPT, CORPUS, CORE, RUNTIME_SOURCE)} for key, label, kind, coils, switches, behavior in rows]
 
 
 def build_relationships() -> list[dict]:
@@ -255,6 +281,22 @@ def excerpt(root: Path, filename: str, locator: str, **extra) -> dict:
     path = EXCERPTS / filename
     return {"id": filename.removesuffix(".md"), "locator": locator, "path": path.as_posix(), "sha256": sha256(root / path),
             "method": "manual", "transcribed_by": "curator; exact pinned source/native manual renders", "reviewed": True, **extra}
+
+
+DIAGRAM_CROPS = (
+    (41, "location-diagrams-head", "PDF 41 printed 37: lizard head, bracket B-10823 with switch and two lamps, ramps C-10772", "head-assembly.webp",
+     "crop box 0.2,0.02,0.92,0.77, scanned page rendered at its native resolution (embedded image xref 200, 1700px across 8.50in), rendered at 124 dpi, capped to 760px wide, grayscale, 761x1025 WebP quality 60"),
+    (49, "location-diagrams-lamps", "PDF 49 printed 45: lamp location drawing", "spatial-lamps.webp",
+     "crop box 0.18,0.11,0.57,0.63, scanned page rendered at its native resolution (embedded image xref 240, 1700px across 8.50in), rendered at 175 dpi, capped to 580px wide, grayscale, 581x1002 WebP quality 80"),
+    (50, "location-diagrams-flashers", "PDF 50 printed 46: flash lamp location drawing", "spatial-flashers.webp",
+     "crop box 0.46,0.14,0.87,0.66, scanned page rendered at its native resolution (embedded image xref 245, 1700px across 8.50in), rendered at 166 dpi, capped to 580px wide, grayscale, 581x953 WebP quality 80"),
+)
+
+
+def diagram_excerpts(root: Path) -> list[dict]:
+    return [{**excerpt(root, "location-diagrams.md", locator, image=(EXCERPTS / image).as_posix(), image_sha256=EXCERPT_DIGESTS[image],
+                       image_derivation=f"Williams_1986_Grand_Lizard_Manual.pdf page {page}, {crop}"), "id": identifier}
+            for page, identifier, locator, image, crop in DIAGRAM_CROPS]
 
 
 def sources(root: Path) -> list[dict]:
@@ -283,34 +325,24 @@ def sources(root: Path) -> list[dict]:
     if not (root / RUNTIME).is_file():
         raise RuntimeError("Grand Lizard compact runtime evidence is missing")
     records.append({"id": RUNTIME_SOURCE, "kind": "runtime_scenario", "uri": f"internal:{RUNTIME.as_posix()}", "sha256": sha256(root / RUNTIME), "locator": "Fresh grand_l4 service/gameplay and isolated Magna-Save depletion runs; raw trace and binary/ROM identities retained externally", "revision": REV, "license": "MIT", "attribution": "Project harness and curator"})
-    geometry = load_json(root / SPATIAL)
-    factory = next(s for s in records if s["id"] == MANUAL)
-    for page in ("manual49", "manual50"):
-        retained = geometry["report"].get(page, {}).get("excerpt")
-        if retained:
-            factory["excerpts"].append(excerpt(root, "spatial-measurements.md", page + " native-pixel measurements and independent controls", **retained))
+    next(s for s in records if s["id"] == MANUAL)["excerpts"] += diagram_excerpts(root)
+    next(s for s in records if s["id"] == TABLE)["excerpts"] = [excerpt(root, "spatial-method.md", "Retained table, its playfield picture and the measuring method")]
+    records.append({"id": CORPUS, "kind": "vpx_script", "known_working": True, "uri": f"https://github.com/sverrewl/vpxtable_scripts/blob/{CORPUS_REVISION}/Grand%20Lizard%20%28Williams%201986%29%20V1.8.5.vbs",
+        "revision": CORPUS_REVISION, "sha256": CORPUS_SHA256, "locator": "Pinned known-working corpus script 'Grand Lizard (Williams 1986) V1.8.5.vbs' (70,666 bytes): cGameName grand_l4, lines 454-506 trough, targets and magnets, 768-776 A-R-D targets, 985-1002 solenoid callbacks. Its controller mappings agree with the retained table's embedded script.",
+        "license": "NOASSERTION", "attribution": "3rdaxis and Slydog43; credits JP Salas, Rosve, G5K", "excerpts": [{**excerpt(root, "script-contract.md", "Controller mappings shared by the corpus script and the retained table"), "id": "corpus-script-contract"}]})
+    records.append({"id": PHOTOS, "kind": "human_review", "uri": "https://pinside.com/pinball/machine/grand-lizard/market", "sha256": spatial.PHOTO_MANIFEST, "acquired_at": "2026-12-24T22:26:02Z",
+        "locator": f"Owners' photographs from Pinside advertisements and Grand Lizard club and restoration threads: bare boards, wired undersides of three machines, assembled playfields of two, insert boards and coin doors, with the text of the cited posts. Retained at external:pinmame-review-artifacts/{spatial.PHOTO_FOLDER.as_posix()}; index.json gives each picture's page, address, time and digest, and this record's digest is the folder's manifest, written at acquired_at. The pixel reads are in {spatial.GAME.register.as_posix()} and {spatial.CAMERAS.as_posix()}.",
+        "license": "NOASSERTION", "rights": "NOASSERTION; retained for local research, not redistributed", "attribution": "Pinside members who posted them",
+        "excerpts": [excerpt(root, "owner-photographs.md", "What the photographs and posts show"), {**excerpt(root, "spatial-method.md", "Which part was measured for each address"), "id": "photograph-method"}]})
     records.extend(load_json(root / OWNER_SOURCES)["sources"])
     return records
 
 
 def build(root: Path = ROOT) -> dict:
-    if not (root / SPATIAL).is_file():
-        raise RuntimeError("Grand Lizard required reviewed spatial seed is missing")
-    geometry = load_json(root / SPATIAL)
     inputs, outputs = build_inputs(), build_outputs()
     by_id = {d["id"]: d for d in inputs + outputs}
-    for identifier, spatial in geometry["devices"].items():
-        if identifier not in by_id:
-            raise RuntimeError(f"Spatial seed refers to unknown device: {identifier}")
-        by_id[identifier]["spatial"] = copy.deepcopy(spatial["spatial"])
-        if spatial.get("physical_notes"):
-            by_id[identifier]["physical"]["notes"] += " " + spatial["physical_notes"]
     for n in range(42, 48):
         by_id[f"lamp.matrix-{n}"]["provenance"]["source_refs"].append(RUNTIME_SOURCE)
-        for placement in by_id[f"lamp.matrix-{n}"].get("spatial", {}).get("placements", []):
-            refs = placement["provenance"]["source_refs"]
-            if RUNTIME_SOURCE not in refs:
-                refs.append(RUNTIME_SOURCE)
     drivers = []
     for version in ("l1", "l3", "l4"):
         driver = {"id": f"grand_{version}", "description": f"Grand Lizard ({version.upper().replace('L', 'L-')})", "year": "1986", "manufacturer": "Williams", "flags": 0,
@@ -319,19 +351,21 @@ def build(root: Path = ROOT) -> dict:
             driver["clone_of"] = "grand_l4"
         drivers.append(driver)
     definition = {"format": "pinmame-machine-definition", "schema_version": 2,
-        "machine": {"id": MACHINE_ID, "name": "Grand Lizard", "manufacturer": "Williams", "year": 1986, "model_number": "523", "ipdb_id": 1070, "opdb_id": "G4XPZ-M7Zob", "kind": "physical_pinball", "playfield": {"width": 952, "height": 1974, "units": "vpx", "provenance": prov(TABLE, status="observed")}},
+        "machine": {"id": MACHINE_ID, "name": "Grand Lizard", "manufacturer": "Williams", "year": 1986, "model_number": "523", "ipdb_id": 1070, "opdb_id": "G4XPZ-M7Zob", "kind": "physical_pinball"},
         "controller": {"platform": "pinmame.system-11", "hardware_generation": "0x100", "inversion_applied_by_emulator": True},
-        "coverage": {"status": "partial", "missing": ["output_semantics", "spatial_placement"], "dimensions": {"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "observed", "mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "observed", "diagnostic_enumeration": "validated", "runtime_observation": "validated", "causal_exercise": "validated", "emulator_normalization": "validated"}},
-        "drivers": drivers, "inputs": inputs, "outputs": outputs, "displays": build_displays(), "mechanisms": build_mechanisms(), "relationships": build_relationships(), "sources": sources(root) + geometry.get("sources", []), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "complete"}, "conflicts": []}
+        "coverage": {"status": "author_ready", "missing": [], "dimensions": {"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated", "mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "validated", "diagnostic_enumeration": "validated", "runtime_observation": "validated", "causal_exercise": "validated", "emulator_normalization": "validated"}},
+        "drivers": drivers, "inputs": inputs, "outputs": outputs, "displays": build_displays(), "mechanisms": build_mechanisms(), "relationships": build_relationships(), "sources": sources(root), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "complete"}, "conflicts": []}
     for identifier in ("switch.matrix-47", "switch.matrix-48", "solenoid.13"):
         by_id[identifier]["provenance"]["source_refs"].append(OWNER)
+    spatial.apply(definition, root)
     errors = validate_machine(definition, root)
     if errors:
         raise RuntimeError("Grand Lizard canonical validation failed:\n" + "\n".join(errors))
     return definition
 
 
-def knowledge() -> str:
+def knowledge(report: dict) -> str:
+    sockets = "\n".join(f"| {p['position']} | {p['x']} | {p['y']} |" for p in report["unswitched_illumination"])
     return """# Williams Grand Lizard (1986)
 
 Williams model 523, IPDB 1070, April 1986. The three production drivers grand_l1,
@@ -339,12 +373,8 @@ grand_l3 and grand_l4 share physical hardware. The L-4 root retains U26 L-3
 and U27 L-4; L-3 changes U27 and L-1 uses its own game pair. All share the same
 CPU/sound topology and physical playfield. OPDB identity is G4XPZ-M7Zob.
 
-This definition remains **partial**. Complete flasher, backglass matrix-lamp
-and controlled GI bulb counts are not established. Emitter/socket coordinates,
-some mechanism sensor projections and the unswitched playfield GI inventory
-remain incomplete.
-Observed VPX geometry is useful authoring evidence but is not automatically
-validated by matching object names or by a second table of shared ancestry.
+The definition is complete: every device is named, counted and placed. The
+"Settled questions" section says how the last open points were closed.
 
 ## Controller and physical construction
 
@@ -354,8 +384,9 @@ GEN_S11X chooses the System 11 controller contract, eight matrix columns,
 or sound-overlay expansion. Every public switch/solenoid/lamp address has an
 explicit disposition, including unused ranges. Switches are ordinary contact
 circuits; s11's uninverted read with no invSw mask presents a closure at 1.
-Factory switch parts identify leafs/buttons/tilts and drop-target microswitches;
-normally_closed is never inferred from a table object's initial occupancy.
+Factory switch parts and photographs identify leafs, buttons, tilts and
+microswitches; normally_closed is never inferred from a table object's initial
+occupancy.
 
 Cabinet buttons 82 (right) / 84 (left) drive the synthetic flipper states.
 FLIP_SWNO(0,48) copies only right 82 to lane-change 48; zero means no left copy.
@@ -373,15 +404,15 @@ These are backbox devices.
 
 ## Ball handling and mechanisms
 
-Playfield Tilt switch 9 (SW-1A-117) is fitted, but its precise contact center
-remains unplaced. The retained evidence does not establish a cabinet/service
-location, so it is not exempted from spatial coverage by its numeric range.
-
 Three balls begin in the trough. Outhole 10 and kicker 1 collect the drain;
 positions 12 (feed end lower-right), 13 (center), 14 (rear upper-left) advance as
 balls roll; feed 8 serves shooter 11 for the mechanical plunger. The parts list
 reverses Left/Right words for 12/14 against the explicit matrix positions;
-the list and its spelling remain transcribed, not silently overwritten.
+the list and its spelling remain transcribed. The wires on the machine follow
+the matrix.
+
+Playfield Tilt 9 is a long leaf with a weight at its end, below the front left
+corner of the playfield. A hard nudge closes it.
 
 The four-target flash bank D-10883 has two independent pair resets 3/4 for
 20/21 and 22/23. The rear three-bank D-9355 has one reset 2 for 25-27. Targets
@@ -389,13 +420,27 @@ latch down and keep their switches closed until physically raised. Reset
 plungers/plates, guides, retract springs and microswitch adjustment determine
 actual recovery; no electrical coil-to-sensor relationship is invented.
 
-The A-ramp lock under the left ramp holds up to three balls at 32/33/34.
+The lock lies under the left (A) ramp but is a shot of its own. The ball passes the
+three LOCK arrows to the right of the ramp's mouth, follows the bend round under the
+ramp and rolls forward down the lane at the left wall. The first ball rests in the
+eject hole on 34, the next two behind it on 33 and 32.
 Output 5 drives the release-end C-8492 eject cam. Three locked balls, or one/two
 plus top release target 24, starts multiball. The ROM supplies retries/rules;
 the recreation must move balls and update serial occupancy realistically.
+32 and 33 are microswitches whose bent wires reach into the slot of the lane, 34 has
+a flat lever over the eject hole.
 The script's sw34 kick direction/speed and magnet strength 12 are tuning,
 not physical factory measurements. Held sensors may trigger retries or startup
 switch reports; the game can compensate scoring after 60 balls without a switch.
+
+The lizard head stands over the point where the two ramps meet. Below it a
+U-shaped bracket carries the two eye flash bulbs, outside its sides, and the
+microswitch of the ramp tongue (42). A ball shot into the left ramp opens the
+gate of switch 31 at its front end, one shot into the right ramp that of 29. Either
+climbs to the rear, turns into the head, runs over the switch's wire and comes out of
+the mouth down the forked tongue onto the upper playfield. The rules award the ramp
+only when the ball has gone up "and through the Lizard head", so 31 or 29 comes
+first and 42 completes the shot. A ball that falls back closes only the first one.
 
 Slingshots 17/18 have physical trigger contacts separate from scoring 43/44.
 PinMAME's ssSw map deliberately uses the scoring bits to emulate the triggers
@@ -412,91 +457,78 @@ table visual bindings place those number groups on the wrong sides; physical
 side/order follow the matrix, rule descriptions, separate relay responses and
 the corrected lamp map. Do not reproduce the mirrored visual shortcut.
 
-The retained table also swaps A/D target callbacks 38/40. Both factory matrix
-and parts/drawing agree 38=A and 40=D; the physical mesh anchors follow those
-letters. This is a table defect, not unresolved machine identity.
+## Lamps, flash lamps and general illumination
 
-## Lamps, flashers and general illumination
-
-Lamps 1-6 are backglass indicators and 51 is unfitted. Their individual circuit
-bulb quantities are unspecified in the retained lists, so no quantity defaults
-to one. The table comments out
+Lamps 1-6 are backglass indicators and 51 is unfitted. Game Over (1) has two
+bulbs in parallel, the other five one each. The table comments out
 five backglass assignments and 51; commented code does not establish absence.
 Lamp row/column connectors, transistor identifiers and all 64 literal matrix
 labels are preserved in the excerpts. Light overlays and copied LightNb glow
-helpers are not observed bulb sockets and do not establish physical quantity.
+helpers in the table are not bulb sockets.
 
-The factory flasher map shows two sockets on 6 (lock), one symbol for 12 (three-bank), and
-one identifiable 7 symbol. Other 7/19 leaders end on plastic outlines and cannot
-be counted as sockets. 13 spans the head and backbox:
-B-10823 head mounting shows two head sockets, but the backbox count remains
-unknown. The single 12 symbol also fails to establish its complete circuit
-count: the owner describes series-paired flashers without mapping each pair.
-These count gaps prevent full output-semantics completion. Clear wiring or
-continuity evidence for outputs 7/12/19 and the original eye-flasher panel
-can settle the remaining counts.
-The retained Jeff-Z owner repair photograph corroborates two head lamps and
-the disconnected left auxiliary flipper contact. It does not show complete
-original flasher circuits; repair/replacement parts are disclosed in its source.
+| Output | Bulbs | Where |
+| ---: | ---: | --- |
+| 6 | 2 | beside the lock lane under the left ramp |
+| 7 | 2 | behind the L-I-Z targets; beside the left return lane |
+| 12 | 2 | rear left corner; in front of the three drop targets |
+| 13 | 4 | two behind the lizard's eyes; two at the top centre of the backbox insert board |
+| 19 | 2 | behind the right standup target; beside the right return lane |
 
 GI 11 interrupts backbox/cabinet lighting through power-supply relay contacts
-and 3J8-6/7. The playfield GI branches 3J8-8/9 to 8J4 bypass that relay. The
-table's PFGI dims the playfield rendering as an artistic shortcut; no
-playfield lamp coordinate is attributed to GI 11. Its complete backbox/cabinet
-socket inventory and quantity also remain unquantified. Unswitched playfield GI has
-no PinMAME callback to bind; its physical socket inventory/positions still
-need complete underside evidence and are an explicit spatial blocker.
+and 3J8-6/7. It switches 35 bulbs of the insert board and one bulb above each of
+the two coin mechanisms. The playfield GI branches 3J8-8/9 to 8J4 bypass that
+relay. The table's PFGI dims the playfield rendering as an artistic shortcut.
 
-Coin-lockout output 16 remains a fitted Coinco 404603-2 relay circuit.
-Preliminary PDF 14 draws two parallel coil/diode branches under 7L16 at
-7J4 pins 3/4. This establishes two windings, but not their mechanical unit
-identities. The production table has no quantity column; its one channel
-row does not establish one assembly. Physical unit quantity remains
-unspecified and is an output-semantics blocker. A complete coin-door
-assembly drawing or original, traced photograph can settle the actuator count.
+The playfield's own general illumination is always lit while the machine is on.
+No output switches it, so the definition has no device for it. Its 27 sockets
+are here for a recreation that wants them (x from the left, y from the rear):
 
-## Evidence and readiness
+| Socket | x | y |
+| --- | ---: | ---: |
+""" + sockets + """
+
+Coin-lockout output 16 drives two lockout coils in parallel, Coinco 404603-2,
+one beside each of the two coin mechanisms.
+
+## Settled questions
+
+- **Order of the A-R-D targets.** The manual's switch drawing puts 40 at the rear
+  left and 38 at the front right. The row wires on three machines, the inserts and
+  the retained table all say the reverse: 38 (A) rear left, 39 (R) middle, 40 (D)
+  front right. The table's objects carry the letters in reverse, but they pulse the
+  right addresses.
+- **Flash bulbs.** The manual's drawing does not count them. Photographs of three wired
+  undersides show two sockets on each of 6, 7, 12 and 19, joined by a wire. Four insert
+  boards show the two bulbs of 13 in the backbox. One owner has written the bulb
+  types beside the holes of the bare board, with the same result.
+- **Coin lockout.** The cabinet diagram draws two windings. Four photographed coin doors
+  have two coin mechanisms with a lockout coil each.
+- **Ramp tongue switch.** The head hides its wire on every photograph. The manual draws the
+  bracket and the ramps to one scale, and cameras fitted to two machines locate the
+  parts around it. The table's trigger lies 0.017 from the result.
+
+## Evidence
 
 The production 52-page manual and preliminary 34-page schematic manual are
 retained with immutable hashes under the external manuals root. Full matrix
 and parts tables, source-contract excerpts and tightly cropped wiring regions
-travel with this contribution. The two retained local VPX builds share the
-3rdaxis/Slydog43 ancestry. Neither exact build was launched or independently
-verified playable in this contribution. Their script mappings were checked
-against the manual and independent ROM runs; geometry remains observed.
-Exact extraction manifests record every relative path, size and SHA256 in
-case-sensitive path order, using canonical UTF8 JSON bytes plus
-newline; vpxtool reported a malformed scratched-glass PNG dimension warning.
-That warning is retained and does not change successful object extraction.
+travel with this contribution. Two retained local VPX builds share the
+3rdaxis/Slydog43 ancestry, so they do not confirm each other. Their script mappings
+agree with the pinned corpus script, the manual and the ROM runs.
 
-The spatial report inventories every located, unplaced and not-applicable
-record, raw geometry/drawing evidence, projections and remaining dimensions.
-Curator generation is independent of external paths; evidence-enabled checks
-recompute exact sources, manifests and geometry. Runtime traces use fresh
-state directories and legal existing ROMs; host-written switch readback is
-not presented as ROM evidence. Full source locators and trace hashes are in
-the definition and compact runtime evidence. Author-ready promotion is refused.
+Positions come from owners' photographs of bare boards, undersides and assembled
+machines, fitted to a flat picture of a bare playfield and each confirmed on a second
+page. The spatial report lists every read, check and projection. Runtime traces use fresh
+state directories; host-written switch readback is not presented as ROM evidence.
 """
 
 
 def products(root: Path = ROOT) -> dict[Path, bytes]:
     verify_excerpts(root)
     definition = build(root)
-    geometry = load_json(root / SPATIAL)
-    records = definition["inputs"] + definition["outputs"] + definition["displays"]
-    report = {"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID,
-              "coordinate_convention": "x = 0 left, x = 1 right; y = 0 rear/backglass, y = 1 apron; VPX/player view", "spatial_seed": SPATIAL.as_posix(),
-              "spatial_seed_sha256": sha256(root / SPATIAL), "evidence": geometry.get("report", {}),
-              "located": [{"id": d["id"], "spatial": d["spatial"]} for d in records if "placements" in d.get("spatial", {})],
-              "unplaced": [{"id": d["id"], "label": d["label"]} for d in records if "spatial" not in d],
-              "not_applicable": [{"id": d["id"], "reason": d["spatial"]["reason"]} for d in records if d.get("spatial", {}).get("status") == "not_applicable"],
-              "readiness": {"status": "partial", "missing": definition["coverage"]["missing"], "blockers": ["Complete flasher 7/12/13/19, backglass matrix-lamp 1-6 and controlled backbox/cabinet GI bulb inventories unquantified; coin-lockout output 16 physical actuator quantity unresolved despite two schematic windings", "Playfield Tilt switch 9 has no retained contact-center measurement", "Physical emitter positions and unswitched playfield GI inventory incomplete; observed mechanism projections unvalidated"]}}
-    md = f"# Grand Lizard spatial blockers\n\nStatus: **partial**. Coordinates use x = 0 left, x = 1 right, y = 0 rear, y = 1 apron.\n\n{len(report['located'])} located records; {len(report['unplaced'])} unplaced records.\n\n"
-    md += "The pinned spatial seed records exact source object paths/hashes and raw coordinates. Every placement remains observed unless independently validated by its recorded manual measurement. Render lights are not sockets. Table ancestry does not establish independence.\n\n"
-    unplaced = "; ".join(f"`{entry['id']}` ({entry['label']})" for entry in report["unplaced"])
-    md += f"Unplaced devices: {unplaced}.\n\n"
-    md += "Remaining: complete flasher 7/12/13/19, backglass matrix-lamp 1-6 and controlled backbox/cabinet GI socket counts; coin-lockout output 16 physical actuator quantity (two schematic windings do not establish mechanical units); the contact center of Playfield Tilt switch 9; physical lamp/flasher sockets and unswitched playfield GI; validation of projected sensors/effects. See the JSON report for every device, source and projection.\n"
-    return {DEFINITION: canonical_bytes(definition), SEED: canonical_bytes(definition), KNOWLEDGE: knowledge().encode("utf-8"), REPORT: canonical_bytes(report), REPORT_MD: md.encode("utf-8")}
+    report = spatial.report(definition, root)
+    return {AUTHOR_READY: canonical_bytes(definition), SEED: canonical_bytes(definition), KNOWLEDGE: knowledge(report).encode("utf-8"),
+            REPORT: canonical_bytes(report), REPORT_MD: spatial.report_markdown(report).encode("utf-8")}
 
 
 def verify_excerpts(root: Path = ROOT) -> None:
@@ -508,18 +540,17 @@ def verify_excerpts(root: Path = ROOT) -> None:
 
 
 def check(root: Path = ROOT) -> None:
-    if (root / AUTHOR_READY).exists():
-        raise RuntimeError("Grand Lizard partial curator refuses an existing author-ready artifact")
+    if (root / DEFINITION).exists():
+        raise RuntimeError(f"Grand Lizard has a stale partial record: {DEFINITION}")
     for path, expected in products(root).items():
         if not (root / path).is_file() or (root / path).read_bytes() != expected:
             raise RuntimeError(f"Grand Lizard deterministic artifact missing or drifted: {path}")
 
 
 def generate(root: Path = ROOT) -> None:
-    if (root / AUTHOR_READY).exists():
-        raise RuntimeError("Refusing to overwrite an existing author-ready Grand Lizard artifact")
     for path, payload in products(root).items():
         write_bytes(root / path, payload)
+    (root / DEFINITION).unlink(missing_ok=True)
 
 
 def verify_evidence(root: Path = ROOT) -> None:
@@ -558,9 +589,8 @@ def verify_evidence(root: Path = ROOT) -> None:
             raise RuntimeError("Grand Lizard retained table/script drifted")
     if sha256(review / "vpm-script-libs/s11.vbs") != VPM_S11_SHA256 or sha256(review / "vpm-script-libs/core.vbs") != VPM_CORE_SHA256:
         raise RuntimeError("Grand Lizard retained script library drifted")
-    from grand_lizard_spatial import verify_spatial
     from grand_lizard_runtime_evidence import build as runtime_build
-    verify_spatial(root, vpx, manuals, review)
+    spatial.verify_external(root, lambda name: Path(os.environ[name]))
     if canonical_bytes(runtime_build(review)) != (root / RUNTIME).read_bytes():
         raise RuntimeError("Grand Lizard compact runtime evidence drifted from raw runs")
     photos = review / "grand-lizard-1986/physical-photos"

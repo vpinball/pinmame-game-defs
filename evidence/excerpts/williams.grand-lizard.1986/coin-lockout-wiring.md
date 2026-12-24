@@ -1,4 +1,4 @@
-# Grand Lizard coin-lockout circuit and unresolved unit count
+# Grand Lizard coin-lockout circuit
 
 Primary source: Williams Grand Lizard Preliminary Manual, PDF 14, printed 12,
 Cabinet Wiring Diagram. The accompanying crop retains the native scan pixels
@@ -19,10 +19,8 @@ does not give a numerical inventory. A single channel label or part-number
 row therefore does not support quantity one; two winding symbols alone do
 not settle whether quantity two means two physical units.
 
-Output 16 remains fitted, with its factory relay kind, part and wiring.
-Its physical unit quantity is deliberately unspecified. A complete coin-door
-assembly drawing or an original, traced coin-door photograph is needed to
-map these windings to physical actuators and settle the total.
+The photographs of four coin doors settle it: each door has two coin mechanisms with
+one lockout coil beside each (`owner-photographs.md`). The two windings are these two coils.
 
 Method: visual transcription from native manual renders; no OCR-only cell
 readings. Transcribed by: primary curator. Reviewed: true.
