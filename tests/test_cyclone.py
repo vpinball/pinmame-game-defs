@@ -12,6 +12,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -28,11 +29,12 @@ sys.path.insert(0, str(ROOT / "src"))
 import curate_cyclone as curator  # noqa: E402
 import cyclone_data as data  # noqa: E402
 import cyclone_runtime_evidence as runtime_tool  # noqa: E402
+import cyclone_spatial as spatial  # noqa: E402
 from pinmame_game_defs.validation import validate_machine  # noqa: E402
 
 MACHINE_ID = "williams.cyclone.1988"
-DEFINITION_PATH = ROOT / "machines" / "partial" / "williams" / "cyclone-1988.json"
-AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "williams" / "cyclone-1988.json"
+DEFINITION_PATH = ROOT / "machines" / "author-ready" / "williams" / "cyclone-1988.json"
+PARTIAL_PATH = ROOT / "machines" / "partial" / "williams" / "cyclone-1988.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "williams" / "cyclone-1988.md"
 REPORT_PATH = ROOT / "reports" / "spatial" / "williams" / "cyclone-1988.json"
 EXCERPTS = ROOT / "evidence" / "excerpts" / MACHINE_ID
@@ -50,9 +52,9 @@ COIL_TEST = [1, 25, 2, 26, 3, 27, 4, 28, 5, 29, 6, 30, 7, 31, 8, 32, 9, 10, 11, 
 UNUSED_SWITCHES = {2, 12, 33, 38, 39, 40} | set(range(42, 53)) | {81, 83, 85, 86, 87, 88}
 UNUSED_SOLENOIDS = {2, 6, 8, 22, 24} | set(range(33, 45)) | {49, 50}
 BACKBOX_LAMPS = set(range(33, 49)) | set(range(55, 65))
-UNPLACED_LAMPS = set(range(1, 33)) | set(range(49, 55))
-UNPLACED_FLASHERS = {9, 15, 25, 26, 27, 28, 32}
-PLACED_FLASHERS = {29, 30, 31}
+PLAYFIELD_LAMPS = set(range(1, 33)) | set(range(49, 55))
+# Playfield bulbs per flasher circuit: the "p" half of the Solenoid Table's quantity cell.
+FLASHER_BULBS = {9: 1, 15: 3, 25: 1, 26: 1, 27: 1, 28: 2, 29: 2, 30: 2, 31: 1, 32: 1}
 SPECIALS = {17: 1, 18: 2, 19: 3, 20: 4, 21: 5}
 MODEL_NAMES = re.compile(r"\b(claude|opus|sonnet|haiku|anthropic|openai|codex|gpt[- ]?\w*|chatgpt|gemini|copilot)\b", re.IGNORECASE)
 
@@ -74,7 +76,7 @@ def cyclone_files() -> list[Path]:
 	paths += sorted(EXCERPTS.iterdir())
 	paths += sorted((ROOT / "tools" / "seeds" / "williams").glob("cyclone-1988*"))
 	paths += sorted((ROOT / "tools" / "harness-scenarios" / "system-11").glob("cycln-*.json"))
-	paths += [ROOT / "tools" / name for name in ("curate_cyclone.py", "cyclone_data.py", "cyclone_rom_name_tables.py", "cyclone_runtime_evidence.py")]
+	paths += [ROOT / "tools" / name for name in ("curate_cyclone.py", "cyclone_data.py", "cyclone_rom_name_tables.py", "cyclone_runtime_evidence.py", "cyclone_spatial.py")]
 	return paths
 
 
@@ -98,13 +100,13 @@ class CycloneDefinitionTests(unittest.TestCase):
 	def test_curator_reproduces_every_artifact(self) -> None:
 		curator.check(ROOT)
 
-	def test_definition_validates_and_stays_honestly_partial(self) -> None:
+	def test_definition_validates_as_author_ready(self) -> None:
 		self.assertEqual([], validate_machine(self.definition, ROOT))
-		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
-		self.assertEqual("observed", self.definition["coverage"]["dimensions"]["spatial_placement"])
+		self.assertEqual("author_ready", self.definition["coverage"]["status"])
+		self.assertEqual([], self.definition["coverage"]["missing"])
+		self.assertEqual({"validated"}, set(self.definition["coverage"]["dimensions"].values()))
 		self.assertEqual([], self.definition["conflicts"])
-		self.assertFalse(AUTHOR_READY_PATH.exists())
+		self.assertFalse(PARTIAL_PATH.exists())
 		machine = self.definition["machine"]
 		self.assertEqual((MACHINE_ID, 617, "G4O2b-MJpn4", "564", 1988), (machine["id"], machine["ipdb_id"], machine["opdb_id"], machine["model_number"], machine["year"]))
 		self.assertEqual({"platform": "pinmame.system-11", "hardware_generation": "0x100", "inversion_applied_by_emulator": True}, self.definition["controller"])
@@ -219,34 +221,86 @@ class CycloneDefinitionTests(unittest.TestCase):
 		solenoid_table = (EXCERPTS / "solenoid-table.md").read_text(encoding="utf-8")
 		self.assertIn("AE-23-800", solenoid_table)
 
-	def test_backbox_and_unplaced_records_are_exactly_the_disclosed_ones(self) -> None:
+	def test_every_playfield_bulb_is_placed_and_the_backbox_is_not(self) -> None:
 		for address in BACKBOX_LAMPS:
 			self.assertEqual(("not_applicable", "cabinet_or_service"), (self.lamps[address]["spatial"]["status"], self.lamps[address]["spatial"]["reason"]), address)
-		self.assertEqual(UNPLACED_LAMPS, {address for address, device in self.lamps.items() if "spatial" not in device})
-		self.assertEqual(UNPLACED_FLASHERS, {address for address, device in self.solenoids.items() if "spatial" not in device})
-		for address in PLACED_FLASHERS:
-			self.assertEqual("flasher", self.solenoids[address]["kind"])
-			self.assertEqual(1, len(self.solenoids[address]["spatial"]["placements"]), address)
+		self.assertEqual({address: 2 if address == 9 else 1 for address in PLAYFIELD_LAMPS}, {address: len(self.lamps[address]["spatial"]["placements"]) for address in set(self.lamps) - BACKBOX_LAMPS})
+		self.assertEqual(FLASHER_BULBS, {address: len(device["spatial"]["placements"]) for address, device in self.solenoids.items() if device["kind"] == "flasher"})
+		self.assertEqual(FLASHER_BULBS, {address: playfield for address, (_, playfield) in curator.FLASHLAMP_QUANTITY.items()})
+		report = load(REPORT_PATH)
+		self.assertEqual([], report["unplaced"])
+		placed = {item["id"] for item in report["located"]}
+		self.assertTrue({name for item in report["projections"] for name in item["devices"]} <= placed)
+		self.assertEqual({"status": "author_ready", "missing": [], "unresolved_conflicts": 0}, report["readiness"])
+
+	def test_playfield_gi_keeps_its_ids_and_retires_the_lights_without_a_socket(self) -> None:
 		gi = self.solenoids[10]
 		self.assertEqual("gi", gi["kind"])
-		self.assertEqual(32, len(gi["spatial"]["placements"]))
-		self.assertNotIn("quantity", gi["physical"])
-		report = load(REPORT_PATH)
-		self.assertEqual(len(UNPLACED_LAMPS) + len(UNPLACED_FLASHERS), len(report["unplaced"]))
-		self.assertEqual({("switch", 57), ("switch", 58), ("solenoid", 4), ("solenoid", 5), ("solenoid", 16)}, {(item["kind"], item["address"]) for item in report["projections"]})
-		self.assertEqual({"status": "partial", "missing": ["spatial_placement"], "unresolved_conflicts": 0}, report["readiness"])
+		self.assertEqual(35, gi["physical"]["quantity"])
+		numbers = [int(placement["id"].rsplit(".", 1)[1]) for placement in gi["spatial"]["placements"]]
+		self.assertEqual([n for n in range(1, 38) if n not in (10, 32)], numbers)
+		geometry = load(ROOT / curator.GEOMETRY)
+		anchors = geometry["anchors"]["solenoid"]["10"]
+		self.assertEqual({f"device.playfield-g-i-relay.emitter.{anchors.index(light) + 1}": light for light in ("GILight10", "GILight35")}, spatial.REMOVED)
 
-	def test_placements_are_observed_in_range_and_unique(self) -> None:
+	def test_switches_the_table_misplaces_are_recorded_where_they_were_measured(self) -> None:
+		geometry = load(ROOT / curator.GEOMETRY)
+		for address, expected in {10: 0.0655, 11: 0.0799, 32: 0.0744, 34: 0.0531}.items():
+			(place,) = self.switches[address]["spatial"]["placements"]
+			(name,) = geometry["anchors"]["switch"][str(address)]
+			item = geometry["objects"][name]
+			offset = math.dist((place["x"], place["y"]), (item["x"] / spatial.WIDTH, item["y"] / spatial.HEIGHT))
+			self.assertAlmostEqual(expected, offset, places=4, msg=str(address))
+		coil = self.solenoids[1]["spatial"]["placements"][0]
+		switch = self.switches[10]["spatial"]["placements"][0]
+		self.assertEqual((switch["x"], switch["y"]), (coil["x"], coil["y"]))
+
+	def test_positions_outside_their_controls_state_the_four_values(self) -> None:
+		report = load(REPORT_PATH)
+		positions = report["measurements"]["photo_register"]["positions"]
+		outside = {name for name, item in positions.items() if "extrapolation" in item}
+		self.assertEqual({"device.boomerang-flashers.emitter.3", "device.playfield-g-i-relay.emitter.16", "device.playfield-g-i-relay.emitter.28"}, outside)
+		notes = {device["id"]: device["physical"]["notes"] for device in self.definition["outputs"]}
+		markdown = REPORT_PATH.with_suffix(".md").read_text(encoding="utf-8")
+		for name in outside:
+			text = spatial.extrapolation(positions[name])
+			self.assertIn(text, notes[spatial.split(name)[0]])
+			self.assertIn(f"`{name}` lies {text}", markdown)
+
+	def test_comet_windows_run_left_to_right_on_the_rear_panel(self) -> None:
+		places = [self.lamps[address]["spatial"]["placements"][0] for address in range(27, 33)]
+		self.assertEqual({0.0}, {place["y"] for place in places})
+		self.assertEqual(sorted(place["x"] for place in places), [place["x"] for place in places])
+
+	def test_spatial_checks_refuse_a_moved_reading_and_a_changed_seed(self) -> None:
+		seeds = spatial.read_seeds(ROOT)
+		table = spatial.table_points(self.definition)
+		rows, _ = spatial.resolve(copy.deepcopy(seeds), table)
+		self.assertEqual({"validated"}, {row["status"] for row in rows.values()})
+		moved = copy.deepcopy(seeds)
+		moved["register"]["objects"]["Sw14"]["x"] += 100
+		with self.assertRaises(ValueError):
+			spatial.resolve(moved, table)
+		shifted = dict(table)
+		shifted["switch.matrix-31.sensor"] = (0.9, 0.9)
+		rows, _ = spatial.resolve(copy.deepcopy(seeds), shifted)
+		self.assertEqual("observed", rows["switch.matrix-31.sensor"]["status"])
+		changed = {**spatial.SEEDS, "callouts": (spatial.SEEDS["callouts"][0], "f" * 64)}
+		with mock.patch.object(spatial, "SEEDS", changed):
+			with self.assertRaisesRegex(RuntimeError, "spatial evidence absent or changed"):
+				spatial.read_seeds(ROOT)
+
+	def test_placements_are_validated_in_range_and_unique(self) -> None:
 		identifiers = []
 		for collection in ("inputs", "outputs"):
 			for device in self.definition[collection]:
 				spatial = device.get("spatial")
 				if not spatial or spatial["status"] == "not_applicable":
 					continue
-				self.assertEqual("observed", spatial["status"], device["id"])
+				self.assertEqual("validated", spatial["status"], device["id"])
 				for placement in spatial["placements"]:
 					identifiers.append(placement["id"])
-					self.assertEqual("observed", placement["provenance"]["status"], placement["id"])
+					self.assertEqual("validated", placement["provenance"]["status"], placement["id"])
 					self.assertEqual("playfield", placement["space"])
 					for axis in ("x", "y"):
 						value = placement[axis]
@@ -336,7 +390,7 @@ class CycloneDefinitionTests(unittest.TestCase):
 	def test_check_refuses_drift_and_generation_refuses_an_author_ready_record(self) -> None:
 		products = curator.products(ROOT)
 		drifted = dict(products)
-		drifted[curator.DEFINITION] = products[curator.DEFINITION] + b" "
+		drifted[curator.AUTHOR_READY] = products[curator.AUTHOR_READY] + b" "
 		with mock.patch.object(curator, "products", return_value=drifted):
 			with self.assertRaisesRegex(RuntimeError, "missing or drifted"):
 				curator.check(ROOT)
@@ -344,7 +398,9 @@ class CycloneDefinitionTests(unittest.TestCase):
 			root = Path(temporary)
 			(root / curator.AUTHOR_READY).parent.mkdir(parents=True)
 			(root / curator.AUTHOR_READY).write_bytes(b"{}\n")
-			with mock.patch.object(curator, "products", return_value=products):
+			partial = {path: payload for path, payload in products.items() if path != curator.AUTHOR_READY}
+			partial[curator.DEFINITION] = products[curator.AUTHOR_READY]
+			with mock.patch.object(curator, "products", return_value=partial):
 				with self.assertRaisesRegex(RuntimeError, "stale opposing-status record"):
 					curator.check(root)
 				with self.assertRaisesRegex(RuntimeError, "Refusing to overwrite an author-ready Cyclone record"):
@@ -419,6 +475,13 @@ class CycloneRetainedEvidenceTests(unittest.TestCase):
 		if not (vpx / geometry["table"]["extraction"]).is_dir():
 			self.skipTest("the retained Cyclone table extraction is not under this VPX sources root")
 		curator.verify_geometry(vpx, ROOT)
+		spatial.verify_external(ROOT, vpx, None)
+
+	def test_retained_photographs_and_readings(self) -> None:
+		review = self._root("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not (review / MACHINE_ID / "photos").is_dir():
+			self.skipTest("the retained Cyclone photographs are not under this review-artifacts root")
+		spatial.verify_external(ROOT, None, review)
 
 	def test_rom_name_tables_decode_to_the_excerpt(self) -> None:
 		roms = self._root(curator.ROM_LIBRARY_VARIABLE)

@@ -3,10 +3,11 @@
 
 The reviewed manual tables and the ROM's own name tables live in ``cyclone_data.py``, the excerpts under
 ``evidence/excerpts/williams.cyclone.1988/``, the compact runtime evidence in ``evidence/runtime/system-11/`` and the
-retained table's geometry in ``tools/seeds/williams/cyclone-1988-geometry.json``. Generation reads none of the
+retained table's geometry in ``tools/seeds/williams/cyclone-1988-geometry.json``. ``cyclone_spatial.py`` settles the
+positions from the manual's location drawings and owners' photographs. Generation reads none of the
 external roots, so ``--regenerate`` reproduces the definition, the knowledge note and the spatial reports byte for
 byte and ``--check`` refuses any drift. ``--verify-evidence`` re-derives every retained artifact (manual, IPDB page,
-script library, raw harness runs, table geometry and, when ``PINMAME_ROM_LIBRARY_ROOT`` is set, the ROM name
+script library, raw harness runs, table geometry, photographs and, when ``PINMAME_ROM_LIBRARY_ROOT`` is set, the ROM name
 tables) from the configured roots; ``--write-extraction-manifest`` and ``--verify-extraction`` maintain the retained
 table extraction's full-file manifest. An existing author-ready record is never overwritten by a partial one.
 
@@ -40,6 +41,7 @@ from pinmame_flipper_column import (  # noqa: E402
 	vpm_staged_flipper_notes,
 )
 import cyclone_data as data  # noqa: E402
+import cyclone_spatial as spatial_evidence  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 MACHINE_ID = data.MACHINE_ID
@@ -72,6 +74,7 @@ SCRIPT = "vpx-script.cyclone.v1-5"
 LIBRARY = VPM_LIBRARY_SOURCE
 TABLE = "vpx-table.cyclone.v1-5"
 EXTRACTION = "vpx-extraction.cyclone.v1-5"
+PHOTOS = spatial_evidence.PHOTOS
 
 MANUAL_FILENAME = "Williams_1988_Cyclone_Manual_Schematics.pdf"
 PARTS_FILENAME = "Williams_1988_Cyclone_Parts_Manual.pdf"
@@ -100,12 +103,13 @@ EXCERPT_FILES = {
 	"script-library": ("script-library.md", "s11.vbs lines 1 and 18-40, cabinet and flipper constants"),
 	"service-bulletins": ("service-bulletins.md", "Service Bulletin Book PDF pages 7-12: SS47 (Mystery Wheel stepper control assembly and schematic), SS49 (post and ring at the Cyclone ramp), SS50 (Ferris wheel belt) and SS52 (Spookhouse ramp bracket)"),
 	"parts-assemblies": ("parts-assemblies.md", "Parts Information Manual PDF pages 10, 13, 14, 15 and 17 (printed CYCLONE 8, 11, 12, 13 and 15): the top playfield panel and Mystery Wheel opto positioner boards, the jet bumper coil, Ferris wheel, kicker arm, kickbig and Mystery Wheel carousel assemblies"),
+	"placement-method": ("placement-method.md", "The photo register, the callout check, the cameras and what the undersides show"),
 }
 EXCERPT_DIGESTS = {
 	"switch-matrix": "a78d4a39f07f3f21598719f7645e2c76b2af3dcafb4725e2196af77938aa8700",
 	"lamp-matrix": "3f061d3f0a630d5a36410c43d3a7319db6eb60b0eea3ec1c2428244763c0bc0e",
 	"solenoid-table": "f88763ec175a35bb652ea635c2e094af9ed1ae1ad8dbce0450e939e6f005b95e",
-	"location-parts-lists": "58631384addf747b0a08d3ffd4c3bbc4de59b34a50479590d9d8631b9faf4062",
+	"location-parts-lists": "5f177a4323416fbe6ca56d7ee1093e75e4888839eab1cac5fc97cd831a604534",
 	"operation-and-diagnostics": "ff926844e3f8b18b3a1935d6d8d81673e7d48b50b69aeffd17b938df40ec33c4",
 	"rom-name-tables": "bf7ded904f62a11598e335e0a941824421d10c534b8229d3fe8436cc093fe90c",
 	"pinmame-contract": "4db36e6d89df5ca4815af0a710e0ab02a74f7d71580cac13f889192eeb12edc7",
@@ -113,6 +117,7 @@ EXCERPT_DIGESTS = {
 	"script-library": "90a380664f1de4f5602e7985f02d7a45294ecfd372315be8aa0f6cc4911cf06b",
 	"service-bulletins": "c55db6cc9a0a557fd5f3503df0041b77248806eb4185b9052d84c4db1e21706d",
 	"parts-assemblies": "c5b67a11e8a374125de870ca0582c0980e42b1dc33688d10883c1b78b5be470d",
+	"placement-method": "b14edfd9118819b873e94dc6275253102ac2dda9df8b39db6201b16d51857528",
 }
 MANUAL_EXCERPTS = ("switch-matrix", "lamp-matrix", "solenoid-table", "location-parts-lists", "operation-and-diagnostics")
 
@@ -340,31 +345,36 @@ LAMP_LABELS = {address: data.LAMP_MATRIX[address] for address in range(1, 65)}
 # ---------------------------------------------------------------- spatial
 
 SPATIAL_REFS = (TABLE, SCRIPT, MANUAL)
-PROJECTIONS = {
-	("switch", 57): (
+SWITCH_POSITION_NOTES = {
+	10: "The retained table's kicker Outhole stands 0.066 away, at the drain itself.",
+	11: (
+		"The microswitch sits on the clear ball channel under the playfield; the ball that drops through the cellar hole "
+		"behind the drop target rolls over it on its way to the kickbig. The retained table's trigger sw11 stands at the cellar hole "
+		"in the playfield face instead."
+	),
+	32: "The retained table's trigger sw32 stands 0.074 away on the ramp.",
+	34: "The retained table's trigger sw34 stands 0.053 away on the ramp.",
+	57: (
 		"The Switches list gives the left lane-change switch its own part (B-9951-1) apart from the cabinet Flipper Button "
-		"(SW-10A-48), and the switch drawing's (PDF 40) balloon 57 points at the left flipper's pivot, so it is placed "
-		"at the table's LeftFlipper pivot; where on the flipper assembly the switch is mounted is not printed. A consumer "
-		"drives 84, not 57."
+		"(SW-10A-48); where on the flipper assembly it is mounted is not printed, so it is placed at the flipper's shaft. A "
+		"consumer drives 84, not 57."
 	),
-	("switch", 58): (
+	58: (
 		"The Switches list gives the right lane-change switch its own part (B-9951) apart from the cabinet Flipper Button "
-		"(SW-10A-48), and the switch drawing's (PDF 40) balloon 58 points at the right flipper's pivot, so it is placed "
-		"at the table's RightFlipper pivot; where on the flipper assembly the switch is mounted is not printed. A consumer "
-		"drives 82, not 58."
-	),
-	("solenoid", 4): (
-		"The Boomerang Kickbig coil sits under the kickbig its switch 13 reports; the placement is the sw13 kicker the "
-		"script both reads and kicks."
-	),
-	("solenoid", 5): (
-		"The drop-target reset coil sits under the target; the placement is the Sw18 drop target it raises."
-	),
-	("solenoid", 16): (
-		"The Ferris wheel motor is part of the C-11900 Ferris Wheel/Motor Assembly; the placement is the position of the "
-		"table's RedWheel primitive, the wheel its FWTimer rotates. Where the motor sits in the assembly is not printed."
+		"(SW-10A-48); where on the flipper assembly it is mounted is not printed, so it is placed at the flipper's shaft. A "
+		"consumer drives 82, not 58."
 	),
 }
+# Placements that stand for a device rather than mark its own socket or contact.
+PROJECTIONS = [
+	{"devices": ["switch.matrix-57", "switch.matrix-58"], "disclosure": "the lane-change switches are placed at the shafts of their flippers; where on the assembly each is mounted is not printed"},
+	{"devices": ["switch.matrix-60", "switch.matrix-61", "switch.matrix-62", "switch.matrix-63", "switch.matrix-64"], "disclosure": "the switches of the jet bumpers and kickers are placed at the centre of the bumper and at the middle of the kicker"},
+	{"devices": ["device.outhole-kicker"], "disclosure": "the coil is placed at the outhole switch, where its arm meets the ball"},
+	{"devices": ["device.boomerang-kickbig", "device.ball-shooter-kickbig", "device.center-drop-target-reset"], "disclosure": "each coil is placed at the kickbig or drop target it moves"},
+	{"devices": ["device.ferris-wheel-motor-relay"], "disclosure": "the relay is placed at the wheel its motor turns"},
+	{"devices": ["device.boomerang-flashers"], "disclosure": "placement 3 is the visible end of the socket; the kickbig's plate covers the bulb"},
+	{"devices": [f"lamp.matrix-{n}" for n in range(27, 33)] + ["device.ferris-wheel-flashers", "device.top-middle-left-eye-flashers"], "disclosure": "the COMET windows, the second Ferris Wheel dome and the Left Eye dome are on the panel that stands behind the playfield, so their y is 0"},
+]
 
 
 def load_geometry(root: Path) -> dict[str, Any] | None:
@@ -393,25 +403,6 @@ def located(identifier: str, role: str, names: list[str], geometry: dict[str, An
 			"provenance": provenance(*SPATIAL_REFS, status="observed"),
 		})
 	return {"status": "observed", "placements": points}
-
-
-def placement_note(kind: str, address: int, names: list[str]) -> str:
-	if (kind, address) in PROJECTIONS:
-		return " Placement: " + PROJECTIONS[(kind, address)]
-	if kind == "solenoid" and address == 10:
-		return (
-			f" Placement: the {len(names)} lights of the retained table's GI collection that model a bulb (is_bulb_light and "
-			"show_bulb_mesh both set), which SolGI switches from this output; GILight32-34 and 36-38 and the GI2 plastic "
-			"lights model no bulb and are left out. A table's G.I. grouping is not the machine's wiring, so the placements "
-			"stay observed and no quantity is asserted."
-		)
-	if kind == "solenoid" and address in (29, 30, 31):
-		dome = {29: "Flasher29p", 30: "Flasher30pb", 31: "Flasher31p"}[address]
-		return (
-			f" Placement: the table's light F{address}, which Flash{address} drives, under the flasher dome {dome} within "
-			"2 units of it; it is one of the circuit's playfield bulbs."
-		)
-	return f" Placement: the retained table's {names[0]}, which the script binds to this address."
 
 
 # ---------------------------------------------------------------- inputs
@@ -563,7 +554,8 @@ def build_inputs(geometry: dict[str, Any] | None) -> list[dict[str, Any]]:
 				spatial = located(identifier, "sensor", names, geometry)
 				if spatial is not None:
 					device["spatial"] = spatial
-					notes += placement_note("switch", address, names)
+					if address in SWITCH_POSITION_NOTES:
+						notes += " " + SWITCH_POSITION_NOTES[address]
 		physical["notes"] = notes
 		device["physical"] = physical
 		device["provenance"] = provenance(*refs)
@@ -750,7 +742,9 @@ def build_outputs(geometry: dict[str, Any] | None) -> list[dict[str, Any]]:
 		elif address == 10:
 			notes += (
 				" The relay (5580-09555-01 on the C-11998-1 relay board under the playfield, the list's footnote) switches the "
-				"playfield general illumination; energized means G.I. off. The manual prints no G.I. bulb count or layout."
+				"playfield general illumination; energized means G.I. off. The manual prints no G.I. bulb count; the photographed undersides show 35 "
+				"sockets. The table's lights GILight10 and GILight35 stand where no photographed board has a socket, so "
+				"placements 10 and 32 are retired."
 			)
 			roles = ["gi.playfield"]
 		elif address == 11:
@@ -758,7 +752,7 @@ def build_outputs(geometry: dict[str, Any] | None) -> list[dict[str, Any]]:
 				" The relay (5580-09555-01) switches the backglass general illumination; its drive leaves through the backbox "
 				"connector 6J3-1. Energized means G.I. off."
 			)
-			roles = ["gi.backbox"]
+			roles = ["gi.backbox", "cabinet.insert-panel"]
 			spatial = na("cabinet_or_service", MANUAL)
 		elif address == 12:
 			notes += (
@@ -788,12 +782,22 @@ def build_outputs(geometry: dict[str, Any] | None) -> list[dict[str, Any]]:
 			roles = ["cabinet.backbox-toy"]
 			spatial = na("cabinet_or_service", MANUAL)
 		elif address == 15:
-			notes += " Three #1251 lamps on the playfield at the boomerang loop; pinned PinMAME types the output as a #89 bulb."
+			notes += (
+				" Three #1251 lamps under the playfield beside the windows of the boomerang channel; pinned PinMAME types the "
+				"output as a #89 bulb. The bulb of placement 3 is hidden by the kickbig's plate."
+			)
 		elif address == 16:
 			notes += (
 				" The output energizes a relay (5580-12145-01 on the C-11902-1 relay board under the playfield, the list's "
 				"footnote) that switches the Ferris wheel motor (14-7941-3, C-11900 Ferris Wheel/Motor Assembly). The matrix "
 				"has no Ferris wheel position switch. See the Ferris wheel mechanism."
+			)
+		elif address in (27, 30):
+			side, dome, other = ("right", "Flasher27p", "left one to 30") if address == 27 else ("left", "Flasher30p", "right one to 27")
+			notes += (
+				f" The panel behind the playfield carries two domes. The retained table gives the {side} one ({dome}) to this "
+				f"circuit and the {other}, as the names Top mid (27) and Ferris Wheel (30) have it: the right dome stands near "
+				"the middle of the panel, the left one behind the wheel."
 			)
 		if address in SOLENOID_RUNTIME:
 			notes += " " + SOLENOID_RUNTIME[address]
@@ -806,8 +810,6 @@ def build_outputs(geometry: dict[str, Any] | None) -> list[dict[str, Any]]:
 			names = anchors(geometry, "solenoid", address)
 			role = "emitter" if kind in ("flasher", "gi", "lamp") else "effect"
 			spatial = located(identifier, role, names, geometry)
-			if spatial is not None:
-				notes += placement_note("solenoid", address, names)
 		if address in PARTS_MANUAL_COILS or address in (13, 14, 16):
 			refs = (*refs, PARTS)
 		if address in (13, 14):
@@ -877,18 +879,16 @@ def build_outputs(geometry: dict[str, Any] | None) -> list[dict[str, Any]]:
 		else:
 			if 27 <= address <= 32:
 				notes += (
-					" The Lamps drawing's balloon 27-32 points above the rear rail, at the panel standing at the top of the "
-					"playfield; the retained table also models the COMET lamps there, on its back panel."
+					" One of the six COMET value windows on the panel that stands behind the playfield; the Lamps drawing's balloon "
+					"27-32 points at it. The windows carry their values in print, 20K to 1 MILLION from left to right. The panel stands at "
+					"y = 0."
 				)
-			notes += (
-				" A playfield lamp. It has no placement: no retained Cyclone table models a bulb for it (the lights vpmMapLights "
-				"binds to the lamps model none), so no table marks its socket."
-			)
+			notes += " A playfield lamp."
 		physical: dict[str, Any] = {"notes": notes}
 		if address == 9:
 			physical["notes"] += (
 				" The Lamp-Matrix Table marks this cell alone with a boxed 2 and the legend \"Two Lamps\", so the address "
-				"drives two bulbs."
+				"drives two bulbs: two sockets on one bracket under the arrow insert."
 			)
 			physical["quantity"] = 2
 		device["physical"] = physical
@@ -1075,6 +1075,8 @@ def excerpt_records(root: Path = ROOT) -> dict[str, dict[str, Any]]:
 		}
 		if key == "rom-name-tables":
 			record.update(method="mixed", transcribed_by="tools/cyclone_rom_name_tables.py, checked against the Switch Levels, Single Lamps and Coil Test displays")
+		elif key == "placement-method":
+			record.update(transcribed_by="curator, summarizing the measurements in the spatial seeds")
 		elif key in ("pinmame-contract", "script-contract", "script-library"):
 			record.update(method="manual", transcribed_by="curator, copied verbatim from the pinned source")
 		records[key] = record
@@ -1247,6 +1249,20 @@ def build_sources(root: Path, geometry: dict[str, Any] | None) -> list[dict[str,
 			"excerpts": [excerpts["script-library"]],
 		},
 	]
+	sources.append({
+		"id": PHOTOS, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/cyclone-refreshtoration#post-9123737",
+		"sha256": spatial_evidence.FOLDERS["photos"], "acquired_at": "2026-12-24T17:53:05Z",
+		"locator": (
+			"Owners' photographs from Pinside posts 9123737 (underside of a stripped original board), 9128290 and 9162461 (undersides "
+			"of the new board that replaced it), 9152692 and 9153772 (its rear from above) and from the Pinside machine gallery "
+			"(both halves of a second machine's underside, the rears of two machines). Retained under "
+			f"external:pinmame-review-artifacts/{MACHINE_ID}/photos/ with sources.json, which gives every picture's address and "
+			f"digest; manifest SHA-256 {spatial_evidence.FOLDERS['photos']}. The readings are retained beside them in "
+			f"placement-reads/, manifest SHA-256 {spatial_evidence.FOLDERS['placement-reads']}."
+		),
+		"license": "NOASSERTION", "attribution": "Pinside members; each post id is in its file name",
+		"rights": "NOASSERTION; retained for local research, not redistributed", "excerpts": [excerpts["placement-method"]],
+	})
 	if geometry is not None:
 		table = geometry["table"]
 		bounds = geometry["bounds"]
@@ -1260,8 +1276,8 @@ def build_sources(root: Path, geometry: dict[str, Any] | None) -> list[dict[str,
 					f"{table['embedded_script_sha256']}) is the pinned corpus script without the corpus copy's Thalamus comment block "
 					"and with UseSolenoids = True, apart from indentation and text encoding. "
 					f"Exact playfield bounds left={bounds['left']} top={bounds['top']} right={bounds['right']} bottom={bounds['bottom']}. "
-					"Geometry authority for the script-bound objects; neither of the two other retained Cyclone tables models a "
-					"lamp bulb either."
+					"Geometry authority for the script-bound objects; its insert lights mark the inserts, but no "
+					"Cyclone table models a lamp bulb."
 				),
 				"license": "NOASSERTION", "rights": "NOASSERTION", "attribution": "melon; Sliderpoint",
 			},
@@ -1342,30 +1358,34 @@ def build_definition(root: Path = ROOT) -> dict[str, Any]:
 	inputs = build_inputs(geometry)
 	outputs = build_outputs(geometry)
 	mechanisms, relationships = build_mechanisms()
-	missing = [] if geometry is not None and geometry.get("complete") else ["spatial_placement"]
 	definition = {
 		"format": "pinmame-machine-definition", "schema_version": 2,
 		"machine": {
 			"id": MACHINE_ID, "name": "Cyclone", "manufacturer": "Williams", "year": 1988, "kind": "physical_pinball",
 			"model_number": "564", "ipdb_id": 617, "opdb_id": "G4O2b-MJpn4",
-			**({"playfield": geometry["playfield"] | {"provenance": provenance(TABLE, status="observed")}} if geometry is not None else {}),
+			**({"playfield": geometry["playfield"] | {"provenance": provenance(TABLE, PHOTOS)}} if geometry is not None else {}),
 		},
 		"controller": {"platform": "pinmame.system-11", "hardware_generation": "0x100", "inversion_applied_by_emulator": True},
 		"coverage": {
-			"status": "partial" if missing else "author_ready", "missing": missing,
+			"status": "partial", "missing": ["spatial_placement"],
 			"dimensions": {
 				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated",
 				"physical_wiring": "validated", "mechanisms": "validated", "variant_coverage": "validated",
 				"recreation_knowledge": "validated", "display_inventory": "validated", "diagnostic_enumeration": "validated",
 				"runtime_observation": "validated", "causal_exercise": "validated", "emulator_normalization": "validated",
-				"spatial_placement": "validated" if not missing else ("observed" if geometry is not None else "unknown"),
+				"spatial_placement": "observed",
 			},
 		},
 		"drivers": build_drivers(root), "inputs": inputs, "outputs": outputs, "displays": displays(),
 		"mechanisms": mechanisms, "relationships": relationships, "sources": build_sources(root, geometry),
 		"knowledge": {"path": KNOWLEDGE.as_posix(), "status": "complete"}, "conflicts": [],
 	}
-	identifiers = [device["id"] for device in definition["inputs"] + definition["outputs"]]
+	spatial_evidence.apply(definition, root)
+	devices = definition["inputs"] + definition["outputs"]
+	if all(device.get("spatial", {}).get("status") in ("validated", "not_applicable") for device in devices if device["binding"]["group"] != "pinmame.input.dip"):
+		definition["coverage"].update(status="author_ready", missing=[])
+		definition["coverage"]["dimensions"]["spatial_placement"] = "validated"
+	identifiers = [device["id"] for device in devices]
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
 	if duplicates:
 		raise RuntimeError(f"Cyclone device identifiers are not unique: {duplicates}")
@@ -1373,22 +1393,6 @@ def build_definition(root: Path = ROOT) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------- spatial report
-
-SPATIAL_BLOCKERS = [
-	"Playfield lamps 1-32 and 49-54 have no placement: none of the three retained Cyclone tables models a lamp bulb. "
-	"vpmMapLights binds every lamp to insert-overlay lights (lNa, lNa1) that set no bulb mesh, and the COMET lamps 27-32 "
-	"sit on the table's back panel above the playfield. A table that models the insert bulbs, or the manual's lamp "
-	"drawing (PDF 43) measured balloon by balloon, would place them.",
-	"Flasher circuits 9 (Spins Mystery Wheel), 15 (Boomerang, three #1251 lamps), 25, 26, 27, 28 and 32 have no "
-	"placement, and 29 and 30 have one of their two playfield bulbs placed: the retained tables light these through "
-	"lights with no flasher dome on the playfield (27's dome Flasher27p and 30's Flasher30p stand on the back panel above "
-	"the playfield), and 9 has no light at all.",
-	"No placement has been checked against the manual's numbered switch (PDF 40), lamp (PDF 43) and solenoid (PDF 44) "
-	"drawings with a callout check, so every table placement stays observed.",
-	"Solenoid 10 (playfield G.I.): the placements are the 32 bulb-modelling lights of the table's GI collection; the "
-	"manual prints no G.I. bulb count or layout, so they stay observed without a quantity.",
-]
-
 
 def build_report(definition: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
 	records = [*definition["inputs"], *definition["outputs"], *definition["displays"]]
@@ -1408,15 +1412,17 @@ def build_report(definition: dict[str, Any], root: Path = ROOT) -> dict[str, Any
 			{"id": r["id"], "reason": r["spatial"]["reason"]}
 			for r in records if isinstance(r.get("spatial"), dict) and r["spatial"].get("status") == "not_applicable"
 		],
-		"projections": [{"kind": kind, "address": address, "disclosure": text} for (kind, address), text in sorted(PROJECTIONS.items())] if geometry is not None else [],
+		"projections": PROJECTIONS,
 		"excluded_objects": [
-			"Insert-overlay lights lNa and lNa1 that vpmMapLights binds to the playfield lamps: no bulb mesh",
+			"Insert-overlay lights lNa and lNb beside the insert light lNa1 of each playfield lamp",
 			"Lights L27-L32 and the COMET overlays on the back panel, and l57-l64 on the backglass, above or behind the playfield",
 			"GILight32-34, GILight36-38 and the GI2 plastic lights: GI-collection lights that model no bulb",
-			"Flasher domes Flasher27p and Flasher30p and their lights on the back panel at y < 0, off the playfield plane",
-			"Lights F25, F25b, F26, F28, F29b-F29d, F30b-F30d, F31b, F32-F32c and Flash15a-c: no flasher dome or bulb",
+			"GILight10 and GILight35: bulb-modelling lights of the GI collection where no photographed board has a socket",
+			"Flasher domes Flasher27p and Flasher30p and their lights on the back panel at y < 0; the domes were located on photographs",
+			"Lights F25b, F29b-F29d, F30b-F30d, F31b, F32-F32c and Flash15a-c: glow effects away from the sockets",
+			"Kicker Outhole and triggers sw11, sw32 and sw34: the switches they stand for were found elsewhere",
 		],
-		"blockers": SPATIAL_BLOCKERS,
+		"measurements": spatial_evidence.summary(definition, root),
 		"readiness": {"status": definition["coverage"]["status"], "missing": definition["coverage"]["missing"], "unresolved_conflicts": 0},
 	}
 
@@ -1430,13 +1436,25 @@ def render_report(report: dict[str, Any]) -> str:
 	if report["geometry_seed"]:
 		lines += [f"Geometry seed `{report['geometry_seed']}` SHA-256 `{report['geometry_seed_sha256']}`.", ""]
 	lines += [
-		"A placement is the centre of the table object the known-working script binds to the address: a trigger, kicker, hit "
-		"target, rubber, bumper, slingshot wall or flipper for a switch; the bumpers, slingshot walls and kickers for their "
-		"coils; a light under a modelled flasher dome for a flasher; and the bulb-modelling lights of the GI collection for "
-		"the playfield G.I. Lights with no bulb or dome mark no socket and take no placement.", "",
-		"## Blockers", "",
+		"Three checks settle the placements. The photo register finds each hole, window or socket on the table's flat picture of "
+		"the playfield and on photographs of the undersides of three boards. The callout check fits the manual's three location drawings to "
+		"the playfield and compares the end of each numbered leader. Cameras solved from photographs taken at an angle locate the "
+		"parts above the board and on the panel behind it. Where a table object lies within "
+		f"{spatial_evidence.TABLE_AGREEMENT} of the measurement its exact coordinate is recorded, otherwise the measurement. The "
+		"excerpt `placement-method.md` describes the pictures; the JSON report lists every offset.", "",
 	]
-	lines += [f"- {b}" for b in report["blockers"]]
+	measured = report["measurements"]
+	lines += [
+		f"- Photo register: {len(measured['photo_register']['positions'])} positions on {len(measured['photo_register']['pages'])} pictures, limit {measured['photo_register']['limit']}.",
+		*(
+			f"  - `{name}` lies {spatial_evidence.extrapolation(item)}."
+			for name, item in sorted(measured["photo_register"]["positions"].items()) if "extrapolation" in item
+		),
+		f"- Callout check: {len(measured['drawing_callouts']['placements'])} placements against {len(measured['drawing_callouts']['pages'])} drawings, limit {measured['drawing_callouts']['limit']}; excluded callouts:",
+		*(f"  - {name}: {reason}" for name, reason in sorted(measured["drawing_callouts"]["excluded"].items())),
+		f"- Cameras: {len(measured['photo_cameras']['parts'])} parts on {len(measured['photo_cameras']['photos'])} photographs.",
+		"- Retired placements: " + ", ".join(f"`{name}` ({light})" for name, light in measured["retired_placements"].items()) + ": no photographed board has a socket there.",
+	]
 	lines += ["", "## Placed devices", "", "| Device | Binding | Placements |", "| --- | --- | --- |"]
 	lines += [
 		f"| `{r['id']}` | {r['binding']['group']} {r['binding']['device']} | "
@@ -1444,10 +1462,11 @@ def render_report(report: dict[str, Any]) -> str:
 		for r in report["located"]
 	]
 	if report["projections"]:
-		lines += ["", "## Projections", ""] + [f"- {p['kind']} {p['address']}: {p['disclosure']}" for p in report["projections"]]
+		lines += ["", "## Projections", ""] + [f"- {', '.join(p['devices'])}: {p['disclosure']}" for p in report["projections"]]
 	lines += ["", "## Excluded table objects", ""] + [f"- {item}" for item in report["excluded_objects"]]
-	lines += ["", "## Unplaced devices", "", "| Device | Label |", "| --- | --- |"]
-	lines += [f"| `{r['id']}` | {r['label']} |" for r in report["unplaced"]]
+	if report["unplaced"]:
+		lines += ["", "## Unplaced devices", "", "| Device | Label |", "| --- | --- |"]
+		lines += [f"| `{r['id']}` | {r['label']} |" for r in report["unplaced"]]
 	lines.append("")
 	return "\n".join(lines)
 
@@ -1600,6 +1619,7 @@ def verify_evidence(root: Path = ROOT) -> None:
 		if canonical_bytes(evidence[game]) != (root / path.relative_to(runtime.ROOT)).read_bytes():
 			raise RuntimeError(f"Cyclone raw runtime evidence disagrees with the compact evidence: {path.name}")
 	verify_geometry(vpx, root)
+	spatial_evidence.verify_external(root, vpx, review)
 	rom_root = os.environ.get(ROM_LIBRARY_VARIABLE)
 	if rom_root:
 		verify_rom_tables(Path(rom_root), root)

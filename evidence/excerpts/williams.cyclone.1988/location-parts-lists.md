@@ -7,7 +7,8 @@ Retained renders: `external:pinmame-manuals/by-machine/williams.cyclone.1988/ren
 `p-44.png` and `p-45.png` (300 dpi).
 
 Each list is printed beside a playfield drawing with numbered balloons. The lists are transcribed whole; the
-drawings are not, and no placement in the definition is taken from them.
+drawings are not. The ends of their numbered leaders, read separately, are in
+`tools/seeds/williams/cyclone-1988-callouts.json`.
 
 ## Switches (PDF page 40)
 

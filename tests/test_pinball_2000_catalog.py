@@ -83,14 +83,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Fathom's too.
 		# Stargate's too.
 		# The Sopranos' too.
+		# Cyclone's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 82,
+				"author_ready_count": 83,
 				"driver_count": 2981,
 				"game_count": 819,
 				"machine_count": 842,
 				"non_game_count": 23,
-				"partial_count": 734,
+				"partial_count": 733,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

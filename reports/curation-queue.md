@@ -304,7 +304,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 298 | 1988 | Slalom Code 0.3 | Stargame | partial | 6% |
 | 299 | 1988 | Space Team | Tecnoplay | partial | 13% |
 | 300 | 1988 | Banzai Run | Williams | partial | 19% |
-| 301 | 1988 | Cyclone | Williams | partial | 94% |
+| 301 | 1988 | Cyclone | Williams | author_ready | 100% |
 | 302 | 1988 | Jokerz! | Williams | partial | 19% |
 | 303 | 1988 | Swords of Fury | Williams | partial | 94% |
 | 304 | 1988 | Taxi | Williams | partial | 75% |
