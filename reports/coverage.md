@@ -2,13 +2,13 @@
 
 PinMAME revision: `46e1a01a0f73dc5ce163d98db1ae435883ecc450`
 
-Author-ready coverage: **55 / 818 physical-machine records (6.7237%)**
+Author-ready coverage: **56 / 818 physical-machine records (6.8460%)**
 
 - In-scope drivers: 2981
 - Catalog records: 841 (23 diagnostic/system-software records excluded from game coverage)
 - Explicit stubs: 17
-- Partial definitions: 746
-- Author-ready definitions: 55
+- Partial definitions: 745
+- Author-ready definitions: 56
 - Completion gate: FAIL
 
 Stubs and partial definitions are not usable completion credit. A clone driver contributes coverage only through its fully resolved physical-machine definition.

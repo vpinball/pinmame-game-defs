@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 PARTIAL_PATH = ROOT / "machines" / "partial" / "williams" / "high-speed-1986.json"
 AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "williams" / "high-speed-1986.json"
-DEFINITION_PATH = PARTIAL_PATH
+DEFINITION_PATH = AUTHOR_READY_PATH
 SEED_PATH = ROOT / "tools" / "seeds" / "williams" / "high-speed-1986.json"
 CALLOUT_SEED_PATH = ROOT / "tools" / "seeds" / "williams" / "high-speed-1986-callouts.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "williams" / "high-speed-1986.md"
@@ -72,7 +72,7 @@ class HighSpeedDefinitionTests(unittest.TestCase):
 		cls.solenoids = bindings(cls.definition, "outputs", "pinmame.output.solenoid")
 		cls.lamps = bindings(cls.definition, "outputs", "pinmame.output.lamp")
 
-	def test_partial_identity_and_coverage(self) -> None:
+	def test_identity_and_author_ready_coverage(self) -> None:
 		machine = self.definition["machine"]
 		self.assertEqual("williams.high-speed.1986", machine["id"])
 		self.assertEqual("High Speed", machine["name"])
@@ -80,12 +80,10 @@ class HighSpeedDefinitionTests(unittest.TestCase):
 		self.assertEqual(1986, machine["year"])
 		self.assertEqual({"width": 952.0, "height": 1974.0, "units": "vpx"}, machine["playfield"])
 		coverage = self.definition["coverage"]
-		# Lamp 40's second bulb has no recorded location, so spatial placement is the one open requirement.
-		self.assertEqual("partial", coverage["status"])
-		self.assertEqual(["spatial_placement"], coverage["missing"])
-		self.assertEqual("candidate", coverage["dimensions"]["spatial_placement"])
-		self.assertEqual({"validated"}, {v for k, v in coverage["dimensions"].items() if k != "spatial_placement"})
-		self.assertFalse(AUTHOR_READY_PATH.exists(), "a partial record must not leave an author-ready twin behind")
+		self.assertEqual("author_ready", coverage["status"])
+		self.assertEqual([], coverage["missing"])
+		self.assertEqual({"validated"}, set(coverage["dimensions"].values()))
+		self.assertFalse(PARTIAL_PATH.exists(), "an author-ready record must not leave a partial twin behind")
 
 	def test_the_machine_id_matches_its_directory_and_file_paths(self) -> None:
 		# Three earlier games in this project shipped artifacts under the wrong manufacturer directory.
@@ -348,11 +346,115 @@ class HighSpeedDefinitionTests(unittest.TestCase):
 		self.assertEqual(1, len(self.lamps[3]["spatial"]["placements"]))
 		# Lamp 9's two bulbs are both on the playfield.
 		self.assertEqual(2, len(self.lamps[9]["spatial"]["placements"]))
-		# Lamp 40's two-bulb circuit places only the bulb the lamp drawing and the table agree on.
+
+	def test_lamp_40_has_both_sockets_at_its_one_insert(self) -> None:
+		import curate_high_speed as curator
+
 		self.assertEqual(2, self.lamps[40]["physical"]["quantity"])
-		self.assertEqual(1, len(self.lamps[40]["spatial"]["placements"]))
-		self.assertIn("never says where the second one is", self.lamps[40]["physical"]["notes"])
-		self.assertIn("Resolution path:", self.lamps[40]["physical"]["notes"])
+		placements = {item["id"]: item for item in self.lamps[40]["spatial"]["placements"]}
+		self.assertEqual({"lamp.matrix-40.emitter", "lamp.matrix-40.emitter.2"}, set(placements))
+		measured = curator.lamp_40_measurement()
+		self.assertEqual((20, 10), (measured["board_controls"], measured["shared_features"]))
+		for name, item in placements.items():
+			self.assertEqual("validated", item["provenance"]["status"])
+			self.assertEqual(curator.LAMP_40_SOURCE, item["provenance"]["source_refs"][0])
+			self.assertEqual(measured["sockets"][name]["normalized"], [item["x"], item["y"]])
+		self.assertLessEqual({curator.LAMP_40_SOURCE, curator.VPX_TABLE_SOURCE}, set(self.lamps[40]["provenance"]["source_refs"]))
+		side_socket = measured["side_socket"]
+		self.assertEqual(3, measured["known_sockets"])
+		for first, last, value in zip(side_socket["mouth"], side_socket["opposite_edge"], measured["sockets"]["lamp.matrix-40.emitter.2"]["normalized"]):
+			self.assertAlmostEqual((first + last) / 2, value, places=5)
+		excerpt = (ROOT / "evidence/excerpts/williams.high-speed.1986/lamp-40-sockets.md").read_text(encoding="utf-8")
+		report = curator.SPATIAL_REPORT_MARKDOWN_PATH.read_text(encoding="utf-8")
+		self.assertAlmostEqual(side_socket["estimated_error"], side_socket["bulb_bound"] + side_socket["height_shift"] + side_socket["camera_error"], delta=0.0002)
+		self.assertLess(side_socket["estimated_error"], 0.0225)
+		self.assertAlmostEqual(side_socket["insert_bound"], side_socket["insert_radius"] + measured["board_loo_max"], delta=0.0001)
+		self.assertLess(side_socket["insert_bound"], 0.0531)
+		# The hull check is made on the published position itself, carried back onto the photograph.
+		seed = load_json(curator.LAMP_40_SEED_PATH)
+		to_bare = curator.photo_fit.fit([(pair["wired"], pair["bare"]) for pair in seed["wired"]["shared_features"].values()])
+		side_reading = measured["sockets"]["lamp.matrix-40.emitter.2"]
+		for value, expected in zip(curator.photo_fit.apply(to_bare, side_reading["pixel"]), side_reading["bare_board_pixel"]):
+			self.assertAlmostEqual(expected, value, delta=0.2)
+		self.assertEqual(["lamp.matrix-40.emitter"], measured["read_sockets"])
+		self.assertLess(measured["strip_socket_estimated_error"], 0.0125)
+		for bound in (side_socket["bulb_bound"], side_socket["height_shift"], side_socket["camera_error"], side_socket["insert_radius"], side_socket["insert_bound"], measured["known_socket_error_max"]):
+			self.assertIn(str(bound), report)
+			self.assertIn(str(bound), excerpt)
+		strip, side = placements["lamp.matrix-40.emitter"], placements["lamp.matrix-40.emitter.2"]
+		light_x, light_y = curator.LAMP_POSITIONS[40][0]
+		# The table's one Light lies between the two sockets, the side one nearer the insert's tip.
+		self.assertLess(side["x"], light_x)
+		self.assertLess(light_x, strip["x"])
+		self.assertLess(abs(strip["y"] - light_y), 0.01)
+		self.assertLess(abs(side["y"] - light_y), 0.01)
+
+	def test_lamp_40_measurement_refuses_bad_readings(self) -> None:
+		import copy
+		from unittest import mock
+
+		import curate_high_speed as curator
+
+		good = load_json(curator.LAMP_40_SEED_PATH)
+
+		def refuses(change: object, message: str) -> None:
+			seed = copy.deepcopy(good)
+			change(seed)
+			with mock.patch.object(curator, "load_json", return_value=seed), self.assertRaisesRegex(RuntimeError, message):
+				curator.lamp_40_measurement()
+
+		refuses(lambda seed: seed["bare"]["round_insert_rims"].update({"22": seed["bare"]["round_insert_rims"]["23"]}), "do not fit")
+		# The hole behind the strip's screw was first taken for the harness clamp's; the other features refuse it.
+		refuses(lambda seed: seed["wired"]["shared_features"]["lamp strip 22-24, screw beside 24"].update({"bare": [863, 1045]}), "do not fit")
+		strip = "lamp.matrix-40.emitter"
+		refuses(lambda seed: seed["wired"]["sockets"].update({strip: [500, 847]}), "outside the features")
+		refuses(lambda seed: seed["wired"]["sockets"].update({strip: [760, 700]}), "does not lie at")
+		# A bare board read only below the insert encloses neither socket, although the wired features still do.
+		front = [name for name, (_, _, top, _) in good["bare"]["round_insert_rims"].items() if top > 1020]
+		self.assertEqual({"13", "17", "18", "19", "22", "23", "24"}, set(front))
+		refuses(
+			lambda seed: seed["bare"].update({"round_insert_rims": {name: seed["bare"]["round_insert_rims"][name] for name in front}}),
+			"outside the features",
+		)
+		# An insert that ends short of a socket, or a socket beyond its tip.
+		insert = good["bare"]["insert_40"]
+		tip, (first, second) = insert["tip"], insert["wide_end"]
+		toward = lambda point, share: [point[axis] + share * (tip[axis] - point[axis]) for axis in (0, 1)]
+		refuses(lambda seed: seed["bare"]["insert_40"].update({"wide_end": [toward(first, 0.3), toward(second, 0.3)]}), r"does not lie at .*: 1\.")
+		(tip_seen,) = [pair["wired"] for name, pair in good["wired"]["shared_features"].items() if "tip" in name]
+		socket = good["wired"]["sockets"][strip]
+		beyond = [tip_seen[axis] + 0.05 * (tip_seen[axis] - socket[axis]) for axis in (0, 1)]
+		with mock.patch.object(curator, "LAMP_40_STABILITY_LIMIT", 0.005):
+			refuses(lambda seed: seed["wired"]["sockets"].update({strip: beyond}), r"does not lie at .*: -")
+		# The solder tab's end, first read as the mouth, is not a corner of the barrel.
+		refuses(lambda seed: seed["wired"]["side_socket_barrel"].update({"far_end_corners": [[708, 847], [721, 846]]}), "not one barrel")
+		refuses(
+			lambda seed: seed["wired"]["side_socket_barrel"].update({"base_end_corners": [[679, 867], [701, 880]]}), "does not point across",
+		)
+		# A barrel read the wrong way round points out of the insert, away from its opposite edge.
+		barrel = good["wired"]["side_socket_barrel"]
+		(far_x, far_y), (base_x, base_y) = (
+			[sum(corner[axis] for corner in barrel[end]) / 2 for axis in (0, 1)] for end in ("far_end_corners", "base_end_corners")
+		)
+		behind = [[x + 2 * (far_x - base_x), y + 2 * (far_y - base_y)] for x, y in barrel["base_end_corners"]]
+		refuses(lambda seed: seed["wired"]["side_socket_barrel"].update({"base_end_corners": behind}), "does not point across")
+		refuses(lambda seed: seed["wired"].update({"sockets": {}}), "do not name its two sockets")
+		refuses(lambda seed: seed["wired"]["side_socket_barrel"].update({"placement": strip}), "do not name its two sockets")
+		refuses(lambda seed: seed["wired"]["known_sockets"].pop("22"), "do not name the sockets of lamps 22-24")
+		# Both readings at the side bracket's site are one socket read twice.
+		side_pixel = curator.lamp_40_measurement()["sockets"]["lamp.matrix-40.emitter.2"]["pixel"]
+		refuses(lambda seed: seed["wired"]["sockets"].update({strip: side_pixel}), "do not show two separate sockets")
+		refuses(lambda seed: seed["wired"]["sockets"].update({strip: [748, 843]}), "do not show two separate sockets")
+		refuses(lambda seed: seed["wired"]["known_sockets"].update({"23": [792, 1100]}), "do not land at their inserts")
+		for limit, message in (
+			("LAMP_40_BULB_LIMIT", "not held closely enough"), ("LAMP_40_CAMERA_LIMIT", "one camera position"),
+			("LAMP_40_ERROR_LIMIT", "not placed closely enough"), ("LAMP_40_INSERT_LIMIT", "too far from an end of its insert"), ("LAMP_40_HEIGHT_LIMIT", "do not land at their inserts"),
+			("LAMP_40_BOARD_LIMIT", "do not fit"), ("LAMP_40_TRANSFER_LIMIT", "do not fit"),
+			("LAMP_40_STABILITY_LIMIT", "single feature"), ("LAMP_40_AXIS_LIMIT", "does not lie at"),
+			("LAMP_40_BARREL_LIMIT", "not one barrel"),
+		):
+			with self.subTest(limit=limit), mock.patch.object(curator, limit, 0.0), self.assertRaisesRegex(RuntimeError, message):
+				curator.lamp_40_measurement()
 
 	def test_the_stoplight_sockets_are_measured_on_the_lamp_drawing(self) -> None:
 		import curate_high_speed as curator
@@ -715,19 +817,33 @@ class HighSpeedCuratorTests(unittest.TestCase):
 			DEFINITION_PATH.write_bytes(original)
 		curator.check(ROOT)
 
-	def test_curator_refuses_an_author_ready_twin(self) -> None:
+	def test_curator_refuses_to_overwrite_a_changed_author_ready_definition(self) -> None:
+		import tempfile
+
 		import curate_high_speed as curator
 
-		self.assertFalse(AUTHOR_READY_PATH.exists())
-		AUTHOR_READY_PATH.parent.mkdir(parents=True, exist_ok=True)
-		AUTHOR_READY_PATH.write_text("{}", encoding="utf-8")
+		with tempfile.TemporaryDirectory() as folder:
+			target = Path(folder) / DEFINITION_PATH.relative_to(ROOT)
+			target.parent.mkdir(parents=True)
+			changed = DEFINITION_PATH.read_bytes().replace(b"High Speed", b"Hgih Speed", 1)
+			target.write_bytes(changed)
+			with self.assertRaisesRegex(RuntimeError, "Refusing to overwrite"):
+				curator.generate(Path(folder))
+			self.assertEqual(changed, target.read_bytes())
+
+	def test_curator_refuses_a_partial_twin(self) -> None:
+		import curate_high_speed as curator
+
+		self.assertFalse(PARTIAL_PATH.exists())
+		PARTIAL_PATH.parent.mkdir(parents=True, exist_ok=True)
+		PARTIAL_PATH.write_text("{}", encoding="utf-8")
 		try:
 			with self.assertRaises(RuntimeError):
 				curator.check(ROOT)
 			with self.assertRaises(RuntimeError):
 				curator.generate(ROOT)
 		finally:
-			AUTHOR_READY_PATH.unlink()
+			PARTIAL_PATH.unlink()
 		curator.check(ROOT)
 
 	def test_spatial_report_is_regenerated_from_the_definition(self) -> None:
@@ -743,12 +859,12 @@ class HighSpeedCuratorTests(unittest.TestCase):
 			SPATIAL_MARKDOWN_PATH.read_text(encoding="utf-8"),
 		)
 
-	def test_spatial_report_names_lamp_40_as_the_only_blocker(self) -> None:
+	def test_spatial_report_has_no_blocker(self) -> None:
 		report = load_json(SPATIAL_REPORT_PATH)
-		self.assertEqual("pinmame-spatial-blockers", report["format"])
+		self.assertEqual("pinmame-spatial-audit", report["format"])
 		self.assertEqual([], report["omitted_outputs"])
-		self.assertEqual(1, len(report["blockers"]))
-		self.assertIn("Lamp address 40", report["blockers"][0])
+		self.assertEqual([], report["blockers"])
+		self.assertEqual(2, len(report["lamp_40_measurement"]["sockets"]))
 		self.assertEqual([], report["unresolved"])
 		self.assertEqual(3, len(report["drawing_measurements"]))
 		self.assertEqual(28, len(report["general_illumination"]["sockets"]))
@@ -807,13 +923,14 @@ class HighSpeedRetainedEvidenceTests(unittest.TestCase):
 		assert source_root is not None
 		self.assertEqual(curator.GI_SOCKETS, curator.derive_gi_sockets(source_root))
 
+
+@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "review-artifacts root is not configured")
+class HighSpeedReviewArtifactTests(unittest.TestCase):
 	def test_stoplight_measurement_and_photo_artifacts_match_their_pinned_hashes(self) -> None:
 		import curate_high_speed as curator
 		import drawing_callouts
 
-		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
-		if not root:
-			self.skipTest("review-artifacts root is not configured")
+		root = os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]
 		checked = drawing_callouts.verify_retained(load_json(CALLOUT_SEED_PATH), ROOT, None, Path(root))
 		self.assertGreater(checked, 1)
 		photos = Path(root) / curator.PHYSICAL_EVIDENCE_DIRECTORY / "manifest.json"
@@ -821,12 +938,22 @@ class HighSpeedRetainedEvidenceTests(unittest.TestCase):
 		for entry in load_json(photos)["files"]:
 			self.assertEqual(entry["sha256"], curator._file_sha256(photos.parent / entry["path"]), entry["path"])
 
+	def test_lamp_40_photographs_match_their_pinned_hashes(self) -> None:
+		import curate_high_speed as curator
+
+		root = os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]
+		manifest = Path(root) / curator.LAMP_40_EVIDENCE_DIRECTORY / "manifest.json"
+		self.assertEqual(curator.LAMP_40_EVIDENCE_MANIFEST_SHA256, curator._file_sha256(manifest))
+		for entry in load_json(manifest)["files"]:
+			self.assertEqual(entry["sha256"], curator._file_sha256(manifest.parent / entry["path"]), entry["path"])
+		seed = load_json(curator.LAMP_40_SEED_PATH)
+		for view in ("bare", "wired"):
+			self.assertEqual(seed[view]["sha256"], curator._file_sha256(Path(root) / seed[view]["path"]))
+
 	def test_retained_vpm_script_library_matches_its_pinned_hashes(self) -> None:
 		import curate_high_speed as curator
 
-		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
-		if not root:
-			self.skipTest("review-artifacts root is not configured")
+		root = os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]
 		library = Path(root) / "vpm-script-libs"
 		self.assertEqual(curator.VPM_S11_SHA256, curator._file_sha256(library / "s11.vbs"))
 		self.assertEqual(curator.VPM_CORE_SHA256, curator._file_sha256(library / "core.vbs"))

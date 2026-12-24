@@ -370,7 +370,7 @@ class SpatialMigrationTests(unittest.TestCase):
 				self.assertEqual("unknown", definition["coverage"]["dimensions"]["spatial_placement"])
 				self.assertTrue(all(value == "validated" for key, value in definition["coverage"]["dimensions"].items() if key != "spatial_placement"))
 		# Whirlwind's physical socket completion moves one more partial to author_ready.
-		self.assertEqual(55, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
+		self.assertEqual(56, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
 		catalog = load_json(ROOT / "catalog" / "pinmame.json")
 		report = build_coverage_report(ROOT)
 		self.assertEqual(catalog["summary"]["machine_count"], report["catalog_record_count"])
@@ -392,7 +392,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Rollergames' drop-target edition is split from the production machine as a partial of its own.
 		self.assertEqual(818, report["machine_count"])
 		# Congo's and Whirlwind's promotions each move one more partial to author_ready.
-		self.assertEqual(55, report["author_ready_count"])
+		self.assertEqual(56, report["author_ready_count"])
 		# The 2026-08-28 Junk Yard curation and the Big Buck Hunter Pro pass each replaced one
 		# stub with an honest partial, and the 2026-08-29 catalog-wide identity promotion
 		# converted every residual generated stub into an identity-only partial, so no stubs
@@ -410,7 +410,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Breakshot moved from partial to author_ready.
 		# Star Wars Episode I's prototype split adds one partial.
 		# FunHouse moved from partial to author_ready.
-		self.assertEqual(746, report["partial_count"])
+		# High Speed is author ready, removing one.
+		self.assertEqual(745, report["partial_count"])
 		self.assertEqual(17, report["stub_count"])
 		self.assertEqual(23, report["non_game_record_count"])
 		self.assertEqual(841, report["catalog_record_count"])
@@ -560,7 +561,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Star Wars Episode I still lists the requirement for one bulb, and its prototype record adds one.
 		# Breakshot's lighting settles its placements, removing one.
 		# FunHouse is author ready, removing one.
-		self.assertEqual(728, report["missing_requirement_counts"]["spatial_placement"])
+		# High Speed is author ready, removing one.
+		self.assertEqual(727, report["missing_requirement_counts"]["spatial_placement"])
 		# 33 until the coverage rule was made symmetric. Eighteen definitions held
 		# unresolved conflicts while omitting the requirement — fourteen because
 		# `import-legacy` wrote a fixed `MIGRATION_MISSING` list whatever it had just
@@ -652,7 +654,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		self.assertEqual(841, len(catalog["machines"]))
 		self.assertEqual(818, catalog["summary"]["game_count"])
 		self.assertEqual(841, catalog["summary"]["machine_count"])
-		self.assertEqual(55, catalog["summary"]["author_ready_count"])
+		self.assertEqual(56, catalog["summary"]["author_ready_count"])
 		self.assertEqual(26, catalog["summary"]["stub_count"])
 		# The catalog count includes the separately classified partial diagnostic plus the ten
 		# test-fixture/test-chip records classified diagnostic_software by the 2026-08-30 review
@@ -669,7 +671,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Star Wars Episode I's prototype split adds one partial.
 		# Breakshot's promotion moves one more to author_ready.
 		# FunHouse's promotion moves one more to author_ready.
-		self.assertEqual(760, catalog["summary"]["partial_count"])
+		# High Speed is author ready, removing one.
+		self.assertEqual(759, catalog["summary"]["partial_count"])
 		self.assertEqual(23, catalog["summary"]["non_game_count"])
 		note_paths = {definition["knowledge"]["path"] for definition in migrated.values()}
 		self.assertEqual(12, len(note_paths))

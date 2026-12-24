@@ -25,13 +25,11 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "candidate",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -9968,14 +9966,16 @@
       "kind": "lamp",
       "label": "Ramp Earns Hideout Jackpot",
       "physical": {
-        "notes": "Printed lamp-matrix drive column 5, return row 8. The Lamp-Matrix Table marks this address with its boxed \"[2] Two lamps in circuit\" legend; sweeping all 64 cells of the rendered page, that marker appears on addresses 1, 3, 9 and 40 and nowhere else. The manual states two bulbs for this circuit but never says where the second one is: neither the Lamp-Matrix Table nor the Lamps list breaks the location down. The lamp drawing (printed page 33), which prints lamp 9's two lane bulbs at both lanes, prints 40 once, at this Ramp Earns insert, and the retained table's single Light marks the same insert, so one bulb is placed. Whether the second shares that insert, lights another part of the playfield or sits off it is not recorded, so it has no placement and the record stays partial. Resolution path: the underside of a High Speed playfield at the Ramp Earns insert row shows whether a second lamp-40 socket sits under that insert; an owner or a restoration photo set can supply it.",
+        "notes": "Printed lamp-matrix drive column 5, return row 8. The Lamp-Matrix Table marks this address with its boxed \"[2] Two lamps in circuit\" legend; sweeping all 64 cells of the rendered page, that marker appears on addresses 1, 3, 9 and 40 and nowhere else. Both bulbs sit under this one insert, as the lamp drawing (printed page 33) implies by printing 40 once where it prints lamp 9's two lane bulbs at both lanes; the manual itself never says so. Photographs of two playfields from below show it: one socket stands on the end of the Ramp Earns lamp strip over the insert's wide end, and the second is on a bracket of its own, screwed down at the left, with its mouth at the insert's edge about halfway along and pointing into it. A yellow wire joins the two. Both placements are measured on those photographs. The side socket's bulb is out of sight, so its placement is a projection: the middle of the stretch from the socket's mouth, along its barrel, to the insert's opposite edge. The spatial report gives the error bounds. The retained table draws one Light, at the middle of the insert.",
         "quantity": 2
       },
       "provenance": {
         "source_refs": [
           "manual.williams.high-speed.1986",
           "vpx-script.high-speed-1986",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "human-review.high-speed-lamp-40-sockets-2026-12-24",
+          "vpx-table.high-speed-1986"
         ],
         "status": "validated"
       },
@@ -9985,15 +9985,31 @@
             "id": "lamp.matrix-40.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.high-speed-1986",
-                "manual.williams.high-speed.1986"
+                "human-review.high-speed-lamp-40-sockets-2026-12-24",
+                "manual.williams.high-speed.1986",
+                "vpx-table.high-speed-1986"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.467318,
-            "y": 0.338833
+            "x": 0.48038,
+            "y": 0.339397
+          },
+          {
+            "id": "lamp.matrix-40.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.high-speed-lamp-40-sockets-2026-12-24",
+                "manual.williams.high-speed.1986",
+                "vpx-table.high-speed-1986"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.448931,
+            "y": 0.332317
           }
         ],
         "status": "validated"
@@ -11720,6 +11736,28 @@
       "rights": "NOASSERTION",
       "sha256": "aef01aca68c2676434a0532f01b999f768e0b77946b592a2a6c4b42b22a7fe8d",
       "uri": "external:pinmame-review-artifacts/high-speed-1986/physical-photos/manifest.json"
+    },
+    {
+      "attribution": "Pinside members pin-pilot and dmacy (photographs); pinmame-game-defs curation",
+      "excerpts": [
+        {
+          "id": "excerpt.high-speed.lamp-40-sockets",
+          "locator": "What each retained photograph shows at the lamp 40 insert, and how the two sockets are measured",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.high-speed.1986/lamp-40-sockets.md",
+          "reviewed": true,
+          "sha256": "b1e7a336160bc52536ca8b984cfe7f84684850d9b392f54d2fe9cb9e12866b86",
+          "transcribed_by": "curator, from the retained photographs"
+        }
+      ],
+      "id": "human-review.high-speed-lamp-40-sockets-2026-12-24",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Retained photographs of two High Speed playfields from below, from two owners' restoration threads, pinned by the folder's canonical manifest: one wired with its factory lamp brackets, one stripped to the bare original board, and the second machine's replacement board with its harness back on. They show lamp 40's two sockets under one insert. The sockets are measured through the pixel readings in tools/seeds/williams/high-speed-1986-lamp-40.json (tools/photo_fit.py).",
+      "revision": "2026-12-24",
+      "rights": "NOASSERTION",
+      "sha256": "16ca3fa7c665a0a989af414ef0ce7715ebfd4058dbfe604983266b76d707dea0",
+      "uri": "external:pinmame-review-artifacts/high-speed-1986/lamp-40-photos/manifest.json"
     },
     {
       "attribution": "32assassin",

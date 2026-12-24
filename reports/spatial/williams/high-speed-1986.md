@@ -1,6 +1,6 @@
 # High Speed (Williams, 1986) spatial review
 
-Status: validated. The physical machine record remains `partial` at `machines/partial/williams/high-speed-1986.json` because of the blocker below.
+Status: validated. The physical machine record is `author_ready` at `machines/author-ready/williams/high-speed-1986.json`.
 
 The matching source is the retained known-working `High Speed (Williams 1986).vpx` at SHA-256 `f57801a428f78f85b6cd40f4e47a74bd8e063227355d26ec4f15ef7f11d78af1`. The retained vpxtool extraction produced the embedded script at SHA-256 `149cab01a1fbe7657ffae87f72fa6982ed631653627b938186d5d8ed893195eb`; that embedded stream is the runtime and causality authority. Exact playfield bounds are `left=0 top=0 right=952 bottom=1974`, and every canonical coordinate is x/952 and y/1974 rounded to at most six fractional places. The y bound of 1974 is much shorter than the 2115-2594 of the later machines curated in this project, which is what a mid-1980s playfield measures.
 
@@ -47,6 +47,14 @@ Seed `tools/seeds/williams/high-speed-1986-callouts.json` (SHA-256 `17d201cbe65f
 - `lamp.matrix-43.emitter`: lamp 43, drawing pixel (1081.4, 787.0), (0.19, 0.181); corroborated by the physical photographs. Table: not modelled at the drawn position: Light l43 is parked at raw x about -2237.
 - `lamp.matrix-44.emitter`: lamp 44, drawing pixel (1115.2, 782.6), (0.228, 0.178); corroborated by the physical photographs. Table: not modelled at the drawn position: Light l44 is parked at raw x about -2237.
 
+## Lamp 40's two sockets
+
+Seed `tools/seeds/williams/high-speed-1986-lamp-40.json` (SHA-256 `a87ad3e7a27ec587a26906b395825c7ecf4c6655ed5c2c9d340a1e3fbab5a1b5`). The bare board's photograph is fitted to the table through 20 round insert holes, worst leave-one-out 0.0063 normalized. 10 screws and insert corners seen on both boards carry the wired board onto it, worst leave-one-out 9.3 pixels of the bare board's photograph (0.005 to 0.008 normalized); leaving out any one of them moves a socket by at most 0.0006 normalized. Both sockets lie inside both sets of controls. The strip socket stands over the insert's wide end; the side socket's mouth is at the insert's long edge and points into it. Its bulb is out of sight, so its placement is a projection: the middle of the stretch from the mouth, (0.444319, 0.335435), along the barrel to the insert's opposite edge, (0.453542, 0.329198). With the reading error included, no point of that stretch is further than 0.0114 from the placement. The sockets stand above the board, so the camera shifts them: the 3 sockets of lamps 22-24, read on the same photograph, land up to 0.0151 from their own inserts, as one camera position explains to 0.0023. At the side socket, nearer the point below the camera, that height gives 0.0085. Estimated error, taking those three sockets to stand over the middles of their inserts: 0.0222 for the side bulb, 0.0118 for the strip socket. The side bulb stands over the insert it lights, no corner of which is further than 0.0462 from the placement as the insert is fitted to the table. With that fit's worst leave-one-out error added, its bound is 0.0525.
+
+- `lamp.matrix-40.emitter`: read at pixel (768, 835) of the wired board, (0.48038, 0.339397), 0.94 of the way from the insert's tip to its wide end, 0.0061 off its middle line.
+- `lamp.matrix-40.emitter.2`: computed from its position, not read: pixel (716.9, 860.4) of the wired board, (0.448931, 0.332317), 0.46 of the way from the insert's tip to its wide end, 0.0 off its middle line.
+- The table's single Light L40 is at (0.467318, 0.338833), between the two.
+
 ## General illumination
 
 Solenoid 11, the relay; SolCallback(11) = PFGI, which drives the GI collection inverted. Routing: Power Wiring Diagram (printed page 47): the relay's two contact sets feed every GI string, playfield, cabinet and backbox, and the diagram draws no second GI circuit. Lights within 30 table units of each other are render doubles of one bulb; the member that shows its own bulb mesh is kept, then the smallest falloff radius. 28 sockets; the nearest two kept apart are GI_23 and GI_28, 35.5 units. 34 members draw no bulb and make no socket; GI_45 is listed twice. Quantity: none asserted: the table's grouping is not the machine's wiring, and the manual prints no GI bulb inventory.
@@ -82,7 +90,7 @@ Solenoid 11, the relay; SolCallback(11) = PFGI, which drives the GI collection i
 
 ## Counts
 
-- Placements: 153
+- Placements: 154
 - Located input addresses: 43
 - Located output bindings: 79
 - Outputs with an omitted spatial key: 0
@@ -94,13 +102,13 @@ Solenoid 11, the relay; SolCallback(11) = PFGI, which drives the GI collection i
 
 ## Blockers
 
-- Lamp address 40 (Ramp Earns Hideout Jackpot) is a two-bulb circuit by the Lamp-Matrix Table, but the manual never says where the second bulb is: neither the Lamp-Matrix Table nor the Lamps list breaks the location down, the lamp drawing prints 40 once, at one Ramp Earns insert, and the retained table models one Light there. One bulb is placed; the second has no placement.
+None.
 
 ## Promotion decision
 
 Every controller address is enumerated and given a semantic disposition, every printed wiring detail is recorded, and the whole mechanism inventory is covered. Polarity is not a gap on this machine: `hsGameData`'s `wpc` struct is zero-initialised by its own `{{0}}` positional initializer so `wpc.invSw` is entirely unset and PinMAME normalizes no address, and the manual documents no opto and no normally-closed matrix switch anywhere -- no row of the Switches parts list carries an opto part number or is printed blank, and neither copy of the Switch-Matrix Table has an opto legend or a single shaded cell.
 
-Every located placement is validated: the three Ramp Stoplight sockets through the lamp-drawing measurement and the photographs, and the general-illumination relay's playfield sockets through the table's bulb Lights and the Power Wiring Diagram's single-relay routing. The Power Wiring Diagram's flipper circuits settle which button fires the upper-right flipper (the right one, through a second contact), so that conflict is gone. The coin-lockout relay's two printed part numbers stay recorded but do not block: nothing a recreation consumes depends on them. Unresolved conflicts: 0. Promotion to `author_ready` is refused: lamp 40's second bulb has no recorded location, so `coverage.missing` is `["spatial_placement"]`.
+Every located placement is validated: the three Ramp Stoplight sockets through the lamp-drawing measurement and the photographs, lamp 40's two sockets through photographs of two playfields from below, and the general-illumination relay's playfield sockets through the table's bulb Lights and the Power Wiring Diagram's single-relay routing. The Power Wiring Diagram's flipper circuits settle which button fires the upper-right flipper (the right one, through a second contact), so that conflict is gone. The coin-lockout relay's two printed part numbers stay recorded but do not block: nothing a recreation consumes depends on them. Unresolved conflicts: 0. The record is promoted to `author_ready` with nothing missing.
 
 ## Retained evidence
 
@@ -109,4 +117,5 @@ Every located placement is validated: the three Ramp Stoplight sockets through t
 - VPX script/geometry cross-reference, SHA-256 `58b98d92fc633c8b5ef2f02adda885d8195a2d63dc76cd018041a338fb7f2c0f`.
 - Lamp-drawing fits, housing measurement and overlay: `high-speed-1986/callout-check`, manifest SHA-256 `f9e6965041f135a2432b5bb17c33c89d93a5ddd225b8f8dad877f49c49c1fd7d`.
 - Physical photographs: `high-speed-1986/physical-photos`, manifest SHA-256 `aef01aca68c2676434a0532f01b999f768e0b77946b592a2a6c4b42b22a7fe8d`.
-- 12 transcribed excerpts and 10 rendered manual crops under `evidence/excerpts/williams.high-speed.1986/`.
+- Photographs of the lamp 40 sockets: `high-speed-1986/lamp-40-photos`, manifest SHA-256 `16ca3fa7c665a0a989af414ef0ce7715ebfd4058dbfe604983266b76d707dea0`.
+- 13 transcribed excerpts and 10 rendered manual crops under `evidence/excerpts/williams.high-speed.1986/`.

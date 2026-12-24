@@ -1,7 +1,5 @@
 {
-  "blockers": [
-    "Lamp address 40 (Ramp Earns Hideout Jackpot) is a two-bulb circuit by the Lamp-Matrix Table, but the manual never says where the second bulb is: neither the Lamp-Matrix Table nor the Lamps list breaks the location down, the lamp drawing prints 40 once, at one Ramp Earns insert, and the retained table models one Light there. One bulb is placed; the second has no placement."
-  ],
+  "blockers": [],
   "coordinate_convention": {
     "source_bounds": {
       "bottom": 1974.0,
@@ -99,7 +97,7 @@
       "table_object": "not modelled at the drawn position: Light l44 is parked at raw x about -2237"
     }
   ],
-  "excerpt_count": 12,
+  "excerpt_count": 13,
   "excerpt_image_count": 10,
   "excluded_object_classes": [
     "a00-a3f and LED* Light objects: alphanumeric display segment simulation (the script's Digits() and Leds() arrays), not playfield lamps",
@@ -119,7 +117,7 @@
     "file_count": 1712,
     "source_ref": "vpx-extraction.high-speed-1986"
   },
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
   "general_illumination": {
     "address": 11,
     "collection": "GI",
@@ -357,6 +355,96 @@
   "ignored_conflicts": [
     "conflict.coin-lockout-relay-part-number"
   ],
+  "lamp_40_measurement": {
+    "board_controls": 20,
+    "board_loo_max": 0.0063,
+    "insert": {
+      "tip": [
+        0.420758,
+        0.319955
+      ],
+      "wide_end": [
+        [
+          0.469004,
+          0.352446
+        ],
+        [
+          0.494381,
+          0.340711
+        ]
+      ]
+    },
+    "known_socket_error_max": 0.0151,
+    "known_sockets": 3,
+    "read_sockets": [
+      "lamp.matrix-40.emitter"
+    ],
+    "seed": "tools/seeds/williams/high-speed-1986-lamp-40.json",
+    "seed_sha256": "a87ad3e7a27ec587a26906b395825c7ecf4c6655ed5c2c9d340a1e3fbab5a1b5",
+    "shared_features": 10,
+    "shared_loo_max_pixels": 9.3,
+    "side_socket": {
+      "bulb_bound": 0.0114,
+      "camera_error": 0.0023,
+      "estimated_error": 0.0222,
+      "height_shift": 0.0085,
+      "insert_bound": 0.0525,
+      "insert_radius": 0.0462,
+      "mouth": [
+        0.444319,
+        0.335435
+      ],
+      "opposite_edge": [
+        0.453542,
+        0.329198
+      ],
+      "placement": "lamp.matrix-40.emitter.2"
+    },
+    "sockets": {
+      "lamp.matrix-40.emitter": {
+        "along_insert": 0.94,
+        "bare_board_pixel": [
+          737.0,
+          1004.8
+        ],
+        "leave_one_feature_out_shift": 0.0005,
+        "normalized": [
+          0.48038,
+          0.339397
+        ],
+        "off_insert_axis": 0.0061,
+        "pixel": [
+          768,
+          835
+        ]
+      },
+      "lamp.matrix-40.emitter.2": {
+        "along_insert": 0.46,
+        "bare_board_pixel": [
+          698.5,
+          1020.0
+        ],
+        "leave_one_feature_out_shift": 0.0006,
+        "normalized": [
+          0.448931,
+          0.332317
+        ],
+        "off_insert_axis": 0.0,
+        "pixel": [
+          716.9,
+          860.4
+        ]
+      }
+    },
+    "strip_socket_estimated_error": 0.0118,
+    "table_light": {
+      "normalized": [
+        0.467318,
+        0.338833
+      ],
+      "object": "L40"
+    }
+  },
   "machine_id": "williams.high-speed.1986",
   "not_applicable_inputs": {
     "cabinet_or_service": [
@@ -547,7 +635,7 @@
     ]
   },
   "omitted_outputs": [],
-  "placement_count": 153,
+  "placement_count": 154,
   "projections": [
     {
       "address": 9,
@@ -1021,6 +1109,7 @@
   "source_hashes": {
     "callout_seed_sha256": "17d201cbe65f718d728023e6c9574998504cf84ae37621ca022f5063a8a3e223",
     "embedded_script_sha256": "149cab01a1fbe7657ffae87f72fa6982ed631653627b938186d5d8ed893195eb",
+    "lamp_40_photo_manifest_sha256": "16ca3fa7c665a0a989af414ef0ce7715ebfd4058dbfe604983266b76d707dea0",
     "manual_sha256": "4aa21267d2edf016c2450f35e23b01eea74ff07e25b4b9a9d9c472f5c9e8c1dd",
     "physical_photo_manifest_sha256": "aef01aca68c2676434a0532f01b999f768e0b77946b592a2a6c4b42b22a7fe8d",
     "table_sha256": "f57801a428f78f85b6cd40f4e47a74bd8e063227355d26ec4f15ef7f11d78af1"

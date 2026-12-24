@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -28,6 +29,7 @@ from typing import Any
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 import drawing_callouts
+import photo_fit
 from pinmame_flipper_column import (
 	VPM_CORE_SHA256,
 	VPM_LIBRARY_SOURCE,
@@ -42,13 +44,14 @@ from pinmame_flipper_column import (
 ROOT = Path(__file__).resolve().parents[1]
 # Author-ready. Every located placement is validated: table objects where the manual's numbered
 # locations drawings agree, the three Ramp Stoplight sockets through a reproducible measurement on the
-# lamp drawing (CALLOUT_SEED_PATH) corroborated by physical photographs, and the general-illumination
-# relay's playfield sockets as the table's G.I. bulbs, which the Power Wiring Diagram puts on one relay.
+# lamp drawing (CALLOUT_SEED_PATH) corroborated by physical photographs, lamp 40's two sockets
+# through photographs of two playfields from below (LAMP_40_SEED_PATH), and the general-illumination relay's playfield sockets as the table's G.I. bulbs, which the Power Wiring Diagram puts on one relay.
 PARTIAL_PATH = ROOT / "machines/partial/williams/high-speed-1986.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/williams/high-speed-1986.json"
-DEFINITION_PATH = PARTIAL_PATH
+DEFINITION_PATH = AUTHOR_READY_PATH
 SEED_PATH = ROOT / "tools/seeds/williams/high-speed-1986.json"
 CALLOUT_SEED_PATH = ROOT / "tools/seeds/williams/high-speed-1986-callouts.json"
+LAMP_40_SEED_PATH = ROOT / "tools/seeds/williams/high-speed-1986-lamp-40.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/williams/high-speed-1986.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/williams/high-speed-1986.md"
 
@@ -70,6 +73,34 @@ PHYSICAL_EVIDENCE_DIRECTORY = "high-speed-1986/physical-photos"
 # SHA-256 of the canonical manifest.json (tools/build_external_evidence_manifest.py) over the retained
 # owner photographs; it pins every photograph the corroboration excerpt names.
 PHYSICAL_EVIDENCE_MANIFEST_SHA256 = "aef01aca68c2676434a0532f01b999f768e0b77946b592a2a6c4b42b22a7fe8d"
+LAMP_40_SOURCE = "human-review.high-speed-lamp-40-sockets-2026-12-24"
+LAMP_40_EVIDENCE_DIRECTORY = "high-speed-1986/lamp-40-photos"
+LAMP_40_EVIDENCE_MANIFEST_SHA256 = "16ca3fa7c665a0a989af414ef0ce7715ebfd4058dbfe604983266b76d707dea0"
+LAMP_40_EXCERPT_SHA256 = "b1e7a336160bc52536ca8b984cfe7f84684850d9b392f54d2fe9cb9e12866b86"
+# Worst leave-one-out error accepted for the bare board's fit (normalized) and for the transfer of the
+# wired board onto it (pixels of the bare board's photograph, where 10 pixels are 0.005 to 0.008). The
+# worst transfer feature is the harness clamp's screw, half hidden at the edge of the features; what
+# matters for the sockets is how far they move when any one feature is left out.
+LAMP_40_BOARD_LIMIT = 0.007
+LAMP_40_TRANSFER_LIMIT = 10.0
+LAMP_40_STABILITY_LIMIT = 0.001
+# How far a socket may lie from the insert's middle line: half the width of its wide end.
+LAMP_40_AXIS_LIMIT = 0.014
+# The side socket's mouth is hidden behind its solder tab and is taken between the corners of the barrel's
+# far end; those must be as far apart as the corners at its base, within this many pixels.
+LAMP_40_BARREL_LIMIT = 4.0
+# How far the side socket's bulb may be from its placement, whatever the reading error, and how far a
+# known lamp's socket may land from its own insert.
+LAMP_40_BULB_LIMIT = 0.012
+LAMP_40_HEIGHT_LIMIT = 0.02
+# What the camera's position leaves unexplained of those offsets, and the whole error of the side bulb.
+LAMP_40_CAMERA_LIMIT = 0.004
+LAMP_40_ERROR_LIMIT = 0.025
+# The bulb stands over the insert it lights, so the insert's furthest corner, with the error of the fit that
+# places the insert on the table, bounds the error.
+LAMP_40_INSERT_LIMIT = 0.054
+# The two sockets are apart along the insert by at least this share of its length.
+LAMP_40_SEPARATION = 0.3
 VPM_EXCERPT_SHA256 = "7999c781e4547fa99276813bdd1bb08148f5f0a29f5954d581be7e66b75d5df8"
 # (left, right) in the driver's own FLIP_SWNO macro order.
 FLIP_SWNO = (37, 38)
@@ -771,6 +802,181 @@ def measured_on_drawing(identifier: str, role: str) -> dict[str, Any]:
 	}
 
 
+def _ray_to_segment(start: Any, through: Any, first: Any, last: Any) -> float | None:
+	"""Distance from start to the segment first-last in the direction of through, or None if it misses."""
+	ray = (through[0] - start[0], through[1] - start[1])
+	edge = (last[0] - first[0], last[1] - first[1])
+	offset = (first[0] - start[0], first[1] - start[1])
+	cross = ray[0] * edge[1] - ray[1] * edge[0]
+	if cross == 0:
+		return None
+	along_ray = (offset[0] * edge[1] - offset[1] * edge[0]) / cross
+	along_edge = (offset[0] * ray[1] - offset[1] * ray[0]) / cross
+	return along_ray * (ray[0] ** 2 + ray[1] ** 2) ** 0.5 if along_ray > 0 and 0 <= along_edge <= 1 else None
+
+
+def _pixel_of(homography: Any, point: Any) -> tuple[float, float]:
+	"""The pixel that a homography maps to a point."""
+	a, b, c, d, e, f, g, h, i = homography
+	x, y = point
+	# Two linear equations in the scaled pixel: (a - xg)u + (b - xh)v = xi - c, and the same for y.
+	first, second = (a - x * g, b - x * h, x * i - c), (d - y * g, e - y * h, y * i - f)
+	cross = first[0] * second[1] - first[1] * second[0]
+	return (
+		photo_fit.PIXEL_SCALE * (first[2] * second[1] - first[1] * second[2]) / cross,
+		photo_fit.PIXEL_SCALE * (first[0] * second[2] - first[2] * second[0]) / cross,
+	)
+
+
+def _height_shift(offsets: list[tuple[Any, Any]], point: Any) -> tuple[float, float]:
+	"""How far the camera shifts a socket at a point, and what that leaves unexplained of the known ones.
+
+	A camera shifts parts of one height away from the point below it, in proportion to their distance from
+	it. The offsets are pairs of a known position and where its socket appears; the fit is least squares.
+	"""
+	count = len(offsets)
+	places = [known for known, _ in offsets]
+	shifts = [(seen[0] - known[0], seen[1] - known[1]) for known, seen in offsets]
+	place = [sum(values) / count for values in zip(*places)]
+	shift = [sum(values) / count for values in zip(*shifts)]
+	scale = sum((p[a] - place[a]) * (s[a] - shift[a]) for p, s in zip(places, shifts) for a in (0, 1)) / sum((p[a] - place[a]) ** 2 for p in places for a in (0, 1))
+
+	def expected(known: Any) -> tuple[float, float]:
+		return tuple(shift[a] + scale * (known[a] - place[a]) for a in (0, 1))
+
+	return math.hypot(*expected(point)), max(photo_fit.distance(expected(known), moved) for known, moved in zip(places, shifts))
+
+
+def lamp_40_measurement() -> dict[str, Any]:
+	"""Lamp 40's two sockets, from a wired playfield's photograph through a bare one's onto the table.
+
+	The bare board's round insert holes are the table's round lamps. Screws and insert corners seen on both
+	boards carry the wired board's sockets onto the bare one.
+	"""
+	seed = load_json(LAMP_40_SEED_PATH)
+	board = []
+	for name, (left, right, top, bottom) in seed["bare"]["round_insert_rims"].items():
+		address, _, index = name.partition(".")
+		board.append((((left + right) / 2, (top + bottom) / 2), LAMP_POSITIONS[int(address)][int(index or 1) - 1]))
+	shared = [(pair["wired"], pair["bare"]) for pair in seed["wired"]["shared_features"].values()]
+	board_error, shared_error = max(photo_fit.leave_one_out(board)), max(photo_fit.leave_one_out(shared))
+	if board_error > LAMP_40_BOARD_LIMIT or shared_error > LAMP_40_TRANSFER_LIMIT:
+		raise RuntimeError(f"High Speed lamp 40 photographs do not fit: {board_error:.4f}, {shared_error:.1f} px")
+	to_table, to_bare = photo_fit.fit(board), photo_fit.fit(shared)
+	board_hull = photo_fit.convex_hull([pixel for pixel, _ in board])
+	shared_hull = photo_fit.convex_hull([pixel for pixel, _ in shared])
+	tip = photo_fit.apply(to_table, seed["bare"]["insert_40"]["tip"])
+	corners = [photo_fit.apply(to_table, pixel) for pixel in seed["bare"]["insert_40"]["wide_end"]]
+	middle = tuple(sum(values) / 2 for values in zip(*corners))
+	if set(seed["wired"]["sockets"]) != {"lamp.matrix-40.emitter"} or seed["wired"]["side_socket_barrel"]["placement"] != "lamp.matrix-40.emitter.2":
+		raise RuntimeError("High Speed lamp 40 readings do not name its two sockets")
+	barrel = seed["wired"]["side_socket_barrel"]
+	narrowing = abs(photo_fit.distance(*barrel["base_end_corners"]) - photo_fit.distance(*barrel["far_end_corners"]))
+	if narrowing > LAMP_40_BARREL_LIMIT:
+		raise RuntimeError(f"High Speed lamp 40 side socket's outline is not one barrel: {narrowing:.1f} px")
+
+	def on_table(pixel: Any, transfer: Any = to_bare) -> tuple[float, float]:
+		return photo_fit.apply(to_table, photo_fit.apply(transfer, pixel))
+
+	def bulb_stretch(corners_read: list[Any], transfer: Any = to_bare) -> tuple[Any, Any]:
+		"""Where the side socket's mouth and the opposite edge of the insert lie, along the barrel."""
+		mouth, base = (tuple(sum(values) / 2 for values in zip(*pair)) for pair in (corners_read[:2], corners_read[2:]))
+		start, beyond = on_table(mouth, transfer), on_table((2 * mouth[0] - base[0], 2 * mouth[1] - base[1]), transfer)
+		opposite = max(corners, key=lambda corner: photo_fit.position_on_segment(start, tip, corner)[1])
+		reach = _ray_to_segment(start, beyond, tip, opposite)
+		if reach is None:
+			raise RuntimeError("High Speed lamp 40 side socket does not point across its insert")
+		share = reach / photo_fit.distance(start, beyond)
+		return start, tuple(start[axis] + share * (beyond[axis] - start[axis]) for axis in (0, 1))
+
+	read = [*barrel["far_end_corners"], *barrel["base_end_corners"]]
+	mouth, edge = bulb_stretch(read)
+	bulb = tuple((mouth[axis] + edge[axis]) / 2 for axis in (0, 1))
+	error = barrel["reading_error"]
+	bulb_bound = 0.0
+	for steps in itertools.product((-error, error), repeat=8):
+		shifted = [(x + steps[2 * index], y + steps[2 * index + 1]) for index, (x, y) in enumerate(read)]
+		bulb_bound = max(bulb_bound, *(photo_fit.distance(bulb, end) for end in bulb_stretch(shifted)))
+	if bulb_bound > LAMP_40_BULB_LIMIT:
+		raise RuntimeError(f"High Speed lamp 40 side bulb is not held closely enough: {bulb_bound:.4f}")
+	# Sockets stand above the board, so perspective shifts them. Those of the strip beside lamp 40, whose
+	# inserts the table places, show by how much.
+	if set(seed["wired"]["known_sockets"]) != {"22", "23", "24"}:
+		raise RuntimeError("High Speed lamp 40 readings do not name the sockets of lamps 22-24")
+	known = [(LAMP_POSITIONS[int(address)][0], on_table(pixel)) for address, pixel in seed["wired"]["known_sockets"].items()]
+	height_error = max(photo_fit.distance(*pair) for pair in known)
+	if height_error > LAMP_40_HEIGHT_LIMIT:
+		raise RuntimeError(f"High Speed sockets of known lamps do not land at their inserts: {height_error:.4f}")
+	height_shift, camera_error = _height_shift(known, bulb)
+	if camera_error > LAMP_40_CAMERA_LIMIT:
+		raise RuntimeError(f"High Speed sockets of known lamps are not shifted by one camera position: {camera_error:.4f}")
+	side_error = bulb_bound + height_shift + camera_error
+	if side_error > LAMP_40_ERROR_LIMIT:
+		raise RuntimeError(f"High Speed lamp 40 side bulb is not placed closely enough: {side_error:.4f}")
+	insert_radius = max(photo_fit.distance(bulb, corner) for corner in (tip, *corners))
+	insert_bound = insert_radius + board_error
+	if insert_bound > LAMP_40_INSERT_LIMIT:
+		raise RuntimeError(f"High Speed lamp 40 side bulb is too far from an end of its insert: {insert_bound:.4f}")
+	bulb_pixel = _pixel_of(to_bare, _pixel_of(to_table, bulb))
+	sockets, shares = {}, {}
+	for placement_id, pixel in {**seed["wired"]["sockets"], barrel["placement"]: bulb_pixel}.items():
+		bare = photo_fit.apply(to_bare, pixel)
+		if not photo_fit.inside(pixel, shared_hull) or not photo_fit.inside(bare, board_hull):
+			raise RuntimeError(f"High Speed {placement_id} lies outside the features that hold its photograph")
+		def placed(transfer: Any) -> tuple[float, float]:
+			if placement_id != barrel["placement"]:
+				return on_table(pixel, transfer)
+			ends = bulb_stretch(read, transfer)
+			return tuple((ends[0][axis] + ends[1][axis]) / 2 for axis in (0, 1))
+
+		x, y = placed(to_bare)
+		moved = max(photo_fit.distance(placed(photo_fit.fit(shared[:index] + shared[index + 1:])), (x, y)) for index in range(len(shared)))
+		if moved > LAMP_40_STABILITY_LIMIT:
+			raise RuntimeError(f"High Speed {placement_id} rests on a single feature of its photograph: {moved:.4f}")
+		along, aside = photo_fit.position_on_segment((x, y), tip, middle)
+		shares[placement_id] = along
+		if not 0 < along < 1 or aside > LAMP_40_AXIS_LIMIT:
+			raise RuntimeError(f"High Speed {placement_id} does not lie at the lamp 40 insert: {along:.2f}, {aside:.4f}")
+		sockets[placement_id] = {
+			"pixel": [round(value, 1) for value in pixel], "bare_board_pixel": [round(value, 1) for value in bare],
+			"normalized": [round(x, 6), round(y, 6)], "along_insert": round(along, 2), "off_insert_axis": round(aside, 4), "leave_one_feature_out_shift": round(moved, 4),
+		}
+	strip, side = (shares[placement_id] for placement_id in ("lamp.matrix-40.emitter", barrel["placement"]))
+	if strip - side < LAMP_40_SEPARATION:
+		raise RuntimeError(f"High Speed lamp 40 readings do not show two separate sockets: {side:.2f}, {strip:.2f}")
+	strip_shift, _ = _height_shift(known, sockets["lamp.matrix-40.emitter"]["normalized"])
+	return {
+		"seed": "tools/seeds/williams/high-speed-1986-lamp-40.json",
+		"seed_sha256": _file_sha256(LAMP_40_SEED_PATH),
+		"board_controls": len(board), "board_loo_max": round(board_error, 4),
+		"shared_features": len(shared), "shared_loo_max_pixels": round(shared_error, 1),
+		"strip_socket_estimated_error": round(strip_shift + camera_error, 4),
+		"known_sockets": len(seed["wired"]["known_sockets"]), "known_socket_error_max": round(height_error, 4),
+		"insert": {"tip": [round(value, 6) for value in tip], "wide_end": [[round(value, 6) for value in corner] for corner in corners]},
+		"table_light": {"object": "L40", "normalized": list(LAMP_POSITIONS[40][0])},
+		"sockets": sockets, "read_sockets": sorted(seed["wired"]["sockets"]),
+		"side_socket": {
+			"placement": barrel["placement"], "mouth": [round(value, 6) for value in mouth], "opposite_edge": [round(value, 6) for value in edge],
+			"bulb_bound": round(bulb_bound, 4), "height_shift": round(height_shift, 4), "camera_error": round(camera_error, 4),
+			"estimated_error": round(side_error, 4), "insert_radius": round(insert_radius, 4), "insert_bound": round(insert_bound, 4),
+		},
+	}
+
+
+def lamp_40_sockets() -> dict[str, Any]:
+	return {
+		"status": "validated",
+		"placements": [
+			{
+				"id": placement_id, "role": "emitter", "space": "playfield",
+				"x": socket["normalized"][0], "y": socket["normalized"][1],
+				"provenance": provenance(LAMP_40_SOURCE, MANUAL_SOURCE, VPX_TABLE_SOURCE),
+			}
+			for placement_id, socket in lamp_40_measurement()["sockets"].items()
+		],
+	}
+
+
 def derive_gi_sockets(source_root: Path) -> tuple[tuple[str, tuple[float, float], tuple[str, ...]], ...]:
 	"""Recompute GI_SOCKETS from the retained extraction's GI collection."""
 	extraction = source_root / EXTRACTION_RELATIVE_PATH
@@ -1080,6 +1286,33 @@ def source_records() -> list[dict[str, Any]]:
 					"locator": "What each retained photograph shows of the Ramp Stoplight's box, lenses and position",
 					"path": "evidence/excerpts/williams.high-speed.1986/physical-photo-corroboration.md",
 					"sha256": "a6eb72926cdeb98af9954c581cc12d510876273a06739fd4267fbc23915c274b",
+					"method": "manual",
+					"transcribed_by": "curator, from the retained photographs",
+					"reviewed": True,
+				},
+			],
+		},
+		{
+			"id": LAMP_40_SOURCE, "kind": "human_review",
+			"uri": f"external:pinmame-review-artifacts/{LAMP_40_EVIDENCE_DIRECTORY}/manifest.json",
+			"revision": "2026-12-24",
+			"sha256": LAMP_40_EVIDENCE_MANIFEST_SHA256,
+			"locator": (
+				"Retained photographs of two High Speed playfields from below, from two owners' restoration "
+				"threads, pinned by the folder's canonical manifest: one wired with its factory lamp brackets, one "
+				"stripped to the bare original board, and the second machine's replacement board with its harness "
+				"back on. They show lamp 40's two sockets under one insert. The sockets are measured through the "
+				"pixel readings in tools/seeds/williams/high-speed-1986-lamp-40.json (tools/photo_fit.py)."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Pinside members pin-pilot and dmacy (photographs); pinmame-game-defs curation",
+			"rights": "NOASSERTION",
+			"excerpts": [
+				{
+					"id": "excerpt.high-speed.lamp-40-sockets",
+					"locator": "What each retained photograph shows at the lamp 40 insert, and how the two sockets are measured",
+					"path": "evidence/excerpts/williams.high-speed.1986/lamp-40-sockets.md",
+					"sha256": LAMP_40_EXCERPT_SHA256,
 					"method": "manual",
 					"transcribed_by": "curator, from the retained photographs",
 					"reviewed": True,
@@ -1560,14 +1793,14 @@ def lamp_outputs() -> list[dict[str, Any]]:
 			)
 		if address == 40:
 			notes += (
-				" The manual states two bulbs for this circuit but never says where the second one is: neither "
-				"the Lamp-Matrix Table nor the Lamps list breaks the location down. The lamp drawing (printed "
-				"page 33), which prints lamp 9's two lane bulbs at both lanes, prints 40 once, at this Ramp "
-				"Earns insert, and the retained table's single Light marks the same insert, so one bulb is "
-				"placed. Whether the second shares that insert, lights another part of the playfield or sits "
-				"off it is not recorded, so it has no placement and the record stays partial. Resolution path: "
-				"the underside of a High Speed playfield at the Ramp Earns insert row shows whether a second "
-				"lamp-40 socket sits under that insert; an owner or a restoration photo set can supply it."
+				" Both bulbs sit under this one insert, as the lamp drawing (printed page 33) implies by printing 40 "
+				"once where it prints lamp 9's two lane bulbs at both lanes; the manual itself never says so. "
+				"Photographs of two playfields from below show it: one socket stands on the end of the Ramp Earns "
+				"lamp strip over the insert's wide end, and the second is on a bracket of its own, screwed down at "
+				"the left, with its mouth at the insert's edge about halfway along and pointing into it. A yellow wire joins the two. Both placements are "
+				"measured on those photographs. The side socket's bulb is out of sight, so its placement is a projection: "
+				"the middle of the stretch from the socket's mouth, along its barrel, to the insert's opposite edge. "
+				"The spatial report gives the error bounds. The retained table draws one Light, at the middle of the insert."
 			)
 		if address == 8:
 			notes += " The Lamps list prints \"Arow\" here; its symmetric partners at 7 and 10 print \"Arrow\"."
@@ -1600,12 +1833,14 @@ def lamp_outputs() -> list[dict[str, Any]]:
 			extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE, VPX_SCRIPT_SOURCE)
 		elif address in STOPLIGHT_LAMPS:
 			extra["spatial"] = measured_on_drawing(identifier, "emitter")
+		elif address == 40:
+			extra["spatial"] = lamp_40_sockets()
 		else:
 			extra["spatial"] = located(identifier, "emitter", LAMP_POSITIONS[address], VPX_TABLE_SOURCE, MANUAL_SOURCE)
 		items.append(
 			_device(
 				identifier, label, "lamp", "pinmame.output.lamp", address, "used",
-				(MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE), **extra
+				(MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE) + ((LAMP_40_SOURCE, VPX_TABLE_SOURCE) if address == 40 else ()), **extra
 			)
 		)
 	return items
@@ -1948,8 +2183,8 @@ def build() -> dict[str, Any]:
 			"playfield": {"width": PLAYFIELD_WIDTH, "height": PLAYFIELD_HEIGHT, "units": "vpx"},
 		},
 		"coverage": {
-			"status": "partial",
-			"missing": ["spatial_placement"],
+			"status": "author_ready",
+			"missing": [],
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
@@ -1958,7 +2193,7 @@ def build() -> dict[str, Any]:
 				"mechanisms": "validated",
 				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
-				"spatial_placement": "candidate",
+				"spatial_placement": "validated",
 			},
 		},
 		"controller": {
@@ -2020,16 +2255,11 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 	)
 	excerpts = [excerpt for source in definition["sources"] for excerpt in source.get("excerpts", [])]
 	return {
-		"format": "pinmame-spatial-blockers",
+		"format": "pinmame-spatial-audit",
 		"version": 1,
 		"machine_id": definition["machine"]["id"],
 		"status": "validated",
-		"blockers": [
-			"Lamp address 40 (Ramp Earns Hideout Jackpot) is a two-bulb circuit by the Lamp-Matrix Table, but "
-			"the manual never says where the second bulb is: neither the Lamp-Matrix Table nor the Lamps list "
-			"breaks the location down, the lamp drawing prints 40 once, at one Ramp Earns insert, and the "
-			"retained table models one Light there. One bulb is placed; the second has no placement.",
-		],
+		"blockers": [],
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": PLAYFIELD_WIDTH, "bottom": PLAYFIELD_HEIGHT},
@@ -2045,6 +2275,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"callout_seed_sha256": _file_sha256(CALLOUT_SEED_PATH),
 			"embedded_script_sha256": SCRIPT_SHA256,
 			"manual_sha256": MANUAL_SHA256,
+			"lamp_40_photo_manifest_sha256": LAMP_40_EVIDENCE_MANIFEST_SHA256,
 			"physical_photo_manifest_sha256": PHYSICAL_EVIDENCE_MANIFEST_SHA256,
 			"table_sha256": TABLE_SHA256,
 		},
@@ -2077,6 +2308,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			}
 			for placement_id, item in sorted(seed["measurements"].items())
 		],
+		"lamp_40_measurement": lamp_40_measurement(),
 		"general_illumination": {
 			"address": 11,
 			"collection": GI_COLLECTION,
@@ -2131,8 +2363,8 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines = [
 		"# High Speed (Williams, 1986) spatial review",
 		"",
-		f"Status: {report['status']}. The physical machine record remains `partial` at "
-		"`machines/partial/williams/high-speed-1986.json` because of the blocker below.",
+		f"Status: {report['status']}. The physical machine record is `author_ready` at "
+		"`machines/author-ready/williams/high-speed-1986.json`.",
 		"",
 		"The matching source is the retained known-working `High Speed (Williams 1986).vpx` at SHA-256 "
 		f"`{TABLE_SHA256}`. The retained vpxtool extraction produced the embedded script at SHA-256 "
@@ -2203,7 +2435,40 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 			f"- `{item['placement']}`: lamp {item['label']}, drawing pixel ({item['pixel'][0]}, {item['pixel'][1]}), "
 			f"({x}, {y}); corroborated by the physical photographs. Table: {item['table_object']}."
 		)
+	lamp_40 = report["lamp_40_measurement"]
 	lines += [
+		"",
+		"## Lamp 40's two sockets",
+		"",
+		f"Seed `{lamp_40['seed']}` (SHA-256 `{lamp_40['seed_sha256']}`). The bare board's photograph is fitted to "
+		f"the table through {lamp_40['board_controls']} round insert holes, worst leave-one-out "
+		f"{lamp_40['board_loo_max']} normalized. {lamp_40['shared_features']} screws and insert corners seen on both "
+		f"boards carry the wired board onto it, worst leave-one-out {lamp_40['shared_loo_max_pixels']} pixels of the "
+		"bare board's photograph (0.005 to 0.008 normalized); leaving out any one of them moves a socket by at most "
+		f"{max(socket['leave_one_feature_out_shift'] for socket in lamp_40['sockets'].values())} normalized. Both sockets lie inside both sets of controls. The "
+		"strip socket stands over the insert's wide end; the side socket's mouth is at the insert's long edge and "
+		"points into it. Its bulb is out of sight, so its placement is a projection: the middle of the stretch from the mouth, "
+		f"({lamp_40['side_socket']['mouth'][0]}, {lamp_40['side_socket']['mouth'][1]}), along the barrel to the insert's opposite edge, "
+		f"({lamp_40['side_socket']['opposite_edge'][0]}, {lamp_40['side_socket']['opposite_edge'][1]}). With the reading error included, "
+		f"no point of that stretch is further than {lamp_40['side_socket']['bulb_bound']} from the placement. The sockets stand above the "
+		f"board, so the camera shifts them: the {lamp_40['known_sockets']} sockets of lamps 22-24, read on the same photograph, "
+		f"land up to {lamp_40['known_socket_error_max']} from their own inserts, as one camera position explains to {lamp_40['side_socket']['camera_error']}. "
+		f"At the side socket, nearer the point below the camera, that height gives {lamp_40['side_socket']['height_shift']}. Estimated error, taking those three sockets to stand over the middles of their inserts: "
+		f"{lamp_40['side_socket']['estimated_error']} for the side bulb, {lamp_40['strip_socket_estimated_error']} for the strip socket. The side bulb stands over the insert it lights, "
+		f"no corner of which is further than {lamp_40['side_socket']['insert_radius']} from the placement as the insert is fitted to the table. With that fit's worst "
+		f"leave-one-out error added, its bound is {lamp_40['side_socket']['insert_bound']}.",
+		"",
+	]
+	for placement_id, socket in lamp_40["sockets"].items():
+		x, y = socket["normalized"]
+		lines.append(
+			f"- `{placement_id}`: {'read at' if placement_id in lamp_40['read_sockets'] else 'computed from its position, not read:'} "
+			f"pixel ({socket['pixel'][0]}, {socket['pixel'][1]}) of the wired board, ({x}, {y}), "
+			f"{socket['along_insert']} of the way from the insert's tip to its wide end, {socket['off_insert_axis']} off its middle line."
+		)
+	lines += [
+		f"- The table's single Light {lamp_40['table_light']['object']} is at ({lamp_40['table_light']['normalized'][0]}, "
+		f"{lamp_40['table_light']['normalized'][1]}), between the two.",
 		"",
 		"## General illumination",
 		"",
@@ -2232,9 +2497,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		lines.append(f"- Inputs with a controlled `{reason}` record: {len(addresses)}")
 	for reason, bindings in report["not_applicable_outputs"].items():
 		lines.append(f"- Outputs with a controlled `{reason}` record: {len(bindings)}")
-	lines += ["", "## Blockers", ""]
-	for blocker in report["blockers"]:
-		lines.append(f"- {blocker}")
+	lines += ["", "## Blockers", "", "None."]
 	lines += [
 		"",
 		"## Promotion decision",
@@ -2248,13 +2511,13 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"has an opto legend or a single shaded cell.",
 		"",
 		"Every located placement is validated: the three Ramp Stoplight sockets through the lamp-drawing "
-		"measurement and the photographs, and the general-illumination relay's playfield sockets through "
+		"measurement and the photographs, lamp 40's two sockets through photographs of two playfields from "
+		"below, and the general-illumination relay's playfield sockets through "
 		"the table's bulb Lights and the Power Wiring Diagram's single-relay routing. The Power Wiring "
 		"Diagram's flipper circuits settle which button fires the upper-right flipper (the right one, "
 		"through a second contact), so that conflict is gone. The coin-lockout relay's two printed part "
 		"numbers stay recorded but do not block: nothing a recreation consumes depends on them. "
-		f"Unresolved conflicts: {len(report['unresolved'])}. Promotion to `author_ready` is refused: lamp 40's "
-		"second bulb has no recorded location, so `coverage.missing` is `[\"spatial_placement\"]`.",
+		f"Unresolved conflicts: {len(report['unresolved'])}. The record is promoted to `author_ready` with nothing missing.",
 		"",
 		"## Retained evidence",
 		"",
@@ -2265,6 +2528,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		f"- Lamp-drawing fits, housing measurement and overlay: "
 		f"`{check['retained_artifacts']['directory']}`, manifest SHA-256 `{check['retained_artifacts']['manifest_sha256']}`.",
 		f"- Physical photographs: `{PHYSICAL_EVIDENCE_DIRECTORY}`, manifest SHA-256 `{PHYSICAL_EVIDENCE_MANIFEST_SHA256}`.",
+		f"- Photographs of the lamp 40 sockets: `{LAMP_40_EVIDENCE_DIRECTORY}`, manifest SHA-256 `{LAMP_40_EVIDENCE_MANIFEST_SHA256}`.",
 		f"- {report['excerpt_count']} transcribed excerpts and {report['excerpt_image_count']} rendered manual crops "
 		"under `evidence/excerpts/williams.high-speed.1986/`.",
 		"",
@@ -2274,12 +2538,12 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 
 def generate(root: Path = ROOT) -> Path:
 	definition = build()
-	author_ready = root / AUTHOR_READY_PATH.relative_to(ROOT)
-	if author_ready.exists():
-		raise RuntimeError(
-			f"Refusing to overwrite an existing author-ready High Speed artifact: {author_ready}. "
-			"This curator only writes the partial record; promotion is a separate reviewed decision."
-		)
+	partial = root / PARTIAL_PATH.relative_to(ROOT)
+	if partial.exists():
+		raise RuntimeError(f"High Speed is author ready but a partial record still exists: {partial}")
+	target = root / DEFINITION_PATH.relative_to(ROOT)
+	if target.is_file() and target.read_bytes() != canonical_bytes(definition):
+		raise RuntimeError(f"Refusing to overwrite the author-ready High Speed definition with changed output: {target}")
 	write_json(root / DEFINITION_PATH.relative_to(ROOT), definition)
 	write_json(root / SEED_PATH.relative_to(ROOT), definition)
 	report = build_spatial_report(definition)
@@ -2291,11 +2555,9 @@ def generate(root: Path = ROOT) -> Path:
 def check(root: Path = ROOT) -> None:
 	definition_path = root / DEFINITION_PATH.relative_to(ROOT)
 	seed_path = root / SEED_PATH.relative_to(ROOT)
-	author_ready = root / AUTHOR_READY_PATH.relative_to(ROOT)
-	if author_ready.exists():
-		raise RuntimeError(
-			f"High Speed is recorded partial but an author-ready artifact exists: {author_ready}"
-		)
+	partial = root / PARTIAL_PATH.relative_to(ROOT)
+	if partial.exists():
+		raise RuntimeError(f"High Speed is author ready but a partial record still exists: {partial}")
 	if not definition_path.is_file():
 		raise RuntimeError(f"High Speed definition is missing: {definition_path}")
 	if not seed_path.is_file():

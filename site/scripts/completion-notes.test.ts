@@ -48,8 +48,8 @@ test('knowledge fallback includes the existing game-specific blocker headings', 
 	}
 })
 
-test('High Speed spatial report includes its current lamp 40 blocker', () => {
-	const report = readFileSync(new URL('../../reports/spatial/williams/high-speed-1986.md', import.meta.url), 'utf8')
+test('a spatial report shows its blocker and promotion decision, not its evidence', () => {
+	const report = '# High Speed spatial evidence\n\n## Evidence decisions\n\n- The upper-right flipper sits on the right.\n- The traffic light is one housing.\n\n## Blockers\n\n- Lamp address 40 (Ramp Earns Hideout Jackpot) is a two-bulb circuit. One bulb is placed; the second has no placement.\n\n## Promotion decision\n\nThe record stays partial.\n\n## Retained evidence\n\n- The table extraction.\n'
 	const notes = extractCompletionNotes(report)
 	assert.ok(notes?.includes('## Blockers'))
 	assert.ok(notes?.includes('Lamp address 40 (Ramp Earns Hideout Jackpot) is a two-bulb circuit'))
@@ -60,6 +60,13 @@ test('High Speed spatial report includes its current lamp 40 blocker', () => {
 	assert.ok(!notes?.includes('## Unresolved: which button fires'))
 	assert.ok(!notes?.includes('## Spatial gaps that keep this record partial'))
 	assert.ok(!notes?.includes('## Retained evidence'))
+})
+
+test('High Speed spatial report has no blocker left', () => {
+	const report = readFileSync(new URL('../../reports/spatial/williams/high-speed-1986.md', import.meta.url), 'utf8')
+	const notes = extractCompletionNotes(report)
+	assert.ok(notes?.includes('## Blockers\n\nNone.'))
+	assert.ok(!notes?.includes('the second has no placement'))
 })
 
 test('spatial gaps and unresolved headings remain supported without matching unrelated gaps', () => {
