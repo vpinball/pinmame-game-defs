@@ -59,10 +59,10 @@ REPEATED_TESTS = {RUNTIME_EDGES, RUNTIME_SOLENOIDS, RUNTIME_FLASHERS, RUNTIME_GI
 
 MACHINE_IDS = {FLIPTRONIC: MACHINE_ID, CONVENTIONAL: CONVENTIONAL_ID}
 DEFINITION_PATHS = {
-	FLIPTRONIC: Path("machines/author-ready/bally") / f"{SLUG}.json",
+	FLIPTRONIC: Path("machines/partial/bally") / f"{SLUG}.json",
 	CONVENTIONAL: Path("machines/partial/bally") / f"{CONVENTIONAL_SLUG}.json",
 }
-STALE_PATH = Path("machines/partial/bally") / f"{SLUG}.json"
+STALE_PATH = Path("machines/author-ready/bally") / f"{SLUG}.json"
 KNOWLEDGE_PATHS = {build: Path("knowledge/bally") / f"{slug}.md" for build, slug in ((FLIPTRONIC, SLUG), (CONVENTIONAL, CONVENTIONAL_SLUG))}
 SPATIAL_JSON_PATHS = {build: Path("reports/spatial/bally") / f"{slug}.json" for build, slug in ((FLIPTRONIC, SLUG), (CONVENTIONAL, CONVENTIONAL_SLUG))}
 SPATIAL_MD_PATHS = {build: path.with_suffix(".md") for build, path in SPATIAL_JSON_PATHS.items()}
@@ -238,7 +238,7 @@ SOLENOIDS_1_28: dict[int, tuple[Any, ...]] = {
 	5: ("Dancin' Dummy", "coil", "Violet-Green", "J130-6", "Q64", "AE-26-1200", "A-14808", 1, "Violet-Yellow", "J107-3", 50,
 		"upper left playfield", "T.4 05 DANCIN' DUMMY. Bounces Dancing Dummy Assembly A-14803 via push rod A-14882."),
 	6: ("Comic Mouth", "coil", "Violet-Blue", "J130-7", "Q66", "AE-30-2000", "A-14983", 1, "Violet-Yellow", "J107-3", 50,
-		"upper right back panel", "T.4 06 COMIC MOUTH. Actuates Robotic Comic Jaw 03-8599 in Mandible Mechanism Assembly A-14983. Placed at the mouth, measured on photographs of two groups of machines."),
+		"upper right back panel", "T.4 06 COMIC MOUTH. Actuates Robotic Comic Jaw 03-8599 in Mandible Mechanism Assembly A-14983. Placed at the mouth, measured on photographs of two groups of machines; the place is only observed, because the groups can stand 0.032 apart, more than the limit of 0.03, with other lenses that the photographs allow."),
 	7: ("Knocker", "coil", "Violet-Black", "J130-8", "Q68", "AE-23-800", "B-10686-1", 1, "Violet-Yellow", "J107-3", 50,
 		"backbox upper left", "T.4 07 KNOCKER. Mounted inside backbox (p. 2.3)."),
 	8: ("Unused Solenoid 08", "coil", None, None, None, None, None, None, None, None, None,
@@ -1248,8 +1248,8 @@ def build_definition(root: Path = ROOT, build: str = FLIPTRONIC) -> dict[str, An
 		"schema_version": 2,
 		"machine": machine,
 		"coverage": {
-			"status": "author_ready" if build == FLIPTRONIC else "partial",
-			"missing": [] if build == FLIPTRONIC else ["identity"],
+			"status": "partial",
+			"missing": ["spatial_placement"] if build == FLIPTRONIC else ["identity", "spatial_placement"],
 			"dimensions": {
 				"catalog_identity": "validated" if build == FLIPTRONIC else "observed",
 				"address_enumeration": "validated",
@@ -1258,7 +1258,7 @@ def build_definition(root: Path = ROOT, build: str = FLIPTRONIC) -> dict[str, An
 				"mechanisms": "validated",
 				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
-				"spatial_placement": "validated",
+				"spatial_placement": "observed",
 			},
 		},
 		"controller": {
@@ -1312,6 +1312,10 @@ name and drive every other switch, coil, flasher, lamp and G.I. string as `F-4` 
   No manual for this build has been found, so the board's connector pins and the part numbers of its
   flipper coils are not recorded.
 - There are no upper flippers: `115`-`118` and `33`-`36` are unfitted.
+
+## What stays open
+
+`spatial_placement`: only the place of the Comic's mouth (coil `6`); see the spatial report.
 """,
 	CONVENTIONAL: """## Two flipper builds
 
@@ -1339,9 +1343,10 @@ T.4, T.5, T.6 and T.8 and gave the same names, wire colours and outputs as `F-4`
 
 ## What stays open
 
+`spatial_placement`: only the place of the Comic's mouth (coil `6`); see the spatial report.
+
 `identity`: OPDB has one record for The Party Zone, `G5oBw-ML3Kw`, and it does not tell the two builds
-apart; the Fliptronic record carries it. IPDB 1764 covers both. This record can be completed when OPDB
-lists the build.
+apart; the Fliptronic record carries it. IPDB 1764 covers both. OPDB has to list the build first.
 """,
 }
 
@@ -1395,7 +1400,8 @@ def render_knowledge(build: str = FLIPTRONIC) -> str:
 - **D.J. eject (`B-9361-R-1`)**: the saucer `67` under the head; coil `4` kicks the ball out.
 - **Supersonic Robotic Comic (`A-14983`)**: the head on the back panel at the right. Coil `6`
   (`AE-30-2000`) moves its jaw, the lamps `83`, `84` and `85` stand behind it at the top, the left and the
-  right ear, and flasher `20` lights it from below.
+  right ear, and flasher `20` lights it from below. The place of the mouth is observed only: photographs of two
+  groups of machines do not fix it closely enough, and the drawing ends its callout on the box behind the head.
 - **Dancing Dummy (`A-14808`, `A-14803`)**: coil `5` (`AE-26-1200`) pushes a rod that makes the jointed
   dummy at the upper left bounce.
 - **Jet bumpers and slingshots**: `43`, `44`, `45` fire `11`, `12`, `13`; `73`, `74` fire `15`, `16`. The bumper
@@ -1496,7 +1502,7 @@ def regenerate(root: Path = ROOT) -> None:
 
 def check(root: Path = ROOT) -> None:
 	if (root / STALE_PATH).exists():
-		raise ValueError(f"stale partial definition: {STALE_PATH}")
+		raise ValueError(f"stale author-ready definition: {STALE_PATH}")
 	for path, expected in _artifacts(root):
 		if not path.is_file() or path.read_bytes() != expected:
 			raise ValueError(f"Party Zone artifact drift: {path}")

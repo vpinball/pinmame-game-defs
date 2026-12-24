@@ -179,8 +179,8 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 228 | Comet | `williams.comet.1985` | 100% |
 | 229 | Nascar | `stern.nascar.2005` | 94% |
 | 230 | Pharaoh | `williams.pharaoh.1981` | 94% |
-| 231 | Party Zone | `bally.the-party-zone.1991` | 100% |
-| 231 | Party Zone | `bally.the-party-zone-conventional-flippers.1991` | 94% |
+| 231 | Party Zone | `bally.the-party-zone.1991` | 94% |
+| 231 | Party Zone | `bally.the-party-zone-conventional-flippers.1991` | 88% |
 | 232 | Laser Cue | `williams.laser-cue.1984` | 100% |
 | 232 | Surf 'n Safari | `gottlieb.surf-n-safari.1991` | 75% |
 | 234 | Monopoly | `stern.monopoly.2001` | 100% |

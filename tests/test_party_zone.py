@@ -84,8 +84,8 @@ class PartyZoneDefinitionTests(PartyZoneTestCase):
 		self.assertEqual([record["machine"]["id"] for record in self.records.values()], [member["machine_id"] for member in family["members"]])
 
 	def test_coverage(self) -> None:
-		self.assertEqual(("author_ready", []), (self.fliptronic["coverage"]["status"], self.fliptronic["coverage"]["missing"]))
-		self.assertEqual(("partial", ["identity"]), (self.conventional["coverage"]["status"], self.conventional["coverage"]["missing"]))
+		self.assertEqual(("partial", ["spatial_placement"]), (self.fliptronic["coverage"]["status"], self.fliptronic["coverage"]["missing"]))
+		self.assertEqual(("partial", ["identity", "spatial_placement"]), (self.conventional["coverage"]["status"], self.conventional["coverage"]["missing"]))
 		for build, record in self.records.items():
 			self.assertEqual([], record["conflicts"])
 			self.assertEqual("complete", record["knowledge"]["status"])
@@ -93,7 +93,9 @@ class PartyZoneDefinitionTests(PartyZoneTestCase):
 			for item in (*record["inputs"], *record["outputs"], *record["mechanisms"], *record["displays"]):
 				self.assertEqual("validated", item["provenance"]["status"], item["id"])
 				if "spatial" in item:
-					self.assertIn(item["spatial"]["status"], {"validated", "not_applicable"}, item["id"])
+					self.assertIn(item["spatial"]["status"], {"observed"} if item["id"] == "solenoid.comic-mouth" else {"validated", "not_applicable"}, item["id"])
+			observed = [place["id"] for item in (*record["inputs"], *record["outputs"]) for place in item["spatial"].get("placements", []) if place["provenance"]["status"] != "validated"]
+			self.assertEqual(["placement.solenoid.6"], observed)
 
 	def test_full_address_enumeration(self) -> None:
 		matrix = {column * 10 + row for column in range(1, 9) for row in range(1, 9)}
@@ -219,9 +221,13 @@ class PartyZonePlacementTests(PartyZoneTestCase):
 				if item["availability"] == "used" and item["spatial"]["status"] != "validated":
 					self.assertIn(item["spatial"]["reason"], {"cabinet_or_service", "internal_nonvisual", "constant"}, address)
 			unplaced = {address for address, item in self.coils(build).items() if item["availability"] == "used" and item["kind"] != "virtual" and item["spatial"]["status"] != "validated"}
-			self.assertEqual({7, 24} | ({31} if build == curator.CONVENTIONAL else set()), unplaced)
-		self.assertEqual("pinmame-spatial-audit", self.report["format"])
-		self.assertEqual("pinmame-spatial-blockers", load_json(ROOT / curator.SPATIAL_JSON_PATHS[curator.CONVENTIONAL])["format"])
+			self.assertEqual({6, 7, 24} | ({31} if build == curator.CONVENTIONAL else set()), unplaced)
+		for path in curator.SPATIAL_JSON_PATHS.values():
+			report = load_json(ROOT / path)
+			self.assertEqual("pinmame-spatial-blockers", report["format"])
+			self.assertEqual(["placement.solenoid.6"], report["blockers"][0]["placements"])
+			self.assertIn("Resolution path: ", report["blockers"][0]["reason"])
+			self.assertEqual([{"group": "pinmame.output.solenoid", "address": 6}], report["observed_output_bindings"])
 
 	def test_general_illumination(self) -> None:
 		for build in self.records:

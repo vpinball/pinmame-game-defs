@@ -216,8 +216,8 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 210 | 1991 | A.G. Soccer-Ball | Alvin G | partial | 13% |
 | 211 | 1991 | Gilligan's Island | Bally | partial | 13% |
 | 212 | 1991 | Harley Davidson | Bally | partial | 13% |
-| 213 | 1991 | The Party Zone | Bally | author_ready | 100% |
-| 214 | 1991 | The Party Zone (Conventional Flippers) | Bally | partial | 94% |
+| 213 | 1991 | The Party Zone | Bally | partial | 94% |
+| 214 | 1991 | The Party Zone (Conventional Flippers) | Bally | partial | 88% |
 | 215 | 1991 | Batman | Data East | partial | 63% |
 | 216 | 1991 | Checkpoint | Data East | partial | 19% |
 | 217 | 1991 | Star Trek | Data East | partial | 75% |

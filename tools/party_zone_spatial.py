@@ -198,15 +198,29 @@ def places() -> dict[tuple[str, int], list[tuple[str, Point, tuple[str, ...]]]]:
 	return result
 
 
+# Placements that nothing settles, and why. They keep the best position there is and stay ``observed``.
+UNSETTLED = {
+	"placement.solenoid.6": (
+		"The Comic's mouth is measured on photographs of two groups of machines. With the best lens of each photograph the two groups put it 0.017 "
+		"apart, but another lens that the photographs' controls allow, with reads one pixel off, puts them 0.032 apart, more than the limit of 0.03. "
+		"Nothing else holds the place: the drawing's callout ends 0.08 away, on the box behind the Comic, and the table sets its whole Comic apart from the photographs, the "
+		"mouth by 0.025 and the ears and the top by 0.02 to 0.03. "
+		"Resolution path: a photograph of the back panel square on, or two photographs of one machine from above taken with one lens, that show the "
+		"mouth and marks of the playfield on both sides of the Comic."
+	),
+}
+
+
 def spatial(kind: str, address: int) -> dict[str, Any]:
 	role = {"switch": "sensor", "lamp": "emitter", "gi": "emitter"}.get(kind) or ("emitter" if address in (17, 18, 20, 21, *FLASH_BULBS) else "effect")
-	return {
-		"status": "validated",
-		"placements": [
-			{"id": identifier, "role": role, "space": "playfield", "x": x, "y": y, "provenance": {"status": "validated", "source_refs": list(dict.fromkeys(refs))}}
-			for identifier, (x, y), refs in places()[(kind, address)]
-		],
-	}
+	placements = [
+		{
+			"id": identifier, "role": role, "space": "playfield", "x": x, "y": y,
+			"provenance": {"status": "observed" if identifier in UNSETTLED else "validated", "source_refs": list(dict.fromkeys(refs))},
+		}
+		for identifier, (x, y), refs in places()[(kind, address)]
+	]
+	return {"status": "observed" if any(item["id"] in UNSETTLED for item in placements) else "validated", "placements": placements}
 
 
 # The register position of the wood's opening for each table object that is published, and how far the two may lie apart.
@@ -364,6 +378,7 @@ def build_report(definition: dict[str, Any]) -> dict[str, Any]:
 	geometry = _seed(GEOMETRY_SEED)
 	resolved_inputs: list[int] = []
 	resolved_outputs: list[dict[str, Any]] = []
+	observed_outputs: list[dict[str, Any]] = []
 	absent: dict[str, dict[str, list[Any]]] = {"inputs": {}, "outputs": {}}
 	count = 0
 	for side in ("inputs", "outputs"):
@@ -375,15 +390,20 @@ def build_report(definition: dict[str, Any]) -> dict[str, Any]:
 					absent[side].setdefault(device["spatial"]["reason"], []).append(entry)
 				continue
 			count += len(device["spatial"]["placements"])
-			(resolved_inputs if side == "inputs" else resolved_outputs).append(entry)
+			if side == "outputs" and device["spatial"]["status"] == "observed":
+				observed_outputs.append(entry)
+			else:
+				(resolved_inputs if side == "inputs" else resolved_outputs).append(entry)
 	order = lambda item: item if isinstance(item, int) else (item["group"], item["address"])  # noqa: E731
-	complete = definition["coverage"]["status"] == "author_ready"
+	blockers = [{"placements": [name], "reason": reason} for name, reason in UNSETTLED.items()]
+	if "identity" in definition["coverage"]["missing"]:
+		blockers.append("The record waits for an OPDB identity of its own; see its knowledge note.")
 	return {
-		"format": "pinmame-spatial-audit" if complete else "pinmame-spatial-blockers",
+		"format": "pinmame-spatial-blockers",
 		"version": 1,
 		"machine_id": definition["machine"]["id"],
-		"status": "validated",
-		"blockers": [] if complete else ["No placement is open. The record waits for an OPDB identity of its own; see its knowledge note."],
+		"status": "partial",
+		"blockers": blockers,
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": geometry["bounds"],
@@ -415,6 +435,7 @@ def build_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"placement_count": count,
 		"resolved_input_addresses": sorted(resolved_inputs),
 		"resolved_output_bindings": sorted(resolved_outputs, key=order),
+		"observed_output_bindings": sorted(observed_outputs, key=order),
 		"not_applicable_inputs": {reason: sorted(items) for reason, items in sorted(absent["inputs"].items())},
 		"not_applicable_outputs": {reason: sorted(items, key=order) for reason, items in sorted(absent["outputs"].items())},
 		"projections": [{"group": group, "address": address, "reason": reason} for (group, address), reason in sorted(PROJECTIONS.items())],
@@ -442,8 +463,8 @@ def render_report(definition: dict[str, Any], report: dict[str, Any]) -> str:
 	lines = [
 		f"# {definition['machine']['name']} (Bally, 1991) spatial review",
 		"",
-		f"Machine `{definition['machine']['id']}`. Status: {report['status']}. Every switch, coil, motor, lamp, flasher and G.I. bulb of the playfield is placed; the "
-		"other devices carry a controlled `not_applicable` record.",
+		f"Machine `{definition['machine']['id']}`. Status: {report['status']}. Every switch, coil, motor, lamp, flasher and G.I. bulb of the playfield is placed, the "
+		"Comic's mouth `observed` only; the other devices carry a controlled `not_applicable` record.",
 		"",
 		f"The geometry source is the retained table (SHA-256 `{report['source_hashes']['table_sha256']}`), with playfield bounds 952 by 2024. Its object places are rounded to six "
 		"digits, measured places to three.",
@@ -455,7 +476,10 @@ def render_report(definition: dict[str, Any], report: dict[str, Any]) -> str:
 		"G.I. bulbs to their strings.",
 		f"- **Location drawings.** {drawings['validated']} of {drawings['checked']} callouts of the manual's three drawings agree with the published places within {drawings['limit']}.",
 		f"- **Parts above and below the wood.** {photo_count} photographs of assembled machines carry cameras fitted on the printed artwork or on drilled holes. Four parts were located by two groups of machines "
-		f"apart, which differ by at most {max(groups.values())}. Parts whose place is known otherwise come out within {max(known.values())}.",
+		f"apart, which differ by at most {max(groups.values())}. Parts whose place is known otherwise come out within {max(known.values())}. "
+		"These are the figures of the best lens of each photograph. Another lens that the controls allow, with reads one pixel off, sets the two groups 0.022 apart for lamp 83 at "
+		"the Comic's top and 0.026 for lamp 84 at its left ear, and the back popper 0.021 from its place; the callouts of the three agree as well. For the Comic's mouth it is 0.032, more "
+		"than the limit of 0.03, and the drawing disagrees, so the mouth is observed only.",
 		"- **Trough switches 76-78** come from the Switch Locations drawing. The three labels have no leaders, but they lie in the bare board's trough opening, one ball apart, and a switch wire is visible at 78.",
 		"- **The table's own places are not used** for the switches 41, 71, 72 and 75, the coils 1 and 6 and the flashers other than the rocket's. The table puts the cottage switch 71 about 0.07 from the real one.",
 		"",
@@ -467,9 +491,12 @@ def render_report(definition: dict[str, Any], report: dict[str, Any]) -> str:
 		"- The back popper hangs behind the wood's rear edge; two undersides locate its plunger, and its callouts end 0.02 away.",
 		"- Holes 33 and 44 show no bulb on any picture. Their sockets have wires of the red string, and the parts list counts 54 sockets for the 45 holes and nine bracket bulbs.",
 		"",
-		"## Second measurements",
+		"## Blockers",
 		"",
 	]
+	for blocker in report["blockers"]:
+		lines.append(f"- {blocker}" if isinstance(blocker, str) else f"- {', '.join(f'`{name}`' for name in blocker['placements'])}: {blocker['reason']}")
+	lines += ["", "## Second measurements", ""]
 	for title, group in (("Published place against the bare board's opening (normalized)", second["openings_of_the_bare_boards"]), ("Trough", second["ball_trough"]), ("Published place against a part located on photographs (normalized)", second["photographs_of_machines"])):
 		lines += [f"### {title}", ""] + [f"- {name}: {offset}" for name, offset in group.items()] + [""]
 	flippers = {f"placement.solenoid.{address}" for address in (45, 46, 47, 48)} - set(drawing_callouts.placements_of(definition))
@@ -483,7 +510,8 @@ def render_report(definition: dict[str, Any], report: dict[str, Any]) -> str:
 		"",
 		f"- Placements: {report['placement_count']}",
 		f"- Input addresses with a place: {len(report['resolved_input_addresses'])}",
-		f"- Outputs with a place: {len(report['resolved_output_bindings'])}",
+		f"- Outputs with a validated place: {len(report['resolved_output_bindings'])}",
+		f"- Outputs with an observed place: {len(report['observed_output_bindings'])}",
 	]
 	lines += [f"- Inputs with a controlled `{reason}` record: {len(items)}" for reason, items in report["not_applicable_inputs"].items()]
 	lines += [f"- Outputs with a controlled `{reason}` record: {len(items)}" for reason, items in report["not_applicable_outputs"].items()]

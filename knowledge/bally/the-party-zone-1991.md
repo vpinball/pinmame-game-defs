@@ -32,6 +32,10 @@ name and drive every other switch, coil, flasher, lamp and G.I. string as `F-4` 
   flipper coils are not recorded.
 - There are no upper flippers: `115`-`118` and `33`-`36` are unfitted.
 
+## What stays open
+
+`spatial_placement`: only the place of the Comic's mouth (coil `6`); see the spatial report.
+
 ## Where the documents disagree
 
 - **G.I. strings 0 and 1**: Solenoid/Flasher Locations (p. 2.43) prints `01 Left Playfield` and `02 Red
@@ -70,7 +74,8 @@ name and drive every other switch, coil, flasher, lamp and G.I. string as `F-4` 
 - **D.J. eject (`B-9361-R-1`)**: the saucer `67` under the head; coil `4` kicks the ball out.
 - **Supersonic Robotic Comic (`A-14983`)**: the head on the back panel at the right. Coil `6`
   (`AE-30-2000`) moves its jaw, the lamps `83`, `84` and `85` stand behind it at the top, the left and the
-  right ear, and flasher `20` lights it from below.
+  right ear, and flasher `20` lights it from below. The place of the mouth is observed only: photographs of two
+  groups of machines do not fix it closely enough, and the drawing ends its callout on the box behind the head.
 - **Dancing Dummy (`A-14808`, `A-14803`)**: coil `5` (`AE-26-1200`) pushes a rod that makes the jointed
   dummy at the upper left bounce.
 - **Jet bumpers and slingshots**: `43`, `44`, `45` fire `11`, `12`, `13`; `73`, `74` fire `15`, `16`. The bumper

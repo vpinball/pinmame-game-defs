@@ -31,9 +31,10 @@ T.4, T.5, T.6 and T.8 and gave the same names, wire colours and outputs as `F-4`
 
 ## What stays open
 
+`spatial_placement`: only the place of the Comic's mouth (coil `6`); see the spatial report.
+
 `identity`: OPDB has one record for The Party Zone, `G5oBw-ML3Kw`, and it does not tell the two builds
-apart; the Fliptronic record carries it. IPDB 1764 covers both. This record can be completed when OPDB
-lists the build.
+apart; the Fliptronic record carries it. IPDB 1764 covers both. OPDB has to list the build first.
 
 ## Where the documents disagree
 
@@ -73,7 +74,8 @@ lists the build.
 - **D.J. eject (`B-9361-R-1`)**: the saucer `67` under the head; coil `4` kicks the ball out.
 - **Supersonic Robotic Comic (`A-14983`)**: the head on the back panel at the right. Coil `6`
   (`AE-30-2000`) moves its jaw, the lamps `83`, `84` and `85` stand behind it at the top, the left and the
-  right ear, and flasher `20` lights it from below.
+  right ear, and flasher `20` lights it from below. The place of the mouth is observed only: photographs of two
+  groups of machines do not fix it closely enough, and the drawing ends its callout on the box behind the head.
 - **Dancing Dummy (`A-14808`, `A-14803`)**: coil `5` (`AE-26-1200`) pushes a rod that makes the jointed
   dummy at the upper left bounce.
 - **Jet bumpers and slingshots**: `43`, `44`, `45` fire `11`, `12`, `13`; `73`, `74` fire `15`, `16`. The bumper

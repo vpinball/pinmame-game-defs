@@ -1,6 +1,12 @@
 {
   "blockers": [
-    "No placement is open. The record waits for an OPDB identity of its own; see its knowledge note."
+    {
+      "placements": [
+        "placement.solenoid.6"
+      ],
+      "reason": "The Comic's mouth is measured on photographs of two groups of machines. With the best lens of each photograph the two groups put it 0.017 apart, but another lens that the photographs' controls allow, with reads one pixel off, puts them 0.032 apart, more than the limit of 0.03. Nothing else holds the place: the drawing's callout ends 0.08 away, on the box behind the Comic, and the table sets its whole Comic apart from the photographs, the mouth by 0.025 and the ears and the top by 0.02 to 0.03. Resolution path: a photograph of the back panel square on, or two photographs of one machine from above taken with one lens, that show the mouth and marks of the playfield on both sides of the Comic."
+    },
+    "The record waits for an OPDB identity of its own; see its knowledge note."
   ],
   "coordinate_convention": {
     "source_bounds": {
@@ -276,6 +282,12 @@
       }
     ]
   },
+  "observed_output_bindings": [
+    {
+      "address": 6,
+      "group": "pinmame.output.solenoid"
+    }
+  ],
   "photo_cameras": {
     "limit": 0.03,
     "parts": {
@@ -3548,10 +3560,6 @@
       "group": "pinmame.output.solenoid"
     },
     {
-      "address": 6,
-      "group": "pinmame.output.solenoid"
-    },
-    {
       "address": 9,
       "group": "pinmame.output.solenoid"
     },
@@ -3735,6 +3743,6 @@
     "photographs_manifest_sha256": "8bd05dec943903a56dd199ce8a1c5015ef636435f01eff655aa1c1e96b271225",
     "table_sha256": "845c85bdbea1dbe526f992e17770da0d480d5a757a4ed090d16e9771bb67a649"
   },
-  "status": "validated",
+  "status": "partial",
   "version": 1
 }
