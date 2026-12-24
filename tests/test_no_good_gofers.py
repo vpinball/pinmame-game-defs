@@ -4,8 +4,10 @@ import hashlib
 import json
 import os
 import re
+import tempfile
 import sys
 import unittest
+import unittest.mock
 from pathlib import Path
 
 
@@ -41,11 +43,12 @@ class NoGoodGofersTests(unittest.TestCase):
         cls.lamps = bound(cls.definition, "outputs", "pinmame.output.lamp")
         cls.gi = bound(cls.definition, "outputs", "pinmame.output.gi")
 
-    def test_partial_status_is_fail_closed_and_not_promoted(self) -> None:
+    def test_partial_on_the_open_circuit_questions_only(self) -> None:
         coverage = self.definition["coverage"]
         self.assertEqual("partial", coverage["status"])
         self.assertEqual(["spatial_placement"], coverage["missing"])
-        self.assertEqual("candidate", coverage["dimensions"]["spatial_placement"])
+        self.assertEqual({"spatial_placement"}, {name for name, state in coverage["dimensions"].items() if state != "validated"})
+        self.assertEqual(2, sum("Resolution path:" in text for text in read(SPATIAL_PATH)["blockers"]))
         self.assertFalse(AUTHOR_READY_PATH.exists())
         self.assertTrue(KNOWLEDGE_PATH.is_file())
 
@@ -66,8 +69,10 @@ class NoGoodGofersTests(unittest.TestCase):
         mask = (0x00, 0x00, 0x00, 0xFF, 0x3B, 0x00, 0x0C, 0x00, 0x00, 0x00, 0x00, 0x00)
         normalized = {column * 10 + row for column in (3, 4, 6) for row in range(1, 9) if (mask[column] >> (row - 1)) & 1}
         self.assertEqual(OPTO, normalized)
+        self.assertEqual(0, mask[11], "flipper column, complemented by the WPC-95 flipper read")
         for address in (112, 114, 116):
-            self.assertTrue(self.switches[address]["normally_closed"])
+            self.assertFalse(self.switches[address]["normally_closed"])
+            self.assertEqual("opto", self.switches[address]["physical"]["switch_type"])
 
     def test_flipper_fitment_and_public_mapping_are_exact(self) -> None:
         for address in (111, 112, 113, 114, 115, 116):
@@ -97,39 +102,184 @@ class NoGoodGofersTests(unittest.TestCase):
         self.assertEqual("coil", self.solenoids[24]["kind"])
         self.assertEqual("flasher", self.solenoids[25]["kind"])
 
-    def test_coordinates_are_normalized_retained_vpx_points_or_explicitly_absent(self) -> None:
+    def test_every_playfield_part_has_a_position_and_only_open_circuits_are_observed(self) -> None:
         for item in self.definition["inputs"] + self.definition["outputs"]:
-            spatial = item.get("spatial")
-            if not spatial or spatial["status"] == "not_applicable":
+            spatial = item["spatial"]
+            if spatial["status"] == "not_applicable":
                 continue
-            self.assertIn(spatial["status"], {"observed", "validated"}, item["id"])
+            undecided = [placement["id"] for placement in spatial["placements"] if item["id"].startswith(("output.gi-0-", "output.gi-1-")) or placement["id"] == "output.solenoid-21-lower-right-flasher.emitter.2"]
+            self.assertEqual("observed" if undecided else "validated", spatial["status"], item["id"])
+            if undecided:
+                # Which sockets the circuit feeds is open, so the record states no count.
+                self.assertNotIn("quantity", item["physical"], item["id"])
+            else:
+                self.assertEqual(item["physical"].get("quantity", 1), len(spatial["placements"]), item["id"])
             for placement in spatial["placements"]:
-                self.assertEqual("playfield", placement["space"])
-                self.assertGreaterEqual(placement["x"], 0.0); self.assertLessEqual(placement["x"], 1.0)
-                self.assertGreaterEqual(placement["y"], 0.0); self.assertLessEqual(placement["y"], 1.0)
-                self.assertLessEqual(len(str(placement["x"]).partition(".")[2]), 6)
-        self.assertNotIn("spatial", self.switches[31])
-        self.assertNotIn("spatial", self.solenoids[37])
-        for address in (0, 1, 2):
-            self.assertNotIn("spatial", self.gi[address])
-        report = read(SPATIAL_PATH)
-        self.assertEqual([31, 32, 33, 34, 35, 36, 37, 41, 42, 47, 48, 63, 64, 66, 76], report["unresolved_input_addresses"])
-        unresolved_outputs = {(item["group"], item["address"]) for item in report["unresolved_output_bindings"]}
+                self.assertEqual("observed" if placement["id"] in undecided else "validated", placement["provenance"]["status"], placement["id"])
+                for axis in ("x", "y"):
+                    self.assertTrue(0.0 <= placement[axis] <= 1.0, placement["id"])
+        self.assertEqual({0: 10, 1: 15, 2: 5}, {address: len(self.gi[address]["spatial"]["placements"]) for address in (0, 1, 2)})
+        for address in (19, 20, 21, 25, 54, 55):
+            self.assertEqual(2, len(self.solenoids[address]["spatial"]["placements"]), address)
+        self.assertEqual(208, read(SPATIAL_PATH)["placement_count"])
+
+    def test_gi_strings_light_the_sides_their_wires_run_to(self) -> None:
+        self.assertTrue(all(placement["x"] > 0.7 for placement in self.gi[0]["spatial"]["placements"]))
+        self.assertTrue(all(placement["x"] < 0.4 for placement in self.gi[1]["spatial"]["placements"]))
+
+    def test_published_placement_ids_survive_the_added_second_parts(self) -> None:
+        for item in (self.lamps[13], self.lamps[28], self.lamps[68], self.solenoids[20], self.solenoids[25]):
+            base = item["id"] + ".emitter"
+            self.assertEqual([base, base + ".2"], [placement["id"] for placement in item["spatial"]["placements"]])
+        for address in (51, 52, 74):
+            base = f"switch.matrix-{address}.sensor"
+            self.assertEqual([base, base + ".2"], [placement["id"] for placement in self.switches[address]["spatial"]["placements"]])
+
+    def test_each_position_names_the_check_it_rests_on(self) -> None:
+        import curate_no_good_gofers as curator
+
+        geometry = curator.GEOMETRY
+        self.assertEqual(set(geometry.points), set(geometry.basis))
+        self.assertTrue(all(geometry.basis.values()))
+        self.assertLess(max(geometry.leave_one_out.values()), 0.02)
+        projected = {name for name, basis in geometry.basis.items() if any(item["kind"] == "projection" for item in basis)}
         self.assertEqual(
-            {("pinmame.output.solenoid", address) for address in (10, 11, 27, 28, 37, 38, 54, 55)}
-            | {("pinmame.output.gi", address) for address in (0, 1, 2)},
-            unresolved_outputs,
+            {f"switch.matrix-{address}.sensor" for address in range(31, 38)}
+            | {item["id"] + ".emitter.2" for item in (self.lamps[13], self.lamps[68], self.solenoids[25])},
+            projected,
         )
-        partial = {(item["group"], item["address"]):(item["placement_count"],item["physical_quantity"]) for item in report["partially_placed_output_bindings"]}
-        self.assertEqual(
-            {("pinmame.output.lamp", address):(1,2) for address in (13,28,68)}
-            | {("pinmame.output.solenoid", address):(1,2) for address in (20,25)},
-            partial,
+
+    def test_a_position_that_moves_away_from_its_evidence_is_refused(self) -> None:
+        import curate_no_good_gofers as curator
+
+        original = curator.load_json
+        moving = (
+            "switch.matrix-25.sensor", "switch.matrix-81.sensor", "output.solenoid-20-right-spinner-flasher.emitter.2",
+            "output.lamp-13-lower-driving-range.emitter.2", "switch.matrix-51.sensor.2", "output.gi-1-right-side-string.emitter.13",
         )
-        for group,address in partial:
-            item = (self.lamps if group == "pinmame.output.lamp" else self.solenoids)[address]
-            self.assertEqual("observed",item["spatial"]["status"])
-            self.assertIn("second bulb remains spatially unplaced",item["physical"]["notes"])
+        for name in moving:
+            def moved(path: Path, name: str = name) -> dict:
+                data = original(path)
+                if path == curator.POSITIONS_PATH:
+                    data["placements"][name]["raw"][1] += 200
+                return data
+
+            curator.load_json = moved
+            try:
+                with self.assertRaises(RuntimeError, msg=name):
+                    curator.Geometry()
+            finally:
+                curator.load_json = original
+
+    def test_a_socket_of_another_insert_is_refused_for_lamp_28(self) -> None:
+        import curate_no_good_gofers as curator
+
+        original = curator.load_json
+
+        # A socket of lamp 26, then points that put both sockets on one side of the light with their middle close to it.
+        for pixels in ({"lamp_28_left": [618, 396]}, {"lamp_28_left": [734, 325], "lamp_28_right": [742, 325]}, {"lamp_28_right": [728, 321]}):
+            def moved(path: Path, pixels: dict[str, list[int]] = pixels) -> dict:
+                data = original(path)
+                if path == curator.PHOTOGRAPH_FITS_PATH:
+                    for name, pixel in pixels.items():
+                        data["reads"][name]["pixel"] = pixel
+                return data
+
+            with unittest.mock.patch.object(curator, "load_json", moved), self.assertRaisesRegex(RuntimeError, "surround their insert"):
+                curator.Geometry()
+
+    def test_a_photograph_read_of_another_part_is_refused(self) -> None:
+        import curate_no_good_gofers as curator
+
+        original = curator.load_json
+
+        def swapped(path: Path) -> dict:
+            data = original(path)
+            if path == curator.POSITIONS_PATH:
+                data["placements"]["output.solenoid-24-underground-pass.emitter"]["photo_measurement"] = "yellow_coil_of_the_putt_out_popper"
+            return data
+
+        with unittest.mock.patch.object(curator, "load_json", swapped), self.assertRaisesRegex(RuntimeError, "another part"):
+            curator.Geometry()
+
+    def test_retained_evidence_matches_when_present(self) -> None:
+        import curate_no_good_gofers as curator
+        import drawing_callouts
+
+        sources, artifacts = os.environ.get("PINMAME_VPX_SOURCES_ROOT"), os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+        if not sources or not artifacts:
+            self.skipTest("retained evidence roots are not configured")
+        self.assertGreater(curator.verify_positions(Path(sources)), 400)
+        self.assertGreater(curator.verify_newer_extraction(Path(sources)), 1000)
+        self.assertEqual(24, curator.verify_readings(Path(sources), Path(artifacts)))
+        self.assertEqual(17, curator.verify_photograph_reads(Path(artifacts)))
+        self.assertEqual(25, curator.verify_gi_strings(Path(sources)))
+        fits = read(curator.PHOTOGRAPH_FITS_PATH)
+        fits["reads"]["putt_out_cream_coil"]["pixel"] = fits["reads"]["yellow_coil_of_the_putt_out_popper"]["pixel"]
+        with self.assertRaises(RuntimeError):
+            curator.verify_photograph_reads(Path(artifacts), fits)
+        fits["reads"]["putt_out_cream_coil"]["read"] = fits["reads"]["yellow_coil_of_the_putt_out_popper"]["read"]
+        with self.assertRaises(RuntimeError):
+            curator.verify_photograph_reads(Path(artifacts), fits)
+        fits = read(curator.PHOTOGRAPH_FITS_PATH)
+        coil, motor = fits["reads"]["putt_out_cream_coil"], fits["reads"]["wheel_motor"]
+        for key in ("pixel", "read"):
+            coil[key], motor[key] = motor[key], coil[key]
+        with self.assertRaisesRegex(RuntimeError, "other marks"):
+            curator.verify_photograph_reads(Path(artifacts), fits)
+        # Another socket of the same list passes the comparison with the reads; the geometry must refuse it.
+        fits = read(curator.PHOTOGRAPH_FITS_PATH)
+        socket = fits["reads"]["lamp_28_left"]
+        listed = read(Path(artifacts) / "no-good-gofers-1997/underside-check" / socket["read"]["file"])[socket["read"]["list"]]
+        socket["read"]["index"], socket["pixel"] = next((index, item["pixel"]) for index, item in enumerate(listed) if item["pixel"] == [618, 396])
+        self.assertEqual(17, curator.verify_photograph_reads(Path(artifacts), fits))
+        original = curator.load_json
+        replaced = lambda path: fits if path == curator.PHOTOGRAPH_FITS_PATH else original(path)
+        with unittest.mock.patch.object(curator, "load_json", replaced), self.assertRaisesRegex(RuntimeError, "surround their insert"):
+            curator.Geometry()
+        seed = read(curator.POSITIONS_PATH)
+        spotlights = [seed["placements"][f"output.gi-2-gofer-spotlight.emitter.{number}"] for number in (3, 4)]
+        for key in ("raw", "mesh_shell_vertices"):
+            spotlights[0][key] = spotlights[1][key]
+        with self.assertRaises(RuntimeError):
+            curator.verify_readings(Path(sources), Path(artifacts), seed)
+        seed = read(curator.POSITIONS_PATH)
+        right, left = seed["placements"]["output.gi-0-left-side-string.emitter.3"], seed["placements"]["output.gi-1-right-side-string.emitter.3"]
+        right["object"], left["object"] = left["object"], right["object"]
+        with self.assertRaises(RuntimeError):
+            curator.verify_gi_strings(Path(sources), seed)
+        for name, key in (("output.gi-2-gofer-spotlight.emitter.3", "raw"), ("switch.matrix-51.sensor.2", "routed_hole")):
+            seed = read(curator.POSITIONS_PATH)
+            seed["placements"][name][key][0] += 200
+            with self.assertRaises(RuntimeError, msg=name):
+                curator.verify_readings(Path(sources), Path(artifacts), seed)
+        folder = Path(artifacts) / "no-good-gofers-1997"
+        for name, digest in curator.EVIDENCE_FOLDERS.items():
+            manifest = folder / name / "manifest.json"
+            self.assertEqual(digest, hashlib.sha256(manifest.read_bytes()).hexdigest(), name)
+            for entry in read(manifest)["files"]:
+                self.assertEqual(entry["sha256"], hashlib.sha256((folder / name / entry["path"]).read_bytes()).hexdigest(), entry["path"])
+        self.assertGreater(drawing_callouts.verify_retained(curator.GEOMETRY.callouts, ROOT, None, Path(artifacts)), 3)
+
+    def test_a_changed_file_in_the_newer_extraction_is_refused(self) -> None:
+        import curate_no_good_gofers as curator
+
+        with tempfile.TemporaryDirectory() as name:
+            folder = Path(name) / curator.NEW_EXTRACTION_RELATIVE_PATH
+            folder.mkdir(parents=True)
+            (folder / "script.vbs").write_bytes(b"original")
+            entry = {"path": "script.vbs", "size": 8, "sha256": hashlib.sha256(b"original").hexdigest()}
+            (folder / "manifest.json").write_bytes(json.dumps({"files": [entry]}).encode("utf-8"))
+            pinned = hashlib.sha256((folder / "manifest.json").read_bytes()).hexdigest()
+            with unittest.mock.patch.object(curator, "NEW_MANIFEST_SHA256", pinned):
+                self.assertEqual(1, curator.verify_newer_extraction(Path(name)))
+                (folder / "script.vbs").write_bytes(b"modified")
+                with self.assertRaises(RuntimeError):
+                    curator.verify_newer_extraction(Path(name))
+                (folder / "script.vbs").write_bytes(b"original")
+                (folder / "extra.json").write_bytes(b"{}")
+                with self.assertRaises(RuntimeError):
+                    curator.verify_newer_extraction(Path(name))
 
     def test_gi_connectors_are_populated_in_the_transcribed_wiring_lists(self) -> None:
         excerpt = (ROOT / "evidence/excerpts/williams.no-good-gofers.1997/general-illumination.md").read_text(encoding="utf-8")

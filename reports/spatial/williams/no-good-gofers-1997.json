@@ -1,39 +1,3049 @@
 {
   "blockers": [
-    "Several physical switches and outputs have no one-to-one retained VPX playfield object (notably the individual six-trough optos, mechanical ramp-down sensors, several gofer hit switches, both wheel optos, slingshot coils, ramp-drop coils, both wheel motor directions, and upper-playfield flasher pairs). They intentionally omit spatial coordinates rather than reusing a mechanism anchor or a presentation proxy.",
-    "Five two-bulb devices have only one directly bound retained-VPX emitter: lamp addresses 13, 28, and 68 plus solenoid/flashers 20 and 25. Their single retained placement is observed rather than complete, and each missing second bulb remains explicit.",
-    "GI 0-2 are real playfield circuits in the manual, but the known-working VPX script sets UseGI=0 and its GI collections are presentation proxies with no manual-calibrated bulb-to-coordinate correspondence. They intentionally receive no fabricated playfield placement."
+    "Which G.I. sockets belong to string 0 and which to string 1. Wires readable in photographs put string 0 on the right and string 1 on the left at some sockets of each side; the split of 10 and 15 rests on the tables' light groups. Resolution path: photograph the playfield in the ROM's T.6 G.I. test with one string lit at a time, or trace the wires of the sockets whose ends are hidden.",
+    "Whether solenoid 21 lights both the clear dome on the right ramp and the bulb in the playfield beside the right rail. The manual counts one #89, both tables light the dome, and photographs show a second flasher socket with wires that run on. Resolution path: run the ROM's T.5 flasher test on output 21 and see which bulbs flash, or check continuity from J111-5 to both sockets."
   ],
   "coordinate_convention": {
     "source_bounds": {
-      "bottom": 2162.0,
+      "bottom": 2164.706,
       "left": 0.0,
-      "right": 964.0,
+      "right": 952.941,
       "top": 0.0
     },
     "space": "playfield",
-    "x": "x/964; 0=left, 1=right",
-    "y": "y/2162; 0=rear/backglass, 1=apron/player"
+    "x": "x/952.941; 0=left, 1=right",
+    "y": "y/2164.706; 0=rear/backglass, 1=apron/player"
   },
-  "excluded_object_classes": [
-    "VPX visual overlay lights (Lnnna/Lnnnb) where the script uses one source lamp for multiple presentation effects",
-    "upperplayfield texture controlled by script lamps 145/146; it is a presentation proxy, not four manual #906 bulb coordinates",
-    "GIleft/GIright/GIother collections because UseGI=0 and the manual does not provide individual bulb coordinate calibration"
+  "drawing_callout_check": {
+    "checked": 152,
+    "limit": 0.07,
+    "not_validated": {
+      "output.solenoid-02-kickback.emitter": {
+        "callout_offset": 0.0648,
+        "control_offset": 0.0796,
+        "label": "02",
+        "page": "2-45"
+      },
+      "output.solenoid-08-upper-right-eject.emitter": {
+        "callout_offset": 0.155,
+        "control_offset": 0.1574,
+        "label": "08",
+        "page": "2-45"
+      },
+      "output.solenoid-21-lower-right-flasher.emitter": {
+        "callout_offset": 0.0896,
+        "control_offset": 0.0859,
+        "label": "21",
+        "page": "2-45"
+      },
+      "output.solenoid-24-underground-pass.emitter": {
+        "callout_offset": 0.1304,
+        "control_offset": 0.1236,
+        "label": "24",
+        "page": "2-45"
+      },
+      "output.solenoid-37-wheel-spin-counter-clock-wise.emitter": {
+        "callout_offset": 0.1034,
+        "control_offset": 0.1038,
+        "label": "37",
+        "page": "2-45"
+      },
+      "output.solenoid-38-wheel-spin-clock-wise.emitter": {
+        "callout_offset": 0.1034,
+        "control_offset": 0.1038,
+        "label": "38",
+        "page": "2-45"
+      },
+      "switch.matrix-25.sensor": {
+        "callout_offset": 0.0655,
+        "control_offset": 0.0761,
+        "label": "25",
+        "page": "2-50"
+      },
+      "switch.matrix-44.sensor": {
+        "callout_offset": 0.1014,
+        "control_offset": 0.0942,
+        "label": "44",
+        "page": "2-50"
+      },
+      "switch.matrix-45.sensor": {
+        "callout_offset": 0.074,
+        "control_offset": 0.0645,
+        "label": "45",
+        "page": "2-50"
+      },
+      "switch.matrix-46.sensor": {
+        "callout_offset": 0.0754,
+        "control_offset": 0.0546,
+        "label": "46",
+        "page": "2-50"
+      },
+      "switch.matrix-63.sensor": {
+        "callout_offset": 0.1341,
+        "control_offset": 0.1439,
+        "label": "63",
+        "page": "2-50"
+      },
+      "switch.matrix-64.sensor": {
+        "callout_offset": 0.1341,
+        "control_offset": 0.1439,
+        "label": "64",
+        "page": "2-50"
+      },
+      "switch.matrix-73.sensor": {
+        "callout_offset": 0.1971,
+        "control_offset": 0.174,
+        "label": "73",
+        "page": "2-50"
+      }
+    },
+    "pages": {
+      "2-43": {
+        "callout_fit_pairs": 65,
+        "callout_loo_max": 0.044,
+        "callout_pairs": 65,
+        "control_loo_max": 0.0245,
+        "control_rms": 0.0078,
+        "controls": 10,
+        "image": {
+          "path": "no-good-gofers-1997/callout-check/2-43.png",
+          "pixels": [
+            2568,
+            3634
+          ],
+          "root": "review_artifacts",
+          "sha256": "73a19ab7dc2caead652d4d93c79c7415dfd2176ebe2198f8d7bb551797da182c"
+        },
+        "locator": "PDF page 103, printed 2-43: Lamp Locations playfield drawing"
+      },
+      "2-45": {
+        "callout_fit_pairs": 36,
+        "callout_loo_max": 0.0648,
+        "callout_pairs": 41,
+        "control_loo_max": 0.0117,
+        "control_rms": 0.0035,
+        "controls": 11,
+        "image": {
+          "path": "no-good-gofers-1997/callout-check/2-45.png",
+          "pixels": [
+            2589,
+            3664
+          ],
+          "root": "review_artifacts",
+          "sha256": "81d1ba2bdadc91bab332a87a9b8c339dadd7a75da0870a7e98a2435c3e004ac9"
+        },
+        "locator": "PDF page 105, printed 2-45: Solenoid/Flasher Locations playfield drawing"
+      },
+      "2-50": {
+        "callout_fit_pairs": 40,
+        "callout_loo_max": 0.0655,
+        "callout_pairs": 46,
+        "control_loo_max": 0.0153,
+        "control_rms": 0.0038,
+        "controls": 10,
+        "image": {
+          "path": "no-good-gofers-1997/callout-check/2-50.png",
+          "pixels": [
+            2582,
+            3654
+          ],
+          "root": "review_artifacts",
+          "sha256": "68fbb77fd4122040eefb8df3ca582e95c0d033a2fcc377d1585b3a16cd755c25"
+        },
+        "locator": "PDF page 110, printed 2-50: Switch Locations playfield drawing"
+      }
+    },
+    "read_by": {
+      "date": "2026-12-24",
+      "transcription": "An independent reader transcribed every callout from gridded enlargements of the pages; a second reader traced the crowded leaders of the switch drawing again.",
+      "verification": "Curator fits with the bumper caps, flipper pivots, wheel and the four board corners as controls."
+    },
+    "retained_artifacts": {
+      "directory": "no-good-gofers-1997/callout-check",
+      "manifest_sha256": "c39ab062585f63726cabbdebe3debe01e31bcb905a8e85aa21ec54e846ad5bf7"
+    },
+    "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
+    "seed": "tools/seeds/williams/no-good-gofers-1997-callouts.json",
+    "seed_sha256": "a48a483ba63890cb0243e35f69c65d7654add1cab8337c83f62b2c161b5a6e12",
+    "validated": 139
+  },
+  "drawing_disagreements": {
+    "output.solenoid-02-kickback.emitter": "The callout line on the location drawing ends inside the outline of the left instruction card, below the coil.",
+    "output.solenoid-08-upper-right-eject.emitter": "The callout line on the location drawing ends on the hole-in-one drop chute, not on the popper coil the photograph shows.",
+    "output.solenoid-21-lower-right-flasher.emitter": "The callout line on the location drawing ends on the ring of the SPECIAL insert, where the photograph shows no flasher socket.",
+    "output.solenoid-24-underground-pass.emitter": "The callout line on the location drawing ends on the cover at the front of the same assembly; the photographed coil body lies behind it, at the rear edge of the board.",
+    "output.solenoid-37-wheel-spin-counter-clock-wise.emitter": "The callout line on the location drawing ends just inside the rim of the wheel, so it names the wheel and not the motor below it.",
+    "output.solenoid-38-wheel-spin-clock-wise.emitter": "The callout line on the location drawing ends just inside the rim of the wheel, so it names the wheel and not the motor below it.",
+    "switch.matrix-25.sensor": "The callout line on the location drawing ends short of the switch.",
+    "switch.matrix-44.sensor": "The callout line on the location drawing ends at the edge of the upper playfield above the popper.",
+    "switch.matrix-45.sensor": "One callout line on the location drawing serves switches 45 and 46 and ends between them and the ramp.",
+    "switch.matrix-46.sensor": "One callout line on the location drawing serves switches 45 and 46 and ends between them and the ramp.",
+    "switch.matrix-63.sensor": "The callout line on the location drawing ends just inside the rim of the wheel, so it names the wheel and not the board below it.",
+    "switch.matrix-64.sensor": "The callout line on the location drawing ends just inside the rim of the wheel, so it names the wheel and not the board below it.",
+    "switch.matrix-73.sensor": "The callout line on the location drawing ends at the rear end of the right ramp, away from the microswitch the photograph shows."
+  },
+  "evidence": {
+    "output.gi-0-left-side-string.emitter.1": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light12 (GIright)",
+        "offset": 0.0107
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0029
+      },
+      {
+        "kind": "routed_hole",
+        "offset": 0.0003
+      }
+    ],
+    "output.gi-0-left-side-string.emitter.10": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light34 (GIright)",
+        "offset": 0.0069
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0007
+      }
+    ],
+    "output.gi-0-left-side-string.emitter.2": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light8 (GIright)",
+        "offset": 0.0106
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.001
+      },
+      {
+        "kind": "routed_hole",
+        "offset": 0.0005
+      }
+    ],
+    "output.gi-0-left-side-string.emitter.3": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light2 (GIright)",
+        "offset": 0.0081
+      },
+      {
+        "kind": "routed_hole",
+        "offset": 0.0006
+      }
+    ],
+    "output.gi-0-left-side-string.emitter.4": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light20 (GIright)",
+        "offset": 0.0092
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0031
+      },
+      {
+        "kind": "routed_hole",
+        "offset": 0.0017
+      }
+    ],
+    "output.gi-0-left-side-string.emitter.5": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light14 (GIright)",
+        "offset": 0.0081
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0018
+      },
+      {
+        "kind": "routed_hole",
+        "offset": 0.0005
+      }
+    ],
+    "output.gi-0-left-side-string.emitter.6": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light26 (GIright)",
+        "offset": 0.0078
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0018
+      }
+    ],
+    "output.gi-0-left-side-string.emitter.7": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light37 (GIright)",
+        "offset": 0.0065
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.007
+      }
+    ],
+    "output.gi-0-left-side-string.emitter.8": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light27 (GIright)",
+        "offset": 0.0038
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0025
+      }
+    ],
+    "output.gi-0-left-side-string.emitter.9": [
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0049
+      },
+      {
+        "kind": "routed_hole",
+        "offset": 0.0005
+      }
+    ],
+    "output.gi-1-right-side-string.emitter.1": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light6 (GIleft)",
+        "offset": 0.009
+      },
+      {
+        "kind": "routed_hole",
+        "offset": 0.0001
+      }
+    ],
+    "output.gi-1-right-side-string.emitter.10": [
+      {
+        "kind": "photograph",
+        "text": "The underside photograph shows a socket at this point, partly covered by a cable strap."
+      }
+    ],
+    "output.gi-1-right-side-string.emitter.11": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light24 (GIleft)",
+        "offset": 0.0085
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0029
+      }
+    ],
+    "output.gi-1-right-side-string.emitter.12": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light29 (GIleft)",
+        "offset": 0.0058
+      },
+      {
+        "kind": "photograph",
+        "text": "The underside photograph shows the mounting tab and screw of a G.I. socket beside the bracket of the Underground Pass coil, which hides the socket."
+      }
+    ],
+    "output.gi-1-right-side-string.emitter.13": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light16 (GIleft)",
+        "offset": 0.0086
+      },
+      {
+        "kind": "routed_hole",
+        "offset": 0.0011
+      }
+    ],
+    "output.gi-1-right-side-string.emitter.14": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light17 (GIleft)",
+        "offset": 0.0156
+      },
+      {
+        "kind": "routed_hole",
+        "offset": 0.0008
+      }
+    ],
+    "output.gi-1-right-side-string.emitter.15": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light46 (GIleft)",
+        "offset": 0.0065
+      },
+      {
+        "kind": "routed_hole",
+        "offset": 0.0008
+      }
+    ],
+    "output.gi-1-right-side-string.emitter.2": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light10 (GIleft)",
+        "offset": 0.0073
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0014
+      },
+      {
+        "kind": "routed_hole",
+        "offset": 0.0003
+      }
+    ],
+    "output.gi-1-right-side-string.emitter.3": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light4 (GIleft)",
+        "offset": 0.0063
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0018
+      },
+      {
+        "kind": "routed_hole",
+        "offset": 0.0001
+      }
+    ],
+    "output.gi-1-right-side-string.emitter.4": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light19 (GIleft)",
+        "offset": 0.0065
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0019
+      },
+      {
+        "kind": "routed_hole",
+        "offset": 0.0011
+      }
+    ],
+    "output.gi-1-right-side-string.emitter.5": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light32 (GIleft)",
+        "offset": 0.0055
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0029
+      }
+    ],
+    "output.gi-1-right-side-string.emitter.6": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light31 (GIleft)",
+        "offset": 0.0069
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0025
+      }
+    ],
+    "output.gi-1-right-side-string.emitter.7": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light21 (GIleft)",
+        "offset": 0.012
+      },
+      {
+        "kind": "routed_hole",
+        "offset": 0.0004
+      }
+    ],
+    "output.gi-1-right-side-string.emitter.8": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light22 (GIleft)",
+        "offset": 0.0094
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0062
+      }
+    ],
+    "output.gi-1-right-side-string.emitter.9": [
+      {
+        "kind": "second_table",
+        "object": "Light.Light23 (GIleft)",
+        "offset": 0.0046
+      },
+      {
+        "kind": "photograph",
+        "text": "The underside photograph shows the mounting tab of a G.I. socket beside the harness that hides the socket at the left rear corner."
+      }
+    ],
+    "output.gi-2-gofer-spotlight.emitter.1": [
+      {
+        "kind": "photograph",
+        "text": "Photographs 6739579-10, 9138833-01 and 7596135-01 show five spotlights: one on the left ramp, a stack of three left of the slam ramp and one on the right ramp (Pinside posts 9139286 and 9139294 count them too). The position is the middle of the reflector shell in the table mesh; the older table models the same five."
+      }
+    ],
+    "output.gi-2-gofer-spotlight.emitter.2": [
+      {
+        "kind": "photograph",
+        "text": "Photographs 6739579-10, 9138833-01 and 7596135-01 show five spotlights: one on the left ramp, a stack of three left of the slam ramp and one on the right ramp (Pinside posts 9139286 and 9139294 count them too). The position is the middle of the reflector shell in the table mesh; the older table models the same five."
+      }
+    ],
+    "output.gi-2-gofer-spotlight.emitter.3": [
+      {
+        "kind": "photograph",
+        "text": "Photographs 6739579-10, 9138833-01 and 7596135-01 show five spotlights: one on the left ramp, a stack of three left of the slam ramp and one on the right ramp (Pinside posts 9139286 and 9139294 count them too). The position is the middle of the reflector shell in the table mesh; the older table models the same five."
+      }
+    ],
+    "output.gi-2-gofer-spotlight.emitter.4": [
+      {
+        "kind": "photograph",
+        "text": "Photographs 6739579-10, 9138833-01 and 7596135-01 show five spotlights: one on the left ramp, a stack of three left of the slam ramp and one on the right ramp (Pinside posts 9139286 and 9139294 count them too). The position is the middle of the reflector shell in the table mesh; the older table models the same five."
+      }
+    ],
+    "output.gi-2-gofer-spotlight.emitter.5": [
+      {
+        "kind": "photograph",
+        "text": "Photographs 6739579-10, 9138833-01 and 7596135-01 show five spotlights: one on the left ramp, a stack of three left of the slam ramp and one on the right ramp (Pinside posts 9139286 and 9139294 count them too). The position is the middle of the reflector shell in the table mesh; the older table models the same five."
+      }
+    ],
+    "output.lamp-11-outlane-extra-ball.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "11",
+        "offset": 0.0121,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L11",
+        "offset": 0.0054
+      }
+    ],
+    "output.lamp-12-kickback.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "12",
+        "offset": 0.0275,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L12",
+        "offset": 0.0047
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0066
+      }
+    ],
+    "output.lamp-13-lower-driving-range.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "13",
+        "offset": 0.0517,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L13",
+        "offset": 0.0077
+      }
+    ],
+    "output.lamp-13-lower-driving-range.emitter.2": [
+      {
+        "kind": "projection",
+        "text": "The manual lists two bulbs under this insert. The second one is projected onto the centre of the same insert, like the first."
+      }
+    ],
+    "output.lamp-14-shoot-again.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "14",
+        "offset": 0.0134,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L14",
+        "offset": 0.0093
+      }
+    ],
+    "output.lamp-15-special.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "15",
+        "offset": 0.01,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L15",
+        "offset": 0.0098
+      }
+    ],
+    "output.lamp-16-wheel-value.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "16",
+        "offset": 0.0172,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L16",
+        "offset": 0.0096
+      }
+    ],
+    "output.lamp-17-jet-lightning.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "17",
+        "offset": 0.0354,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L17",
+        "offset": 0.0074
+      }
+    ],
+    "output.lamp-18-hole-8.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "18",
+        "offset": 0.0153,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L18",
+        "offset": 0.0102
+      }
+    ],
+    "output.lamp-21-hole-5.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "21",
+        "offset": 0.008,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L21",
+        "offset": 0.0095
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0015
+      }
+    ],
+    "output.lamp-22-hole-4.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "22",
+        "offset": 0.0185,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L22",
+        "offset": 0.009
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.001
+      }
+    ],
+    "output.lamp-23-hole-3.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "23",
+        "offset": 0.0171,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L23",
+        "offset": 0.0084
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0044
+      }
+    ],
+    "output.lamp-24-hit-bud.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "24",
+        "offset": 0.0166,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L24",
+        "offset": 0.0096
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.004
+      }
+    ],
+    "output.lamp-25-hole-1.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "25",
+        "offset": 0.0172,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L25",
+        "offset": 0.0087
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0063
+      }
+    ],
+    "output.lamp-26-2x.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "26",
+        "offset": 0.0077,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L26",
+        "offset": 0.0079
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0017
+      }
+    ],
+    "output.lamp-27-cart-path-2.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "27",
+        "offset": 0.0021,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L27",
+        "offset": 0.0086
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.001
+      }
+    ],
+    "output.lamp-28-5x-cart-path.emitter": [
+      {
+        "kind": "photograph_measurement",
+        "read": "lamp_28_left"
+      },
+      {
+        "kind": "socket_pair",
+        "object": "Light.L28",
+        "offset": 0.0122
+      }
+    ],
+    "output.lamp-28-5x-cart-path.emitter.2": [
+      {
+        "kind": "drawing_callout",
+        "label": "28",
+        "offset": 0.044,
+        "page": "2-43"
+      },
+      {
+        "kind": "photograph_measurement",
+        "read": "lamp_28_right"
+      }
+    ],
+    "output.lamp-31-hole-6.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "31",
+        "offset": 0.0074,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L31",
+        "offset": 0.0091
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0008
+      }
+    ],
+    "output.lamp-32-hole-7.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "32",
+        "offset": 0.0168,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L32",
+        "offset": 0.0094
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0008
+      }
+    ],
+    "output.lamp-33-hole-2.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "33",
+        "offset": 0.017,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L33",
+        "offset": 0.0079
+      }
+    ],
+    "output.lamp-34-hit-buzz.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "34",
+        "offset": 0.0183,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L34",
+        "offset": 0.0099
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0029
+      }
+    ],
+    "output.lamp-35-hole-9.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "35",
+        "offset": 0.0162,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L35",
+        "offset": 0.0098
+      }
+    ],
+    "output.lamp-36-4x.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "36",
+        "offset": 0.0064,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L36",
+        "offset": 0.0101
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0026
+      }
+    ],
+    "output.lamp-37-cart-path-4.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "37",
+        "offset": 0.0065,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L37",
+        "offset": 0.0093
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0006
+      }
+    ],
+    "output.lamp-38-3x.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "38",
+        "offset": 0.0021,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L38",
+        "offset": 0.0082
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0003
+      }
+    ],
+    "output.lamp-41-driving-range.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "41",
+        "offset": 0.0185,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L41",
+        "offset": 0.0082
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0032
+      }
+    ],
+    "output.lamp-42-increase-golf-cart.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "42",
+        "offset": 0.0131,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L42",
+        "offset": 0.0069
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0027
+      }
+    ],
+    "output.lamp-43-increase-buzz-value.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "43",
+        "offset": 0.0173,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L43",
+        "offset": 0.0072
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0057
+      }
+    ],
+    "output.lamp-44-increase-bud-value.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "44",
+        "offset": 0.0205,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L44",
+        "offset": 0.0072
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.006
+      }
+    ],
+    "output.lamp-45-newton-drive.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "45",
+        "offset": 0.0251,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L45",
+        "offset": 0.0073
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.004
+      }
+    ],
+    "output.lamp-46-collect.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "46",
+        "offset": 0.0237,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L46",
+        "offset": 0.0068
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0016
+      }
+    ],
+    "output.lamp-47-rip-off.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "47",
+        "offset": 0.0176,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L47",
+        "offset": 0.0072
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0029
+      }
+    ],
+    "output.lamp-48-left-loop-drive.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "48",
+        "offset": 0.019,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L48",
+        "offset": 0.0088
+      }
+    ],
+    "output.lamp-51-k-ick.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "51",
+        "offset": 0.0103,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L51",
+        "offset": 0.006
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0108
+      }
+    ],
+    "output.lamp-52-k-i-ck.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "52",
+        "offset": 0.0138,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L52",
+        "offset": 0.0066
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0146
+      }
+    ],
+    "output.lamp-53-ki-c-k.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "53",
+        "offset": 0.0083,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L53",
+        "offset": 0.007
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0042
+      }
+    ],
+    "output.lamp-54-kic-k.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "54",
+        "offset": 0.0136,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L54",
+        "offset": 0.0066
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0052
+      }
+    ],
+    "output.lamp-55-skill-shot.emitter.1": [
+      {
+        "kind": "drawing_callout",
+        "label": "55",
+        "offset": 0.0085,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L55",
+        "offset": 0.0032
+      }
+    ],
+    "output.lamp-55-skill-shot.emitter.2": [
+      {
+        "kind": "drawing_callout",
+        "label": "55",
+        "offset": 0.0181,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L55b",
+        "offset": 0.0045
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0036
+      }
+    ],
+    "output.lamp-56-relight-jackpot.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "56",
+        "offset": 0.0334,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L56",
+        "offset": 0.0032
+      }
+    ],
+    "output.lamp-57-right-ramp-lock.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "57",
+        "offset": 0.0383,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L57",
+        "offset": 0.0023
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0004
+      }
+    ],
+    "output.lamp-58-right-ramp-drive.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "58",
+        "offset": 0.0355,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L58",
+        "offset": 0.0037
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0016
+      }
+    ],
+    "output.lamp-61-4-strokes.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "61",
+        "offset": 0.0133,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L61",
+        "offset": 0.0085
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0014
+      }
+    ],
+    "output.lamp-62-3-strokes.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "62",
+        "offset": 0.0041,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L62",
+        "offset": 0.0085
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0018
+      }
+    ],
+    "output.lamp-63-2-strokes.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "63",
+        "offset": 0.0062,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L63",
+        "offset": 0.0084
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0015
+      }
+    ],
+    "output.lamp-64-5-strokes.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "64",
+        "offset": 0.0148,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L64",
+        "offset": 0.0086
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0014
+      }
+    ],
+    "output.lamp-65-7-strokes.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "65",
+        "offset": 0.0172,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L65",
+        "offset": 0.0077
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0006
+      }
+    ],
+    "output.lamp-66-6-strokes.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "66",
+        "offset": 0.0138,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L66",
+        "offset": 0.0075
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0062
+      }
+    ],
+    "output.lamp-67-left-spinner.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "67",
+        "offset": 0.0109,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L67",
+        "offset": 0.0082
+      }
+    ],
+    "output.lamp-68-trap-ready.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "68",
+        "offset": 0.042,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L68",
+        "offset": 0.0083
+      }
+    ],
+    "output.lamp-68-trap-ready.emitter.2": [
+      {
+        "kind": "projection",
+        "text": "The manual lists two bulbs under this insert. The second one is projected onto the centre of the same insert, like the first."
+      }
+    ],
+    "output.lamp-71-advance-trap.emitter.1": [
+      {
+        "kind": "drawing_callout",
+        "label": "71",
+        "offset": 0.0121,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L71",
+        "offset": 0.0071
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0054
+      }
+    ],
+    "output.lamp-71-advance-trap.emitter.2": [
+      {
+        "kind": "drawing_callout",
+        "label": "71",
+        "offset": 0.0092,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L71b",
+        "offset": 0.0062
+      }
+    ],
+    "output.lamp-72-center-drive.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "72",
+        "offset": 0.0041,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L72",
+        "offset": 0.0052
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0083
+      }
+    ],
+    "output.lamp-73-center-lock.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "73",
+        "offset": 0.0042,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L73",
+        "offset": 0.0047
+      }
+    ],
+    "output.lamp-74-get-t-n-t.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "74",
+        "offset": 0.0032,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L74",
+        "offset": 0.0056
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0019
+      }
+    ],
+    "output.lamp-75-center-raise-gofer.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "75",
+        "offset": 0.0065,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L75",
+        "offset": 0.0046
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0058
+      }
+    ],
+    "output.lamp-76-right-spinner.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "76",
+        "offset": 0.0292,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L76",
+        "offset": 0.0021
+      }
+    ],
+    "output.lamp-77-right-loop-drive.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "77",
+        "offset": 0.0124,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L77",
+        "offset": 0.0008
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0028
+      }
+    ],
+    "output.lamp-78-bottom-jet-bumper.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "78",
+        "offset": 0.0107,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Bumper.Bumper3",
+        "offset": 0.007
+      }
+    ],
+    "output.lamp-81-side-ramp-drive.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "81",
+        "offset": 0.0216,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L81",
+        "offset": 0.007
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0028
+      }
+    ],
+    "output.lamp-82-extra-ball.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "82",
+        "offset": 0.018,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L82",
+        "offset": 0.0067
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0017
+      }
+    ],
+    "output.lamp-83-multiball.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "83",
+        "offset": 0.0213,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L83",
+        "offset": 0.0064
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.0034
+      }
+    ],
+    "output.lamp-84-jackpot.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "84",
+        "offset": 0.0188,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L84",
+        "offset": 0.0077
+      }
+    ],
+    "output.lamp-85-putt-out.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "85",
+        "offset": 0.0222,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L85",
+        "offset": 0.0067
+      },
+      {
+        "kind": "photographed_socket",
+        "offset": 0.006
+      }
+    ],
+    "output.lamp-86-top-jet-bumper.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "86",
+        "offset": 0.0134,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Bumper.Bumper2",
+        "offset": 0.0102
+      }
+    ],
+    "output.lamp-87-middle-jet-bumper.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "87",
+        "offset": 0.0139,
+        "page": "2-43"
+      },
+      {
+        "kind": "second_table",
+        "object": "Bumper.Bumper1",
+        "offset": 0.0082
+      }
+    ],
+    "output.solenoid-01-auto-fire.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "01",
+        "offset": 0.0301,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Plunger.Plunger1",
+        "offset": 0.0066
+      }
+    ],
+    "output.solenoid-02-kickback.emitter": [
+      {
+        "kind": "photograph",
+        "text": "The underside photograph shows the dark red coil leads passing through a slot about 0.01 from this point. The slot lies just outside the outline of the control sockets, but the kickback switch photographed beside it lands 0.005 from its table position."
+      }
+    ],
+    "output.solenoid-03-clubhouse-kicker.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "03",
+        "offset": 0.0176,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Kicker.sw44a",
+        "offset": 0.0147
+      },
+      {
+        "kind": "photograph_check",
+        "offset": 0.0387,
+        "read": "yellow_coil_of_the_putt_out_popper"
+      }
+    ],
+    "output.solenoid-04-left-gofer-up.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "04",
+        "offset": 0.0328,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Primitive.LeftGoferBlock",
+        "offset": 0.0092
+      },
+      {
+        "kind": "photograph_check",
+        "offset": 0.0208,
+        "read": "left_gofer_coil"
+      }
+    ],
+    "output.solenoid-05-right-gofer-up.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "05",
+        "offset": 0.0322,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Primitive.RightGoferBlock",
+        "offset": 0.0027
+      },
+      {
+        "kind": "photograph_check",
+        "offset": 0.0105,
+        "read": "right_gofer_coil"
+      }
+    ],
+    "output.solenoid-06-jet-popper.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "06",
+        "offset": 0.0185,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Kicker.JetPopper",
+        "offset": 0.0167
+      }
+    ],
+    "output.solenoid-07-left-eject.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "07",
+        "offset": 0.0137,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Kicker.LeftEject",
+        "offset": 0.0074
+      }
+    ],
+    "output.solenoid-08-upper-right-eject.emitter": [
+      {
+        "kind": "second_table",
+        "object": "Kicker.upperrightkicker",
+        "offset": 0.0084
+      },
+      {
+        "kind": "photograph_check",
+        "offset": 0.0181,
+        "read": "right_popper_coil"
+      }
+    ],
+    "output.solenoid-09-trough-eject.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "09",
+        "offset": 0.0339,
+        "page": "2-45"
+      }
+    ],
+    "output.solenoid-10-left-slingshot.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "10",
+        "offset": 0.0347,
+        "page": "2-45"
+      }
+    ],
+    "output.solenoid-11-right-slingshot.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "11",
+        "offset": 0.0303,
+        "page": "2-45"
+      }
+    ],
+    "output.solenoid-12-top-jet-bumper.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "12",
+        "offset": 0.0133,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Bumper.Bumper2",
+        "offset": 0.0108
+      }
+    ],
+    "output.solenoid-13-middle-jet-bumper.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "13",
+        "offset": 0.0222,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Bumper.Bumper1",
+        "offset": 0.0093
+      }
+    ],
+    "output.solenoid-14-bottom-jet-bumper.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "14",
+        "offset": 0.0198,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Bumper.Bumper3",
+        "offset": 0.0103
+      }
+    ],
+    "output.solenoid-15-left-gofer-down.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "15",
+        "offset": 0.0304,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Primitive.LeftGoferBlock",
+        "offset": 0.0092
+      },
+      {
+        "kind": "photograph_check",
+        "offset": 0.0208,
+        "read": "left_gofer_coil"
+      }
+    ],
+    "output.solenoid-16-right-gofer-down.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "16",
+        "offset": 0.0282,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Primitive.RightGoferBlock",
+        "offset": 0.0027
+      },
+      {
+        "kind": "photograph_check",
+        "offset": 0.0105,
+        "read": "right_gofer_coil"
+      }
+    ],
+    "output.solenoid-17-jet-flasher.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "17",
+        "offset": 0.0178,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L170",
+        "offset": 0.0052
+      }
+    ],
+    "output.solenoid-18-lower-left-flasher.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "18",
+        "offset": 0.0386,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L178",
+        "offset": 0.0121
+      }
+    ],
+    "output.solenoid-19-left-spinner-flasher.emitter": [
+      {
+        "kind": "photograph",
+        "text": "Photograph 6739579-12 shows the red dome beside the left spinner fed by the red-white and black-orange pair of this circuit. The manual counts only the bulb under the insert."
+      }
+    ],
+    "output.solenoid-19-left-spinner-flasher.emitter.2": [
+      {
+        "kind": "drawing_callout",
+        "label": "19",
+        "offset": 0.0229,
+        "page": "2-45"
+      }
+    ],
+    "output.solenoid-20-right-spinner-flasher.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "20",
+        "offset": 0.0403,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L122",
+        "offset": 0.0023
+      }
+    ],
+    "output.solenoid-20-right-spinner-flasher.emitter.2": [
+      {
+        "kind": "photograph_check",
+        "offset": 0.0051,
+        "read": "socket_20"
+      }
+    ],
+    "output.solenoid-21-lower-right-flasher.emitter": [
+      {
+        "kind": "second_table",
+        "object": "Light.L179",
+        "offset": 0.0054
+      },
+      {
+        "kind": "photograph",
+        "text": "Both tables light the clear dome near the lower end of the right ramp on this circuit. Photograph 6739579-10 shows a red-white and blue pair running down the ramp to it. The connector between the ramp and the playfield is hidden in the photographs."
+      }
+    ],
+    "output.solenoid-21-lower-right-flasher.emitter.2": [
+      {
+        "kind": "photograph_check",
+        "offset": 0.0012,
+        "read": "socket_21"
+      },
+      {
+        "kind": "routed_hole",
+        "offset": 0.0027
+      },
+      {
+        "kind": "photograph",
+        "text": "The underside photograph shows a large bayonet socket in this hole. Two dark red wires end on one terminal and two very dark blue-green wires on the other, so supply and drive both run on to something else, which would fit the dome on the right ramp. Circuit 20, the other flasher circuit beside this rail, has both its printed bulbs elsewhere."
+      }
+    ],
+    "output.solenoid-24-underground-pass.emitter": [
+      {
+        "kind": "photograph_measurement",
+        "read": "putt_out_cream_coil"
+      }
+    ],
+    "output.solenoid-25-sand-trap-flasher.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "25",
+        "offset": 0.0436,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L131",
+        "offset": 0.0115
+      }
+    ],
+    "output.solenoid-25-sand-trap-flasher.emitter.2": [
+      {
+        "kind": "projection",
+        "text": "The manual lists two bulbs under the sand trap insert. The second one is projected onto the centre of the same insert, like the first."
+      }
+    ],
+    "output.solenoid-26-wheel-flasher.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "26",
+        "offset": 0.023,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Light.L190",
+        "offset": 0.0179
+      }
+    ],
+    "output.solenoid-27-left-ramp-down.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "27",
+        "offset": 0.0455,
+        "page": "2-45"
+      }
+    ],
+    "output.solenoid-28-right-ramp-down.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "28",
+        "offset": 0.0313,
+        "page": "2-45"
+      }
+    ],
+    "output.solenoid-33-upper-right-flipper-power.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "33",
+        "offset": 0.029,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Flipper.UpperFlipper",
+        "offset": 0.0024
+      }
+    ],
+    "output.solenoid-34-upper-right-flipper-hold.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "34",
+        "offset": 0.029,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Flipper.UpperFlipper",
+        "offset": 0.0024
+      }
+    ],
+    "output.solenoid-35-ball-launch-ramp-power.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "35",
+        "offset": 0.0173,
+        "page": "2-45"
+      }
+    ],
+    "output.solenoid-37-wheel-spin-counter-clock-wise.emitter": [
+      {
+        "kind": "photograph_measurement",
+        "read": "wheel_motor"
+      }
+    ],
+    "output.solenoid-38-wheel-spin-clock-wise.emitter": [
+      {
+        "kind": "photograph_measurement",
+        "read": "wheel_motor"
+      }
+    ],
+    "output.solenoid-45-lower-right-flipper-power.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "29",
+        "offset": 0.0391,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Flipper.RightFlipper",
+        "offset": 0.015
+      }
+    ],
+    "output.solenoid-46-lower-right-flipper-hold.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "30",
+        "offset": 0.0391,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Flipper.RightFlipper",
+        "offset": 0.015
+      }
+    ],
+    "output.solenoid-47-lower-left-flipper-power.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "31",
+        "offset": 0.0285,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Flipper.LeftFlipper",
+        "offset": 0.0093
+      }
+    ],
+    "output.solenoid-48-lower-left-flipper-hold.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "32",
+        "offset": 0.0285,
+        "page": "2-45"
+      },
+      {
+        "kind": "second_table",
+        "object": "Flipper.LeftFlipper",
+        "offset": 0.0093
+      }
+    ],
+    "output.solenoid-51-upper-right-1-flasher.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "42",
+        "offset": 0.0317,
+        "page": "2-45"
+      }
+    ],
+    "output.solenoid-52-upper-right-2-flasher.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "43",
+        "offset": 0.0101,
+        "page": "2-45"
+      }
+    ],
+    "output.solenoid-53-upper-right-3-flasher.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "44",
+        "offset": 0.0193,
+        "page": "2-45"
+      }
+    ],
+    "output.solenoid-54-upper-playfield-right-flasher.emitter": [
+      {
+        "kind": "photograph",
+        "text": "Photographs 4881499-01 to 4881499-05 circle the four flash bulbs under the upper playfield; this one is at the right rear behind the flag."
+      }
+    ],
+    "output.solenoid-54-upper-playfield-right-flasher.emitter.2": [
+      {
+        "kind": "photograph",
+        "text": "Photographs 4881499-01 to 4881499-05 circle the four flash bulbs under the upper playfield; this one is beside the lower end of the hole-in-one shot."
+      }
+    ],
+    "output.solenoid-55-upper-playfield-left-flasher.emitter": [
+      {
+        "kind": "photograph",
+        "text": "Photographs 4881499-01 to 4881499-05 circle the four flash bulbs under the upper playfield; this one is under the rear bend of the left ramp."
+      }
+    ],
+    "output.solenoid-55-upper-playfield-left-flasher.emitter.2": [
+      {
+        "kind": "photograph",
+        "text": "Photographs 4881499-01 to 4881499-05 circle the four flash bulbs under the upper playfield; this one is beside the front of the golf cart."
+      }
+    ],
+    "output.solenoid-56-upper-left-3-flasher.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "47",
+        "offset": 0.0198,
+        "page": "2-45"
+      }
+    ],
+    "output.solenoid-57-upper-left-2-flasher.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "48",
+        "offset": 0.0319,
+        "page": "2-45"
+      }
+    ],
+    "output.solenoid-58-upper-left-1-flasher.emitter": [
+      {
+        "kind": "drawing_callout",
+        "label": "49",
+        "offset": 0.0276,
+        "page": "2-45"
+      }
+    ],
+    "switch.flipper-f1.sensor": [
+      {
+        "kind": "second_table",
+        "object": "Flipper.RightFlipper",
+        "offset": 0.015
+      }
+    ],
+    "switch.flipper-f3.sensor": [
+      {
+        "kind": "second_table",
+        "object": "Flipper.LeftFlipper",
+        "offset": 0.0093
+      }
+    ],
+    "switch.flipper-f5.sensor": [
+      {
+        "kind": "second_table",
+        "object": "Flipper.UpperFlipper",
+        "offset": 0.0024
+      }
+    ],
+    "switch.matrix-12.sensor": [
+      {
+        "kind": "photograph",
+        "text": "An owner names it the roll-under switch on the left ramp return underneath the flasher trio (Pinside post 6588397), and photograph 6739579-10 shows the switch there. The older table pulses it from a gate farther to the rear."
+      }
+    ],
+    "switch.matrix-15.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "15",
+        "offset": 0.0366,
+        "page": "2-50"
+      }
+    ],
+    "switch.matrix-16.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "16",
+        "offset": 0.0074,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "Trigger.sw16",
+        "offset": 0.0079
+      }
+    ],
+    "switch.matrix-17.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "17",
+        "offset": 0.0251,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "Trigger.sw17",
+        "offset": 0.0105
+      }
+    ],
+    "switch.matrix-18.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "18",
+        "offset": 0.0314,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "Trigger.sw18",
+        "offset": 0.0096
+      }
+    ],
+    "switch.matrix-23.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "23",
+        "offset": 0.0166,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "HitTarget.sw23",
+        "offset": 0.0091
+      }
+    ],
+    "switch.matrix-25.sensor": [
+      {
+        "kind": "photograph_check",
+        "offset": 0.0363,
+        "read": "switch_25"
+      }
+    ],
+    "switch.matrix-26.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "26",
+        "offset": 0.0208,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "Trigger.sw26",
+        "offset": 0.0078
+      }
+    ],
+    "switch.matrix-27.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "27",
+        "offset": 0.0208,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "Trigger.sw27",
+        "offset": 0.0128
+      }
+    ],
+    "switch.matrix-28.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "28",
+        "offset": 0.0241,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "Trigger.sw28",
+        "offset": 0.0059
+      }
+    ],
+    "switch.matrix-31.sensor": [
+      {
+        "kind": "projection",
+        "text": "Projected onto the ball at the eject end of the trough. The drawing lists callout 31 at that end of the trough without a leader."
+      }
+    ],
+    "switch.matrix-32.sensor": [
+      {
+        "kind": "projection",
+        "text": "Projected onto the rest position of ball 1 in the trough of the table, counted from the eject end. The opto boards themselves stand on both sides of the trough under the apron; the drawing lists callouts 32 to 37 in this order without leaders."
+      }
+    ],
+    "switch.matrix-33.sensor": [
+      {
+        "kind": "projection",
+        "text": "Projected onto the rest position of ball 2 in the trough of the table, counted from the eject end. The opto boards themselves stand on both sides of the trough under the apron; the drawing lists callouts 32 to 37 in this order without leaders."
+      }
+    ],
+    "switch.matrix-34.sensor": [
+      {
+        "kind": "projection",
+        "text": "Projected onto the rest position of ball 3 in the trough of the table, counted from the eject end. The opto boards themselves stand on both sides of the trough under the apron; the drawing lists callouts 32 to 37 in this order without leaders."
+      }
+    ],
+    "switch.matrix-35.sensor": [
+      {
+        "kind": "projection",
+        "text": "Projected onto the rest position of ball 4 in the trough of the table, counted from the eject end. The opto boards themselves stand on both sides of the trough under the apron; the drawing lists callouts 32 to 37 in this order without leaders."
+      }
+    ],
+    "switch.matrix-36.sensor": [
+      {
+        "kind": "projection",
+        "text": "Projected onto the rest position of ball 5 in the trough of the table, counted from the eject end. The opto boards themselves stand on both sides of the trough under the apron; the drawing lists callouts 32 to 37 in this order without leaders."
+      }
+    ],
+    "switch.matrix-37.sensor": [
+      {
+        "kind": "projection",
+        "text": "Projected onto the rest position of ball 6 in the trough of the table, counted from the eject end. The opto boards themselves stand on both sides of the trough under the apron; the drawing lists callouts 32 to 37 in this order without leaders."
+      }
+    ],
+    "switch.matrix-38.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "38",
+        "offset": 0.0361,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "Kicker.JetPopper",
+        "offset": 0.0167
+      }
+    ],
+    "switch.matrix-41.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "41",
+        "offset": 0.0362,
+        "page": "2-50"
+      },
+      {
+        "kind": "photograph_check",
+        "offset": 0.0208,
+        "read": "left_gofer_coil"
+      }
+    ],
+    "switch.matrix-42.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "42",
+        "offset": 0.0424,
+        "page": "2-50"
+      },
+      {
+        "kind": "photograph_check",
+        "offset": 0.0105,
+        "read": "right_gofer_coil"
+      }
+    ],
+    "switch.matrix-44.sensor": [
+      {
+        "kind": "second_table",
+        "object": "Kicker.sw44a",
+        "offset": 0.0147
+      },
+      {
+        "kind": "photograph_check",
+        "offset": 0.0497,
+        "read": "popper_optos_44"
+      }
+    ],
+    "switch.matrix-45.sensor": [
+      {
+        "kind": "second_table",
+        "object": "Kicker.rightpopperjam",
+        "offset": 0.0099
+      }
+    ],
+    "switch.matrix-46.sensor": [
+      {
+        "kind": "second_table",
+        "object": "Kicker.upperrightkicker",
+        "offset": 0.0084
+      },
+      {
+        "kind": "photograph_check",
+        "offset": 0.0181,
+        "read": "right_popper_coil"
+      }
+    ],
+    "switch.matrix-47.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "47",
+        "offset": 0.0464,
+        "page": "2-50"
+      }
+    ],
+    "switch.matrix-48.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "48",
+        "offset": 0.0613,
+        "page": "2-50"
+      }
+    ],
+    "switch.matrix-51.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "51",
+        "offset": 0.0254,
+        "page": "2-50"
+      },
+      {
+        "kind": "photograph_check",
+        "offset": 0.0071,
+        "read": "left_sling_rear_switch"
+      },
+      {
+        "kind": "routed_hole",
+        "offset": 0.0
+      }
+    ],
+    "switch.matrix-51.sensor.2": [
+      {
+        "kind": "routed_hole",
+        "offset": 0.0
+      },
+      {
+        "kind": "photograph",
+        "text": "Photograph archive-936-4af2b33f6962 shows a switch blade in the hole on either side of the arm slot of the left slingshot, and a bulb in the hole beside the front one. The position is the centre of the routed hole in the playfield scan."
+      }
+    ],
+    "switch.matrix-52.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "52",
+        "offset": 0.0263,
+        "page": "2-50"
+      },
+      {
+        "kind": "photograph_check",
+        "offset": 0.0008,
+        "read": "right_sling_rear_switch"
+      },
+      {
+        "kind": "routed_hole",
+        "offset": 0.0
+      }
+    ],
+    "switch.matrix-52.sensor.2": [
+      {
+        "kind": "routed_hole",
+        "offset": 0.0
+      },
+      {
+        "kind": "photograph",
+        "text": "The right slingshot has the mirrored holes of the left one, where photograph archive-936-4af2b33f6962 shows the blades. The position is the centre of the routed hole in the playfield scan; the socket of G.I. light gi006 fills the hole beside it."
+      }
+    ],
+    "switch.matrix-53.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "53",
+        "offset": 0.0177,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "Bumper.Bumper2",
+        "offset": 0.0108
+      }
+    ],
+    "switch.matrix-54.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "54",
+        "offset": 0.0175,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "Bumper.Bumper1",
+        "offset": 0.0093
+      }
+    ],
+    "switch.matrix-55.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "55",
+        "offset": 0.0141,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "Bumper.Bumper3",
+        "offset": 0.0103
+      }
+    ],
+    "switch.matrix-56.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "56",
+        "offset": 0.0143,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "HitTarget.sw56",
+        "offset": 0.0076
+      }
+    ],
+    "switch.matrix-57.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "57",
+        "offset": 0.0092,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "HitTarget.sw57",
+        "offset": 0.0077
+      }
+    ],
+    "switch.matrix-58.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "58",
+        "offset": 0.0114,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "HitTarget.sw58",
+        "offset": 0.0077
+      }
+    ],
+    "switch.matrix-61.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "61",
+        "offset": 0.0449,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "Spinner.Spinner1",
+        "offset": 0.0091
+      }
+    ],
+    "switch.matrix-62.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "62",
+        "offset": 0.025,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "Spinner.Spinner2",
+        "offset": 0.0084
+      }
+    ],
+    "switch.matrix-63.sensor": [
+      {
+        "kind": "photograph_measurement",
+        "read": "opto_board"
+      }
+    ],
+    "switch.matrix-64.sensor": [
+      {
+        "kind": "photograph_measurement",
+        "read": "opto_board"
+      }
+    ],
+    "switch.matrix-65.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "65",
+        "offset": 0.0658,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "Primitive.LeftGoferBlock",
+        "offset": 0.0092
+      }
+    ],
+    "switch.matrix-66.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "66",
+        "offset": 0.0658,
+        "page": "2-50"
+      }
+    ],
+    "switch.matrix-67.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "67",
+        "offset": 0.0453,
+        "page": "2-50"
+      },
+      {
+        "kind": "photograph_measurement",
+        "read": "switch_67"
+      }
+    ],
+    "switch.matrix-68.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "68",
+        "offset": 0.0189,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "Kicker.holeinone",
+        "offset": 0.0041
+      }
+    ],
+    "switch.matrix-71.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "71",
+        "offset": 0.0243,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "Trigger.sw71",
+        "offset": 0.0065
+      }
+    ],
+    "switch.matrix-72.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "72",
+        "offset": 0.025,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "Trigger.sw72",
+        "offset": 0.0059
+      }
+    ],
+    "switch.matrix-73.sensor": [
+      {
+        "kind": "photograph",
+        "text": "An owner describes a microswitch on the top side of the right ramp under the three flashers, right below the red one (Pinside post 7162216), and photograph 6739579-10 shows the switch and its wires there. The manual lists reed switch part 20-10293 here; the photograph does not show a part number, so the difference stands."
+      }
+    ],
+    "switch.matrix-74.sensor": [
+      {
+        "kind": "drawing",
+        "text": "The switch table lists two targets for this address. The mini-playfield drawing on printed page 2-39 marks two parts 31c under the cart, at the same offset from the hole-in-one opening as the two targets of the table."
+      }
+    ],
+    "switch.matrix-74.sensor.2": [
+      {
+        "kind": "drawing",
+        "text": "The second of the two targets under the cart, placed the same way as the first."
+      }
+    ],
+    "switch.matrix-75.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "75",
+        "offset": 0.0636,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "Primitive.RightGoferBlock",
+        "offset": 0.0027
+      }
+    ],
+    "switch.matrix-76.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "76",
+        "offset": 0.0636,
+        "page": "2-50"
+      }
+    ],
+    "switch.matrix-77.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "77",
+        "offset": 0.026,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "HitTarget.sw77",
+        "offset": 0.0083
+      }
+    ],
+    "switch.matrix-78.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "78",
+        "offset": 0.0277,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "Kicker.LeftEject",
+        "offset": 0.0074
+      }
+    ],
+    "switch.matrix-81.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "81",
+        "offset": 0.0266,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "HitTarget.sw81",
+        "offset": 0.0083
+      }
+    ],
+    "switch.matrix-82.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "82",
+        "offset": 0.016,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "HitTarget.sw82",
+        "offset": 0.0071
+      }
+    ],
+    "switch.matrix-83.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "83",
+        "offset": 0.0256,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "HitTarget.sw83",
+        "offset": 0.007
+      }
+    ],
+    "switch.matrix-84.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "84",
+        "offset": 0.0198,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "HitTarget.sw84",
+        "offset": 0.0074
+      }
+    ],
+    "switch.matrix-85.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "85",
+        "offset": 0.0195,
+        "page": "2-50"
+      },
+      {
+        "kind": "second_table",
+        "object": "HitTarget.sw85",
+        "offset": 0.0072
+      }
+    ],
+    "switch.matrix-86.sensor": [
+      {
+        "kind": "drawing_callout",
+        "label": "86",
+        "offset": 0.0361,
+        "page": "2-50"
+      },
+      {
+        "kind": "photograph_check",
+        "offset": 0.0385,
+        "read": "switch_86"
+      }
+    ]
+  },
+  "evidence_counts": {
+    "drawing": 2,
+    "drawing_callout": 139,
+    "photograph": 20,
+    "photograph_check": 16,
+    "photograph_measurement": 8,
+    "photographed_socket": 59,
+    "projection": 10,
+    "routed_hole": 19,
+    "second_table": 145,
+    "socket_pair": 1
+  },
+  "excluded_objects": [
+    "Older table Light25 and Light30, two extra G.I. lights on the upper playfield: photographs archive-936-ce43d1bd899f and 6739579-18 show only screw holes there."
   ],
-  "extraction": {
-    "fail_closed": true,
-    "file_count": 927,
-    "manifest_algorithm": "Canonical JSON containing format/version and every sorted relative POSIX extracted path, byte size, and SHA-256.",
-    "manifest_sha256": "caf93fabeb7b697f65f3314425286a1f8fa96a37811b51f1abc357eb176ead66",
-    "manifest_uri": "external:pinmame-vpx-sources/williams/no-good-gofers-1997/extracted-vpxtool.manifest.json",
-    "source_ref": "vpx-extraction.ngg-bodydump",
-    "total_bytes": 127738302,
-    "vpxtool_version": "git:v0.33.3"
-  },
   "format": "pinmame-spatial-blockers",
   "machine_id": "williams.no-good-gofers.1997",
-  "not_applicable_inputs": {
-    "cabinet_or_service": [
+  "not_applicable": {
+    "pinmame.input.dip": {
+      "dip_switch": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "pinmame.input.switch": {
+      "cabinet_or_service": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        13,
+        14,
+        21,
+        22,
+        112,
+        114,
+        116
+      ],
+      "constant": [
+        24
+      ],
+      "unused": [
+        11,
+        43,
+        87,
+        88,
+        117,
+        118
+      ]
+    },
+    "pinmame.output.gi": {
+      "cabinet_or_service": [
+        3,
+        4
+      ]
+    },
+    "pinmame.output.lamp": {
+      "cabinet_or_service": [
+        88
+      ]
+    },
+    "pinmame.output.solenoid": {
+      "unused": [
+        22,
+        23,
+        36
+      ],
+      "virtual": [
+        29,
+        30,
+        31,
+        32,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        49,
+        50
+      ]
+    }
+  },
+  "observed": [
+    "output.gi-0-left-side-string.emitter.1",
+    "output.gi-0-left-side-string.emitter.10",
+    "output.gi-0-left-side-string.emitter.2",
+    "output.gi-0-left-side-string.emitter.3",
+    "output.gi-0-left-side-string.emitter.4",
+    "output.gi-0-left-side-string.emitter.5",
+    "output.gi-0-left-side-string.emitter.6",
+    "output.gi-0-left-side-string.emitter.7",
+    "output.gi-0-left-side-string.emitter.8",
+    "output.gi-0-left-side-string.emitter.9",
+    "output.gi-1-right-side-string.emitter.1",
+    "output.gi-1-right-side-string.emitter.10",
+    "output.gi-1-right-side-string.emitter.11",
+    "output.gi-1-right-side-string.emitter.12",
+    "output.gi-1-right-side-string.emitter.13",
+    "output.gi-1-right-side-string.emitter.14",
+    "output.gi-1-right-side-string.emitter.15",
+    "output.gi-1-right-side-string.emitter.2",
+    "output.gi-1-right-side-string.emitter.3",
+    "output.gi-1-right-side-string.emitter.4",
+    "output.gi-1-right-side-string.emitter.5",
+    "output.gi-1-right-side-string.emitter.6",
+    "output.gi-1-right-side-string.emitter.7",
+    "output.gi-1-right-side-string.emitter.8",
+    "output.gi-1-right-side-string.emitter.9",
+    "output.solenoid-21-lower-right-flasher.emitter.2"
+  ],
+  "photograph_fit": {
+    "check_limit": 0.05,
+    "controls": 61,
+    "leave_one_out_max": 0.0146,
+    "reads": {
+      "lamp_28_left": [
+        0.458,
+        0.807
+      ],
+      "lamp_28_right": [
+        0.539,
+        0.805
+      ],
+      "left_gofer_coil": [
+        0.578,
+        0.208
+      ],
+      "left_sling_rear_switch": [
+        0.268,
+        0.708
+      ],
+      "opto_board": [
+        0.602,
+        0.468
+      ],
+      "popper_optos_44": [
+        0.406,
+        0.076
+      ],
+      "putt_out_cream_coil": [
+        0.381,
+        0.008
+      ],
+      "right_gofer_coil": [
+        0.737,
+        0.246
+      ],
+      "right_popper_coil": [
+        0.883,
+        0.144
+      ],
+      "right_sling_rear_switch": [
+        0.735,
+        0.708
+      ],
+      "socket_20": [
+        0.935,
+        0.328
+      ],
+      "socket_21": [
+        0.882,
+        0.603
+      ],
+      "switch_25": [
+        0.159,
+        0.252
+      ],
+      "switch_67": [
+        0.579,
+        0.08
+      ],
+      "switch_86": [
+        0.35,
+        0.363
+      ],
+      "wheel_motor": [
+        0.643,
+        0.597
+      ],
+      "yellow_coil_of_the_putt_out_popper": [
+        0.411,
+        0.086
+      ]
+    }
+  },
+  "placed": {
+    "pinmame.input.switch": [
+      12,
+      15,
+      16,
+      17,
+      18,
+      23,
+      25,
+      26,
+      27,
+      28,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      41,
+      42,
+      44,
+      45,
+      46,
+      47,
+      48,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      111,
+      113,
+      115
+    ],
+    "pinmame.output.gi": [
+      0,
+      1,
+      2
+    ],
+    "pinmame.output.lamp": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87
+    ],
+    "pinmame.output.solenoid": [
       1,
       2,
       3,
@@ -42,764 +3052,78 @@
       6,
       7,
       8,
+      9,
+      10,
+      11,
+      12,
       13,
       14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
       21,
-      22,
-      112,
-      114,
-      116
-    ],
-    "constant": [
-      24
-    ],
-    "dip_switch": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8
-    ],
-    "unused": [
-      11,
-      43,
-      87,
-      88,
-      117,
-      118
+      24,
+      25,
+      26,
+      27,
+      28,
+      33,
+      34,
+      35,
+      37,
+      38,
+      45,
+      46,
+      47,
+      48,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58
     ]
   },
-  "not_applicable_outputs": {
-    "cabinet_or_service": [
-      {
-        "address": 3,
-        "group": "pinmame.output.gi"
-      },
-      {
-        "address": 4,
-        "group": "pinmame.output.gi"
-      },
-      {
-        "address": 88,
-        "group": "pinmame.output.lamp"
-      }
-    ],
-    "unused": [
-      {
-        "address": 22,
-        "group": "pinmame.output.solenoid"
-      },
-      {
-        "address": 23,
-        "group": "pinmame.output.solenoid"
-      },
-      {
-        "address": 36,
-        "group": "pinmame.output.solenoid"
-      }
-    ],
-    "virtual": [
-      {
-        "address": 29,
-        "group": "pinmame.output.solenoid"
-      },
-      {
-        "address": 30,
-        "group": "pinmame.output.solenoid"
-      },
-      {
-        "address": 31,
-        "group": "pinmame.output.solenoid"
-      },
-      {
-        "address": 32,
-        "group": "pinmame.output.solenoid"
-      },
-      {
-        "address": 39,
-        "group": "pinmame.output.solenoid"
-      },
-      {
-        "address": 40,
-        "group": "pinmame.output.solenoid"
-      },
-      {
-        "address": 41,
-        "group": "pinmame.output.solenoid"
-      },
-      {
-        "address": 42,
-        "group": "pinmame.output.solenoid"
-      },
-      {
-        "address": 43,
-        "group": "pinmame.output.solenoid"
-      },
-      {
-        "address": 44,
-        "group": "pinmame.output.solenoid"
-      },
-      {
-        "address": 49,
-        "group": "pinmame.output.solenoid"
-      },
-      {
-        "address": 50,
-        "group": "pinmame.output.solenoid"
-      }
-    ]
+  "placement_count": 208,
+  "projection_classes": {
+    "coils of ball kickers and slingshots": "Solenoids 3 and 6 to 8 are placed where the ball rests on the kicker, the centre of the table's switch 44, 38, 78 or 46 there, because that is where they act. The coil bodies stand below and beside it: in the underside photograph the yellow coil of solenoid 3 lies 0.039 from its point and the green coil of solenoid 8 lies 0.018 from its own. Solenoids 10 and 11 are placed at the centre of the slingshot arm they drive.",
+    "flippers": "Coils and end-of-stroke switches of a flipper are placed at its pivot.",
+    "second bulbs": "Lamps 13 and 68 and flasher 25 have two bulbs under one insert, and the table lights the insert once. Both bulbs are projected onto the insert centre.",
+    "shared mechanisms": "The up and down coils, the down opto and the two hit switches of each gofer are placed at that gofer. The ramp coils and the ramp-down switches are placed at the centre of their drop ramp.",
+    "trough": "Switches 31 to 37 sit on the opto boards on both sides of the trough. They are projected onto the ball rest positions of the table's trough.",
+    "wheel": "Both motor directions share the motor, and switches 63 and 64 share the two-opto board."
   },
-  "partially_placed_output_bindings": [
-    {
-      "address": 13,
-      "group": "pinmame.output.lamp",
-      "physical_quantity": 2,
-      "placement_count": 1,
-      "reason": "retained VPX exposes fewer directly bound emitters than the manual's physical bulb quantity"
-    },
-    {
-      "address": 28,
-      "group": "pinmame.output.lamp",
-      "physical_quantity": 2,
-      "placement_count": 1,
-      "reason": "retained VPX exposes fewer directly bound emitters than the manual's physical bulb quantity"
-    },
-    {
-      "address": 68,
-      "group": "pinmame.output.lamp",
-      "physical_quantity": 2,
-      "placement_count": 1,
-      "reason": "retained VPX exposes fewer directly bound emitters than the manual's physical bulb quantity"
-    },
-    {
-      "address": 20,
-      "group": "pinmame.output.solenoid",
-      "physical_quantity": 2,
-      "placement_count": 1,
-      "reason": "retained VPX exposes fewer directly bound emitters than the manual's physical bulb quantity"
-    },
-    {
-      "address": 25,
-      "group": "pinmame.output.solenoid",
-      "physical_quantity": 2,
-      "placement_count": 1,
-      "reason": "retained VPX exposes fewer directly bound emitters than the manual's physical bulb quantity"
-    }
-  ],
-  "placement_count": 143,
-  "resolved_input_addresses": [
-    12,
-    15,
-    16,
-    17,
-    18,
-    23,
-    25,
-    26,
-    27,
-    28,
-    38,
-    44,
-    45,
-    46,
-    51,
-    52,
-    53,
-    54,
-    55,
-    56,
-    57,
-    58,
-    61,
-    62,
-    65,
-    67,
-    68,
-    71,
-    72,
-    73,
-    74,
-    75,
-    77,
-    78,
-    81,
-    82,
-    83,
-    84,
-    85,
-    86,
-    111,
-    113,
-    115
-  ],
-  "resolved_output_bindings": [
-    {
-      "address": 11,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 12,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 13,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 14,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 15,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 16,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 17,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 18,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 21,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 22,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 23,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 24,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 25,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 26,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 27,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 28,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 31,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 32,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 33,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 34,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 35,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 36,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 37,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 38,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 41,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 42,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 43,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 44,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 45,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 46,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 47,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 48,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 51,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 52,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 53,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 54,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 55,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 56,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 57,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 58,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 61,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 62,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 63,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 64,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 65,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 66,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 67,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 68,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 71,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 72,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 73,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 74,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 75,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 76,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 77,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 78,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 81,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 82,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 83,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 84,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 85,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 86,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 87,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 1,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 2,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 3,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 4,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 5,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 6,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 7,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 8,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 9,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 12,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 13,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 14,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 15,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 16,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 17,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 18,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 19,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 20,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 21,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 24,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 25,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 26,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 33,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 34,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 35,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 45,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 46,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 47,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 48,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 51,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 52,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 53,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 56,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 57,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 58,
-      "group": "pinmame.output.solenoid"
-    }
-  ],
+  "promotion_decision": "Every playfield device has a position for each of its parts, and each position rests on at least one check named under evidence. 26 positions are only observed, because the blockers below decide which circuit lights them. The definition stays partial for that reason.",
+  "review_artifacts": {
+    "manifests": {
+      "callout-check": "c39ab062585f63726cabbdebe3debe01e31bcb905a8e85aa21ec54e846ad5bf7",
+      "photos": "382c114b8920972f05716818c83de76c0d215d5d2fc7a067eef23ad503d544a2",
+      "table-renders": "63376352d4d6aa0ffb7087e20304ad09c169116d8f3cf6a6b5fdf846aec414ac",
+      "underside-check": "f4293d4f0c90e69b1ab98978b9aff4fc91fd4651a39efb32f9dd175f32589916"
+    },
+    "root": "external:pinmame-review-artifacts/no-good-gofers-1997"
+  },
+  "second_table_limit": 0.025,
+  "seeds": {
+    "tools/seeds/williams/no-good-gofers-1997-callouts.json": "a48a483ba63890cb0243e35f69c65d7654add1cab8337c83f62b2c161b5a6e12",
+    "tools/seeds/williams/no-good-gofers-1997-photograph-fits.json": "eec52639c6d38e8637671baba0c2f624bc3a7d1d6df181f1e0de6a289084ba66",
+    "tools/seeds/williams/no-good-gofers-1997-positions.json": "9415c03ed4fbdd09b05fce80725f3b49d377e8952082c6d8e11c58095b01198f"
+  },
   "source_hashes": {
-    "embedded_script_sha256": "fbb6914941bd542f38e1ae9c15a6147b552cd33a22f586c85c3139da08aee766",
+    "extraction_manifest_sha256": "4afd9a019e1cda09934d510af648e791c4a400749f2df17b70f1832d5043239c",
     "manual_sha256": "736657e3a0d9c41faa5f6941e3d736ebfcbd66d2649af9dd9798d251df9cb58d",
-    "table_sha256": "9f5b44285e3a10155fb0bf33a84626df45cc305f193d15963e39228355b91e59"
+    "older_extraction_manifest_sha256": "caf93fabeb7b697f65f3314425286a1f8fa96a37811b51f1abc357eb176ead66",
+    "older_script_sha256": "fbb6914941bd542f38e1ae9c15a6147b552cd33a22f586c85c3139da08aee766",
+    "older_table_sha256": "9f5b44285e3a10155fb0bf33a84626df45cc305f193d15963e39228355b91e59",
+    "script_sha256": "8a3acccd92060ef5c88ade4b9fe5f54e1732dd5687bfde835fd275ac7b0a4e57",
+    "table_sha256": "4bee526048a464ae4fab05dc52e6de5963788c9e089f5171dcf3824f76fdbced",
+    "underside_photograph_sha256": "bd183c8c950a773af568dbb0ac32bce62baa046c7cdffc8d09ba554a28812f60"
   },
-  "status": "validated",
-  "unresolved": [
-    {
-      "address": 31,
-      "group": "pinmame.input.switch",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 32,
-      "group": "pinmame.input.switch",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 33,
-      "group": "pinmame.input.switch",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 34,
-      "group": "pinmame.input.switch",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 35,
-      "group": "pinmame.input.switch",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 36,
-      "group": "pinmame.input.switch",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 37,
-      "group": "pinmame.input.switch",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 41,
-      "group": "pinmame.input.switch",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 42,
-      "group": "pinmame.input.switch",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 47,
-      "group": "pinmame.input.switch",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 48,
-      "group": "pinmame.input.switch",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 63,
-      "group": "pinmame.input.switch",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 64,
-      "group": "pinmame.input.switch",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 66,
-      "group": "pinmame.input.switch",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 76,
-      "group": "pinmame.input.switch",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    }
-  ],
-  "unresolved_input_addresses": [
-    31,
-    32,
-    33,
-    34,
-    35,
-    36,
-    37,
-    41,
-    42,
-    47,
-    48,
-    63,
-    64,
-    66,
-    76
-  ],
-  "unresolved_output_bindings": [
-    {
-      "address": 0,
-      "group": "pinmame.output.gi",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 1,
-      "group": "pinmame.output.gi",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 2,
-      "group": "pinmame.output.gi",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 10,
-      "group": "pinmame.output.solenoid",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 11,
-      "group": "pinmame.output.solenoid",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 27,
-      "group": "pinmame.output.solenoid",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 28,
-      "group": "pinmame.output.solenoid",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 37,
-      "group": "pinmame.output.solenoid",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 38,
-      "group": "pinmame.output.solenoid",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 54,
-      "group": "pinmame.output.solenoid",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    },
-    {
-      "address": 55,
-      "group": "pinmame.output.solenoid",
-      "reason": "no one-to-one retained VPX object; see blockers"
-    }
-  ],
-  "version": 1,
-  "visual_review_cache": {
-    "manual_pages": [
-      "p-102.png",
-      "p-104.png",
-      "p-105.png",
-      "p-111.png",
-      "p-112.png",
-      "p-113.png",
-      "p-125.png",
-      "p-137.png",
-      "p-138.png",
-      "p-144.png"
-    ],
-    "root": "external:pinmame-manuals/rendered/williams.no-good-gofers.1997/"
-  }
+  "status": "partial",
+  "version": 1
 }

@@ -14,13 +14,20 @@ import re
 from pathlib import Path
 from typing import Any
 
-from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
+import drawing_callouts
+import photo_fit
+from pinmame_game_defs.jsonio import canonical_bytes, load_json
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFINITION_PATH = ROOT / "machines/partial/williams/no-good-gofers-1997.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/williams/no-good-gofers-1997.json"
 SEED_PATH = ROOT / "tools/seeds/williams/no-good-gofers-1997.json"
+KNOWLEDGE_PATH = ROOT / "knowledge/williams/no-good-gofers-1997.md"
+KNOWLEDGE_SEED_PATH = ROOT / "tools/seeds/williams/no-good-gofers-1997-knowledge.md"
+POSITIONS_PATH = ROOT / "tools/seeds/williams/no-good-gofers-1997-positions.json"
+CALLOUTS_PATH = ROOT / "tools/seeds/williams/no-good-gofers-1997-callouts.json"
+PHOTOGRAPH_FITS_PATH = ROOT / "tools/seeds/williams/no-good-gofers-1997-photograph-fits.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/williams/no-good-gofers-1997.json"
 SPATIAL_MARKDOWN_PATH = ROOT / "reports/spatial/williams/no-good-gofers-1997.md"
 
@@ -32,6 +39,12 @@ MANUAL_SOURCE = "manual.williams.no-good-gofers.1997"
 VPX_TABLE_SOURCE = "vpx-table.ngg-bodydump"
 VPX_SCRIPT_SOURCE = "vpx-script.ngg-bodydump"
 VPX_EXTRACTION_SOURCE = "vpx-extraction.ngg-bodydump"
+NEW_TABLE_SOURCE = "vpx-table.ngg-vpw-rawds"
+NEW_SCRIPT_SOURCE = "vpx-script.ngg-vpw-rawds"
+NEW_EXTRACTION_SOURCE = "vpx-extraction.ngg-vpw-rawds"
+CALLOUT_SOURCE = "drawing-callouts.ngg.2026-12-24"
+UNDERSIDE_SOURCE = "photograph.ngg-underside-7991585"
+PHOTOS_SOURCE = "photographs.ngg-owners"
 SIM_SOURCE = f"pinmame.sim.{PINMAME_REVISION[:12]}.ngg"
 
 MANUAL_SHA256 = "736657e3a0d9c41faa5f6941e3d736ebfcbd66d2649af9dd9798d251df9cb58d"
@@ -42,9 +55,27 @@ EXTRACTION_RELATIVE_PATH = Path("williams/no-good-gofers-1997/extracted-vpxtool"
 EXTRACTION_MANIFEST_RELATIVE_PATH = Path("williams/no-good-gofers-1997/extracted-vpxtool.manifest.json")
 EXTRACTION_FILE_COUNT = 927
 EXTRACTION_TOTAL_BYTES = 127738302
-TABLE_WIDTH = 964.0
-TABLE_HEIGHT = 2162.0
-TABLE_BOUNDS = "left=0 top=0 right=964 bottom=2162"
+NEW_TABLE_SHA256 = "4bee526048a464ae4fab05dc52e6de5963788c9e089f5171dcf3824f76fdbced"
+NEW_SCRIPT_SHA256 = "8a3acccd92060ef5c88ade4b9fe5f54e1732dd5687bfde835fd275ac7b0a4e57"
+NEW_MANIFEST_SHA256 = "4afd9a019e1cda09934d510af648e791c4a400749f2df17b70f1832d5043239c"
+NEW_EXTRACTION_RELATIVE_PATH = Path("williams/no-good-gofers-1997/vpw-rawds-edition/extracted-vpxtool")
+UNDERSIDE_SHA256 = "bd183c8c950a773af568dbb0ac32bce62baa046c7cdffc8d09ba554a28812f60"
+EVIDENCE_FOLDERS = {
+    "callout-check": "c39ab062585f63726cabbdebe3debe01e31bcb905a8e85aa21ec54e846ad5bf7",
+    "photos": "382c114b8920972f05716818c83de76c0d215d5d2fc7a067eef23ad503d544a2",
+    "table-renders": "63376352d4d6aa0ffb7087e20304ad09c169116d8f3cf6a6b5fdf846aec414ac",
+    "underside-check": "f4293d4f0c90e69b1ab98978b9aff4fc91fd4651a39efb32f9dd175f32589916",
+}
+TABLE_WIDTH = 952.941
+TABLE_HEIGHT = 2164.706
+OLDER_WIDTH = 964.0
+OLDER_HEIGHT = 2162.0
+HOLE_AGREEMENT = 0.005
+SCAN_BLACK = 2
+SCAN_HOLE_PIXELS = 1200
+OLDER_AGREEMENT = 0.025
+# The middle of the two sockets of one insert must lie this close to the older table's light for it.
+PAIR_AGREEMENT = 0.02
 
 DRIVER_IDS = ("ngg_13", "ngg_p06", "ngg_10", "ngg_12")
 DRIVER_NOTES = {
@@ -125,31 +156,21 @@ DEDICATED = {
     7: ("Volume Up / Up", "Orange-Violet", "J205-8", "U16-7"),
     8: ("Begin Test / Enter", "Orange-Gray", "J205-9", "U16-5"),
 }
+ROLES = {
+    1: "cabinet.coin.1", 2: "cabinet.coin.2", 3: "cabinet.coin.3", 4: "cabinet.coin.4",
+    5: "service.escape", 6: "service.down", 7: "service.up", 8: "service.enter",
+    13: "cabinet.start", 14: "cabinet.tilt", 21: "cabinet.slam-tilt", 22: "cabinet.coin-door",
+    112: "flipper.lower.right.button", 114: "flipper.lower.left.button", 116: "flipper.upper.right.button",
+}
 FLIPPER_SWITCHES = {
     111: ("Lower Right Flipper EOS", "F1", "SW-1A-194", "BLACK-GREEN", "J208-13", False, "playfield"),
-    112: ("Lower Right Flipper Button", "F2", "A-17316", "BLUE-VIOLET", "J212-12", True, "cabinet"),
+    112: ("Lower Right Flipper Button", "F2", "A-17316", "BLUE-VIOLET", "J212-12", False, "cabinet"),
     113: ("Lower Left Flipper EOS", "F3", "SW-1A-194", "BLACK-BLUE", "J208-12", False, "playfield"),
-    114: ("Lower Left Flipper Button", "F4", "A-17316", "BLUE-GRAY", "J212-11", True, "cabinet"),
+    114: ("Lower Left Flipper Button", "F4", "A-17316", "BLUE-GRAY", "J212-11", False, "cabinet"),
     115: ("Upper Right Flipper EOS", "F5", "SW-1A-194", "BLACK-VIOLET", "J208-11", False, "playfield"),
-    116: ("Upper Right Flipper Button", "F6", "A-17316", "BLACK-YELLOW", "J212-10", True, "cabinet"),
+    116: ("Upper Right Flipper Button", "F6", "A-17316", "BLACK-YELLOW", "J212-10", False, "cabinet"),
     117: ("Not Used Upper Left Flipper EOS", "F7", None, "BLACK-GRAY", "J208-10", False, "unused"),
-    118: ("Not Used Upper Left Flipper Button", "F8", None, "BLACK-BLUE", "J212-9", True, "unused"),
-}
-
-# Exact retained-VPX object centres. These are normalized exclusively by point()/located().
-INPUT_POINTS = {
-    12: (86.875, 202.4375), 15: (104.1875, 63.5625), 16: (119.75, 1574.25), 17: (770.75, 1577.25),
-    18: (903.5625, 1935.5), 23: (211.375, 1089.625), 25: (237.5625, 2104.75), 26: (183.5, 1576.0),
-    27: (839.25, 1677.25), 28: (50.75, 1737.25), 38: (94.5, 615.375), 44: (427.5625, 277.25),
-    45: (759.75, 344.0), 46: (836.5, 331.5), 51: (321.0, 1829.5), 52: (630.0, 1829.5),
-    53: (55.125, 828.6875), 54: (150.625, 1005.9375), 55: (69.375, 1182.4375),
-    56: (380.125, 716.875), 57: (391.75, 767.5), 58: (393.5, 812.5),
-    61: (240.0625, 850.9375), 62: (883.5037, 484.8201), 65: (568.5, 449.0),
-    67: (593.75, 257.0), 68: (684.0, 233.0), 71: (138.75, 305.25), 72: (890.875, 266.625),
-    73: (900.1875, 64.5625), 74: (478.5, 215.0), 75: (717.5, 524.375), 77: (106.5625, 1259.6875),
-    78: (72.375, 1336.125), 81: (820.1875, 1103.9375), 82: (832.8125, 1166.3125),
-    83: (815.5625, 1216.5625), 84: (794.375, 1271.375), 85: (774.625, 1325.625),
-    86: (381.25, 1062.75), 111: (630.0, 1829.5), 113: (321.0, 1829.5), 115: (876.7578, 816.8672),
+    118: ("Not Used Upper Left Flipper Button", "F8", None, "BLACK-BLUE", "J212-9", False, "unused"),
 }
 
 LAMP_LABELS = {
@@ -172,16 +193,6 @@ LAMP_PARTS = {
     71:("A-17807 + A-22041","#44 + #555 / 24-6549 + 24-8768","Not Sold Separate + 24-8767",2),72:("A-22041","#555 / 24-8768","24-8767",1),73:("A-22041","#555 / 24-8768","24-8767",1),74:("A-22041","#555 / 24-8768","24-8767",1),75:("A-22041","#555 / 24-8768","24-8767",1),76:("A-17807","#44 / 24-6549","Not Sold Separate",1),77:("A-17835","#44 / 24-6549","Not Sold Separate",1),78:(None,"#555 / 24-8768","24-8776",1),
     81:("A-22041","#555 / 24-8768","24-8767",1),82:("A-22041","#555 / 24-8768","24-8767",1),83:("A-22041","#555 / 24-8768","24-8767",1),84:("A-22041","#555 / 24-8768","24-8767",1),85:("A-22041","#555 / 24-8768","24-8767",1),86:(None,"#555 / 24-8768","24-8776",1),87:(None,"#555 / 24-8768","24-8776",1),88:("20-9663-16",None,None,1),
 }
-LAMP_POINTS = {
-    11:[(48.625,1542.8438)],12:[(47.5,1630.4688)],13:[(149.625,1465.6562)],14:[(478,1881.1875)],15:[(840.75,1558.0312)],16:[(591.9907,1350.1238)],17:[(252.3628,1186.9849)],18:[(590.875,1589.0312)],
-    21:[(475,1513.2188)],22:[(429.75,1519.9062)],23:[(388.25,1546.0312)],24:[(446.0625,1618.9375)],25:[(353.25,1631.4062)],26:[(349,1684.5)],27:[(413,1697.875)],28:[(473.25,1763.3125)],
-    31:[(523.875,1522.0938)],32:[(563.25,1547.9688)],33:[(361.875,1584.4062)],34:[(505.5625,1621.6875)],35:[(599.25,1637.1562)],36:[(602,1688.625)],37:[(542.125,1699.5)],38:[(478.125,1701.75)],
-    41:[(435.4907,1311.1863)],42:[(423.4313,1252.9675)],43:[(409.6813,1193.2175)],44:[(396.6813,1134.9675)],45:[(383.4313,1075.4675)],46:[(336.3847,1051.1128)],47:[(415.9875,1035.303)],48:[(285.2378,997.6723)],
-    51:[(796.0312,1146.0862)],52:[(775.4062,1201.8362)],53:[(754.1562,1258.4612)],54:[(733.6562,1315.5862)],55:[(761.7996,939.3299),(628.6782,858.3875)],56:[(673.2364,706.3511)],57:[(660.7378,753.5473)],58:[(649.842,800.7109)],
-    61:[(352.9375,1356.0312)],62:[(394.4375,1390.25)],63:[(331.1875,1422.0625)],64:[(297.6875,1358.2812)],65:[(264.9375,1451.5312)],66:[(261.4375,1397.2812)],67:[(251.8552,887.7422)],68:[(201.5,1304.1562)],
-    71:[(141.8125,1316.1875),(438.223,736.3085)],72:[(527.8704,741.1801)],73:[(536.5579,693.6176)],74:[(514.169,634.5194)],75:[(575.0579,643.3051)],76:[(859.6052,560.6172)],77:[(819.0391,672.3483)],78:[(69.375,1182.4375)],
-    81:[(383.7341,612.5475)],82:[(434.934,529.5814)],83:[(440.99,591.4884)],84:[(453.3563,662.033)],85:[(429.184,465.5814)],86:[(55.125,828.6875)],87:[(150.625,1005.9375)],
-}
 
 LAMP_COLUMNS = {1:("Yellow-Brown","J121-1","Q96"),2:("Yellow-Red","J121-2","Q100"),3:("Yellow-Orange","J121-3","Q95"),4:("Yellow-Black","J121-4","Q99"),5:("Yellow-Green","J121-5","Q94"),6:("Yellow-Blue","J121-6","Q98"),7:("Yellow-Violet","J121-7","Q93"),8:("Yellow-Gray","J121-9","Q97")}
 LAMP_ROWS = {1:("Red-Brown","J125-1","Q104"),2:("Red-Black","J125-2","Q108"),3:("Red-Orange","J125-4","Q103"),4:("Red-Yellow","J125-5","Q107"),5:("Red-Green","J125-6","Q102"),6:("Red-Blue","J125-7","Q106"),7:("Red-Violet","J125-8","Q101"),8:("Red-Gray","J125-9","Q105")}
@@ -193,7 +204,6 @@ MAIN_SOLENOIDS = {
     17:("Jet Flasher","flasher","Flasher","J133-6","Q28","J111-1","BLK-BRN","A-17802","#906 / 24-8802"),18:("Lower Left Flasher","flasher","Flasher","J133-6","Q32","J111-2","BLK-RED",None,"#906 / 24-8802"),19:("Left Spinner Flasher","flasher","Flasher","J133-6","Q27","J111-3","BLK-ORG","A-17802","#906 / 24-8802"),20:("Right Spinner Flasher","flasher","Flasher","J133-6","Q31","J111-4","BLK-YEL","A-17802 + A-17983","#906 / 24-8802 + #89 / 24-8704"),21:("Lower Right Flasher","flasher","Flasher","J133-6","Q26","J111-5","BLU-GRN","A-17983","#89 / 24-8704"),
     24:("Underground Pass","coil","Flasher driver bank","J133-1","Q29","J111-8","BLU-GRY","A-21989","AE-27-1200"),25:("Sand Trap Flasher","flasher","Gen. Purpose driver bank","J133-6","Q16","J109-1","BLU-BRN","A-17802","#906 / 24-8802"),26:("Wheel Flasher","flasher","Gen. Purpose driver bank","J133-6","Q15","J109-2","BLU-RED","A-17802","#906 / 24-8802"),27:("Left Ramp Down","coil","Gen. Purpose driver bank","J133-1","Q14","J109-3","BLU-ORG","A-22016","SM1-28-900"),28:("Right Ramp Down","coil","Gen. Purpose driver bank","J133-1","Q13","J109-4","BLU-YEL","A-22016","SM1-28-900"),
 }
-OUTPUT_POINTS = {1:[(911.4788,2111.7246)],2:[(50.3125,1871.25)],3:[(427.5625,277.25)],4:[(568.5,449.0)],5:[(717.5,524.375)],6:[(94.5,615.375)],7:[(72.375,1336.125)],8:[(836.5,331.5)],9:[(800.4375,1865.0)],12:[(55.125,828.6875)],13:[(150.625,1005.9375)],14:[(69.375,1182.4375)],15:[(568.5,449.0)],16:[(717.5,524.375)],17:[(45.4802,1004.8671)],18:[(42.1875,1429.7188)],19:[(145.1875,687.7188)],20:[(858.0926,559.0926)],21:[(914.3125,1416.8438)],24:[(65.5625,1953.75)],25:[(203.5,1307.0)],26:[(594.75,1364.75)],33:[(876.7578,816.8672)],34:[(876.7578,816.8672)],35:[(646.0,2126.0)],45:[(630.0,1829.5)],46:[(630.0,1829.5)],47:[(321.0,1829.5)],48:[(321.0,1829.5)],51:[(844.3438,547.25)],52:[(850.7188,394.7812)],53:[(852.8125,261.7188)],56:[(107.4062,532.0312)],57:[(101.1875,382.7188)],58:[(94.1875,244.4375)]}
 
 MANUAL_EXCERPTS = [
     ("excerpt.ngg.auxiliary-8-driver-board", "PDF page 138, printed 3-24, Auxiliary 8-driver Board A-21773", "auxiliary-8-driver-board.md", "eca7d49ebf0defcb2d228bd61ba54a91474ad45a4bf86f43516c4795429c1838"),
@@ -261,6 +271,22 @@ def configured_vpx_sources_root(required: bool) -> Path | None:
     return Path(value).expanduser().resolve() if value else None
 
 
+def verify_newer_extraction(source_root: Path) -> int:
+    """Compare every retained file of the newer extraction with its pinned manifest."""
+    folder = source_root / NEW_EXTRACTION_RELATIVE_PATH
+    if sha256(folder / "manifest.json") != NEW_MANIFEST_SHA256:
+        raise RuntimeError("No Good Gofers newer extraction manifest changed")
+    pinned = {item["path"]: (item["size"], item["sha256"]) for item in load_json(folder / "manifest.json")["files"]}
+    actual = {
+        path.relative_to(folder).as_posix(): (path.stat().st_size, sha256(path))
+        for path in folder.rglob("*") if path.is_file() and path.relative_to(folder).as_posix() not in ("manifest.json", "manifest.sha256")
+    }
+    changed = sorted(path for path in pinned.keys() | actual.keys() if pinned.get(path) != actual.get(path))
+    if changed:
+        raise RuntimeError(f"No Good Gofers newer extraction differs from its manifest: {changed[:5]}")
+    return len(pinned)
+
+
 def verify_extraction_manifest(source_root: Path) -> dict[str, Any]:
     manifest = load_json(source_root / EXTRACTION_MANIFEST_RELATIVE_PATH)
     actual = build_extraction_manifest(source_root / EXTRACTION_RELATIVE_PATH)
@@ -281,17 +307,126 @@ def provenance(*refs: str, status: str = "validated") -> dict[str, Any]:
     return {"status": status, "source_refs": list(refs)}
 
 
-def point(raw: tuple[float, float]) -> tuple[float, float]:
-    return (round(raw[0] / TABLE_WIDTH, 6), round(raw[1] / TABLE_HEIGHT, 6))
+def table_point(entry: dict[str, Any]) -> tuple[float, float]:
+    width, height = (OLDER_WIDTH, OLDER_HEIGHT) if entry.get("frame") == "older" else (TABLE_WIDTH, TABLE_HEIGHT)
+    return round(entry["raw"][0] / width, 6), round(entry["raw"][1] / height, 6)
 
 
-def located(identifier: str, role: str, raw_points: list[tuple[float, float]], *refs: str, status: str = "validated") -> dict[str, Any]:
-    placements = []
-    for index, raw in enumerate(raw_points, start=1):
-        x, y = point(raw)
-        suffix = f".{index}" if len(raw_points) > 1 else ""
-        placements.append({"id": f"{identifier}.{role}{suffix}", "role": role, "space": "playfield", "x": x, "y": y, "provenance": provenance(*refs)})
-    return {"status": status, "placements": placements}
+class Geometry:
+    """Every placement, with the evidence each one rests on. A placement without any evidence is an error."""
+
+    def __init__(self) -> None:
+        self.seed = load_json(POSITIONS_PATH)
+        self.callouts = load_json(CALLOUTS_PATH)
+        self.fits = load_json(PHOTOGRAPH_FITS_PATH)
+        self.controls = [(tuple(item["pixel"]), (item["raw"][0] / TABLE_WIDTH, item["raw"][1] / TABLE_HEIGHT)) for item in self.fits["controls"]]
+        self.homography = photo_fit.fit(self.controls)
+        self.leave_one_out = dict(zip((item["object"] for item in self.fits["controls"]), photo_fit.leave_one_out(self.controls)))
+        outline = photo_fit.convex_hull(pixel for pixel, _ in self.controls)
+        self.reads = {}
+        for name, item in self.fits["reads"].items():
+            if not photo_fit.inside(item["pixel"], outline):
+                raise RuntimeError(f"No Good Gofers photograph read lies outside its controls: {name}")
+            x, y = photo_fit.apply(self.homography, item["pixel"])
+            self.reads[name] = (round(x, 3), round(y, 3))
+        self.points = {identifier: self._point(identifier, entry) for identifier, entry in self.seed["placements"].items()}
+        self.decisions = drawing_callouts.evaluate(self.callouts, self.points, self.callouts["limit"])
+        self.basis = {identifier: self._basis(identifier, entry) for identifier, entry in self.seed["placements"].items()}
+
+    def _point(self, identifier: str, entry: dict[str, Any]) -> tuple[float, float]:
+        if "photo_measurement" in entry:
+            return self.reads[entry["photo_measurement"]]
+        if "drawing_measurement" in entry:
+            return drawing_callouts.measured(self.callouts, identifier)
+        return table_point(entry)
+
+    def _basis(self, identifier: str, entry: dict[str, Any]) -> list[dict[str, Any]]:
+        here, basis = self.points[identifier], []
+        for key in ("photo_check", "photo_measurement"):
+            if key in entry and identifier not in self.fits["reads"][entry[key]]["parts"]:
+                raise RuntimeError(f"No Good Gofers photograph read belongs to another part: {identifier} {entry[key]}")
+        decision = self.decisions["placements"].get(identifier)
+        if decision and decision["agrees"]:
+            basis.append({"kind": "drawing_callout", "page": decision["page"], "label": decision["label"], "offset": max(decision["control_offset"], decision["callout_offset"])})
+        elif decision and "drawing_disagrees" not in entry:
+            raise RuntimeError(f"No Good Gofers drawing callout disagrees without an explanation: {identifier}")
+        if "older" in entry and entry.get("frame") != "older":
+            offset = photo_fit.distance(table_point({**entry["older"], "frame": "older"}), here)
+            if offset <= OLDER_AGREEMENT:
+                basis.append({"kind": "second_table", "object": entry["older"]["object"], "offset": round(offset, 4)})
+        if entry.get("object") in self.leave_one_out:
+            basis.append({"kind": "photographed_socket", "offset": round(self.leave_one_out[entry["object"]], 4)})
+        if "photo_check" in entry:
+            offset = photo_fit.distance(self.reads[entry["photo_check"]], here)
+            if offset > self.fits["check_limit"]:
+                raise RuntimeError(f"No Good Gofers photograph check failed: {identifier} {offset}")
+            basis.append({"kind": "photograph_check", "read": entry["photo_check"], "offset": round(offset, 4)})
+        if "photo_measurement" in entry:
+            basis.append({"kind": "photograph_measurement", "read": entry["photo_measurement"]})
+        if "drawing_measurement" in entry:
+            basis.append({"kind": "drawing_measurement", "page": entry["drawing_measurement"]})
+        if "routed_hole" in entry:
+            offset = photo_fit.distance(table_point({"raw": entry["routed_hole"]}), here)
+            if offset > HOLE_AGREEMENT:
+                raise RuntimeError(f"No Good Gofers position lies outside its routed hole: {identifier} {offset}")
+            basis.append({"kind": "routed_hole", "offset": round(offset, 4)})
+        if "pair" in entry:
+            right = self.points[entry["pair"]["right"]]
+            middle, centre = ((here[0] + right[0]) / 2, (here[1] + right[1]) / 2), table_point({**entry["older"], "frame": "older"})
+            offset = photo_fit.distance(middle, centre)
+            if not here[0] < centre[0] < right[0] or offset > PAIR_AGREEMENT:
+                raise RuntimeError(f"No Good Gofers sockets do not surround their insert: {identifier} {offset}")
+            basis.append({"kind": "socket_pair", "object": entry["older"]["object"], "offset": round(offset, 4)})
+        if "projected_onto" in entry and here != self.points[entry["projected_onto"]]:
+            raise RuntimeError(f"No Good Gofers projection left its anchor: {identifier}")
+        if "evidence" in entry:
+            basis.append(entry["evidence"])
+        if not basis:
+            raise RuntimeError(f"No Good Gofers placement rests on no evidence: {identifier}")
+        return basis
+
+    def refs(self, identifier: str) -> list[str]:
+        entry, refs = self.seed["placements"][identifier], []
+        if "raw" in entry:
+            refs += [VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE] if entry.get("frame") == "older" else [NEW_TABLE_SOURCE, NEW_SCRIPT_SOURCE]
+        for item in self.basis[identifier]:
+            refs += {
+                "drawing_callout": [MANUAL_SOURCE, CALLOUT_SOURCE], "drawing_measurement": [MANUAL_SOURCE, CALLOUT_SOURCE],
+                "second_table": [VPX_TABLE_SOURCE], "socket_pair": [VPX_TABLE_SOURCE], "photographed_socket": [UNDERSIDE_SOURCE], "photograph_check": [UNDERSIDE_SOURCE],
+                "photograph_measurement": [UNDERSIDE_SOURCE], "drawing": [MANUAL_SOURCE], "projection": [MANUAL_SOURCE], "routed_hole": [NEW_TABLE_SOURCE],
+                "photograph": [UNDERSIDE_SOURCE if "underside photograph" in item.get("text", "") else PHOTOS_SOURCE],
+            }[item["kind"]]
+        return list(dict.fromkeys(refs))
+
+    def located(self, identifier: str, name_part: str, role: str) -> dict[str, Any]:
+        """Placements named ``<device>.<name_part>``. Coils keep their published ``emitter`` IDs with the role ``effect``."""
+        base = f"{identifier}.{name_part}"
+        placements = []
+        for name in sorted((name for name in self.points if name == base or name.startswith(f"{base}.")), key=lambda name: int(name[len(base) + 1:] or 0)):
+            x, y = self.points[name]
+            placements.append({"id": name, "role": role, "space": "playfield", "x": x, "y": y, "provenance": provenance(*self.refs(name), status="observed" if "undecided" in self.seed["placements"][name] else "validated")})
+        if not placements:
+            raise RuntimeError(f"No Good Gofers device has no position: {base}")
+        return {"status": "observed" if any(item["provenance"]["status"] == "observed" for item in placements) else "validated", "placements": placements}
+
+    def notes(self, identifier: str) -> str:
+        """What a reader of the device should know about its positions."""
+        texts = []
+        for name, entry in self.seed["placements"].items():
+            if name.rsplit(".", 1)[0] == identifier or name.rsplit(".", 2)[0] == identifier:
+                texts += [entry[key] if isinstance(entry[key], str) else entry[key]["text"] for key in ("evidence", "drawing_disagrees") if key in entry]
+        return " ".join(dict.fromkeys(texts))
+
+
+GEOMETRY = Geometry()
+
+
+def place(extra: dict[str, Any], identifier: str, name_part: str, role: str | None = None) -> None:
+    extra["spatial"] = GEOMETRY.located(identifier, name_part, role or name_part)
+    notes = GEOMETRY.notes(identifier)
+    if notes:
+        physical = extra.setdefault("physical", {})
+        physical["notes"] = f"{physical.get('notes', '')} {notes}".strip()
 
 
 def not_applicable(reason: str, *refs: str) -> dict[str, Any]:
@@ -327,9 +462,15 @@ def sources() -> list[dict[str, Any]]:
         {"id": CORE_SOURCE, "kind": "pinmame_core", "uri": "https://github.com/vpinball/pinmame", "revision": PINMAME_REVISION, "locator": "src/wpc/sims/wpc/full/ngg.c nggGameData GEN_WPC95 with hw.custSol=8, ngg_getSol indexing WPC_EXTBOARD2 from CORE_CUSTSOLNO(1), FLIP_SW(FLIP_L|FLIP_U)|FLIP_SOL(FLIP_L|FLIP_UR), inverted-switch mask, wpc_set_modsol_aux_board(2), wheel and gofer/ramp/slam mechanisms; src/wpc/core.h CORE_FIRSTCUSTSOL=51/CORE_CUSTSOLNO; src/wpc/core.c custom-output dispatch; src/wpc/wpc.c No Good Gofers core_set_pwm_output_type table. The latter types 42+14 through 49+14 (56-63) but does not map or drive public state and extends past this driver's declared 51-58 custom range, so it is retained as a PinMAME output-type metadata defect rather than treated as a second address map.", "license": "BSD-3-Clause", "attribution": "PinMAME contributors"},
         {"id": CONTROLLER_SOURCE, "kind": "human_review", "uri": "internal:controllers/pinmame/wpc-95.json", "revision": "repository", "locator": "WPC-95 switch, Fliptronic, LPDC mirror, standard/custom output, lamp, and five-GI controller contract", "license": "NOASSERTION", "attribution": "pinmame-game-defs"},
         {"id": MANUAL_SOURCE, "kind": "manual", "uri": "external:pinmame-manuals/by-machine/williams.no-good-gofers.1997/archive-arcademanual_No_Good_Gofers_OPS/No_Good_Gofers_OPS.pdf", "original_filename": "No_Good_Gofers_OPS.pdf", "sha256": MANUAL_SHA256, "locator": "148-page Williams No Good Gofers Operations Manual; retained visual source for physical construction, part numbers, wiring, quantities, labels and the numbered top-view callout drawing.", "license": "NOASSERTION", "attribution": "Williams Electronics Games, Inc.", "rights": "NOASSERTION", "excerpts": excerpts},
-        {"id": VPX_TABLE_SOURCE, "kind": "vpx_table", "uri": "external:pinmame-vpx-sources/williams/no-good-gofers-1997/source/No%20Good%20Gofers%20%28Williams%201997%29.vpx", "original_filename": "No Good Gofers (Williams 1997).vpx", "sha256": TABLE_SHA256, "locator": f"Retained known-working No Good Gofers recreation. Exact bounds are {TABLE_BOUNDS}; every coordinate in this definition is raw VPX x/964, y/2162. Geometry is used only for explicitly bound retained objects.", "license": "NOASSERTION", "attribution": "Bodydump; models by Dark", "rights": "NOASSERTION", "known_working": True},
+        {"id": VPX_TABLE_SOURCE, "kind": "vpx_table", "uri": "external:pinmame-vpx-sources/williams/no-good-gofers-1997/source/No%20Good%20Gofers%20%28Williams%201997%29.vpx", "original_filename": "No Good Gofers (Williams 1997).vpx", "sha256": TABLE_SHA256, "locator": f"Retained known-working No Good Gofers recreation. Bounds 964 x 2162. It is the second, independent table: its positions confirm those of the newer table, and it supplies the kickback coil.", "license": "NOASSERTION", "attribution": "Bodydump; models by Dark", "rights": "NOASSERTION", "known_working": True},
         {"id": VPX_SCRIPT_SOURCE, "kind": "vpx_script", "uri": "external:pinmame-vpx-sources/williams/no-good-gofers-1997/extracted-vpxtool/script.vbs", "original_filename": "script.vbs", "sha256": SCRIPT_SHA256, "locator": "Retained embedded script (46,531 bytes): Const cGameName = \"ngg_13\"; SolCallback and UpdateLamps tables; cvpmBallStack trough/poppers; gofer/ramp and Slam Ramp logic; switch event handlers.", "license": "NOASSERTION", "attribution": "Bodydump; models by Dark", "rights": "NOASSERTION", "known_working": True},
         {"id": VPX_EXTRACTION_SOURCE, "kind": "vpx_table", "uri": "external:pinmame-vpx-sources/williams/no-good-gofers-1997/extracted-vpxtool.manifest.json", "sha256": MANIFEST_SHA256, "locator": f"Canonical manifest of all {EXTRACTION_FILE_COUNT} extracted files / {EXTRACTION_TOTAL_BYTES} bytes, sorted relative POSIX path with size and SHA-256; canonical manifest SHA-256 {MANIFEST_SHA256}.", "license": "NOASSERTION", "attribution": "vpxtool extraction"},
+        {"id": NEW_TABLE_SOURCE, "kind": "vpx_table", "uri": "external:pinmame-vpx-sources/williams/no-good-gofers-1997/vpw-rawds-edition/source/No%20Good%20Gofers%20-%20Rawds%20Edition%20%28Williams%201997%29%20VPW%20v1.0.vpx", "original_filename": "No Good Gofers - Rawds Edition (Williams 1997) VPW v1.0.vpx", "sha256": NEW_TABLE_SHA256, "locator": f"VPUniverse file 32097. Bounds {TABLE_WIDTH} x {TABLE_HEIGHT}, built over a scan of a real playfield. Its object centres are the positions of this definition unless a placement cites another measurement.", "license": "NOASSERTION", "attribution": "VPW: Sixtoe, Tomate, Apophis, iaakki, Embee and others", "rights": "NOASSERTION", "known_working": True},
+        {"id": NEW_SCRIPT_SOURCE, "kind": "vpx_script", "uri": "external:pinmame-vpx-sources/williams/no-good-gofers-1997/vpw-rawds-edition/extracted-vpxtool/script.vbs", "original_filename": "script.vbs", "sha256": NEW_SCRIPT_SHA256, "locator": "cGameName = \"ngg_13\"; SolCallback table (1-9, 15-21, 24-28, 35, 51-58), switch event handlers, slingshot and trough subs, and the light names that carry the lamp numbers.", "license": "NOASSERTION", "attribution": "VPW: Sixtoe, Apophis", "rights": "NOASSERTION", "known_working": True},
+        {"id": NEW_EXTRACTION_SOURCE, "kind": "vpx_table", "uri": "external:pinmame-vpx-sources/williams/no-good-gofers-1997/vpw-rawds-edition/extracted-vpxtool/manifest.json", "sha256": NEW_MANIFEST_SHA256, "locator": "Manifest of the retained part of the extraction: the script, every object record and the BM_parts mesh. Images, sounds and the other meshes were not kept.", "license": "NOASSERTION", "attribution": "vpxtool extraction"},
+        {"id": CALLOUT_SOURCE, "kind": "human_review", "uri": "internal:tools/seeds/williams/no-good-gofers-1997-callouts.json", "sha256": sha256(CALLOUTS_PATH), "locator": f"Every callout of the lamp, solenoid and switch location drawings (printed pages 2-43, 2-45 and 2-50), read by an independent reader, with the control points of each page. Page renders and reads are retained in external:pinmame-review-artifacts/no-good-gofers-1997/callout-check, manifest SHA-256 {EVIDENCE_FOLDERS['callout-check']}.", "license": "NOASSERTION", "attribution": "PinMAME game definitions contributors"},
+        {"id": UNDERSIDE_SOURCE, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/playfield-undersides-pics-pics-pics#post-7991585", "original_filename": "pinside-7991585-underside.jpg", "sha256": UNDERSIDE_SHA256, "acquired_at": "2026-12-24T11:48:28Z", "locator": f"Photograph of the wired underside of a No Good Gofers playfield, Pinside post 7991585. Retained in external:pinmame-review-artifacts/no-good-gofers-1997/photos. Independent readers listed its sockets, switches and coils and the wires that end on them (folder underside-check, manifest SHA-256 {EVIDENCE_FOLDERS['underside-check']}); the reads and the control sockets are in tools/seeds/williams/no-good-gofers-1997-photograph-fits.json.", "license": "NOASSERTION", "attribution": "jackd104 (Pinside)", "rights": "NOASSERTION"},
+        {"id": PHOTOS_SOURCE, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/attaaaack-no-good-gofers-club-all-welcome", "sha256": EVIDENCE_FOLDERS["photos"], "acquired_at": "2026-12-24T11:56:32Z", "locator": "Owner photographs from the Pinside No Good Gofers club topic and machine gallery, with the text of posts 6588397, 7162216, 9139286 and 9139294, retained in external:pinmame-review-artifacts/no-good-gofers-1997/photos. The digest is that folder's manifest; sources.json there names the page of each file.", "license": "NOASSERTION", "attribution": "Pinside members", "rights": "NOASSERTION", "excerpts": [{"id": "excerpt.ngg.owner-photographs", "locator": "What the cited photographs and posts show", "path": "evidence/excerpts/williams.no-good-gofers.1997/owner-photographs.md", "sha256": sha256(EXCERPT_IMAGES_DIR / "owner-photographs.md"), "method": "manual", "transcribed_by": "curator, checked against the retained photographs", "reviewed": True}]},
         {"id": SIM_SOURCE, "kind": "pinmame_sim", "uri": "https://github.com/vpinball/pinmame", "revision": PINMAME_REVISION, "locator": "src/wpc/sims/wpc/full/ngg.c simulator state model consulted only as lower-priority support; it is not used to infer physical fitment or to override the retained VPX/manual.", "license": "BSD-3-Clause", "attribution": "PinMAME contributors"},
     ]
 
@@ -337,7 +478,7 @@ def sources() -> list[dict[str, Any]]:
 def inputs() -> list[dict[str, Any]]:
     result: list[dict[str, Any]] = []
     for address, (label, wire, connection, receiver) in DEDICATED.items():
-        result.append(device(f"switch.dedicated-{address}", label, "switch", "pinmame.input.switch", address, (MANUAL_SOURCE,), availability="used", aliases=[{"namespace": "manual.position", "value": f"D{address}"}], wiring={"board": "WPC-95 CPU board", "drive_wire": wire, "drive_connection": connection, "return_component": receiver}, spatial=not_applicable("cabinet_or_service", MANUAL_SOURCE)))
+        result.append(device(f"switch.dedicated-{address}", label, "switch", "pinmame.input.switch", address, (MANUAL_SOURCE,), availability="used", roles=[ROLES[address]], normally_closed=False, physical={"location": "coin door", "quantity": 1, "switch_type": "button"}, aliases=[{"namespace": "manual.position", "value": f"D{address}"}], wiring={"board": "WPC-95 CPU board", "drive_wire": wire, "drive_connection": connection, "return_component": receiver}, spatial=not_applicable("cabinet_or_service", MANUAL_SOURCE)))
     for address in MATRIX:
         label = MATRIX_LABELS[address]
         identifier = f"switch.matrix-{address}"
@@ -356,25 +497,27 @@ def inputs() -> list[dict[str, Any]]:
             physical["switch_type"] = "tilt"
         elif address == 24:
             physical["switch_type"] = "other"
-        if address not in INPUT_POINTS and address not in {13, 14, 21, 22, 24}:
-            physical["notes"] = "No one-to-one retained VPX playfield object is bound to this physical switch; no coordinate is invented."
+        if address in {51, 52, 74}:
+            physical["quantity"] = 2
         extra: dict[str, Any] = {"availability": "used", "aliases": [{"namespace": "manual.address", "value": str(address)}], "physical": physical, "wiring": matrix_wiring(address), "normally_closed": address in OPTO_MATRIX}
         if address == 24:
             extra.update({"kind": "constant", "constant_active": True, "initial_active": True, "spatial": not_applicable("constant", MANUAL_SOURCE, VPX_SCRIPT_SOURCE)})
         elif address in {13, 14, 21, 22}:
-            extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
-        elif address in INPUT_POINTS:
-            extra["spatial"] = located(identifier, "sensor", [INPUT_POINTS[address]], VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
+            extra.update({"roles": [ROLES[address]], "spatial": not_applicable("cabinet_or_service", MANUAL_SOURCE)})
+        else:
+            place(extra, identifier, "sensor")
         result.append(device(identifier, label, extra.pop("kind", "switch"), "pinmame.input.switch", address, (MANUAL_SOURCE,), **extra))
     for address, (label, manual_position, part, wire, connection, normally_closed, location) in FLIPPER_SWITCHES.items():
         identifier = f"switch.flipper-{manual_position.casefold()}"
         used = location != "unused"
         extra: dict[str, Any] = {"availability": "used" if used else "unused", "aliases": [{"namespace": "manual.position", "value": manual_position}], "normally_closed": normally_closed}
         if part:
-            extra["physical"] = {"part_number": part, "location": "flipper circuit" if location == "playfield" else "cabinet opto board", "quantity": 1, "switch_type": "opto" if normally_closed else "leaf"}
+            extra["physical"] = {"part_number": part, "location": "flipper circuit" if location == "playfield" else "cabinet opto board", "quantity": 1, "switch_type": "opto" if location == "cabinet" else "leaf"}
         if location == "playfield":
-            extra["spatial"] = located(identifier, "sensor", [INPUT_POINTS[address]], VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
+            place(extra, identifier, "sensor")
         elif location == "cabinet":
+            extra["roles"] = [ROLES[address]]
+            extra["physical"]["notes"] = "The cabinet circuit is active low; pinned PinMAME complements the flipper column on the read (WPC_FLIPPERSW95 in wpc.c) and the game's inversion mask leaves that column (byte 11) at zero, so the public input is active while the button is pressed and the contact counts as open at rest."
             extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
         else:
             extra["spatial"] = not_applicable("unused", MANUAL_SOURCE)
@@ -394,14 +537,16 @@ def solenoids() -> list[dict[str, Any]]:
             continue
         label, kind, bank, voltage, transistor, connection, wire, assembly, part = MAIN_SOLENOIDS[address]
         identifier = f"output.solenoid-{address:02d}-{slug(label)}"
-        physical = {"location": label, "quantity": 2 if address in {20, 25} else 1, "notes": f"Printed controller-bank class: {bank}."}
-        if address in {20, 25}:
-            physical["notes"] += " The manual prints two bulbs, but the retained table exposes one directly bound emitter; the second bulb remains spatially unplaced."
+        physical = {"location": label, "quantity": 2 if address in {19, 20, 21, 25} else 1, "notes": f"Printed controller-bank class: {bank}."}
+        if address == 21:
+            # The number of bulbs is open.
+            del physical["quantity"]
+        if address == 21:
+            physical["notes"] += " The manual counts one #89 bulb. The circuit probably lights two, the clear dome on the right ramp and a bulb in the playfield, so no quantity is stated."
         if assembly: physical["assembly_part_number"] = assembly
         if part: physical["part_number"] = part
         extra: dict[str, Any] = {"availability": "used", "aliases": [{"namespace": "manual.address", "value": str(address)}], "physical": physical, "wiring": {"board": "WPC-95 power driver board", "driver_transistor": transistor, "drive_wire": wire, "control_connection": connection, "power_connection": voltage, "voltage_type": "dc"}}
-        if address in OUTPUT_POINTS:
-            extra["spatial"] = located(identifier, "emitter", OUTPUT_POINTS[address], VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE, status="observed" if address in {20, 25} else "validated")
+        place(extra, identifier, "emitter", "emitter" if kind == "flasher" else "effect")
         result.append(device(identifier, label, kind, "pinmame.output.solenoid", address, (MANUAL_SOURCE, VPX_SCRIPT_SOURCE), **extra))
     virtual = {
         29:("J111 General-purpose Mirror 1","used"),30:("J111 General-purpose Mirror 2","used"),31:("PinMAME Synthetic Game-On State","used"),32:("PinMAME Constant-zero State","unused"),36:("Not Used Upper Left Flipper Hold","unused"),39:("Unused WPC-95 LPDC Output 39","unused"),40:("Unused WPC-95 LPDC Output 40","unused"),41:("WPC-95 Mirror of Output 37","used"),42:("WPC-95 Mirror of Output 38","used"),43:("WPC-95 Mirror of Output 39","unused"),44:("WPC-95 Mirror of Output 40","unused"),49:("PinMAME Simulator-only Ball Shooter","unused"),50:("Reserved Before Custom-output Boundary","unused"),
@@ -423,15 +568,15 @@ def solenoids() -> list[dict[str, Any]]:
     }
     for address, (label, manual_number, assembly, part, connection, wire, quantity) in flippers.items():
         identifier = f"output.solenoid-{address:02d}-{slug(label)}"
-        result.append(device(identifier, label, "coil", "pinmame.output.solenoid", address, (MANUAL_SOURCE, CORE_SOURCE), availability="used", aliases=[{"namespace": "manual.address", "value": manual_number}], physical={"assembly_part_number": assembly, "part_number": part, "location": "flipper circuit" if address != 35 else "ball launch ramp", "quantity": quantity}, wiring={"board": "WPC-95 power driver board", "drive_wire": wire, "control_connection": connection, "power_connection": "J119", "voltage_type": "dc"}, spatial=located(identifier, "emitter", OUTPUT_POINTS[address], VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)))
+        result.append(device(identifier, label, "coil", "pinmame.output.solenoid", address, (MANUAL_SOURCE, CORE_SOURCE), availability="used", aliases=[{"namespace": "manual.address", "value": manual_number}], physical={"assembly_part_number": assembly, "part_number": part, "location": "flipper circuit" if address != 35 else "ball launch ramp", "quantity": quantity}, wiring={"board": "WPC-95 power driver board", "drive_wire": wire, "control_connection": connection, "power_connection": "J119", "voltage_type": "dc"}, spatial=GEOMETRY.located(identifier, "emitter", "effect")))
     for address, label, direction, wire, connection in ((37,"Wheel Spin Counter Clock-Wise","counter-clockwise","BRN-WHT","J110-1"),(38,"Wheel Spin Clock-Wise","clockwise","ORG-WHT","J110-3")):
-        result.append(device(f"output.solenoid-{address:02d}-{slug(label)}", label, "motor", "pinmame.output.solenoid", address, (MANUAL_SOURCE, CORE_SOURCE), availability="used", aliases=[{"namespace": "manual.address", "value": str(address)}], physical={"part_number": "14-7955-1", "assembly_part_number": "A-16120 DC Motor Control Board / A-22026 Motor 2-Opto Board", "location": "wheel mechanism", "quantity": 1, "notes": f"Low-power {direction} command through the motor control board."}, wiring={"board": "WPC-95 power driver board", "drive_wire": wire, "control_connection": connection, "power_connection": "J139-2", "voltage_type": "dc"}))
+        identifier = f"output.solenoid-{address:02d}-{slug(label)}"
+        result.append(device(identifier, label, "motor", "pinmame.output.solenoid", address, (MANUAL_SOURCE, CORE_SOURCE), availability="used", aliases=[{"namespace": "manual.address", "value": str(address)}], physical={"part_number": "14-7955-1", "assembly_part_number": "A-16120 DC Motor Control Board / A-22026 Motor 2-Opto Board", "location": "wheel mechanism", "quantity": 1, "notes": f"Low-power {direction} command through the motor control board. The board on the photographed machine is printed A-18120; the manual says A-16120. {GEOMETRY.notes(identifier)}"}, wiring={"board": "WPC-95 power driver board", "drive_wire": wire, "control_connection": connection, "power_connection": "J139-2", "voltage_type": "dc"}, spatial=GEOMETRY.located(identifier, "emitter", "effect")))
     aux = ((51,42,"Upper Right 1 Flasher","Q2","J4-2","BLU-BRN","A-22199-1",1),(52,43,"Upper Right 2 Flasher","Q4","J4-3","BLU-RED","A-22199-1",1),(53,44,"Upper Right 3 Flasher","Q6","J4-4","BLU-ORG","A-22199-1",1),(54,45,"Upper Playfield Right Flasher","Q8","J4-5","BLU-YEL","A-22030",2),(55,46,"Upper Playfield Left Flasher","Q10","J4-7","BLU-GRN","A-22030",2),(56,47,"Upper Left 3 Flasher","Q12","J4-8","BLU-BLK","A-22199-2",1),(57,48,"Upper Left 2 Flasher","Q14","J4-9","BLU-VIO","A-22199-2",1),(58,49,"Upper Left 1 Flasher","Q16","J4-10","BLU-GRY","A-22199-2",1))
     for address, manual_number, label, transistor, connection, wire, assembly, quantity in aux:
         identifier = f"output.solenoid-{address:02d}-{slug(label)}"
         extra: dict[str, Any] = {"availability": "used", "aliases": [{"namespace": "manual.address", "value": str(manual_number)}, {"namespace": "manual.board", "value": f"A-21773 J4 / physical solenoid {manual_number}"}], "physical": {"assembly_part_number": assembly, "part_number": "#906 / 24-8802", "location": label, "quantity": quantity}, "wiring": {"board": "Auxiliary 8-driver Board A-21773", "driver_transistor": transistor, "drive_wire": wire, "control_connection": connection, "power_connection": "J4-1", "voltage_type": "dc"}}
-        if address in OUTPUT_POINTS:
-            extra["spatial"] = located(identifier, "emitter", OUTPUT_POINTS[address], VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
+        place(extra, identifier, "emitter")
         result.append(device(identifier, label, "flasher", "pinmame.output.solenoid", address, (MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE), **extra))
     return sorted(result, key=lambda item: int(item["binding"]["device"]))
 
@@ -446,37 +591,43 @@ def lamps() -> list[dict[str, Any]]:
         if assembly: physical["assembly_part_number"] = assembly
         if part: physical["part_number"] = part
         if socket: physical["notes"] = f"Socket: {socket}."
-        if address in {13, 28, 68}:
-            physical["notes"] = physical.get("notes", "") + " The manual prints two bulbs, but the retained table exposes one directly bound lamp object; the second bulb remains spatially unplaced."
         column, row = divmod(address, 10)
         col_wire, col_connection, col_driver = LAMP_COLUMNS[column]
         row_wire, row_connection, row_driver = LAMP_ROWS[row]
         extra: dict[str, Any] = {"availability": "used", "aliases": [{"namespace": "manual.address", "value": str(address)}], "physical": physical, "wiring": {"board": "WPC-95 power driver board", "drive_wire": col_wire, "drive_connection": col_connection, "return_wire": row_wire, "return_connection": row_connection, "driver_transistor": f"column {col_driver}; row {row_driver}"}}
         if address == 88:
+            extra["roles"] = ["cabinet.start"]
             extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
         else:
-            extra["spatial"] = located(identifier, "emitter", LAMP_POINTS[address], VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE, status="observed" if address in {13, 28, 68} else "validated")
+            place(extra, identifier, "emitter")
         result.append(device(identifier, label, "lamp", "pinmame.output.lamp", address, (MANUAL_SOURCE, VPX_SCRIPT_SOURCE), **extra))
     return result
 
 
 def gi() -> list[dict[str, Any]]:
+    side = "The photographs show this string's wires on the {side} side of the playfield: {wires}. The manual prints the name \"{label}\" for it. In the older table's script UpdateGIOn switches the same side for this address, while UpdateGI dims the opposite side; the newer table's script follows the printed names. Wire ends are readable at some of the sockets only. The others are assigned because both tables sort their lights into the same two groups, {count} on this side in the newer one. No photograph shows every socket of a string lit, so the count is open and no quantity is stated."
     rows = (
-        (0,"Left Side String","WHT-BRN","J106-7","J106-1","#555, #545","playfield; VPX GIleft collection is an unquantified presentation proxy"),
-        (1,"Right Side String","WHT-ORG","J106-8","J106-2","#555, #545","playfield; VPX GIright collection is an unquantified presentation proxy"),
-        (2,"Gofer Spotlight","WHT-YEL","J106-9 / J105-9","J106-3 / J105-3","#44 playfield; #555, #545 insert","playfield and insert panel"),
-        (3,"Illumination String 4","WHT-GRN","J105-10","J105-5","#44","insert panel; printed always on"),
-        (4,"Illumination String 5","WHT-VIO","J105-11 / J104-1","J105-6 / J104-3","#44","insert panel and coin door; printed always on"),
+        (0,"Left Side String","WHT-BRN","J106-7","J106-1","#555, #545","right side of the playfield",10,side.format(side="right", count=10, label="Left Side String", wires="brown and white-brown pairs at the sockets beside the right rail in the underside photograph and behind the K-I-C-K targets in photograph 6886342-01")),
+        (1,"Right Side String","WHT-ORG","J106-8","J106-2","#555, #545","left side of the playfield",15,side.format(side="left", count=15, label="Right Side String", wires="orange and white-orange leads at the sockets on the left in the underside photograph")),
+        (2,"Gofer Spotlight","WHT-YEL","J106-9 / J105-9","J106-3 / J105-3","#44 playfield; #555, #545 insert","playfield spotlights and insert panel",5,"The quantity counts the five spotlights on the playfield. The manual gives no bulb count for the insert panel branch."),
+        (3,"Illumination String 4","WHT-GRN","J105-10","J105-5","#44","insert panel; printed always on",None,"The manual gives no bulb count for this string."),
+        (4,"Illumination String 5","WHT-VIO","J105-11 / J104-1","J105-6 / J104-3","#44","insert panel and coin door; printed always on",None,"The manual gives no bulb count for this string."),
     )
     result = []
-    for address, label, wire, control, return_connection, part, note in rows:
+    for address, label, wire, control, return_connection, part, location, quantity, note in rows:
         identifier = f"output.gi-{address}-{slug(label)}"
-        extra: dict[str, Any] = {"availability": "used", "aliases": [{"namespace": "manual.address", "value": f"{address + 1:02d}"}], "physical": {"part_number": part, "location": note, "quantity": 1, "notes": "The manual identifies circuit destinations and bulb types, not a per-string bulb count."}, "wiring": {"board": "WPC-95 power driver board", "drive_wire": wire, "control_connection": control, "return_connection": return_connection, "voltage_type": "ac", "nominal_voltage_v": 6.8}, "range": {"minimum": 0, "maximum": 8, "steps": 8}}
-        # No collection member is promoted to a physical bulb coordinate: the retained script runs UseGI=0,
-        # its collections are presentation proxies, and the manual has no calibrated string layout.
-        if address >= 3:
+        physical: dict[str, Any] = {"part_number": part, "location": location, "notes": note}
+        if address == 2:
+            physical["quantity"] = quantity
+        extra: dict[str, Any] = {"availability": "used", "aliases": [{"namespace": "manual.address", "value": f"{address + 1:02d}"}], "physical": physical, "wiring": {"board": "WPC-95 power driver board", "drive_wire": wire, "control_connection": control, "return_connection": return_connection, "voltage_type": "ac", "nominal_voltage_v": 6.8}, "range": {"minimum": 0, "maximum": 8, "steps": 8}}
+        refs = [MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE]
+        if quantity:
+            place(extra, identifier, "emitter")
+            refs += [UNDERSIDE_SOURCE, PHOTOS_SOURCE]
+        else:
+            extra["roles"] = ["cabinet.insert-panel"]
             extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
-        result.append(device(identifier, label, "gi", "pinmame.output.gi", address, (MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE), **extra))
+        result.append(device(identifier, label, "gi", "pinmame.output.gi", address, tuple(refs), **extra))
     return result
 
 
@@ -523,12 +674,18 @@ def drivers() -> list[dict[str, Any]]:
     return result
 
 
+OPEN_QUESTIONS = [
+    "Which G.I. sockets belong to string 0 and which to string 1. Wires readable in photographs put string 0 on the right and string 1 on the left at some sockets of each side; the split of 10 and 15 rests on the tables' light groups. Resolution path: photograph the playfield in the ROM's T.6 G.I. test with one string lit at a time, or trace the wires of the sockets whose ends are hidden.",
+    "Whether solenoid 21 lights both the clear dome on the right ramp and the bulb in the playfield beside the right rail. The manual counts one #89, both tables light the dome, and photographs show a second flasher socket with wires that run on. Resolution path: run the ROM's T.5 flasher test on output 21 and see which bulbs flash, or check continuity from J111-5 to both sockets.",
+]
+
+
 def conflicts() -> list[dict[str, Any]]:
     return []
 
 
 def build() -> dict[str, Any]:
-    definition = {"format":"pinmame-machine-definition","schema_version":2,"machine":{"id":"williams.no-good-gofers.1997","name":"No Good Gofers","manufacturer":"Williams","year":1997,"kind":"physical_pinball","ipdb_id":4338,"playfield":{"width":TABLE_WIDTH,"height":TABLE_HEIGHT,"units":"vpx","provenance":provenance(VPX_TABLE_SOURCE)}, "opdb_id": "G57X4-MLb1y"},"coverage":{"status":"partial","missing":["spatial_placement"],"dimensions":{"catalog_identity":"validated","address_enumeration":"validated","semantic_naming":"validated","physical_wiring":"validated","mechanisms":"validated","variant_coverage":"validated","recreation_knowledge":"validated","spatial_placement":"candidate"}},"controller":{"platform":"pinmame.wpc-95","hardware_generation":"0x80","inversion_applied_by_emulator":True},"drivers":drivers(),"inputs":inputs(),"outputs":solenoids()+lamps()+gi(),"displays":[{"id":"display.dmd","label":"128x32 dot-matrix display","kind":"dmd","controller_index":0,"width":128,"height":32,"spatial":not_applicable("cabinet_or_service",MANUAL_SOURCE,CORE_SOURCE),"provenance":provenance(MANUAL_SOURCE,CORE_SOURCE)}],"mechanisms":mechanisms(),"relationships":relationships(),"sources":sources(),"knowledge":{"path":"knowledge/williams/no-good-gofers-1997.md","status":"complete"},"conflicts":conflicts()}
+    definition = {"format":"pinmame-machine-definition","schema_version":2,"machine":{"id":"williams.no-good-gofers.1997","name":"No Good Gofers","manufacturer":"Williams","year":1997,"kind":"physical_pinball","ipdb_id":4338,"playfield":{"width":TABLE_WIDTH,"height":TABLE_HEIGHT,"units":"vpx","provenance":provenance(NEW_TABLE_SOURCE)}, "opdb_id": "G57X4-MLb1y"},"coverage":{"status":"partial","missing":["spatial_placement"],"dimensions":{"catalog_identity":"validated","address_enumeration":"validated","semantic_naming":"validated","physical_wiring":"validated","mechanisms":"validated","variant_coverage":"validated","recreation_knowledge":"validated","spatial_placement":"candidate"}},"controller":{"platform":"pinmame.wpc-95","hardware_generation":"0x80","inversion_applied_by_emulator":True},"drivers":drivers(),"inputs":inputs(),"outputs":solenoids()+lamps()+gi(),"displays":[{"id":"display.dmd","label":"128x32 dot-matrix display","kind":"dmd","controller_index":0,"width":128,"height":32,"spatial":not_applicable("cabinet_or_service",MANUAL_SOURCE,CORE_SOURCE),"provenance":provenance(MANUAL_SOURCE,CORE_SOURCE)}],"mechanisms":mechanisms(),"relationships":relationships(),"sources":sources(),"knowledge":{"path":"knowledge/williams/no-good-gofers-1997.md","status":"complete"},"conflicts":conflicts()}
     ids = [item["id"] for item in definition["inputs"] + definition["outputs"]]
     duplicates = sorted({identifier for identifier in ids if ids.count(identifier) > 1})
     if duplicates:
@@ -536,73 +693,266 @@ def build() -> dict[str, Any]:
     return definition
 
 
+PROJECTION_CLASSES = {
+    "trough": "Switches 31 to 37 sit on the opto boards on both sides of the trough. They are projected onto the ball rest positions of the table's trough.",
+    "second bulbs": "Lamps 13 and 68 and flasher 25 have two bulbs under one insert, and the table lights the insert once. Both bulbs are projected onto the insert centre.",
+    "coils of ball kickers and slingshots": "Solenoids 3 and 6 to 8 are placed where the ball rests on the kicker, the centre of the table's switch 44, 38, 78 or 46 there, because that is where they act. The coil bodies stand below and beside it: in the underside photograph the yellow coil of solenoid 3 lies 0.039 from its point and the green coil of solenoid 8 lies {coil_8} from its own. Solenoids 10 and 11 are placed at the centre of the slingshot arm they drive.",
+    "shared mechanisms": "The up and down coils, the down opto and the two hit switches of each gofer are placed at that gofer. The ramp coils and the ramp-down switches are placed at the centre of their drop ramp.",
+    "flippers": "Coils and end-of-stroke switches of a flipper are placed at its pivot.",
+    "wheel": "Both motor directions share the motor, and switches 63 and 64 share the two-opto board.",
+}
+
+
 def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
-    unresolved_inputs = []
-    resolved_inputs = []
-    controlled_inputs: dict[str, list[int]] = {}
-    resolved_outputs = []
-    controlled_outputs: dict[str, list[dict[str, Any]]] = {}
-    unresolved_outputs: list[dict[str, Any]] = []
-    partially_placed_outputs: list[dict[str, Any]] = []
-    placement_count = 0
-    for item in definition["inputs"]:
-        spatial = item.get("spatial")
-        address = int(item["binding"]["device"])
+    placed: dict[str, list[int]] = {}
+    controlled: dict[str, dict[str, list[int]]] = {}
+    unplaced = []
+    for item in definition["inputs"] + definition["outputs"]:
+        group, address, spatial = item["binding"]["group"], int(item["binding"]["device"]), item.get("spatial")
         if spatial is None:
-            unresolved_inputs.append(address)
+            unplaced.append(item["id"])
         elif spatial["status"] == "not_applicable":
-            controlled_inputs.setdefault(spatial["reason"], []).append(address)
+            controlled.setdefault(group, {}).setdefault(spatial["reason"], []).append(address)
         else:
-            resolved_inputs.append(address); placement_count += len(spatial["placements"])
-    for item in definition["outputs"]:
-        spatial = item.get("spatial")
-        binding = {"group":item["binding"]["group"],"address":int(item["binding"]["device"])}
-        if spatial is None:
-            unresolved_outputs.append({**binding,"reason":"no one-to-one retained VPX object; see blockers"})
-            continue
-        if spatial["status"] == "not_applicable":
-            controlled_outputs.setdefault(spatial["reason"], []).append(binding)
-        else:
-            resolved_outputs.append(binding); placement_count += len(spatial["placements"])
-            quantity = item.get("physical",{}).get("quantity")
-            placement_count_for_device = len(spatial["placements"])
-            if quantity and placement_count_for_device < quantity:
-                partially_placed_outputs.append({**binding,"physical_quantity":quantity,"placement_count":placement_count_for_device,"reason":"retained VPX exposes fewer directly bound emitters than the manual's physical bulb quantity"})
-    return {"format":"pinmame-spatial-blockers","version":1,"machine_id":definition["machine"]["id"],"status":"validated","blockers":["Several physical switches and outputs have no one-to-one retained VPX playfield object (notably the individual six-trough optos, mechanical ramp-down sensors, several gofer hit switches, both wheel optos, slingshot coils, ramp-drop coils, both wheel motor directions, and upper-playfield flasher pairs). They intentionally omit spatial coordinates rather than reusing a mechanism anchor or a presentation proxy.","Five two-bulb devices have only one directly bound retained-VPX emitter: lamp addresses 13, 28, and 68 plus solenoid/flashers 20 and 25. Their single retained placement is observed rather than complete, and each missing second bulb remains explicit.","GI 0-2 are real playfield circuits in the manual, but the known-working VPX script sets UseGI=0 and its GI collections are presentation proxies with no manual-calibrated bulb-to-coordinate correspondence. They intentionally receive no fabricated playfield placement."],"coordinate_convention":{"space":"playfield","source_bounds":{"left":0.0,"top":0.0,"right":TABLE_WIDTH,"bottom":TABLE_HEIGHT},"x":"x/964; 0=left, 1=right","y":"y/2162; 0=rear/backglass, 1=apron/player"},"extraction":{"fail_closed":True,"file_count":EXTRACTION_FILE_COUNT,"manifest_algorithm":"Canonical JSON containing format/version and every sorted relative POSIX extracted path, byte size, and SHA-256.","manifest_sha256":MANIFEST_SHA256,"manifest_uri":"external:pinmame-vpx-sources/williams/no-good-gofers-1997/extracted-vpxtool.manifest.json","source_ref":VPX_EXTRACTION_SOURCE,"total_bytes":EXTRACTION_TOTAL_BYTES,"vpxtool_version":"git:v0.33.3"},"source_hashes":{"embedded_script_sha256":SCRIPT_SHA256,"manual_sha256":MANUAL_SHA256,"table_sha256":TABLE_SHA256},"placement_count":placement_count,"resolved_input_addresses":sorted(resolved_inputs),"resolved_output_bindings":sorted(resolved_outputs,key=lambda item:(item["group"],item["address"])),"unresolved_output_bindings":sorted(unresolved_outputs,key=lambda item:(item["group"],item["address"])),"partially_placed_output_bindings":sorted(partially_placed_outputs,key=lambda item:(item["group"],item["address"])),"not_applicable_inputs":{key:sorted(value) for key,value in sorted(controlled_inputs.items())},"not_applicable_outputs":{key:sorted(value,key=lambda item:(item["group"],item["address"])) for key,value in sorted(controlled_outputs.items())},"unresolved_input_addresses":sorted(unresolved_inputs),"unresolved":[{"group":"pinmame.input.switch","address":address,"reason":"no one-to-one retained VPX object; see blockers"} for address in sorted(unresolved_inputs)],"excluded_object_classes":["VPX visual overlay lights (Lnnna/Lnnnb) where the script uses one source lamp for multiple presentation effects","upperplayfield texture controlled by script lamps 145/146; it is a presentation proxy, not four manual #906 bulb coordinates","GIleft/GIright/GIother collections because UseGI=0 and the manual does not provide individual bulb coordinate calibration"],"visual_review_cache":{"root":"external:pinmame-manuals/rendered/williams.no-good-gofers.1997/","manual_pages":["p-102.png","p-104.png","p-105.png","p-111.png","p-112.png","p-113.png","p-125.png","p-137.png","p-138.png","p-144.png"]}}
+            placed.setdefault(group, []).append(address)
+            quantity = item.get("physical", {}).get("quantity")
+            if quantity and quantity != len(spatial["placements"]):
+                raise RuntimeError(f"No Good Gofers places {len(spatial['placements'])} of {quantity} parts: {item['id']}")
+    if unplaced:
+        raise RuntimeError(f"No Good Gofers devices lack a spatial record: {unplaced}")
+    placements = GEOMETRY.seed["placements"]
+    counts: dict[str, int] = {}
+    for basis in GEOMETRY.basis.values():
+        for kind in {item["kind"] for item in basis}:
+            counts[kind] = counts.get(kind, 0) + 1
+    return {
+        "format": "pinmame-spatial-blockers", "version": 1, "machine_id": definition["machine"]["id"], "status": "partial",
+        "coordinate_convention": {"space": "playfield", "source_bounds": {"left": 0.0, "top": 0.0, "right": TABLE_WIDTH, "bottom": TABLE_HEIGHT}, "x": f"x/{TABLE_WIDTH}; 0=left, 1=right", "y": f"y/{TABLE_HEIGHT}; 0=rear/backglass, 1=apron/player"},
+        "source_hashes": {"manual_sha256": MANUAL_SHA256, "table_sha256": NEW_TABLE_SHA256, "script_sha256": NEW_SCRIPT_SHA256, "extraction_manifest_sha256": NEW_MANIFEST_SHA256, "older_table_sha256": TABLE_SHA256, "older_script_sha256": SCRIPT_SHA256, "older_extraction_manifest_sha256": MANIFEST_SHA256, "underside_photograph_sha256": UNDERSIDE_SHA256},
+        "review_artifacts": {"root": "external:pinmame-review-artifacts/no-good-gofers-1997", "manifests": EVIDENCE_FOLDERS},
+        "seeds": {path.relative_to(ROOT).as_posix(): sha256(path) for path in (POSITIONS_PATH, CALLOUTS_PATH, PHOTOGRAPH_FITS_PATH)},
+        "placement_count": len(placements),
+        "placed": {group: sorted(addresses) for group, addresses in sorted(placed.items())},
+        "not_applicable": {group: {reason: sorted(addresses) for reason, addresses in sorted(reasons.items())} for group, reasons in sorted(controlled.items())},
+        "evidence_counts": dict(sorted(counts.items())),
+        "evidence": {identifier: GEOMETRY.basis[identifier] for identifier in sorted(placements)},
+        "drawing_callout_check": drawing_callouts.summary(GEOMETRY.callouts, GEOMETRY.decisions, CALLOUTS_PATH.relative_to(ROOT).as_posix(), sha256(CALLOUTS_PATH)),
+        "drawing_disagreements": {identifier: entry["drawing_disagrees"] for identifier, entry in sorted(placements.items()) if "drawing_disagrees" in entry},
+        "photograph_fit": {"controls": len(GEOMETRY.controls), "leave_one_out_max": round(max(GEOMETRY.leave_one_out.values()), 4), "check_limit": GEOMETRY.fits["check_limit"], "reads": {name: list(value) for name, value in sorted(GEOMETRY.reads.items())}},
+        "second_table_limit": OLDER_AGREEMENT,
+        "projection_classes": {name: text.format(coil_8=round(photo_fit.distance(GEOMETRY.reads["right_popper_coil"], GEOMETRY.points["output.solenoid-08-upper-right-eject.emitter"]), 3)) for name, text in PROJECTION_CLASSES.items()},
+        "excluded_objects": ["Older table Light25 and Light30, two extra G.I. lights on the upper playfield: photographs archive-936-ce43d1bd899f and 6739579-18 show only screw holes there."],
+        "blockers": OPEN_QUESTIONS,
+        "observed": sorted(name for name, entry in placements.items() if "undecided" in entry),
+        "promotion_decision": "Every playfield device has a position for each of its parts, and each position rests on at least one check named under evidence. 26 positions are only observed, because the blockers below decide which circuit lights them. The definition stays partial for that reason.",
+    }
 
 
 def render_spatial_report(report: dict[str, Any]) -> str:
-    return "\n".join(["# No Good Gofers (Williams, 1997) spatial review","",f"Status: {report['status']}. The machine is deliberately partial: {', '.join(build()['coverage']['missing'])} remains a fail-closed blocker.","",f"The retained known-working VPX table is SHA-256 `{TABLE_SHA256}`; its extracted script is `{SCRIPT_SHA256}`. Exact table bounds are `{TABLE_BOUNDS}`. Every located point is a named retained object center normalized as x/964, y/2162 (left/rear origin convention).","","## Spatial decision","",* [f"- {item}" for item in report["blockers"]],"",f"- Located placements: {report['placement_count']}",f"- Inputs with direct retained coordinates: {len(report['resolved_input_addresses'])}",f"- Inputs intentionally unresolved: {report['unresolved_input_addresses']}",f"- Outputs intentionally unresolved: {[(item['group'],item['address']) for item in report['unresolved_output_bindings']]}",f"- Outputs with incomplete physical-quantity placement: {[(item['group'],item['address'],item['placement_count'],item['physical_quantity']) for item in report['partially_placed_output_bindings']]}","", "## Extraction identity", "", f"- {EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES} bytes; canonical manifest SHA-256 `{MANIFEST_SHA256}`.","", "## Promotion decision", "", "The definition must not be promoted. It records every coordinate that has a direct named retained-VPX binding and leaves the rest absent instead of converting manual drawing callouts, mechanism anchors, or VPX presentation proxies into invented physical coordinates.", ""])
+    check, fit = report["drawing_callout_check"], report["photograph_fit"]
+    names = {"drawing": "manual drawing, described in the seed", "drawing_callout": "own callout on a location drawing", "drawing_measurement": "measured on a location drawing", "photograph": "owner photograph, described in the seed", "photograph_check": "part found in the underside photograph", "photograph_measurement": "measured in the underside photograph", "photographed_socket": "socket found in the underside photograph", "projection": "projection", "routed_hole": "routed hole in the playfield scan", "second_table": "older table within 0.025", "socket_pair": "two sockets on either side of the older table's light"}
+    lines = ["# No Good Gofers (Williams, 1997) spatial review", "", f"Status: {report['status']}. {report['promotion_decision']}", "",
+             f"Positions are object centres of the table with SHA-256 `{NEW_TABLE_SHA256}`, normalized as x/{TABLE_WIDTH} and y/{TABLE_HEIGHT} from the rear left corner, unless the evidence below names a measurement.", "",
+             "## Blockers", "", *[f"- {text}" for text in report["blockers"]], "",
+             "## Evidence", "", f"{report['placement_count']} placements. One placement can rest on several checks:", ""]
+    lines += [f"- {names[kind]}: {count}" for kind, count in report["evidence_counts"].items()]
+    lines += ["", "## Location drawings", "", f"{check['validated']} of {check['checked']} checked placements lie within {check['limit']} of their own callout. The others:", ""]
+    lines += [f"- `{identifier}`: {max(item['control_offset'], item['callout_offset']):.3f} away. {report['drawing_disagreements'][identifier]}" for identifier, item in check["not_validated"].items()]
+    lines += ["", "## Underside photograph", "", f"The fit uses {fit['controls']} controls: lamp and G.I. sockets and the two rear corners of the board. Each one, predicted from the others, lands within {fit['leave_one_out_max']} of its known position.", "", "## Projections", ""]
+    lines += [f"- {name}: {text}" for name, text in report["projection_classes"].items()]
+    lines += ["", "## Objects left out", ""] + [f"- {text}" for text in report["excluded_objects"]] + [""]
+    return "\n".join(lines)
+
+
+def outputs() -> dict[Path, bytes]:
+    definition = build()
+    report = build_spatial_report(definition)
+    return {DEFINITION_PATH: canonical_bytes(definition), SEED_PATH: canonical_bytes(definition), SPATIAL_REPORT_PATH: canonical_bytes(report), SPATIAL_MARKDOWN_PATH: render_spatial_report(report).encode("utf-8"), KNOWLEDGE_PATH: KNOWLEDGE_SEED_PATH.read_bytes()}
 
 
 def generate(root: Path = ROOT) -> Path:
-    definition = build()
-    write_json(root / DEFINITION_PATH.relative_to(ROOT), definition)
-    write_json(root / SEED_PATH.relative_to(ROOT), definition)
-    report = build_spatial_report(definition)
-    write_json(root / SPATIAL_REPORT_PATH.relative_to(ROOT), report)
-    write_text(root / SPATIAL_MARKDOWN_PATH.relative_to(ROOT), render_spatial_report(report))
-    stale = root / AUTHOR_READY_PATH.relative_to(ROOT)
-    if stale.exists():
-        stale.unlink()
+    for path, payload in outputs().items():
+        target = root / path.relative_to(ROOT)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(payload)
+    (root / AUTHOR_READY_PATH.relative_to(ROOT)).unlink(missing_ok=True)
     return root / DEFINITION_PATH.relative_to(ROOT)
 
 
 def check(root: Path = ROOT) -> None:
     if (root / AUTHOR_READY_PATH.relative_to(ROOT)).exists():
         raise RuntimeError("Stale No Good Gofers author-ready definition is present")
-    definition = build(); expected = canonical_bytes(definition)
-    for path, message in ((root / DEFINITION_PATH.relative_to(ROOT), "definition"),(root / SEED_PATH.relative_to(ROOT), "seed")):
-        if not path.is_file() or path.read_bytes() != expected:
-            raise RuntimeError(f"No Good Gofers {message} drifted from its deterministic curator: {path}")
-    report = build_spatial_report(definition)
-    report_path = root / SPATIAL_REPORT_PATH.relative_to(ROOT)
-    markdown_path = root / SPATIAL_MARKDOWN_PATH.relative_to(ROOT)
-    if not report_path.is_file() or report_path.read_bytes() != canonical_bytes(report):
-        raise RuntimeError(f"No Good Gofers spatial report drifted: {report_path}")
-    if not markdown_path.is_file() or markdown_path.read_text(encoding="utf-8") != render_spatial_report(report):
-        raise RuntimeError(f"No Good Gofers spatial markdown drifted: {markdown_path}")
+    for path, payload in outputs().items():
+        target = root / path.relative_to(ROOT)
+        if not target.is_file() or target.read_bytes() != payload:
+            raise RuntimeError(f"No Good Gofers output drifted from its curator: {target}")
     print("No Good Gofers definition, seed, and spatial report match the deterministic curator.")
+
+
+def _item(folder: Path, name: str) -> dict[str, Any]:
+    return next(value for value in load_json(folder / "gameitems" / f"{name}.json").values() if isinstance(value, dict))
+
+
+def _centres(item: dict[str, Any]) -> list[tuple[float, float]]:
+    centres = [(item[key]["x"], item[key]["y"]) for key in ("center", "position") if isinstance(item.get(key), dict) and "x" in item[key]]
+    if item.get("drag_points"):
+        points = item["drag_points"]
+        centres.append((sum(point["x"] for point in points) / len(points), sum(point["y"] for point in points) / len(points)))
+    return centres
+
+
+def mesh_shells(path: Path) -> list[tuple[int, float, float]]:
+    """Vertex count and middle of every connected shell of a retained mesh."""
+    vertices: list[tuple[float, float, float]] = []
+    parents: dict[tuple[float, float, float], tuple[float, float, float]] = {}
+
+    def find(key: tuple[float, float, float]) -> tuple[float, float, float]:
+        while parents[key] != key:
+            parents[key] = parents[parents[key]]
+            key = parents[key]
+        return key
+
+    with path.open(encoding="utf-8") as handle:
+        for line in handle:
+            fields = line.split()
+            if fields[:1] == ["v"]:
+                vertices.append(tuple(round(float(value), 3) for value in fields[1:4]))
+                parents.setdefault(vertices[-1], vertices[-1])
+            elif fields[:1] == ["f"]:
+                first, *others = (find(vertices[int(value.split("/")[0]) - 1]) for value in fields[1:])
+                for other in others:
+                    parents[find(other)] = find(first)
+    shells: dict[tuple[float, float, float], list[tuple[float, float, float]]] = {}
+    for vertex in vertices:
+        shells.setdefault(find(vertex), []).append(vertex)
+    return [(len(points), *((min(point[axis] for point in points) + max(point[axis] for point in points)) / 2 for axis in (0, 1))) for points in shells.values()]
+
+
+def scan_hole(pixels: Any, size: tuple[int, int], point: list[float]) -> tuple[float, float] | None:
+    """Centre of the black hole in the playfield scan around a point, or None where the scan shows no closed hole."""
+    start = (int(point[0]), int(point[1]))
+    if max(pixels[start]) > SCAN_BLACK:
+        return None
+    seen, queue = {start}, [start]
+    while queue:
+        x, y = queue.pop()
+        for near in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if near not in seen and 0 <= near[0] < size[0] and 0 <= near[1] < size[1] and max(pixels[near]) <= SCAN_BLACK:
+                seen.add(near)
+                queue.append(near)
+        if len(seen) > SCAN_HOLE_PIXELS:
+            return None
+    return sum(x for x, _ in seen) / len(seen) + 0.5, sum(y for _, y in seen) / len(seen) + 0.5
+
+
+def verify_readings(source_root: Path, review_artifacts: Path, seed: dict[str, Any] | None = None) -> int:
+    """Take the mesh and scan readings again from the retained mesh and playfield scan."""
+    from PIL import Image
+
+    placements = (seed or GEOMETRY.seed)["placements"]
+    shells = mesh_shells(source_root / NEW_EXTRACTION_RELATIVE_PATH / "gameitems" / "Primitive.BM_parts.obj")
+    renders = review_artifacts / "no-good-gofers-1997" / "table-renders"
+    if sha256(renders / "manifest.json") != EVIDENCE_FOLDERS["table-renders"]:
+        raise RuntimeError("No Good Gofers table render manifest changed")
+    scan = renders / "playfield-scan.png"
+    if sha256(scan) != next(item["sha256"] for item in load_json(renders / "manifest.json")["files"] if item["path"] == scan.name):
+        raise RuntimeError("No Good Gofers playfield scan changed")
+    with Image.open(scan) as image:
+        picture = image.convert("RGB")
+    pixels, checked = picture.load(), 0
+    used: dict[str, list[tuple[float, float]]] = {}
+    for identifier, entry in placements.items():
+        if "mesh_shell_vertices" in entry:
+            matches = [shell for shell in shells if shell[0] == entry["mesh_shell_vertices"] and photo_fit.distance(shell[1:], entry["raw"]) < 0.15]
+            if not matches:
+                raise RuntimeError(f"No Good Gofers position differs from its mesh shell: {identifier}")
+            for other, taken in used.items():
+                if any(photo_fit.distance(shell[1:], point) < 1 for shell in matches for point in taken):
+                    raise RuntimeError(f"No Good Gofers mesh shell stands for two parts: {identifier} {other}")
+            used[identifier] = [shell[1:] for shell in matches]
+            checked += 1
+        elif entry.get("object", "").startswith("Primitive.BM_parts,"):
+            raise RuntimeError(f"No Good Gofers mesh reading names no shell: {identifier}")
+        if "routed_hole" in entry:
+            centre = scan_hole(pixels, picture.size, entry["routed_hole"])
+            if centre is None or photo_fit.distance(centre, entry["routed_hole"]) > 0.15:
+                raise RuntimeError(f"No Good Gofers routed hole differs from the playfield scan: {identifier} {centre}")
+            checked += 1
+        if entry.get("object", "").startswith("playfield scan") and entry["raw"] != entry.get("routed_hole"):
+            raise RuntimeError(f"No Good Gofers scan position differs from its hole: {identifier}")
+    return checked
+
+
+def verify_photograph_reads(review_artifacts: Path, fits: dict[str, Any] | None = None) -> int:
+    """Compare every pixel read in the underside photograph with the retained list of the reader who found it."""
+    fits = fits or GEOMETRY.fits
+    folder = review_artifacts / "no-good-gofers-1997" / "underside-check"
+    if sha256(folder / "manifest.json") != EVIDENCE_FOLDERS["underside-check"]:
+        raise RuntimeError("No Good Gofers underside read manifest changed")
+    digests = {item["path"]: item["sha256"] for item in load_json(folder / "manifest.json")["files"]}
+    lists: dict[str, Any] = {}
+    for name in {item["read"]["file"] for item in fits["reads"].values()}:
+        if sha256(folder / name) != digests[name]:
+            raise RuntimeError(f"No Good Gofers underside reads changed: {name}")
+        lists[name] = load_json(folder / name)
+    taken: dict[tuple[str, str, int], str] = {}
+    for name, item in fits["reads"].items():
+        key = (item["read"]["file"], item["read"]["list"], item["read"]["index"])
+        found = lists[key[0]][key[1]][key[2]]
+        pixel = [(a + b) / 2 for a, b in zip(found["pixel"], found["second_pixel"])] if item["read"].get("midpoint") else found["pixel"]
+        if pixel != item["pixel"]:
+            raise RuntimeError(f"No Good Gofers photograph read differs from its retained entry: {name} {item['pixel']} {pixel}")
+        if item["marks"] != {field: found[field] for field in ("kind", "what", "wrapper", "text", "size", "mounted_on", "wires") if found.get(field)}:
+            raise RuntimeError(f"No Good Gofers photograph read belongs to a part with other marks: {name}")
+        if key in taken:
+            raise RuntimeError(f"No Good Gofers photograph reads share a retained entry: {name} {taken[key]}")
+        taken[key] = name
+        if "second_read" in item:
+            again = item["second_read"]
+            if sha256(folder / again["file"]) != digests[again["file"]]:
+                raise RuntimeError(f"No Good Gofers underside reads changed: {again['file']}")
+            closeup = next(value for value in load_json(folder / again["file"]) if value["closeup"] == again["closeup"])
+            if not any(socket["pixel"] == again["pixel"] and socket["width_px"] == again["width"] and sum(wire["end"] == "ends" for wire in socket["wires"]) == again["wires_ending"] for socket in closeup["sockets"]) or photo_fit.distance(again["pixel"], pixel) > 5:
+                raise RuntimeError(f"No Good Gofers second photograph read differs from its retained entry: {name}")
+    return len(fits["reads"])
+
+
+def verify_gi_strings(source_root: Path, seed: dict[str, Any] | None = None) -> int:
+    """The sockets of G.I. 0 and 1 must be the members of the light collections the two tables switch for them."""
+    placements = (seed or GEOMETRY.seed)["placements"]
+    collections = {folder: {item["name"]: set(item["items"]) for item in load_json(source_root / folder / "collections.json")} for folder in (NEW_EXTRACTION_RELATIVE_PATH, EXTRACTION_RELATIVE_PATH)}
+    checked = 0
+    for prefix, newer, older in (("output.gi-0-", "GI_Right", "GIright"), ("output.gi-1-", "GI_Left", "GIleft")):
+        members = {name: entry for name, entry in placements.items() if name.startswith(prefix)}
+        lights = [entry["object"].removeprefix("Light.") for entry in members.values()]
+        if len(set(lights)) != len(lights) or set(lights) != collections[NEW_EXTRACTION_RELATIVE_PATH][newer]:
+            raise RuntimeError(f"No Good Gofers sockets differ from the collection {newer}")
+        for name, entry in members.items():
+            if "older" in entry and entry["older"]["object"].removeprefix("Light.").split(" ")[0] not in collections[EXTRACTION_RELATIVE_PATH][older]:
+                raise RuntimeError(f"No Good Gofers socket is not in the older table's collection {older}: {name}")
+        checked += len(members)
+    return checked
+
+
+def verify_positions(source_root: Path) -> int:
+    """Compare every table position in the seed with the object it names in the retained extraction."""
+    checked = 0
+    for identifier, entry in GEOMETRY.seed["placements"].items():
+        older = entry if entry.get("frame") == "older" else entry.get("older")
+        for item, folder in ((entry if entry.get("frame") != "older" else None, NEW_EXTRACTION_RELATIVE_PATH), (older, EXTRACTION_RELATIVE_PATH)):
+            if not item or "raw" not in item or item["object"].startswith(("playfield scan", "Primitive.BM_parts,")):
+                continue
+            name = item["object"].split(" (")[0]
+            if not any(abs(x - item["raw"][0]) < 0.001 and abs(y - item["raw"][1]) < 0.001 for x, y in _centres(_item(source_root / folder, name))):
+                raise RuntimeError(f"No Good Gofers position differs from its table object: {identifier} {name}")
+            checked += 1
+    for item in GEOMETRY.fits["controls"]:
+        if item["object"].endswith("corner of the board"):
+            continue
+        if not any(abs(x - item["raw"][0]) < 0.001 and abs(y - item["raw"][1]) < 0.001 for x, y in _centres(_item(source_root / NEW_EXTRACTION_RELATIVE_PATH, item["object"]))):
+            raise RuntimeError(f"No Good Gofers photograph control differs from its table light: {item['object']}")
+        checked += 1
+    return checked
 
 
 def main() -> None:
@@ -620,6 +970,14 @@ def main() -> None:
         source_root = configured_vpx_sources_root(required=True)
         assert source_root is not None
         verify_extraction_manifest(source_root)
+        artifacts = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+        if not artifacts:
+            raise RuntimeError("PINMAME_REVIEW_ARTIFACTS_ROOT is required to verify the No Good Gofers mesh and scan readings")
+        print(f"{verify_newer_extraction(source_root)} files of the newer extraction match their manifest.")
+        print(f"{verify_readings(source_root, Path(artifacts))} mesh and scan readings match the retained files.")
+        print(f"{verify_photograph_reads(Path(artifacts))} photograph reads match the retained reads.")
+        print(f"{verify_positions(source_root)} table positions match their objects.")
+        print(f"{verify_gi_strings(source_root)} G.I. sockets match the collections of both tables.")
         print("No Good Gofers retained extraction matches its pinned manifest identity.")
 
 

@@ -107,12 +107,21 @@
       "id": "switch.dedicated-1",
       "kind": "switch",
       "label": "Left Coin Chute",
+      "normally_closed": false,
+      "physical": {
+        "location": "coin door",
+        "quantity": 1,
+        "switch_type": "button"
+      },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin.1"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -145,12 +154,21 @@
       "id": "switch.dedicated-2",
       "kind": "switch",
       "label": "Center Coin Chute",
+      "normally_closed": false,
+      "physical": {
+        "location": "coin door",
+        "quantity": 1,
+        "switch_type": "button"
+      },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin.2"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -183,12 +201,21 @@
       "id": "switch.dedicated-3",
       "kind": "switch",
       "label": "Right Coin Chute",
+      "normally_closed": false,
+      "physical": {
+        "location": "coin door",
+        "quantity": 1,
+        "switch_type": "button"
+      },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin.3"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -221,12 +248,21 @@
       "id": "switch.dedicated-4",
       "kind": "switch",
       "label": "4th Coin Chute",
+      "normally_closed": false,
+      "physical": {
+        "location": "coin door",
+        "quantity": 1,
+        "switch_type": "button"
+      },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin.4"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -259,12 +295,21 @@
       "id": "switch.dedicated-5",
       "kind": "switch",
       "label": "Service Credits / Escape",
+      "normally_closed": false,
+      "physical": {
+        "location": "coin door",
+        "quantity": 1,
+        "switch_type": "button"
+      },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.escape"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -297,12 +342,21 @@
       "id": "switch.dedicated-6",
       "kind": "switch",
       "label": "Volume Down / Down",
+      "normally_closed": false,
+      "physical": {
+        "location": "coin door",
+        "quantity": 1,
+        "switch_type": "button"
+      },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.down"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -335,12 +389,21 @@
       "id": "switch.dedicated-7",
       "kind": "switch",
       "label": "Volume Up / Up",
+      "normally_closed": false,
+      "physical": {
+        "location": "coin door",
+        "quantity": 1,
+        "switch_type": "button"
+      },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.up"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -373,12 +436,21 @@
       "id": "switch.dedicated-8",
       "kind": "switch",
       "label": "Begin Test / Enter",
+      "normally_closed": false,
+      "physical": {
+        "location": "coin door",
+        "quantity": 1,
+        "switch_type": "button"
+      },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.enter"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -446,6 +518,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Left Ramp Make",
+        "notes": "An owner names it the roll-under switch on the left ramp return underneath the flasher trio (Pinside post 6588397), and photograph 6739579-10 shows the switch there. The older table pulses it from a gate farther to the rear.",
         "part_number": "20-10293",
         "quantity": 1
       },
@@ -461,15 +534,16 @@
             "id": "switch.matrix-12.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "photographs.ngg-owners"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.090119,
-            "y": 0.093634
+            "x": 0.057123,
+            "y": 0.193813
           }
         ],
         "status": "validated"
@@ -511,6 +585,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.start"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -558,6 +635,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -610,15 +690,17 @@
             "id": "switch.matrix-15.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.108078,
-            "y": 0.0294
+            "x": 0.130549,
+            "y": 0.060521
           }
         ],
         "status": "validated"
@@ -666,15 +748,18 @@
             "id": "switch.matrix-16.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.124222,
-            "y": 0.728145
+            "x": 0.130022,
+            "y": 0.722829
           }
         ],
         "status": "validated"
@@ -722,15 +807,18 @@
             "id": "switch.matrix-17.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.799533,
-            "y": 0.729533
+            "x": 0.80158,
+            "y": 0.719204
           }
         ],
         "status": "validated"
@@ -777,15 +865,18 @@
             "id": "switch.matrix-18.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.937305,
-            "y": 0.895236
+            "x": 0.943048,
+            "y": 0.887567
           }
         ],
         "status": "validated"
@@ -827,6 +918,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.slam-tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -873,6 +967,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin-door"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -925,15 +1022,18 @@
             "id": "switch.matrix-23.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.219269,
-            "y": 0.503989
+            "x": 0.227914,
+            "y": 0.501147
           }
         ],
         "status": "validated"
@@ -1015,6 +1115,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Underground Pass",
+        "notes": "The callout line on the location drawing ends short of the switch.",
         "part_number": "5647-12693-21",
         "quantity": 1
       },
@@ -1030,15 +1131,16 @@
             "id": "switch.matrix-25.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.246434,
-            "y": 0.97352
+            "x": 0.181259,
+            "y": 0.280678
           }
         ],
         "status": "validated"
@@ -1086,15 +1188,18 @@
             "id": "switch.matrix-26.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.190353,
-            "y": 0.728955
+            "x": 0.196219,
+            "y": 0.723834
           }
         ],
         "status": "validated"
@@ -1142,15 +1247,18 @@
             "id": "switch.matrix-27.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.870591,
-            "y": 0.775786
+            "x": 0.872256,
+            "y": 0.763062
           }
         ],
         "status": "validated"
@@ -1198,15 +1306,18 @@
             "id": "switch.matrix-28.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.052645,
-            "y": 0.803538
+            "x": 0.05538,
+            "y": 0.798303
           }
         ],
         "status": "validated"
@@ -1239,13 +1350,33 @@
       "physical": {
         "assembly_part_number": "A-18617-1 LED / A-18618-1 PHOTO TRANS",
         "location": "Trough Eject",
-        "notes": "No one-to-one retained VPX playfield object is bound to this physical switch; no coordinate is invented.",
+        "notes": "Projected onto the ball at the eject end of the trough. The drawing lists callout 31 at that end of the trough without a leader.",
         "quantity": 1,
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.matrix-31.sensor",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.856952,
+            "y": 0.880991
+          }
         ],
         "status": "validated"
       },
@@ -1277,13 +1408,33 @@
       "physical": {
         "assembly_part_number": "A-18617-1 LED / A-18618-1 PHOTO TRANS",
         "location": "Trough Ball 1",
-        "notes": "No one-to-one retained VPX playfield object is bound to this physical switch; no coordinate is invented.",
+        "notes": "Projected onto the rest position of ball 1 in the trough of the table, counted from the eject end. The opto boards themselves stand on both sides of the trough under the apron; the drawing lists callouts 32 to 37 in this order without leaders.",
         "quantity": 1,
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.matrix-32.sensor",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.856952,
+            "y": 0.880991
+          }
         ],
         "status": "validated"
       },
@@ -1315,13 +1466,33 @@
       "physical": {
         "assembly_part_number": "A-18617-1 LED / A-18618-1 PHOTO TRANS",
         "location": "Trough Ball 2",
-        "notes": "No one-to-one retained VPX playfield object is bound to this physical switch; no coordinate is invented.",
+        "notes": "Projected onto the rest position of ball 2 in the trough of the table, counted from the eject end. The opto boards themselves stand on both sides of the trough under the apron; the drawing lists callouts 32 to 37 in this order without leaders.",
         "quantity": 1,
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.matrix-33.sensor",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.799737,
+            "y": 0.897334
+          }
         ],
         "status": "validated"
       },
@@ -1353,13 +1524,33 @@
       "physical": {
         "assembly_part_number": "A-18617-1 LED / A-18618-1 PHOTO TRANS",
         "location": "Trough Ball 3",
-        "notes": "No one-to-one retained VPX playfield object is bound to this physical switch; no coordinate is invented.",
+        "notes": "Projected onto the rest position of ball 3 in the trough of the table, counted from the eject end. The opto boards themselves stand on both sides of the trough under the apron; the drawing lists callouts 32 to 37 in this order without leaders.",
         "quantity": 1,
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.matrix-34.sensor",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.74296,
+            "y": 0.912211
+          }
         ],
         "status": "validated"
       },
@@ -1391,13 +1582,33 @@
       "physical": {
         "assembly_part_number": "A-18617-1 LED / A-18618-1 PHOTO TRANS",
         "location": "Trough Ball 4",
-        "notes": "No one-to-one retained VPX playfield object is bound to this physical switch; no coordinate is invented.",
+        "notes": "Projected onto the rest position of ball 4 in the trough of the table, counted from the eject end. The opto boards themselves stand on both sides of the trough under the apron; the drawing lists callouts 32 to 37 in this order without leaders.",
         "quantity": 1,
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.matrix-35.sensor",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.687409,
+            "y": 0.928182
+          }
         ],
         "status": "validated"
       },
@@ -1429,13 +1640,33 @@
       "physical": {
         "assembly_part_number": "A-18617-1 LED / A-18618-1 PHOTO TRANS",
         "location": "Trough Ball 5",
-        "notes": "No one-to-one retained VPX playfield object is bound to this physical switch; no coordinate is invented.",
+        "notes": "Projected onto the rest position of ball 5 in the trough of the table, counted from the eject end. The opto boards themselves stand on both sides of the trough under the apron; the drawing lists callouts 32 to 37 in this order without leaders.",
         "quantity": 1,
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.matrix-36.sensor",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.636622,
+            "y": 0.940839
+          }
         ],
         "status": "validated"
       },
@@ -1467,13 +1698,33 @@
       "physical": {
         "assembly_part_number": "A-18617-1 LED / A-18618-1 PHOTO TRANS",
         "location": "Trough Ball 6",
-        "notes": "No one-to-one retained VPX playfield object is bound to this physical switch; no coordinate is invented.",
+        "notes": "Projected onto the rest position of ball 6 in the trough of the table, counted from the eject end. The opto boards themselves stand on both sides of the trough under the apron; the drawing lists callouts 32 to 37 in this order without leaders.",
         "quantity": 1,
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.matrix-37.sensor",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.580663,
+            "y": 0.956809
+          }
         ],
         "status": "validated"
       },
@@ -1520,15 +1771,18 @@
             "id": "switch.matrix-38.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.098029,
-            "y": 0.284632
+            "x": 0.112976,
+            "y": 0.292022
           }
         ],
         "status": "validated"
@@ -1561,13 +1815,34 @@
       "physical": {
         "assembly_part_number": "A-16908 LED / A-16909 PHOTO TRANS",
         "location": "Left Gofer Down",
-        "notes": "No one-to-one retained VPX playfield object is bound to this physical switch; no coordinate is invented.",
         "quantity": 1,
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.matrix-41.sensor",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.598795,
+            "y": 0.209265
+          }
         ],
         "status": "validated"
       },
@@ -1599,13 +1874,34 @@
       "physical": {
         "assembly_part_number": "A-16908 LED / A-16909 PHOTO TRANS",
         "location": "Right Gofer Down",
-        "notes": "No one-to-one retained VPX playfield object is bound to this physical switch; no coordinate is invented.",
         "quantity": 1,
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.matrix-42.sensor",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.746965,
+            "y": 0.242704
+          }
         ],
         "status": "validated"
       },
@@ -1669,6 +1965,7 @@
       "physical": {
         "assembly_part_number": "A-16908 LED / A-16909 PHOTO TRANS",
         "location": "Putt Out Popper",
+        "notes": "The callout line on the location drawing ends at the edge of the upper playfield above the popper.",
         "quantity": 1,
         "switch_type": "opto"
       },
@@ -1684,15 +1981,17 @@
             "id": "switch.matrix-44.sensor",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.44353,
-            "y": 0.128238
+            "x": 0.434193,
+            "y": 0.11692
           }
         ],
         "status": "validated"
@@ -1725,6 +2024,7 @@
       "physical": {
         "assembly_part_number": "A-16908 LED / A-16909 PHOTO TRANS",
         "location": "Right Popper Jam",
+        "notes": "One callout line on the location drawing serves switches 45 and 46 and ends between them and the ramp.",
         "quantity": 1,
         "switch_type": "opto"
       },
@@ -1740,15 +2040,16 @@
             "id": "switch.matrix-45.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.788122,
-            "y": 0.159112
+            "x": 0.794366,
+            "y": 0.151422
           }
         ],
         "status": "validated"
@@ -1781,6 +2082,7 @@
       "physical": {
         "assembly_part_number": "A-16908 LED / A-16909 PHOTO TRANS",
         "location": "Right Popper",
+        "notes": "One callout line on the location drawing serves switches 45 and 46 and ends between them and the ramp.",
         "quantity": 1,
         "switch_type": "opto"
       },
@@ -1796,15 +2098,17 @@
             "id": "switch.matrix-46.sensor",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.867739,
-            "y": 0.15333
+            "x": 0.873532,
+            "y": 0.1594
           }
         ],
         "status": "validated"
@@ -1836,13 +2140,33 @@
       "normally_closed": false,
       "physical": {
         "location": "Left Ramp Down",
-        "notes": "No one-to-one retained VPX playfield object is bound to this physical switch; no coordinate is invented.",
         "part_number": "5647-12693-31",
         "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.matrix-47.sensor",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.612172,
+            "y": 0.150171
+          }
         ],
         "status": "validated"
       },
@@ -1873,13 +2197,33 @@
       "normally_closed": false,
       "physical": {
         "location": "Right Ramp Down",
-        "notes": "No one-to-one retained VPX playfield object is bound to this physical switch; no coordinate is invented.",
         "part_number": "5647-12693-31",
         "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.matrix-48.sensor",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.780294,
+            "y": 0.176342
+          }
         ],
         "status": "validated"
       },
@@ -1911,8 +2255,9 @@
       "physical": {
         "assembly_part_number": "A-17801",
         "location": "Left Slingshot",
+        "notes": "Photograph archive-936-4af2b33f6962 shows a switch blade in the hole on either side of the arm slot of the left slingshot, and a bulb in the hole beside the front one. The position is the centre of the routed hole in the playfield scan.",
         "part_number": "A-17800 KICK / A-17794 SCORE",
-        "quantity": 1
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
@@ -1926,15 +2271,33 @@
             "id": "switch.matrix-51.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.332988,
-            "y": 0.846207
+            "x": 0.260982,
+            "y": 0.709149
+          },
+          {
+            "id": "switch.matrix-51.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "photographs.ngg-owners"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.294772,
+            "y": 0.749755
           }
         ],
         "status": "validated"
@@ -1967,8 +2330,9 @@
       "physical": {
         "assembly_part_number": "A-17801",
         "location": "Right Slingshot",
+        "notes": "The right slingshot has the mirrored holes of the left one, where photograph archive-936-4af2b33f6962 shows the blades. The position is the centre of the routed hole in the playfield scan; the socket of G.I. light gi006 fills the hole beside it.",
         "part_number": "A-17800 KICK / A-17794 SCORE",
-        "quantity": 1
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
@@ -1982,15 +2346,33 @@
             "id": "switch.matrix-52.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.653527,
-            "y": 0.846207
+            "x": 0.735408,
+            "y": 0.708641
+          },
+          {
+            "id": "switch.matrix-52.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "photographs.ngg-owners"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.702352,
+            "y": 0.74934
           }
         ],
         "status": "validated"
@@ -2038,15 +2420,18 @@
             "id": "switch.matrix-53.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.057184,
-            "y": 0.383297
+            "x": 0.067964,
+            "y": 0.384488
           }
         ],
         "status": "validated"
@@ -2094,15 +2479,18 @@
             "id": "switch.matrix-54.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.15625,
-            "y": 0.465281
+            "x": 0.165512,
+            "y": 0.464501
           }
         ],
         "status": "validated"
@@ -2150,15 +2538,18 @@
             "id": "switch.matrix-55.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.071966,
-            "y": 0.546918
+            "x": 0.081901,
+            "y": 0.544038
           }
         ],
         "status": "validated"
@@ -2205,15 +2596,18 @@
             "id": "switch.matrix-56.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.394321,
-            "y": 0.33158
+            "x": 0.401708,
+            "y": 0.333159
           }
         ],
         "status": "validated"
@@ -2260,15 +2654,18 @@
             "id": "switch.matrix-57.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.40638,
-            "y": 0.354995
+            "x": 0.413907,
+            "y": 0.356546
           }
         ],
         "status": "validated"
@@ -2315,15 +2712,18 @@
             "id": "switch.matrix-58.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.408195,
-            "y": 0.375809
+            "x": 0.415744,
+            "y": 0.377334
           }
         ],
         "status": "validated"
@@ -2371,15 +2771,18 @@
             "id": "switch.matrix-61.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.249027,
-            "y": 0.393588
+            "x": 0.257295,
+            "y": 0.389696
           }
         ],
         "status": "validated"
@@ -2427,15 +2830,18 @@
             "id": "switch.matrix-62.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.916498,
-            "y": 0.224246
+            "x": 0.914037,
+            "y": 0.232255
           }
         ],
         "status": "validated"
@@ -2468,13 +2874,31 @@
       "physical": {
         "assembly_part_number": "A-22026 Motor 2-Opto Board",
         "location": "Inner Wheel Opto",
-        "notes": "No one-to-one retained VPX playfield object is bound to this physical switch; no coordinate is invented.",
+        "notes": "The callout line on the location drawing ends just inside the rim of the wheel, so it names the wheel and not the board below it.",
         "quantity": 1,
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.matrix-63.sensor",
+            "provenance": {
+              "source_refs": [
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.602,
+            "y": 0.468
+          }
         ],
         "status": "validated"
       },
@@ -2506,13 +2930,31 @@
       "physical": {
         "assembly_part_number": "A-22026 Motor 2-Opto Board",
         "location": "Outer Wheel Opto",
-        "notes": "No one-to-one retained VPX playfield object is bound to this physical switch; no coordinate is invented.",
+        "notes": "The callout line on the location drawing ends just inside the rim of the wheel, so it names the wheel and not the board below it.",
         "quantity": 1,
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.matrix-64.sensor",
+            "provenance": {
+              "source_refs": [
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.602,
+            "y": 0.468
+          }
         ],
         "status": "validated"
       },
@@ -2558,15 +3000,18 @@
             "id": "switch.matrix-65.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.58973,
-            "y": 0.207678
+            "x": 0.598795,
+            "y": 0.209265
           }
         ],
         "status": "validated"
@@ -2598,13 +3043,33 @@
       "normally_closed": false,
       "physical": {
         "location": "Left Gofer 2",
-        "notes": "No one-to-one retained VPX playfield object is bound to this physical switch; no coordinate is invented.",
         "part_number": "20-10293",
         "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.matrix-66.sensor",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.598795,
+            "y": 0.209265
+          }
         ],
         "status": "validated"
       },
@@ -2650,15 +3115,16 @@
             "id": "switch.matrix-67.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.615923,
-            "y": 0.118871
+            "x": 0.579,
+            "y": 0.08
           }
         ],
         "status": "validated"
@@ -2705,15 +3171,18 @@
             "id": "switch.matrix-68.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.709544,
-            "y": 0.107771
+            "x": 0.708761,
+            "y": 0.103712
           }
         ],
         "status": "validated"
@@ -2761,15 +3230,18 @@
             "id": "switch.matrix-71.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.143932,
-            "y": 0.141189
+            "x": 0.150016,
+            "y": 0.143529
           }
         ],
         "status": "validated"
@@ -2817,15 +3289,18 @@
             "id": "switch.matrix-72.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.924144,
-            "y": 0.123323
+            "x": 0.929702,
+            "y": 0.125277
           }
         ],
         "status": "validated"
@@ -2857,6 +3332,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Right Ramp Made",
+        "notes": "An owner describes a microswitch on the top side of the right ramp under the three flashers, right below the red one (Pinside post 7162216), and photograph 6739579-10 shows the switch and its wires there. The manual lists reed switch part 20-10293 here; the photograph does not show a part number, so the difference stands. The callout line on the location drawing ends at the rear end of the right ramp, away from the microswitch the photograph shows.",
         "part_number": "20-10293",
         "quantity": 1
       },
@@ -2872,15 +3348,16 @@
             "id": "switch.matrix-73.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "photographs.ngg-owners"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.933804,
-            "y": 0.029862
+            "x": 0.940359,
+            "y": 0.199414
           }
         ],
         "status": "validated"
@@ -2913,7 +3390,8 @@
       "physical": {
         "assembly_part_number": "A-22222 Qty. 2 / A-22224-4 Qty. 2",
         "location": "Golf Cart",
-        "quantity": 1
+        "notes": "The switch table lists two targets for this address. The mini-playfield drawing on printed page 2-39 marks two parts 31c under the cart, at the same offset from the hole-in-one opening as the two targets of the table. The second of the two targets under the cart, placed the same way as the first.",
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
@@ -2927,15 +3405,31 @@
             "id": "switch.matrix-74.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.496369,
-            "y": 0.099445
+            "x": 0.445766,
+            "y": 0.137546
+          },
+          {
+            "id": "switch.matrix-74.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.543257,
+            "y": 0.123959
           }
         ],
         "status": "validated"
@@ -2982,15 +3476,18 @@
             "id": "switch.matrix-75.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.744295,
-            "y": 0.242542
+            "x": 0.746965,
+            "y": 0.242704
           }
         ],
         "status": "validated"
@@ -3022,13 +3519,33 @@
       "normally_closed": false,
       "physical": {
         "location": "Right Gofer 2",
-        "notes": "No one-to-one retained VPX playfield object is bound to this physical switch; no coordinate is invented.",
         "part_number": "20-10293",
         "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.matrix-76.sensor",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.746965,
+            "y": 0.242704
+          }
         ],
         "status": "validated"
       },
@@ -3074,15 +3591,18 @@
             "id": "switch.matrix-77.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.110542,
-            "y": 0.582649
+            "x": 0.117146,
+            "y": 0.577662
           }
         ],
         "status": "validated"
@@ -3130,15 +3650,18 @@
             "id": "switch.matrix-78.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.075078,
-            "y": 0.618004
+            "x": 0.080536,
+            "y": 0.612954
           }
         ],
         "status": "validated"
@@ -3185,15 +3708,18 @@
             "id": "switch.matrix-81.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.850817,
-            "y": 0.510609
+            "x": 0.853811,
+            "y": 0.502921
           }
         ],
         "status": "validated"
@@ -3240,15 +3766,18 @@
             "id": "switch.matrix-82.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.863913,
-            "y": 0.53946
+            "x": 0.866366,
+            "y": 0.532749
           }
         ],
         "status": "validated"
@@ -3295,15 +3824,18 @@
             "id": "switch.matrix-83.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.846019,
-            "y": 0.562702
+            "x": 0.847071,
+            "y": 0.555752
           }
         ],
         "status": "validated"
@@ -3350,15 +3882,18 @@
             "id": "switch.matrix-84.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.82404,
-            "y": 0.588055
+            "x": 0.82603,
+            "y": 0.580968
           }
         ],
         "status": "validated"
@@ -3405,15 +3940,18 @@
             "id": "switch.matrix-85.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.803553,
-            "y": 0.613148
+            "x": 0.805305,
+            "y": 0.606134
           }
         ],
         "status": "validated"
@@ -3461,15 +3999,18 @@
             "id": "switch.matrix-86.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.395488,
-            "y": 0.491559
+            "x": 0.364077,
+            "y": 0.398844
           }
         ],
         "status": "validated"
@@ -3582,15 +4123,16 @@
             "id": "switch.flipper-f1.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.653527,
-            "y": 0.846207
+            "x": 0.665828,
+            "y": 0.837546
           }
         ],
         "status": "validated"
@@ -3616,9 +4158,10 @@
       "id": "switch.flipper-f2",
       "kind": "switch",
       "label": "Lower Right Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "location": "cabinet opto board",
+        "notes": "The cabinet circuit is active low; pinned PinMAME complements the flipper column on the read (WPC_FLIPPERSW95 in wpc.c) and the game's inversion mask leaves that column (byte 11) at zero, so the public input is active while the button is pressed and the contact counts as open at rest.",
         "part_number": "A-17316",
         "quantity": 1,
         "switch_type": "opto"
@@ -3630,6 +4173,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.lower.right.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -3681,15 +4227,16 @@
             "id": "switch.flipper-f3.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.332988,
-            "y": 0.846207
+            "x": 0.330187,
+            "y": 0.837324
           }
         ],
         "status": "validated"
@@ -3715,9 +4262,10 @@
       "id": "switch.flipper-f4",
       "kind": "switch",
       "label": "Lower Left Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "location": "cabinet opto board",
+        "notes": "The cabinet circuit is active low; pinned PinMAME complements the flipper column on the read (WPC_FLIPPERSW95 in wpc.c) and the game's inversion mask leaves that column (byte 11) at zero, so the public input is active while the button is pressed and the contact counts as open at rest.",
         "part_number": "A-17316",
         "quantity": 1,
         "switch_type": "opto"
@@ -3729,6 +4277,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.lower.left.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -3780,15 +4331,16 @@
             "id": "switch.flipper-f5.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.9095,
-            "y": 0.377829
+            "x": 0.907594,
+            "y": 0.376328
           }
         ],
         "status": "validated"
@@ -3814,9 +4366,10 @@
       "id": "switch.flipper-f6",
       "kind": "switch",
       "label": "Upper Right Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "location": "cabinet opto board",
+        "notes": "The cabinet circuit is active low; pinned PinMAME complements the flipper column on the read (WPC_FLIPPERSW95 in wpc.c) and the game's inversion mask leaves that column (byte 11) at zero, so the public input is active while the button is pressed and the contact counts as open at rest.",
         "part_number": "A-17316",
         "quantity": 1,
         "switch_type": "opto"
@@ -3828,6 +4381,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.upper.right.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -3898,7 +4454,7 @@
       "id": "switch.flipper-f8",
       "kind": "switch",
       "label": "Not Used Upper Left Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997",
@@ -4231,15 +4787,15 @@
     "name": "No Good Gofers",
     "opdb_id": "G57X4-MLb1y",
     "playfield": {
-      "height": 2162.0,
+      "height": 2164.706,
       "provenance": {
         "source_refs": [
-          "vpx-table.ngg-bodydump"
+          "vpx-table.ngg-vpw-rawds"
         ],
         "status": "validated"
       },
       "units": "vpx",
-      "width": 964.0
+      "width": 952.941
     },
     "year": 1997
   },
@@ -4652,15 +5208,18 @@
             "id": "output.solenoid-01-auto-fire.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
-            "x": 0.945517,
-            "y": 0.976746
+            "x": 0.942703,
+            "y": 0.970734
           }
         ],
         "status": "validated"
@@ -4692,7 +5251,7 @@
       "physical": {
         "assembly_part_number": "B-11873",
         "location": "Kickback",
-        "notes": "Printed controller-bank class: High Power.",
+        "notes": "Printed controller-bank class: High Power. The underside photograph shows the dark red coil leads passing through a slot about 0.01 from this point. The slot lies just outside the outline of the control sockets, but the kickback switch photographed beside it lands 0.005 from its table position. The callout line on the location drawing ends inside the outline of the left instruction card, below the coil.",
         "part_number": "AE-23-800",
         "quantity": 1
       },
@@ -4710,11 +5269,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-script.ngg-bodydump",
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
             "x": 0.052191,
             "y": 0.865518
@@ -4766,15 +5326,19 @@
             "id": "output.solenoid-03-clubhouse-kicker.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
-            "x": 0.44353,
-            "y": 0.128238
+            "x": 0.434193,
+            "y": 0.11692
           }
         ],
         "status": "validated"
@@ -4823,15 +5387,19 @@
             "id": "output.solenoid-04-left-gofer-up.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
-            "x": 0.58973,
-            "y": 0.207678
+            "x": 0.598795,
+            "y": 0.209265
           }
         ],
         "status": "validated"
@@ -4880,15 +5448,19 @@
             "id": "output.solenoid-05-right-gofer-up.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
-            "x": 0.744295,
-            "y": 0.242542
+            "x": 0.746965,
+            "y": 0.242704
           }
         ],
         "status": "validated"
@@ -4937,15 +5509,18 @@
             "id": "output.solenoid-06-jet-popper.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
-            "x": 0.098029,
-            "y": 0.284632
+            "x": 0.112976,
+            "y": 0.292022
           }
         ],
         "status": "validated"
@@ -4994,15 +5569,18 @@
             "id": "output.solenoid-07-left-eject.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
-            "x": 0.075078,
-            "y": 0.618004
+            "x": 0.080536,
+            "y": 0.612954
           }
         ],
         "status": "validated"
@@ -5034,7 +5612,7 @@
       "physical": {
         "assembly_part_number": "A-22022",
         "location": "Upper Right Eject",
-        "notes": "Printed controller-bank class: High Power.",
+        "notes": "Printed controller-bank class: High Power. The callout line on the location drawing ends on the hole-in-one drop chute, not on the popper coil the photograph shows.",
         "part_number": "AE-26-1200",
         "quantity": 1
       },
@@ -5051,15 +5629,17 @@
             "id": "output.solenoid-08-upper-right-eject.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
-            "x": 0.867739,
-            "y": 0.15333
+            "x": 0.873532,
+            "y": 0.1594
           }
         ],
         "status": "validated"
@@ -5108,15 +5688,17 @@
             "id": "output.solenoid-09-trough-eject.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
-            "x": 0.830329,
-            "y": 0.862627
+            "x": 0.856952,
+            "y": 0.880991
           }
         ],
         "status": "validated"
@@ -5159,6 +5741,27 @@
         ],
         "status": "validated"
       },
+      "spatial": {
+        "placements": [
+          {
+            "id": "output.solenoid-10-left-slingshot.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.277125,
+            "y": 0.729565
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "WPC-95 power driver board",
         "control_connection": "J113-3",
@@ -5194,6 +5797,27 @@
         "source_refs": [
           "manual.williams.no-good-gofers.1997",
           "vpx-script.ngg-bodydump"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "output.solenoid-11-right-slingshot.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.721518,
+            "y": 0.729544
+          }
         ],
         "status": "validated"
       },
@@ -5241,15 +5865,18 @@
             "id": "output.solenoid-12-top-jet-bumper.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
-            "x": 0.057184,
-            "y": 0.383297
+            "x": 0.067964,
+            "y": 0.384488
           }
         ],
         "status": "validated"
@@ -5298,15 +5925,18 @@
             "id": "output.solenoid-13-middle-jet-bumper.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
-            "x": 0.15625,
-            "y": 0.465281
+            "x": 0.165512,
+            "y": 0.464501
           }
         ],
         "status": "validated"
@@ -5355,15 +5985,18 @@
             "id": "output.solenoid-14-bottom-jet-bumper.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
-            "x": 0.071966,
-            "y": 0.546918
+            "x": 0.081901,
+            "y": 0.544038
           }
         ],
         "status": "validated"
@@ -5412,15 +6045,19 @@
             "id": "output.solenoid-15-left-gofer-down.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
-            "x": 0.58973,
-            "y": 0.207678
+            "x": 0.598795,
+            "y": 0.209265
           }
         ],
         "status": "validated"
@@ -5469,15 +6106,19 @@
             "id": "output.solenoid-16-right-gofer-down.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
-            "x": 0.744295,
-            "y": 0.242542
+            "x": 0.746965,
+            "y": 0.242704
           }
         ],
         "status": "validated"
@@ -5526,15 +6167,18 @@
             "id": "output.solenoid-17-jet-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.047179,
-            "y": 0.464786
+            "x": 0.052401,
+            "y": 0.464366
           }
         ],
         "status": "validated"
@@ -5582,15 +6226,18 @@
             "id": "output.solenoid-18-lower-left-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.043763,
-            "y": 0.661295
+            "x": 0.04074,
+            "y": 0.673022
           }
         ],
         "status": "validated"
@@ -5622,9 +6269,9 @@
       "physical": {
         "assembly_part_number": "A-17802",
         "location": "Left Spinner Flasher",
-        "notes": "Printed controller-bank class: Flasher.",
+        "notes": "Printed controller-bank class: Flasher. Photograph 6739579-12 shows the red dome beside the left spinner fed by the red-white and black-orange pair of this circuit. The manual counts only the bulb under the insert.",
         "part_number": "#906 / 24-8802",
-        "quantity": 1
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
@@ -5639,15 +6286,32 @@
             "id": "output.solenoid-19-left-spinner-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "photographs.ngg-owners"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.150609,
-            "y": 0.318094
+            "x": 0.134843,
+            "y": 0.359474
+          },
+          {
+            "id": "output.solenoid-19-left-spinner-flasher.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.268061,
+            "y": 0.410538
           }
         ],
         "status": "validated"
@@ -5679,7 +6343,7 @@
       "physical": {
         "assembly_part_number": "A-17802 + A-17983",
         "location": "Right Spinner Flasher",
-        "notes": "Printed controller-bank class: Flasher. The manual prints two bulbs, but the retained table exposes one directly bound emitter; the second bulb remains spatially unplaced.",
+        "notes": "Printed controller-bank class: Flasher.",
         "part_number": "#906 / 24-8802 + #89 / 24-8704",
         "quantity": 2
       },
@@ -5696,18 +6360,36 @@
             "id": "output.solenoid-20-right-spinner-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.890138,
-            "y": 0.2586
+            "x": 0.891258,
+            "y": 0.26058
+          },
+          {
+            "id": "output.solenoid-20-right-spinner-flasher.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.932067,
+            "y": 0.332164
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -5736,9 +6418,8 @@
       "physical": {
         "assembly_part_number": "A-17983",
         "location": "Lower Right Flasher",
-        "notes": "Printed controller-bank class: Flasher.",
-        "part_number": "#89 / 24-8704",
-        "quantity": 1
+        "notes": "Printed controller-bank class: Flasher. The manual counts one #89 bulb. The circuit probably lights two, the clear dome on the right ramp and a bulb in the playfield, so no quantity is stated. Both tables light the clear dome near the lower end of the right ramp on this circuit. Photograph 6739579-10 shows a red-white and blue pair running down the ramp to it. The connector between the ramp and the playfield is hidden in the photographs. The callout line on the location drawing ends on the ring of the SPECIAL insert, where the photograph shows no flasher socket. The underside photograph shows a large bayonet socket in this hole. Two dark red wires end on one terminal and two very dark blue-green wires on the other, so supply and drive both run on to something else, which would fit the dome on the right ramp. Circuit 20, the other flasher circuit beside this rail, has both its printed bulbs elsewhere.",
+        "part_number": "#89 / 24-8704"
       },
       "provenance": {
         "source_refs": [
@@ -5753,18 +6434,35 @@
             "id": "output.solenoid-21-lower-right-flasher.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photographs.ngg-owners"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.948457,
-            "y": 0.655339
+            "x": 0.951215,
+            "y": 0.65997
+          },
+          {
+            "id": "output.solenoid-21-lower-right-flasher.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.883026,
+            "y": 0.602333
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -5879,7 +6577,7 @@
       "physical": {
         "assembly_part_number": "A-21989",
         "location": "Underground Pass",
-        "notes": "Printed controller-bank class: Flasher driver bank.",
+        "notes": "Printed controller-bank class: Flasher driver bank. The callout line on the location drawing ends on the cover at the front of the same assembly; the photographed coil body lies behind it, at the rear edge of the board.",
         "part_number": "AE-27-1200",
         "quantity": 1
       },
@@ -5896,15 +6594,14 @@
             "id": "output.solenoid-24-underground-pass.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
-            "x": 0.068011,
-            "y": 0.903677
+            "x": 0.381,
+            "y": 0.008
           }
         ],
         "status": "validated"
@@ -5936,7 +6633,7 @@
       "physical": {
         "assembly_part_number": "A-17802",
         "location": "Sand Trap Flasher",
-        "notes": "Printed controller-bank class: Gen. Purpose driver bank. The manual prints two bulbs, but the retained table exposes one directly bound emitter; the second bulb remains spatially unplaced.",
+        "notes": "Printed controller-bank class: Gen. Purpose driver bank. The manual lists two bulbs under the sand trap insert. The second one is projected onto the centre of the same insert, like the first.",
         "part_number": "#906 / 24-8802",
         "quantity": 2
       },
@@ -5953,18 +6650,36 @@
             "id": "output.solenoid-25-sand-trap-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.2111,
-            "y": 0.604533
+            "x": 0.22066,
+            "y": 0.598228
+          },
+          {
+            "id": "output.solenoid-25-sand-trap-flasher.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.22066,
+            "y": 0.598228
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -6010,15 +6725,18 @@
             "id": "output.solenoid-26-wheel-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.616961,
-            "y": 0.631244
+            "x": 0.618868,
+            "y": 0.61348
           }
         ],
         "status": "validated"
@@ -6061,6 +6779,27 @@
         ],
         "status": "validated"
       },
+      "spatial": {
+        "placements": [
+          {
+            "id": "output.solenoid-27-left-ramp-down.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.612172,
+            "y": 0.150171
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "WPC-95 power driver board",
         "control_connection": "J109-3",
@@ -6096,6 +6835,27 @@
         "source_refs": [
           "manual.williams.no-good-gofers.1997",
           "vpx-script.ngg-bodydump"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "output.solenoid-28-right-ramp-down.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.780294,
+            "y": 0.176342
+          }
         ],
         "status": "validated"
       },
@@ -6278,15 +7038,18 @@
             "id": "output.solenoid-33-upper-right-flipper-power.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
-            "x": 0.9095,
-            "y": 0.377829
+            "x": 0.907594,
+            "y": 0.376328
           }
         ],
         "status": "validated"
@@ -6333,15 +7096,18 @@
             "id": "output.solenoid-34-upper-right-flipper-hold.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
-            "x": 0.9095,
-            "y": 0.377829
+            "x": 0.907594,
+            "y": 0.376328
           }
         ],
         "status": "validated"
@@ -6388,15 +7154,17 @@
             "id": "output.solenoid-35-ball-launch-ramp-power.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
-            "x": 0.670124,
-            "y": 0.983349
+            "x": 0.422672,
+            "y": 0.434672
           }
         ],
         "status": "validated"
@@ -6469,7 +7237,7 @@
       "physical": {
         "assembly_part_number": "A-16120 DC Motor Control Board / A-22026 Motor 2-Opto Board",
         "location": "wheel mechanism",
-        "notes": "Low-power counter-clockwise command through the motor control board.",
+        "notes": "Low-power counter-clockwise command through the motor control board. The board on the photographed machine is printed A-18120; the manual says A-16120. The callout line on the location drawing ends just inside the rim of the wheel, so it names the wheel and not the motor below it.",
         "part_number": "14-7955-1",
         "quantity": 1
       },
@@ -6477,6 +7245,24 @@
         "source_refs": [
           "manual.williams.no-good-gofers.1997",
           "pinmame.core.4ec52ff0ac13"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "output.solenoid-37-wheel-spin-counter-clock-wise.emitter",
+            "provenance": {
+              "source_refs": [
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.643,
+            "y": 0.597
+          }
         ],
         "status": "validated"
       },
@@ -6506,7 +7292,7 @@
       "physical": {
         "assembly_part_number": "A-16120 DC Motor Control Board / A-22026 Motor 2-Opto Board",
         "location": "wheel mechanism",
-        "notes": "Low-power clockwise command through the motor control board.",
+        "notes": "Low-power clockwise command through the motor control board. The board on the photographed machine is printed A-18120; the manual says A-16120. The callout line on the location drawing ends just inside the rim of the wheel, so it names the wheel and not the motor below it.",
         "part_number": "14-7955-1",
         "quantity": 1
       },
@@ -6514,6 +7300,24 @@
         "source_refs": [
           "manual.williams.no-good-gofers.1997",
           "pinmame.core.4ec52ff0ac13"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "output.solenoid-38-wheel-spin-clock-wise.emitter",
+            "provenance": {
+              "source_refs": [
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.643,
+            "y": 0.597
+          }
         ],
         "status": "validated"
       },
@@ -6747,15 +7551,18 @@
             "id": "output.solenoid-45-lower-right-flipper-power.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
-            "x": 0.653527,
-            "y": 0.846207
+            "x": 0.665828,
+            "y": 0.837546
           }
         ],
         "status": "validated"
@@ -6802,15 +7609,18 @@
             "id": "output.solenoid-46-lower-right-flipper-hold.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
-            "x": 0.653527,
-            "y": 0.846207
+            "x": 0.665828,
+            "y": 0.837546
           }
         ],
         "status": "validated"
@@ -6857,15 +7667,18 @@
             "id": "output.solenoid-47-lower-left-flipper-power.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
-            "x": 0.332988,
-            "y": 0.846207
+            "x": 0.330187,
+            "y": 0.837324
           }
         ],
         "status": "validated"
@@ -6912,15 +7725,18 @@
             "id": "output.solenoid-48-lower-left-flipper-hold.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
-            "role": "emitter",
+            "role": "effect",
             "space": "playfield",
-            "x": 0.332988,
-            "y": 0.846207
+            "x": 0.330187,
+            "y": 0.837324
           }
         ],
         "status": "validated"
@@ -7028,15 +7844,17 @@
             "id": "output.solenoid-51-upper-right-1-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.875875,
-            "y": 0.253122
+            "x": 0.925441,
+            "y": 0.289875
           }
         ],
         "status": "validated"
@@ -7089,15 +7907,17 @@
             "id": "output.solenoid-52-upper-right-2-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.882488,
-            "y": 0.1826
+            "x": 0.923805,
+            "y": 0.224521
           }
         ],
         "status": "validated"
@@ -7150,15 +7970,17 @@
             "id": "output.solenoid-53-upper-right-3-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.88466,
-            "y": 0.121054
+            "x": 0.920533,
+            "y": 0.156641
           }
         ],
         "status": "validated"
@@ -7194,6 +8016,7 @@
       "physical": {
         "assembly_part_number": "A-22030",
         "location": "Upper Playfield Right Flasher",
+        "notes": "Photographs 4881499-01 to 4881499-05 circle the four flash bulbs under the upper playfield; this one is at the right rear behind the flag. Photographs 4881499-01 to 4881499-05 circle the four flash bulbs under the upper playfield; this one is beside the lower end of the hole-in-one shot.",
         "part_number": "#906 / 24-8802",
         "quantity": 2
       },
@@ -7202,6 +8025,41 @@
           "manual.williams.no-good-gofers.1997",
           "vpx-script.ngg-bodydump",
           "pinmame.core.4ec52ff0ac13"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "output.solenoid-54-upper-playfield-right-flasher.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "photographs.ngg-owners"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.736582,
+            "y": 0.045331
+          },
+          {
+            "id": "output.solenoid-54-upper-playfield-right-flasher.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "photographs.ngg-owners"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.741525,
+            "y": 0.163398
+          }
         ],
         "status": "validated"
       },
@@ -7236,6 +8094,7 @@
       "physical": {
         "assembly_part_number": "A-22030",
         "location": "Upper Playfield Left Flasher",
+        "notes": "Photographs 4881499-01 to 4881499-05 circle the four flash bulbs under the upper playfield; this one is under the rear bend of the left ramp. Photographs 4881499-01 to 4881499-05 circle the four flash bulbs under the upper playfield; this one is beside the front of the golf cart.",
         "part_number": "#906 / 24-8802",
         "quantity": 2
       },
@@ -7244,6 +8103,41 @@
           "manual.williams.no-good-gofers.1997",
           "vpx-script.ngg-bodydump",
           "pinmame.core.4ec52ff0ac13"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "output.solenoid-55-upper-playfield-left-flasher.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "photographs.ngg-owners"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.221462,
+            "y": 0.087441
+          },
+          {
+            "id": "output.solenoid-55-upper-playfield-left-flasher.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "photographs.ngg-owners"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.514929,
+            "y": 0.147631
+          }
         ],
         "status": "validated"
       },
@@ -7295,15 +8189,17 @@
             "id": "output.solenoid-56-upper-left-3-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.111417,
-            "y": 0.246083
+            "x": 0.07474,
+            "y": 0.15232
           }
         ],
         "status": "validated"
@@ -7356,15 +8252,17 @@
             "id": "output.solenoid-57-upper-left-2-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.104966,
-            "y": 0.177021
+            "x": 0.079234,
+            "y": 0.2202
           }
         ],
         "status": "validated"
@@ -7417,15 +8315,17 @@
             "id": "output.solenoid-58-upper-left-1-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.097705,
-            "y": 0.113061
+            "x": 0.079648,
+            "y": 0.285554
           }
         ],
         "status": "validated"
@@ -7474,15 +8374,18 @@
             "id": "output.lamp-11-outlane-extra-ball.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.050441,
-            "y": 0.713619
+            "x": 0.054241,
+            "y": 0.709779
           }
         ],
         "status": "validated"
@@ -7531,15 +8434,19 @@
             "id": "output.lamp-12-kickback.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.049274,
-            "y": 0.754148
+            "x": 0.052257,
+            "y": 0.750494
           }
         ],
         "status": "validated"
@@ -7571,7 +8478,7 @@
       "physical": {
         "assembly_part_number": "A-17835",
         "location": "Lower Driving Range",
-        "notes": "Socket: Not Sold Separate. The manual prints two bulbs, but the retained table exposes one directly bound lamp object; the second bulb remains spatially unplaced.",
+        "notes": "Socket: Not Sold Separate. The manual lists two bulbs under this insert. The second one is projected onto the centre of the same insert, like the first.",
         "part_number": "#44 / 24-6549",
         "quantity": 2
       },
@@ -7588,18 +8495,36 @@
             "id": "output.lamp-13-lower-driving-range.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.155213,
-            "y": 0.677917
+            "x": 0.161032,
+            "y": 0.672824
+          },
+          {
+            "id": "output.lamp-13-lower-driving-range.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.161032,
+            "y": 0.672824
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -7645,15 +8570,18 @@
             "id": "output.lamp-14-shoot-again.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.495851,
-            "y": 0.870114
+            "x": 0.50016,
+            "y": 0.861923
           }
         ],
         "status": "validated"
@@ -7702,15 +8630,18 @@
             "id": "output.lamp-15-special.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.872147,
-            "y": 0.720643
+            "x": 0.873052,
+            "y": 0.710843
           }
         ],
         "status": "validated"
@@ -7759,15 +8690,18 @@
             "id": "output.lamp-16-wheel-value.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.614098,
-            "y": 0.624479
+            "x": 0.617525,
+            "y": 0.615555
           }
         ],
         "status": "validated"
@@ -7816,15 +8750,18 @@
             "id": "output.lamp-17-jet-lightning.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.261787,
-            "y": 0.549022
+            "x": 0.268114,
+            "y": 0.545233
           }
         ],
         "status": "validated"
@@ -7873,15 +8810,18 @@
             "id": "output.lamp-18-hole-8.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.612941,
-            "y": 0.734982
+            "x": 0.617178,
+            "y": 0.72573
           }
         ],
         "status": "validated"
@@ -7930,15 +8870,19 @@
             "id": "output.lamp-21-hole-5.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.492739,
-            "y": 0.699916
+            "x": 0.497587,
+            "y": 0.691702
           }
         ],
         "status": "validated"
@@ -7987,15 +8931,19 @@
             "id": "output.lamp-22-hole-4.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.445799,
-            "y": 0.703009
+            "x": 0.45029,
+            "y": 0.695205
           }
         ],
         "status": "validated"
@@ -8044,15 +8992,19 @@
             "id": "output.lamp-23-hole-3.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.402749,
-            "y": 0.715093
+            "x": 0.406788,
+            "y": 0.70777
           }
         ],
         "status": "validated"
@@ -8101,15 +9053,19 @@
             "id": "output.lamp-24-hit-bud.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.46272,
-            "y": 0.748815
+            "x": 0.466908,
+            "y": 0.740174
           }
         ],
         "status": "validated"
@@ -8158,15 +9114,19 @@
             "id": "output.lamp-25-hole-1.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.366442,
-            "y": 0.754582
+            "x": 0.370483,
+            "y": 0.746837
           }
         ],
         "status": "validated"
@@ -8215,15 +9175,19 @@
             "id": "output.lamp-26-2x.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.362033,
-            "y": 0.77914
+            "x": 0.3656,
+            "y": 0.77211
           }
         ],
         "status": "validated"
@@ -8272,15 +9236,19 @@
             "id": "output.lamp-27-cart-path-2.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.428423,
-            "y": 0.785326
+            "x": 0.43276,
+            "y": 0.777915
           }
         ],
         "status": "validated"
@@ -8312,7 +9280,7 @@
       "physical": {
         "assembly_part_number": "A-22038",
         "location": "5X Cart Path",
-        "notes": "Socket: 24-8767. The manual prints two bulbs, but the retained table exposes one directly bound lamp object; the second bulb remains spatially unplaced.",
+        "notes": "Socket: 24-8767.",
         "part_number": "#555 / 24-8768",
         "quantity": 2
       },
@@ -8329,18 +9297,33 @@
             "id": "output.lamp-28-5x-cart-path.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.490923,
-            "y": 0.815593
+            "x": 0.458,
+            "y": 0.807
+          },
+          {
+            "id": "output.lamp-28-5x-cart-path.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.539,
+            "y": 0.805
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -8386,15 +9369,19 @@
             "id": "output.lamp-31-hole-6.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.543439,
-            "y": 0.704021
+            "x": 0.547621,
+            "y": 0.695912
           }
         ],
         "status": "validated"
@@ -8443,15 +9430,19 @@
             "id": "output.lamp-32-hole-7.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.584284,
-            "y": 0.715989
+            "x": 0.587938,
+            "y": 0.707313
           }
         ],
         "status": "validated"
@@ -8500,15 +9491,18 @@
             "id": "output.lamp-33-hole-2.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.375389,
-            "y": 0.732843
+            "x": 0.37911,
+            "y": 0.72587
           }
         ],
         "status": "validated"
@@ -8557,15 +9551,19 @@
             "id": "output.lamp-34-hit-buzz.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.524442,
-            "y": 0.750087
+            "x": 0.529346,
+            "y": 0.741444
           }
         ],
         "status": "validated"
@@ -8614,15 +9612,18 @@
             "id": "output.lamp-35-hole-9.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.621629,
-            "y": 0.757242
+            "x": 0.625214,
+            "y": 0.748072
           }
         ],
         "status": "validated"
@@ -8671,15 +9672,19 @@
             "id": "output.lamp-36-4x.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.624481,
-            "y": 0.781048
+            "x": 0.628554,
+            "y": 0.771779
           }
         ],
         "status": "validated"
@@ -8728,15 +9733,19 @@
             "id": "output.lamp-37-cart-path-4.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.56237,
-            "y": 0.786078
+            "x": 0.566145,
+            "y": 0.777548
           }
         ],
         "status": "validated"
@@ -8785,15 +9794,19 @@
             "id": "output.lamp-38-3x.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.49598,
-            "y": 0.787118
+            "x": 0.499408,
+            "y": 0.779705
           }
         ],
         "status": "validated"
@@ -8842,15 +9855,19 @@
             "id": "output.lamp-41-driving-range.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.451754,
-            "y": 0.606469
+            "x": 0.456996,
+            "y": 0.600127
           }
         ],
         "status": "validated"
@@ -8899,15 +9916,19 @@
             "id": "output.lamp-42-increase-golf-cart.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.439244,
-            "y": 0.579541
+            "x": 0.443402,
+            "y": 0.574059
           }
         ],
         "status": "validated"
@@ -8956,15 +9977,19 @@
             "id": "output.lamp-43-increase-buzz-value.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.424981,
-            "y": 0.551904
+            "x": 0.430852,
+            "y": 0.547698
           }
         ],
         "status": "validated"
@@ -9013,15 +10038,19 @@
             "id": "output.lamp-44-increase-bud-value.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.411495,
-            "y": 0.524962
+            "x": 0.41768,
+            "y": 0.521203
           }
         ],
         "status": "validated"
@@ -9070,15 +10099,19 @@
             "id": "output.lamp-45-newton-drive.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.39775,
-            "y": 0.497441
+            "x": 0.404245,
+            "y": 0.49413
           }
         ],
         "status": "validated"
@@ -9127,15 +10160,19 @@
             "id": "output.lamp-46-collect.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.348947,
-            "y": 0.486176
+            "x": 0.354876,
+            "y": 0.48288
           }
         ],
         "status": "validated"
@@ -9184,15 +10221,19 @@
             "id": "output.lamp-47-rip-off.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.431522,
-            "y": 0.478864
+            "x": 0.43794,
+            "y": 0.475576
           }
         ],
         "status": "validated"
@@ -9241,15 +10282,18 @@
             "id": "output.lamp-48-left-loop-drive.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.29589,
-            "y": 0.461458
+            "x": 0.304491,
+            "y": 0.459847
           }
         ],
         "status": "validated"
@@ -9298,15 +10342,19 @@
             "id": "output.lamp-51-k-ick.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.825759,
-            "y": 0.530105
+            "x": 0.825828,
+            "y": 0.524091
           }
         ],
         "status": "validated"
@@ -9355,15 +10403,19 @@
             "id": "output.lamp-52-k-i-ck.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.804363,
-            "y": 0.555891
+            "x": 0.806299,
+            "y": 0.549612
           }
         ],
         "status": "validated"
@@ -9412,15 +10464,19 @@
             "id": "output.lamp-53-ki-c-k.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.78232,
-            "y": 0.582082
+            "x": 0.782942,
+            "y": 0.575072
           }
         ],
         "status": "validated"
@@ -9469,15 +10525,19 @@
             "id": "output.lamp-54-kic-k.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.761054,
-            "y": 0.608504
+            "x": 0.761958,
+            "y": 0.601927
           }
         ],
         "status": "validated"
@@ -9526,29 +10586,36 @@
             "id": "output.lamp-55-skill-shot.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.790249,
-            "y": 0.434473
+            "x": 0.79117,
+            "y": 0.43146
           },
           {
             "id": "output.lamp-55-skill-shot.emitter.2",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.652156,
-            "y": 0.397034
+            "x": 0.656424,
+            "y": 0.395666
           }
         ],
         "status": "validated"
@@ -9597,15 +10664,18 @@
             "id": "output.lamp-56-relight-jackpot.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.698378,
-            "y": 0.326712
+            "x": 0.701533,
+            "y": 0.327466
           }
         ],
         "status": "validated"
@@ -9654,15 +10724,19 @@
             "id": "output.lamp-57-right-ramp-lock.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.685413,
-            "y": 0.348542
+            "x": 0.687757,
+            "y": 0.348397
           }
         ],
         "status": "validated"
@@ -9711,15 +10785,19 @@
             "id": "output.lamp-58-right-ramp-drive.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.67411,
-            "y": 0.370357
+            "x": 0.677643,
+            "y": 0.369313
           }
         ],
         "status": "validated"
@@ -9768,15 +10846,19 @@
             "id": "output.lamp-61-4-strokes.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.366118,
-            "y": 0.627211
+            "x": 0.371557,
+            "y": 0.620662
           }
         ],
         "status": "validated"
@@ -9825,15 +10907,19 @@
             "id": "output.lamp-62-3-strokes.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.409168,
-            "y": 0.643039
+            "x": 0.41463,
+            "y": 0.636469
           }
         ],
         "status": "validated"
@@ -9882,15 +10968,19 @@
             "id": "output.lamp-63-2-strokes.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.343555,
-            "y": 0.657753
+            "x": 0.348733,
+            "y": 0.651165
           }
         ],
         "status": "validated"
@@ -9939,15 +11029,19 @@
             "id": "output.lamp-64-5-strokes.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.308804,
-            "y": 0.628252
+            "x": 0.315007,
+            "y": 0.62233
           }
         ],
         "status": "validated"
@@ -9996,15 +11090,19 @@
             "id": "output.lamp-65-7-strokes.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.274831,
-            "y": 0.671384
+            "x": 0.280164,
+            "y": 0.665827
           }
         ],
         "status": "validated"
@@ -10053,15 +11151,19 @@
             "id": "output.lamp-66-6-strokes.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.271201,
-            "y": 0.646291
+            "x": 0.276491,
+            "y": 0.640975
           }
         ],
         "status": "validated"
@@ -10110,15 +11212,18 @@
             "id": "output.lamp-67-left-spinner.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.261261,
-            "y": 0.410612
+            "x": 0.269441,
+            "y": 0.410476
           }
         ],
         "status": "validated"
@@ -10150,7 +11255,7 @@
       "physical": {
         "assembly_part_number": "A-17807",
         "location": "Trap Ready",
-        "notes": "Socket: Not Sold Separate. The manual prints two bulbs, but the retained table exposes one directly bound lamp object; the second bulb remains spatially unplaced.",
+        "notes": "Socket: Not Sold Separate. The manual lists two bulbs under this insert. The second one is projected onto the centre of the same insert, like the first.",
         "part_number": "#44 / 24-6549",
         "quantity": 2
       },
@@ -10167,18 +11272,36 @@
             "id": "output.lamp-68-trap-ready.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.209025,
-            "y": 0.603217
+            "x": 0.216649,
+            "y": 0.599877
+          },
+          {
+            "id": "output.lamp-68-trap-ready.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.216649,
+            "y": 0.599877
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -10224,29 +11347,36 @@
             "id": "output.lamp-71-advance-trap.emitter.1",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.147108,
-            "y": 0.608782
+            "x": 0.15311,
+            "y": 0.605037
           },
           {
             "id": "output.lamp-71-advance-trap.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.454588,
-            "y": 0.340568
+            "x": 0.460722,
+            "y": 0.341654
           }
         ],
         "status": "validated"
@@ -10295,15 +11425,19 @@
             "id": "output.lamp-72-center-drive.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.547583,
-            "y": 0.342822
+            "x": 0.552824,
+            "y": 0.342556
           }
         ],
         "status": "validated"
@@ -10352,15 +11486,18 @@
             "id": "output.lamp-73-center-lock.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.556595,
-            "y": 0.320822
+            "x": 0.561199,
+            "y": 0.321565
           }
         ],
         "status": "validated"
@@ -10409,15 +11546,19 @@
             "id": "output.lamp-74-get-t-n-t.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.53337,
-            "y": 0.293487
+            "x": 0.538447,
+            "y": 0.295898
           }
         ],
         "status": "validated"
@@ -10466,15 +11607,19 @@
             "id": "output.lamp-75-center-raise-gofer.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.596533,
-            "y": 0.297551
+            "x": 0.600857,
+            "y": 0.29914
           }
         ],
         "status": "validated"
@@ -10523,15 +11668,18 @@
             "id": "output.lamp-76-right-spinner.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.891707,
-            "y": 0.259305
+            "x": 0.892376,
+            "y": 0.261305
           }
         ],
         "status": "validated"
@@ -10580,15 +11728,19 @@
             "id": "output.lamp-77-right-loop-drive.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.849626,
-            "y": 0.310984
+            "x": 0.849557,
+            "y": 0.31181
           }
         ],
         "status": "validated"
@@ -10636,15 +11788,18 @@
             "id": "output.lamp-78-bottom-jet-bumper.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.071966,
-            "y": 0.546918
+            "x": 0.078487,
+            "y": 0.544264
           }
         ],
         "status": "validated"
@@ -10693,15 +11848,19 @@
             "id": "output.lamp-81-side-ramp-drive.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.398064,
-            "y": 0.283324
+            "x": 0.40454,
+            "y": 0.285912
           }
         ],
         "status": "validated"
@@ -10750,15 +11909,19 @@
             "id": "output.lamp-82-extra-ball.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.451176,
-            "y": 0.24495
+            "x": 0.457155,
+            "y": 0.247912
           }
         ],
         "status": "validated"
@@ -10807,15 +11970,19 @@
             "id": "output.lamp-83-multiball.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.457459,
-            "y": 0.273584
+            "x": 0.46351,
+            "y": 0.275693
           }
         ],
         "status": "validated"
@@ -10864,15 +12031,18 @@
             "id": "output.lamp-84-jackpot.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.470287,
-            "y": 0.306213
+            "x": 0.4776,
+            "y": 0.308608
           }
         ],
         "status": "validated"
@@ -10921,15 +12091,19 @@
             "id": "output.lamp-85-putt-out.emitter",
             "provenance": {
               "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
                 "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "photograph.ngg-underside-7991585"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.445212,
-            "y": 0.215348
+            "x": 0.45075,
+            "y": 0.219164
           }
         ],
         "status": "validated"
@@ -10977,15 +12151,18 @@
             "id": "output.lamp-86-top-jet-bumper.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.057184,
-            "y": 0.383297
+            "x": 0.067294,
+            "y": 0.384941
           }
         ],
         "status": "validated"
@@ -11033,15 +12210,18 @@
             "id": "output.lamp-87-middle-jet-bumper.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.ngg-bodydump",
-                "vpx-script.ngg-bodydump"
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "manual.williams.no-good-gofers.1997",
+                "drawing-callouts.ngg.2026-12-24",
+                "vpx-table.ngg-bodydump"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.15625,
-            "y": 0.465281
+            "x": 0.164303,
+            "y": 0.463781
           }
         ],
         "status": "validated"
@@ -11082,6 +12262,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.start"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -11117,16 +12300,17 @@
       "kind": "gi",
       "label": "Left Side String",
       "physical": {
-        "location": "playfield; VPX GIleft collection is an unquantified presentation proxy",
-        "notes": "The manual identifies circuit destinations and bulb types, not a per-string bulb count.",
-        "part_number": "#555, #545",
-        "quantity": 1
+        "location": "right side of the playfield",
+        "notes": "The photographs show this string's wires on the right side of the playfield: brown and white-brown pairs at the sockets beside the right rail in the underside photograph and behind the K-I-C-K targets in photograph 6886342-01. The manual prints the name \"Left Side String\" for it. In the older table's script UpdateGIOn switches the same side for this address, while UpdateGI dims the opposite side; the newer table's script follows the printed names. Wire ends are readable at some of the sockets only. The others are assigned because both tables sort their lights into the same two groups, 10 on this side in the newer one. No photograph shows every socket of a string lit, so the count is open and no quantity is stated.",
+        "part_number": "#555, #545"
       },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997",
           "vpx-script.ngg-bodydump",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "photograph.ngg-underside-7991585",
+          "photographs.ngg-owners"
         ],
         "status": "validated"
       },
@@ -11134,6 +12318,169 @@
         "maximum": 8,
         "minimum": 0,
         "steps": 8
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "output.gi-0-left-side-string.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.735265,
+            "y": 0.815465
+          },
+          {
+            "id": "output.gi-0-left-side-string.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.792314,
+            "y": 0.79803
+          },
+          {
+            "id": "output.gi-0-left-side-string.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.722462,
+            "y": 0.761365
+          },
+          {
+            "id": "output.gi-0-left-side-string.emitter.4",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.882618,
+            "y": 0.623158
+          },
+          {
+            "id": "output.gi-0-left-side-string.emitter.5",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.891136,
+            "y": 0.573003
+          },
+          {
+            "id": "output.gi-0-left-side-string.emitter.6",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.827914,
+            "y": 0.045955
+          },
+          {
+            "id": "output.gi-0-left-side-string.emitter.7",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.885573,
+            "y": 0.061266
+          },
+          {
+            "id": "output.gi-0-left-side-string.emitter.8",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.936929,
+            "y": 0.078633
+          },
+          {
+            "id": "output.gi-0-left-side-string.emitter.9",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.939788,
+            "y": 0.299186
+          },
+          {
+            "id": "output.gi-0-left-side-string.emitter.10",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.943187,
+            "y": 0.4582
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -11160,16 +12507,17 @@
       "kind": "gi",
       "label": "Right Side String",
       "physical": {
-        "location": "playfield; VPX GIright collection is an unquantified presentation proxy",
-        "notes": "The manual identifies circuit destinations and bulb types, not a per-string bulb count.",
-        "part_number": "#555, #545",
-        "quantity": 1
+        "location": "left side of the playfield",
+        "notes": "The photographs show this string's wires on the left side of the playfield: orange and white-orange leads at the sockets on the left in the underside photograph. The manual prints the name \"Right Side String\" for it. In the older table's script UpdateGIOn switches the same side for this address, while UpdateGI dims the opposite side; the newer table's script follows the printed names. Wire ends are readable at some of the sockets only. The others are assigned because both tables sort their lights into the same two groups, 15 on this side in the newer one. No photograph shows every socket of a string lit, so the count is open and no quantity is stated. The underside photograph shows a socket at this point, partly covered by a cable strap. The underside photograph shows the mounting tab and screw of a G.I. socket beside the bracket of the Underground Pass coil, which hides the socket. The underside photograph shows the mounting tab of a G.I. socket beside the harness that hides the socket at the left rear corner.",
+        "part_number": "#555, #545"
       },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997",
           "vpx-script.ngg-bodydump",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "photograph.ngg-underside-7991585",
+          "photographs.ngg-owners"
         ],
         "status": "validated"
       },
@@ -11177,6 +12525,245 @@
         "maximum": 8,
         "minimum": 0,
         "steps": 8
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "output.gi-1-right-side-string.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.160691,
+            "y": 0.785341
+          },
+          {
+            "id": "output.gi-1-right-side-string.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.235736,
+            "y": 0.807866
+          },
+          {
+            "id": "output.gi-1-right-side-string.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.273259,
+            "y": 0.761816
+          },
+          {
+            "id": "output.gi-1-right-side-string.emitter.4",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.046758,
+            "y": 0.655007
+          },
+          {
+            "id": "output.gi-1-right-side-string.emitter.5",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.209412,
+            "y": 0.136501
+          },
+          {
+            "id": "output.gi-1-right-side-string.emitter.6",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.266622,
+            "y": 0.189339
+          },
+          {
+            "id": "output.gi-1-right-side-string.emitter.7",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.093124,
+            "y": 0.216993
+          },
+          {
+            "id": "output.gi-1-right-side-string.emitter.8",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.07368,
+            "y": 0.149834
+          },
+          {
+            "id": "output.gi-1-right-side-string.emitter.9",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.127524,
+            "y": 0.060289
+          },
+          {
+            "id": "output.gi-1-right-side-string.emitter.10",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.137994,
+            "y": 0.024076
+          },
+          {
+            "id": "output.gi-1-right-side-string.emitter.11",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.278273,
+            "y": 0.034342
+          },
+          {
+            "id": "output.gi-1-right-side-string.emitter.12",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump",
+                "photograph.ngg-underside-7991585"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.362474,
+            "y": 0.031741
+          },
+          {
+            "id": "output.gi-1-right-side-string.emitter.13",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.334522,
+            "y": 0.313011
+          },
+          {
+            "id": "output.gi-1-right-side-string.emitter.14",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.367302,
+            "y": 0.335036
+          },
+          {
+            "id": "output.gi-1-right-side-string.emitter.15",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "vpx-table.ngg-bodydump"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.301601,
+            "y": 0.352105
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -11203,16 +12790,18 @@
       "kind": "gi",
       "label": "Gofer Spotlight",
       "physical": {
-        "location": "playfield and insert panel",
-        "notes": "The manual identifies circuit destinations and bulb types, not a per-string bulb count.",
+        "location": "playfield spotlights and insert panel",
+        "notes": "The quantity counts the five spotlights on the playfield. The manual gives no bulb count for the insert panel branch. Photographs 6739579-10, 9138833-01 and 7596135-01 show five spotlights: one on the left ramp, a stack of three left of the slam ramp and one on the right ramp (Pinside posts 9139286 and 9139294 count them too). The position is the middle of the reflector shell in the table mesh; the older table models the same five.",
         "part_number": "#44 playfield; #555, #545 insert",
-        "quantity": 1
+        "quantity": 5
       },
       "provenance": {
         "source_refs": [
           "manual.williams.no-good-gofers.1997",
           "vpx-script.ngg-bodydump",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "photograph.ngg-underside-7991585",
+          "photographs.ngg-owners"
         ],
         "status": "validated"
       },
@@ -11220,6 +12809,86 @@
         "maximum": 8,
         "minimum": 0,
         "steps": 8
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "output.gi-2-gofer-spotlight.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "photographs.ngg-owners"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.116901,
+            "y": 0.299856
+          },
+          {
+            "id": "output.gi-2-gofer-spotlight.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "photographs.ngg-owners"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.241568,
+            "y": 0.286829
+          },
+          {
+            "id": "output.gi-2-gofer-spotlight.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "photographs.ngg-owners"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.26434,
+            "y": 0.283918
+          },
+          {
+            "id": "output.gi-2-gofer-spotlight.emitter.4",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "photographs.ngg-owners"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.293093,
+            "y": 0.289277
+          },
+          {
+            "id": "output.gi-2-gofer-spotlight.emitter.5",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.ngg-vpw-rawds",
+                "vpx-script.ngg-vpw-rawds",
+                "photographs.ngg-owners"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.871827,
+            "y": 0.45766
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -11247,9 +12916,8 @@
       "label": "Illumination String 4",
       "physical": {
         "location": "insert panel; printed always on",
-        "notes": "The manual identifies circuit destinations and bulb types, not a per-string bulb count.",
-        "part_number": "#44",
-        "quantity": 1
+        "notes": "The manual gives no bulb count for this string.",
+        "part_number": "#44"
       },
       "provenance": {
         "source_refs": [
@@ -11264,6 +12932,9 @@
         "minimum": 0,
         "steps": 8
       },
+      "roles": [
+        "cabinet.insert-panel"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -11300,9 +12971,8 @@
       "label": "Illumination String 5",
       "physical": {
         "location": "insert panel and coin door; printed always on",
-        "notes": "The manual identifies circuit destinations and bulb types, not a per-string bulb count.",
-        "part_number": "#44",
-        "quantity": 1
+        "notes": "The manual gives no bulb count for this string.",
+        "part_number": "#44"
       },
       "provenance": {
         "source_refs": [
@@ -11317,6 +12987,9 @@
         "minimum": 0,
         "steps": 8
       },
+      "roles": [
+        "cabinet.insert-panel"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -11557,7 +13230,7 @@
       "kind": "vpx_table",
       "known_working": true,
       "license": "NOASSERTION",
-      "locator": "Retained known-working No Good Gofers recreation. Exact bounds are left=0 top=0 right=964 bottom=2162; every coordinate in this definition is raw VPX x/964, y/2162. Geometry is used only for explicitly bound retained objects.",
+      "locator": "Retained known-working No Good Gofers recreation. Bounds 964 x 2162. It is the second, independent table: its positions confirm those of the newer table, and it supplies the kickback coil.",
       "original_filename": "No Good Gofers (Williams 1997).vpx",
       "rights": "NOASSERTION",
       "sha256": "9f5b44285e3a10155fb0bf33a84626df45cc305f193d15963e39228355b91e59",
@@ -11583,6 +13256,82 @@
       "locator": "Canonical manifest of all 927 extracted files / 127738302 bytes, sorted relative POSIX path with size and SHA-256; canonical manifest SHA-256 caf93fabeb7b697f65f3314425286a1f8fa96a37811b51f1abc357eb176ead66.",
       "sha256": "caf93fabeb7b697f65f3314425286a1f8fa96a37811b51f1abc357eb176ead66",
       "uri": "external:pinmame-vpx-sources/williams/no-good-gofers-1997/extracted-vpxtool.manifest.json"
+    },
+    {
+      "attribution": "VPW: Sixtoe, Tomate, Apophis, iaakki, Embee and others",
+      "id": "vpx-table.ngg-vpw-rawds",
+      "kind": "vpx_table",
+      "known_working": true,
+      "license": "NOASSERTION",
+      "locator": "VPUniverse file 32097. Bounds 952.941 x 2164.706, built over a scan of a real playfield. Its object centres are the positions of this definition unless a placement cites another measurement.",
+      "original_filename": "No Good Gofers - Rawds Edition (Williams 1997) VPW v1.0.vpx",
+      "rights": "NOASSERTION",
+      "sha256": "4bee526048a464ae4fab05dc52e6de5963788c9e089f5171dcf3824f76fdbced",
+      "uri": "external:pinmame-vpx-sources/williams/no-good-gofers-1997/vpw-rawds-edition/source/No%20Good%20Gofers%20-%20Rawds%20Edition%20%28Williams%201997%29%20VPW%20v1.0.vpx"
+    },
+    {
+      "attribution": "VPW: Sixtoe, Apophis",
+      "id": "vpx-script.ngg-vpw-rawds",
+      "kind": "vpx_script",
+      "known_working": true,
+      "license": "NOASSERTION",
+      "locator": "cGameName = \"ngg_13\"; SolCallback table (1-9, 15-21, 24-28, 35, 51-58), switch event handlers, slingshot and trough subs, and the light names that carry the lamp numbers.",
+      "original_filename": "script.vbs",
+      "rights": "NOASSERTION",
+      "sha256": "8a3acccd92060ef5c88ade4b9fe5f54e1732dd5687bfde835fd275ac7b0a4e57",
+      "uri": "external:pinmame-vpx-sources/williams/no-good-gofers-1997/vpw-rawds-edition/extracted-vpxtool/script.vbs"
+    },
+    {
+      "attribution": "vpxtool extraction",
+      "id": "vpx-extraction.ngg-vpw-rawds",
+      "kind": "vpx_table",
+      "license": "NOASSERTION",
+      "locator": "Manifest of the retained part of the extraction: the script, every object record and the BM_parts mesh. Images, sounds and the other meshes were not kept.",
+      "sha256": "4afd9a019e1cda09934d510af648e791c4a400749f2df17b70f1832d5043239c",
+      "uri": "external:pinmame-vpx-sources/williams/no-good-gofers-1997/vpw-rawds-edition/extracted-vpxtool/manifest.json"
+    },
+    {
+      "attribution": "PinMAME game definitions contributors",
+      "id": "drawing-callouts.ngg.2026-12-24",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Every callout of the lamp, solenoid and switch location drawings (printed pages 2-43, 2-45 and 2-50), read by an independent reader, with the control points of each page. Page renders and reads are retained in external:pinmame-review-artifacts/no-good-gofers-1997/callout-check, manifest SHA-256 c39ab062585f63726cabbdebe3debe01e31bcb905a8e85aa21ec54e846ad5bf7.",
+      "sha256": "a48a483ba63890cb0243e35f69c65d7654add1cab8337c83f62b2c161b5a6e12",
+      "uri": "internal:tools/seeds/williams/no-good-gofers-1997-callouts.json"
+    },
+    {
+      "acquired_at": "2026-12-24T11:48:28Z",
+      "attribution": "jackd104 (Pinside)",
+      "id": "photograph.ngg-underside-7991585",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photograph of the wired underside of a No Good Gofers playfield, Pinside post 7991585. Retained in external:pinmame-review-artifacts/no-good-gofers-1997/photos. Independent readers listed its sockets, switches and coils and the wires that end on them (folder underside-check, manifest SHA-256 f4293d4f0c90e69b1ab98978b9aff4fc91fd4651a39efb32f9dd175f32589916); the reads and the control sockets are in tools/seeds/williams/no-good-gofers-1997-photograph-fits.json.",
+      "original_filename": "pinside-7991585-underside.jpg",
+      "rights": "NOASSERTION",
+      "sha256": "bd183c8c950a773af568dbb0ac32bce62baa046c7cdffc8d09ba554a28812f60",
+      "uri": "https://pinside.com/pinball/forum/topic/playfield-undersides-pics-pics-pics#post-7991585"
+    },
+    {
+      "acquired_at": "2026-12-24T11:56:32Z",
+      "attribution": "Pinside members",
+      "excerpts": [
+        {
+          "id": "excerpt.ngg.owner-photographs",
+          "locator": "What the cited photographs and posts show",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.no-good-gofers.1997/owner-photographs.md",
+          "reviewed": true,
+          "sha256": "59d57043c1e5dc8bca86e0d88cf073bc455099bb13d8ab14e2fb1716eb7f8290",
+          "transcribed_by": "curator, checked against the retained photographs"
+        }
+      ],
+      "id": "photographs.ngg-owners",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Owner photographs from the Pinside No Good Gofers club topic and machine gallery, with the text of posts 6588397, 7162216, 9139286 and 9139294, retained in external:pinmame-review-artifacts/no-good-gofers-1997/photos. The digest is that folder's manifest; sources.json there names the page of each file.",
+      "rights": "NOASSERTION",
+      "sha256": "382c114b8920972f05716818c83de76c0d215d5d2fc7a067eef23ad503d544a2",
+      "uri": "https://pinside.com/pinball/forum/topic/attaaaack-no-good-gofers-club-all-welcome"
     },
     {
       "attribution": "PinMAME contributors",
