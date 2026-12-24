@@ -37,7 +37,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 31 | 2012 | The Avengers Limited Edition | Stern | partial | 94% |
 | 32 | 2012 | The Avengers Pro | Stern | partial | 94% |
 | 33 | 2012 | Transformers The Pin | Stern | partial | 44% |
-| 34 | 2012 | X-Men Limited Edition (Magneto / Wolverine) | Stern | author_ready | 100% |
+| 34 | 2012 | X-Men Limited Edition (Magneto / Wolverine) | Stern | partial | 88% |
 | 35 | 2012 | X-Men Pro | Stern | author_ready | 100% |
 | 36 | 2011 | The Rolling Stones (Standard) | Stern | author_ready | 100% |
 | 37 | 2011 | The Rolling Stones Limited Edition | Stern | author_ready | 100% |

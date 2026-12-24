@@ -80,6 +80,16 @@ SWITCHES: dict[int, tuple[str, str, bool, tuple[str, ...]]] = {
 LE_ONLY_SWITCHES = {12, 34, 35, 50, 51, 56}
 
 
+# Buttons, coin switches and service inputs in the cabinet, on both editions.
+CABINET_INPUT_ROLES = {
+	15: "cabinet.tournament", 16: "cabinet.start",
+	65: "cabinet.coin", 66: "cabinet.coin", 67: "cabinet.coin", 68: "cabinet.coin", 69: "cabinet.coin",
+	82: "flipper.right.button", 84: "flipper.left.button", 86: "flipper.upper.button",
+	-7: "cabinet.tilt", -6: "cabinet.tilt", -5: "service.ticket",
+	-3: "service.button", -2: "service.button", -1: "service.button", 0: "service.button",
+}
+
+
 def matrix_switch(number: int, le: bool) -> dict[str, object]:
 	spec = SWITCHES.get(number)
 	used = spec is not None and (le or number not in LE_ONLY_SWITCHES)
@@ -556,45 +566,53 @@ def build_pro() -> dict[str, object]:
 
 LE_KNOWLEDGE = """# X-Men Limited Edition (Stern, 2012)
 
-Coverage: **author-ready - physical inventory, PinMAME bindings, custom mechanisms, and recreation behavior validated**
+Coverage: **partial. Everything is identified, placed and checked but one question: which two of the four flashers at the Magneto disc belong to output 19 and which to output 20.**
 
-## Identity and evidence precedence
+## Identity and evidence
 
-This definition covers both artwork packages of the Limited Edition hardware: Magneto LE (IPDB 5823, 250 units) and Wolverine LE (IPDB 5824, 300 units), Stern model I-00D2. They share the same playfield and I/O. Drivers `xmn_*h`/`xmn_*hc` are LE firmware, and early `xmn_102` is also explicitly identified as Limited Edition by PinMAME even though it predates the `h` naming convention. Non-`h` Pro revisions have materially different hardware and are not compatible with this definition.
+This definition covers both artwork packages of the Limited Edition: Magneto LE (IPDB 5823, 250 units) and Wolverine LE (IPDB 5824, 300 units), Stern model I-00D2. They share playfield and I/O and differ in trim, such as a red or a blue bottom arch. Drivers `xmn_*h`/`xmn_*hc` are their firmware, and PinMAME names early `xmn_102` a Limited Edition ROM too. The Pro has other hardware and its own record.
 
-The known-working `X-Men LE (Stern 2012) VPW v1.0.6.vbs` is ground truth for public PinMAME addresses, callbacks, initial states, and mechanism causality. The Stern manual governs physical inventory, diagnostic numbering, wiring, and assemblies. Pinned PinMAME source governs the SAM transport, 128x32 DMD, driver identities, and the eight-transistor board's public custom-output range.
+The known-working `X-Men LE (Stern 2012) VPW v1.0.6.vbs` decides public addresses, callbacks, initial states and causality. The manual decides the physical inventory, wiring and assemblies; the V1.51 ROM's own name tables confirm every switch, lamp and output name and the number of bulbs per flasher output. Positions are measured on the manual's drawings and on photographs of real machines, not copied from a table. The machine has I/O Power Driver board 520-5317-00, not the Pro's 520-5249-00.
 
-## Controller topology and initial state
+## Controller and start
 
-The SAM switch matrix is 1-64; dedicated cabinet switches use PinMAME public values 65-72, 81-88, and -7 through 0; DIP inputs are 1-8. The four-ball trough closes switches 18-21 at initialization. General illumination is public GI 0. Physical main-driver Q1-Q32 are public solenoids 1-32. PinMAME public 51-58 map in order to physical auxiliary Q41-Q48. Public solenoid 33 is a software flipper-enable event used by the proven VPX table and is not a cabinet transistor.
+Switches are 1-64; cabinet switches use PinMAME's 65-72, 81-88 and -7 to 0; the DIP switches are 1-8. The four-ball trough closes 18-21 at the start: 21 is the lower opto at the up-kicker, 20, 19 and 18 are microswitches, and opto 22 above 21 sees a ball that leaves or is stuck. The ROM's transistors 1-32 are public outputs 1-32, and those of the auxiliary board, 41-48, are public 51-58. Output 33 is PinMAME's flipper-enable state and no transistor.
 
-## Edition-only devices
+## What only this edition has
 
-LE-only switches are 12 left Nightcrawler down, 34/35 Iceman endpoints, 50/51 Nightcrawler hit sensors, and 56 right Nightcrawler down. LE-only public auxiliary outputs are 51 Wolverine magnet, 52/53 Nightcrawler raise coils, 54/55/56 white/red/blue GI dim channels, and 57/58 Nightcrawler latch releases. The LE also uses main output 23 for the Magneto disc motor and output 27 for the Iceman ramp motor. Do not transfer these devices to a Pro recreation.
+Switches 12, 34, 35, 50, 51 and 56; outputs 19, 20, 23, 27 and 51-58; the disc, the Iceman ramp, both Nightcrawlers and the coloured general illumination. Do not carry them over to a Pro.
 
-## Magneto disc and lock
+## Magneto disc and its flashers
 
-The Magneto disc motor and magnet are independent. Output 23 spins the disc without a position sensor; PWM output 4 controls its magnet. Behind it, the orbit diverter on output 26 routes balls into a four-level vertical lock. Lock sensors are 53 at the bottom, then 38, 39, and 40 at the top. Outputs 6 and 7 operate the dual linked up-post and latch mechanism; the proven model raises both posts and schedules their return after 500 ms.
+A relay on output 23 runs the disc's motor. There is no index switch. Output 4 works the magnet under the disc, whether the disc turns or not.
 
-## Nightcrawler pop-ups
+Four flashers stand around the disc: two red and two blue bulbs, each pair on opposite corners. The red pair is at the front left and the rear right. The chart calls output 19 DISC CLEAR and 20 DISC BLUE, the ROM calls 19 DISC (RED) and 20 DISC (BLUE), so by the names 19 is the red pair. The coil drawing prints the two numbers the other way round, and no source shows an output number and a lit bulb at once. The record follows names and bulbs and keeps the question open. In play it hardly shows: the ROM lights both pairs together, except in a chase at the start of the multiball with the fourth locked ball, where the flashers come on one by one.
 
-Each Nightcrawler has separate raise and latch-release coils. Output 52 raises the left figure and output 53 the right; the down switches 12/56 clear immediately. The figures mechanically latch at full height without upper sensors. Switches 50/51 register ball strikes. Outputs 57/58 release the latches, after which the figures fall and close their down switches only at the bottom. A faithful simulation must model the un-sensed upper latch and should move a resting ball out of the travel envelope before raising, as the proven table does.
+## Magneto's lock
 
-## Iceman Ice Slide
+The orbit diverter on output 26 sends a ball into the rear of the lock. Four balls stand in line behind two linked posts. Output 6 raises the posts and a latch holds them up. Output 7 pulls the latch, the posts drop and the balls roll out; the proven table drops them 500 ms after the output. Switch 53, a rollover, is the first place at the posts; optos 38, 39 and 40 are the places behind it.
 
-Output 27 drives a two-position motorized ramp that transfers the ball from the right side toward the left. The known endpoints are 14 degrees home and 60 degrees away. Switch 34 is home, switch 35 away, and both remain open during travel. The ROM energizes the motor toward the next endpoint; the working implementation remembers direction and reverses it after each limit. Move any ball already on the ramp with the rotating surface.
+## Nightcrawlers
 
-## Wolverine, ejects, and standard playfield
+Output 52 raises the left figure and 53 the right one, and a latch holds the figure up; no switch reports the upper end. Switches 12 and 56 are closed only while a figure is fully down. A leaf switch behind each figure, 50 and 51, sees a ball strike it. Outputs 57 and 58 pull the latches and the figures fall. Move a ball that rests on the opening out of the way before a figure rises, as the proven table does.
 
-The Wolverine assembly combines a passive bash toy on switch 36 with a separate playfield magnet on public output 51/physical Q41. The toy should wobble from impact rather than behave like a drop target. The Power Scoop at switch 4 ejects through output 3. The vertical up-kicker at switch 55 fires with output 5 and diverts the ball onto the left ramp. Output 2 auto-launches from shooter switch 23. The upper-right flipper is output 12 with dedicated button 86; lower flippers are 15/16 with buttons 84/82 and normally-closed EOS contacts 83/81.
+## Iceman ramp
 
-## Lamps and GI
+Output 27 works the relay board of a motor under the board. A pin on the motor's wheel runs in a slotted arm on the ramp's shaft, so the motor always turns the same way and the ramp swings to and fro. Home, switch 34, has the ramp parked along the right side, 14 degrees in the proven table; away, switch 35, has it across the playfield, 60 degrees. Both are open on the way. The relay shorts the motor at rest, so the ramp stops at once. A ball on the ramp moves with it.
 
-The standard lamp matrix is exactly 1-80; 1-16, 40, 44, and 61-64 are explicitly unused in the service chart. The remaining addresses and names are enumerated in the JSON. GI 0 is the master supply. Public modulated outputs 54-56 are active subtraction/dimming channels: the proven table computes each color as `255 - output` while GI is on. This polarity matters when recreating red, blue, white, and mixed illumination.
+## Wolverine, ejects and the rest
 
-## Other physical inventory
+The Wolverine figure does not move away; it wobbles when a ball hits it and works leaf switch 36 through a lifter. Its head is lit by lamp 63, a double LED. The magnet in front of it is public output 51. Lamp 37 and flasher 21 stand side by side under the WOLVERINE insert.
 
-The machine has four balls, three flippers, three pops, two slings, a passive Cyclops spinner, two main molded ramps, the Iceman transfer ramp, seven standup/bash targets, the Magneto diverter/lock, two playfield magnets, two eject devices, and an optional shaker. The left pair 1/2 are Hellfire targets, right pair 7/8 Brotherhood, 41/42 Light Lock, and 36 Wolverine. None of these target banks is a resettable drop-target bank.
+The scoop at switch 4 kicks out with output 3; lamp 59 above it lights it. The up-kicker at switch 55 lifts a ball onto the left ramp with output 5. Output 2 launches from switch 23. The four ramp gates 11, 13, 48 and 52 are microswitches with a wire, not optos. Each slingshot has two contacts on one switch address. The spotlight on output 30 stands on a post by the right pop bumper and points at the Magneto figure, whose own bulb is output 32. Outputs 17 and 18 are two blue domes on the left and one yellow dome on the right.
+
+The machine has four balls, three flippers with the upper right one on output 12 and button 86, three pop bumpers, two slingshots, one spinner (47), two ramps and seven stand-up targets: Hellfire 1 and 2, Brotherhood 7 and 8, Light Lock 41 and 42, Wolverine 36. None of them drops. The shaker on output 8 is optional.
+
+## Lamps and general illumination
+
+Lamps 17-80 are used but for 44, 61, 62 and 64; 1-16 are blank. Lamp 39 is the Start button and 40 the tournament button.
+
+GI 0 switches all strings. Outputs 54, 55 and 56 each work a relay whose normally closed contact carries the white, red or blue string: a string is lit while GI is on and its output is off, which is why the proven table draws each colour as `255 - output`. The three G.I. maps of the manual lead from each colour to its sockets. Three sockets whose line is not clear, at (.186, .022), (.776, .122) and (.875, .465), and the two spotlights behind the slingshots have no colour in this record.
 """
 
 
@@ -716,15 +734,15 @@ def write(path: Path, value: dict[str, object]) -> None:
 
 
 def main() -> None:
-	# The two spatial curators own the canonical records. Both check their evidence and refuse to replace a
-	# record that differs from what they build, so a run of this module cannot bring back an unplaced one.
+	# The two spatial curators own the canonical records, so a run of this module cannot bring back an unplaced one.
 	if str(TOOLS) not in sys.path:
 		sys.path.insert(0, str(TOOLS))
+	import curate_xmen_le_spatial as le_spatial
 	import curate_xmen_pro_spatial as pro_spatial
-	from curate_xmen_le_spatial import generate as generate_le_spatial
 
 	pro_spatial.verify_external(pro_spatial.ROOT)
-	generate_le_spatial(root=ROOT)
+	le_spatial.verify_external(le_spatial.ROOT)
+	le_spatial.generate(root=ROOT)
 	pro_spatial.promote(ROOT)
 	write(ROOT / "evidence/runtime/sam/x-men-limited-edition-boot-start.json", runtime_evidence())
 

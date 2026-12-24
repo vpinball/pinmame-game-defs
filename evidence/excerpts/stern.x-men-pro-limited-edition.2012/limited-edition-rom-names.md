@@ -1,0 +1,212 @@
+# X-Men Limited Edition V1.51: names in the ROM's own tables
+
+Source: the V1.51 game image of `xmn_151h`, SHA-256 413fb96a8c02c42c840b17785147a3d67c41cd2939f5467ad95203228a7a3953, read with `tools/xmen_le_rom_names.py`. Name record n of each table has 24 bytes. The tables start (record 0) at 0xdd638 for outputs, 0xdfd08 for lamps and 0xf15c0 for switches; the output descriptors, 28 bytes each, at 0xddad0. No ROM bytes are kept here.
+
+## Outputs
+
+The count is the number of bulbs or coils the ROM's table gives. 41-48 are the auxiliary board, public outputs 51-58.
+
+| Output | Name | Count |
+| ---: | --- | ---: |
+| 1 | TROUGH UP-KICKER | 1 |
+| 2 | AUTO LAUNCH | 1 |
+| 3 | LOWER LEFT EJECT | 1 |
+| 4 | MAGNETO MAGNET | 1 |
+| 5 | LEFT UP KICKER | 1 |
+| 6 | CENTER LOCKUP UP | 1 |
+| 7 | CENTER LOCKUP LATCH | 1 |
+| 8 | SHAKER MOTOR (OPTIONAL) | 1 |
+| 9 | LEFT POP BUMPER | 1 |
+| 10 | RIGHT POP BUMPER | 1 |
+| 11 | BOTTOM POP BUMPER | 1 |
+| 12 | UPPER RIGHT FLIPPER | 1 |
+| 13 | LEFT SLINGSHOT | 1 |
+| 14 | RIGHT SLINGSHOT | 1 |
+| 15 | LEFT FLIPPER | 1 |
+| 16 | RIGHT FLIPPER | 1 |
+| 17 | FLASH: LEFT SIDE | 2 |
+| 18 | FLASH: RIGHT SIDE | 1 |
+| 19 | FLASH: DISC (RED) | 2 |
+| 20 | FLASH: DISC (BLUE) | 2 |
+| 21 | FLASH: WOLVERINE | 1 |
+| 22 | FLASH: MAGNETO (LEFT/RIGHT) | 2 |
+| 23 | DISC MOTOR POWER | 1 |
+| 24 | OPTIONAL COIL | 1 |
+| 25 | FLASH: POP BUMPER | 1 |
+| 26 | ORBIT DIVERTER | 1 |
+| 27 | ICEMAN MOTOR | 1 |
+| 28 | FLASH: BACKPANEL (LEFT) | 3 |
+| 29 | FLASH: BACKPANEL (RIGHT) | 3 |
+| 30 | FLASH: MAGNETO SPOT LIGHT | 1 |
+| 31 | FLASH: BOTTOM ARCH | 2 |
+| 32 | FLASH: MAGNETO FIGURE | 1 |
+| 33 | AUX 1: TICKET ADVANCE | 1 |
+| 34 | AUX 2: TICKET METER | 1 |
+| 35 | AUX 3: TICKET ENABLE | 1 |
+| 36 | AUX 4: NOT USED | 1 |
+| 37 | AUX 5: NOT USED | 1 |
+| 38 | AUX 6: NOT USED | 1 |
+| 39 | AUX 7: NOT USED | 1 |
+| 40 | AUX 8: NOT USED | 1 |
+| 41 | WOLVERINE MAGNET | 1 |
+| 42 | LEFT NIGHTCRAWLER UP | 1 |
+| 43 | RIGHT NIGHTCRAWLER UP | 1 |
+| 44 | RELAY (WHITE) | 1 |
+| 45 | RELAY (RED) | 1 |
+| 46 | RELAY (BLUE) | 1 |
+| 47 | LEFT NIGHTCRAWLER LATCH | 1 |
+| 48 | RIGHT NIGHTCRAWLER LATCH | 1 |
+
+## Lamps
+
+| Lamp | Name |
+| ---: | --- |
+| 1 | NOT USED |
+| 2 | NOT USED |
+| 3 | NOT USED |
+| 4 | NOT USED |
+| 5 | NOT USED |
+| 6 | NOT USED |
+| 7 | NOT USED |
+| 8 | NOT USED |
+| 9 | NOT USED |
+| 10 | NOT USED |
+| 11 | NOT USED |
+| 12 | NOT USED |
+| 13 | NOT USED |
+| 14 | NOT USED |
+| 15 | NOT USED |
+| 16 | NOT USED |
+| 17 | OMEGA RED |
+| 18 | SENTINELS |
+| 19 | BROTHERHOOD |
+| 20 | ROGUE |
+| 21 | ICEMAN |
+| 22 | WOLVERINE |
+| 23 | XAVIER |
+| 24 | STORM |
+| 25 | PHOENIX |
+| 26 | CYCLOPS |
+| 27 | BEAST |
+| 28 | SABRETOOTH |
+| 29 | SHADOW KING |
+| 30 | HELLFIRE CLUB |
+| 31 | JUGGERNAUT |
+| 32 | SHOOT AGAIN |
+| 33 | LEFT SPECIAL |
+| 34 | LEFT RETURN LANE |
+| 35 | LEFT 2 BANK (BOTTOM) |
+| 36 | LEFT 2 BANK (TOP) |
+| 37 | WOLVERINE |
+| 38 | WOLVERINE (RED) |
+| 39 | START BUTTON |
+| 40 | TOURNAMENT START BUTTON |
+| 41 | BOTTOM BUMPER |
+| 42 | RIGHT BUMPER |
+| 43 | LEFT BUMPER |
+| 44 | NOT USED |
+| 45 | DARK PHOENIX |
+| 46 | EXTRA BALL |
+| 47 | DANGER ROOM |
+| 48 | VILLAIN |
+| 49 | LEFT INNER LOOP (GREEN) |
+| 50 | ROGUE |
+| 51 | LEFT INNER LOOP (RED) |
+| 52 | GAMBIT |
+| 53 | BEAST |
+| 54 | LEFT ORBIT (RED) |
+| 55 | LEFT RAMP (RED) |
+| 56 | STORM |
+| 57 | UP KICKER (RED) |
+| 58 | XAVIER |
+| 59 | LEFT EJECT TOP |
+| 60 | LIGHT LOCK (LEFT) |
+| 61 | NOT USED |
+| 62 | NOT USED |
+| 63 | WOLVERINE HEAD |
+| 64 | NOT USED |
+| 65 | MAGNETO (GREEN) |
+| 66 | MAGNETO |
+| 67 | MAGNETO (RED) |
+| 68 | RIGHT RETURN LANE (L) |
+| 69 | RIGHT RETURN LANE (R) |
+| 70 | RIGHT SPECIAL |
+| 71 | R. 2 BANK TARGET-BOT |
+| 72 | R. 2 BANK TARGET-TOP |
+| 73 | ICEMAN |
+| 74 | RIGHT RAMP (RED) |
+| 75 | RIGHT INNER LOOP (RED) |
+| 76 | CYCLOPS |
+| 77 | LIGHT LOCK (RIGHT) |
+| 78 | RIGHT ORBIT (RED) |
+| 79 | PHOENIX |
+| 80 | RIGHT ORBIT (GREEN) |
+
+## Switches
+
+| Switch | Name |
+| ---: | --- |
+| 1 | L. 2 BANK TARGET-BOT |
+| 2 | L. 2 BANK TARGET-TOP |
+| 3 | NOT USED |
+| 4 | LEFT EJECT |
+| 5 | NOT USED |
+| 6 | NOT USED |
+| 7 | R. 2 BANK TARGET-TOP |
+| 8 | R. 2 BANK TARGET-BOT |
+| 9 | NOT USED |
+| 10 | NOT USED |
+| 11 | L. RAMP EXIT |
+| 12 | L. NIGHTCRAWL. DOWN |
+| 13 | L. RAMP ENTRANCE |
+| 14 | LEFT ORBIT |
+| 15 | TOURNAMENT START |
+| 16 | START BUTTON |
+| 17 | NOT USED |
+| 18 | TROUGH #4 (L) |
+| 19 | TROUGH #3 |
+| 20 | TROUGH #2 |
+| 21 | TROUGH #1 (R) |
+| 22 | TROUGH JAM |
+| 23 | SHOOTER LANE |
+| 24 | LEFT OUTLANE |
+| 25 | LEFT RETURN LANE |
+| 26 | LEFT SLINGSHOT |
+| 27 | RIGHT SLINGSHOT |
+| 28 | RIGHT RETURN LANE-L |
+| 29 | RIGHT OUTLANE |
+| 30 | LEFT BUMPER |
+| 31 | RIGHT BUMPER |
+| 32 | BOTTOM BUMPER |
+| 33 | RIGHT RETURN LANE-R |
+| 34 | ICEMAN (HOME) |
+| 35 | ICEMAN (AWAY) |
+| 36 | WOLVERINE TARGET |
+| 37 | NOT USED |
+| 38 | CENTER LOCK 2 |
+| 39 | CENTER LOCK 3 |
+| 40 | CENTER LOCK 4 (TOP) |
+| 41 | LIGHT LOCK TARGET-L |
+| 42 | LIGHT LOCK TARGET-R |
+| 43 | NOT USED |
+| 44 | NOT USED |
+| 45 | NOT USED |
+| 46 | NOT USED |
+| 47 | RIGHT SPINNER |
+| 48 | R. RAMP ENTRANCE |
+| 49 | RIGHT ORBIT |
+| 50 | L. NIGHTCRAWLER HIT |
+| 51 | R. NIGHTCRAWLER HIT |
+| 52 | R. RAMP EXIT |
+| 53 | CENTER LOCK 1 (BOT) |
+| 54 | L. INNER LOOP |
+| 55 | LEFT UP KICKER |
+| 56 | R. NIGHTCRAWL. DOWN |
+| 57 | NOT USED |
+| 58 | NOT USED |
+| 59 | NOT USED |
+| 60 | NOT USED |
+| 61 | NOT USED |
+| 62 | NOT USED |
+| 63 | NOT USED |
+| 64 | NOT USED |

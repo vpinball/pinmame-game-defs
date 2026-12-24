@@ -305,6 +305,17 @@ class DeviceAssemblyCoLocationTests(unittest.TestCase):
 				for side in ("left", "right")
 			},
 		},
+		"stern.x-men-limited-edition.2012": {
+			("switch.lower-left-eject", "device.lower-left-eject"):
+				"CORRECT: verified 2026-12-24. The switch is placed at the scoop's opening. The manual's location "
+				"drawings (PDF pages 57, 59 and 61) show the coil under the board in front of the opening.",
+			**{
+				(f"switch.{side}-slingshot", f"device.{side}-slingshot"):
+					"CORRECT: verified 2026-12-24. The slingshot's two contacts stand behind the ends of its rubber "
+					"and its coil behind the middle, on the manual's location drawings (PDF pages 57 and 61)."
+				for side in ("left", "right")
+			},
+		},
 		"stern.x-men-pro.2012": {
 			("switch.lower-left-eject", "device.lower-left-eject"):
 				"CORRECT: verified 2026-12-24. The switch is placed at the scoop's opening. The service book's "

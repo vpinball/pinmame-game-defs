@@ -29,8 +29,7 @@ import playfield_register as register  # noqa: E402
 import xmen_pro_rom_names as rom_names  # noqa: E402
 import xmen_pro_vpt_geometry as geometry  # noqa: E402
 from build_external_evidence_manifest import check_manifest  # noqa: E402
-from curate_xmen import CORE_SOURCE, MANUAL_HIRES_SOURCE, PRO_KNOWLEDGE, PRO_VPX_SOURCE, PRO_VPX_TABLE_SOURCE, build_pro  # noqa: E402
-from curate_xmen_le_spatial import CABINET_INPUT_ROLES  # noqa: E402
+from curate_xmen import CABINET_INPUT_ROLES, CORE_SOURCE, MANUAL_HIRES_SOURCE, PRO_KNOWLEDGE, PRO_VPX_SOURCE, PRO_VPX_TABLE_SOURCE, build_pro  # noqa: E402
 from pinmame_game_defs.jsonio import canonical_bytes, content_sha256, load_json  # noqa: E402
 
 MACHINE_ID = "stern.x-men-pro.2012"
@@ -248,7 +247,7 @@ def back_panel(seed: dict[str, Any]) -> dict[str, dict[str, Any]]:
 	return out
 
 
-def raised(seed: dict[str, Any], objects: dict[str, register.Point], known: dict[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
+def raised(seed: dict[str, Any], objects: dict[str, register.Point], known: dict[str, dict[str, Any]], photo_prefix: str = "photo.x-men-pro.", drawn: tuple[str, ...] = (MANUAL_SOURCE, GEOMETRY_SOURCE)) -> dict[str, dict[str, Any]]:
 	"""Parts above the board, from the sight lines of several photographs whose cameras are fitted to the inserts."""
 	rule, photos = seed["raised"], seed["photographs"]
 	inches = rule["board_inches"]
@@ -275,7 +274,7 @@ def raised(seed: dict[str, Any], objects: dict[str, register.Point], known: dict
 		if spread > rule["limit"]:
 			raise ValueError(f"{name}: without one photograph it moves {spread:.4f}")
 		out[name] = {"x": round(here[0], 3), "y": round(here[1], 3), "basis": f"triangulated from {len(using)} photographs, in plan", "inches_above_board": round(height, 1),
-			"checks": [{"photographs": len(using), "largest_move_without_one": round(spread, 4)}], "sources": [*(f"photo.x-men-pro.{key}" for key in using), MANUAL_SOURCE, GEOMETRY_SOURCE]}
+			"checks": [{"photographs": len(using), "largest_move_without_one": round(spread, 4)}], "sources": [*(f"{photo_prefix}{key}" for key in using), *drawn]}
 	return out
 
 

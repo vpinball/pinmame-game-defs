@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LE_PATH = ROOT / "machines" / "author-ready" / "stern" / "x-men-limited-edition-2012.json"
+LE_PATH = ROOT / "machines" / "partial" / "stern" / "x-men-limited-edition-2012.json"
 PRO_PATH = ROOT / "machines" / "author-ready" / "stern" / "x-men-pro-2012.json"
 EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "x-men-limited-edition-boot-start.json"
 PRO_SPATIAL_AUDIT_PATH = ROOT / "reports" / "spatial" / "stern" / "x-men-pro-2012.json"
@@ -40,102 +40,24 @@ class XMenDefinitionTests(unittest.TestCase):
 		cls.pro = load_json(PRO_PATH)
 		cls.evidence = load_json(EVIDENCE_PATH)
 
-	def test_both_editions_are_author_ready(self) -> None:
+	def test_pro_is_author_ready_and_limited_edition_has_one_open_question(self) -> None:
 		self.assertEqual(2, self.le["schema_version"])
-		self.assertEqual("author_ready", self.le["coverage"]["status"])
-		self.assertEqual([], self.le["coverage"]["missing"])
-		self.assertEqual("validated", self.le["coverage"]["dimensions"]["spatial_placement"])
+		self.assertEqual("partial", self.le["coverage"]["status"])
+		self.assertEqual(["spatial_placement", "unresolved_conflicts"], self.le["coverage"]["missing"])
+		self.assertEqual({"spatial_placement": "conflicted"}, {name: value for name, value in self.le["coverage"]["dimensions"].items() if value != "validated"})
+		self.assertEqual(["conflict.disc-flasher-pairs"], [conflict["id"] for conflict in self.le["conflicts"]])
 		self.assertEqual(2, self.pro["schema_version"])
 		self.assertEqual("author_ready", self.pro["coverage"]["status"])
 		self.assertEqual([], self.pro["coverage"]["missing"])
+		self.assertEqual([], self.pro["conflicts"])
 		for definition in (self.le, self.pro):
 			self.assertEqual("complete", definition["knowledge"]["status"])
-		self.assertEqual([], self.le["conflicts"])
-		self.assertEqual([], self.pro["conflicts"])
-		self.assertTrue(LE_PATH.exists())
-		self.assertFalse((ROOT / "machines" / "partial" / "stern" / "x-men-limited-edition-2012.json").exists())
+		self.assertFalse((ROOT / "machines" / "author-ready" / "stern" / "x-men-limited-edition-2012.json").exists())
 		self.assertFalse((ROOT / "machines" / "partial" / "stern" / "x-men-pro-2012.json").exists())
 		self.assertEqual(
 			{"width": 952, "height": 2115, "units": "vpx", "provenance": {"status": "validated", "source_refs": ["vpx-table.x-men-le-vpw-1.0"]}},
 			self.le["machine"]["playfield"],
 		)
-
-	def test_le_spatial_records_preserve_exact_table_geometry_and_manual_multiplicity(self) -> None:
-		switches = bindings(self.le, "inputs", "pinmame.input.switch")
-		outputs = bindings(self.le, "outputs", "pinmame.output.solenoid")
-		lamps = bindings(self.le, "outputs", "pinmame.output.lamp")
-		self.assertTrue(all("spatial" in device for device in [*self.le["inputs"], *self.le["outputs"]]))
-		self.assertEqual("validated", switches[34]["spatial"]["status"])
-		self.assertEqual((0.713607, 0.753937), (switches[34]["spatial"]["placements"][0]["x"], switches[34]["spatial"]["placements"][0]["y"]))
-		self.assertEqual((0.926444, 0.376846), (switches[35]["spatial"]["placements"][0]["x"], switches[35]["spatial"]["placements"][0]["y"]))
-		self.assertEqual("cabinet_or_service", switches[82]["spatial"]["reason"])
-		self.assertEqual("internal_nonvisual", outputs[54]["spatial"]["reason"])
-		self.assertEqual("virtual", outputs[33]["spatial"]["reason"])
-		for address in (6, 7):
-			self.assertEqual((0.526092, 0.204412), (outputs[address]["spatial"]["placements"][0]["x"], outputs[address]["spatial"]["placements"][0]["y"]))
-			self.assertIn("Derived/shared assembly geometry", outputs[address]["physical"]["notes"])
-			self.assertIn("Trigger.sw53.center", outputs[address]["physical"]["notes"])
-			self.assertNotIn((0.526589, 0.204940), {(placement["x"], placement["y"]) for placement in outputs[address]["spatial"]["placements"]})
-			self.assertEqual({"vpx-table.x-men-le-vpw-1.0", "vpx.x-men-le-vpw-1.0.6"}, set(outputs[address]["spatial"]["placements"][0]["provenance"]["source_refs"]))
-		self.assertEqual(31, self.le["outputs"][-1]["physical"]["quantity"])
-		self.assertEqual(3, outputs[28]["physical"]["quantity"])
-		self.assertEqual(3, outputs[29]["physical"]["quantity"])
-		self.assertEqual(2, outputs[31]["physical"]["quantity"])
-		self.assertEqual(2, outputs[17]["physical"]["quantity"])
-		self.assertEqual(1, outputs[18]["physical"]["quantity"])
-		self.assertEqual(2, outputs[19]["physical"]["quantity"])
-		self.assertEqual(2, outputs[20]["physical"]["quantity"])
-		flasher_outputs = {address: outputs[address] for address in (17, 18, 19, 20, 21, 22, 25, 28, 29, 30, 31, 32)}
-		self.assertEqual(21, sum(device["physical"]["quantity"] for device in flasher_outputs.values()))
-		self.assertEqual(21, sum(len(device.get("spatial", {}).get("placements", [])) for device in flasher_outputs.values()))
-		self.assertEqual(1, flasher_outputs[30]["physical"]["quantity"])
-		self.assertIn("manual PDF pages 60-61", flasher_outputs[30]["physical"]["notes"])
-		self.assertIn("Magneto spotlight", flasher_outputs[30]["physical"]["location"])
-		self.assertEqual([(0.433, 0.349), (0.656, 0.456)], [(placement["x"], placement["y"]) for placement in flasher_outputs[19]["spatial"]["placements"]])
-		self.assertEqual([(0.669, 0.400), (0.487, 0.470)], [(placement["x"], placement["y"]) for placement in flasher_outputs[20]["spatial"]["placements"]])
-		self.assertEqual([(0.371, 0.425)], [(placement["x"], placement["y"]) for placement in flasher_outputs[30]["spatial"]["placements"]])
-		for address in (19, 20, 30):
-			self.assertTrue(all(placement["provenance"]["source_refs"] == ["manual.x-men-pro-le.2012.high-resolution"] for placement in flasher_outputs[address]["spatial"]["placements"]))
-		self.assertEqual([(0.608390, 0.169829), (0.450827, 0.172193)], [(placement["x"], placement["y"]) for placement in flasher_outputs[22]["spatial"]["placements"]])
-		self.assertEqual(["device.magneto-left-right-double-flasher.emitter.f122a", "device.magneto-left-right-double-flasher.emitter.f122b"], [placement["id"] for placement in flasher_outputs[22]["spatial"]["placements"]])
-		self.assertTrue(all(placement["provenance"]["source_refs"] == ["vpx-table.x-men-le-v2.0.1"] for placement in flasher_outputs[22]["spatial"]["placements"]))
-		self.assertIn("Primitive.Target_004_*/Target_001_*", flasher_outputs[22]["physical"]["notes"])
-		self.assertEqual((0.951053, 0.309522), (flasher_outputs[18]["spatial"]["placements"][0]["x"], flasher_outputs[18]["spatial"]["placements"][0]["y"]))
-		self.assertEqual(1, len(flasher_outputs[18]["spatial"]["placements"]))
-		self.assertEqual((0.148958, 0.018409), (flasher_outputs[28]["spatial"]["placements"][0]["x"], flasher_outputs[28]["spatial"]["placements"][0]["y"]))
-		self.assertEqual((0.837139, 0.018409), (flasher_outputs[29]["spatial"]["placements"][2]["x"], flasher_outputs[29]["spatial"]["placements"][2]["y"]))
-		self.assertEqual((0.118833, 0.882520), (flasher_outputs[31]["spatial"]["placements"][0]["x"], flasher_outputs[31]["spatial"]["placements"][0]["y"]))
-		self.assertNotIn((0.0, 1.0), {(placement["x"], placement["y"]) for placement in flasher_outputs[31]["spatial"]["placements"]})
-		self.assertEqual("cabinet_or_service", lamps[39]["spatial"]["reason"])
-		self.assertEqual(57, sum(1 for lamp in lamps.values() if lamp["spatial"]["status"] == "validated"))
-		switches = bindings(self.le, "inputs", "pinmame.input.switch")
-		self.assertEqual("Trough jam", switches[22]["label"])
-		self.assertEqual("opto", switches[22]["physical"]["switch_type"])
-		self.assertEqual((0.858076, 0.857914), (switches[22]["spatial"]["placements"][0]["x"], switches[22]["spatial"]["placements"][0]["y"]))
-		self.assertEqual((switches[21]["spatial"]["placements"][0]["x"], switches[21]["spatial"]["placements"][0]["y"]), (switches[22]["spatial"]["placements"][0]["x"], switches[22]["spatial"]["placements"][0]["y"]))
-		self.assertIn("directly above switch 21", switches[22]["physical"]["notes"])
-		placements = [placement for device in [*self.le["inputs"], *self.le["outputs"]] for placement in device.get("spatial", {}).get("placements", [])]
-		self.assertTrue(all(placement["provenance"]["source_refs"] for placement in placements))
-		self.assertNotIn((0.469952, 0.241956), {(placement["x"], placement["y"]) for placement in placements})
-		self.assertNotIn((0.591291, 0.242244), {(placement["x"], placement["y"]) for placement in placements})
-		self.assertNotIn((0.689153, 0.184374), {(placement["x"], placement["y"]) for placement in placements})
-		self.assertEqual(["vpx-table.x-men-le-vpw-1.0"], switches[21]["spatial"]["placements"][0]["provenance"]["source_refs"])
-		self.assertEqual({"vpx-table.x-men-le-vpw-1.0", "manual.x-men-pro-le.2012.high-resolution"}, set(switches[22]["spatial"]["placements"][0]["provenance"]["source_refs"]))
-		self.assertEqual(["vpx-table.x-men-le-v2.0.1"], flasher_outputs[18]["spatial"]["placements"][0]["provenance"]["source_refs"])
-		sources = {source["id"]: source for source in self.le["sources"]}
-		self.assertEqual("vpx_table", sources["vpx-table.x-men-le-vpw-1.0"]["kind"])
-		self.assertEqual("332c0a822024e7e0701e3939bdde0c0e0e4026479ef86414f93887681b3fa22e", sources["vpx-table.x-men-le-vpw-1.0"]["sha256"])
-		self.assertEqual("5b78b36d07ed2f06c5aad360deb04c67d8f31fce9770843a178aac1bd624f5a7", sources["vpx-table.x-men-le-v2.0.1"]["sha256"])
-		for source_id in ("vpx-table.x-men-le-vpw-1.0", "vpx-table.x-men-le-v2.0.1", "vpx-table.x-men-le-v2.2.7a-test"):
-			self.assertTrue(sources[source_id]["uri"].startswith("external:pinmame-vpx-sources/stern/x-men-limited-edition-2012/source/"))
-			self.assertNotIn("local-evidence://", json.dumps(sources[source_id]))
-			self.assertNotRegex(json.dumps(sources[source_id]), r"L:[\\\\/]")
-		self.assertNotIn("vpx-table.x-men-pro-physmod5", {ref for device in self.le["outputs"] for placement in device.get("spatial", {}).get("placements", []) for ref in placement.get("provenance", {}).get("source_refs", [])})
-		knowledge = (ROOT / "knowledge" / "stern" / "x-men-limited-edition-2012.md").read_text(encoding="utf-8")
-		self.assertIn("Page 61 places both F19 clear sockets and both F20 blue sockets", knowledge)
-		self.assertIn("switch 22 is the upper stacking beam", knowledge)
-		self.assertIn("Q4 control measurement", knowledge)
-		self.assertIn("the definition is author-ready", knowledge)
 
 	def test_le_vpx_cache_is_byte_identical_and_review_artifacts_are_retained(self) -> None:
 		sources = {source["id"]: source for source in self.le["sources"]}
@@ -200,7 +122,7 @@ class XMenDefinitionTests(unittest.TestCase):
 	def test_le_lamp_matrix_and_gi_are_complete(self) -> None:
 		lamps = bindings(self.le, "outputs", "pinmame.output.lamp")
 		self.assertEqual(set(range(1, 81)), set(lamps))
-		expected_unused = set(range(1, 17)) | {40, 44, 61, 62, 63, 64}
+		expected_unused = set(range(1, 17)) | {44, 61, 62, 64}
 		self.assertEqual(expected_unused, {address for address, lamp in lamps.items() if lamp["availability"] == "unused"})
 		self.assertEqual("Dark Phoenix", lamps[45]["label"])
 		self.assertEqual("Magneto green", lamps[65]["label"])
@@ -291,48 +213,6 @@ class XMenDefinitionTests(unittest.TestCase):
 				bindings_seen = [(item["binding"]["group"], item["binding"]["device"]) for item in collection]
 				self.assertEqual(len(bindings_seen), len(set(bindings_seen)))
 
-	def test_spatial_curator_owns_idempotent_author_ready_output(self) -> None:
-		spatial_spec = importlib.util.spec_from_file_location("curate_xmen_le_spatial_idempotence_test", ROOT / "tools" / "curate_xmen_le_spatial.py")
-		self.assertIsNotNone(spatial_spec)
-		self.assertIsNotNone(spatial_spec.loader)
-		spatial_module = importlib.util.module_from_spec(spatial_spec)
-		spatial_spec.loader.exec_module(spatial_module)
-		with tempfile.TemporaryDirectory() as temporary:
-			root = Path(temporary)
-			definition_path = root / "machines" / "author-ready" / "stern" / "x-men-limited-edition-2012.json"
-			spatial_module.generate(root=root)
-			first = definition_path.read_bytes()
-			spatial_module.generate(root=root)
-			self.assertEqual(first, definition_path.read_bytes())
-			spatial_module.check(root=root)
-			definition_path.write_bytes(first + b"\n")
-			with self.assertRaisesRegex(RuntimeError, "generated artifact drift"):
-				spatial_module.check(root=root)
-			self.assertFalse((root / "machines" / "partial" / "stern" / "x-men-limited-edition-2012.json").exists())
-
-	def test_spatial_curator_refuses_to_overwrite_a_deliberate_demotion(self) -> None:
-		spatial_spec = importlib.util.spec_from_file_location("curate_xmen_le_spatial_demotion_test", ROOT / "tools" / "curate_xmen_le_spatial.py")
-		self.assertIsNotNone(spatial_spec)
-		self.assertIsNotNone(spatial_spec.loader)
-		spatial_module = importlib.util.module_from_spec(spatial_spec)
-		spatial_spec.loader.exec_module(spatial_module)
-		with tempfile.TemporaryDirectory() as temporary:
-			root = Path(temporary)
-			author_ready_path = root / "machines" / "author-ready" / "stern" / "x-men-limited-edition-2012.json"
-			partial_path = root / "machines" / "partial" / "stern" / "x-men-limited-edition-2012.json"
-			spatial_module.generate(root=root)
-			partial_path.parent.mkdir(parents=True, exist_ok=True)
-			author_ready_path.replace(partial_path)
-			demoted = load_json(partial_path)
-			demoted["coverage"]["status"] = "partial"
-			demoted["coverage"]["missing"] = ["spatial_placement"]
-			partial_path.write_text(json.dumps(demoted, indent=2) + "\n", encoding="utf-8")
-			before = partial_path.read_bytes()
-			with self.assertRaisesRegex(RuntimeError, "deliberate demotion"):
-				spatial_module.generate(root=root)
-			self.assertEqual(before, partial_path.read_bytes())
-			self.assertFalse(author_ready_path.exists())
-
 	def test_base_and_spatial_curators_share_byte_stable_canonical_le_generation(self) -> None:
 		base_spec = importlib.util.spec_from_file_location("curate_xmen_ordering_test", ROOT / "tools" / "curate_xmen.py")
 		self.assertIsNotNone(base_spec)
@@ -348,7 +228,7 @@ class XMenDefinitionTests(unittest.TestCase):
 		with tempfile.TemporaryDirectory() as temporary:
 			root = Path(temporary)
 			spatial_module.generate(root=root)
-			paths = [root / "machines" / "author-ready" / "stern" / "x-men-limited-edition-2012.json", root / "knowledge" / "stern" / "x-men-limited-edition-2012.md"]
+			paths = [root / "machines" / "partial" / "stern" / "x-men-limited-edition-2012.json", root / "knowledge" / "stern" / "x-men-limited-edition-2012.md"]
 			spatial_first = [path.read_bytes() for path in paths]
 			spatial_module.generate(root=root)
 			self.assertEqual(spatial_first, [path.read_bytes() for path in paths])
@@ -356,14 +236,14 @@ class XMenDefinitionTests(unittest.TestCase):
 			base_module.ROOT = root
 			base_module.main()
 			self.assertEqual(spatial_first, [path.read_bytes() for path in paths])
-			self.assertIn(b"both F19 clear sockets and both F20 blue sockets", spatial_first[1])
+			self.assertEqual([LE_PATH.read_bytes(), (ROOT / "knowledge" / "stern" / "x-men-limited-edition-2012.md").read_bytes()], spatial_first)
 			pro_paths = [root / "machines" / "author-ready" / "stern" / "x-men-pro-2012.json", root / "knowledge" / "stern" / "x-men-pro-2012.md", root / "reports" / "spatial" / "stern" / "x-men-pro-2012.json"]
 			pro_first = [path.read_bytes() for path in pro_paths]
 			self.assertEqual([PRO_PATH.read_bytes(), (ROOT / "knowledge" / "stern" / "x-men-pro-2012.md").read_bytes(), PRO_SPATIAL_AUDIT_PATH.read_bytes()], pro_first)
 			base_module.main()
 			self.assertEqual(spatial_first, [path.read_bytes() for path in paths])
 			self.assertEqual(pro_first, [path.read_bytes() for path in pro_paths])
-			self.assertFalse((root / "machines" / "partial" / "stern" / "x-men-limited-edition-2012.json").exists())
+			self.assertFalse((root / "machines" / "author-ready" / "stern" / "x-men-limited-edition-2012.json").exists())
 
 
 if __name__ == "__main__":

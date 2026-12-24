@@ -1,0 +1,74 @@
+# X-Men Limited Edition: lamp names and parts
+
+Source: `XMenManual_042214-high-resolution.pdf`, SHA-256 `d793836fefab6c0de53463943e36245c7ed800d5ca86675e3c2b2f46df693643`, PDF page 58 (printed 6), `LAMP MATRIX GRID [ #1 - #80]`. Cells 1-16 are blank.
+
+| No. | Printed name | Printed part |
+| ---: | --- | --- |
+| 17 | OMEGA RED | LED BD. 520-6779-01 |
+| 18 | SENTINELS | LED BD. 520-6779-01 |
+| 19 | BROTHERHOOD | LED BD. 520-6779-01 |
+| 20 | ROGUE | LED BD. 520-5307-00 |
+| 21 | ICEMAN | LED BD. 520-5307-00 |
+| 22 | WOLVERINE | LED BD. 520-5307-00 |
+| 23 | XAVIER | LED BD. 520-5307-00 |
+| 24 | STORM | LED BD. 520-5307-00 |
+| 25 | PHOENIX | LED BD. 520-5307-00 |
+| 26 | CYCLOPS | LED BD. 520-5307-00 |
+| 27 | BEAST | LED BD. 520-5307-00 |
+| 28 | SABERTOOTH | LED BD. 520-5307-00 |
+| 29 | SHADOW KING | LED BD. 520-5307-00 |
+| 30 | HELLFIRE CLUB | LED BD. 520-5307-00 |
+| 31 | JUGGERNAUT | LED BD. 520-5307-00 |
+| 32 | SHOOT AGAIN | LED BD. 520-5307-00 |
+| 33 | LEFT SPECIAL | LED BD. 520-5307-00 |
+| 34 | LEFT RETURN LANE | LED BD. 520-5307-00 |
+| 35 | LEFT 2 BANK (BOTTOM) | LED BD. 520-5307-00 |
+| 36 | LEFT 2 BANK (TOP) | LED BD. 520-5307-00 |
+| 37 | WOLVERINE | LED BD. 520-5307-00 |
+| 38 | WOLVERINE (RED) | LED BD. 520-5307-00 |
+| 39 | START BUTTON | LED 112-5024-08 |
+| 40 | TOURNEY START | LED 112-5024-08 |
+| 41 | BOTTOM BUMPER | LED 112-5024-08 |
+| 42 | RIGHT BUMPER | LED 112-5024-08 |
+| 43 | LEFT BUMPER | LED 112-5024-08 |
+| 44 | *(blank)* |  |
+| 45 | DARK PHOENIX | LED BD. 520-6779-03 |
+| 46 | EXTRA BALL | LED BD. 520-6779-03 |
+| 47 | DANGER ROOM | LED BD. 520-6779-03 |
+| 48 | VILLIAN | LED BD. 520-6779-03 |
+| 49 | LEFT INNER LOOP (GREEN) | LED BD. 520-6779-01 |
+| 50 | ROGUE | LED BD. 520-6779-01 |
+| 51 | LEFT INNER LOOP (RED) | LED BD. 520-6779-01 |
+| 52 | GAMBIT | LED BD. 520-5307-00 |
+| 53 | BEAST | LED BD. 520-5307-00 |
+| 54 | LEFT ORBIT (RED) | LED BD. 520-5307-00 |
+| 55 | LEFT RAMP (RED) | LED BD. 520-5307-00 |
+| 56 | STORM | LED BD. 520-5307-00 |
+| 57 | UP KICKER (RED) | LED BD. 520-5307-00 |
+| 58 | XAVIER | LED BD. 520-5307-00 |
+| 59 | LEFT EJECT (TOP) | LED BD. 520-5307-00 |
+| 60 | LIGHT LOCK (LEFT) | LED BD. 520-5307-00 |
+| 61 | *(blank)* |  |
+| 62 | *(blank)* |  |
+| 63 | WOLVERINE HEAD | LED BD. *(no part number)* |
+| 64 | *(blank)* |  |
+| 65 | MAGNETO (GREEN) | LED BD. 520-6779-01 |
+| 66 | MAGNETO | LED BD. 520-6779-01 |
+| 67 | MAGNETO (RED) | LED BD. 520-6779-01 |
+| 68 | RIGHT RETURN LANE (LEFT) | LED BD. 520-5307-00 |
+| 69 | RIGHT RETURN LANE (RIGHT) | LED BD. 520-5307-00 |
+| 70 | RIGHT SPECIAL | LED BD. 520-5307-00 |
+| 71 | RIGHT 2 BANK TARGET (BOTTOM) | LED BD. 520-5307-00 |
+| 72 | RIGHT 2 BANK TARGET (TOP) | LED BD. 520-5307-00 |
+| 73 | ICEMAN | LED BD. 520-5307-00 |
+| 74 | RIGHT RAMP (RED) | LED BD. 520-5307-00 |
+| 75 | RIGHT INNER LOOP (RED) | LED BD. 520-5307-00 |
+| 76 | CYCLOPS | LED BD. 520-5307-00 |
+| 77 | LIGHT LOCK (RIGHT) | LED BD. 520-5307-00 |
+| 78 | RIGHT ORBIT (RED) | LED BD. 520-5307-00 |
+| 79 | PHOENIX | LED BD. 520-5307-00 |
+| 80 | RIGHT ORBIT (GREEN) | LED BD. 520-5307-00 |
+
+The page prints no wire colours and no connector pins.
+
+The chart prints a name for 40 and 63, and so does the ROM (TOURNAMENT START BUTTON, WOLVERINE HEAD). Both are fitted: 40 lights the tournament button in the cabinet. For 63, page 8 draws the double LED wedge 112-5033-01 inside the Wolverine figure, and the wiring page 112 shows terminal strips for 63 and 59.

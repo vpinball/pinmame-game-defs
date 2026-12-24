@@ -367,7 +367,8 @@ class SpatialMigrationTests(unittest.TestCase):
 				self.assertTrue(all(value == "validated" for key, value in definition["coverage"]["dimensions"].items() if key != "spatial_placement"))
 		# Whirlwind's physical socket completion moves one more partial to author_ready.
 		# The Avengers Pro moved back from author_ready to partial.
-		self.assertEqual(86, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
+		# X-Men Limited Edition moved back from author_ready to partial.
+		self.assertEqual(85, len(list((ROOT / "machines" / "author-ready").rglob("*.json"))))
 		catalog = load_json(ROOT / "catalog" / "pinmame.json")
 		report = build_coverage_report(ROOT)
 		self.assertEqual(catalog["summary"]["machine_count"], report["catalog_record_count"])
@@ -390,7 +391,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Flash Gordon's prototype on the 6801-family board is split from the production machine as a partial of its own.
 		self.assertEqual(819, report["machine_count"])
 		# Congo's and Whirlwind's promotions each move one more partial to author_ready.
-		self.assertEqual(86, report["author_ready_count"])
+		# X-Men Limited Edition moved back from author_ready to partial.
+		self.assertEqual(85, report["author_ready_count"])
 		# The 2026-08-28 Junk Yard curation and the Big Buck Hunter Pro pass each replaced one
 		# stub with an honest partial, and the 2026-08-29 catalog-wide identity promotion
 		# converted every residual generated stub into an identity-only partial, so no stubs
@@ -437,7 +439,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Alien Poker moved from partial to author_ready.
 		# Xenon moved from partial to author_ready.
 		# No Good Gofers moved from partial to author_ready.
-		self.assertEqual(716, report["partial_count"])
+		# X-Men Limited Edition moved back from author_ready to partial.
+		self.assertEqual(717, report["partial_count"])
 		self.assertEqual(17, report["stub_count"])
 		self.assertEqual(23, report["non_game_record_count"])
 		self.assertEqual(842, report["catalog_record_count"])
@@ -616,7 +619,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Alien Poker is author ready, removing one.
 		# Xenon is author ready, removing one.
 		# No Good Gofers too.
-		self.assertEqual(700, report["missing_requirement_counts"]["spatial_placement"])
+		# X-Men Limited Edition has open placements again, adding one.
+		self.assertEqual(701, report["missing_requirement_counts"]["spatial_placement"])
 		# 33 until the coverage rule was made symmetric. Eighteen definitions held
 		# unresolved conflicts while omitting the requirement — fourteen because
 		# `import-legacy` wrote a fixed `MIGRATION_MISSING` list whatever it had just
@@ -704,7 +708,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Flash Gordon's conflicts are settled, removing one.
 		# Fathom's bumper lamp conflict is settled, removing one.
 		# Taxi's output 16 conflict is settled, removing one.
-		self.assertEqual(49, report["missing_requirement_counts"]["unresolved_conflicts"])
+		# X-Men Limited Edition's disc flasher pairs are an open conflict, adding one.
+		self.assertEqual(50, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.
@@ -715,7 +720,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		self.assertEqual(842, len(catalog["machines"]))
 		self.assertEqual(819, catalog["summary"]["game_count"])
 		self.assertEqual(842, catalog["summary"]["machine_count"])
-		self.assertEqual(86, catalog["summary"]["author_ready_count"])
+		self.assertEqual(85, catalog["summary"]["author_ready_count"])
 		self.assertEqual(26, catalog["summary"]["stub_count"])
 		# The catalog count includes the separately classified partial diagnostic plus the ten
 		# test-fixture/test-chip records classified diagnostic_software by the 2026-08-30 review
@@ -747,7 +752,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# So is Stargate.
 		# So is Cyclone.
 		# So is No Good Gofers.
-		self.assertEqual(730, catalog["summary"]["partial_count"])
+		# X-Men Limited Edition moved back from author_ready to partial.
+		self.assertEqual(731, catalog["summary"]["partial_count"])
 		self.assertEqual(23, catalog["summary"]["non_game_count"])
 		note_paths = {definition["knowledge"]["path"] for definition in migrated.values()}
 		self.assertEqual(3, len(note_paths))
