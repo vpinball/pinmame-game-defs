@@ -1,11 +1,15 @@
 {
   "blockers": [
-    "Every placement comes from one community table's named objects and none was checked against the manual's switch, lamp or solenoid location drawings, so all of them stay observed. Promotion needs a callout check of those drawings.",
-    "Lamps 11-86 have no coordinate: the retained table draws each insert with a classic LTnn overlay and binds a bulb-mode light beside it (LTnna, LTnnc/LTnnd, LT67, LT68) that shows no bulb mesh, so neither marks a socket. Placing them needs a reproducible measurement on the lamp location drawing or a table that models the insert bulbs.",
-    "Flashers 17-22, 24, 25 and 28 have no coordinate: the retained table drives light objects (Fl17-Fl28 and full-playfield FlPf overlays) that paint light rather than mark sockets, and no socket was measured on the location drawing.",
-    "The Left Up/Down Gate (36) has no coordinate: the location drawing's callout 36 ends at the rear left beside the Boulder Machine, about 0.3 of the table width from the Gate4 the retained script binds it to.",
-    "G.I. strings 1-5 have no coordinate: the manual prints no per-string socket list and the retained table places no G.I. bulb per string.",
-    "The trough optos (31-35) are projected onto the trough exit and the drop-target reset coils (5, 6) onto the mean of their bank's targets; the table models none of them."
+    "General-illumination strings 1-5 have no coordinate. The undersides show sockets, and the retained table's mesh draws bulbs, but no source assigns them to the strings: the manual prints no socket list, and no photograph found resolves the wire colours. Placements: none. Closes with: an owner's tracing of the strings, a photograph of the G.I. wiring with readable wire colours, or a film of the ROM's G.I. test (T.6), which lights one string at a time.",
+    "The factory lamp drawing confirms the table's lights within 0.02, but cables, lamp boards or brackets hide the sockets on every photograph found, or the socket's read lies more than 0.02 from the window (the right DRAIN SAVE lamp). Placements: lamp.matrix-14.emitter, lamp.matrix-23.emitter, lamp.matrix-31.emitter, lamp.matrix-38.emitter, lamp.matrix-41.emitter.2, lamp.matrix-42.emitter, lamp.matrix-43.emitter, lamp.matrix-45.emitter, lamp.matrix-46.emitter, lamp.matrix-47.emitter, lamp.matrix-48.emitter, lamp.matrix-86.emitter.2. Closes with: photographs of the underside with the lamp boards fitted and the cables pulled aside, or of each lamp board together with holes of the wood.",
+    "One photograph of the finished underside shows each socket near its window, but outside the readable holes that fix the photograph, so it does not count as a check. Placements: lamp.matrix-11.emitter, lamp.matrix-12.emitter, lamp.matrix-13.emitter, lamp.matrix-41.emitter.1, lamp.matrix-64.emitter.1, lamp.matrix-64.emitter.2, lamp.matrix-66.emitter. Closes with: a photograph of the underside of another machine with its lamp boards fitted that shows holes on the far side of these sockets.",
+    "Lamps near the bowling targets, placed at the table's lights. The lamp drawing gives 67 no leader and ends the leader of 68 0.084 from the table's light. Placements: lamp.matrix-67.emitter, lamp.matrix-68.emitter. Closes with: a photograph of the bowling targets from above or below that shows both bulbs.",
+    "The table models no trough parts; the five optos and the trough coil share the trough exit, and the drawings print their balloons over the trough without leaders. Placements: switch.matrix-31.sensor, switch.matrix-32.sensor, switch.matrix-33.sensor, switch.matrix-34.sensor, switch.matrix-35.sensor, device.ball-trough.effect. Closes with: a photograph of the trough with its two opto boards in the playfield and at least six recognizable holes around it.",
+    "Exit switches of the Boulder Machine and of the left ramp, placed at the table's triggers; the switch drawing prints no callout for either. Placements: switch.matrix-25.sensor, switch.matrix-78.sensor. Closes with: photographs of the machine and of the left ramp in place that show the switches and recognizable points of the board.",
+    "The table has the switch in the narrow slot left of the popper, and a photograph shows a wire in that slot; the switch drawing marks a square 0.106 away, at the exit of the Boulder Machine. Placements: switch.matrix-76.sensor. Closes with: a photograph of the underside at the popper that shows which switch works in the slot, with its wires (Green-Violet and White-Blue).",
+    "Gate and diverter at the panel behind the playfield. Photographs show the gate on the rear rail where the table has it, unmeasured; the drawing shows the diverter's coil 0.127 from the table's diverter. Placements: device.left-up-down-gate.effect, device.top-diverter.effect. Closes with: two photographs of the rear panel from clearly different sides, each with at least twelve recognizable holes or inserts.",
+    "Read on the factory drawing, which disagrees with the table's bulbs by 0.278 and 0.035. Placements: device.flintstones-flasher.emitter, device.dino-slide-flasher.emitter. Closes with: photographs of the bottom arch and of the rear panel with these flashers visible.",
+    "The second playfield bulb of the Bowl-O-Rama flasher (22) and of the Fred's Choice flasher (28) has no coordinate; the drawing shows one bulb each. Placements: none. Closes with: a photograph of these flashers lit in the ROM's flasher test (T.5)."
   ],
   "coordinate_convention": {
     "source_bounds": {
@@ -33,8 +37,8 @@
   },
   "excluded_object_classes": [
     "Flasher lights Fl17-Fl28 and the full-playfield FlPf17-FlPf28 overlays, which paint flasher light and are not sockets.",
-    "Baked primitives whose object origin is not a device position (origins at 0,0 or outside the playfield); the four primitives above are placed at their mesh's vertex bounds instead.",
-    "The insert overlays LTnn (single-bulb lamps) and LTnna/LTnnb (two-bulb lamps): classic lights that draw the insert image over the insert's outline. The bulb-mode lights the script binds beside them (LTnna, LTnnc/LTnnd, LT67, LT68) show no bulb mesh, so they mark no socket either. The LT11b-LT13b Flasher ambience sprites lie off the playfield."
+    "Baked primitives whose object origin is not a device position (origins at 0,0 or outside the playfield); the four primitives above are placed at their mesh's vertex bounds and flasher 22 at one bulb of the bulb mesh instead.",
+    "The insert overlays LTnn (single-bulb lamps) and LTnna/LTnnb (two-bulb lamps): classic lights that draw the insert image over the insert's outline. The LT11b-LT13b Flasher ambience sprites lie off the playfield."
   ],
   "extraction": {
     "fail_closed": true,
@@ -185,76 +189,94 @@
     ]
   },
   "observed_input_addresses": [
-    15,
-    16,
-    17,
-    18,
     25,
-    26,
-    27,
-    28,
     31,
     32,
     33,
     34,
     35,
-    36,
-    37,
-    38,
-    41,
-    42,
-    43,
-    44,
-    45,
-    46,
-    47,
-    48,
-    51,
-    52,
-    53,
-    54,
-    55,
-    56,
-    61,
-    62,
-    63,
-    64,
-    65,
-    66,
-    67,
-    68,
-    71,
-    72,
-    73,
-    74,
-    75,
     76,
-    77,
     78
   ],
   "observed_output_bindings": [
     {
+      "address": 11,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 12,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 13,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 14,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 23,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 31,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 38,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 41,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 42,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 43,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 45,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 46,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 47,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 48,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 64,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 66,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 67,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 68,
+      "group": "pinmame.output.lamp"
+    },
+    {
+      "address": 86,
+      "group": "pinmame.output.lamp"
+    },
+    {
       "address": 1,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 2,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 3,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 4,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 5,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 6,
       "group": "pinmame.output.solenoid"
     },
     {
@@ -262,71 +284,2059 @@
       "group": "pinmame.output.solenoid"
     },
     {
-      "address": 9,
+      "address": 19,
       "group": "pinmame.output.solenoid"
     },
     {
-      "address": 10,
+      "address": 21,
       "group": "pinmame.output.solenoid"
     },
     {
-      "address": 11,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 12,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 13,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 14,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 15,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 16,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 23,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 33,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 34,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 35,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 45,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 46,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 47,
-      "group": "pinmame.output.solenoid"
-    },
-    {
-      "address": 48,
+      "address": 36,
       "group": "pinmame.output.solenoid"
     }
   ],
-  "placement_count": 72,
+  "open_places": [
+    {
+      "closes_with": "an owner's tracing of the strings, a photograph of the G.I. wiring with readable wire colours, or a film of the ROM's G.I. test (T.6), which lights one string at a time.",
+      "known": "General-illumination strings 1-5 have no coordinate. The undersides show sockets, and the retained table's mesh draws bulbs, but no source assigns them to the strings: the manual prints no socket list, and no photograph found resolves the wire colours.",
+      "placements": []
+    },
+    {
+      "closes_with": "photographs of the underside with the lamp boards fitted and the cables pulled aside, or of each lamp board together with holes of the wood.",
+      "known": "The factory lamp drawing confirms the table's lights within 0.02, but cables, lamp boards or brackets hide the sockets on every photograph found, or the socket's read lies more than 0.02 from the window (the right DRAIN SAVE lamp).",
+      "placements": [
+        "lamp.matrix-14.emitter",
+        "lamp.matrix-23.emitter",
+        "lamp.matrix-31.emitter",
+        "lamp.matrix-38.emitter",
+        "lamp.matrix-41.emitter.2",
+        "lamp.matrix-42.emitter",
+        "lamp.matrix-43.emitter",
+        "lamp.matrix-45.emitter",
+        "lamp.matrix-46.emitter",
+        "lamp.matrix-47.emitter",
+        "lamp.matrix-48.emitter",
+        "lamp.matrix-86.emitter.2"
+      ]
+    },
+    {
+      "closes_with": "a photograph of the underside of another machine with its lamp boards fitted that shows holes on the far side of these sockets.",
+      "known": "One photograph of the finished underside shows each socket near its window, but outside the readable holes that fix the photograph, so it does not count as a check.",
+      "placements": [
+        "lamp.matrix-11.emitter",
+        "lamp.matrix-12.emitter",
+        "lamp.matrix-13.emitter",
+        "lamp.matrix-41.emitter.1",
+        "lamp.matrix-64.emitter.1",
+        "lamp.matrix-64.emitter.2",
+        "lamp.matrix-66.emitter"
+      ]
+    },
+    {
+      "closes_with": "a photograph of the bowling targets from above or below that shows both bulbs.",
+      "known": "Lamps near the bowling targets, placed at the table's lights. The lamp drawing gives 67 no leader and ends the leader of 68 0.084 from the table's light.",
+      "placements": [
+        "lamp.matrix-67.emitter",
+        "lamp.matrix-68.emitter"
+      ]
+    },
+    {
+      "closes_with": "a photograph of the trough with its two opto boards in the playfield and at least six recognizable holes around it.",
+      "known": "The table models no trough parts; the five optos and the trough coil share the trough exit, and the drawings print their balloons over the trough without leaders.",
+      "placements": [
+        "switch.matrix-31.sensor",
+        "switch.matrix-32.sensor",
+        "switch.matrix-33.sensor",
+        "switch.matrix-34.sensor",
+        "switch.matrix-35.sensor",
+        "device.ball-trough.effect"
+      ]
+    },
+    {
+      "closes_with": "photographs of the machine and of the left ramp in place that show the switches and recognizable points of the board.",
+      "known": "Exit switches of the Boulder Machine and of the left ramp, placed at the table's triggers; the switch drawing prints no callout for either.",
+      "placements": [
+        "switch.matrix-25.sensor",
+        "switch.matrix-78.sensor"
+      ]
+    },
+    {
+      "closes_with": "a photograph of the underside at the popper that shows which switch works in the slot, with its wires (Green-Violet and White-Blue).",
+      "known": "The table has the switch in the narrow slot left of the popper, and a photograph shows a wire in that slot; the switch drawing marks a square 0.106 away, at the exit of the Boulder Machine.",
+      "placements": [
+        "switch.matrix-76.sensor"
+      ]
+    },
+    {
+      "closes_with": "two photographs of the rear panel from clearly different sides, each with at least twelve recognizable holes or inserts.",
+      "known": "Gate and diverter at the panel behind the playfield. Photographs show the gate on the rear rail where the table has it, unmeasured; the drawing shows the diverter's coil 0.127 from the table's diverter.",
+      "placements": [
+        "device.left-up-down-gate.effect",
+        "device.top-diverter.effect"
+      ]
+    },
+    {
+      "closes_with": "photographs of the bottom arch and of the rear panel with these flashers visible.",
+      "known": "Read on the factory drawing, which disagrees with the table's bulbs by 0.278 and 0.035.",
+      "placements": [
+        "device.flintstones-flasher.emitter",
+        "device.dino-slide-flasher.emitter"
+      ]
+    },
+    {
+      "closes_with": "a photograph of these flashers lit in the ROM's flasher test (T.5).",
+      "known": "The second playfield bulb of the Bowl-O-Rama flasher (22) and of the Fred's Choice flasher (28) has no coordinate; the drawing shows one bulb each.",
+      "placements": []
+    }
+  ],
+  "photo_measurements": {
+    "drawing_callouts": {
+      "checked": 105,
+      "drop_targets": {
+        "drawn_number_at_its_place": {
+          "41": "44",
+          "42": "43",
+          "43": "42",
+          "44": "41"
+        },
+        "limit": 0.04,
+        "offsets": {
+          "switch.matrix-41.sensor": 0.0039,
+          "switch.matrix-42.sensor": 0.0048,
+          "switch.matrix-43.sensor": 0.0042,
+          "switch.matrix-44.sensor": 0.0025
+        }
+      },
+      "excluded": {
+        "device.ball-trough.effect": "balloon over the trough, without a leader",
+        "device.left-up-down-gate.effect": "the drawing ends a dashed leader at the rear left, where nothing is drawn, 0.247 from the gate that a photograph shows",
+        "device.lower-left-flipper-hold.effect": "the drawing prints no callout for a flipper winding",
+        "device.lower-left-flipper-power.effect": "the drawing prints no callout for a flipper winding",
+        "device.lower-right-flipper-hold.effect": "the drawing prints no callout for a flipper winding",
+        "device.lower-right-flipper-power.effect": "the drawing prints no callout for a flipper winding",
+        "device.top-diverter.effect": "the drawing shows the coil assembly behind the rear edge, 0.127 from the diverter that the placement marks",
+        "device.upper-right-flipper-hold.effect": "the drawing prints no callout for a flipper winding",
+        "device.upper-right-flipper-power.effect": "the drawing prints no callout for a flipper winding",
+        "lamp.matrix-11.emitter": "the photograph of its socket has no control beyond it",
+        "lamp.matrix-12.emitter": "the photograph of its socket has no control beyond it",
+        "lamp.matrix-13.emitter": "the photograph of its socket has no control beyond it",
+        "lamp.matrix-14.emitter": "no photograph shows its socket clearly enough",
+        "lamp.matrix-23.emitter": "no photograph shows its socket clearly enough",
+        "lamp.matrix-31.emitter": "no photograph shows its socket clearly enough",
+        "lamp.matrix-38.emitter": "no photograph shows its socket clearly enough",
+        "lamp.matrix-41.emitter.1": "the photograph of its socket has no control beyond it",
+        "lamp.matrix-41.emitter.2": "no photograph shows its socket clearly enough",
+        "lamp.matrix-42.emitter": "no photograph shows its socket clearly enough",
+        "lamp.matrix-43.emitter": "no photograph shows its socket clearly enough",
+        "lamp.matrix-45.emitter": "no photograph shows its socket clearly enough",
+        "lamp.matrix-46.emitter": "no photograph shows its socket clearly enough",
+        "lamp.matrix-47.emitter": "no photograph shows its socket clearly enough",
+        "lamp.matrix-48.emitter": "no photograph shows its socket clearly enough",
+        "lamp.matrix-64.emitter.1": "the photograph of its socket has no control beyond it",
+        "lamp.matrix-64.emitter.2": "the photograph of its socket has no control beyond it",
+        "lamp.matrix-66.emitter": "the photograph of its socket has no control beyond it",
+        "lamp.matrix-67.emitter": "the balloon has no leader, and no photograph shows its socket",
+        "lamp.matrix-68.emitter": "the leader ends at the bowling targets, 0.084 from the table light, and no photograph shows its socket",
+        "lamp.matrix-86.emitter.2": "no photograph shows its socket clearly enough",
+        "switch.matrix-25.sensor": "the drawing prints no callout for it",
+        "switch.matrix-28.sensor": "the drawing marks a small square 0.045 from the slot in the wood; photographs of three boards settle the slot",
+        "switch.matrix-31.sensor": "balloon in open space over the trough, without a leader",
+        "switch.matrix-32.sensor": "balloon in open space over the trough, without a leader",
+        "switch.matrix-33.sensor": "balloon in open space over the trough, without a leader",
+        "switch.matrix-34.sensor": "balloon in open space over the trough, without a leader",
+        "switch.matrix-35.sensor": "balloon in open space over the trough, without a leader",
+        "switch.matrix-36.sensor": "the balloon lies over the popper, without a leader; photographs settle the popper hole",
+        "switch.matrix-41.sensor": "the drawing numbers the four targets in the opposite order; compared by place, see the_flintstones_spatial.drop_targets",
+        "switch.matrix-42.sensor": "the drawing numbers the four targets in the opposite order; compared by place, see the_flintstones_spatial.drop_targets",
+        "switch.matrix-43.sensor": "the drawing numbers the four targets in the opposite order; compared by place, see the_flintstones_spatial.drop_targets",
+        "switch.matrix-44.sensor": "the drawing numbers the four targets in the opposite order; compared by place, see the_flintstones_spatial.drop_targets",
+        "switch.matrix-76.sensor": "the drawing marks a small square 0.106 from the slot in the wood that the table uses",
+        "switch.matrix-78.sensor": "the drawing prints no callout for it"
+      },
+      "limit": 0.04,
+      "measured_on_a_drawing": {
+        "device.dino-slide-flasher.emitter": {
+          "device": "device.dino-slide-flasher",
+          "label": "21",
+          "normalized": [
+            0.454,
+            0.008
+          ],
+          "note": "Measured at the end of the leader, at the panel behind the playfield, where nothing distinct is drawn; the table has its bulb at (0.425, -0.012).",
+          "page": "pdf-110",
+          "pixel": [
+            1663,
+            697
+          ],
+          "point": "arrow_tip"
+        },
+        "device.flintstones-flasher.emitter": {
+          "device": "device.flintstones-flasher",
+          "label": "19",
+          "normalized": [
+            0.795,
+            0.963
+          ],
+          "note": "Measured at the round socket that the drawing shows in the apron at the lower right, which the ROM calls the bottom arch; the table has its bulb in the middle of the apron, at (0.518, 0.988).",
+          "page": "pdf-110",
+          "pixel": [
+            1945,
+            2417
+          ],
+          "point": "part_centre"
+        }
+      },
+      "not_validated": {},
+      "pages": {
+        "pdf-106": {
+          "callout_fit_pairs": 47,
+          "callout_loo_max": 0.0099,
+          "callout_pairs": 47,
+          "control_loo_max": 0.007,
+          "control_rms": 0.0024,
+          "controls": 12,
+          "image": {
+            "path": "by-machine/williams.the-flintstones.1994/ipdb-888/rendered-300/p-106.png",
+            "pixels": [
+              2480,
+              3505
+            ],
+            "root": "manuals",
+            "sha256": "8baee79e952ad2c1e0c9ce326794bb79ceb349694ba52c5d1077980e68fded76"
+          },
+          "locator": "Williams_1994_The_Flintstones_English_Manual.pdf PDF 106, lamps, printed 2-41: Lamp Locations drawing"
+        },
+        "pdf-108": {
+          "callout_fit_pairs": 35,
+          "callout_loo_max": 0.0289,
+          "callout_pairs": 35,
+          "control_loo_max": 0.0057,
+          "control_rms": 0.0022,
+          "controls": 12,
+          "image": {
+            "path": "by-machine/williams.the-flintstones.1994/ipdb-888/rendered-300/p-108.png",
+            "pixels": [
+              2480,
+              3505
+            ],
+            "root": "manuals",
+            "sha256": "c488f6581a896141657b326baafde8c5b0539ed316e43e6bb89091f964fa8de7"
+          },
+          "locator": "Williams_1994_The_Flintstones_English_Manual.pdf PDF 108, switches, printed 2-43: Switch Locations drawing"
+        },
+        "pdf-110": {
+          "callout_fit_pairs": 23,
+          "callout_loo_max": 0.0393,
+          "callout_pairs": 23,
+          "control_loo_max": 0.0076,
+          "control_rms": 0.0027,
+          "controls": 12,
+          "image": {
+            "path": "by-machine/williams.the-flintstones.1994/ipdb-888/rendered-300/p-110.png",
+            "pixels": [
+              2480,
+              3505
+            ],
+            "root": "manuals",
+            "sha256": "a7ec7c354c2030aa7952962c91a9548b36f37aeb48f539baeff1c2b2c0b79a2f"
+          },
+          "locator": "Williams_1994_The_Flintstones_English_Manual.pdf PDF 110, coils and flashers, printed 2-45: Solenoid/Flasher Locations drawing"
+        }
+      },
+      "read_by": {
+        "date": "2026-12-24",
+        "transcription": "separate reading passes that saw only the page renders, without table data",
+        "verification": "the curator fitted each page on jet bumpers, lane slots and flipper pivots and compared every callout with the table; where a leader ends at the edge of a drawn part, the read is the middle of the part and leader_end keeps the end"
+      },
+      "retained_artifacts": {
+        "directory": "williams.the-flintstones.1994/placement-reads",
+        "manifest_sha256": "de03ac77e0329187be037143cb399299aa678279115976bd9f2c1471e4f571b0"
+      },
+      "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.04 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
+      "seed": "tools/seeds/williams/the-flintstones-1994-callouts.json",
+      "seed_sha256": "02429982a965ba7726592520d7cb3ef987c4b18ad48ed226d04eb8273b294c76",
+      "validated": 105
+    },
+    "follows": {
+      "device.lower-left-flipper-hold.effect": "device.lower-left-flipper-power.effect",
+      "device.lower-right-flipper-hold.effect": "device.lower-right-flipper-power.effect",
+      "device.top-popper.effect": "switch.matrix-36.sensor",
+      "device.upper-right-flipper-hold.effect": "device.upper-right-flipper-power.effect"
+    },
+    "photo_register": {
+      "limit": 0.02,
+      "pages": {
+        "A1": {
+          "board": "board of post 2000400",
+          "controls": 37,
+          "image_sha256": "c6bcdd3f89ba7bef6aec6464f856ef25bdb0a362be691d58341a4598a1e212f9",
+          "leave_one_out_max": 0.0135,
+          "locator": "underside with the lamp boards fitted, no harness",
+          "residual_max": 0.0124
+        },
+        "A3": {
+          "board": "board of post 2000400",
+          "controls": 10,
+          "image_sha256": "7799a79ce4b360bce947e5daec2cfc2a03444ab02222b1b04232b686702cab4d",
+          "leave_one_out_max": 0.0231,
+          "locator": "finished underside of the same board",
+          "residual_max": 0.008
+        },
+        "E1": {
+          "board": "machine of post 4654762",
+          "controls": 17,
+          "image_sha256": "32265f81ff40cc993e6bf7e2759addf72f1642efce386e3e9186b3c691fc0e66",
+          "leave_one_out_max": 0.0041,
+          "locator": "underside with the lamp boards removed, front end up",
+          "residual_max": 0.0031
+        },
+        "E2": {
+          "board": "machine of post 4654762",
+          "controls": 14,
+          "image_sha256": "804d031a236941d481fc650a2326b97433299e1de0f921b449bbd1accbe3d237",
+          "leave_one_out_max": 0.0076,
+          "locator": "the same underside, rear end up",
+          "residual_max": 0.006
+        },
+        "M6": {
+          "board": "left board of post 1915996",
+          "controls": 68,
+          "image_sha256": "092ca7b38ec68a0c815c9dec12810d5ba26adc62cdf92f8e5e6a3097d3dd2a74",
+          "leave_one_out_max": 0.0142,
+          "locator": "undersides of two bare boards side by side, read on the left one",
+          "residual_max": 0.0138
+        },
+        "M8": {
+          "board": "board of post 2000400",
+          "controls": 64,
+          "image_sha256": "2fbf27b0e1ba983419e0ab5eca7c498de0cb9fd550a41cfc692f3dacfa0051b8",
+          "leave_one_out_max": 0.0159,
+          "locator": "bare underside before anything was fitted",
+          "residual_max": 0.0153
+        },
+        "picture": {
+          "controls": 0,
+          "image_sha256": "aa82669d952fe6e2eb39695d9b4dc82ba20693791dbb643e52c81cd5259246e5",
+          "locator": "the table's flat picture of the bare playfield; h: centroid of an opening, i: centre of a plastic window, window NN: centre of the insert of lamp NN (L and R: the left and the right one)"
+        }
+      },
+      "positions": {
+        "device.boulder-machine-flasher.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0079,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0005,
+              "page": "E1"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0029,
+              "page": "E2"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0026,
+              "page": "M6"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0013,
+              "page": "M8"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h12",
+          "x": 0.129,
+          "y": 0.098
+        },
+        "device.dig-millions-flasher.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0131,
+              "page": "E1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0154,
+              "page": "E2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "i4",
+          "x": 0.596,
+          "y": 0.198
+        },
+        "device.freds-choice-flasher.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0062,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0016,
+              "page": "E1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0068,
+              "page": "E2"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0075,
+              "page": "M8"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0041,
+              "page": "E1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0077,
+              "page": "E2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h27",
+          "x": 0.238,
+          "y": 0.439
+        },
+        "device.lower-left-flipper-power.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0045,
+              "page": "M6"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0081,
+              "page": "M8"
+            },
+            {
+              "object": "FlipperLeft",
+              "offset": 0.0004
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h57",
+          "x": 0.286,
+          "y": 0.854
+        },
+        "device.lower-right-flipper-power.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0099,
+              "page": "M6"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0082,
+              "page": "M8"
+            },
+            {
+              "object": "FlipperRight",
+              "offset": 0.0002
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h58",
+          "x": 0.623,
+          "y": 0.854
+        },
+        "device.popper-ramp-flasher.emitter.1": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0011,
+              "page": "E2"
+            }
+          ],
+          "enclosed": false,
+          "page": "E1",
+          "read": "flasher socket 20 left",
+          "x": 0.045,
+          "y": 0.618
+        },
+        "device.popper-ramp-flasher.emitter.2": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0022,
+              "page": "E2"
+            }
+          ],
+          "enclosed": false,
+          "page": "E1",
+          "read": "flasher socket 20 right",
+          "x": 0.861,
+          "y": 0.619
+        },
+        "device.under-left-ramp-flasher.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0078,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0081,
+              "page": "M8"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0041,
+              "page": "A3"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h26",
+          "x": 0.137,
+          "y": 0.403
+        },
+        "device.under-right-ramp-flasher.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0005,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0024,
+              "page": "M8"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0058,
+              "page": "A3"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0056,
+              "page": "E1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0041,
+              "page": "E2"
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h20",
+          "x": 0.724,
+          "y": 0.302
+        },
+        "device.upper-right-flipper-power.effect": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0035,
+              "page": "M6"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0036,
+              "page": "M8"
+            },
+            {
+              "object": "FlipperRight1",
+              "offset": 0.0003
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h30",
+          "x": 0.843,
+          "y": 0.501
+        },
+        "lamp.matrix-11.emitter": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0077,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 11",
+              "offset": 0.0005
+            }
+          ],
+          "enclosed": false,
+          "page": "picture",
+          "read": "window 11",
+          "x": 0.603,
+          "y": 0.047
+        },
+        "lamp.matrix-12.emitter": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0113,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 12",
+              "offset": 0.0003
+            }
+          ],
+          "enclosed": false,
+          "page": "picture",
+          "read": "window 12",
+          "x": 0.699,
+          "y": 0.042
+        },
+        "lamp.matrix-13.emitter": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0135,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 13",
+              "offset": 0.0007
+            }
+          ],
+          "enclosed": false,
+          "page": "picture",
+          "read": "window 13",
+          "x": 0.792,
+          "y": 0.037
+        },
+        "lamp.matrix-15.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0125,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0042,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 15",
+              "offset": 0.0011
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 15",
+          "x": 0.478,
+          "y": 0.521
+        },
+        "lamp.matrix-16.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0143,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0079,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 16",
+              "offset": 0.0045
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 16",
+          "x": 0.481,
+          "y": 0.56
+        },
+        "lamp.matrix-17.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0133,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.004,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 17",
+              "offset": 0.0013
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 17",
+          "x": 0.477,
+          "y": 0.598
+        },
+        "lamp.matrix-18.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0152,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0056,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 18",
+              "offset": 0.0029
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 18",
+          "x": 0.477,
+          "y": 0.64
+        },
+        "lamp.matrix-21.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0062,
+              "page": "A1"
+            },
+            {
+              "object": "lamp 21",
+              "offset": 0.0009
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 21",
+          "x": 0.233,
+          "y": 0.23
+        },
+        "lamp.matrix-22.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0098,
+              "page": "A1"
+            },
+            {
+              "object": "lamp 22",
+              "offset": 0.0018
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 22",
+          "x": 0.288,
+          "y": 0.225
+        },
+        "lamp.matrix-24.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.011,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0088,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 24",
+              "offset": 0.001
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 24",
+          "x": 0.409,
+          "y": 0.212
+        },
+        "lamp.matrix-25.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0013,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 25",
+              "offset": 0.002
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 25",
+          "x": 0.409,
+          "y": 0.247
+        },
+        "lamp.matrix-26.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0037,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 26",
+              "offset": 0.001
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 26",
+          "x": 0.408,
+          "y": 0.272
+        },
+        "lamp.matrix-27.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0054,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 27",
+              "offset": 0.0014
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 27",
+          "x": 0.264,
+          "y": 0.292
+        },
+        "lamp.matrix-28.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0098,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 28",
+              "offset": 0.0077
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 28",
+          "x": 0.235,
+          "y": 0.271
+        },
+        "lamp.matrix-32.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0164,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0084,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 32",
+              "offset": 0.0109
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 32",
+          "x": 0.319,
+          "y": 0.705
+        },
+        "lamp.matrix-33.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0177,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0042,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 33",
+              "offset": 0.0112
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 33",
+          "x": 0.364,
+          "y": 0.693
+        },
+        "lamp.matrix-34.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0175,
+              "page": "A1"
+            },
+            {
+              "object": "lamp 34",
+              "offset": 0.0071
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 34",
+          "x": 0.419,
+          "y": 0.689
+        },
+        "lamp.matrix-35.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0169,
+              "page": "A1"
+            },
+            {
+              "object": "lamp 35",
+              "offset": 0.0025
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 35",
+          "x": 0.483,
+          "y": 0.689
+        },
+        "lamp.matrix-36.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0153,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0076,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 36",
+              "offset": 0.0063
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 36",
+          "x": 0.534,
+          "y": 0.69
+        },
+        "lamp.matrix-37.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0177,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0104,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 37",
+              "offset": 0.0083
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 37",
+          "x": 0.585,
+          "y": 0.706
+        },
+        "lamp.matrix-41.emitter.1": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.015,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 41L",
+              "offset": 0.0061
+            }
+          ],
+          "enclosed": false,
+          "page": "picture",
+          "read": "window 41L",
+          "x": 0.106,
+          "y": 0.672
+        },
+        "lamp.matrix-44.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0091,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 44",
+              "offset": 0.0024
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 44",
+          "x": 0.361,
+          "y": 0.51
+        },
+        "lamp.matrix-51.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0035,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 51",
+              "offset": 0.0047
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 51",
+          "x": 0.29,
+          "y": 0.655
+        },
+        "lamp.matrix-52.emitter.1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0091,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 52L",
+              "offset": 0.0026
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 52L",
+          "x": 0.129,
+          "y": 0.59
+        },
+        "lamp.matrix-52.emitter.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0083,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 52R",
+              "offset": 0.0019
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 52R",
+          "x": 0.779,
+          "y": 0.589
+        },
+        "lamp.matrix-53.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0054,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 53",
+              "offset": 0.0009
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 53",
+          "x": 0.305,
+          "y": 0.551
+        },
+        "lamp.matrix-54.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0048,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 54",
+              "offset": 0.0016
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 54",
+          "x": 0.327,
+          "y": 0.583
+        },
+        "lamp.matrix-55.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0108,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 55",
+              "offset": 0.0077
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 55",
+          "x": 0.247,
+          "y": 0.572
+        },
+        "lamp.matrix-56.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0081,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 56",
+              "offset": 0.0067
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 56",
+          "x": 0.263,
+          "y": 0.602
+        },
+        "lamp.matrix-57.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0081,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 57",
+              "offset": 0.0076
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 57",
+          "x": 0.281,
+          "y": 0.63
+        },
+        "lamp.matrix-58.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0099,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 58",
+              "offset": 0.0008
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 58",
+          "x": 0.138,
+          "y": 0.567
+        },
+        "lamp.matrix-61.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0103,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 61",
+              "offset": 0.0048
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 61",
+          "x": 0.176,
+          "y": 0.598
+        },
+        "lamp.matrix-62.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0122,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 62",
+              "offset": 0.0041
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 62",
+          "x": 0.21,
+          "y": 0.634
+        },
+        "lamp.matrix-63.emitter.1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0101,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 63L",
+              "offset": 0.0042
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 63L",
+          "x": 0.13,
+          "y": 0.614
+        },
+        "lamp.matrix-63.emitter.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0116,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 63R",
+              "offset": 0.003
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 63R",
+          "x": 0.778,
+          "y": 0.614
+        },
+        "lamp.matrix-64.emitter.1": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0108,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 64L",
+              "offset": 0.0042
+            }
+          ],
+          "enclosed": false,
+          "page": "picture",
+          "read": "window 64L",
+          "x": 0.13,
+          "y": 0.639
+        },
+        "lamp.matrix-64.emitter.2": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0123,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 64R",
+              "offset": 0.0044
+            }
+          ],
+          "enclosed": false,
+          "page": "picture",
+          "read": "window 64R",
+          "x": 0.778,
+          "y": 0.638
+        },
+        "lamp.matrix-65.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0062,
+              "page": "E1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0042,
+              "page": "E2"
+            },
+            {
+              "object": "lamp 65",
+              "offset": 0.0023
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 65",
+          "x": 0.409,
+          "y": 0.165
+        },
+        "lamp.matrix-71.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0082,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 71",
+              "offset": 0.0011
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 71",
+          "x": 0.721,
+          "y": 0.458
+        },
+        "lamp.matrix-72.emitter.1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.007,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 72L",
+              "offset": 0.0009
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 72L",
+          "x": 0.226,
+          "y": 0.359
+        },
+        "lamp.matrix-72.emitter.2": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0142,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0072,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 72R",
+              "offset": 0.0013
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 72R",
+          "x": 0.819,
+          "y": 0.418
+        },
+        "lamp.matrix-73.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.013,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0029,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 73",
+              "offset": 0.0023
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 73",
+          "x": 0.637,
+          "y": 0.461
+        },
+        "lamp.matrix-74.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0179,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0129,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 74",
+              "offset": 0.0088
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 74",
+          "x": 0.643,
+          "y": 0.43
+        },
+        "lamp.matrix-75.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0119,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0021,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 75",
+              "offset": 0.0023
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 75",
+          "x": 0.624,
+          "y": 0.49
+        },
+        "lamp.matrix-76.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0023,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 76",
+              "offset": 0.006
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 76",
+          "x": 0.617,
+          "y": 0.519
+        },
+        "lamp.matrix-77.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0196,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0073,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 77",
+              "offset": 0.0023
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 77",
+          "x": 0.74,
+          "y": 0.426
+        },
+        "lamp.matrix-78.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0136,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0087,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 78",
+              "offset": 0.0002
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 78",
+          "x": 0.799,
+          "y": 0.444
+        },
+        "lamp.matrix-81.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0167,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.007,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 81",
+              "offset": 0.0031
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 81",
+          "x": 0.264,
+          "y": 0.326
+        },
+        "lamp.matrix-82.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0188,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0055,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 82",
+              "offset": 0.0032
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 82",
+          "x": 0.313,
+          "y": 0.353
+        },
+        "lamp.matrix-83.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0148,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0021,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 83",
+              "offset": 0.0021
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 83",
+          "x": 0.272,
+          "y": 0.384
+        },
+        "lamp.matrix-84.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0147,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0036,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 84",
+              "offset": 0.0025
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 84",
+          "x": 0.315,
+          "y": 0.401
+        },
+        "lamp.matrix-85.emitter": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0028,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 85",
+              "offset": 0.0065
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 85",
+          "x": 0.785,
+          "y": 0.464
+        },
+        "lamp.matrix-86.emitter.1": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0155,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0056,
+              "page": "A3"
+            },
+            {
+              "object": "lamp 86L",
+              "offset": 0.0045
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "window 86L",
+          "x": 0.356,
+          "y": 0.422
+        },
+        "switch.matrix-27.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0031,
+              "page": "A1"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0002,
+              "page": "E1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0022,
+              "page": "M6"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0007,
+              "page": "M8"
+            },
+            {
+              "object": "Sw27",
+              "offset": 0.0021
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h3",
+          "x": 0.087,
+          "y": 0.068
+        },
+        "switch.matrix-28.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0013,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0005,
+              "page": "E1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0011,
+              "page": "E2"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.001,
+              "page": "M6"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0005,
+              "page": "M8"
+            },
+            {
+              "object": "Sw28",
+              "offset": 0.0037
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h17",
+          "x": 0.141,
+          "y": 0.169
+        },
+        "switch.matrix-36.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0024,
+              "page": "M6"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0026,
+              "page": "M8"
+            },
+            {
+              "object": "Kicker36",
+              "offset": 0.0003
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h6",
+          "x": 0.324,
+          "y": 0.076
+        },
+        "switch.matrix-48.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0009,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0005,
+              "page": "M6"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0012,
+              "page": "M8"
+            },
+            {
+              "object": "Sw48",
+              "offset": 0.0034
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h14",
+          "x": 0.414,
+          "y": 0.122
+        },
+        "switch.matrix-66.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0024,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.001,
+              "page": "M6"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0031,
+              "page": "M8"
+            },
+            {
+              "object": "Sw66",
+              "offset": 0.0006
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h11",
+          "x": 0.605,
+          "y": 0.097
+        },
+        "switch.matrix-67.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0028,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0005,
+              "page": "M6"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0039,
+              "page": "M8"
+            },
+            {
+              "object": "Sw67",
+              "offset": 0.0012
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h9",
+          "x": 0.7,
+          "y": 0.092
+        },
+        "switch.matrix-68.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0007,
+              "page": "M6"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0055,
+              "page": "M8"
+            },
+            {
+              "object": "Sw68",
+              "offset": 0.003
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h7",
+          "x": 0.793,
+          "y": 0.087
+        },
+        "switch.matrix-71.sensor": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0106,
+              "page": "A1"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0019,
+              "page": "M6"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0087,
+              "page": "M8"
+            },
+            {
+              "object": "Sw71",
+              "offset": 0.0001
+            }
+          ],
+          "enclosed": false,
+          "extrapolation": {
+            "disagreement": 0.007,
+            "pages": {
+              "M6": {
+                "beyond_hull": 0.0425,
+                "held_out": 7,
+                "hold_out_distance": 0.0894,
+                "worst_held_out_error": 0.0109
+              },
+              "M8": {
+                "beyond_hull": 0.0481,
+                "held_out": 9,
+                "hold_out_distance": 0.1002,
+                "worst_held_out_error": 0.0077
+              }
+            }
+          },
+          "page": "picture",
+          "read": "h50",
+          "x": 0.064,
+          "y": 0.742
+        },
+        "switch.matrix-72.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0023,
+              "page": "M6"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.004,
+              "page": "M8"
+            },
+            {
+              "object": "Sw72",
+              "offset": 0.0
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h49",
+          "x": 0.136,
+          "y": 0.742
+        },
+        "switch.matrix-73.sensor": {
+          "checks": [
+            {
+              "enclosed": true,
+              "offset": 0.0022,
+              "page": "A1"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.0009,
+              "page": "M6"
+            },
+            {
+              "enclosed": true,
+              "offset": 0.001,
+              "page": "M8"
+            },
+            {
+              "object": "Sw73",
+              "offset": 0.0012
+            }
+          ],
+          "enclosed": true,
+          "page": "picture",
+          "read": "h52",
+          "x": 0.775,
+          "y": 0.743
+        },
+        "switch.matrix-74.sensor": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0019,
+              "page": "M6"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0015,
+              "page": "M8"
+            },
+            {
+              "object": "Sw74",
+              "offset": 0.0011
+            }
+          ],
+          "enclosed": false,
+          "extrapolation": {
+            "disagreement": 0.0006,
+            "pages": {
+              "M6": {
+                "beyond_hull": 0.0456,
+                "held_out": 8,
+                "hold_out_distance": 0.0924,
+                "worst_held_out_error": 0.0127
+              },
+              "M8": {
+                "beyond_hull": 0.0453,
+                "held_out": 7,
+                "hold_out_distance": 0.0953,
+                "worst_held_out_error": 0.0124
+              }
+            }
+          },
+          "page": "picture",
+          "read": "h51",
+          "x": 0.847,
+          "y": 0.743
+        },
+        "switch.matrix-75.sensor": {
+          "checks": [
+            {
+              "enclosed": false,
+              "offset": 0.0105,
+              "page": "A1"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0008,
+              "page": "M6"
+            },
+            {
+              "enclosed": false,
+              "offset": 0.0105,
+              "page": "M8"
+            },
+            {
+              "object": "Sw75",
+              "offset": 0.0011
+            }
+          ],
+          "enclosed": false,
+          "extrapolation": {
+            "disagreement": 0.0107,
+            "pages": {
+              "M6": {
+                "beyond_hull": 0.0607,
+                "held_out": 4,
+                "hold_out_distance": 0.142,
+                "worst_held_out_error": 0.0043
+              },
+              "M8": {
+                "beyond_hull": 0.068,
+                "held_out": 3,
+                "hold_out_distance": 0.142,
+                "worst_held_out_error": 0.0111
+              }
+            }
+          },
+          "page": "picture",
+          "read": "h5",
+          "x": 0.908,
+          "y": 0.075
+        }
+      },
+      "read_by": "separate reading passes that saw the pictures and numbered openings, but neither the lamp numbers nor any coordinate; the openings of the picture are computed from its transparency",
+      "rejected_reads": {
+        "A1": {
+          "11": "black socket read 0.035 from the window",
+          "12": "black socket read 0.034 from the window",
+          "13": "black socket read 0.037 from the window",
+          "28": "black socket read 0.024 from the window"
+        },
+        "A3": {
+          "21": "black socket read 0.028 from the window",
+          "41R": "metal socket read 0.023 from the window",
+          "66": "metal socket and bulb read 0.023 and 0.009 from the window, but the window itself is a control of this photograph and without it the lamp lies outside the controls"
+        },
+        "M8": {
+          "h21": "read 0.040 from the opening by the fit of the other controls; a misread"
+        }
+      },
+      "seed": "tools/seeds/williams/the-flintstones-1994-photo-register.json",
+      "sha256": "40f2189e94f299ee0fb0ecd12c630a61aab8e47ce7aa215a4f88fa012ce3f7f2"
+    },
+    "retained_folders": {
+      "williams.the-flintstones.1994/photos": "2b92e854a3523130e6929207b4a526ccfe0ab1128aaceddcf3102bfce4f2e45f",
+      "williams.the-flintstones.1994/placement-reads": "de03ac77e0329187be037143cb399299aa678279115976bd9f2c1471e4f571b0"
+    }
+  },
+  "placement_count": 151,
   "projections": [
     {
       "address": 31,
@@ -364,51 +2374,47 @@
       "reason": "Projected to the mean of the four 4-bank drop targets (HitTarget Sw41-Sw44): the reset coil sits under the bank and the retained table models no coil object."
     }
   ],
-  "resolved_input_addresses": [],
-  "resolved_output_bindings": [],
-  "source_hashes": {
-    "embedded_script_sha256": "352efc7660b8257df9f3534c5b01262de8ce10934047907e1a5a8e64e124f94d",
-    "manual_sha256": "6c615147ac98e217585858ad17c2dfc56d86897ee6934ea03f2e58a1599d94bb",
-    "table_sha256": "88c7a36ade06cf2df8aa78e2ede85d040b11330e45dff69897cc3402f2105384"
-  },
-  "status": "observed",
-  "unplaced_output_bindings": [
-    {
-      "address": 0,
-      "group": "pinmame.output.gi"
-    },
-    {
-      "address": 1,
-      "group": "pinmame.output.gi"
-    },
-    {
-      "address": 2,
-      "group": "pinmame.output.gi"
-    },
-    {
-      "address": 3,
-      "group": "pinmame.output.gi"
-    },
-    {
-      "address": 4,
-      "group": "pinmame.output.gi"
-    },
-    {
-      "address": 11,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 12,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 13,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 14,
-      "group": "pinmame.output.lamp"
-    },
+  "resolved_input_addresses": [
+    15,
+    16,
+    17,
+    18,
+    26,
+    27,
+    28,
+    36,
+    37,
+    38,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    71,
+    72,
+    73,
+    74,
+    75,
+    77
+  ],
+  "resolved_output_bindings": [
     {
       "address": 15,
       "group": "pinmame.output.lamp"
@@ -434,10 +2440,6 @@
       "group": "pinmame.output.lamp"
     },
     {
-      "address": 23,
-      "group": "pinmame.output.lamp"
-    },
-    {
       "address": 24,
       "group": "pinmame.output.lamp"
     },
@@ -455,10 +2457,6 @@
     },
     {
       "address": 28,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 31,
       "group": "pinmame.output.lamp"
     },
     {
@@ -486,39 +2484,7 @@
       "group": "pinmame.output.lamp"
     },
     {
-      "address": 38,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 41,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 42,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 43,
-      "group": "pinmame.output.lamp"
-    },
-    {
       "address": 44,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 45,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 46,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 47,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 48,
       "group": "pinmame.output.lamp"
     },
     {
@@ -566,23 +2532,7 @@
       "group": "pinmame.output.lamp"
     },
     {
-      "address": 64,
-      "group": "pinmame.output.lamp"
-    },
-    {
       "address": 65,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 66,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 67,
-      "group": "pinmame.output.lamp"
-    },
-    {
-      "address": 68,
       "group": "pinmame.output.lamp"
     },
     {
@@ -638,8 +2588,56 @@
       "group": "pinmame.output.lamp"
     },
     {
-      "address": 86,
-      "group": "pinmame.output.lamp"
+      "address": 2,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 3,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 4,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 5,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 6,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 9,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 10,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 11,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 12,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 13,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 14,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 15,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 16,
+      "group": "pinmame.output.solenoid"
     },
     {
       "address": 17,
@@ -650,19 +2648,15 @@
       "group": "pinmame.output.solenoid"
     },
     {
-      "address": 19,
-      "group": "pinmame.output.solenoid"
-    },
-    {
       "address": 20,
       "group": "pinmame.output.solenoid"
     },
     {
-      "address": 21,
+      "address": 22,
       "group": "pinmame.output.solenoid"
     },
     {
-      "address": 22,
+      "address": 23,
       "group": "pinmame.output.solenoid"
     },
     {
@@ -678,8 +2672,60 @@
       "group": "pinmame.output.solenoid"
     },
     {
-      "address": 36,
+      "address": 33,
       "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 34,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 35,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 45,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 46,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 47,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 48,
+      "group": "pinmame.output.solenoid"
+    }
+  ],
+  "source_hashes": {
+    "embedded_script_sha256": "352efc7660b8257df9f3534c5b01262de8ce10934047907e1a5a8e64e124f94d",
+    "manual_sha256": "6c615147ac98e217585858ad17c2dfc56d86897ee6934ea03f2e58a1599d94bb",
+    "table_sha256": "88c7a36ade06cf2df8aa78e2ede85d040b11330e45dff69897cc3402f2105384"
+  },
+  "status": "observed",
+  "unplaced_output_bindings": [
+    {
+      "address": 0,
+      "group": "pinmame.output.gi"
+    },
+    {
+      "address": 1,
+      "group": "pinmame.output.gi"
+    },
+    {
+      "address": 2,
+      "group": "pinmame.output.gi"
+    },
+    {
+      "address": 3,
+      "group": "pinmame.output.gi"
+    },
+    {
+      "address": 4,
+      "group": "pinmame.output.gi"
     }
   ],
   "version": 1

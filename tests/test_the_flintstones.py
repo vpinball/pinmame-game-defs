@@ -14,6 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
+import drawing_callouts  # noqa: E402
+import the_flintstones_spatial as spatial  # noqa: E402
+
 DEFINITION_PATH = ROOT / "machines" / "partial" / "williams" / "the-flintstones-1994.json"
 SEED_PATH = ROOT / "tools" / "seeds" / "williams" / "the-flintstones-1994.json"
 AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "williams" / "the-flintstones-1994.json"
@@ -246,9 +249,11 @@ class TheFlintstonesTests(unittest.TestCase):
 			physical = self.lamps[address]["physical"]
 			expected = 2 if address in TWIN_BULB_LAMPS else 1
 			self.assertEqual(expected, physical["quantity"], address)
-			# No table object marks a lamp socket, so no lamp is placed.
-			self.assertNotIn("spatial", self.lamps[address], address)
-			self.assertRegex(physical["notes"], r"marks? no socket", address)
+			self.assertEqual(expected, len(self.lamps[address]["spatial"]["placements"]), address)
+			self.assertRegex(physical["notes"], r"shows? no bulb mesh", address)
+			if expected == 2:
+				left, right = self.lamps[address]["spatial"]["placements"]
+				self.assertLess(left["x"], right["x"], address)
 		for address in (87, 88):
 			self.assertNotIn("quantity", self.lamps[address]["physical"])
 			self.assertEqual("cabinet_or_service", self.lamps[address]["spatial"]["reason"])
@@ -281,33 +286,72 @@ class TheFlintstonesTests(unittest.TestCase):
 	def test_observed_and_unplaced_records_are_exactly_the_disclosed_ones(self) -> None:
 		statuses = set()
 		unplaced = set()
+		observed = set()
 		ids = []
 		for device in self.definition["inputs"] + self.definition["outputs"]:
 			key = (device["binding"]["group"], device["binding"]["device"])
-			spatial = device.get("spatial")
-			if spatial is None:
+			placed = device.get("spatial")
+			if placed is None:
 				unplaced.add(key)
 				continue
-			if spatial["status"] == "not_applicable":
+			if placed["status"] == "not_applicable":
 				continue
-			statuses.add(spatial["status"])
-			for placement in spatial["placements"]:
+			statuses.add(placed["status"])
+			for placement in placed["placements"]:
 				ids.append(placement["id"])
 				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
 				self.assertEqual(round(placement["x"], 6), placement["x"])
 				self.assertEqual(round(placement["y"], 6), placement["y"])
-				self.assertEqual(spatial["status"], placement["provenance"]["status"])
-		self.assertEqual({"observed"}, statuses)
+			held = {placement["id"] for placement in placed["placements"] if placement["provenance"]["status"] == "observed"}
+			self.assertEqual("observed" if held else "validated", placed["status"], device["id"])
+			observed |= held
+		self.assertEqual({"observed", "validated"}, statuses)
 		self.assertEqual(len(ids), len(set(ids)))
-		expected = {("pinmame.output.solenoid", address) for address in PLAYFIELD_FLASHERS | {36}}
-		expected |= {("pinmame.output.gi", address) for address in range(5)}
-		expected |= {("pinmame.output.lamp", address) for address in MATRIX_ADDRESSES - {87, 88}}
+		expected = {("pinmame.output.gi", address) for address in range(5)}
 		self.assertEqual(expected, unplaced)
 		report = load_json(SPATIAL_REPORT_PATH)
 		self.assertEqual(sorted(({"group": group, "address": address} for group, address in expected), key=lambda item: (item["group"], item["address"])), report["unplaced_output_bindings"])
-		self.assertEqual([], report["resolved_input_addresses"])
-		self.assertEqual([], report["resolved_output_bindings"])
+		self.assertEqual((151, 117), (len(ids), len(ids) - len(observed)))
 		self.assertEqual(len(ids), report["placement_count"])
+		listed = [name for entry in report["open_places"] for name in entry["placements"]]
+		self.assertEqual(sorted(observed), sorted(listed))
+		self.assertTrue(all(entry["closes_with"] for entry in report["open_places"]))
+
+	def test_only_lamps_with_a_photographed_socket_are_validated(self) -> None:
+		photos, callouts = spatial.read_seeds(ROOT)
+		rows, _ = spatial.resolve(photos)
+		sockets = {name for name, row in rows.items() if name.startswith("lamp.") and row["settled"]}
+		validated = {placement["id"] for address in MATRIX_ADDRESSES - {87, 88} for placement in self.lamps[address]["spatial"]["placements"] if placement["provenance"]["status"] == "validated"}
+		self.assertEqual(sockets, validated)
+		self.assertEqual(47, len(validated))
+		for name in sockets:
+			reads = [check["read"] for check in photos["positions"][name]["checks"] if "page" in check]
+			self.assertTrue(any("socket" in read or "bulb" in read for read in reads), name)
+		self.assertEqual(set(), set(callouts["checks"]) & set(callouts["excluded_checks"]))
+
+	def test_drawing_checks_and_disagreements(self) -> None:
+		_, callouts = spatial.read_seeds(ROOT)
+		points = drawing_callouts.placements_of(self.definition)
+		self.assertEqual(0.04, callouts["limit"])
+		decisions = drawing_callouts.evaluate(callouts, points, callouts["limit"])["placements"]
+		self.assertTrue(all(decision["agrees"] for decision in decisions.values()))
+		self.assertLess(max(spatial.drop_targets(callouts, points)["offsets"].values()), 0.01)
+		swapped = {**points, "switch.matrix-41.sensor": points["switch.matrix-44.sensor"], "switch.matrix-44.sensor": points["switch.matrix-41.sensor"]}
+		with self.assertRaises(ValueError):
+			spatial.drop_targets(callouts, swapped)
+		for name in ("switch.matrix-28.sensor", "switch.matrix-76.sensor", "device.left-up-down-gate.effect", "device.top-diverter.effect"):
+			self.assertIn(name, callouts["excluded_checks"])
+		self.assertEqual({"device.flintstones-flasher.emitter", "device.dino-slide-flasher.emitter"}, set(callouts["measurements"]))
+		self.assertEqual("observed", self.solenoids[36]["spatial"]["status"])
+
+	def test_flasher_holes_are_told_apart(self) -> None:
+		# The table's lights for 17 and 28 stand near each other; the drawing and the sockets give 28 the right-hand hole.
+		self.assertLess(first_xy(self.solenoids[17])[0], first_xy(self.solenoids[28])[0])
+		for address in (17, 18, 20, 22, 24, 25, 28):
+			self.assertEqual("validated", self.solenoids[address]["spatial"]["status"], address)
+		for address in (22, 28):
+			self.assertEqual(2, self.solenoids[address]["physical"]["quantity"])
+			self.assertIn("second bulb has no coordinate", self.solenoids[address]["physical"]["notes"])
 
 	def test_projections_are_disclosed(self) -> None:
 		trough = first_xy(self.solenoids[1])
@@ -431,19 +475,22 @@ class TheFlintstonesRetainedEvidenceTests(unittest.TestCase):
 
 		curator.verify_extraction_manifest(self._root("PINMAME_VPX_SOURCES_ROOT"))
 
-	def test_lamp_lights_draw_no_bulb_so_no_lamp_is_placed(self) -> None:
+	def test_retained_photographs_drawings_and_table_objects_match_the_seeds(self) -> None:
+		value = os.environ.get("PINMAME_MANUALS_ROOT")
+		spatial.verify_external(ROOT, self._root("PINMAME_VPX_SOURCES_ROOT"), self._root("PINMAME_REVIEW_ARTIFACTS_ROOT"), Path(value) if value else None)
+
+	def test_lamp_lights_draw_no_bulb(self) -> None:
 		import curate_the_flintstones as curator
 
 		extraction = self._root("PINMAME_VPX_SOURCES_ROOT") / "williams" / "the-flintstones-1994" / "extracted-vpxtool"
 		lamps_collection = next(item["items"] for item in load_json(extraction / "collections.json") if item["name"] == "Lamps")
 		definition = load_json(DEFINITION_PATH)
 		lamps = by_address(definition, "outputs", "pinmame.output.lamp")
-		unplaced = {address: device for address, device in lamps.items() if address not in {87, 88}}
-		for address, device in sorted(unplaced.items()):
-			self.assertNotIn("spatial", device, address)
+		playfield = {address: device for address, device in lamps.items() if address not in {87, 88}}
+		for address, device in sorted(playfield.items()):
 			for name in curator.lamp_bulb_objects(address):
 				light = load_json(extraction / "gameitems" / f"Light.{name}.json")["Light"]
-				# The light the script binds is a bulb-mode light that shows no bulb mesh, so it marks no socket.
+				# The light the script binds is a bulb-mode light that shows no bulb mesh, so it marks no socket by itself.
 				self.assertTrue(light["is_bulb_light"], name)
 				self.assertFalse(light["show_bulb_mesh"], name)
 				self.assertEqual("", light["image"], name)

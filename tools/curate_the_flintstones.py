@@ -1,8 +1,8 @@
 """Curate the physical Williams The Flintstones (1994) machine definition.
 
 The builder is side-effect free and deterministic: every reviewed label, wiring detail and
-normalized coordinate is a literal below, so regeneration reproduces the canonical artifact
-byte-for-byte without reading the external evidence roots. ``--check`` refuses drift, and
+normalized coordinate is a literal below or in the two spatial seeds that ``the_flintstones_spatial`` reads,
+so regeneration reproduces the canonical artifact byte-for-byte without reading the external evidence roots. ``--check`` refuses drift, and
 ``--regenerate`` is the only path that writes the canonical definition, its pinned seed and the
 spatial audit.
 """
@@ -16,13 +16,13 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
+import the_flintstones_spatial
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
 
 ROOT = Path(__file__).resolve().parents[1]
-# Kept partial: every playfield coordinate comes from one community table and none was checked
-# against the factory location drawings, the flashers and G.I. strings have no socket coordinate,
-# and the left up/down gate's drawing callout disagrees with the table's gate.
+# Kept partial: no source assigns the general-illumination sockets to the five strings, and a few parts above or
+# behind the playfield and some lamp sockets are not shown clearly by any retained photograph.
 PARTIAL_PATH = ROOT / "machines/partial/williams/the-flintstones-1994.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/williams/the-flintstones-1994.json"
 DEFINITION_PATH = PARTIAL_PATH
@@ -45,6 +45,8 @@ VPX_TABLE_SOURCE = "vpx-table.the-flintstones-1-25-7"
 VPX_SCRIPT_SOURCE = "vpx-script.the-flintstones-1-25-7"
 VPX_EXTRACTION_SOURCE = "vpx-extraction.the-flintstones-1-25-7"
 CORPUS_SCRIPT_SOURCE = "vpx-script.the-flintstones-1-25-8"
+CALLOUT_SOURCE = the_flintstones_spatial.CALLOUT_SOURCE
+PHOTO_SOURCE = the_flintstones_spatial.PHOTOS
 
 MANUAL_NAME = "Williams_1994_The_Flintstones_English_Manual.pdf"
 MANUAL_SHA256 = "6c615147ac98e217585858ad17c2dfc56d86897ee6934ea03f2e58a1599d94bb"
@@ -465,8 +467,8 @@ LAMP_ASSEMBLIES = {
 }
 TWIN_BULB_LAMPS = {41, 52, 63, 64, 72, 86}
 # The bulb light the script's Lamps collection binds for each lamp, beside the LTnn insert overlay (a classic light drawing
-# g5k_insertsdim over the insert): an is_bulb_light Light without an image that shows no bulb mesh, so it marks no socket
-# and the lamp is not placed (docs/SPATIAL.md, picking the bulb). Two-bulb lamps list (left, right).
+# g5k_insertsdim over the insert): an is_bulb_light Light without an image that shows no bulb mesh. It does not mark a socket
+# by itself, so a lamp is validated only where photographs show its socket. Two-bulb lamps list (left, right).
 TWIN_BULB_OBJECTS = {41: ("LT41d", "LT41c"), 52: ("LT52d", "LT52c"), 63: ("LT63d", "LT63c"), 64: ("LT64d", "LT64c"), 72: ("LT72c", "LT72d"), 86: ("LT86d", "LT86c")}
 
 
@@ -863,6 +865,44 @@ def source_records() -> list[dict[str, Any]]:
 			"attribution": "g5k, 3rdAxis and DJRobX; corpus by sverrewl",
 			"rights": "NOASSERTION",
 		},
+		{
+			"id": CALLOUT_SOURCE,
+			"kind": "human_review",
+			"uri": f"internal:{the_flintstones_spatial.CALLOUTS.as_posix()}",
+			"sha256": _file_sha256(ROOT / the_flintstones_spatial.CALLOUTS),
+			"locator": (
+				"Comparison of the placements with the lamp, switch and coil/flasher location drawings on PDF 106, 108 and 110 (printed 2-41, "
+				"2-43 and 2-45), whose callouts were read separately on the retained 300 dpi renders. A placement whose own callout lies within "
+				"0.04 normalized under both fits of the page is confirmed (tools/drawing_callouts.py)."
+			),
+			"license": "NOASSERTION",
+			"attribution": "PinMAME game definitions contributors",
+		},
+		{
+			"id": PHOTO_SOURCE,
+			"kind": "human_review",
+			"uri": "https://pinside.com/pinball/forum/topic/flintstones-playfield-swap",
+			"acquired_at": "2026-12-24T20:41:13Z",
+			"sha256": the_flintstones_spatial.FOLDERS["photos"],
+			"locator": (
+				"Nine owners' photographs of The Flintstones playfields and their undersides; each post id is in its file name, and sources.json "
+				"beside them lists every page. The hash is the manifest's."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Pinside members; each post id is in its file name",
+			"rights": "NOASSERTION; retained for local research, not redistributed",
+			"excerpts": [
+				{
+					"id": "excerpt.the-flintstones.placement-method",
+					"locator": "Placement measurements on the photographs",
+					"path": f"{EXCERPT_PREFIX}/placement-method.md",
+					"sha256": _text_sha256(EXCERPT_DIRECTORY / "placement-method.md"),
+					"method": "manual",
+					"transcribed_by": "curator, summarizing the measurements in the spatial seeds",
+					"reviewed": True,
+				}
+			],
+		},
 	]
 
 
@@ -932,7 +972,9 @@ def _switch_notes(address: int, column: int, row: int) -> str:
 		notes += (
 			" Opto on the A-19103 4-bank drop target board, read through the A-18188 4-Bank Drop Target Assembly. The printed "
 			"matrix numbers the bank '#1-#4'; the ROM names 41-44 BED<R>OCK to BEDROC<K>, and the 4-bank lamps 45-48 carry the same "
-			"letters R-O-C-K from the rear left to the front right."
+			"letters R-O-C-K from the rear left to the front right. The Switch Locations drawing numbers the four targets the "
+			"other way round, 44 at the rear left and 41 at the front right; the ROM's names, the lamps 45-48 beside them on the "
+			"lamp drawing, the retained script and a photograph of the lettered targets (Pinside post 4646967) agree on this order."
 		)
 	if address in {45, 46, 47}:
 		notes += (
@@ -983,7 +1025,17 @@ def _switch_notes(address: int, column: int, row: int) -> str:
 			"its H-19142 exit switch cable."
 		)
 	if address == 76:
-		notes += " The ROM names it MACHINE ENTER: the upper right lane runs across the top of the playfield into the Boulder Machine."
+		notes += (
+			" The ROM names it MACHINE ENTER: the upper right lane runs across the top of the playfield into the Boulder Machine. "
+			"The retained table has it at the narrow slot left of the popper, in which a photograph (Pinside post 4646967) shows a "
+			"wire; the board has a second such slot right of the popper. The Switch Locations drawing instead marks a small square "
+			"at (0.185, 0.122), 0.106 away, so the placement stays observed."
+		)
+	if address == 28:
+		notes += (
+			" The Switch Locations drawing marks a small square 0.045 away, where the wood has no opening; the slot in the inner "
+			"left lane is the only one there."
+		)
 	if address == 56:
 		notes += " The target at the Dicta-Bird on the left side (A-18607-6)."
 	if address in SWITCH_PROJECTIONS:
@@ -1247,9 +1299,11 @@ def _solenoid_notes(address: int, printed_type: str) -> str:
 		)
 		if address == 36:
 			notes += (
-				" No coordinate is recorded: the solenoid/flasher location drawing's callout 36 ends at the rear left beside the "
-				"Boulder Machine (about x 0.21, y 0.02 by eye), while the retained script binds 36 to Gate4 at (0.516, 0.022) beside "
-				"the gate flap GateFlapLeft, about 0.3 of the table width away."
+				" Placement: retained table object Gate4, to which the script binds 36. Photographs of a machine's rear (Pinside post "
+				"4646967) show a flap gate with its actuator on the rear rail at this place, just right of the right end of the bare "
+				"wooden field around the popper, and a second one at the upper right, where gate 35 is. The location drawing ends the "
+				"dashed leader of callout 36 at the rear left, (0.269, 0.027), where nothing is drawn. The place on the rail was not "
+				"measured, so the placement stays observed."
 			)
 		else:
 			notes += " The location drawing's callout 35 ends at the upper right, where the retained table's Gate2 stands."
@@ -1269,6 +1323,31 @@ def _solenoid_notes(address: int, printed_type: str) -> str:
 	elif address in SOLENOID_OBJECTS:
 		notes += f" Placement: retained table object {SOLENOID_OBJECTS[address]}."
 	return notes
+
+
+# What the evidence says about the places of the playfield flashers beside the measurements.
+FLASHER_PLACES = {
+	17: " The location drawing marks it with a dashed circle on the left ramp, under which it stands.",
+	18: " The location drawing marks it with a dashed circle on the right ramp, under which it stands.",
+	19: (
+		" Placement: the small round socket in the apron at the lower right that the location drawing calls out. The ROM names it "
+		"BOTTOM ARCH FLS. The retained table instead has a bulb in the middle of the apron, at (0.518, 0.988), 0.278 away, and no "
+		"photograph found shows it, so the placement stays observed."
+	),
+	21: (
+		" Placement: the end of the drawing's leader at the panel behind the playfield, where nothing distinct is drawn. The retained "
+		"table has its bulb 0.035 away and behind the rear edge, at (0.425, -0.012). Neither is a measurement of the socket, so the "
+		"placement stays observed."
+	),
+	22: (
+		" Placement: the bulb in front of the bowling targets, which the location drawing calls out and the retained table models. "
+		"The second bulb has no coordinate: the drawing shows only one, and the table models another at (0.271, 0.188) without a check."
+	),
+	28: (
+		" Placement: the one bulb that the location drawing calls out. The second bulb has no coordinate: the retained script lights "
+		"places at (0.758, 0.396) and (0.468, 0.189) with this output, and no source names either as its socket."
+	),
+}
 
 
 def _flasher_notes(address: int, printed_type: str) -> str:
@@ -1316,11 +1395,7 @@ def _flasher_notes(address: int, printed_type: str) -> str:
 	)
 	if address in SOLENOID_CALLBACKS:
 		notes += f" Retained script: {SOLENOID_CALLBACKS[address]}."
-	if address not in BACKBOX_FLASHERS:
-		notes += (
-			" No coordinate is recorded: the retained table drives light objects (Fl17-Fl28 and full-playfield FlPf overlays) that "
-			"paint light rather than mark sockets, and no socket was measured on the location drawing."
-		)
+	notes += FLASHER_PLACES.get(address, "")
 	return notes
 
 
@@ -1369,6 +1444,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				extra["roles"] = ["cabinet.backbox-flasher"]
 				extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 			elif kind == "flasher" or address == 36:
+				# Placed by the_flintstones_spatial.
 				pass
 			else:
 				coordinate_refs: tuple[str, ...] = (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE) if address in SOLENOID_PROJECTIONS else (VPX_TABLE_SOURCE,)
@@ -1450,12 +1526,12 @@ def lamp_outputs() -> list[dict[str, Any]]:
 					notes += (
 						" Two sockets on one address: the lamp list prints a second, unnumbered row for the right-hand bulb and the "
 						f"drawing calls the number out twice. The retained table binds the bulb lights {left} (left) and {right} "
-						"(right), which show no bulb mesh, so they mark no socket and the lamp is not placed."
+						"(right), which show no bulb mesh."
 					)
 				else:
 					notes += (
-						f" The retained table binds the bulb light {lamp_bulb_objects(address)[0]}, which shows no bulb mesh, so it "
-						"marks no socket and the lamp is not placed."
+						f" The retained table binds the bulb light {lamp_bulb_objects(address)[0]}, which shows no "
+						"bulb mesh."
 					)
 				if address in {31, 34}:
 					notes += " One of the two C inserts of the CONCRETE row; the ROM numbers the letters left to right."
@@ -1496,8 +1572,8 @@ def gi_outputs() -> list[dict[str, Any]]:
 				"table is recorded; the retained script implements no case for this string."
 			)
 		notes += (
-			" No coordinate is recorded: the manual prints no per-string socket list and the retained table places no G.I. bulb per "
-			"string."
+			" No coordinate is recorded: the manual prints no per-string socket list, the retained table places no G.I. bulb per "
+			"string, and no photograph found resolves the wire colours at the sockets."
 		)
 		items.append(
 			_device(
@@ -1776,11 +1852,73 @@ def build() -> dict[str, Any]:
 		"knowledge": {"path": KNOWLEDGE_PATH, "status": "complete"},
 		"conflicts": [],
 	}
+	the_flintstones_spatial.apply(definition, ROOT)
 	identifiers = [device["id"] for device in definition["inputs"] + definition["outputs"]]
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
 	if duplicates:
 		raise RuntimeError(f"The Flintstones device identifiers are not unique: {duplicates}")
 	return definition
+
+
+# Everything that keeps the record partial: the placements that stay observed, what is known and what would settle them.
+OPEN_PLACES = [
+	{
+		"placements": [],
+		"known": (
+			"General-illumination strings 1-5 have no coordinate. The undersides show sockets, and the retained table's mesh draws bulbs, but no source "
+			"assigns them to the strings: the manual prints no socket list, and no photograph found resolves the wire colours."
+		),
+		"closes_with": "an owner's tracing of the strings, a photograph of the G.I. wiring with readable wire colours, or a film of the ROM's G.I. test (T.6), which lights one string at a time.",
+	},
+	{
+		"placements": [
+			"lamp.matrix-14.emitter", "lamp.matrix-23.emitter", "lamp.matrix-31.emitter", "lamp.matrix-38.emitter", "lamp.matrix-41.emitter.2", "lamp.matrix-42.emitter", "lamp.matrix-43.emitter",
+			"lamp.matrix-45.emitter", "lamp.matrix-46.emitter", "lamp.matrix-47.emitter", "lamp.matrix-48.emitter", "lamp.matrix-86.emitter.2",
+		],
+		"known": "The factory lamp drawing confirms the table's lights within 0.02, but cables, lamp boards or brackets hide the sockets on every photograph found, or the socket's read lies more than 0.02 from the window (the right DRAIN SAVE lamp).",
+		"closes_with": "photographs of the underside with the lamp boards fitted and the cables pulled aside, or of each lamp board together with holes of the wood.",
+	},
+	{
+		"placements": ["lamp.matrix-11.emitter", "lamp.matrix-12.emitter", "lamp.matrix-13.emitter", "lamp.matrix-41.emitter.1", "lamp.matrix-64.emitter.1", "lamp.matrix-64.emitter.2", "lamp.matrix-66.emitter"],
+		"known": "One photograph of the finished underside shows each socket near its window, but outside the readable holes that fix the photograph, so it does not count as a check.",
+		"closes_with": "a photograph of the underside of another machine with its lamp boards fitted that shows holes on the far side of these sockets.",
+	},
+	{
+		"placements": ["lamp.matrix-67.emitter", "lamp.matrix-68.emitter"],
+		"known": "Lamps near the bowling targets, placed at the table's lights. The lamp drawing gives 67 no leader and ends the leader of 68 0.084 from the table's light.",
+		"closes_with": "a photograph of the bowling targets from above or below that shows both bulbs.",
+	},
+	{
+		"placements": ["switch.matrix-31.sensor", "switch.matrix-32.sensor", "switch.matrix-33.sensor", "switch.matrix-34.sensor", "switch.matrix-35.sensor", "device.ball-trough.effect"],
+		"known": "The table models no trough parts; the five optos and the trough coil share the trough exit, and the drawings print their balloons over the trough without leaders.",
+		"closes_with": "a photograph of the trough with its two opto boards in the playfield and at least six recognizable holes around it.",
+	},
+	{
+		"placements": ["switch.matrix-25.sensor", "switch.matrix-78.sensor"],
+		"known": "Exit switches of the Boulder Machine and of the left ramp, placed at the table's triggers; the switch drawing prints no callout for either.",
+		"closes_with": "photographs of the machine and of the left ramp in place that show the switches and recognizable points of the board.",
+	},
+	{
+		"placements": ["switch.matrix-76.sensor"],
+		"known": "The table has the switch in the narrow slot left of the popper, and a photograph shows a wire in that slot; the switch drawing marks a square 0.106 away, at the exit of the Boulder Machine.",
+		"closes_with": "a photograph of the underside at the popper that shows which switch works in the slot, with its wires (Green-Violet and White-Blue).",
+	},
+	{
+		"placements": ["device.left-up-down-gate.effect", "device.top-diverter.effect"],
+		"known": "Gate and diverter at the panel behind the playfield. Photographs show the gate on the rear rail where the table has it, unmeasured; the drawing shows the diverter's coil 0.127 from the table's diverter.",
+		"closes_with": "two photographs of the rear panel from clearly different sides, each with at least twelve recognizable holes or inserts.",
+	},
+	{
+		"placements": ["device.flintstones-flasher.emitter", "device.dino-slide-flasher.emitter"],
+		"known": "Read on the factory drawing, which disagrees with the table's bulbs by 0.278 and 0.035.",
+		"closes_with": "photographs of the bottom arch and of the rear panel with these flashers visible.",
+	},
+	{
+		"placements": [],
+		"known": "The second playfield bulb of the Bowl-O-Rama flasher (22) and of the Fred's Choice flasher (28) has no coordinate; the drawing shows one bulb each.",
+		"closes_with": "a photograph of these flashers lit in the ROM's flasher test (T.5).",
+	},
+]
 
 
 def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
@@ -1817,21 +1955,9 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"version": 1,
 		"machine_id": definition["machine"]["id"],
 		"status": "observed",
-		"blockers": [
-			"Every placement comes from one community table's named objects and none was checked against the manual's switch, lamp "
-			"or solenoid location drawings, so all of them stay observed. Promotion needs a callout check of those drawings.",
-			"Lamps 11-86 have no coordinate: the retained table draws each insert with a classic LTnn overlay and binds a bulb-mode "
-			"light beside it (LTnna, LTnnc/LTnnd, LT67, LT68) that shows no bulb mesh, so neither marks a socket. Placing them needs "
-			"a reproducible measurement on the lamp location drawing or a table that models the insert bulbs.",
-			"Flashers 17-22, 24, 25 and 28 have no coordinate: the retained table drives light objects (Fl17-Fl28 and full-playfield "
-			"FlPf overlays) that paint light rather than mark sockets, and no socket was measured on the location drawing.",
-			"The Left Up/Down Gate (36) has no coordinate: the location drawing's callout 36 ends at the rear left beside the Boulder "
-			"Machine, about 0.3 of the table width from the Gate4 the retained script binds it to.",
-			"G.I. strings 1-5 have no coordinate: the manual prints no per-string socket list and the retained table places no G.I. "
-			"bulb per string.",
-			"The trough optos (31-35) are projected onto the trough exit and the drop-target reset coils (5, 6) onto the mean of "
-			"their bank's targets; the table models none of them.",
-		],
+		"blockers": [f"{entry['known']} Placements: {', '.join(entry['placements']) or 'none'}. Closes with: {entry['closes_with']}" for entry in OPEN_PLACES],
+		"open_places": OPEN_PLACES,
+		"photo_measurements": the_flintstones_spatial.summary(definition, ROOT),
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": 964.0, "bottom": 2162.0},
@@ -1873,44 +1999,48 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"excluded_object_classes": [
 			"Flasher lights Fl17-Fl28 and the full-playfield FlPf17-FlPf28 overlays, which paint flasher light and are not sockets.",
 			"Baked primitives whose object origin is not a device position (origins at 0,0 or outside the playfield); the four "
-			"primitives above are placed at their mesh's vertex bounds instead.",
+			"primitives above are placed at their mesh's vertex bounds and flasher 22 at one bulb of the bulb mesh instead.",
 			"The insert overlays LTnn (single-bulb lamps) and LTnna/LTnnb (two-bulb lamps): classic lights that draw the insert "
-			"image over the insert's outline. The bulb-mode lights the script binds beside them (LTnna, LTnnc/LTnnd, LT67, LT68) "
-			"show no bulb mesh, so they mark no socket either. The LT11b-LT13b Flasher ambience sprites lie off the playfield.",
+			"image over the insert's outline. The LT11b-LT13b Flasher ambience sprites lie off the playfield.",
 		],
 	}
 
 
 def render_spatial_report(report: dict[str, Any]) -> str:
+	photos, drawn = report["photo_measurements"]["photo_register"], report["photo_measurements"]["drawing_callouts"]
+	enclosed = sum(1 for item in photos["positions"].values() if item["enclosed"] or "extrapolation" in item)
 	lines = [
 		"# The Flintstones (Williams, 1994) spatial review",
 		"",
-		f"Status: {report['status']}. Every switch, coil and motor that has a playfield location is placed from the retained "
-		"table or carries a controlled `not_applicable` record, except the left up/down gate; the playfield lamps, the playfield "
-		"flashers and the G.I. strings have no coordinate. No placement was checked against the manual's location drawings, so every placement "
-		"stays `observed` and the record stays at `machines/partial/williams/the-flintstones-1994.json`.",
+		f"Status: {report['status']}. Every switch, coil, motor, lamp and playfield flasher has a placement or a controlled `not_applicable` record; the "
+		"five G.I. strings have none, so the record stays at `machines/partial/williams/the-flintstones-1994.json`.",
 		"",
 		f"The geometry source is the retained known-working `The Flintstones (Williams 1994) v1.25.7.vpx` (SHA-256 "
 		f"`{TABLE_SHA256}`); its embedded script (SHA-256 `{SCRIPT_SHA256}`) is the runtime binding authority. Exact playfield "
 		f"bounds are `{TABLE_BOUNDS}`; every table coordinate is x/964 and y/2162 rounded to six places.",
 		"",
-		"## Evidence decisions",
+		"## How the placements were checked",
 		"",
-		"- The embedded script is the runtime authority; the July 1994 operations manual and its two bulletins are the physical "
-		"inventory, construction and wiring authority; the game ROM's own name tables settle the semantic names where the printed "
-		"tables disagree; pinned PinMAME owns controller topology; the retained table supplies geometry for named objects.",
-		"- The script's InitLamps binds each light of its Lamps collection by the two digits of its name (LTnn), so every lamp "
-		"note names its objects. Neither the LTnn insert overlay nor the bulb-mode light beside it (is_bulb_light, no image, no "
-		"bulb mesh) marks a socket, so no lamp is placed.",
-		"- The trough optos, the drop-target reset coils and the two right flippers' shared button are documented in the "
-		"definition's device notes.",
-		"- Flashers 17-21 also light #906 backbox insert flashers, and 26/27 are backbox-only; G.I. strings 2-4 also feed #555 "
-		"backbox bulbs. None of those is placed.",
+		f"- **Photographs.** {enclosed} places are measured on the table's flat picture of the playfield and found again on photographs of undersides within "
+		f"{photos['limit']} (`{photos['seed']}`). They show two bare boards, one of them again with its lamp boards fitted and finished, and a second machine.",
+		f"- **Factory drawings.** {drawn['validated']} of {drawn['checked']} compared placements lie within {drawn['limit']} of their own callout on the lamp, switch and "
+		f"coil/flasher drawings (`{drawn['seed']}`). The drawings disagree with the table on switches 28 and 76, the numbers of targets 41-44, lamp 68, the top diverter's coil (8), "
+		"the left gate (36) and flashers 19 and 21; these are left out of that comparison and treated one by one in the device notes.",
+		"- A lamp is validated only where a photograph shows its socket below the window, because the table's insert lights show no bulb.",
+		"- The drawing numbers the 4-bank's targets 44 to 41 from the rear; the ROM's names, the lamps beside them, the script and a photograph of the letters give 41 to 44, "
+		f"which is recorded. By place, the targets lie within {max(drawn['drop_targets']['offsets'].values())} of the drawn ones.",
+		"- One of the two bare boards lacks the bulb holes of flashers 17, 18 and 28; the other board and the second machine have them.",
 		"",
-		"## Blockers",
-		"",
+		"| Photograph | Board | Controls | Largest leave-one-out error |",
+		"| --- | --- | ---: | ---: |",
 	]
-	lines += [f"- {blocker}" for blocker in report["blockers"]]
+	lines += [f"| {key}: {page['locator']} | {page['board']} | {page['controls']} | {page['leave_one_out_max']} |" for key, page in photos["pages"].items() if "board" in page]
+	lines += ["", "Three slots at the front lie outside the controls of both bare boards' photographs and are settled by the extrapolation rule in docs/SPATIAL.md:", ""]
+	lines += [f"- `{name}`: {the_flintstones_spatial.register.extrapolation_figures(item['extrapolation'])}." for name, item in photos["positions"].items() if "extrapolation" in item]
+	lines += ["", "## Open places", ""]
+	for entry in report["open_places"]:
+		names = ", ".join(f"`{name}`" for name in entry["placements"])
+		lines.append(f"- {entry['known']}{' ' + names + '.' if names else ''} *Closes with:* {entry['closes_with']}")
 	lines += ["", "## Explicit projections", ""]
 	lines += [f"- {entry['group']} {entry['address']}: {entry['reason']}" for entry in report["projections"]]
 	lines += [
@@ -1930,8 +2060,8 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"## Promotion decision",
 		"",
-		"Refused. `coverage.missing` is `[\"spatial_placement\"]`: every coordinate rests on one community table without a drawing "
-		"check, and the playfield flashers, the left up/down gate and the five G.I. strings are not placed at all.",
+		"Refused. `coverage.missing` is `[\"spatial_placement\"]`: the five G.I. strings have no socket positions, and the placements listed under "
+		"Open places are observed.",
 		"",
 		"## Retained evidence",
 		"",
@@ -1986,7 +2116,7 @@ def main() -> None:
 	mode.add_argument("--check", action="store_true", help="Refuse drift between the curator, the canonical definition, and the pinned seed")
 	mode.add_argument("--regenerate", action="store_true", help="Write the canonical definition, seed and spatial audit")
 	mode.add_argument("--write-extraction-manifest", action="store_true", help="Write the retained full-file VPX extraction manifest")
-	mode.add_argument("--verify-extraction", action="store_true", help="Verify the retained extraction against its pinned manifest identity")
+	mode.add_argument("--verify-extraction", action="store_true", help="Verify the retained extraction and the spatial seeds against the retained files")
 	args = parser.parse_args()
 	if args.write_extraction_manifest:
 		root = configured_vpx_sources_root(required=True)
@@ -1996,7 +2126,9 @@ def main() -> None:
 		root = configured_vpx_sources_root(required=True)
 		assert root is not None
 		verify_extraction_manifest(root)
-		print("The Flintstones retained extraction matches its pinned manifest identity.")
+		evidence = [Path(value) if value else None for value in (os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), os.environ.get("PINMAME_MANUALS_ROOT"))]
+		the_flintstones_spatial.verify_external(ROOT, root, *evidence)
+		print("The Flintstones retained extraction and spatial seeds match the retained files.")
 	elif args.check:
 		check(ROOT)
 	else:

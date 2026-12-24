@@ -3,10 +3,10 @@
 Coverage: **partial**. Every address is enumerated and named, and construction, polarity, mechanism
 and variant facts are validated from the factory operations manual, its two service bulletins, the game
 ROM's own name tables, pinned PinMAME and the retained known-working table, and no conflict is open. It
-stays partial on spatial placement alone: every coordinate comes from one community table and none was
-checked against the manual's location drawings; the playfield lamps and flashers have no socket
-coordinate; the left up/down gate's drawing callout and the table's gate disagree; and no G.I. string
-is placed.
+stays partial on spatial placement alone: no source assigns the general-illumination sockets to the five
+strings, and some lamp sockets, the trough parts and a few parts at the rear are placed but not confirmed.
+The other placements are confirmed by the manual's location drawings or by owners' photographs of three
+playfields.
 
 ## Identity and drivers
 
@@ -113,7 +113,9 @@ the exit at some wheel angles.
 - B-E-D: the A-16032-1 3-bank on the left, with B (47) at the rear and D (45) at the front, read by
   the optos of the A-13609 board and reset by solenoid 5.
 - R-O-C-K: the A-18188 4-bank in the centre, angled from R (41) at the rear left to K (44) at the front
-  right, read by the optos of the A-19103 board and reset by solenoid 6.
+  right, read by the optos of the A-19103 board and reset by solenoid 6. The switch location drawing
+  numbers these four targets the other way round; the ROM, the lamps beside them and the letters on the
+  real targets agree on R at the rear.
 - Completing either bank adds a CONCRETE letter (lamps 31-38); completing CONCRETE lights START
   MULTI-BALL. The BEDROCK mystery mode awards 100 million for completing both banks.
 
@@ -130,7 +132,8 @@ None of these has a position switch.
   lane dividers, just below the Drain Save lamps (41). Completing either side 3-bank lights DRAIN SAVE
   for a timed period (adjustment A.2 10, factory 5 seconds). The ROM's coil test calls them ramp
   diverters.
-- Right and Left Up/Down Gates (35, 36, A-17796): ball gates at the rear. The script lets the ball pass
+- Right and Left Up/Down Gates (35, 36, A-17796): flap gates on brackets at the rear rail, the left one
+  just right of the popper field and the right one at the upper right corner. The script lets the ball pass
   while the coil is on.
 
 ### Dicta-Bird
@@ -175,9 +178,7 @@ CHANGE or starts SEARCH AND RESCUE. The figure's travel is table-owned.
 
 ## What would complete the record
 
-A callout check of the manual's switch, lamp and solenoid location drawings against the table's
-coordinates, which would promote the placements from observed to validated; socket positions for
-lamps 11-86, whose table lights show no bulb mesh, and for flashers 17-22, 24, 25 and 28; a settled
-position for the left up/down gate (36), whose drawing callout ends near the Boulder Machine while the
-retained table's gate sits about a third of the playfield to the right; and per-string G.I. bulb
-positions.
+Positions for the sockets of the five G.I. strings, which no source assigns to the strings, and checks for the
+placements that stay observed: the lamp sockets that no photograph shows clearly, the trough parts, the
+switches of the Boulder Machine and the left ramp (25, 76, 78), the left up/down gate (36), the top
+diverter (8) and flashers 19 and 21. The spatial report lists each with what would settle it.
