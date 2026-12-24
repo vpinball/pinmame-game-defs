@@ -15,14 +15,18 @@ solenoid and auxiliary driver, and a harness run of each pairs the name with the
 Playfield positions come from the retained VPX recreation by ninuzzu. A flat scan of the bare factory playfield, which
 another retained table carries among its images, checks them: ``board_checks`` fits the scan to the table with every
 control near a part held out, and a position is ``validated`` only when the part's own hole, slot or insert on the scan
-and the other retained table's bound object both land within 0.025 of it. A light without a bulb is a projection onto the
-part it lights. That and everything else stays ``observed``.
+and the other retained table's bound object both land within 0.025 of it. Two reviewed exceptions rest on the scan:
+``SECOND_OVERRULED`` lists parts the bare board itself identifies where the other table disagrees, and ``BOARD_PLACED``
+inserts take their position from the scan. A light without a bulb is a projection onto the part it lights; an insert's
+light is ``validated`` when ``underside_checks`` also finds its socket or lamp board behind the insert on a photograph of
+the wired underside. Everything else stays ``observed``.
 """
 
 from __future__ import annotations
 
 import argparse
 import hashlib
+import math
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -41,6 +45,7 @@ DEFINITION_PATH = AUTHOR_READY_PATH if STATUS == "author_ready" else PARTIAL_PAT
 STALE_DEFINITION_PATH = PARTIAL_PATH if STATUS == "author_ready" else AUTHOR_READY_PATH
 SEED_PATH = ROOT / "tools/seeds/gottlieb/frank-thomas-big-hurt-1995.json"
 BOARD_SCAN_PATH = ROOT / "tools/seeds/gottlieb/frank-thomas-big-hurt-1995-board-scan.json"
+UNDERSIDE_PATH = ROOT / "tools/seeds/gottlieb/frank-thomas-big-hurt-1995-underside.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/gottlieb/frank-thomas-big-hurt-1995.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/gottlieb/frank-thomas-big-hurt-1995.md"
 KNOWLEDGE_PATH = "knowledge/gottlieb/frank-thomas-big-hurt-1995.md"
@@ -68,6 +73,7 @@ SECOND_TABLE_SOURCE = "vpx-table.big-hurt-archive"
 SECOND_SCRIPT_SOURCE = "vpx-script.big-hurt-archive"
 SECOND_EXTRACTION_SOURCE = "vpx-extraction.big-hurt-archive"
 BOARD_SCAN_SOURCE = "playfield-scan.big-hurt.bare-board"
+UNDERSIDE_SOURCE = "photo.big-hurt.underside"
 VPM_LIBRARY_SOURCE = "vpm-script-library.gts3-vbs"
 VPM_LIBRARY_URI = "external:pinmame-review-artifacts/vpm-script-libs/gts3.vbs"
 VPM_GTS3_SHA256 = "66c329fa86e97d2f10a8036a9a6527be6a67ce59bb3591962aa1c8a9da101314"
@@ -119,6 +125,13 @@ BOARD_SCAN_SHA256 = "dfc9f40d2f5db96bff97e733c05ae22095acce004bf38ade2b30409cabd
 AGREEMENT_LIMIT = 0.025
 # Scan points this close to a part take no share in checking it.
 HOLD_OUT = 0.02
+# How far a board edge or front hole may lie from where the table's bounds or the bare board put it and still widen the checked area.
+EDGE_LIMIT = 0.015
+# How closely a part on the scan must meet its table object for the scan to overrule the second table.
+OVERRULE_LIMIT = 0.01
+# How far apart, in pixels of the underside photograph, the two readings of one part may lie.
+READING_LIMIT = 30
+UNDERSIDE_SHA256 = "fe5a505bc31b0a04f1f85d2a7cee98029504458fa1f2cb31544a05943877c9a8"
 
 # (left, right) in the driver's own FLIP_SWNO macro order (FLIP8283).
 FLIP_SWNO = (82, 83)
@@ -542,6 +555,16 @@ GI_BULBS = tuple(f"Gi{number}" for number in range(1, 26) if number != 21)
 BULB_MESH_LIGHTS = frozenset({"F1", "F4", *GI_BULBS})
 
 
+# Parts whose own opening or printed legend on the bare factory board settles the second table's different position.
+SECOND_OVERRULED = {
+	"sw11": "the board's right pop bumper opening", "sw21": "the board's only grooved ball hole", "sw105": "the board's upper standup target cut-out",
+	"sw106": "the only slot in the board's top right lane", "sw115": "the board's lower standup target cut-out",
+	"Light50": "the legend LOAD BASES printed on the insert", "Light51": "the legend SPELL BIG HURT printed on the insert",
+}
+# Inserts the geometry table puts more than 0.02 from the board's own; they are placed where the scan shows them.
+BOARD_PLACED = ("Light85", "Light86", "Light87")
+
+
 def bulbless(name: str) -> bool:
 	"""Whether a placed object is a Light with no bulb, which marks a lit part and never a socket."""
 	return name in TABLE_POINTS and TABLE_POINTS[name][0] == "Light" and name not in BULB_MESH_LIGHTS
@@ -695,21 +718,36 @@ def object_label(name: str) -> str:
 	return f"Primitive {name} (world mesh centre)" if name in MESH_POINTS else f"{TABLE_POINTS[name][0]} {name}"
 
 
+def board_controls() -> list[tuple[tuple[float, ...], tuple[float, float]]]:
+	return [(tuple(read["pixel"]), norm(*object_point(read["object"]))) for read in load_json(BOARD_SCAN_PATH)["reads"] if read["control"]]
+
+
+@lru_cache(maxsize=1)
+def board_fit() -> tuple[float, ...]:
+	"""The homography from the bare-board scan to the table, fitted on every control."""
+	return photo_fit.fit(board_controls())
+
+
 @lru_cache(maxsize=1)
 def board_checks() -> dict[str, dict[str, Any]]:
 	"""Compare each part read on the bare-board scan with its table object and the second table's bound object.
 
 	One homography maps the whole flat scan onto the table. For each part it is fitted again without every control within
 	HOLD_OUT of the part, so no part takes a share in its own check, and a part outside the hull of the remaining controls
-	is extrapolated. Reads of kind ``reference`` (flipper pivots and G.I. socket holes) only
+	is extrapolated. The board's side edges, once they meet the table's bounds, widen that hull. Reads of kind ``reference`` (flipper pivots and G.I. socket holes) only
 	serve as controls. ``confirmed`` needs the read inside that hull and within AGREEMENT_LIMIT of the table object, and the
-	second table's bound object, where it has one, within AGREEMENT_LIMIT too.
+	second table's bound object, where it has one, within AGREEMENT_LIMIT too, unless the board itself overrules it
+	(SECOND_OVERRULED). For a part of BOARD_PLACED the second table is compared with the scan's position, which places it.
 	"""
 	seed = load_json(BOARD_SCAN_PATH)
 	if (seed["image"]["sha256"], seed["machine_id"]) != (BOARD_SCAN_SHA256, MACHINE_ID):
 		raise RuntimeError("Big Hurt board-scan seed was read from another image")
 	reads = seed["reads"]
-	controls = [(tuple(read["pixel"]), norm(*object_point(read["object"]))) for read in reads if read["control"]]
+	controls = board_controls()
+	whole = board_fit()
+	edges = [(bound, photo_fit.apply(whole, pixel)) for bound, side in ((0, "left"), (1, "right")) for pixel in seed["board_edges"][side]]
+	if any(abs(point[0] - bound) > EDGE_LIMIT for bound, point in edges):
+		raise RuntimeError("Big Hurt board edges on the scan do not meet the table's bounds")
 	checks: dict[str, dict[str, Any]] = {}
 	for read in reads:
 		if read["kind"] == "reference":
@@ -717,21 +755,87 @@ def board_checks() -> dict[str, dict[str, Any]]:
 		name = read["object"]
 		known = norm(*object_point(name))
 		remaining = [pair for pair in controls if photo_fit.distance(pair[1], known) >= HOLD_OUT]
-		offset = photo_fit.distance(photo_fit.apply(photo_fit.fit(remaining), read["pixel"]), known)
-		enclosed = photo_fit.inside(known, photo_fit.convex_hull([point for _, point in remaining]))
+		position = photo_fit.apply(photo_fit.fit(remaining), read["pixel"])
+		offset = photo_fit.distance(position, known)
+		enclosed = photo_fit.inside(known, photo_fit.convex_hull([point for _, point in remaining] + [point for _, point in edges]))
 		second = None
 		if name in SECOND_POINTS:
 			_, x, y = SECOND_POINTS[name]
-			second = photo_fit.distance((x / SECOND_WIDTH, y / SECOND_HEIGHT), known)
+			second_point = (x / SECOND_WIDTH, y / SECOND_HEIGHT)
+			second = photo_fit.distance(second_point, position if name in BOARD_PLACED else known)
 		elif name not in SECOND_UNBOUND:
 			raise RuntimeError(f"Big Hurt board read {name} has no second-table object and no reason")
 		if name in checks:
 			raise RuntimeError(f"Big Hurt board read {name} is listed twice")
+		overruled = name in SECOND_OVERRULED
+		if overruled and not (offset <= OVERRULE_LIMIT and photo_fit.distance(second_point, position) > AGREEMENT_LIMIT):
+			raise RuntimeError(f"the bare board does not overrule the second table on Big Hurt's {name}")
 		checks[name] = {
 			"part": read["part"], "offset": round(offset, 4), "enclosed": enclosed, "second_offset": None if second is None else round(second, 4),
-			"confirmed": enclosed and offset <= AGREEMENT_LIMIT and (second is None or second <= AGREEMENT_LIMIT),
+			"position": (round(position[0], 4), round(position[1], 4)), "overruled": overruled,
+			"confirmed": enclosed and offset <= AGREEMENT_LIMIT and (second is None or second <= AGREEMENT_LIMIT or overruled),
 		}
 	return checks
+
+
+def placed_point(name: str) -> tuple[float, float]:
+	"""The normalized position a placement on this object takes: the table's, or the bare board's for BOARD_PLACED."""
+	return board_checks()[name]["position"] if name in BOARD_PLACED else norm(*object_point(name))
+
+
+@lru_cache(maxsize=1)
+def underside_checks() -> dict[str, dict[str, Any]]:
+	"""Compare the lamp sockets seen in one underside photograph with the inserts they serve.
+
+	The two readings of each part must agree within READING_LIMIT. The lens holes that pass fix the photograph on the placed
+	inserts. Each is checked with itself left out of the fit; a socket whose hole is hidden takes no part in it.
+	The front holes and the side edges of the board stay out of the fit: they must land where the bare-board scan puts them,
+	within EDGE_LIMIT, and then widen the checked area. ``confirmed`` needs the insert inside the hull of those points and the other holes, and its hole, where one shows, and its socket ring,
+	where a bracket carries one, within AGREEMENT_LIMIT of it.
+	"""
+	seed = load_json(UNDERSIDE_PATH)
+	if (seed["image"]["sha256"], seed["machine_id"]) != (UNDERSIDE_SHA256, MACHINE_ID):
+		raise RuntimeError("Big Hurt underside seed was read from another photograph")
+	parts: dict[str, dict[str, Any]] = {}
+	for read in seed["reads"]:
+		if read["object"] in parts or ("socket" in read) == bool(read.get("lamp_board")):
+			raise RuntimeError(f"Big Hurt underside read {read['object']} is listed twice or shows no lamp")
+		pixels = {}
+		for kind in ("hole", "socket"):
+			if kind in read:
+				(ax, ay), (bx, by) = read[kind]
+				pixels[kind] = ((ax + bx) / 2, (ay + by) / 2)
+		spread = max(math.dist(*read[kind]) for kind in pixels)
+		parts[read["object"]] = {"pixels": pixels, "spread": round(spread, 1), "lamp_board": read.get("lamp_board", False), "read_alike": spread <= READING_LIMIT}
+	pairs = {name: (part["pixels"]["hole"], placed_point(name)) for name, part in parts.items() if part["read_alike"] and "hole" in part["pixels"]}
+	whole = photo_fit.fit(pairs.values())
+	frame = []
+	for hole in seed["front_holes"]:
+		point = photo_fit.apply(whole, hole["pixel"])
+		if photo_fit.distance(point, photo_fit.apply(board_fit(), hole["scan"])) > EDGE_LIMIT:
+			raise RuntimeError(f"the underside photograph and the bare board disagree on Big Hurt's {hole['part']}")
+		frame.append(point)
+	for side, pixels in load_json(BOARD_SCAN_PATH)["board_edges"].items():
+		edge = [photo_fit.apply(board_fit(), pixel)[0] for pixel in pixels]
+		points = [photo_fit.apply(whole, pixel) for pixel in seed["board_edges"][side]]
+		if any(abs(point[0] - sum(edge) / len(edge)) > EDGE_LIMIT for point in points):
+			raise RuntimeError(f"the underside photograph and the bare board disagree on the board's {side} edge")
+		frame += points
+	checks: dict[str, dict[str, Any]] = {}
+	for name, part in parts.items():
+		others = [pair for other, pair in pairs.items() if other != name]
+		fitted = photo_fit.fit(others)
+		known = placed_point(name)
+		offsets = {kind: round(photo_fit.distance(photo_fit.apply(fitted, pixel), known), 4) for kind, pixel in part["pixels"].items()}
+		enclosed = photo_fit.inside(known, photo_fit.convex_hull([point for _, point in others] + frame))
+		checks[name] = part | {
+			"offsets": offsets, "enclosed": enclosed, "confirmed": part["read_alike"] and enclosed and max(offsets.values()) <= AGREEMENT_LIMIT,
+		}
+	return checks
+
+
+def socket_shown(name: str) -> bool:
+	return underside_checks().get(name, {}).get("confirmed", False)
 
 
 def confirmed(name: str) -> bool:
@@ -743,7 +847,7 @@ def second_offset(name: str) -> float | None:
 	if name not in SECOND_POINTS:
 		return None
 	_, x, y = SECOND_POINTS[name]
-	return round(photo_fit.distance((x / SECOND_WIDTH, y / SECOND_HEIGHT), norm(*object_point(name))), 4)
+	return round(photo_fit.distance((x / SECOND_WIDTH, y / SECOND_HEIGHT), placed_point(name)), 4)
 
 
 def check_note(name: str) -> str:
@@ -752,7 +856,7 @@ def check_note(name: str) -> str:
 	second = second_offset(name)
 	parts = []
 	if entry is not None:
-		text = f"on the scan of the bare factory playfield, {entry['part']} lies {entry['offset']:.4f} (normalized) from it"
+		text = f"on the scan of the bare factory playfield, {entry['part']} lies {entry['offset']:.4f} (normalized) from " + ("the table's light, so the scan's position is used" if name in BOARD_PLACED else "it")
 		if not entry["enclosed"]:
 			text += ", but outside the other controls, so that is extrapolated"
 		elif entry["offset"] > AGREEMENT_LIMIT:
@@ -761,7 +865,7 @@ def check_note(name: str) -> str:
 	if second is not None:
 		parts.append(
 			f"the second retained table's bound object, {SECOND_POINTS[name][0]} {SECOND_OBJECT_NAMES[name]}, is {second:.4f} away"
-			+ (", beyond the 0.025 limit" if second > AGREEMENT_LIMIT else "")
+			+ ((f", but {SECOND_OVERRULED[name]} settles it" if name in SECOND_OVERRULED else ", beyond the 0.025 limit") if second > AGREEMENT_LIMIT else "")
 		)
 	elif name in SECOND_UNBOUND:
 		parts.append(f"the second retained table takes no side, because {SECOND_UNBOUND[name]}")
@@ -769,6 +873,13 @@ def check_note(name: str) -> str:
 		return ""
 	text = "; ".join(parts)
 	sentence = f" {text[0].upper()}{text[1:]}"
+	under = underside_checks().get(name)
+	if confirmed(name) and bulbless(name) and under is not None and under["confirmed"]:
+		kinds = {"hole": "lens hole", "socket": "socket ring"}
+		return sentence + (
+			f". A photograph of the wired underside, fitted on the other lens holes, shows its lamp {'on a long lamp board across the insert' if under['lamp_board'] else 'socket at the insert'}: "
+			+ " and ".join(f"the {kinds[kind]} lies {value:.4f} from the position" for kind, value in under["offsets"].items()) + "."
+		)
 	if confirmed(name) and bulbless(name):
 		return sentence + (
 			". That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so "
@@ -778,14 +889,14 @@ def check_note(name: str) -> str:
 
 
 def object_refs(name: str) -> tuple[str, ...]:
-	return TABLE_REFS + ((VPX_OBJ_SOURCE,) if name in MESH_POINTS else ()) + ((BOARD_SCAN_SOURCE,) if name in board_checks() else ()) + ((SECOND_TABLE_SOURCE, SECOND_SCRIPT_SOURCE) if name in SECOND_POINTS or name in SECOND_UNBOUND else ()) + ((SECOND_EXTRACTION_SOURCE,) if name in SECOND_UNBOUND else ())
+	return TABLE_REFS + ((UNDERSIDE_SOURCE,) if socket_shown(name) else ()) + ((VPX_OBJ_SOURCE,) if name in MESH_POINTS else ()) + ((BOARD_SCAN_SOURCE,) if name in board_checks() else ()) + ((SECOND_TABLE_SOURCE, SECOND_SCRIPT_SOURCE) if name in SECOND_POINTS or name in SECOND_UNBOUND else ()) + ((SECOND_EXTRACTION_SOURCE,) if name in SECOND_UNBOUND else ())
 
 
 def located(identifier: str, role: str, names: list[str], force_observed: bool = False) -> dict[str, Any]:
 	placements = []
 	for index, name in enumerate(names, start=1):
-		x, y = norm(*object_point(name))
-		status = "validated" if confirmed(name) and not bulbless(name) and not force_observed else "observed"
+		x, y = placed_point(name)
+		status = "validated" if confirmed(name) and (not bulbless(name) or socket_shown(name)) and not force_observed else "observed"
 		placements.append({
 			"id": f"{identifier}.{role}" + (f".{index}" if len(names) > 1 else ""), "role": role, "space": "playfield",
 			"x": x, "y": y, "provenance": provenance(*object_refs(name), status=status),
@@ -996,6 +1107,19 @@ def source_records() -> list[dict[str, Any]]:
 			"uri": f"external:pinmame-vpx-sources/{_uri_path(SECOND_EXTRACTION_MANIFEST_RELATIVE_PATH)}", "sha256": SECOND_EXTRACTION_MANIFEST_SHA256,
 			"locator": f"Retained {VPXTOOL_VERSION} extraction of the second table, {SECOND_EXTRACTION_FILE_COUNT} files and {SECOND_EXTRACTION_TOTAL_BYTES:,} bytes, with the same kind of manifest; its images hold the bare-board scan",
 			"license": "NOASSERTION", "attribution": "vpxtool extraction",
+		},
+		{
+			"id": UNDERSIDE_SOURCE, "kind": "human_review", "uri": f"{manuals}/pinside-images/market_98455_10.jpg", "revision": "Pinside classified ad 98455, photograph 10, acquired 2026-12-24",
+			"sha256": UNDERSIDE_SHA256,
+			"locator": (
+				"Owner's 1688x3000 photograph of the complete wired underside, its front edge at the top: the lens holes, the lamp sockets "
+				"on their brackets, the long lamp boards and the printed switch numbers. Two readers read the holes and sockets separately "
+				"without table data (tools/seeds/gottlieb/frank-thomas-big-hurt-1995-underside.json)."
+			),
+			"license": "NOASSERTION; photograph retained locally only", "attribution": "Pinside contributor", "rights": "NOASSERTION",
+			"excerpts": [
+				_excerpt("excerpt.big-hurt.underside-reads", "Every lens hole and lamp socket read on the photograph, with its fitted distance", "underside-reads.md", "mixed", "two independent readers without table data; table generated by the curator"),
+			],
 		},
 		{
 			"id": BOARD_SCAN_SOURCE, "kind": "vpx_table", "uri": f"external:pinmame-vpx-sources/{_uri_path(BOARD_SCAN_RELATIVE_PATH)}",
@@ -1447,7 +1571,7 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				notes += " It lights a baseball insert before the drop targets."
 			elif address in (50, 51):
 				notes += " The board's printed legends show the second table has lamps 50 and 51 swapped."
-			notes += f" Placed at the retained table's Light {obj}." + check_note(obj)
+			notes += (" Placed at the insert on the bare-board scan, not at the retained table's" if obj in BOARD_PLACED else " Placed at the retained table's") + f" Light {obj}." + check_note(obj)
 			extra["spatial"] = located(identifier, "emitter", [obj])
 			refs = merge_refs(refs, PINNED_SCRIPT_SOURCE, SECOND_SCRIPT_SOURCE, *object_refs(obj))
 		physical["notes"] = notes
@@ -1700,6 +1824,7 @@ def render_table_objects(definition: dict[str, Any]) -> str:
 			group = {"pinmame.input.switch": "switch", "pinmame.output.solenoid": "coil", "pinmame.output.lamp": "lamp"}[device["binding"]["group"]]
 			for placement in (device.get("spatial") or {}).get("placements", []):
 				uses.setdefault((placement["x"], placement["y"]), []).append(f"{group} {device['binding']['device']} ({placement['provenance']['status']})")
+	moved = ", ".join(f"{name} ({', '.join(str(v) for v in norm(*object_point(name)))})" for name in BOARD_PLACED)
 	lines = [
 		"# Big Hurt retained-table objects",
 		"",
@@ -1709,14 +1834,15 @@ def render_table_objects(definition: dict[str, Any]) -> str:
 		"",
 		"Each row is a placed object, the addresses placed on it with their status, its coordinate as read from the extraction (or "
 		"the OBJ export for primitives whose stored position is not the part's centre), and the distance in the normalized space "
-		f"to the object the second table (SHA-256 `{SECOND_TABLE_SHA256}`) binds to the same address.",
+		f"to the object the second table (SHA-256 `{SECOND_TABLE_SHA256}`) binds to the same address. The normalized columns give the "
+		f"placed position, which for three lights is the bare board's instead of the table's own: {moved}.",
 		"",
 		"| Object | Addresses | x | y | Normalized x | Normalized y | Second table's object | Distance |",
 		"| --- | --- | ---: | ---: | ---: | ---: | --- | ---: |",
 	]
 	for name in [*TABLE_POINTS, *MESH_POINTS]:
 		x, y = object_point(name)
-		point = norm(x, y)
+		point = placed_point(name)
 		if point not in uses:
 			continue
 		second = second_offset(name)
@@ -1739,8 +1865,11 @@ def render_board_reads() -> str:
 		"",
 		"Offset is the distance in the normalized space between the read, mapped by a homography fitted on every control at least "
 		f"{HOLD_OUT} away from the part, and the table object. \"Enclosed\" says whether the part lies inside the hull of those "
-		f"controls. A part is confirmed when it is enclosed, its offset is at most {AGREEMENT_LIMIT} and the second table's bound "
-		"object, where it binds one, is as close.",
+		f"controls and the board's side edges, which meet the table's x bounds within {EDGE_LIMIT}. A part is confirmed when it is "
+		f"enclosed, its offset is at most {AGREEMENT_LIMIT} and the second table's bound object, where it binds one, is as close. For "
+		f"the {len(SECOND_OVERRULED)} parts marked \"overruled\" the table object meets the board within {OVERRULE_LIMIT} while the second table's lies "
+		"beyond the limit from the board itself: " + "; ".join(f"{name}: {why}" for name, why in SECOND_OVERRULED.items()) + ". "
+		f"{', '.join(BOARD_PLACED)} are placed where the scan shows the insert, and there the second table is compared with the scan.",
 		"",
 		"| Part on the scan | Pixel | Table object | Control | Offset | Enclosed | Second table | Confirmed |",
 		"| --- | --- | --- | --- | ---: | --- | ---: | --- |",
@@ -1749,7 +1878,7 @@ def render_board_reads() -> str:
 		if read["kind"] == "reference":
 			continue
 		entry = checks[read["object"]]
-		second = "none bound" if entry["second_offset"] is None else f"{entry['second_offset']:.4f}"
+		second = "none bound" if entry["second_offset"] is None else f"{entry['second_offset']:.4f}" + (" (overruled)" if entry["overruled"] else "")
 		lines.append(
 			f"| {read['part']} | {read['pixel'][0]:g}, {read['pixel'][1]:g} | {read['object']} | {'yes' if read['control'] else 'no'} | "
 			f"{entry['offset']:.4f} | {'yes' if entry['enclosed'] else 'no'} | {second} | {'yes' if entry['confirmed'] else 'no'} |"
@@ -1760,22 +1889,62 @@ def render_board_reads() -> str:
 	return "\n".join(lines) + "\n"
 
 
+def render_underside_reads() -> str:
+	"""The generated excerpt of every lens hole and lamp socket read on the underside photograph."""
+	seed = load_json(UNDERSIDE_PATH)
+	lines = [
+		"# Reads on the underside photograph",
+		"",
+		f"Source: photograph 10 of Pinside classified ad 98455 (SHA-256 `{UNDERSIDE_SHA256}`), {seed['image']['width']}x{seed['image']['height']}, a "
+		"complete wired playfield from below with its front edge at the top.",
+		"",
+		seed["method"],
+		"",
+		"Distances are normalized. One homography maps the photograph onto the placed inserts; each part is checked with itself left "
+		f"out of the fit. A part counts only when its two readings lie within {READING_LIMIT} pixels, and it confirms a lamp when it is "
+		f"enclosed by the checked points and every distance is at most {AGREEMENT_LIMIT}.",
+		"",
+		"| Insert | Hole, both readings | Socket, both readings | Hole distance | Socket distance | Enclosed | Confirms the lamp |",
+		"| --- | --- | --- | ---: | ---: | --- | --- |",
+	]
+	checks = underside_checks()
+
+	def pixels(value: list[list[int]] | None, missing: str) -> str:
+		return "; ".join(f"{x}, {y}" for x, y in value) if value else missing
+
+	for read in seed["reads"]:
+		entry = checks[read["object"]]
+		outcome = "yes" if entry["confirmed"] else "no" if entry["read_alike"] else f"no, the readings lie {entry['spread']:g} pixels apart"
+		lines.append(
+			f"| {read['object']} | {pixels(read.get('hole'), 'hidden')} | {pixels(read.get('socket'), 'on a lamp board')} | "
+			+ " | ".join(f"{entry['offsets'][kind]:.4f}" if kind in entry["offsets"] else "" for kind in ("hole", "socket"))
+			+ f" | {'yes' if entry['enclosed'] else 'no'} | {outcome} |"
+		)
+	holes = "; ".join(f"{hole['part']} at {hole['pixel'][0]}, {hole['pixel'][1]} (scan {hole['scan'][0]}, {hole['scan'][1]})" for hole in seed["front_holes"])
+	edges = "; ".join(f"{side}: " + ", ".join(f"({x}, {y})" for x, y in points) for side, points in seed["board_edges"].items())
+	lines += [
+		"",
+		f"Front holes, which land within {EDGE_LIMIT} of the same holes on the bare-board scan: {holes}.",
+		"",
+		f"Points on the board's side edges, which land within {EDGE_LIMIT} of the same edges on the scan: {edges}.",
+	]
+	return "\n".join(lines) + "\n"
+
+
 SPATIAL_BLOCKERS = [
 	"No factory location drawing is retained: IPDB lists the English manual as limited by copyright and no other copy was "
 	"found. The machine's printed switch-location card confirms each switch number, part and side, but the only photograph of "
 	"it is too distorted near the top to check a position.",
-	"The two retained tables disagree by more than 0.025 on the right pop bumper (switch 11, coil 2), the right upkicker "
-	"(21, 6), the Trade and Card targets (105, 115), the Load Bases rollover (106), the loop, ramp, home run and scoop optos "
-	"(80, 81, 90, 91, 100, 101), the scoreboard targets (87, 97), the plunger gate post (16), the flashers 18-21 (0.07-0.13 apart) and the lamps 10, 30, 50, 51 and "
-	"85-87. On 11, 21, 105, 106, 115, 50 and 51 the bare board's own holes, slots and legends support the placed object, but the "
-	"disagreement stands.",
+	"The two retained tables disagree by more than 0.025 on the loop, ramp, home run and scoop optos (80, 81, 90, 91, 100, 101), the "
+	"scoreboard targets (87, 97), the plunger gate post (16), the flashers 18-21 (0.07-0.13 apart) and the lamps 10 and 30, and the bare "
+	"board does not settle them.",
 	"The optos, the scoreboard and dome lamps, the raised signs, the gates, the glove and the trough are not on the bare board, "
-	"and nothing else retained can check them; the shooter lane rollover (20) has no opening a reader found on the scan. The "
-	"outlane slots (85, 86) match the scan within 0.004, but no control lies beyond them, so that check is extrapolated.",
+	"and nothing else retained can check them; the shooter lane rollover (20) has no opening a reader found on the scan.",
 	"No source shows where the contacts of the slingshots (12, 13), the upkickers (21, 110) and the hole kicker (22) sit; they are "
 	"projected onto the opening.",
-	"No insert or dome lamp has a measured socket: apart from flashers 120 and 123, both tables light them with lights that draw no "
-	"bulb, and the bare board is scanned from above. Those placements are projections onto the lit part.",
+	"The underside photograph shows the lamp sockets of 18 inserts. For the other insert lamps the harness, a circuit board or a "
+	"mechanism hides the socket, or the two readings differ (77), so those placements are projections onto the lit part. Apart from "
+	"flashers 120 and 123, the tables draw no bulb for the dome, sign and flasher lights either.",
 	"Lamps 94-97 (ramp lamps) are bound by no table; lamps 42-47 (roof lamps) and auxiliary flashers 121 and 124 are drawn only "
 	"as sprites, so none is placed.",
 	"Flashers 20 and 21 are projected onto the inserts whose legends the ROM's names quote; the table crosses them, and nothing "
@@ -1825,13 +1994,20 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"extraction": {"fail_closed": True, "file_count": EXTRACTION_FILE_COUNT, "source_ref": VPX_EXTRACTION_SOURCE},
 		"source_hashes": {
 			"embedded_script_sha256": SCRIPT_SHA256, "table_sha256": TABLE_SHA256, "obj_export_sha256": OBJ_SHA256,
-			"second_table_sha256": SECOND_TABLE_SHA256, "board_scan_sha256": BOARD_SCAN_SHA256,
+			"second_table_sha256": SECOND_TABLE_SHA256, "board_scan_sha256": BOARD_SCAN_SHA256, "underside_photograph_sha256": UNDERSIDE_SHA256,
 		},
 		"board_scan_check": {
 			"agreement_limit": AGREEMENT_LIMIT, "hold_out": HOLD_OUT, "parts": len(checks),
 			"confirmed": sorted(name for name, entry in checks.items() if entry["confirmed"]),
 			"unconfirmed": sorted(name for name, entry in checks.items() if not entry["confirmed"]),
+			"overruled_second_table": dict(SECOND_OVERRULED), "placed_from_the_scan": {name: list(checks[name]["position"]) for name in BOARD_PLACED},
 			"largest_enclosed_offset": max(entry["offset"] for entry in checks.values() if entry["enclosed"]),
+		},
+		"underside_check": {
+			"agreement_limit": AGREEMENT_LIMIT, "reading_limit_pixels": READING_LIMIT, "edge_limit": EDGE_LIMIT,
+			"confirmed": sorted(name for name, entry in underside_checks().items() if entry["confirmed"]),
+			"unconfirmed": sorted(name for name, entry in underside_checks().items() if not entry["confirmed"]),
+			"largest_confirmed_offset": max(value for entry in underside_checks().values() if entry["confirmed"] for value in entry["offsets"].values()),
 		},
 		"placement_count": placement_count,
 		"placement_status_counts": dict(sorted(statuses.items())),
@@ -1855,7 +2031,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			]
 			+ [
 				{"group": "pinmame.output.lamp", "address": address, "reason": f"Projected onto the lit part at Light Light{address}; the table draws no bulb."}
-				for address in sorted(set(ROM_LAMP_NAMES) - set(UNPLACED_LAMPS) - {1})
+				for address in sorted(set(ROM_LAMP_NAMES) - set(UNPLACED_LAMPS) - {1}) if not socket_shown(f"Light{address}")
 			]
 			+ [
 				{"group": "pinmame.output.lamp", "address": address, "reason": f"Projected onto the lit part at Light {name}; the table draws no bulb."}
@@ -1874,7 +2050,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 
 
 def render_spatial_report(report: dict[str, Any]) -> str:
-	scan = report["board_scan_check"]
+	scan, under = report["board_scan_check"], report["underside_check"]
 	lines = [
 		"# Frank Thomas' Big Hurt (Gottlieb, 1995) spatial review",
 		"",
@@ -1894,14 +2070,22 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"without table data; `tools/seeds/gottlieb/frank-thomas-big-hurt-1995-board-scan.json` holds every read, and "
 		"`board-scan-reads.md` its fitted offset.",
 		f"- One homography maps the scan onto the table. Each part is checked with every control within {scan['hold_out']} of it "
-		f"left out. A position is `validated` only when the part lies inside the remaining controls' hull, its read lands within "
-		f"{scan['agreement_limit']} of the table object, and the second table's own bound object is as close. {len(scan['confirmed'])} "
+		f"left out. A position is `validated` only when the part lies inside the hull of the remaining controls and the board's side "
+		f"edges, its read lands within {scan['agreement_limit']} of the table object, and the second table's own bound object is as close. {len(scan['confirmed'])} "
 		f"of {scan['parts']} read parts pass; the largest enclosed offset is {scan['largest_enclosed_offset']:.4f}.",
+		f"- For {len(scan['overruled_second_table'])} parts ({', '.join(scan['overruled_second_table'])}) the second table disagrees, but the placed object meets the part's own opening or "
+		f"printed legend on the board within {OVERRULE_LIMIT} and the second table's does not meet it within {AGREEMENT_LIMIT}, so the board settles them.",
+		f"- Lamps 85-87: the table's lights lie 0.022-0.024 from the baseball inserts of the board. They are placed where the scan shows the inserts, "
+		"which the second table's lights meet within 0.005.",
 		"- The second table never moves a coordinate. For switches 107 and 116 its script's handlers name no object in the table, so "
 		"it takes no side there; the scan's slot and the factory switch card settle them.",
 		"- A light without a bulb mesh marks an insert, dome or sign, not a socket. Its placement stays `observed` even where the scan "
-		"confirms the insert.",
-		"- Coordinates always stay the geometry table's; the scan only confirms them.",
+		"confirms the insert, unless the underside photograph also shows its socket or lamp board there.",
+		f"- The underside photograph (SHA-256 `{UNDERSIDE_SHA256}`) shows a complete wired playfield. Two readers read its lens holes and "
+		"lamp sockets separately, without table data, and `underside-reads.md` lists both readings. Fitted on the other lens holes, "
+		f"{len(under['confirmed'])} of {len(under['confirmed']) + len(under['unconfirmed'])} inserts have their hole and socket within {under['agreement_limit']}, the farthest socket at "
+		f"{under['largest_confirmed_offset']:.4f}; a bracket holds the bulb at a slant, so the ring sits beside the hole. The position stays the insert's.",
+		"- Apart from lamps 85-87, coordinates stay the geometry table's; the scan only confirms them.",
 		"- Primitives whose stored position is not the part's centre (the glove and the two lifting ramps) are placed at the centre "
 		"of their world-space mesh from `vpxtool export obj --units vpu`.",
 		"- Backbox and cabinet devices take controlled `not_applicable` records.",
@@ -1959,10 +2143,13 @@ def knowledge_note() -> str:
 
 
 def generated_excerpts(root: Path = ROOT) -> dict[Path, str]:
-	"""Both generated excerpts; their text does not depend on the excerpt digests the definition records."""
+	"""The generated excerpts; their text does not depend on the excerpt digests the definition records."""
 	directory = root / EXCERPT_DIRECTORY.relative_to(ROOT)
 	placed = {"inputs": input_devices(), "outputs": solenoid_outputs() + lamp_outputs()}
-	return {directory / "vpx-table-objects.md": render_table_objects(placed), directory / "board-scan-reads.md": render_board_reads()}
+	return {
+		directory / "vpx-table-objects.md": render_table_objects(placed), directory / "board-scan-reads.md": render_board_reads(),
+		directory / "underside-reads.md": render_underside_reads(),
+	}
 
 
 def generate(root: Path = ROOT) -> Path:

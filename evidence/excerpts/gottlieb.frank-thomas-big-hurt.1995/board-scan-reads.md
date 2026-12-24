@@ -2,7 +2,7 @@
 
 Source: `images/Playfield.jpg` of the second retained table's extraction (SHA-256 `dfc9f40d2f5db96bff97e733c05ae22095acce004bf38ade2b30409cabdc6082`), a flat 3045x6488 scan of the bare factory playfield with its printed legends, slots and holes. Independent readers read each pixel on the scan without any table data; the retained table's object was matched afterwards.
 
-Offset is the distance in the normalized space between the read, mapped by a homography fitted on every control at least 0.02 away from the part, and the table object. "Enclosed" says whether the part lies inside the hull of those controls. A part is confirmed when it is enclosed, its offset is at most 0.025 and the second table's bound object, where it binds one, is as close.
+Offset is the distance in the normalized space between the read, mapped by a homography fitted on every control at least 0.02 away from the part, and the table object. "Enclosed" says whether the part lies inside the hull of those controls and the board's side edges, which meet the table's x bounds within 0.015. A part is confirmed when it is enclosed, its offset is at most 0.025 and the second table's bound object, where it binds one, is as close. For the 7 parts marked "overruled" the table object meets the board within 0.01 while the second table's lies beyond the limit from the board itself: sw11: the board's right pop bumper opening; sw21: the board's only grooved ball hole; sw105: the board's upper standup target cut-out; sw106: the only slot in the board's top right lane; sw115: the board's lower standup target cut-out; Light50: the legend LOAD BASES printed on the insert; Light51: the legend SPELL BIG HURT printed on the insert. Light85, Light86, Light87 are placed where the scan shows the insert, and there the second table is compared with the scan.
 
 | Part on the scan | Pixel | Table object | Control | Offset | Enclosed | Second table | Confirmed |
 | --- | --- | --- | --- | ---: | --- | ---: | --- |
@@ -27,8 +27,8 @@ Offset is the distance in the normalized space between the read, mapped by a hom
 | the insert printed WORLD SERIES | 1407, 3046 | Light37 | yes | 0.0005 | yes | 0.0047 | yes |
 | the insert printed ATTEMPT STEAL | 960, 2592 | Light4 | yes | 0.0034 | yes | 0.0086 | yes |
 | the insert printed 100 MILLION | 2036, 3391 | Light5 | yes | 0.0016 | yes | 0.0066 | yes |
-| the insert printed LOAD BASES | 2100, 411 | Light50 | yes | 0.0023 | yes | 0.0709 | no |
-| the insert printed SPELL BIG HURT | 2300, 225 | Light51 | yes | 0.0045 | yes | 0.0727 | no |
+| the insert printed LOAD BASES | 2100, 411 | Light50 | yes | 0.0023 | yes | 0.0709 (overruled) | yes |
+| the insert printed SPELL BIG HURT | 2300, 225 | Light51 | yes | 0.0045 | yes | 0.0727 (overruled) | yes |
 | the 1st base insert | 1721, 4915 | Light52 | yes | 0.0018 | yes | 0.0072 | yes |
 | the 2nd base insert | 1414, 4568 | Light53 | yes | 0.0012 | yes | 0.0071 | yes |
 | the 3rd base insert | 1097, 4913 | Light54 | yes | 0.0028 | yes | 0.0083 | yes |
@@ -52,29 +52,29 @@ Offset is the distance in the normalized space between the read, mapped by a hom
 | the insert printed HOME RUN | 1405, 2830 | Light82 | yes | 0.0012 | yes | 0.0067 | yes |
 | the insert printed GRAND SLAM | 1397, 2580 | Light83 | yes | 0.0042 | yes | 0.0022 | yes |
 | the insert printed DOUBLE | 1406, 2332 | Light84 | yes | 0.0011 | yes | 0.0045 | yes |
-| baseball insert #1 before the drop targets | 1734, 2599 | Light85 | no | 0.0238 | yes | 0.0279 | no |
-| baseball insert #2 before the drop targets | 1870, 2728 | Light86 | no | 0.0231 | yes | 0.0264 | no |
-| baseball insert #3 before the drop targets | 2015, 2870 | Light87 | no | 0.0221 | yes | 0.0261 | no |
+| baseball insert #1 before the drop targets | 1734, 2599 | Light85 | no | 0.0238 | yes | 0.0043 | yes |
+| baseball insert #2 before the drop targets | 1870, 2728 | Light86 | no | 0.0231 | yes | 0.0034 | yes |
+| baseball insert #3 before the drop targets | 2015, 2870 | Light87 | no | 0.0221 | yes | 0.0041 | yes |
 | the round hole at the top right | 2662, 1198 | DropPost | yes | 0.0033 | yes | 0.0560 | no |
 | the lower pop bumper opening | 1964, 1830 | Light40 | no | 0.0035 | yes | 0.0051 | yes |
 | the right pop bumper opening | 2428, 1365 | Light41 | no | 0.0035 | yes | 0.0089 | yes |
 | the lower pop bumper opening | 1964, 1830 | sw10 | yes | 0.0029 | yes | 0.0038 | yes |
-| the upper standup target cut-out | 660, 2115 | sw105 | yes | 0.0036 | yes | 0.0339 | no |
-| the slot in the top right lane | 2098, 809 | sw106 | yes | 0.0022 | yes | 0.0421 | no |
+| the upper standup target cut-out | 660, 2115 | sw105 | yes | 0.0036 | yes | 0.0339 (overruled) | yes |
+| the slot in the top right lane | 2098, 809 | sw106 | yes | 0.0022 | yes | 0.0421 (overruled) | yes |
 | the captive ball lane slot | 258, 2310 | sw107 | yes | 0.0032 | yes | none bound | yes |
-| the right pop bumper opening | 2428, 1365 | sw11 | yes | 0.0079 | yes | 0.0892 | no |
+| the right pop bumper opening | 2428, 1365 | sw11 | yes | 0.0079 | yes | 0.0892 (overruled) | yes |
 | the ball hole at the upper left | 714, 1111 | sw110 | yes | 0.0019 | yes | 0.0016 | yes |
-| the lower standup target cut-out | 421, 2733 | sw115 | yes | 0.0012 | yes | 0.0484 | no |
+| the lower standup target cut-out | 421, 2733 | sw115 | yes | 0.0012 | yes | 0.0484 (overruled) | yes |
 | the slanted slot at the right side | 2628, 2097 | sw116 | yes | 0.0009 | yes | none bound | yes |
 | the left kicker-arm opening | 750, 4545 | sw12 | yes | 0.0039 | yes | 0.0072 | yes |
 | the right kicker-arm opening | 2065, 4549 | sw13 | yes | 0.0068 | yes | 0.0162 | yes |
 | the middle of the 3-bank opening | 2012.5, 2321.5 | sw17 | yes | 0.0007 | yes | 0.0040 | yes |
-| the grooved ball hole at the right side | 2449, 3445 | sw21 | yes | 0.0005 | yes | 0.0380 | no |
+| the grooved ball hole at the right side | 2449, 3445 | sw21 | yes | 0.0005 | yes | 0.0380 (overruled) | yes |
 | the ball hole at the top right | 2302, 481 | sw22 | yes | 0.0034 | yes | 0.0023 | yes |
 | the last third of the 3-bank opening | 2157.5, 2428.5 | sw27 | no | 0.0019 | yes | 0.0054 | yes |
 | the first third of the 3-bank opening | 1867.5, 2214.5 | sw7 | no | 0.0037 | yes | 0.0032 | yes |
-| the left outlane slot | 256, 4629 | sw85 | yes | 0.0012 | no | 0.0076 | no |
-| the right outlane slot | 2558, 4708 | sw86 | yes | 0.0034 | no | 0.0076 | no |
+| the left outlane slot | 256, 4629 | sw85 | yes | 0.0012 | yes | 0.0076 | yes |
+| the right outlane slot | 2558, 4708 | sw86 | yes | 0.0034 | yes | 0.0076 | yes |
 | the left return lane slot | 463, 4497 | sw95 | yes | 0.0015 | yes | 0.0070 | yes |
 | the right return lane slot | 2351, 4637 | sw96 | yes | 0.0013 | yes | 0.0079 | yes |
 

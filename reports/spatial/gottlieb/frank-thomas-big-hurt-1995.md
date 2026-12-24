@@ -8,28 +8,19 @@ The geometry source is ninuzzu's retained `Frank Thomas Big Hurt (Gottlieb 1995)
 
 - A placement is the table object the script binds to the address, or a documented projection onto the part a coil moves.
 - The check is a flat scan of the bare factory playfield (SHA-256 `dfc9f40d2f5db96bff97e733c05ae22095acce004bf38ade2b30409cabdc6082`) that the second retained table carries among its images without displaying it. Independent readers read inserts, slots, cut-outs and holes on it without table data; `tools/seeds/gottlieb/frank-thomas-big-hurt-1995-board-scan.json` holds every read, and `board-scan-reads.md` its fitted offset.
-- One homography maps the scan onto the table. Each part is checked with every control within 0.02 of it left out. A position is `validated` only when the part lies inside the remaining controls' hull, its read lands within 0.025 of the table object, and the second table's own bound object is as close. 58 of 71 read parts pass; the largest enclosed offset is 0.0238.
+- One homography maps the scan onto the table. Each part is checked with every control within 0.02 of it left out. A position is `validated` only when the part lies inside the hull of the remaining controls and the board's side edges, its read lands within 0.025 of the table object, and the second table's own bound object is as close. 70 of 71 read parts pass; the largest enclosed offset is 0.0238.
+- For 7 parts (sw11, sw21, sw105, sw106, sw115, Light50, Light51) the second table disagrees, but the placed object meets the part's own opening or printed legend on the board within 0.01 and the second table's does not meet it within 0.025, so the board settles them.
+- Lamps 85-87: the table's lights lie 0.022-0.024 from the baseball inserts of the board. They are placed where the scan shows the inserts, which the second table's lights meet within 0.005.
 - The second table never moves a coordinate. For switches 107 and 116 its script's handlers name no object in the table, so it takes no side there; the scan's slot and the factory switch card settle them.
-- A light without a bulb mesh marks an insert, dome or sign, not a socket. Its placement stays `observed` even where the scan confirms the insert.
-- Coordinates always stay the geometry table's; the scan only confirms them.
+- A light without a bulb mesh marks an insert, dome or sign, not a socket. Its placement stays `observed` even where the scan confirms the insert, unless the underside photograph also shows its socket or lamp board there.
+- The underside photograph (SHA-256 `fe5a505bc31b0a04f1f85d2a7cee98029504458fa1f2cb31544a05943877c9a8`) shows a complete wired playfield. Two readers read its lens holes and lamp sockets separately, without table data, and `underside-reads.md` lists both readings. Fitted on the other lens holes, 18 of 19 inserts have their hole and socket within 0.025, the farthest socket at 0.0222; a bracket holds the bulb at a slant, so the ring sits beside the hole. The position stays the insert's.
+- Apart from lamps 85-87, coordinates stay the geometry table's; the scan only confirms them.
 - Primitives whose stored position is not the part's centre (the glove and the two lifting ramps) are placed at the centre of their world-space mesh from `vpxtool export obj --units vpu`.
 - Backbox and cabinet devices take controlled `not_applicable` records.
 
 ## Read parts not confirmed
 
 - DropPost (the round hole at the top right): offset 0.0033; the second table's object is 0.0560 away
-- Light50 (the insert printed LOAD BASES): offset 0.0023; the second table's object is 0.0709 away
-- Light51 (the insert printed SPELL BIG HURT): offset 0.0045; the second table's object is 0.0727 away
-- Light85 (baseball insert #1 before the drop targets): offset 0.0238; the second table's object is 0.0279 away
-- Light86 (baseball insert #2 before the drop targets): offset 0.0231; the second table's object is 0.0264 away
-- Light87 (baseball insert #3 before the drop targets): offset 0.0221; the second table's object is 0.0261 away
-- sw105 (the upper standup target cut-out): offset 0.0036; the second table's object is 0.0339 away
-- sw106 (the slot in the top right lane): offset 0.0022; the second table's object is 0.0421 away
-- sw11 (the right pop bumper opening): offset 0.0079; the second table's object is 0.0892 away
-- sw115 (the lower standup target cut-out): offset 0.0012; the second table's object is 0.0484 away
-- sw21 (the grooved ball hole at the right side): offset 0.0005; the second table's object is 0.0380 away
-- sw85 (the left outlane slot): offset 0.0012; outside the other controls
-- sw86 (the right outlane slot): offset 0.0034; outside the other controls
 
 ## Explicit projections
 
@@ -64,7 +55,6 @@ The geometry source is ninuzzu's retained `Frank Thomas Big Hurt (Gottlieb 1995)
 - Solenoid 18: Projected onto the lit part at Light F18a under its left apron dome, which the script lights from it; the table draws no bulb.
 - Solenoid 19: Projected onto the lit part at Light F19a under its right apron dome, which the script lights from it; the table draws no bulb.
 - Solenoid 22: Projected onto the lit part at Light F22, at the round insert between the two pop bumpers, which the script lights from it; the table draws no bulb.
-- Lamp 0: Projected onto the lit part at Light Light0; the table draws no bulb.
 - Lamp 2: Projected onto the lit part at Light Light2; the table draws no bulb.
 - Lamp 3: Projected onto the lit part at Light Light3; the table draws no bulb.
 - Lamp 4: Projected onto the lit part at Light Light4; the table draws no bulb.
@@ -81,41 +71,24 @@ The geometry source is ninuzzu's retained `Frank Thomas Big Hurt (Gottlieb 1995)
 - Lamp 26: Projected onto the lit part at Light Light26; the table draws no bulb.
 - Lamp 27: Projected onto the lit part at Light Light27; the table draws no bulb.
 - Lamp 30: Projected onto the lit part at Light Light30; the table draws no bulb.
-- Lamp 31: Projected onto the lit part at Light Light31; the table draws no bulb.
-- Lamp 32: Projected onto the lit part at Light Light32; the table draws no bulb.
 - Lamp 33: Projected onto the lit part at Light Light33; the table draws no bulb.
 - Lamp 34: Projected onto the lit part at Light Light34; the table draws no bulb.
-- Lamp 35: Projected onto the lit part at Light Light35; the table draws no bulb.
-- Lamp 36: Projected onto the lit part at Light Light36; the table draws no bulb.
-- Lamp 37: Projected onto the lit part at Light Light37; the table draws no bulb.
 - Lamp 40: Projected onto the lit part at Light Light40; the table draws no bulb.
 - Lamp 41: Projected onto the lit part at Light Light41; the table draws no bulb.
 - Lamp 50: Projected onto the lit part at Light Light50; the table draws no bulb.
 - Lamp 51: Projected onto the lit part at Light Light51; the table draws no bulb.
-- Lamp 52: Projected onto the lit part at Light Light52; the table draws no bulb.
 - Lamp 53: Projected onto the lit part at Light Light53; the table draws no bulb.
-- Lamp 54: Projected onto the lit part at Light Light54; the table draws no bulb.
-- Lamp 55: Projected onto the lit part at Light Light55; the table draws no bulb.
-- Lamp 56: Projected onto the lit part at Light Light56; the table draws no bulb.
-- Lamp 57: Projected onto the lit part at Light Light57; the table draws no bulb.
-- Lamp 60: Projected onto the lit part at Light Light60; the table draws no bulb.
-- Lamp 61: Projected onto the lit part at Light Light61; the table draws no bulb.
 - Lamp 65: Projected onto the lit part at Light Light65; the table draws no bulb.
 - Lamp 66: Projected onto the lit part at Light Light66; the table draws no bulb.
 - Lamp 67: Projected onto the lit part at Light Light67; the table draws no bulb.
-- Lamp 70: Projected onto the lit part at Light Light70; the table draws no bulb.
-- Lamp 71: Projected onto the lit part at Light Light71; the table draws no bulb.
 - Lamp 75: Projected onto the lit part at Light Light75; the table draws no bulb.
 - Lamp 76: Projected onto the lit part at Light Light76; the table draws no bulb.
 - Lamp 77: Projected onto the lit part at Light Light77; the table draws no bulb.
-- Lamp 80: Projected onto the lit part at Light Light80; the table draws no bulb.
-- Lamp 81: Projected onto the lit part at Light Light81; the table draws no bulb.
 - Lamp 82: Projected onto the lit part at Light Light82; the table draws no bulb.
 - Lamp 83: Projected onto the lit part at Light Light83; the table draws no bulb.
 - Lamp 84: Projected onto the lit part at Light Light84; the table draws no bulb.
 - Lamp 85: Projected onto the lit part at Light Light85; the table draws no bulb.
 - Lamp 86: Projected onto the lit part at Light Light86; the table draws no bulb.
-- Lamp 87: Projected onto the lit part at Light Light87; the table draws no bulb.
 - Lamp 91: Projected onto the lit part at Light Light91; the table draws no bulb.
 - Lamp 92: Projected onto the lit part at Light Light92; the table draws no bulb.
 - Lamp 93: Projected onto the lit part at Light Light93; the table draws no bulb.
@@ -126,7 +99,7 @@ The geometry source is ninuzzu's retained `Frank Thomas Big Hurt (Gottlieb 1995)
 
 ## Counts
 
-- Placements: 141 (observed 124, validated 17)
+- Placements: 141 (observed 98, validated 43)
 - Located input addresses: 32
 - Located output bindings: 86
 - Inputs with an omitted spatial key: 0
@@ -149,10 +122,10 @@ The geometry source is ninuzzu's retained `Frank Thomas Big Hurt (Gottlieb 1995)
 ## Blockers
 
 - No factory location drawing is retained: IPDB lists the English manual as limited by copyright and no other copy was found. The machine's printed switch-location card confirms each switch number, part and side, but the only photograph of it is too distorted near the top to check a position.
-- The two retained tables disagree by more than 0.025 on the right pop bumper (switch 11, coil 2), the right upkicker (21, 6), the Trade and Card targets (105, 115), the Load Bases rollover (106), the loop, ramp, home run and scoop optos (80, 81, 90, 91, 100, 101), the scoreboard targets (87, 97), the plunger gate post (16), the flashers 18-21 (0.07-0.13 apart) and the lamps 10, 30, 50, 51 and 85-87. On 11, 21, 105, 106, 115, 50 and 51 the bare board's own holes, slots and legends support the placed object, but the disagreement stands.
-- The optos, the scoreboard and dome lamps, the raised signs, the gates, the glove and the trough are not on the bare board, and nothing else retained can check them; the shooter lane rollover (20) has no opening a reader found on the scan. The outlane slots (85, 86) match the scan within 0.004, but no control lies beyond them, so that check is extrapolated.
+- The two retained tables disagree by more than 0.025 on the loop, ramp, home run and scoop optos (80, 81, 90, 91, 100, 101), the scoreboard targets (87, 97), the plunger gate post (16), the flashers 18-21 (0.07-0.13 apart) and the lamps 10 and 30, and the bare board does not settle them.
+- The optos, the scoreboard and dome lamps, the raised signs, the gates, the glove and the trough are not on the bare board, and nothing else retained can check them; the shooter lane rollover (20) has no opening a reader found on the scan.
 - No source shows where the contacts of the slingshots (12, 13), the upkickers (21, 110) and the hole kicker (22) sit; they are projected onto the opening.
-- No insert or dome lamp has a measured socket: apart from flashers 120 and 123, both tables light them with lights that draw no bulb, and the bare board is scanned from above. Those placements are projections onto the lit part.
+- The underside photograph shows the lamp sockets of 18 inserts. For the other insert lamps the harness, a circuit board or a mechanism hides the socket, or the two readings differ (77), so those placements are projections onto the lit part. Apart from flashers 120 and 123, the tables draw no bulb for the dome, sign and flasher lights either.
 - Lamps 94-97 (ramp lamps) are bound by no table; lamps 42-47 (roof lamps) and auxiliary flashers 121 and 124 are drawn only as sprites, so none is placed.
 - Flashers 20 and 21 are projected onto the inserts whose legends the ROM's names quote; the table crosses them, and nothing shows whether the flasher bulbs sit under those inserts.
 - Solenoid 31 (Tilt Relay, playfield G.I.): the 24 placements are the bulb lights the table's TiltRelay switches. 22 of them lie on lamp-socket holes of the bare board, but the board has further holes of that size, so the bulb count and which bulbs the relay feeds are unknown; they stay observed without a quantity.

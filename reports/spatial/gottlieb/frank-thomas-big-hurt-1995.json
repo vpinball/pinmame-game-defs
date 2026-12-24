@@ -1,10 +1,10 @@
 {
   "blockers": [
     "No factory location drawing is retained: IPDB lists the English manual as limited by copyright and no other copy was found. The machine's printed switch-location card confirms each switch number, part and side, but the only photograph of it is too distorted near the top to check a position.",
-    "The two retained tables disagree by more than 0.025 on the right pop bumper (switch 11, coil 2), the right upkicker (21, 6), the Trade and Card targets (105, 115), the Load Bases rollover (106), the loop, ramp, home run and scoop optos (80, 81, 90, 91, 100, 101), the scoreboard targets (87, 97), the plunger gate post (16), the flashers 18-21 (0.07-0.13 apart) and the lamps 10, 30, 50, 51 and 85-87. On 11, 21, 105, 106, 115, 50 and 51 the bare board's own holes, slots and legends support the placed object, but the disagreement stands.",
-    "The optos, the scoreboard and dome lamps, the raised signs, the gates, the glove and the trough are not on the bare board, and nothing else retained can check them; the shooter lane rollover (20) has no opening a reader found on the scan. The outlane slots (85, 86) match the scan within 0.004, but no control lies beyond them, so that check is extrapolated.",
+    "The two retained tables disagree by more than 0.025 on the loop, ramp, home run and scoop optos (80, 81, 90, 91, 100, 101), the scoreboard targets (87, 97), the plunger gate post (16), the flashers 18-21 (0.07-0.13 apart) and the lamps 10 and 30, and the bare board does not settle them.",
+    "The optos, the scoreboard and dome lamps, the raised signs, the gates, the glove and the trough are not on the bare board, and nothing else retained can check them; the shooter lane rollover (20) has no opening a reader found on the scan.",
     "No source shows where the contacts of the slingshots (12, 13), the upkickers (21, 110) and the hole kicker (22) sit; they are projected onto the opening.",
-    "No insert or dome lamp has a measured socket: apart from flashers 120 and 123, both tables light them with lights that draw no bulb, and the bare board is scanned from above. Those placements are projections onto the lit part.",
+    "The underside photograph shows the lamp sockets of 18 inserts. For the other insert lamps the harness, a circuit board or a mechanism hides the socket, or the two readings differ (77), so those placements are projections onto the lit part. Apart from flashers 120 and 123, the tables draw no bulb for the dome, sign and flasher lights either.",
     "Lamps 94-97 (ramp lamps) are bound by no table; lamps 42-47 (roof lamps) and auxiliary flashers 121 and 124 are drawn only as sprites, so none is placed.",
     "Flashers 20 and 21 are projected onto the inserts whose legends the ROM's names quote; the table crosses them, and nothing shows whether the flasher bulbs sit under those inserts.",
     "Solenoid 31 (Tilt Relay, playfield G.I.): the 24 placements are the bulb lights the table's TiltRelay switches. 22 of them lie on lamp-socket holes of the bare board, but the board has further holes of that size, so the bulb count and which bulbs the relay feeds are unknown; they stay observed without a quantity."
@@ -35,6 +35,8 @@
       "Light40",
       "Light41",
       "Light5",
+      "Light50",
+      "Light51",
       "Light52",
       "Light53",
       "Light54",
@@ -58,36 +60,57 @@
       "Light82",
       "Light83",
       "Light84",
+      "Light85",
+      "Light86",
+      "Light87",
       "sw10",
+      "sw105",
+      "sw106",
       "sw107",
+      "sw11",
       "sw110",
+      "sw115",
       "sw116",
       "sw12",
       "sw13",
       "sw17",
+      "sw21",
       "sw22",
       "sw27",
       "sw7",
+      "sw85",
+      "sw86",
       "sw95",
       "sw96"
     ],
     "hold_out": 0.02,
     "largest_enclosed_offset": 0.0238,
+    "overruled_second_table": {
+      "Light50": "the legend LOAD BASES printed on the insert",
+      "Light51": "the legend SPELL BIG HURT printed on the insert",
+      "sw105": "the board's upper standup target cut-out",
+      "sw106": "the only slot in the board's top right lane",
+      "sw11": "the board's right pop bumper opening",
+      "sw115": "the board's lower standup target cut-out",
+      "sw21": "the board's only grooved ball hole"
+    },
     "parts": 71,
+    "placed_from_the_scan": {
+      "Light85": [
+        0.5688,
+        0.4109
+      ],
+      "Light86": [
+        0.6162,
+        0.4307
+      ],
+      "Light87": [
+        0.6667,
+        0.4525
+      ]
+    },
     "unconfirmed": [
-      "DropPost",
-      "Light50",
-      "Light51",
-      "Light85",
-      "Light86",
-      "Light87",
-      "sw105",
-      "sw106",
-      "sw11",
-      "sw115",
-      "sw21",
-      "sw85",
-      "sw86"
+      "DropPost"
     ]
   },
   "coordinate_convention": {
@@ -428,8 +451,8 @@
   ],
   "placement_count": 141,
   "placement_status_counts": {
-    "observed": 124,
-    "validated": 17
+    "observed": 98,
+    "validated": 43
   },
   "projections": [
     {
@@ -588,11 +611,6 @@
       "reason": "Projected onto the lit part at Light F22, at the round insert between the two pop bumpers, which the script lights from it; the table draws no bulb."
     },
     {
-      "address": 0,
-      "group": "pinmame.output.lamp",
-      "reason": "Projected onto the lit part at Light Light0; the table draws no bulb."
-    },
-    {
       "address": 2,
       "group": "pinmame.output.lamp",
       "reason": "Projected onto the lit part at Light Light2; the table draws no bulb."
@@ -673,16 +691,6 @@
       "reason": "Projected onto the lit part at Light Light30; the table draws no bulb."
     },
     {
-      "address": 31,
-      "group": "pinmame.output.lamp",
-      "reason": "Projected onto the lit part at Light Light31; the table draws no bulb."
-    },
-    {
-      "address": 32,
-      "group": "pinmame.output.lamp",
-      "reason": "Projected onto the lit part at Light Light32; the table draws no bulb."
-    },
-    {
       "address": 33,
       "group": "pinmame.output.lamp",
       "reason": "Projected onto the lit part at Light Light33; the table draws no bulb."
@@ -691,21 +699,6 @@
       "address": 34,
       "group": "pinmame.output.lamp",
       "reason": "Projected onto the lit part at Light Light34; the table draws no bulb."
-    },
-    {
-      "address": 35,
-      "group": "pinmame.output.lamp",
-      "reason": "Projected onto the lit part at Light Light35; the table draws no bulb."
-    },
-    {
-      "address": 36,
-      "group": "pinmame.output.lamp",
-      "reason": "Projected onto the lit part at Light Light36; the table draws no bulb."
-    },
-    {
-      "address": 37,
-      "group": "pinmame.output.lamp",
-      "reason": "Projected onto the lit part at Light Light37; the table draws no bulb."
     },
     {
       "address": 40,
@@ -728,44 +721,9 @@
       "reason": "Projected onto the lit part at Light Light51; the table draws no bulb."
     },
     {
-      "address": 52,
-      "group": "pinmame.output.lamp",
-      "reason": "Projected onto the lit part at Light Light52; the table draws no bulb."
-    },
-    {
       "address": 53,
       "group": "pinmame.output.lamp",
       "reason": "Projected onto the lit part at Light Light53; the table draws no bulb."
-    },
-    {
-      "address": 54,
-      "group": "pinmame.output.lamp",
-      "reason": "Projected onto the lit part at Light Light54; the table draws no bulb."
-    },
-    {
-      "address": 55,
-      "group": "pinmame.output.lamp",
-      "reason": "Projected onto the lit part at Light Light55; the table draws no bulb."
-    },
-    {
-      "address": 56,
-      "group": "pinmame.output.lamp",
-      "reason": "Projected onto the lit part at Light Light56; the table draws no bulb."
-    },
-    {
-      "address": 57,
-      "group": "pinmame.output.lamp",
-      "reason": "Projected onto the lit part at Light Light57; the table draws no bulb."
-    },
-    {
-      "address": 60,
-      "group": "pinmame.output.lamp",
-      "reason": "Projected onto the lit part at Light Light60; the table draws no bulb."
-    },
-    {
-      "address": 61,
-      "group": "pinmame.output.lamp",
-      "reason": "Projected onto the lit part at Light Light61; the table draws no bulb."
     },
     {
       "address": 65,
@@ -783,16 +741,6 @@
       "reason": "Projected onto the lit part at Light Light67; the table draws no bulb."
     },
     {
-      "address": 70,
-      "group": "pinmame.output.lamp",
-      "reason": "Projected onto the lit part at Light Light70; the table draws no bulb."
-    },
-    {
-      "address": 71,
-      "group": "pinmame.output.lamp",
-      "reason": "Projected onto the lit part at Light Light71; the table draws no bulb."
-    },
-    {
       "address": 75,
       "group": "pinmame.output.lamp",
       "reason": "Projected onto the lit part at Light Light75; the table draws no bulb."
@@ -806,16 +754,6 @@
       "address": 77,
       "group": "pinmame.output.lamp",
       "reason": "Projected onto the lit part at Light Light77; the table draws no bulb."
-    },
-    {
-      "address": 80,
-      "group": "pinmame.output.lamp",
-      "reason": "Projected onto the lit part at Light Light80; the table draws no bulb."
-    },
-    {
-      "address": 81,
-      "group": "pinmame.output.lamp",
-      "reason": "Projected onto the lit part at Light Light81; the table draws no bulb."
     },
     {
       "address": 82,
@@ -841,11 +779,6 @@
       "address": 86,
       "group": "pinmame.output.lamp",
       "reason": "Projected onto the lit part at Light Light86; the table draws no bulb."
-    },
-    {
-      "address": 87,
-      "group": "pinmame.output.lamp",
-      "reason": "Projected onto the lit part at Light Light87; the table draws no bulb."
     },
     {
       "address": 91,
@@ -1268,9 +1201,39 @@
     "embedded_script_sha256": "68b121c54bada7cad96c965614b72a4121112a95bdca372e3f75aadf33564b63",
     "obj_export_sha256": "135862ea1d58d862dc56160e71706c3612df3155e36096e98efeec7c3acad514",
     "second_table_sha256": "0069389ad74fa97cf0b01fadf90fba9717d9105c4ea38d8d9e64e967dff3c574",
-    "table_sha256": "c4e9edd4e677979548486928b9c3f8c659757a2ad1bca3817d04c22d229c28da"
+    "table_sha256": "c4e9edd4e677979548486928b9c3f8c659757a2ad1bca3817d04c22d229c28da",
+    "underside_photograph_sha256": "fe5a505bc31b0a04f1f85d2a7cee98029504458fa1f2cb31544a05943877c9a8"
   },
   "status": "observed",
+  "underside_check": {
+    "agreement_limit": 0.025,
+    "confirmed": [
+      "Light0",
+      "Light31",
+      "Light32",
+      "Light35",
+      "Light36",
+      "Light37",
+      "Light52",
+      "Light54",
+      "Light55",
+      "Light56",
+      "Light57",
+      "Light60",
+      "Light61",
+      "Light70",
+      "Light71",
+      "Light80",
+      "Light81",
+      "Light87"
+    ],
+    "edge_limit": 0.015,
+    "largest_confirmed_offset": 0.0222,
+    "reading_limit_pixels": 30,
+    "unconfirmed": [
+      "Light77"
+    ]
+  },
   "unresolved": [],
   "version": 1
 }

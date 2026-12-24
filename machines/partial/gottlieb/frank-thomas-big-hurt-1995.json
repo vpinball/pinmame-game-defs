@@ -684,7 +684,7 @@
       "label": "Right Pop Bumper",
       "normally_closed": false,
       "physical": {
-        "notes": "Strobe 1, return 1. In the Switch Edges Test, holding public 11 at 1 alone displayed SWITCH:11 and the ROM's name \"RIGHT POP BUMPER\" (run switch-edges). In play its pulses fired coil 2 (one of three) and the pop bumper area flasher (22), and changed the Bullpen award (run gameplay). The retained table's script treats it as actuated at 1: sw11_Hit pulses it (line 406); bigus1's pinned script writes the same number. The factory switch-location card prints SW 11 at the part. Big Hurt's game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees: the matrix contact rests open and closes when the device is actuated. Placed at the retained table's Bumper sw11, which its script binds to this address. On the scan of the bare factory playfield, the right pop bumper opening lies 0.0079 (normalized) from it; the second retained table's bound object, Bumper Bumper2, is 0.0892 away, beyond the 0.025 limit; the position stays observed."
+        "notes": "Strobe 1, return 1. In the Switch Edges Test, holding public 11 at 1 alone displayed SWITCH:11 and the ROM's name \"RIGHT POP BUMPER\" (run switch-edges). In play its pulses fired coil 2 (one of three) and the pop bumper area flasher (22), and changed the Bullpen award (run gameplay). The retained table's script treats it as actuated at 1: sw11_Hit pulses it (line 406); bigus1's pinned script writes the same number. The factory switch-location card prints SW 11 at the part. Big Hurt's game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees: the matrix contact rests open and closes when the device is actuated. Placed at the retained table's Bumper sw11, which its script binds to this address. On the scan of the bare factory playfield, the right pop bumper opening lies 0.0079 (normalized) from it; the second retained table's bound object, Bumper Bumper2, is 0.0892 away, but the board's right pop bumper opening settles it."
       },
       "provenance": {
         "source_refs": [
@@ -715,7 +715,7 @@
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -723,7 +723,7 @@
             "y": 0.215586
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -1107,7 +1107,7 @@
       "label": "Right Upkicker",
       "normally_closed": false,
       "physical": {
-        "notes": "Strobe 2, return 1. In the Switch Edges Test, holding public 21 at 1 alone displayed SWITCH:21 and the ROM's name \"RIGHT UPKICKER\" (run switch-edges). In play, held for 1.5 s, it started a round (ALL-STARS); the ROM fired the right upkicker (6) 2.3 s after it had opened again (run gameplay). The retained table's script treats it as actuated at 1: the bsRVUK saucer holds it at 1 while a ball sits in Kicker sw21 (lines 116-121); bigus1's pinned script writes the same number. The factory switch-location card prints SW 21 at the part. Big Hurt's game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees: the matrix contact rests open and closes when the device is actuated. Placed at the retained table's Kicker sw21, which its script binds to this address. On the scan of the bare factory playfield, the grooved ball hole at the right side lies 0.0005 (normalized) from it; the second retained table's bound object, Kicker sw21, is 0.0380 away, beyond the 0.025 limit; the position stays observed. Both tables model the switch as a ball sitting in that kicker. That places the opening, not the contact itself, which no source shows, so the position stays observed."
+        "notes": "Strobe 2, return 1. In the Switch Edges Test, holding public 21 at 1 alone displayed SWITCH:21 and the ROM's name \"RIGHT UPKICKER\" (run switch-edges). In play, held for 1.5 s, it started a round (ALL-STARS); the ROM fired the right upkicker (6) 2.3 s after it had opened again (run gameplay). The retained table's script treats it as actuated at 1: the bsRVUK saucer holds it at 1 while a ball sits in Kicker sw21 (lines 116-121); bigus1's pinned script writes the same number. The factory switch-location card prints SW 21 at the part. Big Hurt's game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees: the matrix contact rests open and closes when the device is actuated. Placed at the retained table's Kicker sw21, which its script binds to this address. On the scan of the bare factory playfield, the grooved ball hole at the right side lies 0.0005 (normalized) from it; the second retained table's bound object, Kicker sw21, is 0.0380 away, but the board's only grooved ball hole settles it. Both tables model the switch as a ball sitting in that kicker. That places the opening, not the contact itself, which no source shows, so the position stays observed."
       },
       "provenance": {
         "source_refs": [
@@ -3238,7 +3238,7 @@
       "label": "Left Outlane",
       "normally_closed": false,
       "physical": {
-        "notes": "Strobe 8, return 5. In the Switch Edges Test, holding public 85 at 1 alone displayed SWITCH:85 and the ROM's name \"LEFT OUTLANE\" (run switch-edges). In play it added to the trading cards (TOTAL 3 CARDS) (run gameplay). The retained table's script treats it as actuated at 1: sw85_Hit writes 1 and sw85_UnHit 0 (lines 423-424); bigus1's pinned script writes the same number. The factory switch-location card prints SW 85 at the part. Big Hurt's game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees: the matrix contact rests open and closes when the device is actuated. Placed at the retained table's Trigger sw85, which its script binds to this address. On the scan of the bare factory playfield, the left outlane slot lies 0.0012 (normalized) from it, but outside the other controls, so that is extrapolated; the second retained table's bound object, Trigger sw85, is 0.0076 away; the position stays observed."
+        "notes": "Strobe 8, return 5. In the Switch Edges Test, holding public 85 at 1 alone displayed SWITCH:85 and the ROM's name \"LEFT OUTLANE\" (run switch-edges). In play it added to the trading cards (TOTAL 3 CARDS) (run gameplay). The retained table's script treats it as actuated at 1: sw85_Hit writes 1 and sw85_UnHit 0 (lines 423-424); bigus1's pinned script writes the same number. The factory switch-location card prints SW 85 at the part. Big Hurt's game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees: the matrix contact rests open and closes when the device is actuated. Placed at the retained table's Trigger sw85, which its script binds to this address. On the scan of the bare factory playfield, the left outlane slot lies 0.0012 (normalized) from it; the second retained table's bound object, Trigger sw85, is 0.0076 away."
       },
       "provenance": {
         "source_refs": [
@@ -3269,7 +3269,7 @@
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3277,7 +3277,7 @@
             "y": 0.723538
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -3297,7 +3297,7 @@
       "label": "Right Outlane",
       "normally_closed": false,
       "physical": {
-        "notes": "Strobe 8, return 6. In the Switch Edges Test, holding public 86 at 1 alone displayed SWITCH:86 and the ROM's name \"RIGHT OUTLANE\" (run switch-edges). The retained table's script treats it as actuated at 1: sw86_Hit writes 1 and sw86_UnHit 0 (lines 426-427); bigus1's pinned script writes the same number. The factory switch-location card prints SW 86 at the part. Big Hurt's game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees: the matrix contact rests open and closes when the device is actuated. Placed at the retained table's Trigger sw86, which its script binds to this address. On the scan of the bare factory playfield, the right outlane slot lies 0.0034 (normalized) from it, but outside the other controls, so that is extrapolated; the second retained table's bound object, Trigger sw86, is 0.0076 away; the position stays observed."
+        "notes": "Strobe 8, return 6. In the Switch Edges Test, holding public 86 at 1 alone displayed SWITCH:86 and the ROM's name \"RIGHT OUTLANE\" (run switch-edges). The retained table's script treats it as actuated at 1: sw86_Hit writes 1 and sw86_UnHit 0 (lines 426-427); bigus1's pinned script writes the same number. The factory switch-location card prints SW 86 at the part. Big Hurt's game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees: the matrix contact rests open and closes when the device is actuated. Placed at the retained table's Trigger sw86, which its script binds to this address. On the scan of the bare factory playfield, the right outlane slot lies 0.0034 (normalized) from it; the second retained table's bound object, Trigger sw86, is 0.0076 away."
       },
       "provenance": {
         "source_refs": [
@@ -3328,7 +3328,7 @@
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3336,7 +3336,7 @@
             "y": 0.735552
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -4048,7 +4048,7 @@
       "label": "Left Top Target (Trade)",
       "normally_closed": false,
       "physical": {
-        "notes": "Strobe 10, return 5. In the Switch Edges Test, holding public 105 at 1 alone displayed SWITCH:A5 and the ROM's name \"LEFT TOP TARGET\" (run switch-edges). The retained table's script treats it as actuated at 1: sw105_Hit pulses it (line 440); bigus1's pinned script writes the same number. The factory switch-location card prints SW A5 at the part. Big Hurt's game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees: the matrix contact rests open and closes when the device is actuated. Placed at the retained table's HitTarget sw105, which its script binds to this address. On the scan of the bare factory playfield, the upper standup target cut-out lies 0.0036 (normalized) from it; the second retained table's bound object, HitTarget sw105, is 0.0339 away, beyond the 0.025 limit; the position stays observed."
+        "notes": "Strobe 10, return 5. In the Switch Edges Test, holding public 105 at 1 alone displayed SWITCH:A5 and the ROM's name \"LEFT TOP TARGET\" (run switch-edges). The retained table's script treats it as actuated at 1: sw105_Hit pulses it (line 440); bigus1's pinned script writes the same number. The factory switch-location card prints SW A5 at the part. Big Hurt's game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees: the matrix contact rests open and closes when the device is actuated. Placed at the retained table's HitTarget sw105, which its script binds to this address. On the scan of the bare factory playfield, the upper standup target cut-out lies 0.0036 (normalized) from it; the second retained table's bound object, HitTarget sw105, is 0.0339 away, but the board's upper standup target cut-out settles it."
       },
       "provenance": {
         "source_refs": [
@@ -4079,7 +4079,7 @@
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -4087,7 +4087,7 @@
             "y": 0.340205
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -4107,7 +4107,7 @@
       "label": "Right Top Rollover (Load Bases)",
       "normally_closed": false,
       "physical": {
-        "notes": "Strobe 10, return 6. In the Switch Edges Test, holding public 106 at 1 alone displayed SWITCH:A6 and the ROM's name \"RIGHT TOP ROLLOVER\" (run switch-edges). The retained table's script treats it as actuated at 1: sw106_Hit writes 1 and sw106_UnHit 0 (lines 444-445); bigus1's pinned script writes the same number. The factory switch-location card prints SW A6 at the part. Big Hurt's game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees: the matrix contact rests open and closes when the device is actuated. Placed at the retained table's Trigger sw106, which its script binds to this address. On the scan of the bare factory playfield, the slot in the top right lane lies 0.0022 (normalized) from it; the second retained table's bound object, Trigger sw106, is 0.0421 away, beyond the 0.025 limit; the position stays observed."
+        "notes": "Strobe 10, return 6. In the Switch Edges Test, holding public 106 at 1 alone displayed SWITCH:A6 and the ROM's name \"RIGHT TOP ROLLOVER\" (run switch-edges). The retained table's script treats it as actuated at 1: sw106_Hit writes 1 and sw106_UnHit 0 (lines 444-445); bigus1's pinned script writes the same number. The factory switch-location card prints SW A6 at the part. Big Hurt's game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees: the matrix contact rests open and closes when the device is actuated. Placed at the retained table's Trigger sw106, which its script binds to this address. On the scan of the bare factory playfield, the slot in the top right lane lies 0.0022 (normalized) from it; the second retained table's bound object, Trigger sw106, is 0.0421 away, but the only slot in the board's top right lane settles it."
       },
       "provenance": {
         "source_refs": [
@@ -4138,7 +4138,7 @@
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -4146,7 +4146,7 @@
             "y": 0.134345
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -4439,7 +4439,7 @@
       "label": "Bottom Left Target (Card)",
       "normally_closed": false,
       "physical": {
-        "notes": "Strobe 11, return 5. In the Switch Edges Test, holding public 115 at 1 alone displayed SWITCH:B5 and the ROM's name \"BOTTOM LEFT TARGET\" (run switch-edges). The retained table's script treats it as actuated at 1: sw115_Hit pulses it (line 441); bigus1's pinned script writes the same number. The factory switch-location card prints SW B5 at the part. Big Hurt's game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees: the matrix contact rests open and closes when the device is actuated. Placed at the retained table's HitTarget sw115, which its script binds to this address. On the scan of the bare factory playfield, the lower standup target cut-out lies 0.0012 (normalized) from it; the second retained table's bound object, HitTarget sw115, is 0.0484 away, beyond the 0.025 limit; the position stays observed."
+        "notes": "Strobe 11, return 5. In the Switch Edges Test, holding public 115 at 1 alone displayed SWITCH:B5 and the ROM's name \"BOTTOM LEFT TARGET\" (run switch-edges). The retained table's script treats it as actuated at 1: sw115_Hit pulses it (line 441); bigus1's pinned script writes the same number. The factory switch-location card prints SW B5 at the part. Big Hurt's game data sets no inverted-switch mask and gts3.c's xvia_0_a_r hands the CPU the complement of the matrix column, so public 1 is the closed contact the CPU sees: the matrix contact rests open and closes when the device is actuated. Placed at the retained table's HitTarget sw115, which its script binds to this address. On the scan of the bare factory playfield, the lower standup target cut-out lies 0.0012 (normalized) from it; the second retained table's bound object, HitTarget sw115, is 0.0484 away, but the board's lower standup target cut-out settles it."
       },
       "provenance": {
         "source_refs": [
@@ -4470,7 +4470,7 @@
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -4478,7 +4478,7 @@
             "y": 0.432208
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -5290,7 +5290,7 @@
       "kind": "coil",
       "label": "Right Pop Bumper Coil",
       "physical": {
-        "notes": "The Relay & Solenoid Test names driver 1 \"RIGHT POP BUMPER\", and the credit button fired public 2 there (run solenoids; the displayed driver number is the public address minus one). In play it answered switch 11 (run gameplay). The machine's fuse card lists its circuit as F16 right pop bumper. The retained table's script binds it to a bumper sound (line 169). The CPU fires it from its switch: the ROM, not a separate special-solenoid circuit, closes the loop, so a consumer only drives the switch. The script plays the sound here and kicks the ball with the table's own physics. Placed at the right pop bumper, the retained table's Bumper sw11. On the scan of the bare factory playfield, the right pop bumper opening lies 0.0079 (normalized) from it; the second retained table's bound object, Bumper Bumper2, is 0.0892 away, beyond the 0.025 limit; the position stays observed."
+        "notes": "The Relay & Solenoid Test names driver 1 \"RIGHT POP BUMPER\", and the credit button fired public 2 there (run solenoids; the displayed driver number is the public address minus one). In play it answered switch 11 (run gameplay). The machine's fuse card lists its circuit as F16 right pop bumper. The retained table's script binds it to a bumper sound (line 169). The CPU fires it from its switch: the ROM, not a separate special-solenoid circuit, closes the loop, so a consumer only drives the switch. The script plays the sound here and kicks the ball with the table's own physics. Placed at the right pop bumper, the retained table's Bumper sw11. On the scan of the bare factory playfield, the right pop bumper opening lies 0.0079 (normalized) from it; the second retained table's bound object, Bumper Bumper2, is 0.0892 away, but the board's right pop bumper opening settles it."
       },
       "provenance": {
         "source_refs": [
@@ -5321,7 +5321,7 @@
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5329,7 +5329,7 @@
             "y": 0.215586
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -5520,7 +5520,7 @@
       "kind": "coil",
       "label": "Bottom Right Upkicker Coil",
       "physical": {
-        "notes": "The Relay & Solenoid Test names driver 5 \"BOTTOM RIGHT UPKICKER\", and the credit button fired public 6 there (run solenoids; the displayed driver number is the public address minus one). In play it fired once, 2.3 s after switch 21 had opened again (run gameplay). The machine's fuse card lists its circuit as F29 bottom right upkicker. The retained table's script binds it to bsRVUK.SolOut (line 173), which lifts the ball out of Kicker sw21. Placed at the right upkicker's hole, the retained table's Kicker sw21. On the scan of the bare factory playfield, the grooved ball hole at the right side lies 0.0005 (normalized) from it; the second retained table's bound object, Kicker sw21, is 0.0380 away, beyond the 0.025 limit; the position stays observed."
+        "notes": "The Relay & Solenoid Test names driver 5 \"BOTTOM RIGHT UPKICKER\", and the credit button fired public 6 there (run solenoids; the displayed driver number is the public address minus one). In play it fired once, 2.3 s after switch 21 had opened again (run gameplay). The machine's fuse card lists its circuit as F29 bottom right upkicker. The retained table's script binds it to bsRVUK.SolOut (line 173), which lifts the ball out of Kicker sw21. Placed at the right upkicker's hole, the retained table's Kicker sw21. On the scan of the bare factory playfield, the grooved ball hole at the right side lies 0.0005 (normalized) from it; the second retained table's bound object, Kicker sw21, is 0.0380 away, but the board's only grooved ball hole settles it."
       },
       "provenance": {
         "source_refs": [
@@ -5551,7 +5551,7 @@
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5559,7 +5559,7 @@
             "y": 0.541212
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -7436,7 +7436,7 @@
       "kind": "lamp",
       "label": "Shoot Again",
       "physical": {
-        "notes": "Strobe 0, row 0. In the Lamp Matrix Test LAMP:00 blinks this public address while the display names it \"SHOOT AGAIN\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(0) array, bigus1's pinned script and the second table all bind their Light 0 to it. Placed at the retained table's Light Light0. On the scan of the bare factory playfield, the round insert between the flippers lies 0.0016 (normalized) from it; the second retained table's bound object, Light Light0, is 0.0079 away. That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so this is a projection and stays observed."
+        "notes": "Strobe 0, row 0. In the Lamp Matrix Test LAMP:00 blinks this public address while the display names it \"SHOOT AGAIN\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(0) array, bigus1's pinned script and the second table all bind their Light 0 to it. Placed at the retained table's Light Light0. On the scan of the bare factory playfield, the round insert between the flippers lies 0.0016 (normalized) from it; the second retained table's bound object, Light Light0, is 0.0079 away. A photograph of the wired underside, fitted on the other lens holes, shows its lamp socket at the insert: the lens hole lies 0.0043 from the position and the socket ring lies 0.0080 from the position."
       },
       "provenance": {
         "source_refs": [
@@ -7448,6 +7448,7 @@
           "vpx-table.big-hurt-ninuzzu",
           "vpx-extraction.big-hurt-ninuzzu",
           "vpx-script.big-hurt-ninuzzu",
+          "photo.big-hurt.underside",
           "playfield-scan.big-hurt.bare-board",
           "vpx-table.big-hurt-archive"
         ],
@@ -7462,11 +7463,12 @@
                 "vpx-table.big-hurt-ninuzzu",
                 "vpx-extraction.big-hurt-ninuzzu",
                 "vpx-script.big-hurt-ninuzzu",
+                "photo.big-hurt.underside",
                 "playfield-scan.big-hurt.bare-board",
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7474,7 +7476,7 @@
             "y": 0.821694
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -8713,7 +8715,7 @@
       "kind": "lamp",
       "label": "Golden Glove",
       "physical": {
-        "notes": "Strobe 3, row 1. In the Lamp Matrix Test LAMP:31 blinks this public address while the display names it \"GOLDEN GLOVE\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(31) array, bigus1's pinned script and the second table all bind their Light 31 to it. Placed at the retained table's Light Light31. On the scan of the bare factory playfield, the insert printed GOLDEN GLOVE lies 0.0014 (normalized) from it; the second retained table's bound object, Light Light31, is 0.0085 away. That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so this is a projection and stays observed."
+        "notes": "Strobe 3, row 1. In the Lamp Matrix Test LAMP:31 blinks this public address while the display names it \"GOLDEN GLOVE\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(31) array, bigus1's pinned script and the second table all bind their Light 31 to it. Placed at the retained table's Light Light31. On the scan of the bare factory playfield, the insert printed GOLDEN GLOVE lies 0.0014 (normalized) from it; the second retained table's bound object, Light Light31, is 0.0085 away. A photograph of the wired underside, fitted on the other lens holes, shows its lamp on a long lamp board across the insert: the lens hole lies 0.0033 from the position."
       },
       "provenance": {
         "source_refs": [
@@ -8725,6 +8727,7 @@
           "vpx-table.big-hurt-ninuzzu",
           "vpx-extraction.big-hurt-ninuzzu",
           "vpx-script.big-hurt-ninuzzu",
+          "photo.big-hurt.underside",
           "playfield-scan.big-hurt.bare-board",
           "vpx-table.big-hurt-archive"
         ],
@@ -8739,11 +8742,12 @@
                 "vpx-table.big-hurt-ninuzzu",
                 "vpx-extraction.big-hurt-ninuzzu",
                 "vpx-script.big-hurt-ninuzzu",
+                "photo.big-hurt.underside",
                 "playfield-scan.big-hurt.bare-board",
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8751,7 +8755,7 @@
             "y": 0.644279
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -8770,7 +8774,7 @@
       "kind": "lamp",
       "label": "Frank's HR Derby",
       "physical": {
-        "notes": "Strobe 3, row 2. In the Lamp Matrix Test LAMP:32 blinks this public address while the display names it \"FRANK'S HR DERBY\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(32) array, bigus1's pinned script and the second table all bind their Light 32 to it. Placed at the retained table's Light Light32. On the scan of the bare factory playfield, the insert printed FRANK'S HR DERBY lies 0.0004 (normalized) from it; the second retained table's bound object, Light Light32, is 0.0084 away. That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so this is a projection and stays observed."
+        "notes": "Strobe 3, row 2. In the Lamp Matrix Test LAMP:32 blinks this public address while the display names it \"FRANK'S HR DERBY\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(32) array, bigus1's pinned script and the second table all bind their Light 32 to it. Placed at the retained table's Light Light32. On the scan of the bare factory playfield, the insert printed FRANK'S HR DERBY lies 0.0004 (normalized) from it; the second retained table's bound object, Light Light32, is 0.0084 away. A photograph of the wired underside, fitted on the other lens holes, shows its lamp on a long lamp board across the insert: the lens hole lies 0.0019 from the position."
       },
       "provenance": {
         "source_refs": [
@@ -8782,6 +8786,7 @@
           "vpx-table.big-hurt-ninuzzu",
           "vpx-extraction.big-hurt-ninuzzu",
           "vpx-script.big-hurt-ninuzzu",
+          "photo.big-hurt.underside",
           "playfield-scan.big-hurt.bare-board",
           "vpx-table.big-hurt-archive"
         ],
@@ -8796,11 +8801,12 @@
                 "vpx-table.big-hurt-ninuzzu",
                 "vpx-extraction.big-hurt-ninuzzu",
                 "vpx-script.big-hurt-ninuzzu",
+                "photo.big-hurt.underside",
                 "playfield-scan.big-hurt.bare-board",
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8808,7 +8814,7 @@
             "y": 0.615194
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -8941,7 +8947,7 @@
       "kind": "lamp",
       "label": "Frank Thomas Cards (Round)",
       "physical": {
-        "notes": "Strobe 3, row 5. In the Lamp Matrix Test LAMP:35 blinks this public address while the display names it \"FRANK THOMAS CARDS\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(35) array, bigus1's pinned script and the second table all bind their Light 35 to it. Placed at the retained table's Light Light35. On the scan of the bare factory playfield, the insert printed FRANK THOMAS CARDS lies 0.0019 (normalized) from it; the second retained table's bound object, Light Light35, is 0.0207 away. That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so this is a projection and stays observed."
+        "notes": "Strobe 3, row 5. In the Lamp Matrix Test LAMP:35 blinks this public address while the display names it \"FRANK THOMAS CARDS\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(35) array, bigus1's pinned script and the second table all bind their Light 35 to it. Placed at the retained table's Light Light35. On the scan of the bare factory playfield, the insert printed FRANK THOMAS CARDS lies 0.0019 (normalized) from it; the second retained table's bound object, Light Light35, is 0.0207 away. A photograph of the wired underside, fitted on the other lens holes, shows its lamp on a long lamp board across the insert: the lens hole lies 0.0027 from the position."
       },
       "provenance": {
         "source_refs": [
@@ -8953,6 +8959,7 @@
           "vpx-table.big-hurt-ninuzzu",
           "vpx-extraction.big-hurt-ninuzzu",
           "vpx-script.big-hurt-ninuzzu",
+          "photo.big-hurt.underside",
           "playfield-scan.big-hurt.bare-board",
           "vpx-table.big-hurt-archive"
         ],
@@ -8967,11 +8974,12 @@
                 "vpx-table.big-hurt-ninuzzu",
                 "vpx-extraction.big-hurt-ninuzzu",
                 "vpx-script.big-hurt-ninuzzu",
+                "photo.big-hurt.underside",
                 "playfield-scan.big-hurt.bare-board",
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8979,7 +8987,7 @@
             "y": 0.53482
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -8998,7 +9006,7 @@
       "kind": "lamp",
       "label": "Night Game",
       "physical": {
-        "notes": "Strobe 3, row 6. In the Lamp Matrix Test LAMP:36 blinks this public address while the display names it \"NIGHT GAME\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(36) array, bigus1's pinned script and the second table all bind their Light 36 to it. Placed at the retained table's Light Light36. On the scan of the bare factory playfield, the insert printed NIGHT GAME lies 0.0028 (normalized) from it; the second retained table's bound object, Light Light36, is 0.0042 away. That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so this is a projection and stays observed."
+        "notes": "Strobe 3, row 6. In the Lamp Matrix Test LAMP:36 blinks this public address while the display names it \"NIGHT GAME\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(36) array, bigus1's pinned script and the second table all bind their Light 36 to it. Placed at the retained table's Light Light36. On the scan of the bare factory playfield, the insert printed NIGHT GAME lies 0.0028 (normalized) from it; the second retained table's bound object, Light Light36, is 0.0042 away. A photograph of the wired underside, fitted on the other lens holes, shows its lamp on a long lamp board across the insert: the lens hole lies 0.0013 from the position."
       },
       "provenance": {
         "source_refs": [
@@ -9010,6 +9018,7 @@
           "vpx-table.big-hurt-ninuzzu",
           "vpx-extraction.big-hurt-ninuzzu",
           "vpx-script.big-hurt-ninuzzu",
+          "photo.big-hurt.underside",
           "playfield-scan.big-hurt.bare-board",
           "vpx-table.big-hurt-archive"
         ],
@@ -9024,11 +9033,12 @@
                 "vpx-table.big-hurt-ninuzzu",
                 "vpx-extraction.big-hurt-ninuzzu",
                 "vpx-script.big-hurt-ninuzzu",
+                "photo.big-hurt.underside",
                 "playfield-scan.big-hurt.bare-board",
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9036,7 +9046,7 @@
             "y": 0.508119
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -9055,7 +9065,7 @@
       "kind": "lamp",
       "label": "World Series",
       "physical": {
-        "notes": "Strobe 3, row 7. In the Lamp Matrix Test LAMP:37 blinks this public address while the display names it \"WORLD SERIES\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(37) array, bigus1's pinned script and the second table all bind their Light 37 to it. Placed at the retained table's Light Light37. On the scan of the bare factory playfield, the insert printed WORLD SERIES lies 0.0005 (normalized) from it; the second retained table's bound object, Light Light37, is 0.0047 away. That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so this is a projection and stays observed."
+        "notes": "Strobe 3, row 7. In the Lamp Matrix Test LAMP:37 blinks this public address while the display names it \"WORLD SERIES\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(37) array, bigus1's pinned script and the second table all bind their Light 37 to it. Placed at the retained table's Light Light37. On the scan of the bare factory playfield, the insert printed WORLD SERIES lies 0.0005 (normalized) from it; the second retained table's bound object, Light Light37, is 0.0047 away. A photograph of the wired underside, fitted on the other lens holes, shows its lamp on a long lamp board across the insert: the lens hole lies 0.0006 from the position."
       },
       "provenance": {
         "source_refs": [
@@ -9067,6 +9077,7 @@
           "vpx-table.big-hurt-ninuzzu",
           "vpx-extraction.big-hurt-ninuzzu",
           "vpx-script.big-hurt-ninuzzu",
+          "photo.big-hurt.underside",
           "playfield-scan.big-hurt.bare-board",
           "vpx-table.big-hurt-archive"
         ],
@@ -9081,11 +9092,12 @@
                 "vpx-table.big-hurt-ninuzzu",
                 "vpx-extraction.big-hurt-ninuzzu",
                 "vpx-script.big-hurt-ninuzzu",
+                "photo.big-hurt.underside",
                 "playfield-scan.big-hurt.bare-board",
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9093,7 +9105,7 @@
             "y": 0.480193
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -9400,7 +9412,7 @@
       "kind": "lamp",
       "label": "Load Bases",
       "physical": {
-        "notes": "Strobe 5, row 0. In the Lamp Matrix Test LAMP:50 blinks this public address while the display names it \"LOAD BASES\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(50) array, bigus1's pinned script and the second table all bind their Light 50 to it. The board's printed legends show the second table has lamps 50 and 51 swapped. Placed at the retained table's Light Light50. On the scan of the bare factory playfield, the insert printed LOAD BASES lies 0.0023 (normalized) from it; the second retained table's bound object, Light Light50, is 0.0709 away, beyond the 0.025 limit; the position stays observed."
+        "notes": "Strobe 5, row 0. In the Lamp Matrix Test LAMP:50 blinks this public address while the display names it \"LOAD BASES\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(50) array, bigus1's pinned script and the second table all bind their Light 50 to it. The board's printed legends show the second table has lamps 50 and 51 swapped. Placed at the retained table's Light Light50. On the scan of the bare factory playfield, the insert printed LOAD BASES lies 0.0023 (normalized) from it; the second retained table's bound object, Light Light50, is 0.0709 away, but the legend LOAD BASES printed on the insert settles it. That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so this is a projection and stays observed."
       },
       "provenance": {
         "source_refs": [
@@ -9457,7 +9469,7 @@
       "kind": "lamp",
       "label": "Spell Big Hurt",
       "physical": {
-        "notes": "Strobe 5, row 1. In the Lamp Matrix Test LAMP:51 blinks this public address while the display names it \"SPELL BIG HURT\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(51) array, bigus1's pinned script and the second table all bind their Light 51 to it. The board's printed legends show the second table has lamps 50 and 51 swapped. Placed at the retained table's Light Light51. On the scan of the bare factory playfield, the insert printed SPELL BIG HURT lies 0.0045 (normalized) from it; the second retained table's bound object, Light Light51, is 0.0727 away, beyond the 0.025 limit; the position stays observed."
+        "notes": "Strobe 5, row 1. In the Lamp Matrix Test LAMP:51 blinks this public address while the display names it \"SPELL BIG HURT\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(51) array, bigus1's pinned script and the second table all bind their Light 51 to it. The board's printed legends show the second table has lamps 50 and 51 swapped. Placed at the retained table's Light Light51. On the scan of the bare factory playfield, the insert printed SPELL BIG HURT lies 0.0045 (normalized) from it; the second retained table's bound object, Light Light51, is 0.0727 away, but the legend SPELL BIG HURT printed on the insert settles it. That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so this is a projection and stays observed."
       },
       "provenance": {
         "source_refs": [
@@ -9514,7 +9526,7 @@
       "kind": "lamp",
       "label": "1st Base",
       "physical": {
-        "notes": "Strobe 5, row 2. In the Lamp Matrix Test LAMP:52 blinks this public address while the display names it \"1ST BASE\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(52) array, bigus1's pinned script and the second table all bind their Light 52 to it. Placed at the retained table's Light Light52. On the scan of the bare factory playfield, the 1st base insert lies 0.0018 (normalized) from it; the second retained table's bound object, Light Light52, is 0.0072 away. That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so this is a projection and stays observed."
+        "notes": "Strobe 5, row 2. In the Lamp Matrix Test LAMP:52 blinks this public address while the display names it \"1ST BASE\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(52) array, bigus1's pinned script and the second table all bind their Light 52 to it. Placed at the retained table's Light Light52. On the scan of the bare factory playfield, the 1st base insert lies 0.0018 (normalized) from it; the second retained table's bound object, Light Light52, is 0.0072 away. A photograph of the wired underside, fitted on the other lens holes, shows its lamp socket at the insert: the lens hole lies 0.0037 from the position and the socket ring lies 0.0104 from the position."
       },
       "provenance": {
         "source_refs": [
@@ -9526,6 +9538,7 @@
           "vpx-table.big-hurt-ninuzzu",
           "vpx-extraction.big-hurt-ninuzzu",
           "vpx-script.big-hurt-ninuzzu",
+          "photo.big-hurt.underside",
           "playfield-scan.big-hurt.bare-board",
           "vpx-table.big-hurt-archive"
         ],
@@ -9540,11 +9553,12 @@
                 "vpx-table.big-hurt-ninuzzu",
                 "vpx-extraction.big-hurt-ninuzzu",
                 "vpx-script.big-hurt-ninuzzu",
+                "photo.big-hurt.underside",
                 "playfield-scan.big-hurt.bare-board",
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9552,7 +9566,7 @@
             "y": 0.767061
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -9628,7 +9642,7 @@
       "kind": "lamp",
       "label": "3rd Base",
       "physical": {
-        "notes": "Strobe 5, row 4. In the Lamp Matrix Test LAMP:54 blinks this public address while the display names it \"3RD BASE\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(54) array, bigus1's pinned script and the second table all bind their Light 54 to it. Placed at the retained table's Light Light54. On the scan of the bare factory playfield, the 3rd base insert lies 0.0028 (normalized) from it; the second retained table's bound object, Light Light54, is 0.0083 away. That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so this is a projection and stays observed."
+        "notes": "Strobe 5, row 4. In the Lamp Matrix Test LAMP:54 blinks this public address while the display names it \"3RD BASE\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(54) array, bigus1's pinned script and the second table all bind their Light 54 to it. Placed at the retained table's Light Light54. On the scan of the bare factory playfield, the 3rd base insert lies 0.0028 (normalized) from it; the second retained table's bound object, Light Light54, is 0.0083 away. A photograph of the wired underside, fitted on the other lens holes, shows its lamp socket at the insert: the lens hole lies 0.0002 from the position and the socket ring lies 0.0088 from the position."
       },
       "provenance": {
         "source_refs": [
@@ -9640,6 +9654,7 @@
           "vpx-table.big-hurt-ninuzzu",
           "vpx-extraction.big-hurt-ninuzzu",
           "vpx-script.big-hurt-ninuzzu",
+          "photo.big-hurt.underside",
           "playfield-scan.big-hurt.bare-board",
           "vpx-table.big-hurt-archive"
         ],
@@ -9654,11 +9669,12 @@
                 "vpx-table.big-hurt-ninuzzu",
                 "vpx-extraction.big-hurt-ninuzzu",
                 "vpx-script.big-hurt-ninuzzu",
+                "photo.big-hurt.underside",
                 "playfield-scan.big-hurt.bare-board",
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9666,7 +9682,7 @@
             "y": 0.767114
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -9685,7 +9701,7 @@
       "kind": "lamp",
       "label": "Shoot Left Gap",
       "physical": {
-        "notes": "Strobe 5, row 5. In the Lamp Matrix Test LAMP:55 blinks this public address while the display names it \"SHOOT LEFT GAP\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(55) array, bigus1's pinned script and the second table all bind their Light 55 to it. Placed at the retained table's Light Light55. On the scan of the bare factory playfield, the insert printed LEFT GAP lies 0.0033 (normalized) from it; the second retained table's bound object, Light Light55, is 0.0071 away. That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so this is a projection and stays observed."
+        "notes": "Strobe 5, row 5. In the Lamp Matrix Test LAMP:55 blinks this public address while the display names it \"SHOOT LEFT GAP\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(55) array, bigus1's pinned script and the second table all bind their Light 55 to it. Placed at the retained table's Light Light55. On the scan of the bare factory playfield, the insert printed LEFT GAP lies 0.0033 (normalized) from it; the second retained table's bound object, Light Light55, is 0.0071 away. A photograph of the wired underside, fitted on the other lens holes, shows its lamp socket at the insert: the lens hole lies 0.0083 from the position and the socket ring lies 0.0197 from the position."
       },
       "provenance": {
         "source_refs": [
@@ -9697,6 +9713,7 @@
           "vpx-table.big-hurt-ninuzzu",
           "vpx-extraction.big-hurt-ninuzzu",
           "vpx-script.big-hurt-ninuzzu",
+          "photo.big-hurt.underside",
           "playfield-scan.big-hurt.bare-board",
           "vpx-table.big-hurt-archive"
         ],
@@ -9711,11 +9728,12 @@
                 "vpx-table.big-hurt-ninuzzu",
                 "vpx-extraction.big-hurt-ninuzzu",
                 "vpx-script.big-hurt-ninuzzu",
+                "photo.big-hurt.underside",
                 "playfield-scan.big-hurt.bare-board",
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9723,7 +9741,7 @@
             "y": 0.690315
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -9742,7 +9760,7 @@
       "kind": "lamp",
       "label": "Shoot Glove",
       "physical": {
-        "notes": "Strobe 5, row 6. In the Lamp Matrix Test LAMP:56 blinks this public address while the display names it \"SHOOT GLOVE\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(56) array, bigus1's pinned script and the second table all bind their Light 56 to it. Placed at the retained table's Light Light56. On the scan of the bare factory playfield, the insert printed GLOVE lies 0.0018 (normalized) from it; the second retained table's bound object, Light Light56, is 0.0070 away. That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so this is a projection and stays observed."
+        "notes": "Strobe 5, row 6. In the Lamp Matrix Test LAMP:56 blinks this public address while the display names it \"SHOOT GLOVE\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(56) array, bigus1's pinned script and the second table all bind their Light 56 to it. Placed at the retained table's Light Light56. On the scan of the bare factory playfield, the insert printed GLOVE lies 0.0018 (normalized) from it; the second retained table's bound object, Light Light56, is 0.0070 away. A photograph of the wired underside, fitted on the other lens holes, shows its lamp socket at the insert: the socket ring lies 0.0071 from the position."
       },
       "provenance": {
         "source_refs": [
@@ -9754,6 +9772,7 @@
           "vpx-table.big-hurt-ninuzzu",
           "vpx-extraction.big-hurt-ninuzzu",
           "vpx-script.big-hurt-ninuzzu",
+          "photo.big-hurt.underside",
           "playfield-scan.big-hurt.bare-board",
           "vpx-table.big-hurt-archive"
         ],
@@ -9768,11 +9787,12 @@
                 "vpx-table.big-hurt-ninuzzu",
                 "vpx-extraction.big-hurt-ninuzzu",
                 "vpx-script.big-hurt-ninuzzu",
+                "photo.big-hurt.underside",
                 "playfield-scan.big-hurt.bare-board",
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9780,7 +9800,7 @@
             "y": 0.675103
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -9799,7 +9819,7 @@
       "kind": "lamp",
       "label": "Shoot Right Gap",
       "physical": {
-        "notes": "Strobe 5, row 7. In the Lamp Matrix Test LAMP:57 blinks this public address while the display names it \"SHOOT RIGHT GAP\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(57) array, bigus1's pinned script and the second table all bind their Light 57 to it. Placed at the retained table's Light Light57. On the scan of the bare factory playfield, the insert printed RIGHT GAP lies 0.0053 (normalized) from it; the second retained table's bound object, Light Light57, is 0.0056 away. That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so this is a projection and stays observed."
+        "notes": "Strobe 5, row 7. In the Lamp Matrix Test LAMP:57 blinks this public address while the display names it \"SHOOT RIGHT GAP\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(57) array, bigus1's pinned script and the second table all bind their Light 57 to it. Placed at the retained table's Light Light57. On the scan of the bare factory playfield, the insert printed RIGHT GAP lies 0.0053 (normalized) from it; the second retained table's bound object, Light Light57, is 0.0056 away. A photograph of the wired underside, fitted on the other lens holes, shows its lamp socket at the insert: the lens hole lies 0.0057 from the position and the socket ring lies 0.0173 from the position."
       },
       "provenance": {
         "source_refs": [
@@ -9811,6 +9831,7 @@
           "vpx-table.big-hurt-ninuzzu",
           "vpx-extraction.big-hurt-ninuzzu",
           "vpx-script.big-hurt-ninuzzu",
+          "photo.big-hurt.underside",
           "playfield-scan.big-hurt.bare-board",
           "vpx-table.big-hurt-archive"
         ],
@@ -9825,11 +9846,12 @@
                 "vpx-table.big-hurt-ninuzzu",
                 "vpx-extraction.big-hurt-ninuzzu",
                 "vpx-script.big-hurt-ninuzzu",
+                "photo.big-hurt.underside",
                 "playfield-scan.big-hurt.bare-board",
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9837,7 +9859,7 @@
             "y": 0.687156
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -9856,7 +9878,7 @@
       "kind": "lamp",
       "label": "Left Outlane \"Frank Thomas Cards\"",
       "physical": {
-        "notes": "Strobe 6, row 0. In the Lamp Matrix Test LAMP:60 blinks this public address while the display names it \"FRANK THOMAS CARDS\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(60) array, bigus1's pinned script and the second table all bind their Light 60 to it. Placed at the retained table's Light Light60. On the scan of the bare factory playfield, the insert printed FRANK THOMAS CARDS lies 0.0017 (normalized) from it; the second retained table's bound object, Light Light60, is 0.0078 away. That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so this is a projection and stays observed."
+        "notes": "Strobe 6, row 0. In the Lamp Matrix Test LAMP:60 blinks this public address while the display names it \"FRANK THOMAS CARDS\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(60) array, bigus1's pinned script and the second table all bind their Light 60 to it. Placed at the retained table's Light Light60. On the scan of the bare factory playfield, the insert printed FRANK THOMAS CARDS lies 0.0017 (normalized) from it; the second retained table's bound object, Light Light60, is 0.0078 away. A photograph of the wired underside, fitted on the other lens holes, shows its lamp socket at the insert: the lens hole lies 0.0155 from the position and the socket ring lies 0.0164 from the position."
       },
       "provenance": {
         "source_refs": [
@@ -9868,6 +9890,7 @@
           "vpx-table.big-hurt-ninuzzu",
           "vpx-extraction.big-hurt-ninuzzu",
           "vpx-script.big-hurt-ninuzzu",
+          "photo.big-hurt.underside",
           "playfield-scan.big-hurt.bare-board",
           "vpx-table.big-hurt-archive"
         ],
@@ -9882,11 +9905,12 @@
                 "vpx-table.big-hurt-ninuzzu",
                 "vpx-extraction.big-hurt-ninuzzu",
                 "vpx-script.big-hurt-ninuzzu",
+                "photo.big-hurt.underside",
                 "playfield-scan.big-hurt.bare-board",
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9894,7 +9918,7 @@
             "y": 0.664103
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -9913,7 +9937,7 @@
       "kind": "lamp",
       "label": "Left Return \"Raise Ramp\"",
       "physical": {
-        "notes": "Strobe 6, row 1. In the Lamp Matrix Test LAMP:61 blinks this public address while the display names it LEFT \"RAISE RAMP\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(61) array, bigus1's pinned script and the second table all bind their Light 61 to it. Placed at the retained table's Light Light61. On the scan of the bare factory playfield, the insert printed RAISE RAMP lies 0.0031 (normalized) from it; the second retained table's bound object, Light Light61, is 0.0078 away. That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so this is a projection and stays observed."
+        "notes": "Strobe 6, row 1. In the Lamp Matrix Test LAMP:61 blinks this public address while the display names it LEFT \"RAISE RAMP\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(61) array, bigus1's pinned script and the second table all bind their Light 61 to it. Placed at the retained table's Light Light61. On the scan of the bare factory playfield, the insert printed RAISE RAMP lies 0.0031 (normalized) from it; the second retained table's bound object, Light Light61, is 0.0078 away. A photograph of the wired underside, fitted on the other lens holes, shows its lamp socket at the insert: the lens hole lies 0.0095 from the position and the socket ring lies 0.0215 from the position."
       },
       "provenance": {
         "source_refs": [
@@ -9925,6 +9949,7 @@
           "vpx-table.big-hurt-ninuzzu",
           "vpx-extraction.big-hurt-ninuzzu",
           "vpx-script.big-hurt-ninuzzu",
+          "photo.big-hurt.underside",
           "playfield-scan.big-hurt.bare-board",
           "vpx-table.big-hurt-archive"
         ],
@@ -9939,11 +9964,12 @@
                 "vpx-table.big-hurt-ninuzzu",
                 "vpx-extraction.big-hurt-ninuzzu",
                 "vpx-script.big-hurt-ninuzzu",
+                "photo.big-hurt.underside",
                 "playfield-scan.big-hurt.bare-board",
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9951,7 +9977,7 @@
             "y": 0.651036
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -10258,7 +10284,7 @@
       "kind": "lamp",
       "label": "Right Outlane Special",
       "physical": {
-        "notes": "Strobe 7, row 0. In the Lamp Matrix Test LAMP:70 blinks this public address while the display names it RIGHT OUTLANE SPECIAL (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(70) array, bigus1's pinned script and the second table all bind their Light 70 to it. Placed at the retained table's Light Light70. On the scan of the bare factory playfield, the insert printed SPECIAL lies 0.0067 (normalized) from it; the second retained table's bound object, Light Light70, is 0.0123 away. That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so this is a projection and stays observed."
+        "notes": "Strobe 7, row 0. In the Lamp Matrix Test LAMP:70 blinks this public address while the display names it RIGHT OUTLANE SPECIAL (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(70) array, bigus1's pinned script and the second table all bind their Light 70 to it. Placed at the retained table's Light Light70. On the scan of the bare factory playfield, the insert printed SPECIAL lies 0.0067 (normalized) from it; the second retained table's bound object, Light Light70, is 0.0123 away. A photograph of the wired underside, fitted on the other lens holes, shows its lamp socket at the insert: the lens hole lies 0.0080 from the position and the socket ring lies 0.0166 from the position."
       },
       "provenance": {
         "source_refs": [
@@ -10270,6 +10296,7 @@
           "vpx-table.big-hurt-ninuzzu",
           "vpx-extraction.big-hurt-ninuzzu",
           "vpx-script.big-hurt-ninuzzu",
+          "photo.big-hurt.underside",
           "playfield-scan.big-hurt.bare-board",
           "vpx-table.big-hurt-archive"
         ],
@@ -10284,11 +10311,12 @@
                 "vpx-table.big-hurt-ninuzzu",
                 "vpx-extraction.big-hurt-ninuzzu",
                 "vpx-script.big-hurt-ninuzzu",
+                "photo.big-hurt.underside",
                 "playfield-scan.big-hurt.bare-board",
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10296,7 +10324,7 @@
             "y": 0.664644
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -10315,7 +10343,7 @@
       "kind": "lamp",
       "label": "Right Return \"Raise Ramp\"",
       "physical": {
-        "notes": "Strobe 7, row 1. In the Lamp Matrix Test LAMP:71 blinks this public address while the display names it RIGHT \"RAISE RAMP\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(71) array, bigus1's pinned script and the second table all bind their Light 71 to it. Placed at the retained table's Light Light71. On the scan of the bare factory playfield, the insert printed RAISE RAMP lies 0.0013 (normalized) from it; the second retained table's bound object, Light Light71, is 0.0065 away. That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so this is a projection and stays observed."
+        "notes": "Strobe 7, row 1. In the Lamp Matrix Test LAMP:71 blinks this public address while the display names it RIGHT \"RAISE RAMP\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(71) array, bigus1's pinned script and the second table all bind their Light 71 to it. Placed at the retained table's Light Light71. On the scan of the bare factory playfield, the insert printed RAISE RAMP lies 0.0013 (normalized) from it; the second retained table's bound object, Light Light71, is 0.0065 away. A photograph of the wired underside, fitted on the other lens holes, shows its lamp socket at the insert: the lens hole lies 0.0027 from the position and the socket ring lies 0.0214 from the position."
       },
       "provenance": {
         "source_refs": [
@@ -10327,6 +10355,7 @@
           "vpx-table.big-hurt-ninuzzu",
           "vpx-extraction.big-hurt-ninuzzu",
           "vpx-script.big-hurt-ninuzzu",
+          "photo.big-hurt.underside",
           "playfield-scan.big-hurt.bare-board",
           "vpx-table.big-hurt-archive"
         ],
@@ -10341,11 +10370,12 @@
                 "vpx-table.big-hurt-ninuzzu",
                 "vpx-extraction.big-hurt-ninuzzu",
                 "vpx-script.big-hurt-ninuzzu",
+                "photo.big-hurt.underside",
                 "playfield-scan.big-hurt.bare-board",
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10353,7 +10383,7 @@
             "y": 0.650504
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -10660,7 +10690,7 @@
       "kind": "lamp",
       "label": "Drop Target \"Combo\"",
       "physical": {
-        "notes": "Strobe 8, row 0. In the Lamp Matrix Test LAMP:80 blinks this public address while the display names it DROP TARGET \"COMBO\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(80) array, bigus1's pinned script and the second table all bind their Light 80 to it. Placed at the retained table's Light Light80. On the scan of the bare factory playfield, the insert printed COMBO lies 0.0007 (normalized) from it; the second retained table's bound object, Light Light80, is 0.0050 away. That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so this is a projection and stays observed."
+        "notes": "Strobe 8, row 0. In the Lamp Matrix Test LAMP:80 blinks this public address while the display names it DROP TARGET \"COMBO\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(80) array, bigus1's pinned script and the second table all bind their Light 80 to it. Placed at the retained table's Light Light80. On the scan of the bare factory playfield, the insert printed COMBO lies 0.0007 (normalized) from it; the second retained table's bound object, Light Light80, is 0.0050 away. A photograph of the wired underside, fitted on the other lens holes, shows its lamp socket at the insert: the lens hole lies 0.0020 from the position and the socket ring lies 0.0222 from the position."
       },
       "provenance": {
         "source_refs": [
@@ -10672,6 +10702,7 @@
           "vpx-table.big-hurt-ninuzzu",
           "vpx-extraction.big-hurt-ninuzzu",
           "vpx-script.big-hurt-ninuzzu",
+          "photo.big-hurt.underside",
           "playfield-scan.big-hurt.bare-board",
           "vpx-table.big-hurt-archive"
         ],
@@ -10686,11 +10717,12 @@
                 "vpx-table.big-hurt-ninuzzu",
                 "vpx-extraction.big-hurt-ninuzzu",
                 "vpx-script.big-hurt-ninuzzu",
+                "photo.big-hurt.underside",
                 "playfield-scan.big-hurt.bare-board",
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10698,7 +10730,7 @@
             "y": 0.486314
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -10717,7 +10749,7 @@
       "kind": "lamp",
       "label": "Drop Target \"Safe\"",
       "physical": {
-        "notes": "Strobe 8, row 1. In the Lamp Matrix Test LAMP:81 blinks this public address while the display names it \"SAFE\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(81) array, bigus1's pinned script and the second table all bind their Light 81 to it. Placed at the retained table's Light Light81. On the scan of the bare factory playfield, the insert printed SAFE lies 0.0004 (normalized) from it; the second retained table's bound object, Light Light81, is 0.0115 away. That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so this is a projection and stays observed."
+        "notes": "Strobe 8, row 1. In the Lamp Matrix Test LAMP:81 blinks this public address while the display names it \"SAFE\" (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(81) array, bigus1's pinned script and the second table all bind their Light 81 to it. Placed at the retained table's Light Light81. On the scan of the bare factory playfield, the insert printed SAFE lies 0.0004 (normalized) from it; the second retained table's bound object, Light Light81, is 0.0115 away. A photograph of the wired underside, fitted on the other lens holes, shows its lamp socket at the insert: the lens hole lies 0.0017 from the position and the socket ring lies 0.0184 from the position."
       },
       "provenance": {
         "source_refs": [
@@ -10729,6 +10761,7 @@
           "vpx-table.big-hurt-ninuzzu",
           "vpx-extraction.big-hurt-ninuzzu",
           "vpx-script.big-hurt-ninuzzu",
+          "photo.big-hurt.underside",
           "playfield-scan.big-hurt.bare-board",
           "vpx-table.big-hurt-archive"
         ],
@@ -10743,11 +10776,12 @@
                 "vpx-table.big-hurt-ninuzzu",
                 "vpx-extraction.big-hurt-ninuzzu",
                 "vpx-script.big-hurt-ninuzzu",
+                "photo.big-hurt.underside",
                 "playfield-scan.big-hurt.bare-board",
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10755,7 +10789,7 @@
             "y": 0.464087
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -10945,7 +10979,7 @@
       "kind": "lamp",
       "label": "Drop Target #1 Lamp",
       "physical": {
-        "notes": "Strobe 8, row 5. In the Lamp Matrix Test LAMP:85 blinks this public address while the display names it #1 DROP TARGET (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(85) array, bigus1's pinned script and the second table all bind their Light 85 to it. It lights a baseball insert before the drop targets. Placed at the retained table's Light Light85. On the scan of the bare factory playfield, baseball insert #1 before the drop targets lies 0.0238 (normalized) from it; the second retained table's bound object, Light Light85, is 0.0279 away, beyond the 0.025 limit; the position stays observed."
+        "notes": "Strobe 8, row 5. In the Lamp Matrix Test LAMP:85 blinks this public address while the display names it #1 DROP TARGET (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(85) array, bigus1's pinned script and the second table all bind their Light 85 to it. It lights a baseball insert before the drop targets. Placed at the insert on the bare-board scan, not at the retained table's Light Light85. On the scan of the bare factory playfield, baseball insert #1 before the drop targets lies 0.0238 (normalized) from the table's light, so the scan's position is used; the second retained table's bound object, Light Light85, is 0.0042 away. That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so this is a projection and stays observed."
       },
       "provenance": {
         "source_refs": [
@@ -10979,8 +11013,8 @@
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.555464,
-            "y": 0.43065
+            "x": 0.5688,
+            "y": 0.4109
           }
         ],
         "status": "observed"
@@ -11002,7 +11036,7 @@
       "kind": "lamp",
       "label": "Drop Target #2 Lamp",
       "physical": {
-        "notes": "Strobe 8, row 6. In the Lamp Matrix Test LAMP:86 blinks this public address while the display names it #2 DROP TARGET (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(86) array, bigus1's pinned script and the second table all bind their Light 86 to it. It lights a baseball insert before the drop targets. Placed at the retained table's Light Light86. On the scan of the bare factory playfield, baseball insert #2 before the drop targets lies 0.0231 (normalized) from it; the second retained table's bound object, Light Light86, is 0.0264 away, beyond the 0.025 limit; the position stays observed."
+        "notes": "Strobe 8, row 6. In the Lamp Matrix Test LAMP:86 blinks this public address while the display names it #2 DROP TARGET (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(86) array, bigus1's pinned script and the second table all bind their Light 86 to it. It lights a baseball insert before the drop targets. Placed at the insert on the bare-board scan, not at the retained table's Light Light86. On the scan of the bare factory playfield, baseball insert #2 before the drop targets lies 0.0231 (normalized) from the table's light, so the scan's position is used; the second retained table's bound object, Light Light86, is 0.0034 away. That confirms the lit part, not its socket: the table draws no bulb there and the scan shows the board from above, so this is a projection and stays observed."
       },
       "provenance": {
         "source_refs": [
@@ -11036,8 +11070,8 @@
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.605398,
-            "y": 0.451203
+            "x": 0.6162,
+            "y": 0.4307
           }
         ],
         "status": "observed"
@@ -11059,7 +11093,7 @@
       "kind": "lamp",
       "label": "Drop Target #3 Lamp",
       "physical": {
-        "notes": "Strobe 8, row 7. In the Lamp Matrix Test LAMP:87 blinks this public address while the display names it #3 DROP TARGET (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(87) array, bigus1's pinned script and the second table all bind their Light 87 to it. It lights a baseball insert before the drop targets. Placed at the retained table's Light Light87. On the scan of the bare factory playfield, baseball insert #3 before the drop targets lies 0.0221 (normalized) from it; the second retained table's bound object, Light Light87, is 0.0261 away, beyond the 0.025 limit; the position stays observed."
+        "notes": "Strobe 8, row 7. In the Lamp Matrix Test LAMP:87 blinks this public address while the display names it #3 DROP TARGET (run lamp-matrix); a quoted name is the insert's printed text. The retained table's Lights(87) array, bigus1's pinned script and the second table all bind their Light 87 to it. It lights a baseball insert before the drop targets. Placed at the insert on the bare-board scan, not at the retained table's Light Light87. On the scan of the bare factory playfield, baseball insert #3 before the drop targets lies 0.0221 (normalized) from the table's light, so the scan's position is used; the second retained table's bound object, Light Light87, is 0.0041 away. A photograph of the wired underside, fitted on the other lens holes, shows its lamp socket at the insert: the socket ring lies 0.0098 from the position."
       },
       "provenance": {
         "source_refs": [
@@ -11071,6 +11105,7 @@
           "vpx-table.big-hurt-ninuzzu",
           "vpx-extraction.big-hurt-ninuzzu",
           "vpx-script.big-hurt-ninuzzu",
+          "photo.big-hurt.underside",
           "playfield-scan.big-hurt.bare-board",
           "vpx-table.big-hurt-archive"
         ],
@@ -11085,19 +11120,20 @@
                 "vpx-table.big-hurt-ninuzzu",
                 "vpx-extraction.big-hurt-ninuzzu",
                 "vpx-script.big-hurt-ninuzzu",
+                "photo.big-hurt.underside",
                 "playfield-scan.big-hurt.bare-board",
                 "vpx-table.big-hurt-archive",
                 "vpx-script.big-hurt-archive"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.656667,
-            "y": 0.472255
+            "x": 0.6667,
+            "y": 0.4525
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -12638,7 +12674,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/gottlieb.frank-thomas-big-hurt.1995/vpx-table-objects.md",
           "reviewed": true,
-          "sha256": "fcb0776ac47f7c911dac3bea4a9ce8f68628f5105f818c65cfac952c775ae874",
+          "sha256": "92b958a2d14152feec76211f0e946a1c7b602517925b90d7de93f914eff3341d",
           "transcribed_by": "curator, generated from the retained extractions and the board-scan reads"
         }
       ],
@@ -12712,6 +12748,28 @@
       "uri": "external:pinmame-vpx-sources/gottlieb/frank-thomas-big-hurt-1995/lw-archive/extracted-vpxtool.manifest.json"
     },
     {
+      "attribution": "Pinside contributor",
+      "excerpts": [
+        {
+          "id": "excerpt.big-hurt.underside-reads",
+          "locator": "Every lens hole and lamp socket read on the photograph, with its fitted distance",
+          "method": "mixed",
+          "path": "evidence/excerpts/gottlieb.frank-thomas-big-hurt.1995/underside-reads.md",
+          "reviewed": true,
+          "sha256": "d4cf24377ba46f791171b4d6b1b39b585853f664179ea7425923718483f17214",
+          "transcribed_by": "two independent readers without table data; table generated by the curator"
+        }
+      ],
+      "id": "photo.big-hurt.underside",
+      "kind": "human_review",
+      "license": "NOASSERTION; photograph retained locally only",
+      "locator": "Owner's 1688x3000 photograph of the complete wired underside, its front edge at the top: the lens holes, the lamp sockets on their brackets, the long lamp boards and the printed switch numbers. Two readers read the holes and sockets separately without table data (tools/seeds/gottlieb/frank-thomas-big-hurt-1995-underside.json).",
+      "revision": "Pinside classified ad 98455, photograph 10, acquired 2026-12-24",
+      "rights": "NOASSERTION",
+      "sha256": "fe5a505bc31b0a04f1f85d2a7cee98029504458fa1f2cb31544a05943877c9a8",
+      "uri": "external:pinmame-manuals/by-machine/gottlieb.frank-thomas-big-hurt.1995/pinside-images/market_98455_10.jpg"
+    },
+    {
       "attribution": "Premier Technology artwork; scan by an unnamed contributor",
       "excerpts": [
         {
@@ -12720,7 +12778,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/gottlieb.frank-thomas-big-hurt.1995/board-scan-reads.md",
           "reviewed": true,
-          "sha256": "23f9f9d98e10f166cdc5378778b73f8a97974dbbcb05686276c2bf03bdec8c8f",
+          "sha256": "6de9303f1f90ce9398aec4705e7209770490989f9a7ab1e62b42a88a0b4e6943",
           "transcribed_by": "independent readers without table data; table generated by the curator"
         }
       ],

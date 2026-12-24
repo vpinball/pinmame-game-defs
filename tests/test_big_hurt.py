@@ -2,7 +2,7 @@
 
 Each test pins one fact against the evidence that decided it: the ROM's own service tests for names and addresses,
 pinned PinMAME for the numbering, the flipper copy and the auxiliary flashers, the scripts for bindings, and the bare
-playfield scan for the validated positions. A regression names the fact that broke.
+playfield scan and the underside photograph for the validated positions. A regression names the fact that broke.
 """
 
 from __future__ import annotations
@@ -46,6 +46,12 @@ PARTS = {
 	("solenoid", 20): "Light82", ("solenoid", 21): "Light83", ("solenoid", 22): "F22",
 	("lamp", 120): "F1", ("lamp", 122): "F3", ("lamp", 123): "F4", ("lamp", 125): "F6", ("lamp", 126): "F7", ("lamp", 127): "F8b",
 }
+
+
+# The baseball inserts the geometry table misplaces, where the bare-board scan shows them.
+FROM_THE_SCAN = {"Light85": (0.5688, 0.4109), "Light86": (0.6162, 0.4307), "Light87": (0.6667, 0.4525)}
+# The inserts whose lamp socket or lamp board both readings of the underside photograph show.
+SOCKETS = {f"Light{number}" for number in (0, 31, 32, 35, 36, 37, 52, 54, 55, 56, 57, 60, 61, 70, 71, 80, 81, 87)}
 
 
 def load(path: Path) -> dict:
@@ -184,7 +190,7 @@ class BigHurtDefinitionTests(unittest.TestCase):
 	def test_placements_are_unique_in_range_and_validated_only_when_the_board_confirms_them(self) -> None:
 		ids: list[str] = []
 		validated: set[str] = set()
-		points = {curate_big_hurt.norm(*curate_big_hurt.object_point(name)): name for name, entry in self.checks.items() if entry["confirmed"]}
+		points = {curate_big_hurt.placed_point(name): name for name, entry in self.checks.items() if entry["confirmed"]}
 		for device in self.definition["inputs"] + self.definition["outputs"]:
 			for placement in self.placements(device):
 				ids.append(placement["id"])
@@ -194,8 +200,8 @@ class BigHurtDefinitionTests(unittest.TestCase):
 					validated.add(points[(placement["x"], placement["y"])])
 		self.assertEqual(len(ids), len(set(ids)))
 		confirmed = {name for name, entry in self.checks.items() if entry["confirmed"]}
-		self.assertEqual({name for name in confirmed if not curate_big_hurt.bulbless(name)}, validated)
-		self.assertEqual(set(), {name for name in validated if curate_big_hurt.TABLE_POINTS.get(name, ("",))[0] == "Light"})
+		self.assertEqual({name for name in confirmed if not curate_big_hurt.bulbless(name)} | SOCKETS, validated)
+		self.assertEqual(SOCKETS, {name for name in validated if curate_big_hurt.TABLE_POINTS.get(name, ("",))[0] == "Light"})
 
 	def device_errors(self, definition: dict) -> list[str]:
 		"""Every device whose label or coordinate is not the one its own address calls for."""
@@ -219,7 +225,7 @@ class BigHurtDefinitionTests(unittest.TestCase):
 				placements = [(placement["x"], placement["y"]) for placement in self.placements(device)]
 				if placements:
 					parts = curate_big_hurt.GI_BULBS if key == ("solenoid", 31) else (PARTS.get(key, f"Light{address}" if group == "lamp" else f"sw{address}"),)
-					if placements != [curate_big_hurt.norm(*points[part][1:]) for part in parts]:
+					if placements != [FROM_THE_SCAN.get(part, curate_big_hurt.norm(*points[part][1:])) for part in parts]:
 						errors.append(f"{key} is not at {', '.join(parts)}")
 		return errors
 
@@ -251,18 +257,88 @@ class BigHurtDefinitionTests(unittest.TestCase):
 
 	def test_board_check_decisions(self) -> None:
 		self.assertEqual(71, len(self.checks))
-		self.assertEqual(
-			{"Light50", "Light51", "Light85", "Light86", "Light87", "DropPost", "sw105", "sw106", "sw11", "sw115", "sw21", "sw85", "sw86"},
-			{name for name, entry in self.checks.items() if not entry["confirmed"]},
-		)
+		self.assertEqual({"DropPost"}, {name for name, entry in self.checks.items() if not entry["confirmed"]})
+		overruled = {"sw11", "sw21", "sw105", "sw106", "sw115", "Light50", "Light51"}
+		self.assertEqual(overruled, {name for name, entry in self.checks.items() if entry["overruled"]})
 		for name, entry in self.checks.items():
 			with self.subTest(name=name):
-				self.assertLessEqual(entry["offset"], curate_big_hurt.AGREEMENT_LIMIT)
+				self.assertLessEqual(entry["offset"], curate_big_hurt.OVERRULE_LIMIT if name in overruled else curate_big_hurt.AGREEMENT_LIMIT)
 				if entry["confirmed"]:
 					self.assertTrue(entry["enclosed"])
-					if entry["second_offset"] is not None:
+					if entry["second_offset"] is not None and name not in overruled:
 						self.assertLessEqual(entry["second_offset"], curate_big_hurt.AGREEMENT_LIMIT)
 		self.assertEqual({"sw107", "sw116"}, {name for name, entry in self.checks.items() if entry["second_offset"] is None})
+		for name in FROM_THE_SCAN:
+			self.assertEqual(FROM_THE_SCAN[name], self.checks[name]["position"])
+			self.assertLess(self.checks[name]["second_offset"], 0.005)
+			self.assertGreater(self.checks[name]["offset"], 0.02)
+
+	def recheck(self, attribute: str, change) -> dict:
+		"""The checks rebuilt from a changed seed; every cached result is dropped before and after."""
+		path = getattr(curate_big_hurt, attribute)
+		seed = load(path)
+		change(seed)
+		caches = (curate_big_hurt.board_fit, curate_big_hurt.board_checks, curate_big_hurt.underside_checks)
+		original = curate_big_hurt.load_json
+		try:
+			for cache in caches:
+				cache.cache_clear()
+			with unittest.mock.patch.object(curate_big_hurt, "load_json", lambda asked: seed if asked == path else original(asked)):
+				return {"board": curate_big_hurt.board_checks(), "underside": curate_big_hurt.underside_checks()}
+		finally:
+			for cache in caches:
+				cache.cache_clear()
+
+	@staticmethod
+	def read_of(seed: dict, name: str) -> dict:
+		return next(read for read in seed["reads"] if read["object"] == name)
+
+	def test_the_bare_board_must_carry_what_it_overrules(self) -> None:
+		def move_slot(seed: dict) -> None:
+			self.read_of(seed, "sw11")["pixel"][0] += 60
+
+		def move_edge(seed: dict) -> None:
+			seed["board_edges"]["right"][1][0] += 60
+
+		for change, message in ((move_slot, "does not overrule"), (move_edge, "table's bounds")):
+			with self.subTest(change=change.__name__), self.assertRaisesRegex(RuntimeError, message):
+				self.recheck("BOARD_SCAN_PATH", change)
+
+	def test_underside_check_decisions(self) -> None:
+		checks = curate_big_hurt.underside_checks()
+		self.assertEqual(SOCKETS, {name for name, entry in checks.items() if entry["confirmed"]})
+		self.assertEqual({"Light77"}, set(checks) - SOCKETS)
+		self.assertFalse(checks["Light77"]["read_alike"])
+		self.assertEqual({"Light56", "Light87"}, {name for name, entry in checks.items() if "hole" not in entry["offsets"]})
+		self.assertEqual({f"Light{n}" for n in (31, 32, 35, 36, 37)}, {name for name, entry in checks.items() if entry["lamp_board"]})
+		for name in SOCKETS:
+			self.assertLessEqual(max(checks[name]["offsets"].values()), 0.0222, name)
+
+		def change_both(name: str, kind: str, dx: int):
+			def change(seed: dict) -> None:
+				for pixel in self.read_of(seed, name)[kind]:
+					pixel[0] += dx
+			return change
+
+		def one_reading(seed: dict) -> None:
+			self.read_of(seed, "Light56")["socket"][0][0] += 31
+
+		for name, change in (("Light56", change_both("Light56", "socket", 45)), ("Light87", change_both("Light87", "socket", 60)), ("Light56", one_reading)):
+			with self.subTest(name=name, change=change.__name__):
+				self.assertFalse(self.recheck("UNDERSIDE_PATH", change)["underside"][name]["confirmed"])
+
+		def move_hole(seed: dict) -> None:
+			seed["front_holes"][0]["pixel"][0] += 40
+
+		def move_edge(seed: dict) -> None:
+			seed["board_edges"]["left"][3][0] -= 60
+
+		def drop_lamp(seed: dict) -> None:
+			del self.read_of(seed, "Light56")["socket"]
+
+		for change, message in ((move_hole, "front left"), (change_both("Light71", "hole", 60), "disagree"), (move_edge, "left edge"), (drop_lamp, "shows no lamp")):
+			with self.subTest(change=change.__name__), self.assertRaisesRegex(RuntimeError, message):
+				self.recheck("UNDERSIDE_PATH", change)
 
 	def overclaimed(self, definition: dict) -> list[int]:
 		"""Projected switches whose record or placement claims more than an observed position."""
@@ -424,7 +500,7 @@ class BigHurtRetainedEvidenceTests(unittest.TestCase):
 		root = Path(value).expanduser().resolve()
 		prefix = "external:pinmame-manuals/"
 		cited = [s for s in load(DEFINITION_PATH)["sources"] if s.get("uri", "").startswith(prefix)]
-		self.assertEqual(4, len(cited))
+		self.assertEqual(5, len(cited))
 		for source in cited:
 			path = root / source["uri"][len(prefix):]
 			self.assertTrue(path.is_file(), f"the configured root lacks {path}")

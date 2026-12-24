@@ -1,4 +1,34 @@
 {
+  "board_edges": {
+    "left": [
+      [
+        100,
+        3300
+      ],
+      [
+        94,
+        5000
+      ],
+      [
+        88,
+        5600
+      ]
+    ],
+    "right": [
+      [
+        2982,
+        3300
+      ],
+      [
+        2988,
+        5000
+      ],
+      [
+        2992,
+        5600
+      ]
+    ]
+  },
   "format": "pinmame-board-scan-reads",
   "image": {
     "height": 6488,
@@ -7,7 +37,7 @@
     "width": 3045
   },
   "machine_id": "gottlieb.frank-thomas-big-hurt.1995",
-  "method": "Each pixel is a part's centre on the full scan, read without any table data: the middle of an insert, a slot, a cut-out or a hole's outer edge. The three positions in the 3-bank opening are the middles of its thirds between the opening's two read ends. object is the geometry table's object the part was matched to afterwards; control reads fix the scan-to-table homography, and reads of kind reference serve only as controls.",
+  "method": "Each pixel is a part's centre on the full scan, read without any table data: the middle of an insert, a slot, a cut-out or a hole's outer edge. The three positions in the 3-bank opening are the middles of its thirds between the opening's two read ends. object is the geometry table's object the part was matched to afterwards; control reads fix the scan-to-table homography, and reads of kind reference serve only as controls. board_edges are points on the wood's side edges.",
   "reads": [
     {
       "control": true,
