@@ -130,10 +130,10 @@ SWITCHES: dict[int, dict[str, Any]] = {
 		"printed": "LOWER RIGHT THUMPER", "matrix": "RIGHT THUMP.",
 		"notes": "Closing it scores 1,000 and fires public output 3 in the retained gameplay run."},
 	12: {"id": "switch.left-slingshot", "label": "Left slingshot", "type": "leaf", "pulse": True,
-		"printed": "LEFT SLING-SHOT", "matrix": "L. SLING SHOT",
+		"quantity": 2, "printed": "LEFT SLING-SHOT", "matrix": "L. SLING SHOT",
 		"notes": "Closing it scores 10, changes the card selection and fires public output 4 in the retained gameplay run."},
 	13: {"id": "switch.right-slingshot", "label": "Right slingshot", "type": "leaf", "pulse": True,
-		"printed": "RIGHT SLING-SHOT", "matrix": "R.SLING SHOT",
+		"quantity": 2, "printed": "RIGHT SLING-SHOT", "matrix": "R.SLING SHOT",
 		"notes": "Closing it scores 10, changes the card selection and fires public output 5 in the retained gameplay run."},
 	14: {"id": "switch.top-left-drop-target-3", "label": "Top left drop target 3", "type": "leaf", "drop": True,
 		"printed": "TOP LEFT DROP TARGET (3)", "matrix": "LEFT D.T. #3",
@@ -223,8 +223,8 @@ SWITCHES: dict[int, dict[str, Any]] = {
 
 # Flipper buttons: PinMAME synthetic switches 81-84 (FLIP_SW(FLIP_L)): right 82, left 84; 81/83 are the generic upper positions.
 FLIPPER_BUTTONS = {
-	82: ("switch.right-flipper-button", "Right flipper button (both right flippers)", "flipper.button.right", "R", "A3J2-1"),
-	84: ("switch.left-flipper-button", "Left flipper button (both left flippers)", "flipper.button.left", "BLU", "A3J2-2"),
+	82: ("switch.right-flipper-button", "Right flipper button (both right flippers)", "flipper.lower.right.button", "R", "A3J2-1"),
+	84: ("switch.left-flipper-button", "Left flipper button (both left flippers)", "flipper.lower.left.button", "BLU", "A3J2-2"),
 }
 UNUSED_FLIPPER_POSITIONS = {
 	81: ("switch.upper-right-flipper-position", "Upper right flipper button position (no separate button)"),
@@ -285,10 +285,10 @@ SOLENOIDS: dict[int, dict[str, Any]] = {
 	19: {"id": "device.flipper-enable-relay", "label": "Flipper enable relay", "kind": "relay", "wire": "Y-W", "conn": "A3J3-5", "internal": True, "roles": ["internal.flipper-enable"],
 		"notes": "Printed solenoid 15 (FLIPPERS (RIGHT & LEFT)), a continuous output through driver Q15 (input PB6, `FLIPPER DISABLE`) and the `FLIPPER ENABLE RELAY` (CR20, 43 VDC, J3 pin 5 `To A2J3-8 [Y-W]`). "
 			"The ROM raises it when a game starts, drops it when a tilt closes switch 7 and at game over in the retained runs."},
-	20: {"id": "device.continuous-driver-18", "label": "Continuous driver 18 (no documented load)", "kind": "relay", "phys": 18, "availability": "unknown",
+	20: {"id": "device.continuous-driver-18", "label": "Unused continuous driver 18", "kind": "relay", "phys": 18, "unused": True,
 		"notes": "Printed OPEN in the Solenoid Identification table, and the Solenoid Driver Schematic wires its transistor (Q18, input PB7 on J4 pin 10, [Y-R]) only to pins marked N/U (J5 pin 3, J2 pin 15 and J3 pin 9). "
-			"The ROM nevertheless drives it outside the diagnostics: in attract mode it holds public 20 on for about 1.5 s each time the four player displays flash `7777777` (retained runs). "
-			"Nothing in this game's documents explains that output, so availability stays unknown rather than unused."},
+			"The ROM still pulses it in attract mode, 1.4 s at a time: its display routine switches the output on as it fills the player displays with `7777777`, and off with the next step. "
+			"It is off while a ball is in play in the retained runs. No load hangs on the output, so the address is unused."},
 }
 
 FLIPPERS = {
@@ -608,9 +608,7 @@ OBJECTS: dict[str, tuple[str, float, float, str]] = {
 
 # Matrix switch -> the table object(s) its known-working script binds, plus what kind of point it is.
 SWITCH_OBJECTS: dict[int, tuple[list[str], str | None]] = {
-	4: (["sw4"], None), 5: (["sw5"], None), 9: (["Bumper1"], None), 10: (["Bumper2"], None), 11: (["Bumper3"], None),
-	12: (["LeftSlingshot"], "Placed at the mean of the left slingshot wall's own drag points, a projection onto the rubber, not a measured leaf-switch position."),
-	13: (["RightSlingshot"], "Placed at the mean of the right slingshot wall's own drag points, a projection onto the rubber, not a measured leaf-switch position."),
+	9: (["Bumper1"], None), 10: (["Bumper2"], None), 11: (["Bumper3"], None),
 	14: (["sw14"], None), 15: (["sw15"], None), 16: (["sw16"], None), 17: (["sw17"], None), 18: (["sw18"], None), 19: (["sw19"], None),
 	20: (["sw20"], None), 21: (["sw21"], None), 22: (["sw22"], None), 23: (["sw23"], None), 24: (["sw24"], None),
 	25: (["sw25"], None), 26: (["sw26"], None), 27: (["sw27"], None), 28: (["RightInlane"], None), 29: (["LeftInlane"], None),
@@ -620,16 +618,28 @@ SWITCH_OBJECTS: dict[int, tuple[list[str], str | None]] = {
 	37: (["sw37", "sw37a"], "One placement per contact, each at the mean of the drag points of the rubber wall the script pulses (sw37 left of the top lanes, sw37a right of them)."),
 	38: (["sw38"], None), 39: (["sw39"], None), 40: (["sw40"], None),
 }
+# Switches whose contacts stand elsewhere than the table object the ball meets: photo-register positions of the contacts, and why.
+SWITCH_CONTACTS: dict[int, tuple[list[str], str]] = {
+	4: (["contact.left-spinner"], "Placed at the hole of the left loop where the blade of its leaf switch ends. The target itself turns on the wire above the board, at the retained table's Spinner `sw4`."),
+	5: (["contact.right-spinner"], "Placed at the hole of the left loop where the blade of its leaf switch ends. The target itself turns on the wire above the board, at the retained table's Spinner `sw5`."),
+	12: (["contact.left-slingshot-rear", "contact.left-slingshot-front"], "Two leaf contacts wired in parallel, one behind each end of the rubber, each placed at the hole its blade comes through. The retained table has one wall, `LeftSlingshot`, for both."),
+	13: (["contact.right-slingshot-rear", "contact.right-slingshot-front"], "Two leaf contacts wired in parallel, one behind each end of the rubber, each placed at the hole its blade comes through. The retained table has one wall, `RightSlingshot`, for both."),
+}
+# Coils placed at the slot their arm or lifting bar works through.
+COIL_SLOTS: dict[int, tuple[str, str]] = {
+	4: ("slot.sling-left", "Placed at the slot the kicker arm comes through, between the two contacts."),
+	5: ("slot.sling-right", "Placed at the slot the kicker arm comes through, between the two contacts."),
+	7: ("slot.bank-top-left", "Placed at the middle of the bank it resets: the mean of the table's three target objects, checked against the slot of the bank."),
+	8: ("slot.bank-top-right", "Placed at the middle of the bank it resets: the mean of the table's three target objects, checked against the slot of the bank."),
+	9: ("slot.bank-lower-right", "Placed at the middle of the bank it resets: the mean of the table's three target objects, checked against the slot of the bank."),
+}
+# Objects the photo register checks a bank's slot against: the mean of its own targets.
+BANK_OBJECTS = {"bank.top-left": ["sw14", "sw15", "sw16"], "bank.top-right": ["sw22", "sw23", "sw24"], "bank.lower-right": ["sw30", "sw31", "sw32"]}
 # Each side's end-of-stroke contacts are placed on the two flipper pivots of that side (lower, upper).
 DIRECT_OBJECTS = {1: ["LeftFlipper", "LeftFlipper1"], 2: ["RightFlipper", "RightFlipper1"]}
 # Solenoid -> object(s) and, for a projection, why. A bank reset is placed at the mean of its own three targets.
 SOLENOID_OBJECTS: dict[int, tuple[list[str], str | None]] = {
 	1: (["Bumper1"], None), 2: (["Bumper2"], None), 3: (["Bumper3"], None),
-	4: (["LeftSlingshot"], "Placed at the mean of the left slingshot wall's drag points, the rubber the coil kicks; the coil sits under it."),
-	5: (["RightSlingshot"], "Placed at the mean of the right slingshot wall's drag points, the rubber the coil kicks; the coil sits under it."),
-	7: (["sw14", "sw15", "sw16"], "Projected onto the top-left bank it resets: the mean of the table's own three target objects. The reset coil sits under the bank and has no object."),
-	8: (["sw22", "sw23", "sw24"], "Projected onto the top-right bank it resets: the mean of the table's own three target objects."),
-	9: (["sw30", "sw31", "sw32"], "Projected onto the lower-right bank it resets: the mean of the table's own three target objects."),
 	10: (["sw34"], None),
 	11: (["Drain"], "Placed on the table's Drain kicker, the ball-collection proxy where the ball enters the out-hole; the out-hole coil is not modelled."),
 }
@@ -653,7 +663,7 @@ LAMP_TABLE_NOTES: dict[int, str] = {
 		"The script binds lamp 30 to l30, a glow under the top-left roll-over button (not a bulb light), which is not placed; no printed row names a lamp at that button."),
 	37: ("The second placement is the `200 OR 2000 WHEN LIT` insert beside the left spinning target (table light l48), which the row `\"X\" & LEFT SPIN. TARG.` names. The retained script binds that light to lamp 6, "
 		"a defect of the table: in the retained gameplay run the left spinner scored its lit 2,000 while card X (this lamp) was on and lamp 6 was off."),
-	53: ("The first placement is the stand-up targets' `5,000` insert the row names (table light l32). The second is the `15.000 WHEN LIT` insert beside the eject pocket (table light l53), which no printed row "
-		"names; it rests on the retained script's binding of lamp 53 alone, which the ROM does not contradict (the pocket's extra award comes with this lamp), so the bulb quantity is not asserted."),
+	53: ("The first placement is the stand-up targets' `5,000` insert the row names (table light l32). The second is the insert beside the eject pocket (table light l53), printed `35,000 WHEN LIT` on original playfields and `15.000` in the "
+		"retained table's artwork. No printed row names it, but this lamp is the only one the ROM lights when the word is completed, the pocket then pays 35,000 more, and the script binds the light to this number."),
 	29: "Placed on the playfield's SHOOT AGAIN insert between the flippers (table light l47); the script also writes this number to a backglass text box, and the backglass prints SHOOT AGAIN.",
 }

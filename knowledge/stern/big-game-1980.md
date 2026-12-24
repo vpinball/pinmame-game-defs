@@ -1,6 +1,6 @@
 # Big Game (Stern, 1980)
 
-Coverage: **partial - the controller inventory, wiring, mechanisms and rules are documented and the public addresses proved by the ROM's own tests; one continuous output's purpose is unexplained, the lamp placements rest on one table and general illumination is unplaced**
+Coverage: **author-ready**
 
 ## Identity and evidence precedence
 
@@ -29,9 +29,8 @@ enable relay. Public 12-15 (drivers 10, 12, 11, 16) are printed OPEN and unused;
 **Continuous outputs 17 and 20.** Public 17 is driver Q17 (PIA PB4). The manual prints it OPEN and the parts list names no relay, but the Solenoid Driver Schematic drawn for this game labels its J5 pin 7
 `GEN. ILLUM. RELAY`. No other sheet has a relay in any general-illumination circuit, and the ROM drives 17 only in the power-up initialisation pulse it gives all four continuous lines and in its own tests.
 It is recorded unused, with the label stated, as Star Gazer's record treats its own solenoid-sheet label on an OPEN position. Award events were not exercised, because PinMAME's default option switches
-disable them. Public 20 is driver Q18 (PB7). The manual prints it OPEN and the schematic wires it only to N/U pins, yet the ROM holds it on for about 1.5 s whenever the displays flash `7777777` in
-attract mode. Nothing documents a load or a reason, so it stays `unknown` and `output_semantics` stays in `coverage.missing`. Settling it needs the ROM's attract routine decoded, or an owner's check of whether
-anything is connected to SDU J2 pin 15, J3 pin 9 or J5 pin 3. Static analysis found the ROM's generic set and clear routines for the four continuous bits at 0x1816 and 0x1829, but not yet their callers.
+disable them. Public 20 is driver Q18 (PB7). The manual prints it OPEN and the schematic wires it only to N/U pins, so nothing hangs on it. The ROM still pulses it: its attract display routine switches the output on as
+it fills the displays with `7777777` and off 1.4 s later, with option switch 1 alone on and with all of them on. It is recorded unused as well; a recreation can ignore both.
 
 **Lamps.** The Lamp Driver module has sixty discrete SCR outputs. A public lamp is `16 * k + a + 1` for decoder `U(k+1)` output `S(a)`, and each output line's resistor `R<n>` ends at SCR `Q<n>`; this game's sheet
 was read for all sixty lines and matches the LDA-100 order other Stern MPU-200 games use, including the transposable U2 S7/S8 (Q25/Q24) and U3/U4 S9 (Q41/Q46) pairs. The connector blocks give each SCR its pin.
@@ -40,8 +39,15 @@ addresses. Every lamp the ROM lit for a switch in the gameplay run is the one it
 card numbers each drop target spots, and the B-I-G awards (6 and 30). The four SCRs without a row, public 14, 15, 31 and 47, change only in the burn-in and lamp tests and are unused. Public 25, the letter M, sits on J1
 pin 5, but the connector block's J1 row for its SCR (Q24) prints a flat-topped figure that reads as 3 or 5; the ROM flashes 25 with the other six letters when the saucer collects them.
 
-The seven letter lamps (9, 10, 25, 26, 41, 42, 57) each light two inserts, the letter at its own lane or target and the letter in the B-I-G-G-A-M-E column beside the eject-pocket lane (instruction card, IPDB
-photographs). General illumination is an uncontrolled 6 VAC playfield string, the front-door lamp and 5.9 VAC backbox lamps straight from the transformer.
+The seven letter lamps (9, 10, 25, 26, 41, 42, 57) each light two inserts, the letter at its own lane or target and the letter in the B-I-G-G-A-M-E column beside the eject-pocket lane. Lamps 5 and 37 light a card circle
+and a value insert, and lamp 53 the stand-up targets' 5,000 and the eject pocket's 35,000. With those ten doubled, the 52 playfield rows account for all 62 inserts of the board.
+
+## General illumination
+
+Four strings hang on the transformer's 7.3 VAC winding and are lit whenever the game has power. No driver or relay switches them, and PinMAME gives them no address. The playfield string is A2J1-8 (W) and A2J1-1 (R); the
+playfield sheet marks it 6 VAC. The two back-box strings are red with white and orange with green on A2J3, and the coin door has its own on A2J2-1 and A2J2-5.
+
+The playfield has 37 bulbs: 24 in drilled holes under the plastics, two lying flat below the board beside each of the five star roll-over buttons, and one in the cap of each thumper bumper.
 
 ## Ball lifecycle
 
@@ -54,8 +60,9 @@ an extra ball is played without advancing. Tilt drops the flipper enable relay (
 - **Three drop banks**, each three targets with one reset coil: top-left 1A (targets 3, 2, 1 top to bottom = switches 14, 15, 16; reset 7), top-right 1B (4, 5, 6 = switches 24, 23, 22; reset 8) and lower-right 1C
   (7, 8, 9 = switches 32, 31, 30; reset 9). The ROM resets a bank when its last target goes down and at every serve. Each target spots its number in the selected cards.
 - **Eject pocket (saucer)** at the top of the left loop: switch 34, eject coil 10.
-- **Spinners**: two on one wire across the left loop, left (4) at the outer end and right (5) beside the top-left bank; no coil.
-- **Thumper bumpers** 9 (top), 10 (lower left), 11 (lower right) fire public 1, 2 and 3; **slingshots** 12 and 13 fire 4 and 5.
+- **Spinners**: two on one wire across the left loop, left (4) at the outer end and right (5) beside the top-left bank; no coil. Each works a long leaf switch below the board that ends at a hole beside the target.
+- **Thumper bumpers** 9 (top), 10 (lower left), 11 (lower right) fire public 1, 2 and 3; **slingshots** 12 and 13 fire 4 and 5. Each slingshot has two
+  leaf contacts in parallel, one behind each end of its rubber, with the kicker arm between them.
 - **Flippers**: four, two per side at the bottom of the playfield, each side's lower (J-25-475/34-4500) and upper (J-25-500/34-5050) coils in parallel on one drive wire and one cabinet button, gated by the flipper
   enable relay. PinMAME publishes one callback per side (46 right, 48 left, with 45 and 47 alongside).
 - **Passive gates** at the top of the right lane and the top of the left loop.
@@ -101,7 +108,7 @@ Big Game was the first electronic game with seven-digit displays; in attract mod
 - Drive both flippers of a side from one callback; drive both inserts of a letter from one lamp.
 - Treat the instruction card and the ROM as the rules authority; the community MOD ROMs change rules, not hardware.
 - Wire lamps 5, 6, 30 and 37 to the inserts this game's lamp sheet names, not the ones the retained table drives (next section).
-- Placements: switches and coils come from the retained table and are checked against the factory drawings (the spatial report lists the outcome); lamps are observed from the table only; general illumination is unplaced.
+- Every placement is validated, against the manual's two location drawings or against photographs of three original playfields. The spatial audit lists the checks.
 
 ## Retained table and its lamp-binding defects
 
@@ -114,7 +121,7 @@ It matches this game's Lamp Driver Schematic everywhere except four lamps:
 - Lamp 37 (`"X" & LEFT SPIN. TARG.`): the table drives the left spinner's `200 OR 2000 WHEN LIT` insert from lamp 6. The ROM scored the left spinner at 2,000 with card X (37) on and lamp 6 off, so the table is wrong.
 - Lamp 5 (`"Z" & R. 1,000 WHEN LIT`): the table drives the right roll-over buttons' `2.000 WHEN LIT` insert from lamp 34 (the reserve bonus). The ROM scored those buttons at 2,000 with card Z (5) on and lamp 34 off, so the table is wrong.
 
-The definition places each of these lamps on the insert its printed row names. The eject pocket's `15.000 WHEN LIT` insert is named by no printed row; it is placed under lamp 53, as the script binds it, with the bulb count left unstated. The top-left roll-over button's `500 OR 5000 WHEN LIT` has no lamp in any printed row and is not placed.
+The definition places each of these lamps on the insert its printed row names. The eject pocket's insert is named by no printed row; original playfields print `35,000 WHEN LIT` on it where the table's artwork has `15.000`. It is lamp 53, the only lamp the ROM lights when the word is completed, and the pocket then pays 35,000 more. The top-left roll-over button's `500 OR 5000 WHEN LIT` has no lamp in any printed row and is not placed.
 
 ## Sources
 
@@ -123,7 +130,9 @@ The definition places each of these lamps on the insert its printed row names. T
 - `schematic.stern.big-game.wiring-set`: the nine-page IPDB schematic set, with excerpts of the lamp driver, solenoid driver, playfield and cabinet sheets.
 - `photo.ipdb-249.instruction-card` and `photo.ipdb-249.playfield`: IPDB photographs of the instruction card and the playfield.
 - `vpx-script.big-game-vr-1-5-1` and `vpx-script.big-game-1-0-4`: the pinned corpus scripts.
-- `vpx-table.big-game-redbone-1-2-0`, its embedded script and its retained extraction: the geometry of every placement.
+- `vpx-table.big-game-redbone-1-2-0`, its embedded script and its retained extraction: the geometry of every table object used as a placement.
+- `photo.big-game.*`: owners' photographs of three original playfields from above and below, a lit machine and a light panel.
+- `rom.big-game.attract-output`: the ROM routines behind public 20.
 - `review.big-game.drawing-callouts`: the factory location-drawing callout check.
 - `runtime.big-game.*`: five isolated harness runs of `biggame` (ROM archive SHA-256 `e5cedcdb33f648a2a735fa4c250b9a379a935c06370c7c67500fe2cf70bc8043`) on the pinned `pinmame64.dll`; ROM bytes and raw NVRAM
   remain outside the repository.

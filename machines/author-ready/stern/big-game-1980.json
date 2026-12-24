@@ -15,15 +15,12 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "runtime_observation": "observed",
-      "semantic_naming": "observed",
-      "spatial_placement": "observed",
+      "semantic_naming": "validated",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "output_semantics",
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -636,7 +633,7 @@
       "label": "Left spinning target",
       "normally_closed": false,
       "physical": {
-        "notes": "Switch Identification table: `SPIN-TARGET (LEFT)`; matrix sheet: `SP.T. (LEFT)`. Normally open contact with a series 1N4004 diode on the playfield wiring diagram. The outer of the two spinning targets on the wire that spans the left loop (location drawing leader 4; Spin Target Ass'y A-563-11, target and wire 14A-7-10). Each rotation closes the contact once. The manual: the left spinner lites when X is lit; it scored 2,000 per closure in the retained gameplay run while card X was selected. Placed on the retained table's Spinner `sw4`, which its script binds to this address.",
+        "notes": "Switch Identification table: `SPIN-TARGET (LEFT)`; matrix sheet: `SP.T. (LEFT)`. Normally open contact with a series 1N4004 diode on the playfield wiring diagram. The outer of the two spinning targets on the wire that spans the left loop (location drawing leader 4; Spin Target Ass'y A-563-11, target and wire 14A-7-10). Each rotation closes the contact once. The manual: the left spinner lites when X is lit; it scored 2,000 per closure in the retained gameplay run while card X was selected. Placed at the hole of the left loop where the blade of its leaf switch ends. The target itself turns on the wire above the board, at the retained table's Spinner `sw4`.",
         "switch_type": "other"
       },
       "provenance": {
@@ -646,7 +643,8 @@
           "runtime.big-game.switch-test",
           "runtime.big-game.gameplay",
           "vpx-script.big-game-vr-1-5-1",
-          "vpx-script.big-game-redbone-1-2-0"
+          "vpx-script.big-game-redbone-1-2-0",
+          "photo.big-game.wired-underside-rear"
         ],
         "status": "validated"
       },
@@ -657,17 +655,18 @@
             "id": "switch.left-spinner.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.big-game-redbone-1-2-0",
-                "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "photo.big-game.wired-underside-rear"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.096956,
-            "y": 0.290241
+            "x": 0.134,
+            "y": 0.284
           }
         ],
         "status": "validated"
@@ -713,7 +712,7 @@
       "label": "Right spinning target",
       "normally_closed": false,
       "physical": {
-        "notes": "Switch Identification table: `SPIN-TARGET (RIGHT)`; matrix sheet: `SP.T. (RIGHT)`. Normally open contact with a series 1N4004 diode on the playfield wiring diagram. The inner of the two spinning targets on the same wire, beside the top-left drop bank (location drawing leader 5). The manual: it lites when B-I-G is made; it scored 100 per closure in the retained run before B-I-G was made. Placed on the retained table's Spinner `sw5`, which its script binds to this address. The factory drawing (Stern_1980_Big_Game_Manual.pdf PDF 19) ends callout 5's leader 0.071 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Switch Identification table: `SPIN-TARGET (RIGHT)`; matrix sheet: `SP.T. (RIGHT)`. Normally open contact with a series 1N4004 diode on the playfield wiring diagram. The inner of the two spinning targets on the same wire, beside the top-left drop bank (location drawing leader 5). The manual: it lites when B-I-G is made; it scored 100 per closure in the retained run before B-I-G was made. Placed at the hole of the left loop where the blade of its leaf switch ends. The target itself turns on the wire above the board, at the retained table's Spinner `sw5`.",
         "switch_type": "other"
       },
       "provenance": {
@@ -723,7 +722,8 @@
           "runtime.big-game.switch-test",
           "runtime.big-game.gameplay",
           "vpx-script.big-game-vr-1-5-1",
-          "vpx-script.big-game-redbone-1-2-0"
+          "vpx-script.big-game-redbone-1-2-0",
+          "photo.big-game.wired-underside-rear"
         ],
         "status": "validated"
       },
@@ -734,19 +734,21 @@
             "id": "switch.right-spinner.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.big-game-redbone-1-2-0",
-                "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980"
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "photo.big-game.wired-underside-rear"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.217738,
-            "y": 0.276708
+            "x": 0.267,
+            "y": 0.277
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU module M-200 A4",
@@ -1019,9 +1021,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -1092,9 +1097,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -1165,9 +1173,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -1216,7 +1227,8 @@
       "label": "Left slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Switch Identification table: `LEFT SLING-SHOT`; matrix sheet: `L. SLING SHOT`. Normally open contact with a series 1N4004 diode on the playfield wiring diagram. Closing it scores 10, changes the card selection and fires public output 4 in the retained gameplay run. Placed on the retained table's Wall `LeftSlingshot`, which its script binds to this address. Placed at the mean of the left slingshot wall's own drag points, a projection onto the rubber, not a measured leaf-switch position.",
+        "notes": "Switch Identification table: `LEFT SLING-SHOT`; matrix sheet: `L. SLING SHOT`. Normally open contact with a series 1N4004 diode on the playfield wiring diagram. Closing it scores 10, changes the card selection and fires public output 4 in the retained gameplay run. Two leaf contacts wired in parallel, one behind each end of the rubber, each placed at the hole its blade comes through. The retained table has one wall, `LeftSlingshot`, for both.",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
@@ -1226,7 +1238,8 @@
           "runtime.big-game.switch-test",
           "runtime.big-game.gameplay",
           "vpx-script.big-game-vr-1-5-1",
-          "vpx-script.big-game-redbone-1-2-0"
+          "vpx-script.big-game-redbone-1-2-0",
+          "photo.big-game.wired-underside-front"
         ],
         "status": "validated"
       },
@@ -1238,16 +1251,36 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
-                "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "photo.big-game.wired-underside-front"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.178143,
-            "y": 0.657309
+            "x": 0.159,
+            "y": 0.637
+          },
+          {
+            "id": "switch.left-slingshot.sensor-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "photo.big-game.wired-underside-front"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.176,
+            "y": 0.678
           }
         ],
         "status": "validated"
@@ -1289,7 +1322,8 @@
       "label": "Right slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Switch Identification table: `RIGHT SLING-SHOT`; matrix sheet: `R.SLING SHOT`. Normally open contact with a series 1N4004 diode on the playfield wiring diagram. Closing it scores 10, changes the card selection and fires public output 5 in the retained gameplay run. Placed on the retained table's Wall `RightSlingshot`, which its script binds to this address. Placed at the mean of the right slingshot wall's own drag points, a projection onto the rubber, not a measured leaf-switch position.",
+        "notes": "Switch Identification table: `RIGHT SLING-SHOT`; matrix sheet: `R.SLING SHOT`. Normally open contact with a series 1N4004 diode on the playfield wiring diagram. Closing it scores 10, changes the card selection and fires public output 5 in the retained gameplay run. Two leaf contacts wired in parallel, one behind each end of the rubber, each placed at the hole its blade comes through. The retained table has one wall, `RightSlingshot`, for both.",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
@@ -1299,7 +1333,8 @@
           "runtime.big-game.switch-test",
           "runtime.big-game.gameplay",
           "vpx-script.big-game-vr-1-5-1",
-          "vpx-script.big-game-redbone-1-2-0"
+          "vpx-script.big-game-redbone-1-2-0",
+          "photo.big-game.wired-underside-front"
         ],
         "status": "validated"
       },
@@ -1311,16 +1346,36 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
-                "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "photo.big-game.wired-underside-front"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.732957,
-            "y": 0.657785
+            "x": 0.75,
+            "y": 0.637
+          },
+          {
+            "id": "switch.right-slingshot.sensor-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "photo.big-game.wired-underside-front"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.728,
+            "y": 0.68
           }
         ],
         "status": "validated"
@@ -1603,9 +1658,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -1676,9 +1733,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -1749,9 +1808,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -1822,9 +1883,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -1895,9 +1959,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -2187,9 +2254,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -2260,9 +2330,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -2406,9 +2479,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -2479,9 +2555,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -2823,7 +2900,7 @@
       "label": "Top eject pocket (saucer)",
       "normally_closed": false,
       "physical": {
-        "notes": "Switch Identification table: `SAUCER, EJECT.`; matrix sheet: `SAUCER`. Normally open contact with a series 1N4004 diode on the playfield wiring diagram. Switch under the top-left eject pocket at the end of the left loop. Held closed while a ball sits in it; the ROM answers with public output 10, the saucer eject (retained run). Scores 5,000 for each lit letter and an additional 35,000 when BIG-GAME is made (manual); 35,000 in the retained run with the letters already collected. Placed on the retained table's Kicker `sw34`, which its script binds to this address. The factory drawing (Stern_1980_Big_Game_Manual.pdf PDF 19) ends callout 34's leader 0.070 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Switch Identification table: `SAUCER, EJECT.`; matrix sheet: `SAUCER`. Normally open contact with a series 1N4004 diode on the playfield wiring diagram. Switch under the top-left eject pocket at the end of the left loop. Held closed while a ball sits in it; the ROM answers with public output 10, the saucer eject (retained run). Scores 5,000 for each lit letter and an additional 35,000 when BIG-GAME is made (manual); 35,000 in the retained run with the letters already collected. Placed on the retained table's Kicker `sw34`, which its script binds to this address.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2845,10 +2922,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "manual.stern.big-game.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2856,7 +2936,7 @@
             "y": 0.134629
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU module M-200 A4",
@@ -2917,9 +2997,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -2990,9 +3073,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -3153,9 +3237,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -3226,9 +3313,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -3299,9 +3389,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -3354,7 +3447,7 @@
       },
       "pulse": false,
       "roles": [
-        "flipper.button.right"
+        "flipper.lower.right.button"
       ],
       "spatial": {
         "provenance": {
@@ -3408,7 +3501,7 @@
       },
       "pulse": false,
       "roles": [
-        "flipper.button.left"
+        "flipper.lower.left.button"
       ],
       "spatial": {
         "provenance": {
@@ -4896,9 +4989,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -4910,9 +5006,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -4920,7 +5019,7 @@
             "y": 0.774685
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -4960,9 +5059,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -4974,9 +5076,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -4984,7 +5089,7 @@
             "y": 0.774684
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -5016,6 +5121,9 @@
         "status": "validated"
       },
       "pulse": false,
+      "roles": [
+        "service.reset"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5180,7 +5288,7 @@
     },
     {
       "actuators": [],
-      "behavior": "Two spin target assemblies (A-563-11, target and wire 14A-7-10) hang on one wire across the left loop, left spinner (switch 4) at the outer end and right spinner (switch 5) beside the top-left drop bank. Each rotation closes its contact once; there is no coil or home sensor. The left spinner's value is lit with card X and the right one's when B-I-G is made (manual; lamps 37 and 30).",
+      "behavior": "Two spin target assemblies (A-563-11, target and wire 14A-7-10) hang on one wire across the left loop, left spinner (switch 4) at the outer end and right spinner (switch 5) beside the top-left drop bank. Each target works a leaf switch below the board, whose blade ends at a hole beside the target. Each rotation closes its contact once; there is no coil or home sensor. The left spinner's value is lit with card X and the right one's when B-I-G is made (manual; lamps 37 and 30).",
       "id": "mech.left-loop-spinners",
       "kind": "other",
       "label": "Two spinning targets across the left loop",
@@ -5229,7 +5337,7 @@
         "device.left-slingshot",
         "device.right-slingshot"
       ],
-      "behavior": "Two J-27-1500 slingshots. The ROM fires each coil when its switch closes, scores 10 and changes the card selection: switch 12 fires public 4 and switch 13 public 5 (retained gameplay run). Printed solenoid numbers are 6 and 7.",
+      "behavior": "Two J-27-1500 slingshots, each with two leaf contacts in parallel, one behind each end of the rubber, and the kicker arm between them. The ROM fires each coil when its switch closes, scores 10 and changes the card selection: switch 12 fires public 4 and switch 13 public 5 (retained gameplay run). Printed solenoid numbers are 6 and 7.",
       "id": "mech.slingshots",
       "kind": "kicker",
       "label": "Left and right slingshots",
@@ -5293,7 +5401,12 @@
   ],
   "outputs": [
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "namespace": "manual.address",
+          "value": "GEN. ILLUM"
+        }
+      ],
       "availability": "used",
       "binding": {
         "device": 1,
@@ -5301,21 +5414,818 @@
       },
       "id": "gi.general-illumination",
       "kind": "gi",
-      "label": "Uncontrolled general illumination",
+      "label": "Playfield general illumination",
       "physical": {
-        "notes": "Transformer-fed general illumination with no controller address. The playfield wiring diagram draws `GEN. ILLUM` from A2J1-8 (W) at 6 VAC returning on A2J1-1 (R), the cabinet sheet draws `FRONT DOOR LITES` from A2J2-1 (Y-B) returning on A2J2-5 (G-R), and the shared transformer and wiring sheets take the backbox general illumination from A2J3 pins 10 and 11 (returns on pins 1 and 2) at 5.9 VAC. None of these draws a relay or driver in the circuit. Bulb quantity and positions are not established."
+        "location": "Playfield",
+        "notes": "24 bulbs stand in drilled holes under the plastics, ten lie flat against the underside beside the five star roll-over buttons, two at each, and one is in the cap of each thumper bumper. The lamp lists have no row for any of them. The transformer sheet gives a 7.3 VAC winding where the playfield sheet prints 6 VAC. No relay, driver or switch is drawn in the feed and PinMAME publishes no address for it: the string is lit whenever the game has power.",
+        "quantity": 37
       },
       "provenance": {
         "source_refs": [
-          "schematic.stern.big-game.wiring-set"
+          "schematic.stern.big-game.wiring-set",
+          "photo.big-game.original-playfield-top",
+          "photo.big-game.worn-playfield-top",
+          "photo.big-game.stripped-underside-1",
+          "photo.big-game.stripped-underside-2",
+          "photo.big-game.wired-underside-rear",
+          "photo.big-game.wired-underside-middle",
+          "photo.big-game.lit-machine",
+          "photo.big-game.lit-playfield-1",
+          "photo.big-game.lit-playfield-2",
+          "vpx-table.big-game-redbone-1-2-0",
+          "controller-profile.pinmame-stern-mpu200"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.center-button-front",
+            "provenance": {
+              "source_refs": [
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.447,
+            "y": 0.549
+          },
+          {
+            "id": "gi.center-button-rear",
+            "provenance": {
+              "source_refs": [
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.436,
+            "y": 0.516
+          },
+          {
+            "id": "gi.eject-pocket",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.329,
+            "y": 0.131
+          },
+          {
+            "id": "gi.lane-divider-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.438,
+            "y": 0.14
+          },
+          {
+            "id": "gi.lane-divider-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.525,
+            "y": 0.139
+          },
+          {
+            "id": "gi.lane-divider-3",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.617,
+            "y": 0.139
+          },
+          {
+            "id": "gi.lane-divider-4",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.706,
+            "y": 0.139
+          },
+          {
+            "id": "gi.left-arch",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "schematic.stern.big-game.wiring-set",
+                "photo.big-game.stripped-underside-1"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.13,
+            "y": 0.106
+          },
+          {
+            "id": "gi.left-loop",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.139,
+            "y": 0.214
+          },
+          {
+            "id": "gi.left-return-lane",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.117,
+            "y": 0.752
+          },
+          {
+            "id": "gi.left-side",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.038,
+            "y": 0.541
+          },
+          {
+            "id": "gi.left-slingshot-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.164,
+            "y": 0.696
+          },
+          {
+            "id": "gi.left-slingshot-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.139,
+            "y": 0.649
+          },
+          {
+            "id": "gi.lower-right-bank-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.87,
+            "y": 0.474
+          },
+          {
+            "id": "gi.lower-right-bank-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.869,
+            "y": 0.403
+          },
+          {
+            "id": "gi.rear-left",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.226,
+            "y": 0.029
+          },
+          {
+            "id": "gi.rear-right",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.907,
+            "y": 0.054
+          },
+          {
+            "id": "gi.rear-right-corner",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.952,
+            "y": 0.101
+          },
+          {
+            "id": "gi.right-lower-button-front",
+            "provenance": {
+              "source_refs": [
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.879,
+            "y": 0.343
+          },
+          {
+            "id": "gi.right-lower-button-rear",
+            "provenance": {
+              "source_refs": [
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.831,
+            "y": 0.311
+          },
+          {
+            "id": "gi.right-middle-button-front",
+            "provenance": {
+              "source_refs": [
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.832,
+            "y": 0.236
+          },
+          {
+            "id": "gi.right-middle-button-rear",
+            "provenance": {
+              "source_refs": [
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.885,
+            "y": 0.235
+          },
+          {
+            "id": "gi.right-return-lane",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.788,
+            "y": 0.756
+          },
+          {
+            "id": "gi.right-slingshot-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.741,
+            "y": 0.696
+          },
+          {
+            "id": "gi.right-slingshot-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.767,
+            "y": 0.623
+          },
+          {
+            "id": "gi.top-lanes-left",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.412,
+            "y": 0.096
+          },
+          {
+            "id": "gi.top-lanes-right",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.737,
+            "y": 0.098
+          },
+          {
+            "id": "gi.top-left-bank",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.309,
+            "y": 0.249
+          },
+          {
+            "id": "gi.top-left-button-front",
+            "provenance": {
+              "source_refs": [
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.26,
+            "y": 0.2
+          },
+          {
+            "id": "gi.top-left-button-rear",
+            "provenance": {
+              "source_refs": [
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.22,
+            "y": 0.17
+          },
+          {
+            "id": "gi.top-right-bank",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.792,
+            "y": 0.278
+          },
+          {
+            "id": "gi.top-right-button-front",
+            "provenance": {
+              "source_refs": [
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.818,
+            "y": 0.194
+          },
+          {
+            "id": "gi.top-right-button-rear",
+            "provenance": {
+              "source_refs": [
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.758,
+            "y": 0.182
+          },
+          {
+            "id": "gi.top-right-plastic",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.817,
+            "y": 0.14
+          },
+          {
+            "id": "gi.top-thumper-bumper",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set",
+                "photo.big-game.lit-machine",
+                "photo.big-game.lit-playfield-1",
+                "photo.big-game.lit-playfield-2"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.542084,
+            "y": 0.271046
+          },
+          {
+            "id": "gi.lower-left-thumper-bumper",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set",
+                "photo.big-game.lit-machine",
+                "photo.big-game.lit-playfield-1",
+                "photo.big-game.lit-playfield-2"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.453467,
+            "y": 0.392844
+          },
+          {
+            "id": "gi.lower-right-thumper-bumper",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "schematic.stern.big-game.wiring-set",
+                "photo.big-game.lit-machine",
+                "photo.big-game.lit-playfield-1",
+                "photo.big-game.lit-playfield-2"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.633005,
+            "y": 0.374527
+          }
         ],
         "status": "validated"
       },
       "wiring": {
-        "board": "Transformer/rectifier A2, uncontrolled general-illumination buses",
-        "nominal_voltage_v": 6,
-        "power_connection": "A2J1-8 (playfield); A2J2-1 (front door); A2J3-10, A2J3-11 (backbox)",
-        "return_connection": "A2J1-1; A2J2-5; A2J3-1, A2J3-2",
+        "board": "TA-100 rectifier board A2",
+        "nominal_voltage_v": 7.3,
+        "power_connection": "A2J1-8",
+        "power_wire": "W",
+        "return_connection": "A2J1-1",
+        "return_wire": "R",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "manual.address",
+          "value": "A2J3-11"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 2,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.back-box-red-white",
+      "kind": "gi",
+      "label": "Back-box general illumination, red and white feed",
+      "physical": {
+        "location": "Back-box light panel",
+        "notes": "One of the two feeds of the light panel, drawn at 5.9 VAC on the wiring diagram. No source gives the number of bulbs or says which feed lights which of them. No relay, driver or switch is drawn in the feed and PinMAME publishes no address for it: the string is lit whenever the game has power."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.stern.big-game.wiring-set",
+          "photo.big-game.light-panel",
+          "controller-profile.pinmame-stern-mpu200"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.backglass"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.stern.big-game.wiring-set"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "TA-100 rectifier board A2",
+        "nominal_voltage_v": 7.3,
+        "power_connection": "A2J3-11",
+        "power_wire": "R",
+        "return_connection": "A2J3-2",
+        "return_wire": "W",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "manual.address",
+          "value": "A2J3-10"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 3,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.back-box-orange-green",
+      "kind": "gi",
+      "label": "Back-box general illumination, orange and green feed",
+      "physical": {
+        "location": "Back-box light panel",
+        "notes": "The other feed of the light panel, drawn at 5.9 VAC on the wiring diagram, which prints its return as `A3J3-1`; the connector list puts the green return on A2J3 pin 1. No relay, driver or switch is drawn in the feed and PinMAME publishes no address for it: the string is lit whenever the game has power."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.stern.big-game.wiring-set",
+          "photo.big-game.light-panel",
+          "controller-profile.pinmame-stern-mpu200"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.backglass"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.stern.big-game.wiring-set"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "TA-100 rectifier board A2",
+        "nominal_voltage_v": 7.3,
+        "power_connection": "A2J3-10",
+        "power_wire": "O",
+        "return_connection": "A2J3-1",
+        "return_wire": "G",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "manual.address",
+          "value": "A2J2-1"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 4,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.coin-door",
+      "kind": "gi",
+      "label": "Coin-door general illumination",
+      "physical": {
+        "location": "Coin door",
+        "notes": "The cabinet sheet names the load `FRONT DOOR LITES` and gives no number of bulbs. No relay, driver or switch is drawn in the feed and PinMAME publishes no address for it: the string is lit whenever the game has power."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.stern.big-game.wiring-set",
+          "controller-profile.pinmame-stern-mpu200"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.coin-door"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.stern.big-game.wiring-set"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "TA-100 rectifier board A2",
+        "nominal_voltage_v": 7.3,
+        "power_connection": "A2J2-1",
+        "power_wire": "Y-B",
+        "return_connection": "A2J2-5",
+        "return_wire": "G-R",
         "voltage_type": "ac"
       }
     },
@@ -5375,10 +6285,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5386,7 +6300,7 @@
             "y": 0.477382
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -5451,10 +6365,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5462,7 +6379,7 @@
             "y": 0.773304
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -5527,10 +6444,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5538,7 +6459,7 @@
             "y": 0.515269
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -5603,10 +6524,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5614,7 +6539,7 @@
             "y": 0.54289
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -5682,10 +6607,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5697,10 +6626,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5708,7 +6641,7 @@
             "y": 0.369943
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -5774,10 +6707,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5785,7 +6721,7 @@
             "y": 0.045043
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -5850,10 +6786,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5861,7 +6801,7 @@
             "y": 0.515225
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -5926,10 +6866,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5937,7 +6881,7 @@
             "y": 0.54289
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -6006,10 +6950,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6021,10 +6969,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6032,7 +6983,7 @@
             "y": 0.19066
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -6097,10 +7048,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6112,10 +7066,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6123,7 +7080,7 @@
             "y": 0.089614
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -6184,10 +7141,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6195,7 +7156,7 @@
             "y": 0.635542
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -6256,10 +7217,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6267,7 +7232,7 @@
             "y": 0.663819
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -6506,10 +7471,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6517,7 +7486,7 @@
             "y": 0.28527
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -6578,10 +7547,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6589,7 +7561,7 @@
             "y": 0.771767
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -6650,10 +7622,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6661,7 +7637,7 @@
             "y": 0.515387
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -6722,10 +7698,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6733,7 +7713,7 @@
             "y": 0.570431
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -6795,10 +7775,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6806,7 +7790,7 @@
             "y": 0.470188
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -6867,10 +7851,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6878,7 +7866,7 @@
             "y": 0.613118
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -6939,10 +7927,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6950,7 +7942,7 @@
             "y": 0.515344
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -7011,10 +8003,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7022,7 +8018,7 @@
             "y": 0.570606
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -7087,10 +8083,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7102,10 +8102,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7113,7 +8116,7 @@
             "y": 0.164773
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -7178,10 +8181,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7193,10 +8199,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7204,7 +8213,7 @@
             "y": 0.064683
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -7265,10 +8274,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7276,7 +8289,7 @@
             "y": 0.635792
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -7337,10 +8350,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7348,7 +8365,7 @@
             "y": 0.691229
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -7409,10 +8426,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7420,7 +8440,7 @@
             "y": 0.81832
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -7482,10 +8502,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7493,7 +8517,7 @@
             "y": 0.327489
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -7610,10 +8634,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7621,7 +8649,7 @@
             "y": 0.299691
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -7682,10 +8710,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7693,7 +8725,7 @@
             "y": 0.470302
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -7754,10 +8786,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7765,7 +8801,7 @@
             "y": 0.543257
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -7826,10 +8862,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7837,7 +8877,7 @@
             "y": 0.570313
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -7901,10 +8941,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7916,10 +8960,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7927,7 +8975,7 @@
             "y": 0.339783
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -7988,10 +9036,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7999,7 +9051,7 @@
             "y": 0.613872
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -8060,10 +9112,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8071,7 +9127,7 @@
             "y": 0.543126
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -8132,10 +9188,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8143,7 +9203,7 @@
             "y": 0.570313
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -8208,10 +9268,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8223,10 +9287,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8234,7 +9301,7 @@
             "y": 0.139851
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -8299,10 +9366,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8314,10 +9384,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8325,7 +9396,7 @@
             "y": 0.045434
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -8386,10 +9457,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8397,7 +9472,7 @@
             "y": 0.663793
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -8458,10 +9533,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8469,7 +9548,7 @@
             "y": 0.69098
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -8596,10 +9675,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8607,7 +9690,7 @@
             "y": 0.504807
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -8724,10 +9807,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8735,7 +9821,7 @@
             "y": 0.740232
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -8796,10 +9882,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8807,7 +9897,7 @@
             "y": 0.515112
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -8868,10 +9958,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8879,7 +9973,7 @@
             "y": 0.542877
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -8940,10 +10034,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8951,7 +10049,7 @@
             "y": 0.570418
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -8992,8 +10090,9 @@
       "kind": "lamp",
       "label": "Left stand-up targets 5,000",
       "physical": {
-        "notes": "Lamp Driver SCR Q55, decoder U4 output S4, resistor R55. Discrete SCR output on the LDA-100, not a lamp matrix. Printed load: `LEFT S.U. TARG. 5,000` (W-R, LDA J3 pin 9), on both this game's lamp lists. The first placement is the stand-up targets' `5,000` insert the row names (table light l32). The second is the `15.000 WHEN LIT` insert beside the eject pocket (table light l53), which no printed row names; it rests on the retained script's binding of lamp 53 alone, which the ROM does not contradict (the pocket's extra award comes with this lamp), so the bulb quantity is not asserted.",
-        "part_number": "#44 (8A-101)"
+        "notes": "Lamp Driver SCR Q55, decoder U4 output S4, resistor R55. Discrete SCR output on the LDA-100, not a lamp matrix. Printed load: `LEFT S.U. TARG. 5,000` (W-R, LDA J3 pin 9), on both this game's lamp lists. The first placement is the stand-up targets' `5,000` insert the row names (table light l32). The second is the insert beside the eject pocket (table light l53), printed `35,000 WHEN LIT` on original playfields and `15.000` in the retained table's artwork. No printed row names it, but this lamp is the only one the ROM lights when the word is completed, the pocket then pays 35,000 more, and the script binds the light to this number.",
+        "part_number": "#44 (8A-101)",
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
@@ -9001,6 +10100,9 @@
           "runtime.big-game.self-test",
           "runtime.big-game.gameplay",
           "vpx-script.big-game-vr-1-5-1",
+          "manual.stern.big-game.1980",
+          "photo.big-game.original-playfield-top",
+          "photo.big-game.upper-left-artwork",
           "vpx-table.big-game-redbone-1-2-0",
           "vpx-script.big-game-redbone-1-2-0"
         ],
@@ -9013,10 +10115,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9028,10 +10134,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9039,7 +10148,7 @@
             "y": 0.070493
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -9100,10 +10209,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9111,7 +10224,7 @@
             "y": 0.515112
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -9172,10 +10285,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9183,7 +10300,7 @@
             "y": 0.543008
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -9244,10 +10361,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9255,7 +10376,7 @@
             "y": 0.570549
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -9320,10 +10441,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9335,10 +10460,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9346,7 +10474,7 @@
             "y": 0.114437
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -9407,10 +10535,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9418,7 +10550,7 @@
             "y": 0.63591
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -9479,10 +10611,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9490,7 +10626,7 @@
             "y": 0.663806
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -9551,10 +10687,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9562,7 +10702,7 @@
             "y": 0.691347
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -9689,10 +10829,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "schematic.stern.big-game.wiring-set"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9700,7 +10843,7 @@
             "y": 0.368941
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 B-431 A5",
@@ -9833,9 +10976,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -9892,7 +11038,7 @@
       "kind": "coil",
       "label": "Lower left thumper bumper",
       "physical": {
-        "notes": "SDU driver Q1, printed solenoid 1 `LOWER LEFT THUMPER`; the ROM's solenoid test shows 1 while public 2 fires. Printed solenoid 1 (LOWER LEFT THUMPER; the Solenoid Driver Schematic's J2 table calls it LEFT THUMPER), fired when switch 10 closes. Placed on the retained table's Bumper `Bumper2`, which its script drives from this address. The factory drawing (Stern_1980_Big_Game_Manual.pdf PDF 21) ends callout 1's leader 0.108 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "SDU driver Q1, printed solenoid 1 `LOWER LEFT THUMPER`; the ROM's solenoid test shows 1 while public 2 fires. Printed solenoid 1 (LOWER LEFT THUMPER; the Solenoid Driver Schematic's J2 table calls it LEFT THUMPER), fired when switch 10 closes. Placed on the retained table's Bumper `Bumper2`, which its script drives from this address. The factory drawing (Stern_1980_Big_Game_Manual.pdf PDF 21) ends callout 1's leader 0.113 normalized from it, beyond the 0.07 limit; the drawing therefore does not confirm this placement, which the photographs validate.",
         "part_number": "J-26-1200",
         "quantity": 1
       },
@@ -9914,10 +11060,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "manual.stern.big-game.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -9925,7 +11075,7 @@
             "y": 0.392844
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid Driver / Voltage Regulator module SDU B-432 A3",
@@ -9994,9 +11144,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -10053,7 +11206,7 @@
       "kind": "coil",
       "label": "Left slingshot",
       "physical": {
-        "notes": "SDU driver Q6, printed solenoid 6 `LEFT SLING-SHOT`; the ROM's solenoid test shows 6 while public 4 fires. Printed solenoid 6, fired when the left slingshot switch (public 12) closes. Placed at the mean of the left slingshot wall's drag points, the rubber the coil kicks; the coil sits under it.",
+        "notes": "SDU driver Q6, printed solenoid 6 `LEFT SLING-SHOT`; the ROM's solenoid test shows 6 while public 4 fires. Printed solenoid 6, fired when the left slingshot switch (public 12) closes. Placed at the slot the kicker arm comes through, between the two contacts.",
         "part_number": "J-27-1500",
         "quantity": 1
       },
@@ -10074,17 +11227,18 @@
             "id": "device.left-slingshot.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.big-game-redbone-1-2-0",
-                "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.178143,
-            "y": 0.657309
+            "x": 0.166,
+            "y": 0.661
           }
         ],
         "status": "validated"
@@ -10134,7 +11288,7 @@
       "kind": "coil",
       "label": "Right slingshot",
       "physical": {
-        "notes": "SDU driver Q7, printed solenoid 7 `RIGHT SLING-SHOT`; the ROM's solenoid test shows 7 while public 5 fires. Printed solenoid 7, fired when the right slingshot switch (public 13) closes. Placed at the mean of the right slingshot wall's drag points, the rubber the coil kicks; the coil sits under it.",
+        "notes": "SDU driver Q7, printed solenoid 7 `RIGHT SLING-SHOT`; the ROM's solenoid test shows 7 while public 5 fires. Printed solenoid 7, fired when the right slingshot switch (public 13) closes. Placed at the slot the kicker arm comes through, between the two contacts.",
         "part_number": "J-27-1500",
         "quantity": 1
       },
@@ -10155,17 +11309,18 @@
             "id": "device.right-slingshot.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.big-game-redbone-1-2-0",
-                "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.732957,
-            "y": 0.657785
+            "x": 0.742,
+            "y": 0.654
           }
         ],
         "status": "validated"
@@ -10289,7 +11444,7 @@
       "kind": "coil",
       "label": "Top left drop-target bank reset",
       "physical": {
-        "notes": "SDU driver Q4, printed solenoid 4 `LEFT DROP TARGET`; the ROM's solenoid test shows 4 while public 7 fires. Printed solenoid 4 (LEFT DROP TARGET; the playfield sheet `LEFT 3-BANK D. TARG.`). Fired at game start, after every drain and when the bank's last target closes in the retained gameplay run. Projected onto the top-left bank it resets: the mean of the table's own three target objects. The reset coil sits under the bank and has no object. The factory drawing (Stern_1980_Big_Game_Manual.pdf PDF 21) ends callout 4's leader 0.090 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "SDU driver Q4, printed solenoid 4 `LEFT DROP TARGET`; the ROM's solenoid test shows 4 while public 7 fires. Printed solenoid 4 (LEFT DROP TARGET; the playfield sheet `LEFT 3-BANK D. TARG.`). Fired at game start, after every drain and when the bank's last target closes in the retained gameplay run. Placed at the middle of the bank it resets: the mean of the table's three target objects, checked against the slot of the bank. The factory drawing (Stern_1980_Big_Game_Manual.pdf PDF 21) ends callout 4's leader 0.096 normalized from it, beyond the 0.07 limit; the drawing therefore does not confirm this placement, which the photographs validate.",
         "part_number": "B-27-2300",
         "quantity": 1
       },
@@ -10312,10 +11467,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
-                "vpx-script.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "manual.stern.big-game.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -10323,7 +11481,7 @@
             "y": 0.267144
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid Driver / Voltage Regulator module SDU B-432 A3",
@@ -10370,7 +11528,7 @@
       "kind": "coil",
       "label": "Top right drop-target bank reset",
       "physical": {
-        "notes": "SDU driver Q8, printed solenoid 8 `UPPER RIGHT DROP TARGET`; the ROM's solenoid test shows 8 while public 8 fires. Printed solenoid 8 (UPPER RIGHT DROP TARGET; the Solenoid Driver Schematic `TOP R. DROP TARG. (B-Y)`, the playfield sheet `TOP R. 3-BANK D. TARG.`). Fired at game start, after every drain and when the bank's last target closes. Projected onto the top-right bank it resets: the mean of the table's own three target objects.",
+        "notes": "SDU driver Q8, printed solenoid 8 `UPPER RIGHT DROP TARGET`; the ROM's solenoid test shows 8 while public 8 fires. Printed solenoid 8 (UPPER RIGHT DROP TARGET; the Solenoid Driver Schematic `TOP R. DROP TARG. (B-Y)`, the playfield sheet `TOP R. 3-BANK D. TARG.`). Fired at game start, after every drain and when the bank's last target closes. Placed at the middle of the bank it resets: the mean of the table's three target objects, checked against the slot of the bank.",
         "part_number": "B-27-2300",
         "quantity": 1
       },
@@ -10393,9 +11551,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
-                "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -10452,7 +11612,7 @@
       "kind": "coil",
       "label": "Lower right drop-target bank reset",
       "physical": {
-        "notes": "SDU driver Q13, printed solenoid 13 `LOWER RIGHT DROP TARGET`; the ROM's solenoid test shows 13 while public 9 fires. Printed solenoid 13 (LOWER RIGHT DROP TARGET; the Solenoid Driver Schematic `LOW-R. DR. TARG. (O-B)`, the playfield sheet `3-BANK D. TARG. LOWER R.` on `A3-J5-12 (O-B)`). Fired at game start, after every drain and when the bank's last target closes. Projected onto the lower-right bank it resets: the mean of the table's own three target objects.",
+        "notes": "SDU driver Q13, printed solenoid 13 `LOWER RIGHT DROP TARGET`; the ROM's solenoid test shows 13 while public 9 fires. Printed solenoid 13 (LOWER RIGHT DROP TARGET; the Solenoid Driver Schematic `LOW-R. DR. TARG. (O-B)`, the playfield sheet `3-BANK D. TARG. LOWER R.` on `A3-J5-12 (O-B)`). Fired at game start, after every drain and when the bank's last target closes. Placed at the middle of the bank it resets: the mean of the table's three target objects, checked against the slot of the bank.",
         "part_number": "B-27-2300",
         "quantity": 1
       },
@@ -10475,9 +11635,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
-                "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -10530,7 +11692,7 @@
       "kind": "coil",
       "label": "Saucer eject",
       "physical": {
-        "notes": "SDU driver Q14, printed solenoid 14 `SAUCER-EJECT`; the ROM's solenoid test shows 14 while public 10 fires. Printed solenoid 14 (SAUCER-EJECT; parts list `Saucer Eject J-28-2300`). Fires when the saucer switch (public 34) closes in the retained gameplay run. Placed on the retained table's Kicker `sw34`, which its script drives from this address. The factory drawing (Stern_1980_Big_Game_Manual.pdf PDF 21) ends callout 14's leader 0.144 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "SDU driver Q14, printed solenoid 14 `SAUCER-EJECT`; the ROM's solenoid test shows 14 while public 10 fires. Printed solenoid 14 (SAUCER-EJECT; parts list `Saucer Eject J-28-2300`). Fires when the saucer switch (public 34) closes in the retained gameplay run. Placed on the retained table's Kicker `sw34`, which its script drives from this address. The factory drawing (Stern_1980_Big_Game_Manual.pdf PDF 21) ends callout 14's leader 0.154 normalized from it, beyond the 0.07 limit; the drawing therefore does not confirm this placement, which the photographs validate.",
         "part_number": "J-28-2300",
         "quantity": 1
       },
@@ -10553,10 +11715,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.stripped-underside-1",
+                "photo.big-game.stripped-underside-2",
                 "vpx-script.big-game-redbone-1-2-0",
                 "manual.stern.big-game.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -10564,7 +11729,7 @@
             "y": 0.134629
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid Driver / Voltage Regulator module SDU B-432 A3",
@@ -11127,16 +12292,16 @@
           "value": "SDU-Q18"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 20,
         "group": "pinmame.output.solenoid"
       },
       "id": "device.continuous-driver-18",
       "kind": "relay",
-      "label": "Continuous driver 18 (no documented load)",
+      "label": "Unused continuous driver 18",
       "physical": {
-        "notes": "SDU driver Q18, printed solenoid 18 `OPEN`; the ROM's solenoid test shows 18 while public 20 fires. Printed OPEN in the Solenoid Identification table, and the Solenoid Driver Schematic wires its transistor (Q18, input PB7 on J4 pin 10, [Y-R]) only to pins marked N/U (J5 pin 3, J2 pin 15 and J3 pin 9). The ROM nevertheless drives it outside the diagnostics: in attract mode it holds public 20 on for about 1.5 s each time the four player displays flash `7777777` (retained runs). Nothing in this game's documents explains that output, so availability stays unknown rather than unused."
+        "notes": "SDU driver Q18, printed solenoid 18 `OPEN`; the ROM's solenoid test shows 18 while public 20 fires. Printed OPEN in the Solenoid Identification table, and the Solenoid Driver Schematic wires its transistor (Q18, input PB7 on J4 pin 10, [Y-R]) only to pins marked N/U (J5 pin 3, J2 pin 15 and J3 pin 9). The ROM still pulses it in attract mode, 1.4 s at a time: its display routine switches the output on as it fills the player displays with `7777777`, and off with the next step. It is off while a ball is in play in the retained runs. No load hangs on the output, so the address is unused."
       },
       "provenance": {
         "source_refs": [
@@ -11144,18 +12309,22 @@
           "schematic.stern.big-game.wiring-set",
           "runtime.big-game.solenoid-test",
           "runtime.big-game.self-test",
-          "runtime.big-game.game-over-and-slam"
+          "runtime.big-game.game-over-and-slam",
+          "runtime.big-game.gameplay",
+          "rom.big-game.attract-output"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "provenance": {
           "source_refs": [
-            "schematic.stern.big-game.wiring-set"
+            "manual.stern.big-game.1980",
+            "schematic.stern.big-game.wiring-set",
+            "runtime.big-game.solenoid-test"
           ],
           "status": "validated"
         },
-        "reason": "internal_nonvisual",
+        "reason": "unused",
         "status": "not_applicable"
       },
       "wiring": {
@@ -11252,9 +12421,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -11268,9 +12439,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -11381,9 +12554,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -11397,9 +12572,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.big-game-redbone-1-2-0",
+                "photo.big-game.original-playfield-top",
+                "photo.big-game.worn-playfield-top",
+                "photo.big-game.stripped-underside-1",
                 "vpx-script.big-game-redbone-1-2-0",
-                "manual.stern.big-game.1980",
-                "review.big-game.drawing-callouts"
+                "manual.stern.big-game.1980"
               ],
               "status": "validated"
             },
@@ -11674,6 +12851,172 @@
   "schema_version": 2,
   "sources": [
     {
+      "acquired_at": "2026-12-24T21:58:43Z",
+      "attribution": "Pinside user MJG",
+      "excerpts": [
+        {
+          "id": "excerpt.big-game.photo-register",
+          "locator": "Method, pages and results of the photo register",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.big-game.1980/photo-register.md",
+          "reviewed": true,
+          "sha256": "878db60926557be6be1ba11c2c6d45fdd18e0cd06c52e10d9f3ad736b40206f8",
+          "transcribed_by": "curator, read from the retained photographs"
+        }
+      ],
+      "id": "photo.big-game.original-playfield-top",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: a clean original playfield from above, stripped of every part. Retained as external:pinmame-manuals/by-machine/stern.big-game.1980/photos/pinside/pinside_forum_9061224_0ce6836d0256.jpg.",
+      "original_filename": "pinside_forum_9061224_0ce6836d0256.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "215b852b0b397cd536534198cde74d7c8d005c32a636257ebdb6afe6863ee27c",
+      "uri": "https://pinside.com/pinball/forum/topic/restoring-stern-big-game-play-field#post-9061224"
+    },
+    {
+      "acquired_at": "2026-12-24T21:58:39Z",
+      "attribution": "Pinside user cottonm4",
+      "id": "photo.big-game.worn-playfield-top",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: another, worn original playfield from above, stripped of every part. Retained as external:pinmame-manuals/by-machine/stern.big-game.1980/photos/pinside/pinside_forum_9056728_2_e76b4acbb069.jpg.",
+      "original_filename": "pinside_forum_9056728_2_e76b4acbb069.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "e38f21b4e5b19d426b72b61eb40275047d6d8151b341d67ebc6e42747c29f783",
+      "uri": "https://pinside.com/pinball/forum/topic/restoring-stern-big-game-play-field#post-9056728"
+    },
+    {
+      "acquired_at": "2026-12-24T21:58:32Z",
+      "attribution": "Pinside user cottonm4",
+      "id": "photo.big-game.stripped-underside-1",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: an original playfield from below, wires and mechanisms off, lamp sockets still on it. Retained as external:pinmame-manuals/by-machine/stern.big-game.1980/photos/pinside/pinside_forum_4363315_9093a3d8cdda.jpg.",
+      "original_filename": "pinside_forum_4363315_9093a3d8cdda.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "5c411a41aed57e67909d7bba1faf5c1c3e896b4e25d6864abd0a1c6a05f0fd47",
+      "uri": "https://pinside.com/pinball/forum/topic/stern-big-game-play-field-going-to-the-play-field-restorer#post-4363315"
+    },
+    {
+      "acquired_at": "2026-12-24T21:58:34Z",
+      "attribution": "Pinside user cottonm4",
+      "id": "photo.big-game.stripped-underside-2",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: the same playfield from below with some leftover sockets removed. Retained as external:pinmame-manuals/by-machine/stern.big-game.1980/photos/pinside/pinside_forum_4363315_898638c9dac4.jpg.",
+      "original_filename": "pinside_forum_4363315_898638c9dac4.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "b0f47b087674d9b3f65088d3d84f7b954c436342843af5f49a41b7a24307832e",
+      "uri": "https://pinside.com/pinball/forum/topic/stern-big-game-play-field-going-to-the-play-field-restorer#post-4363315"
+    },
+    {
+      "acquired_at": "2026-12-24T22:17:36Z",
+      "attribution": "Pinside user cottonm4",
+      "excerpts": [
+        {
+          "id": "excerpt.big-game.playfield-illumination",
+          "locator": "Census of the playfield bulbs, and the light panel",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.big-game.1980/playfield-illumination.md",
+          "reviewed": true,
+          "sha256": "6872d100722ed380b08ef95768db258a00b9d7e7c8f17d316a9956239423eb09",
+          "transcribed_by": "curator, read from the retained photographs"
+        }
+      ],
+      "id": "photo.big-game.wired-underside-rear",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: the rear half of the same playfield from below, switches fitted and the illumination string wired, the switch and coil harness being put back. Retained as external:pinmame-manuals/by-machine/stern.big-game.1980/photos/pinside/pinside_forum_4363580_5d8fa9324840.jpg.",
+      "original_filename": "pinside_forum_4363580_5d8fa9324840.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "23bcf93ef839c7ce189f7e8f1b2e350b542d0b97e39ce8fd124661dffc43d960",
+      "uri": "https://pinside.com/pinball/forum/topic/stern-big-game-play-field-going-to-the-play-field-restorer#post-4363580"
+    },
+    {
+      "acquired_at": "2026-12-24T21:58:51Z",
+      "attribution": "Pinside user cottonm4",
+      "id": "photo.big-game.wired-underside-middle",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: the middle and front of the same playfield from below at the same stage. Retained as external:pinmame-manuals/by-machine/stern.big-game.1980/photos/pinside/pinside_forum_4363580_930c75ab7818.jpg.",
+      "original_filename": "pinside_forum_4363580_930c75ab7818.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "34210eaed9d4d22efa9efb72829c50f24673c4805e6fa4cea5da56be464078ed",
+      "uri": "https://pinside.com/pinball/forum/topic/stern-big-game-play-field-going-to-the-play-field-restorer#post-4363580"
+    },
+    {
+      "acquired_at": "2026-12-24T22:17:41Z",
+      "attribution": "Pinside user cottonm4",
+      "id": "photo.big-game.wired-underside-front",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: the front half of the same playfield from below, slingshots and flippers wired. Retained as external:pinmame-manuals/by-machine/stern.big-game.1980/photos/pinside/pinside_forum_4363523_0bb267b9fc52.jpg.",
+      "original_filename": "pinside_forum_4363523_0bb267b9fc52.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "dee55488bd35d93473b116f07914df893861964603f9d87597d3eab31d41bc6e",
+      "uri": "https://pinside.com/pinball/forum/topic/stern-big-game-play-field-going-to-the-play-field-restorer#post-4363523"
+    },
+    {
+      "acquired_at": "2026-12-24T22:17:42Z",
+      "attribution": "Pinside user Whridlsoncestood",
+      "id": "photo.big-game.upper-left-artwork",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: the rear left of an original playfield from above, with the eject pocket and the top lanes. Retained as external:pinmame-manuals/by-machine/stern.big-game.1980/photos/pinside/pinside_forum_438763_5fd9e23a2068.jpg.",
+      "original_filename": "pinside_forum_438763_5fd9e23a2068.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "5257558a5983bfc1eea8d5128bc9d849a879756f10e48c9e0dff24b86108514f",
+      "uri": "https://pinside.com/pinball/forum/topic/big-game-playfield-restoration-whridlsoncestood#post-438763"
+    },
+    {
+      "acquired_at": "2026-12-24T22:17:17Z",
+      "attribution": "Pinside user cottonm4",
+      "id": "photo.big-game.lit-machine",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: the machine switched on in attract mode. Retained as external:pinmame-manuals/by-machine/stern.big-game.1980/photos/pinside/pinside_forum_4735586_1_a96bf697704e.jpg.",
+      "original_filename": "pinside_forum_4735586_1_a96bf697704e.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "c034be001cba725295ae3732485f36fff27cf926e127ff822e7e85a038c34275",
+      "uri": "https://pinside.com/pinball/forum/topic/stern-big-game-play-field-going-to-the-play-field-restorer/page/2#post-4735586"
+    },
+    {
+      "acquired_at": "2026-12-24T22:17:38Z",
+      "attribution": "Pinside user cottonm4",
+      "id": "photo.big-game.lit-playfield-1",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: the playfield of the same machine lit, caps of the bumpers glowing. Retained as external:pinmame-manuals/by-machine/stern.big-game.1980/photos/pinside/pinside_forum_4389563_12b4c508f271.jpg.",
+      "original_filename": "pinside_forum_4389563_12b4c508f271.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "5e2e49afb661dd9ce2d493cae80827e136db516038aca45fa41b1ab191ae8f3c",
+      "uri": "https://pinside.com/pinball/forum/topic/stern-big-game-play-field-going-to-the-play-field-restorer#post-4389563"
+    },
+    {
+      "acquired_at": "2026-12-24T22:17:40Z",
+      "attribution": "Pinside user cottonm4",
+      "id": "photo.big-game.lit-playfield-2",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: the same playfield lit, from nearer. Retained as external:pinmame-manuals/by-machine/stern.big-game.1980/photos/pinside/pinside_forum_4389563_2004d28356bc.jpg.",
+      "original_filename": "pinside_forum_4389563_2004d28356bc.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "d2ef1db0c9e861253646adf1042a68b8397dfc74c675429659d67e3eb1c1d585",
+      "uri": "https://pinside.com/pinball/forum/topic/stern-big-game-play-field-going-to-the-play-field-restorer#post-4389563"
+    },
+    {
+      "acquired_at": "2026-12-24T22:17:18Z",
+      "attribution": "Pinside user cottonm4",
+      "id": "photo.big-game.light-panel",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo: the light panel of the same machine from the front, partly converted to strips. Retained as external:pinmame-manuals/by-machine/stern.big-game.1980/photos/pinside/pinside_forum_4735586_fc25ecc63253.jpg.",
+      "original_filename": "pinside_forum_4735586_fc25ecc63253.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "5a6748a445049657a850300494144b17d52711f14c85adbb782ea16f7233b7d7",
+      "uri": "https://pinside.com/pinball/forum/topic/stern-big-game-play-field-going-to-the-play-field-restorer/page/2#post-4735586"
+    },
+    {
       "attribution": "PinMAME contributors",
       "id": "pinmame.catalog.97aa922bf8e4",
       "kind": "pinmame_catalog",
@@ -11696,7 +13039,7 @@
       "id": "controller-profile.pinmame-stern-mpu200",
       "kind": "human_review",
       "license": "MIT",
-      "locator": "Stern MPU-200 controller profile: matrix 1-40, diagnostics -7 to -5, flipper-button positions 81-84, option switches 1-32, decoder solenoids 1-15, continuous 17-20 and synthetic flipper outputs 45-48, sixty discrete SCR lamps 1-63, physical direct inputs 1-3 and uncontrolled GI identity 1",
+      "locator": "Stern MPU-200 controller profile: matrix 1-40, diagnostics -7 to -5, flipper-button positions 81-84, option switches 1-32, decoder solenoids 1-15, continuous 17-20 and synthetic flipper outputs 45-48, sixty discrete SCR lamps 1-63, physical direct inputs 1-3 and uncontrolled GI strings 1-4",
       "revision": "repository",
       "uri": "internal:controllers/pinmame/stern-mpu200.json"
     },
@@ -12053,7 +13396,7 @@
       "id": "vpx-table.big-game-redbone-1-2-0",
       "kind": "vpx_table",
       "license": "NOASSERTION",
-      "locator": "Big Game (Stern 1980) - redbone(MOD) v1.2.0, jpsalas' table 4.1.1 (15.02.2023) with redbone's graphics, 18,329,600 bytes, from the operator's table folder; the VPU download archive `Big Game (Stern 1980) - redbone(MOD) v1.2.0.rar` (SHA-256 7682567a9edf0d00647949b8d18a43442645b97b6fc119e426fea7632708ad24) holds the identical file and is retained beside it. Exact playfield bounds left 0, top 0, right 1093, bottom 2115; normalized coordinates are x/1093 and y/2115. The geometry source for every located placement; it models four flippers, two per side, the three banks, the saucer and the two spinners on the left loop wire as the factory drawings do. The later 1.5.1 build whose script is pinned here says it corrects the dimensions, so this build's geometry may differ from it.",
+      "locator": "Big Game (Stern 1980) - redbone(MOD) v1.2.0, jpsalas' table 4.1.1 (15.02.2023) with redbone's graphics, 18,329,600 bytes, from the operator's table folder; the VPU download archive `Big Game (Stern 1980) - redbone(MOD) v1.2.0.rar` (SHA-256 7682567a9edf0d00647949b8d18a43442645b97b6fc119e426fea7632708ad24) holds the identical file and is retained beside it. Exact playfield bounds left 0, top 0, right 1093, bottom 2115; normalized coordinates are x/1093 and y/2115. The geometry source for every table object used as a placement; it models four flippers, two per side, the three banks, the saucer and the two spinners on the left loop wire as the factory drawings do. The later 1.5.1 build whose script is pinned here says it corrects the dimensions, so this build's geometry may differ from it.",
       "original_filename": "Big Game (Stern 1980) - redbone(MOD) v1.2.0.vpx",
       "revision": "redbone MOD v1.2.0 (table version 4.1.1)",
       "rights": "NOASSERTION",
@@ -12066,7 +13409,7 @@
       "kind": "vpx_script",
       "known_working": true,
       "license": "NOASSERTION",
-      "locator": "Embedded script of the retained table (jpsalas VPX version 4.1.1), 30,888 bytes, cGameName = \"biggame\". Its SolCallback, switch-handler and lamp bindings are identical to the pinned 1.5.1 and 1.0.4 corpus scripts (74 lamp-to-light pairs, nine solenoid callbacks and 22 switch handlers compared); it binds each placement's object.",
+      "locator": "Embedded script of the retained table (jpsalas VPX version 4.1.1), 30,888 bytes, cGameName = \"biggame\". Its SolCallback, switch-handler and lamp bindings are identical to the pinned 1.5.1 and 1.0.4 corpus scripts (74 lamp-to-light pairs, nine solenoid callbacks and 22 switch handlers compared); it binds the table objects to their addresses.",
       "original_filename": "script.vbs",
       "sha256": "61b2cf1d0cd6e6e09e7582a1ab5f8c3c092d54da113a74c436de552646d93e85",
       "uri": "external:pinmame-vpx-sources/stern/big-game-1980/redbone-1.2.0/Big Game (Stern 1980) - redbone(MOD) v1.2.0/script.vbs"
@@ -12079,6 +13422,28 @@
       "locator": "Retained vpxtool git:v0.33.3 extraction of the table; manifest SHA-256 ca8c7886640ec273ad41afd4884d5abee5be71a65ca0b2805c0526800808a691 (tools/build_external_evidence_manifest.py: every file as sorted relative POSIX path, size and SHA-256, compact canonical JSON plus LF, the manifest files excluded); 689 files, 22106949 bytes.",
       "sha256": "ca8c7886640ec273ad41afd4884d5abee5be71a65ca0b2805c0526800808a691",
       "uri": "external:pinmame-vpx-sources/stern/big-game-1980/redbone-1.2.0/Big Game (Stern 1980) - redbone(MOD) v1.2.0"
+    },
+    {
+      "acquired_at": "2026-12-24T00:00:00Z",
+      "attribution": "Stern Electronics, Inc.; ROM bytes remain external",
+      "excerpts": [
+        {
+          "id": "excerpt.big-game.public-20-attract-routine",
+          "locator": "The instructions and commands that switch PIA U11 port B bit 7, with the times they run",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.big-game.1980/public-20-attract-routine.md",
+          "reviewed": true,
+          "sha256": "0a81576665e4e1a1b983fed1c2544e90dadf99402cc855da73434fd8774efea7",
+          "transcribed_by": "curator, from the disassembly and the retained emulation logs"
+        }
+      ],
+      "id": "rom.big-game.attract-output",
+      "kind": "rom_static_analysis",
+      "license": "NOASSERTION",
+      "locator": "Disassembly of the four program ROMs and a small emulation of the M-200 board's 6800 and PIAs that records which instruction switches each continuous output and which command byte called it. Scripts and logs are in external:pinmame-review-artifacts/big-game-1980/continuous-output-trace-2026-12-24, manifest SHA-256 eb79a13c6697256d6e4d4d782f863c82b3cc25b2ef085941be8ebdd21a51bfad.",
+      "rights": "NOASSERTION",
+      "sha256": "e5cedcdb33f648a2a735fa4c250b9a379a935c06370c7c67500fe2cf70bc8043",
+      "uri": "external:vpinmame-roms/biggame.zip"
     },
     {
       "attribution": "pinmame-game-defs contributors",

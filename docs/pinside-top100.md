@@ -115,7 +115,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 163 | Space Station | `williams.space-station.1987` | 100% |
 | 165 | Stars | `stern.stars.1978` | 75% |
 | 166 | Medusa | `bally.medusa.1981` | 100% |
-| 167 | Big Game | `stern.big-game.1980` | 88% |
+| 167 | Big Game | `stern.big-game.1980` | 100% |
 | 168 | Safe Cracker | `bally.safe-cracker.1996` | 88% |
 | 169 | Jack*Bot | `williams.jackbot.1995` | 88% |
 | 170 | Black Rose | `bally.black-rose.1992` | 88% |

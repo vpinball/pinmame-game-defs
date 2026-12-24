@@ -1,49 +1,31 @@
 {
-  "blockers": [
-    "Public 20 (continuous driver Q18) is driven by the ROM in attract mode with no documented load, so its availability stays unknown and output semantics stays missing; see the knowledge note.",
-    "Every lamp placement is `observed`: the manual prints no lamp-location drawing, and there is one retained factory-layout table, so nothing independent can check the lamp positions; the IPDB photographs confirm order and side by eye only.",
-    "General illumination has no placement: no retained source gives its bulb quantity or positions, and the table's GI light collection is render membership, not a socket count.",
-    "Switch and coil placements the factory drawings do not confirm under the callout check stay `observed`; they are listed under `callout_check.not_validated`."
-  ],
   "callout_check": {
     "checked": 49,
     "limit": 0.07,
     "not_validated": {
       "device.lower-left-thumper-bumper.effect": {
-        "callout_offset": 0.1084,
+        "callout_offset": 0.1128,
         "control_offset": 0.064,
         "label": "1",
         "page": "pdf-21"
       },
       "device.saucer-eject.effect": {
-        "callout_offset": 0.1443,
+        "callout_offset": 0.1542,
         "control_offset": 0.047,
         "label": "14",
         "page": "pdf-21"
       },
       "device.top-left-bank-reset.effect": {
-        "callout_offset": 0.0904,
+        "callout_offset": 0.0962,
         "control_offset": 0.0417,
         "label": "4",
         "page": "pdf-21"
-      },
-      "switch.right-spinner.sensor": {
-        "callout_offset": 0.0577,
-        "control_offset": 0.0715,
-        "label": "5",
-        "page": "pdf-19"
-      },
-      "switch.saucer.sensor": {
-        "callout_offset": 0.0703,
-        "control_offset": 0.0438,
-        "label": "34",
-        "page": "pdf-19"
       }
     },
     "pages": {
       "pdf-19": {
-        "callout_fit_pairs": 34,
-        "callout_loo_max": 0.0583,
+        "callout_fit_pairs": 35,
+        "callout_loo_max": 0.0694,
         "callout_pairs": 35,
         "control_loo_max": 0.0153,
         "control_rms": 0.006,
@@ -61,7 +43,7 @@
       },
       "pdf-21": {
         "callout_fit_pairs": 11,
-        "callout_loo_max": 0.058,
+        "callout_loo_max": 0.06,
         "callout_pairs": 14,
         "control_loo_max": 0.0167,
         "control_rms": 0.0066,
@@ -90,7 +72,7 @@
     "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
     "seed": "tools/seeds/stern/big-game-1980-callouts.json",
     "seed_sha256": "0c351760164fd50324867f4d30d0709eab865d727c17630314e3f705de8f3d88",
-    "validated": 44
+    "validated": 46
   },
   "coordinate_convention": {
     "source_bounds": {
@@ -103,8 +85,13 @@
     "x": "x/1093.0; 0=left, 1=right",
     "y": "y/2115.0; 0=rear/backglass, 1=apron/player"
   },
+  "coverage": {
+    "missing": [],
+    "status": "author_ready"
+  },
+  "definition_sha256": "50122ef5b1fec023f337568a1e75412df874a5a4d69aad8bcf0b3a70ee89866b",
   "excluded_object_classes": [
-    "gi*, Light001-Light007 and accent* lights: render and general-illumination helpers; Big Game's general illumination has no controller address and no bulb inventory in any retained source",
+    "gi*, Light001-Light007 and accent* lights: render and general-illumination helpers; the bulbs of the real string come from photographs",
     "l13, l29, l45, l61, l63: backglass text boxes of the backbox lamps (a controlled cabinet_or_service record each)",
     "l14, l15, l16, l30, l31: glows under the five star roll-over buttons (not bulb lights); the script binds them to lamp numbers 14, 15, 16, 30 and 31 and keeps them lit, and no printed row names a lamp under a button",
     "BallRelease: the shooter-lane kicker the script serves the ball from, a virtual destination rather than the out-hole kicker",
@@ -113,798 +100,4091 @@
   "extraction": {
     "fail_closed": true,
     "file_count": 689,
-    "manifest_algorithm": "tools/build_external_evidence_manifest.py: every file as sorted relative POSIX path, size and SHA-256, compact canonical JSON plus LF, manifest files excluded",
+    "manifest_algorithm": "Canonical JSON containing format/version and every extracted file as sorted relative POSIX path, byte size, and SHA-256.",
     "manifest_sha256": "ca8c7886640ec273ad41afd4884d5abee5be71a65ca0b2805c0526800808a691",
     "manifest_uri": "external:pinmame-vpx-sources/stern/big-game-1980/redbone-1.2.0/Big Game (Stern 1980) - redbone(MOD) v1.2.0/manifest.json",
-    "script_sha256": "61b2cf1d0cd6e6e09e7582a1ab5f8c3c092d54da113a74c436de552646d93e85",
     "source_ref": "vpx-extraction.big-game-redbone-1-2-0",
-    "table_sha256": "6d37ab3ac46fdc116c3324c46bffae19ce784fc4bbece209b13f31840f823bfe",
     "total_bytes": 22106949,
     "vpxtool_version": "git:v0.33.3"
   },
-  "format": "pinmame-spatial-blockers",
-  "located_records": [
-    {
-      "address": 48,
-      "group": "pinmame.output.solenoid",
-      "id": "device.left-flippers",
-      "placements": 2
-    },
-    {
-      "address": 4,
-      "group": "pinmame.output.solenoid",
-      "id": "device.left-slingshot",
-      "placements": 1
-    },
-    {
-      "address": 2,
-      "group": "pinmame.output.solenoid",
-      "id": "device.lower-left-thumper-bumper",
-      "placements": 1
-    },
-    {
-      "address": 9,
-      "group": "pinmame.output.solenoid",
-      "id": "device.lower-right-bank-reset",
-      "placements": 1
-    },
-    {
-      "address": 3,
-      "group": "pinmame.output.solenoid",
-      "id": "device.lower-right-thumper-bumper",
-      "placements": 1
-    },
-    {
-      "address": 11,
-      "group": "pinmame.output.solenoid",
-      "id": "device.out-hole-kicker",
-      "placements": 1
-    },
-    {
-      "address": 46,
-      "group": "pinmame.output.solenoid",
-      "id": "device.right-flippers",
-      "placements": 2
-    },
-    {
-      "address": 5,
-      "group": "pinmame.output.solenoid",
-      "id": "device.right-slingshot",
-      "placements": 1
-    },
-    {
-      "address": 10,
-      "group": "pinmame.output.solenoid",
-      "id": "device.saucer-eject",
-      "placements": 1
-    },
-    {
-      "address": 7,
-      "group": "pinmame.output.solenoid",
-      "id": "device.top-left-bank-reset",
-      "placements": 1
-    },
-    {
-      "address": 8,
-      "group": "pinmame.output.solenoid",
-      "id": "device.top-right-bank-reset",
-      "placements": 1
-    },
-    {
-      "address": 1,
-      "group": "pinmame.output.solenoid",
-      "id": "device.top-thumper-bumper",
-      "placements": 1
-    },
-    {
-      "address": 2,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-bonus-2x",
-      "placements": 1
-    },
-    {
-      "address": 18,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-bonus-3x",
-      "placements": 1
-    },
-    {
-      "address": 50,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-x-1",
-      "placements": 1
-    },
-    {
-      "address": 3,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-x-2",
-      "placements": 1
-    },
-    {
-      "address": 19,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-x-3",
-      "placements": 1
-    },
-    {
-      "address": 35,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-x-4",
-      "placements": 1
-    },
-    {
-      "address": 51,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-x-5",
-      "placements": 1
-    },
-    {
-      "address": 4,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-x-6",
-      "placements": 1
-    },
-    {
-      "address": 20,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-x-7",
-      "placements": 1
-    },
-    {
-      "address": 36,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-x-8",
-      "placements": 1
-    },
-    {
-      "address": 52,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-x-9",
-      "placements": 1
-    },
-    {
-      "address": 37,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-x-and-left-spinner",
-      "placements": 2
-    },
-    {
-      "address": 21,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-y",
-      "placements": 1
-    },
-    {
-      "address": 40,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-y-1",
-      "placements": 1
-    },
-    {
-      "address": 24,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-y-2",
-      "placements": 1
-    },
-    {
-      "address": 56,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-y-3",
-      "placements": 1
-    },
-    {
-      "address": 55,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-y-4",
-      "placements": 1
-    },
-    {
-      "address": 7,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-y-5",
-      "placements": 1
-    },
-    {
-      "address": 23,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-y-6",
-      "placements": 1
-    },
-    {
-      "address": 8,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-y-7",
-      "placements": 1
-    },
-    {
-      "address": 54,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-y-8",
-      "placements": 1
-    },
-    {
-      "address": 39,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-y-9",
-      "placements": 1
-    },
-    {
-      "address": 12,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-z-1",
-      "placements": 1
-    },
-    {
-      "address": 27,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-z-2",
-      "placements": 1
-    },
-    {
-      "address": 43,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-z-3",
-      "placements": 1
-    },
-    {
-      "address": 58,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-z-4",
-      "placements": 1
-    },
-    {
-      "address": 28,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-z-5",
-      "placements": 1
-    },
-    {
-      "address": 44,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-z-6",
-      "placements": 1
-    },
-    {
-      "address": 11,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-z-7",
-      "placements": 1
-    },
-    {
-      "address": 60,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-z-8",
-      "placements": 1
-    },
-    {
-      "address": 59,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-z-9",
-      "placements": 1
-    },
-    {
-      "address": 5,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.card-z-and-right-roll-overs-2000",
-      "placements": 2
-    },
-    {
-      "address": 38,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.extra-ball-outlane",
-      "placements": 1
-    },
-    {
-      "address": 62,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.extra-ball-side-lane",
-      "placements": 1
-    },
-    {
-      "address": 49,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.extra-score-per-line",
-      "placements": 1
-    },
-    {
-      "address": 53,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.left-standups-5000",
-      "placements": 2
-    },
-    {
-      "address": 41,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.letter-a",
-      "placements": 2
-    },
-    {
-      "address": 42,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.letter-b",
-      "placements": 2
-    },
-    {
-      "address": 9,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.letter-e",
-      "placements": 2
-    },
-    {
-      "address": 10,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.letter-g-big",
-      "placements": 2
-    },
-    {
-      "address": 57,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.letter-g-game",
-      "placements": 2
-    },
-    {
-      "address": 26,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.letter-i",
-      "placements": 2
-    },
-    {
-      "address": 25,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.letter-m",
-      "placements": 2
-    },
-    {
-      "address": 1,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.lower-right-bank-25000",
-      "placements": 1
-    },
-    {
-      "address": 34,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.reserve-bonus",
-      "placements": 1
-    },
-    {
-      "address": 30,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.right-spinner-1000",
-      "placements": 1
-    },
-    {
-      "address": 29,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.shoot-again",
-      "placements": 1
-    },
-    {
-      "address": 22,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.special-outlane",
-      "placements": 1
-    },
-    {
-      "address": 46,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.special-side-lane",
-      "placements": 1
-    },
-    {
-      "address": 33,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.top-left-bank-25000",
-      "placements": 1
-    },
-    {
-      "address": 6,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.top-middle-lane-5000",
-      "placements": 1
-    },
-    {
-      "address": 17,
-      "group": "pinmame.output.lamp",
-      "id": "lamp.top-right-bank-25000",
-      "placements": 1
-    },
-    {
-      "address": 25,
-      "group": "pinmame.input.switch",
-      "id": "switch.center-roll-over-button",
-      "placements": 1
-    },
-    {
-      "address": 1,
-      "group": "physical.input.direct",
-      "id": "switch.left-flipper-end-of-stroke-contacts",
-      "placements": 2
-    },
-    {
-      "address": 36,
-      "group": "pinmame.input.switch",
-      "id": "switch.left-outlane",
-      "placements": 1
-    },
-    {
-      "address": 29,
-      "group": "pinmame.input.switch",
-      "id": "switch.left-return-lane",
-      "placements": 1
-    },
-    {
-      "address": 27,
-      "group": "pinmame.input.switch",
-      "id": "switch.left-side-lane",
-      "placements": 1
-    },
-    {
-      "address": 12,
-      "group": "pinmame.input.switch",
-      "id": "switch.left-slingshot",
-      "placements": 1
-    },
-    {
-      "address": 4,
-      "group": "pinmame.input.switch",
-      "id": "switch.left-spinner",
-      "placements": 1
-    },
-    {
-      "address": 10,
-      "group": "pinmame.input.switch",
-      "id": "switch.lower-left-thumper-bumper",
-      "placements": 1
-    },
-    {
-      "address": 32,
-      "group": "pinmame.input.switch",
-      "id": "switch.lower-right-drop-target-7",
-      "placements": 1
-    },
-    {
-      "address": 31,
-      "group": "pinmame.input.switch",
-      "id": "switch.lower-right-drop-target-8",
-      "placements": 1
-    },
-    {
-      "address": 30,
-      "group": "pinmame.input.switch",
-      "id": "switch.lower-right-drop-target-9",
-      "placements": 1
-    },
-    {
-      "address": 11,
-      "group": "pinmame.input.switch",
-      "id": "switch.lower-right-thumper-bumper",
-      "placements": 1
-    },
-    {
-      "address": 33,
-      "group": "pinmame.input.switch",
-      "id": "switch.outhole",
-      "placements": 1
-    },
-    {
-      "address": 2,
-      "group": "physical.input.direct",
-      "id": "switch.right-flipper-end-of-stroke-contacts",
-      "placements": 2
-    },
-    {
-      "address": 40,
-      "group": "pinmame.input.switch",
-      "id": "switch.right-lower-roll-over-button",
-      "placements": 1
-    },
-    {
-      "address": 39,
-      "group": "pinmame.input.switch",
-      "id": "switch.right-middle-roll-over-button",
-      "placements": 1
-    },
-    {
-      "address": 35,
-      "group": "pinmame.input.switch",
-      "id": "switch.right-outlane",
-      "placements": 1
-    },
-    {
-      "address": 28,
-      "group": "pinmame.input.switch",
-      "id": "switch.right-return-lane",
-      "placements": 1
-    },
-    {
-      "address": 13,
-      "group": "pinmame.input.switch",
-      "id": "switch.right-slingshot",
-      "placements": 1
-    },
-    {
-      "address": 5,
-      "group": "pinmame.input.switch",
-      "id": "switch.right-spinner",
-      "placements": 1
-    },
-    {
-      "address": 34,
-      "group": "pinmame.input.switch",
-      "id": "switch.saucer",
-      "placements": 1
-    },
-    {
-      "address": 21,
-      "group": "pinmame.input.switch",
-      "id": "switch.standup-target-a",
-      "placements": 1
-    },
-    {
-      "address": 20,
-      "group": "pinmame.input.switch",
-      "id": "switch.standup-target-g",
-      "placements": 1
-    },
-    {
-      "address": 37,
-      "group": "pinmame.input.switch",
-      "id": "switch.top-10-point-switches",
-      "placements": 2
-    },
-    {
-      "address": 16,
-      "group": "pinmame.input.switch",
-      "id": "switch.top-left-drop-target-1",
-      "placements": 1
-    },
-    {
-      "address": 15,
-      "group": "pinmame.input.switch",
-      "id": "switch.top-left-drop-target-2",
-      "placements": 1
-    },
-    {
-      "address": 14,
-      "group": "pinmame.input.switch",
-      "id": "switch.top-left-drop-target-3",
-      "placements": 1
-    },
-    {
-      "address": 17,
-      "group": "pinmame.input.switch",
-      "id": "switch.top-left-lane",
-      "placements": 1
-    },
-    {
-      "address": 26,
-      "group": "pinmame.input.switch",
-      "id": "switch.top-left-roll-over-button",
-      "placements": 1
-    },
-    {
-      "address": 18,
-      "group": "pinmame.input.switch",
-      "id": "switch.top-middle-lane",
-      "placements": 1
-    },
-    {
-      "address": 24,
-      "group": "pinmame.input.switch",
-      "id": "switch.top-right-drop-target-4",
-      "placements": 1
-    },
-    {
-      "address": 23,
-      "group": "pinmame.input.switch",
-      "id": "switch.top-right-drop-target-5",
-      "placements": 1
-    },
-    {
-      "address": 22,
-      "group": "pinmame.input.switch",
-      "id": "switch.top-right-drop-target-6",
-      "placements": 1
-    },
-    {
-      "address": 19,
-      "group": "pinmame.input.switch",
-      "id": "switch.top-right-lane",
-      "placements": 1
-    },
-    {
-      "address": 38,
-      "group": "pinmame.input.switch",
-      "id": "switch.top-right-roll-over-button",
-      "placements": 1
-    },
-    {
-      "address": 9,
-      "group": "pinmame.input.switch",
-      "id": "switch.top-thumper-bumper",
-      "placements": 1
-    }
-  ],
+  "format": "pinmame-spatial-audit",
   "machine_id": "stern.big-game.1980",
-  "not_applicable_records": {
-    "cabinet_or_service": [
-      "device.coin-lockout",
-      "device.knocker",
-      "display.credits",
-      "display.match-ball-in-play",
-      "display.player-1-score",
-      "display.player-2-score",
-      "display.player-3-score",
-      "display.player-4-score",
-      "lamp.game-over",
-      "lamp.high-score-to-date",
-      "lamp.match",
-      "lamp.tilt",
-      "switch.coin-chute-1",
-      "switch.coin-chute-2",
-      "switch.coin-chute-3",
-      "switch.cpu-diagnostic-button",
-      "switch.credit-button",
-      "switch.left-flipper-button",
-      "switch.remote-memory-clear",
-      "switch.right-flipper-button",
-      "switch.self-test-button",
-      "switch.slam",
-      "switch.sound-diagnostic-button",
-      "switch.tilt"
-    ],
-    "dip_switch": [
-      "dip.option-switch-1",
-      "dip.option-switch-10",
-      "dip.option-switch-11",
-      "dip.option-switch-12",
-      "dip.option-switch-13",
-      "dip.option-switch-14",
-      "dip.option-switch-15",
-      "dip.option-switch-16",
-      "dip.option-switch-17",
-      "dip.option-switch-18",
-      "dip.option-switch-19",
-      "dip.option-switch-2",
-      "dip.option-switch-20",
-      "dip.option-switch-21",
-      "dip.option-switch-22",
-      "dip.option-switch-23",
-      "dip.option-switch-24",
-      "dip.option-switch-25",
-      "dip.option-switch-26",
-      "dip.option-switch-27",
-      "dip.option-switch-28",
-      "dip.option-switch-29",
-      "dip.option-switch-3",
-      "dip.option-switch-30",
-      "dip.option-switch-31",
-      "dip.option-switch-32",
-      "dip.option-switch-4",
-      "dip.option-switch-5",
-      "dip.option-switch-6",
-      "dip.option-switch-7",
-      "dip.option-switch-8",
-      "dip.option-switch-9"
-    ],
-    "internal_nonvisual": [
-      "device.continuous-driver-18",
-      "device.flipper-enable-relay"
-    ],
-    "unused": [
-      "device.unused-continuous-driver-17",
-      "device.unused-solenoid-10",
-      "device.unused-solenoid-11",
-      "device.unused-solenoid-12",
-      "device.unused-solenoid-16",
-      "lamp.unused-scr-q19",
-      "lamp.unused-scr-q31",
-      "lamp.unused-scr-q5",
-      "lamp.unused-scr-q6",
-      "switch.upper-left-flipper-position",
-      "switch.upper-right-flipper-position"
-    ],
-    "virtual": [
-      "output.left-flipper-power-state",
-      "output.right-flipper-power-state"
-    ]
+  "not_applicable_counts": {
+    "cabinet_or_service": 21,
+    "dip_switch": 32,
+    "internal_nonvisual": 1,
+    "unused": 12,
+    "virtual": 2
   },
+  "open_conflicts": [],
+  "photo_register": {
+    "largest_offset": 0.0121,
+    "limit": 0.0125,
+    "open_holes": [
+      {
+        "page": "board-picture",
+        "part": "open hole in the rear left corner; no socket or wire at it on the wired board",
+        "x": 0.051,
+        "y": 0.018
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.rear-left",
+        "x": 0.226,
+        "y": 0.029
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.rear-right",
+        "x": 0.907,
+        "y": 0.054
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.top-lanes-right",
+        "x": 0.737,
+        "y": 0.098
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.top-lanes-left",
+        "x": 0.412,
+        "y": 0.096
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.rear-right-corner",
+        "x": 0.952,
+        "y": 0.101
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.left-arch",
+        "x": 0.13,
+        "y": 0.106
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.eject-pocket",
+        "x": 0.329,
+        "y": 0.131
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.top-right-plastic",
+        "x": 0.817,
+        "y": 0.14
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.lane-divider-4",
+        "x": 0.706,
+        "y": 0.139
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.lane-divider-3",
+        "x": 0.617,
+        "y": 0.139
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.lane-divider-2",
+        "x": 0.525,
+        "y": 0.139
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.lane-divider-1",
+        "x": 0.438,
+        "y": 0.14
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.left-loop",
+        "x": 0.139,
+        "y": 0.214
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.top-left-bank",
+        "x": 0.309,
+        "y": 0.249
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.top-right-bank",
+        "x": 0.792,
+        "y": 0.278
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.lower-right-bank-rear",
+        "x": 0.869,
+        "y": 0.403
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.lower-right-bank-front",
+        "x": 0.87,
+        "y": 0.474
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.left-side",
+        "x": 0.038,
+        "y": 0.541
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.right-slingshot-rear",
+        "x": 0.767,
+        "y": 0.623
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "contact.left-slingshot-rear",
+        "x": 0.159,
+        "y": 0.637
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "contact.right-slingshot-rear",
+        "x": 0.75,
+        "y": 0.637
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.left-slingshot-rear",
+        "x": 0.139,
+        "y": 0.649
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "contact.left-slingshot-front",
+        "x": 0.176,
+        "y": 0.678
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "contact.right-slingshot-front",
+        "x": 0.728,
+        "y": 0.68
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.left-slingshot-front",
+        "x": 0.164,
+        "y": 0.696
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.right-slingshot-front",
+        "x": 0.741,
+        "y": 0.696
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.left-return-lane",
+        "x": 0.117,
+        "y": 0.752
+      },
+      {
+        "offset": 0.0,
+        "page": "board-picture",
+        "position": "gi.right-return-lane",
+        "x": 0.788,
+        "y": 0.756
+      },
+      {
+        "offset": 0.0,
+        "page": "original-top",
+        "position": "contact.right-spinner",
+        "x": 0.267,
+        "y": 0.277
+      },
+      {
+        "offset": 0.0,
+        "page": "original-top",
+        "position": "contact.left-spinner",
+        "x": 0.134,
+        "y": 0.284
+      },
+      {
+        "offset": 0.0,
+        "page": "original-top",
+        "position": "flipper.left-upper",
+        "x": 0.204,
+        "y": 0.776
+      },
+      {
+        "offset": 0.0,
+        "page": "original-top",
+        "position": "flipper.right-upper",
+        "x": 0.703,
+        "y": 0.778
+      },
+      {
+        "offset": 0.0,
+        "page": "original-top",
+        "position": "flipper.left-lower",
+        "x": 0.309,
+        "y": 0.833
+      },
+      {
+        "offset": 0.0,
+        "page": "original-top",
+        "position": "flipper.right-lower",
+        "x": 0.595,
+        "y": 0.835
+      },
+      {
+        "page": "original-top",
+        "part": "hole under the apron",
+        "x": 0.801,
+        "y": 0.949
+      },
+      {
+        "page": "original-top",
+        "part": "hole under the apron",
+        "x": 0.578,
+        "y": 0.977
+      }
+    ],
+    "pages": {
+      "board-picture": {
+        "controls": 0
+      },
+      "first-underside": {
+        "controls": 85,
+        "leave_one_out_max": 0.0099,
+        "residual_max": 0.0092
+      },
+      "original-top": {
+        "controls": 100,
+        "leave_one_out_max": 0.0109,
+        "residual_max": 0.0099
+      },
+      "second-underside": {
+        "controls": 79,
+        "leave_one_out_max": 0.0089,
+        "residual_max": 0.0081
+      },
+      "worn-top": {
+        "controls": 70,
+        "leave_one_out_max": 0.0111,
+        "residual_max": 0.0095
+      }
+    },
+    "positions": {
+      "button.center": {
+        "checks": [
+          {
+            "object": "sw25",
+            "offset": 0.0005
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "button.center",
+        "x": 0.452,
+        "y": 0.532
+      },
+      "button.right-1": {
+        "checks": [
+          {
+            "object": "sw38",
+            "offset": 0.0012
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "original-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.004,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "button.right-1",
+        "x": 0.791,
+        "y": 0.184
+      },
+      "button.right-2": {
+        "checks": [
+          {
+            "object": "sw39",
+            "offset": 0.0002
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "original-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0054,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "button.right-2",
+        "x": 0.863,
+        "y": 0.25
+      },
+      "button.right-3": {
+        "checks": [
+          {
+            "object": "sw40",
+            "offset": 0.001
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "original-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0043,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "button.right-3",
+        "x": 0.859,
+        "y": 0.326
+      },
+      "button.top-left": {
+        "checks": [
+          {
+            "object": "sw26",
+            "offset": 0.0007
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "original-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.003,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "button.top-left",
+        "x": 0.26,
+        "y": 0.182
+      },
+      "contact.left-slingshot-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0027,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "contact.left-slingshot-front",
+        "x": 0.176,
+        "y": 0.678
+      },
+      "contact.left-slingshot-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "contact.left-slingshot-rear",
+        "x": 0.159,
+        "y": 0.637
+      },
+      "contact.left-spinner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "contact.left-spinner",
+        "x": 0.134,
+        "y": 0.284
+      },
+      "contact.right-slingshot-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "contact.right-slingshot-front",
+        "x": 0.728,
+        "y": 0.68
+      },
+      "contact.right-slingshot-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0064,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0058,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "contact.right-slingshot-rear",
+        "x": 0.75,
+        "y": 0.637
+      },
+      "contact.right-spinner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "contact.right-spinner",
+        "x": 0.267,
+        "y": 0.277
+      },
+      "flipper.left-lower": {
+        "checks": [
+          {
+            "object": "LeftFlipper",
+            "offset": 0.006
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0015,
+            "page": "first-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "flipper.left-lower",
+        "x": 0.309,
+        "y": 0.833
+      },
+      "flipper.left-upper": {
+        "checks": [
+          {
+            "object": "LeftFlipper1",
+            "offset": 0.0121
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0032,
+            "page": "first-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "flipper.left-upper",
+        "x": 0.204,
+        "y": 0.776
+      },
+      "flipper.right-lower": {
+        "checks": [
+          {
+            "object": "RightFlipper",
+            "offset": 0.0059
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0021,
+            "page": "first-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "flipper.right-lower",
+        "x": 0.595,
+        "y": 0.835
+      },
+      "flipper.right-upper": {
+        "checks": [
+          {
+            "object": "RightFlipper1",
+            "offset": 0.0103
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0032,
+            "page": "first-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "flipper.right-upper",
+        "x": 0.703,
+        "y": 0.778
+      },
+      "gi.center-button-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0094,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "first-underside",
+        "read": "gi.center-button-front",
+        "x": 0.447,
+        "y": 0.549
+      },
+      "gi.center-button-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "first-underside",
+        "read": "gi.center-button-rear",
+        "x": 0.436,
+        "y": 0.516
+      },
+      "gi.eject-pocket": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "gi.eject-pocket",
+        "x": 0.329,
+        "y": 0.131
+      },
+      "gi.lane-divider-1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "gi.lane-divider-1",
+        "x": 0.438,
+        "y": 0.14
+      },
+      "gi.lane-divider-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "gi.lane-divider-2",
+        "x": 0.525,
+        "y": 0.139
+      },
+      "gi.lane-divider-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "gi.lane-divider-3",
+        "x": 0.617,
+        "y": 0.139
+      },
+      "gi.lane-divider-4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "gi.lane-divider-4",
+        "x": 0.706,
+        "y": 0.139
+      },
+      "gi.left-arch": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "original-top"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "gi.left-arch",
+        "x": 0.13,
+        "y": 0.106
+      },
+      "gi.left-loop": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "original-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0009,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0069,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "gi.left-loop",
+        "x": 0.139,
+        "y": 0.214
+      },
+      "gi.left-return-lane": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0109,
+            "page": "first-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "gi.left-return-lane",
+        "x": 0.117,
+        "y": 0.752
+      },
+      "gi.left-side": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0008,
+            "page": "original-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0021,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "first-underside"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0024,
+          "pages": {
+            "original-top": {
+              "beyond_hull": 0.0083,
+              "held_out": 2,
+              "hold_out_distance": 0.0469,
+              "worst_held_out_error": 0.0046
+            },
+            "worn-top": {
+              "beyond_hull": 0.0186,
+              "held_out": 2,
+              "hold_out_distance": 0.0476,
+              "worst_held_out_error": 0.0044
+            }
+          }
+        },
+        "page": "board-picture",
+        "read": "gi.left-side",
+        "x": 0.038,
+        "y": 0.541
+      },
+      "gi.left-slingshot-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0031,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0078,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "gi.left-slingshot-front",
+        "x": 0.164,
+        "y": 0.696
+      },
+      "gi.left-slingshot-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "gi.left-slingshot-rear",
+        "x": 0.139,
+        "y": 0.649
+      },
+      "gi.lower-right-bank-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0016,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0089,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "gi.lower-right-bank-front",
+        "x": 0.87,
+        "y": 0.474
+      },
+      "gi.lower-right-bank-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "original-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0053,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "gi.lower-right-bank-rear",
+        "x": 0.869,
+        "y": 0.403
+      },
+      "gi.rear-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "original-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.008,
+            "page": "first-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "gi.rear-left",
+        "x": 0.226,
+        "y": 0.029
+      },
+      "gi.rear-right": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0036,
+            "page": "original-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0052,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0059,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0017,
+          "pages": {
+            "first-underside": {
+              "beyond_hull": 0.045,
+              "held_out": 2,
+              "hold_out_distance": 0.1699,
+              "worst_held_out_error": 0.0082
+            },
+            "original-top": {
+              "beyond_hull": 0.0435,
+              "held_out": 2,
+              "hold_out_distance": 0.1393,
+              "worst_held_out_error": 0.007
+            }
+          }
+        },
+        "page": "board-picture",
+        "read": "gi.rear-right",
+        "x": 0.907,
+        "y": 0.054
+      },
+      "gi.rear-right-corner": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.006,
+            "page": "original-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0066,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0052,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0011,
+          "pages": {
+            "first-underside": {
+              "beyond_hull": 0.0516,
+              "held_out": 2,
+              "hold_out_distance": 0.1739,
+              "worst_held_out_error": 0.0069
+            },
+            "original-top": {
+              "beyond_hull": 0.0481,
+              "held_out": 2,
+              "hold_out_distance": 0.1359,
+              "worst_held_out_error": 0.0055
+            }
+          }
+        },
+        "page": "board-picture",
+        "read": "gi.rear-right-corner",
+        "x": 0.952,
+        "y": 0.101
+      },
+      "gi.right-lower-button-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "first-underside",
+        "read": "gi.right-lower-button-front",
+        "x": 0.879,
+        "y": 0.343
+      },
+      "gi.right-lower-button-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "first-underside",
+        "read": "gi.right-lower-button-rear",
+        "x": 0.831,
+        "y": 0.311
+      },
+      "gi.right-middle-button-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "first-underside",
+        "read": "gi.right-middle-button-front",
+        "x": 0.832,
+        "y": 0.236
+      },
+      "gi.right-middle-button-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "first-underside",
+        "read": "gi.right-middle-button-rear",
+        "x": 0.885,
+        "y": 0.235
+      },
+      "gi.right-return-lane": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0091,
+            "page": "first-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "gi.right-return-lane",
+        "x": 0.788,
+        "y": 0.756
+      },
+      "gi.right-slingshot-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0012,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "gi.right-slingshot-front",
+        "x": 0.741,
+        "y": 0.696
+      },
+      "gi.right-slingshot-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0065,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "gi.right-slingshot-rear",
+        "x": 0.767,
+        "y": 0.623
+      },
+      "gi.top-lanes-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0075,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0079,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "gi.top-lanes-left",
+        "x": 0.412,
+        "y": 0.096
+      },
+      "gi.top-lanes-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0052,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "gi.top-lanes-right",
+        "x": 0.737,
+        "y": 0.098
+      },
+      "gi.top-left-bank": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "gi.top-left-bank",
+        "x": 0.309,
+        "y": 0.249
+      },
+      "gi.top-left-button-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "first-underside",
+        "read": "gi.top-left-button-front",
+        "x": 0.26,
+        "y": 0.2
+      },
+      "gi.top-left-button-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "first-underside",
+        "read": "gi.top-left-button-rear",
+        "x": 0.22,
+        "y": 0.17
+      },
+      "gi.top-right-bank": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "original-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0056,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "gi.top-right-bank",
+        "x": 0.792,
+        "y": 0.278
+      },
+      "gi.top-right-button-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "first-underside",
+        "read": "gi.top-right-button-front",
+        "x": 0.818,
+        "y": 0.194
+      },
+      "gi.top-right-button-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "first-underside",
+        "read": "gi.top-right-button-rear",
+        "x": 0.758,
+        "y": 0.182
+      },
+      "gi.top-right-plastic": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "gi.top-right-plastic",
+        "x": 0.817,
+        "y": 0.14
+      },
+      "insert.2X": {
+        "checks": [
+          {
+            "object": "l2",
+            "offset": 0.0004
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0072,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0068,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0079,
+            "page": "first-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.2X",
+        "x": 0.382,
+        "y": 0.774
+      },
+      "insert.3X": {
+        "checks": [
+          {
+            "object": "l18",
+            "offset": 0.0002
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0063,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0062,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0099,
+            "page": "first-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.3X",
+        "x": 0.511,
+        "y": 0.772
+      },
+      "insert.X": {
+        "checks": [
+          {
+            "object": "l37",
+            "offset": 0.0002
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.X",
+        "x": 0.317,
+        "y": 0.472
+      },
+      "insert.X1": {
+        "checks": [
+          {
+            "object": "l50",
+            "offset": 0.0002
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.X1",
+        "x": 0.264,
+        "y": 0.515
+      },
+      "insert.X2": {
+        "checks": [
+          {
+            "object": "l3",
+            "offset": 0.0001
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.X2",
+        "x": 0.316,
+        "y": 0.515
+      },
+      "insert.X3": {
+        "checks": [
+          {
+            "object": "l19",
+            "offset": 0.0002
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.X3",
+        "x": 0.369,
+        "y": 0.515
+      },
+      "insert.X4": {
+        "checks": [
+          {
+            "object": "l35",
+            "offset": 0.0002
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.X4",
+        "x": 0.264,
+        "y": 0.543
+      },
+      "insert.X5": {
+        "checks": [
+          {
+            "object": "l51",
+            "offset": 0.0001
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.X5",
+        "x": 0.316,
+        "y": 0.543
+      },
+      "insert.X6": {
+        "checks": [
+          {
+            "object": "l4",
+            "offset": 0.0002
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.X6",
+        "x": 0.369,
+        "y": 0.543
+      },
+      "insert.X7": {
+        "checks": [
+          {
+            "object": "l20",
+            "offset": 0.0002
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.X7",
+        "x": 0.264,
+        "y": 0.57
+      },
+      "insert.X8": {
+        "checks": [
+          {
+            "object": "l36",
+            "offset": 0.0003
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.X8",
+        "x": 0.316,
+        "y": 0.57
+      },
+      "insert.X9": {
+        "checks": [
+          {
+            "object": "l52",
+            "offset": 0.0002
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.X9",
+        "x": 0.369,
+        "y": 0.57
+      },
+      "insert.Y": {
+        "checks": [
+          {
+            "object": "l21",
+            "offset": 0.0004
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.Y",
+        "x": 0.59,
+        "y": 0.47
+      },
+      "insert.Y1": {
+        "checks": [
+          {
+            "object": "l40",
+            "offset": 0.0002
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.Y1",
+        "x": 0.59,
+        "y": 0.57
+      },
+      "insert.Y2": {
+        "checks": [
+          {
+            "object": "l24",
+            "offset": 0.0003
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.Y2",
+        "x": 0.538,
+        "y": 0.57
+      },
+      "insert.Y3": {
+        "checks": [
+          {
+            "object": "l56",
+            "offset": 0.0003
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.Y3",
+        "x": 0.642,
+        "y": 0.57
+      },
+      "insert.Y4": {
+        "checks": [
+          {
+            "object": "l55",
+            "offset": 0.0002
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.Y4",
+        "x": 0.59,
+        "y": 0.543
+      },
+      "insert.Y5": {
+        "checks": [
+          {
+            "object": "l7",
+            "offset": 0.0002
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.Y5",
+        "x": 0.589,
+        "y": 0.515
+      },
+      "insert.Y6": {
+        "checks": [
+          {
+            "object": "l23",
+            "offset": 0.0002
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.Y6",
+        "x": 0.642,
+        "y": 0.515
+      },
+      "insert.Y7": {
+        "checks": [
+          {
+            "object": "l8",
+            "offset": 0.0001
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.Y7",
+        "x": 0.642,
+        "y": 0.543
+      },
+      "insert.Y8": {
+        "checks": [
+          {
+            "object": "l54",
+            "offset": 0.0004
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.Y8",
+        "x": 0.538,
+        "y": 0.515
+      },
+      "insert.Y9": {
+        "checks": [
+          {
+            "object": "l39",
+            "offset": 0.0001
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.Y9",
+        "x": 0.538,
+        "y": 0.543
+      },
+      "insert.Z": {
+        "checks": [
+          {
+            "object": "l5",
+            "offset": 0.0004
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.Z",
+        "x": 0.452,
+        "y": 0.593
+      },
+      "insert.Z1": {
+        "checks": [
+          {
+            "object": "l12",
+            "offset": 0.0003
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.Z1",
+        "x": 0.506,
+        "y": 0.664
+      },
+      "insert.Z2": {
+        "checks": [
+          {
+            "object": "l27",
+            "offset": 0.0003
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.Z2",
+        "x": 0.506,
+        "y": 0.636
+      },
+      "insert.Z3": {
+        "checks": [
+          {
+            "object": "l43",
+            "offset": 0.0003
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.Z3",
+        "x": 0.401,
+        "y": 0.664
+      },
+      "insert.Z4": {
+        "checks": [
+          {
+            "object": "l58",
+            "offset": 0.0001
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.Z4",
+        "x": 0.401,
+        "y": 0.636
+      },
+      "insert.Z5": {
+        "checks": [
+          {
+            "object": "l28",
+            "offset": 0.0001
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0031,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.Z5",
+        "x": 0.401,
+        "y": 0.691
+      },
+      "insert.Z6": {
+        "checks": [
+          {
+            "object": "l44",
+            "offset": 0.0008
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0022,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.Z6",
+        "x": 0.453,
+        "y": 0.691
+      },
+      "insert.Z7": {
+        "checks": [
+          {
+            "object": "l11",
+            "offset": 0.0004
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.Z7",
+        "x": 0.453,
+        "y": 0.636
+      },
+      "insert.Z8": {
+        "checks": [
+          {
+            "object": "l60",
+            "offset": 0.0003
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0023,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.Z8",
+        "x": 0.506,
+        "y": 0.691
+      },
+      "insert.Z9": {
+        "checks": [
+          {
+            "object": "l59",
+            "offset": 0.0002
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.Z9",
+        "x": 0.453,
+        "y": 0.664
+      },
+      "insert.bank-lower-right": {
+        "checks": [
+          {
+            "object": "l1",
+            "offset": 0.0009
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.bank-lower-right",
+        "x": 0.716,
+        "y": 0.477
+      },
+      "insert.bank-top-left": {
+        "checks": [
+          {
+            "object": "l33",
+            "offset": 0.0007
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.bank-top-left",
+        "x": 0.429,
+        "y": 0.299
+      },
+      "insert.bank-top-right": {
+        "checks": [
+          {
+            "object": "l17",
+            "offset": 0.0003
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.bank-top-right",
+        "x": 0.651,
+        "y": 0.286
+      },
+      "insert.col-1": {
+        "checks": [
+          {
+            "object": "l65",
+            "offset": 0.0009
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "original-top"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.col-1",
+        "x": 0.095,
+        "y": 0.045
+      },
+      "insert.col-2": {
+        "checks": [
+          {
+            "object": "l66",
+            "offset": 0.0022
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "original-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0056,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0047,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.col-2",
+        "x": 0.063,
+        "y": 0.065
+      },
+      "insert.col-3": {
+        "checks": [
+          {
+            "object": "l67",
+            "offset": 0.0009
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "original-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0046,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.003,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.col-3",
+        "x": 0.061,
+        "y": 0.09
+      },
+      "insert.col-4": {
+        "checks": [
+          {
+            "object": "l68",
+            "offset": 0.0007
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0053,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.col-4",
+        "x": 0.06,
+        "y": 0.115
+      },
+      "insert.col-5": {
+        "checks": [
+          {
+            "object": "l69",
+            "offset": 0.0006
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.col-5",
+        "x": 0.06,
+        "y": 0.14
+      },
+      "insert.col-6": {
+        "checks": [
+          {
+            "object": "l70",
+            "offset": 0.0019
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.col-6",
+        "x": 0.06,
+        "y": 0.166
+      },
+      "insert.col-7": {
+        "checks": [
+          {
+            "object": "l71",
+            "offset": 0.0008
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.col-7",
+        "x": 0.06,
+        "y": 0.191
+      },
+      "insert.extra-score": {
+        "checks": [
+          {
+            "object": "l49",
+            "offset": 0.0007
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "first-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.extra-score",
+        "x": 0.451,
+        "y": 0.74
+      },
+      "insert.lane-B": {
+        "checks": [
+          {
+            "object": "l42",
+            "offset": 0.0004
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0058,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0055,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0057,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.lane-B",
+        "x": 0.477,
+        "y": 0.08
+      },
+      "insert.lane-E": {
+        "checks": [
+          {
+            "object": "l9",
+            "offset": 0.0006
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0022,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.lane-E",
+        "x": 0.808,
+        "y": 0.603
+      },
+      "insert.lane-G": {
+        "checks": [
+          {
+            "object": "l10",
+            "offset": 0.0007
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.lane-G",
+        "x": 0.66,
+        "y": 0.081
+      },
+      "insert.lane-I": {
+        "checks": [
+          {
+            "object": "l26",
+            "offset": 0.0006
+          },
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.lane-I",
+        "x": 0.567,
+        "y": 0.082
+      },
+      "insert.lane-M": {
+        "checks": [
+          {
+            "object": "l25",
+            "offset": 0.0002
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.lane-M",
+        "x": 0.098,
+        "y": 0.604
+      },
+      "insert.left-extra-ball": {
+        "checks": [
+          {
+            "object": "l62",
+            "offset": 0.0009
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.left-extra-ball",
+        "x": 0.06,
+        "y": 0.369
+      },
+      "insert.left-special-upper": {
+        "checks": [
+          {
+            "object": "l46",
+            "offset": 0.0006
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.left-special-upper",
+        "x": 0.061,
+        "y": 0.505
+      },
+      "insert.lion-left": {
+        "checks": [
+          {
+            "object": "l48",
+            "offset": 0.0001
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.lion-left",
+        "x": 0.147,
+        "y": 0.34
+      },
+      "insert.lion-right": {
+        "checks": [
+          {
+            "object": "l6",
+            "offset": 0.0003
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.lion-right",
+        "x": 0.224,
+        "y": 0.328
+      },
+      "insert.outlane-left": {
+        "checks": [
+          {
+            "object": "l22",
+            "offset": 0.0008
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "original-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0037,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.003,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0007,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0028,
+          "pages": {
+            "original-top": {
+              "beyond_hull": 0.0057,
+              "held_out": 2,
+              "hold_out_distance": 0.0433,
+              "worst_held_out_error": 0.004
+            },
+            "worn-top": {
+              "beyond_hull": 0.0082,
+              "held_out": 2,
+              "hold_out_distance": 0.0433,
+              "worst_held_out_error": 0.0046
+            }
+          }
+        },
+        "page": "board-picture",
+        "read": "insert.outlane-left",
+        "x": 0.045,
+        "y": 0.613
+      },
+      "insert.outlane-right": {
+        "checks": [
+          {
+            "object": "l38",
+            "offset": 0.0011
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0006,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0027,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.outlane-right",
+        "x": 0.867,
+        "y": 0.615
+      },
+      "insert.pocket": {
+        "checks": [
+          {
+            "object": "l53",
+            "offset": 0.0005
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.pocket",
+        "x": 0.184,
+        "y": 0.07
+      },
+      "insert.reserve": {
+        "checks": [
+          {
+            "object": "l34",
+            "offset": 0.0005
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.reserve",
+        "x": 0.452,
+        "y": 0.47
+      },
+      "insert.right-2000": {
+        "checks": [
+          {
+            "object": "l64",
+            "offset": 0.0006
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.right-2000",
+        "x": 0.799,
+        "y": 0.37
+      },
+      "insert.shoot-again": {
+        "checks": [
+          {
+            "object": "l47",
+            "offset": 0.0004
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0085,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0077,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0099,
+            "page": "first-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.shoot-again",
+        "x": 0.448,
+        "y": 0.819
+      },
+      "insert.stand-5000": {
+        "checks": [
+          {
+            "object": "l32",
+            "offset": 0.0009
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.stand-5000",
+        "x": 0.205,
+        "y": 0.438
+      },
+      "insert.stand-A": {
+        "checks": [
+          {
+            "object": "l41",
+            "offset": 0.0004
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.stand-A",
+        "x": 0.163,
+        "y": 0.458
+      },
+      "insert.stand-G": {
+        "checks": [
+          {
+            "object": "l57",
+            "offset": 0.0004
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "original-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.stand-G",
+        "x": 0.163,
+        "y": 0.419
+      },
+      "insert.top-5000": {
+        "checks": [
+          {
+            "object": "l72",
+            "offset": 0.0007
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "original-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.004,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0036,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-picture",
+        "read": "insert.top-5000",
+        "x": 0.569,
+        "y": 0.045
+      },
+      "opening.bumper-left": {
+        "checks": [
+          {
+            "object": "Bumper2",
+            "offset": 0.0013
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "opening.bumper-left",
+        "x": 0.455,
+        "y": 0.394
+      },
+      "opening.bumper-right": {
+        "checks": [
+          {
+            "object": "Bumper3",
+            "offset": 0.0021
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "opening.bumper-right",
+        "x": 0.632,
+        "y": 0.377
+      },
+      "opening.bumper-top": {
+        "checks": [
+          {
+            "object": "Bumper1",
+            "offset": 0.001
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "opening.bumper-top",
+        "x": 0.542,
+        "y": 0.27
+      },
+      "opening.eject-pocket": {
+        "checks": [
+          {
+            "object": "sw34",
+            "offset": 0.0035
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "opening.eject-pocket",
+        "x": 0.208,
+        "y": 0.131
+      },
+      "slot.bank-lower-right": {
+        "checks": [
+          {
+            "object": "bank.lower-right",
+            "offset": 0.0007
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "slot.bank-lower-right",
+        "x": 0.823,
+        "y": 0.465
+      },
+      "slot.bank-top-left": {
+        "checks": [
+          {
+            "object": "bank.top-left",
+            "offset": 0.0028
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "slot.bank-top-left",
+        "x": 0.343,
+        "y": 0.265
+      },
+      "slot.bank-top-right": {
+        "checks": [
+          {
+            "object": "bank.top-right",
+            "offset": 0.0022
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "slot.bank-top-right",
+        "x": 0.746,
+        "y": 0.276
+      },
+      "slot.lane-B": {
+        "checks": [
+          {
+            "object": "sw17",
+            "offset": 0.0016
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "slot.lane-B",
+        "x": 0.48,
+        "y": 0.141
+      },
+      "slot.lane-E": {
+        "checks": [
+          {
+            "object": "RightInlane",
+            "offset": 0.0021
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0033,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "slot.lane-E",
+        "x": 0.808,
+        "y": 0.661
+      },
+      "slot.lane-G": {
+        "checks": [
+          {
+            "object": "sw19",
+            "offset": 0.0033
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "slot.lane-G",
+        "x": 0.659,
+        "y": 0.141
+      },
+      "slot.lane-I": {
+        "checks": [
+          {
+            "object": "sw18",
+            "offset": 0.0007
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "slot.lane-I",
+        "x": 0.569,
+        "y": 0.141
+      },
+      "slot.lane-M": {
+        "checks": [
+          {
+            "object": "LeftInlane",
+            "offset": 0.006
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "worn-top"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "slot.lane-M",
+        "x": 0.097,
+        "y": 0.66
+      },
+      "slot.outlane-left": {
+        "checks": [
+          {
+            "object": "LeftOutlane",
+            "offset": 0.0043
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0016,
+            "page": "worn-top"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0016,
+          "pages": {
+            "original-top": {
+              "beyond_hull": 0.0133,
+              "held_out": 2,
+              "hold_out_distance": 0.0433,
+              "worst_held_out_error": 0.004
+            },
+            "worn-top": {
+              "beyond_hull": 0.0148,
+              "held_out": 2,
+              "hold_out_distance": 0.0433,
+              "worst_held_out_error": 0.0043
+            }
+          }
+        },
+        "page": "original-top",
+        "read": "slot.outlane-left",
+        "x": 0.042,
+        "y": 0.666
+      },
+      "slot.outlane-right": {
+        "checks": [
+          {
+            "object": "RightOutlane",
+            "offset": 0.002
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0036,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.005,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "slot.outlane-right",
+        "x": 0.864,
+        "y": 0.668
+      },
+      "slot.sling-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "slot.sling-left",
+        "x": 0.166,
+        "y": 0.661
+      },
+      "slot.sling-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "slot.sling-right",
+        "x": 0.742,
+        "y": 0.654
+      },
+      "slot.stand-up-lower": {
+        "checks": [
+          {
+            "object": "sw21",
+            "offset": 0.0034
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0056,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "slot.stand-up-lower",
+        "x": 0.099,
+        "y": 0.456
+      },
+      "slot.stand-up-upper": {
+        "checks": [
+          {
+            "object": "sw20",
+            "offset": 0.0071
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "worn-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "first-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "second-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-top",
+        "read": "slot.stand-up-upper",
+        "x": 0.097,
+        "y": 0.418
+      }
+    },
+    "read_by": "Four separate reading passes that each had only one photograph, as gridded and enlarged tiles, and no table, definition or drawing data. The board picture is the retained table's own playfield picture; its rimmed holes, inserts and buttons are computed as centres of closed shapes and its artwork corners as crossings of two fitted edges. A read that its pass marked doubtful is never a control.",
+    "retained_artifacts": {
+      "manifest_sha256": "d58a5b5d56e071da7c8ce5632e786647a797f07cb094b65cf84ffef35a45498a",
+      "path": "external:pinmame-review-artifacts/big-game-1980/photo-reads-2026-12-24"
+    },
+    "rule": "The table's playfield picture is a flat picture of the whole board, so its pixels are table coordinates. Each photograph is fitted to it with a homography. No check may miss by more than 0.0125, and a fit leaves out every control within 0.02 of the position it checks. Controls must surround a position where it is measured and in one photograph that checks it, or two photographs of different boards must agree on it outside their controls.",
+    "seed_sha256": "bb1b936b2d9ed18675fd3d6316924a8c2071ac421c8457fdf418dd19d5794fa9",
+    "sources": {
+      "board-picture": "vpx-table.big-game-redbone-1-2-0",
+      "first-underside": "photo.big-game.stripped-underside-1",
+      "original-top": "photo.big-game.original-playfield-top",
+      "second-underside": "photo.big-game.stripped-underside-2",
+      "worn-top": "photo.big-game.worn-playfield-top"
+    }
+  },
+  "placement_count": 154,
   "placement_statuses": {
-    "observed": 71,
-    "validated": 44
+    "validated": 154
   },
   "projections": [
     {
-      "address": 12,
-      "group": "pinmame.input.switch",
-      "reason": "Placed at the mean of the left slingshot wall's own drag points, a projection onto the rubber, not a measured leaf-switch position."
+      "devices": [
+        "switch.left-spinner"
+      ],
+      "reason": "Placed at the hole of the left loop where the blade of its leaf switch ends. The target itself turns on the wire above the board, at the retained table's Spinner `sw4`."
     },
     {
-      "address": 13,
-      "group": "pinmame.input.switch",
-      "reason": "Placed at the mean of the right slingshot wall's own drag points, a projection onto the rubber, not a measured leaf-switch position."
+      "devices": [
+        "switch.right-spinner"
+      ],
+      "reason": "Placed at the hole of the left loop where the blade of its leaf switch ends. The target itself turns on the wire above the board, at the retained table's Spinner `sw5`."
     },
     {
-      "address": 33,
-      "group": "pinmame.input.switch",
+      "devices": [
+        "switch.left-slingshot"
+      ],
+      "reason": "Two leaf contacts wired in parallel, one behind each end of the rubber, each placed at the hole its blade comes through. The retained table has one wall, `LeftSlingshot`, for both."
+    },
+    {
+      "devices": [
+        "switch.right-slingshot"
+      ],
+      "reason": "Two leaf contacts wired in parallel, one behind each end of the rubber, each placed at the hole its blade comes through. The retained table has one wall, `RightSlingshot`, for both."
+    },
+    {
+      "devices": [
+        "switch.outhole"
+      ],
       "reason": "Placed on the table's Drain kicker, its ball-collection proxy below the apron; the out-hole switch itself is not modelled. The shooter-lane BallRelease kicker is the virtual serve destination and is not used."
     },
     {
-      "address": 37,
-      "group": "pinmame.input.switch",
+      "devices": [
+        "switch.top-10-point-switches"
+      ],
       "reason": "One placement per contact, each at the mean of the drag points of the rubber wall the script pulses (sw37 left of the top lanes, sw37a right of them)."
     },
     {
-      "address": 4,
-      "group": "pinmame.output.solenoid",
-      "reason": "Placed at the mean of the left slingshot wall's drag points, the rubber the coil kicks; the coil sits under it."
+      "devices": [
+        "device.left-slingshot"
+      ],
+      "reason": "Placed at the slot the kicker arm comes through, between the two contacts."
     },
     {
-      "address": 5,
-      "group": "pinmame.output.solenoid",
-      "reason": "Placed at the mean of the right slingshot wall's drag points, the rubber the coil kicks; the coil sits under it."
+      "devices": [
+        "device.right-slingshot"
+      ],
+      "reason": "Placed at the slot the kicker arm comes through, between the two contacts."
     },
     {
-      "address": 7,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the top-left bank it resets: the mean of the table's own three target objects. The reset coil sits under the bank and has no object."
+      "devices": [
+        "device.top-left-bank-reset"
+      ],
+      "reason": "Placed at the middle of the bank it resets: the mean of the table's three target objects, checked against the slot of the bank."
     },
     {
-      "address": 8,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the top-right bank it resets: the mean of the table's own three target objects."
+      "devices": [
+        "device.top-right-bank-reset"
+      ],
+      "reason": "Placed at the middle of the bank it resets: the mean of the table's three target objects, checked against the slot of the bank."
     },
     {
-      "address": 9,
-      "group": "pinmame.output.solenoid",
-      "reason": "Projected onto the lower-right bank it resets: the mean of the table's own three target objects."
+      "devices": [
+        "device.lower-right-bank-reset"
+      ],
+      "reason": "Placed at the middle of the bank it resets: the mean of the table's three target objects, checked against the slot of the bank."
     },
     {
-      "address": 11,
-      "group": "pinmame.output.solenoid",
+      "devices": [
+        "device.out-hole-kicker"
+      ],
       "reason": "Placed on the table's Drain kicker, the ball-collection proxy where the ball enters the out-hole; the out-hole coil is not modelled."
     },
     {
-      "address": 1,
-      "group": "physical.input.direct",
-      "reason": "Placed on the left flipper pivots (lower, upper): each end-of-stroke contact is mounted on its flipper assembly."
+      "devices": [
+        "switch.left-flipper-end-of-stroke-contacts",
+        "switch.right-flipper-end-of-stroke-contacts"
+      ],
+      "reason": "Contacts of the flipper assemblies, placed at the flipper pivots (lower, upper)."
     },
     {
-      "address": 2,
-      "group": "physical.input.direct",
-      "reason": "Placed on the right flipper pivots (lower, upper): each end-of-stroke contact is mounted on its flipper assembly."
+      "devices": [
+        "device.left-flippers",
+        "device.right-flippers"
+      ],
+      "reason": "Flipper coils, placed at the pivots of the two flippers one callback moves (lower, upper)."
     },
     {
-      "address": 46,
-      "group": "pinmame.output.solenoid",
-      "reason": "Placed on the two right flipper pivots, both moved by this one callback."
-    },
-    {
-      "address": 48,
-      "group": "pinmame.output.solenoid",
-      "reason": "Placed on the two left flipper pivots, both moved by this one callback."
+      "devices": [
+        "gi.general-illumination"
+      ],
+      "reason": "Bulbs in the bumper caps are placed at the bumper centres; a socket that lies flat beside a roll-over button is placed at the middle of its barrel."
     }
   ],
-  "readiness": {
-    "missing": [
-      "output_semantics",
-      "spatial_placement"
-    ],
-    "status": "partial",
-    "unresolved_conflicts": 0
-  },
+  "promotion_decision": "Promoted: photographs of three boards or the factory drawings validate every placement, no used playfield device is unplaced and no conflict is open.",
   "table_lamp_defects": {
     "30": "Placed on the `100 OR 1000 WHEN LIT` insert beside the right spinning target (table light l6), which the row `RIGHT SPIN. TARG. 1,000` names; the retained script binds that light to lamp 6. The script binds lamp 30 to l30, a glow under the top-left roll-over button (not a bulb light), which is not placed; no printed row names a lamp at that button.",
     "37": "The second placement is the `200 OR 2000 WHEN LIT` insert beside the left spinning target (table light l48), which the row `\"X\" & LEFT SPIN. TARG.` names. The retained script binds that light to lamp 6, a defect of the table: in the retained gameplay run the left spinner scored its lit 2,000 while card X (this lamp) was on and lamp 6 was off.",
     "5": "The second placement is the `100 / 2.000 WHEN LIT` insert beside the right roll-over buttons (table light l64), which the row's `R. 1,000 WHEN LIT` names. The retained script binds that light to lamp 34 (the reserve bonus) instead, a defect of the table: in the retained gameplay run the right roll-over buttons scored their lit 2,000 while card Z (this lamp) was on and lamp 34 was off.",
     "6": "Placed on the `5.000 WHEN LIT` insert above the middle top lane (table light l72), which the row `TOP R.O.W. \"I\" 5,000` names. The retained script does not drive that light from lamp 6; it lights it itself whenever lamps 10, 26 and 42 (B, I, G) are all on, the condition under which the ROM turns lamp 6 on, and it binds lamp 6 to the two spinner inserts instead (lights l6 and l48), a defect of the table."
   },
-  "unplaced_records": [
-    {
-      "address": 1,
-      "group": "physical.output.gi",
-      "id": "gi.general-illumination"
-    }
-  ],
+  "unplaced_physical_devices": [],
+  "unvalidated_placements": [],
   "version": 1
 }

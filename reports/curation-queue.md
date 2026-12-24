@@ -617,7 +617,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 611 | 1980 | STUB - Black Magic 4 | Recel | stub | 0% |
 | 612 | 1980 | STUB - Flipper Game, The | Recel | stub | 0% |
 | 613 | 1980 | Ali | Stern | partial | 94% |
-| 614 | 1980 | Big Game | Stern | partial | 88% |
+| 614 | 1980 | Big Game | Stern | author_ready | 100% |
 | 615 | 1980 | Cheetah | Stern | partial | 19% |
 | 616 | 1980 | Flight 2000 | Stern | author_ready | 100% |
 | 617 | 1980 | Galaxy | Stern | author_ready | 100% |
