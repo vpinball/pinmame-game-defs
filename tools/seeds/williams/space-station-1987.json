@@ -14,11 +14,13 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "validated",
+      "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
-    "missing": [],
-    "status": "author_ready"
+    "missing": [
+      "spatial_placement"
+    ],
+    "status": "partial"
   },
   "displays": [
     {
@@ -6262,7 +6264,7 @@
       "kind": "gi",
       "label": "Playfield G.I. Relay",
       "physical": {
-        "notes": "Solenoid Table entry 09 (\"General Illum Relay (Playfield)\"); the Solenoids/Flashers list prints \"Gen. Illumin. Relay, P'field*\". Solenoid Type \"Controlled\". The ROM's Coil Test (run coil-test) pulses this address at step 16 of 28 while the player 1 and 2 displays show \"PLAYFLD GEN ILU\". The wiring fold-out (printed page 69) draws it in a 25 V frame. In the gameplay run the ROM energized it, with 11, from the third plumb-bob tilt until the next ball started, and flickered it for display effects. Retained script: SolModCallback GIUpdates (line 1103), which sets every playfield G.I. light (collections GI and gi_green) to the modulated level. The relay (5580-09555-01 on a C-11998-1 relay board under the playfield, the table's note 4) switches the playfield's whole general illumination, white and green. Energized means G.I. off: the ROM holds it through a tilt, and pinned PinMAME types it as a reverse-acting #44 \"GI output\", so its modulated state is the brightness of the string the released relay feeds. The manual prints no G.I. bulb count or layout for the playfield. The 58 placements are every bulb this relay cuts: the 26 white and 25 green bulb lights of the retained table's two collections (GI and gi_green, which GIUpdates sets together from this output), the bulb in each of the three jet bumpers and the four bulbs of the 1-2-3 mini-playfield, which its assembly drawing shows (four A-11905 socket assemblies). On a photograph of a bare factory playfield's underside every one of the 51 lights stands over a hole or opening of its own, and wherever the letter stamped beside the hole can be read it is W at a white light and G at a green one. The jet-bumper and mini-playfield bulbs are on this relay by owners' reports: re-soldering a relay board brought one machine's left white and green strings, upper playfield and lane bulbs back together, and the jet-bumper bulbs hang on the right white feed.",
+        "notes": "Solenoid Table entry 09 (\"General Illum Relay (Playfield)\"); the Solenoids/Flashers list prints \"Gen. Illumin. Relay, P'field*\". Solenoid Type \"Controlled\". The ROM's Coil Test (run coil-test) pulses this address at step 16 of 28 while the player 1 and 2 displays show \"PLAYFLD GEN ILU\". The wiring fold-out (printed page 69) draws it in a 25 V frame. In the gameplay run the ROM energized it, with 11, from the third plumb-bob tilt until the next ball started, and flickered it for display effects. Retained script: SolModCallback GIUpdates (line 1103), which sets every playfield G.I. light (collections GI and gi_green) to the modulated level. The relay (5580-09555-01 on a C-11998-1 relay board under the playfield, the table's note 4) switches the playfield's whole general illumination, white and green. Energized means G.I. off: the ROM holds it through a tilt, and pinned PinMAME types it as a reverse-acting #44 \"GI output\", so its modulated state is the brightness of the string the released relay feeds. The manual prints no G.I. bulb count or layout for the playfield. The 58 placements are every bulb this relay cuts: the 26 white and 25 green bulb lights of the retained table's two collections (GI and gi_green, which GIUpdates sets together from this output), the bulb in each of the three jet bumpers and the four bulbs of the 1-2-3 mini-playfield, which its assembly drawing shows (four A-11905 socket assemblies). The positions of these four are observed only: the drawing is fitted on the three lane slots alone, which do not surround the bulbs. On a photograph of a bare factory playfield's underside every one of the 51 lights stands over a hole or opening of its own, and wherever the letter stamped beside the hole can be read it is W at a white light and G at a green one. The jet-bumper and mini-playfield bulbs are on this relay by owners' reports: re-soldering a relay board brought one machine's left white and green strings, upper playfield and lane bulbs back together, and the jet-bumper bulbs hang on the right white feed.",
         "part_number": "5580-09555-01",
         "quantity": 58
       },
@@ -7155,7 +7157,7 @@
                 "vpx-extraction.space-station-vpw-1-0",
                 "evidence.space-station.playfield-photographs"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7171,7 +7173,7 @@
                 "vpx-extraction.space-station-vpw-1-0",
                 "evidence.space-station.playfield-photographs"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7187,7 +7189,7 @@
                 "vpx-extraction.space-station-vpw-1-0",
                 "evidence.space-station.playfield-photographs"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7203,7 +7205,7 @@
                 "vpx-extraction.space-station-vpw-1-0",
                 "evidence.space-station.playfield-photographs"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7211,7 +7213,7 @@
             "y": 0.094
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "System 11B CPU board (D-11883-552)",
@@ -7964,7 +7966,7 @@
       "kind": "flasher",
       "label": "Playfield Top Panel Flashers",
       "physical": {
-        "notes": "Solenoid Table entry 15 (\"P'fld Top Panel Flashers (3)\"); the Solenoids/Flashers list prints \"P/f Top Panel Flashers\". Solenoid Type \"Controlled\". The ROM's Coil Test (run coil-test) pulses this address at step 21 of 28 while the player 1 and 2 displays show \"PANEL LIGHTS\". The wiring fold-out (printed page 69) draws it in a 25 V frame. Retained script: SolModCallback SolMod15 (line 1116), commented \"P/f Top Panel Flashers (x3 pf - 28v Lamps)\", driving flashers f15, f15b and f15c. The Solenoid Table prints \"#1251 flashlamps 3b\" with note 6: three #1251 lamps switched through a relay on the C-11902-1 relay board, the retained script's \"x3 pf - 28v Lamps\". PinMAME types the output as a #89 bulb. Placed at the table's three flasher lights f15, f15b and f15c, which SolMod15 drives: domes on the top panel at the rear edge of the playfield, interleaved with 29's two (an IPDB upper-playfield photograph shows the five domes, three orange and two red, in a row behind the Space Station). The lights sit 12.5-12.8 units behind the rear edge (y = -12.51 to -12.81), so their y is clamped to the edge, where the manual's \"P'fld Top Panel\" puts them. Stickers beside the five sockets on the back of an owner's panel read \"LAMP #1251 28V.\" and \"LAMP #89 13V.\" in turn, starting and ending with #1251, which gives this output the first, third and fifth dome.",
+        "notes": "Solenoid Table entry 15 (\"P'fld Top Panel Flashers (3)\"); the Solenoids/Flashers list prints \"P/f Top Panel Flashers\". Solenoid Type \"Controlled\". The ROM's Coil Test (run coil-test) pulses this address at step 21 of 28 while the player 1 and 2 displays show \"PANEL LIGHTS\". The wiring fold-out (printed page 69) draws it in a 25 V frame. Retained script: SolModCallback SolMod15 (line 1116), commented \"P/f Top Panel Flashers (x3 pf - 28v Lamps)\", driving flashers f15, f15b and f15c. The Solenoid Table prints \"#1251 flashlamps 3b\" with note 6: three #1251 lamps switched through a relay on the C-11902-1 relay board, the retained script's \"x3 pf - 28v Lamps\". PinMAME types the output as a #89 bulb. Placed at the table's three flasher lights f15, f15b and f15c, which SolMod15 drives: domes on the top panel at the rear edge of the playfield, interleaved with 29's two (an IPDB upper-playfield photograph shows the five domes, three orange and two red, in a row behind the Space Station). The lights sit 12.5-12.8 units behind the rear edge (y = -12.51 to -12.81), so their y is clamped to the edge, where the manual's \"P'fld Top Panel\" puts them. Stickers beside the five sockets on the back of an owner's panel read \"LAMP #1251 28V.\" and \"LAMP #89 13V.\" in turn, starting and ending with #1251, which gives this output the first, third and fifth dome. The three positions are observed only: nothing but the table's lights gives their places along the panel.",
         "part_number": "#1251 flashlamps",
         "quantity": 3
       },
@@ -7990,7 +7992,7 @@
                 "manual.williams.space-station.1987",
                 "evidence.space-station.playfield-photographs"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8006,7 +8008,7 @@
                 "manual.williams.space-station.1987",
                 "evidence.space-station.playfield-photographs"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8022,7 +8024,7 @@
                 "manual.williams.space-station.1987",
                 "evidence.space-station.playfield-photographs"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8030,7 +8032,7 @@
             "y": 0.0
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "System 11B CPU board (D-11883-552)",
@@ -8826,7 +8828,7 @@
       "kind": "flasher",
       "label": "Top (Upper Playfield) + \"ES\" Flashers",
       "physical": {
-        "notes": "Solenoid Table entry 04C (\"Top (upr p/f) + \"ES\" Flashers\"). Switched pair 04A/04C on driver Q24: the \"A\" load is pulsed with the A/C Select Relay (12) de-energized and the \"C\" load with it energized (the table's note 3). Pinned updsol publishes the A load at 4 and the C load at 28. The ROM's Coil Test (run coil-test) pulses this address at step 8 of 28 while the player 1 and 2 displays show \"TOP FLASHER\". The wiring fold-out (printed page 69) draws it in a 25 V frame. Retained script: SolMod28 (line 1120), commented \"Top Upper Playfield (x2 pf) + \\\"ES\\\" Flashers (x2 Backbox)\", driving f28 and f28b. The Solenoid Table prints 2b,2p: two #89 bulbs in the backbox behind the \"ES\" of the translite's SPACE STATION and two on the playfield. Only the playfield pair takes placements. Placed at the table's flasher lights f28 and f28b, which SolMod28 drives: the blue lamp cover at the rear left corner of the 1-2-3 mini-playfield (item 7 of its assembly drawing) and the dome behind the right jet bumper.",
+        "notes": "Solenoid Table entry 04C (\"Top (upr p/f) + \"ES\" Flashers\"). Switched pair 04A/04C on driver Q24: the \"A\" load is pulsed with the A/C Select Relay (12) de-energized and the \"C\" load with it energized (the table's note 3). Pinned updsol publishes the A load at 4 and the C load at 28. The ROM's Coil Test (run coil-test) pulses this address at step 8 of 28 while the player 1 and 2 displays show \"TOP FLASHER\". The wiring fold-out (printed page 69) draws it in a 25 V frame. Retained script: SolMod28 (line 1120), commented \"Top Upper Playfield (x2 pf) + \\\"ES\\\" Flashers (x2 Backbox)\", driving f28 and f28b. The Solenoid Table prints 2b,2p: two #89 bulbs in the backbox behind the \"ES\" of the translite's SPACE STATION and two on the playfield. Only the playfield pair takes placements. Placed at the table's flasher lights f28 and f28b, which SolMod28 drives: the blue lamp cover at the rear left corner of the 1-2-3 mini-playfield (item 7 of its assembly drawing) and the dome behind the right jet bumper. The cover's position is observed only: nothing but the table's light gives its place.",
         "part_number": "#89 flashlamps",
         "quantity": 4
       },
@@ -8852,7 +8854,7 @@
                 "manual.williams.space-station.1987",
                 "evidence.space-station.playfield-photographs"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8876,7 +8878,7 @@
             "y": 0.13675
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "System 11B CPU board (D-11883-552) through the D-11813 Aux Power Driver Board",
@@ -8943,7 +8945,7 @@
                 "manual.williams.space-station.1987",
                 "evidence.space-station.playfield-photographs"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8959,7 +8961,7 @@
                 "manual.williams.space-station.1987",
                 "evidence.space-station.playfield-photographs"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8967,7 +8969,7 @@
             "y": 0.0
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "System 11B CPU board (D-11883-552) through the D-11813 Aux Power Driver Board",
@@ -12939,7 +12941,7 @@
                 "vpx-extraction.space-station-vpw-1-0",
                 "manual.williams.space-station.1987"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12947,7 +12949,7 @@
             "y": 0.82
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "System 11B CPU board (D-11883-552)",

@@ -26,9 +26,10 @@ sys.path.insert(0, str(ROOT / "src"))
 import curate_space_station  # noqa: E402
 import drawing_callouts  # noqa: E402
 import photo_cameras  # noqa: E402
+from playfield_register import hull, inside  # noqa: E402
 from pinmame_game_defs.validation import validate_machine  # noqa: E402
 
-DEFINITION_PATH = ROOT / "machines" / "author-ready" / "williams" / "space-station-1987.json"
+DEFINITION_PATH = ROOT / "machines" / "partial" / "williams" / "space-station-1987.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "williams" / "space-station-1987.md"
 RUNTIME_PATH = ROOT / "evidence" / "runtime" / "system-11" / "space-station-l5-service-and-mechanisms.json"
 EXCERPTS = ROOT / "evidence" / "excerpts" / "williams.space-station.1987"
@@ -66,11 +67,13 @@ class SpaceStationDefinitionTests(unittest.TestCase):
 	def test_curator_reproduces_every_artifact(self) -> None:
 		curate_space_station.check(ROOT)
 
-	def test_definition_validates_and_is_author_ready(self) -> None:
+	def test_definition_validates_and_is_an_honest_partial(self) -> None:
 		self.assertEqual([], validate_machine(self.definition, ROOT))
-		self.assertEqual("author_ready", self.definition["coverage"]["status"])
-		self.assertEqual({"validated"}, set(self.definition["coverage"]["dimensions"].values()))
-		self.assertEqual([], self.definition["coverage"]["missing"])
+		self.assertEqual("partial", self.definition["coverage"]["status"])
+		dimensions = dict(self.definition["coverage"]["dimensions"])
+		self.assertEqual("observed", dimensions.pop("spatial_placement"))
+		self.assertEqual({"validated"}, set(dimensions.values()))
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
 		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual("0x100", self.definition["controller"]["hardware_generation"])
 		self.assertEqual(1987, self.definition["machine"]["year"])
@@ -208,7 +211,7 @@ class SpaceStationDefinitionTests(unittest.TestCase):
 	def test_gi_relays(self) -> None:
 		for address, count in ((9, 58), (10, 25)):
 			self.assertEqual("gi", self.solenoids[address]["kind"])
-			self.assertEqual("validated", self.solenoids[address]["spatial"]["status"])
+			self.assertEqual("observed" if address == 9 else "validated", self.solenoids[address]["spatial"]["status"])
 			self.assertEqual(count, len(self.solenoids[address]["spatial"]["placements"]))
 			self.assertEqual(count, self.solenoids[address]["physical"]["quantity"])
 		whole = {p["id"]: (p["x"], p["y"]) for p in self.solenoids[9]["spatial"]["placements"]}
@@ -274,16 +277,37 @@ class SpaceStationDefinitionTests(unittest.TestCase):
 		present = sum(1 for collection in ("inputs", "outputs") for device in self.definition[collection] for alias in device["aliases"] if alias["namespace"].startswith("vpe-legacy."))
 		self.assertEqual(carried, present)
 
-	def test_no_partial_record_is_left_behind(self) -> None:
+	def test_no_author_ready_record_is_left_behind(self) -> None:
 		self.assertFalse(curate_space_station.STALE_DEFINITION_PATH.exists())
-		self.assertEqual("author-ready", curate_space_station.DEFINITION_PATH.parent.parent.name)
+		self.assertEqual("partial", curate_space_station.DEFINITION_PATH.parent.parent.name)
+
+	def test_parts_without_a_second_source_stay_observed(self) -> None:
+		relay, panel, panel_ta, cover = (
+			"device.playfield-g-i-relay", "device.playfield-top-panel-flashers", "device.playfield-top-panel-ta-flashers", "device.top-upper-playfield-es-flashers",
+		)
+		expected = {f"{relay}.emitter.{n}" for n in range(55, 59)} | {f"{panel}.emitter.{n}" for n in (1, 2, 3)} | {f"{panel_ta}.emitter.{n}" for n in (1, 2)} | {f"{cover}.emitter.1", "lamp.matrix-42.emitter.2"}
+		observed = {
+			p["id"] for c in ("inputs", "outputs") for d in self.definition[c] for p in (d.get("spatial") or {}).get("placements", [])
+			if p["provenance"]["status"] != "validated"
+		}
+		self.assertEqual(expected, observed)
+		located = {d["id"]: d["spatial"]["status"] for c in ("inputs", "outputs") for d in self.definition[c] if d.get("spatial")}
+		self.assertEqual({relay, panel, panel_ta, cover, "lamp.matrix-42"}, {name for name, status in located.items() if status == "observed"})
+		report = load(curate_space_station.SPATIAL_REPORT_PATH)
+		self.assertEqual(expected, {name for entry in report["blockers"] for name in entry["placements"]})
+		for entry in report["blockers"]:
+			self.assertIn("Resolution path: ", entry["reason"])
+
+	def test_the_mini_playfield_slots_do_not_surround_its_bulbs(self) -> None:
+		drawing = load(curate_space_station.PHOTO_SEED_PATH)["mini_playfield"]
+		corners = hull([tuple(pixel) for pixel in drawing["lane_slots"].values()])
+		self.assertEqual([], [number for number, pixel in drawing["bulbs"].items() if inside(tuple(pixel), corners)])
 
 	def test_every_callout_agrees_with_its_placement(self) -> None:
 		decisions = drawing_callouts.evaluate(load(curate_space_station.CALLOUT_SEED_PATH), drawing_callouts.placements_of(curate_space_station.build_base()))
 		self.assertEqual(119, len(decisions["placements"]))
 		self.assertEqual([], [pid for pid, item in decisions["placements"].items() if not item["agrees"]])
 		placements = [p for c in ("inputs", "outputs") for d in self.definition[c] for p in (d.get("spatial") or {}).get("placements", [])]
-		self.assertEqual({"validated"}, {p["provenance"]["status"] for p in placements})
 		# Every placement names the check it passed.
 		for placement in placements:
 			checked = {curate_space_station.CALLOUT_SOURCE, curate_space_station.PHOTO_SOURCE} & set(placement["provenance"]["source_refs"])

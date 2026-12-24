@@ -49,7 +49,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MACHINE_ID = "williams.space-station.1987"
 PARTIAL_PATH = ROOT / "machines/partial/williams/space-station-1987.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/williams/space-station-1987.json"
-STATUS = "author_ready"
+STATUS = "partial"
 DEFINITION_PATH = AUTHOR_READY_PATH if STATUS == "author_ready" else PARTIAL_PATH
 STALE_DEFINITION_PATH = PARTIAL_PATH if STATUS == "author_ready" else AUTHOR_READY_PATH
 SEED_PATH = ROOT / "tools/seeds/williams/space-station-1987.json"
@@ -672,7 +672,8 @@ FLASHER_PLACEMENT_NOTES = {
 		"in a row behind the Space Station). The lights sit 12.5-12.8 units behind the rear edge (y = -12.51 to -12.81), so "
 		"their y is clamped to the edge, where the manual's \"P'fld Top Panel\" puts them. Stickers beside the five sockets on "
 		"the back of an owner's panel read \"LAMP #1251 28V.\" and \"LAMP #89 13V.\" in turn, starting and ending with #1251, which "
-		"gives this output the first, third and fifth dome."
+		"gives this output the first, third and fifth dome. The three positions are observed only: nothing but the table's lights gives "
+		"their places along the panel."
 	),
 	25: (
 		"Placed at the table's flasher lights f25 and f25b, which SolMod25 drives: both bulbs stand side by side under the round "
@@ -683,7 +684,8 @@ FLASHER_PLACEMENT_NOTES = {
 	27: "Placed at the table's flasher lights f27 and f27b, which SolMod27 drives: the two domes on the right side.",
 	28: (
 		"Placed at the table's flasher lights f28 and f28b, which SolMod28 drives: the blue lamp cover at the rear left corner of "
-		"the 1-2-3 mini-playfield (item 7 of its assembly drawing) and the dome behind the right jet bumper."
+		"the 1-2-3 mini-playfield (item 7 of its assembly drawing) and the dome behind the right jet bumper. The cover's position is "
+		"observed only: nothing but the table's light gives its place."
 	),
 	29: (
 		"Placed at the table's flasher lights f29 and f29b, which SolMod29 drives: two domes on the top panel between 15's "
@@ -730,7 +732,8 @@ PLACEMENT_NOTES.update({("solenoid", address): note for address, note in FLASHER
 PLACEMENT_NOTES[("solenoid", 9)] = (
 	"The 58 placements are every bulb this relay cuts: the 26 white and 25 green bulb lights of the retained table's two "
 	"collections (GI and gi_green, which GIUpdates sets together from this output), the bulb in each of the three jet bumpers and "
-	"the four bulbs of the 1-2-3 mini-playfield, which its assembly drawing shows (four A-11905 socket assemblies). On a "
+	"the four bulbs of the 1-2-3 mini-playfield, which its assembly drawing shows (four A-11905 socket assemblies). The positions "
+	"of these four are observed only: the drawing is fitted on the three lane slots alone, which do not surround the bulbs. On a "
 	"photograph of a bare factory playfield's underside every one of the 51 lights stands over a hole or opening of its own, and "
 	"wherever the letter stamped beside the hole can be read it is W at a white light and G at a green one. The jet-bumper and "
 	"mini-playfield bulbs are on this relay by owners' reports: re-soldering a relay board brought one machine's left white and "
@@ -1712,7 +1715,7 @@ def drivers() -> list[dict[str, Any]]:
 	return items
 
 
-COVERAGE_MISSING: list[str] = []
+COVERAGE_MISSING: list[str] = ["spatial_placement"]
 
 
 def build_base() -> dict[str, Any]:
@@ -1754,7 +1757,7 @@ def build_base() -> dict[str, Any]:
 
 
 PLAYFIELD_RECORD: dict[str, Any] = {"playfield": {"width": PLAYFIELD_WIDTH, "height": PLAYFIELD_HEIGHT, "units": "vpx", "provenance": provenance(VPX_TABLE_SOURCE)}}
-SPATIAL_DIMENSION = "validated"
+SPATIAL_DIMENSION = "observed"
 
 
 def apply_legacy_aliases(definition: dict[str, Any]) -> None:
@@ -1891,6 +1894,38 @@ def photo_measurement(seed: dict[str, Any], camera_seed: dict[str, Any]) -> dict
 	}
 
 
+# Placements that nothing settles, and why. They keep the best position there is and stay ``observed``.
+TOP_PANEL = "device.playfield-top-panel-flashers.emitter", "device.playfield-top-panel-ta-flashers.emitter"
+UNSETTLED: dict[tuple[str, ...], str] = {
+	tuple(f"device.playfield-g-i-relay.emitter.{number}" for number in range(55, 59)): (
+		"The four bulbs of the 1-2-3 mini-playfield are placed from its assembly drawing, whose fit rests on the three lane slots. The slots "
+		"stand almost in one line and do not surround the bulbs, so the drawing cannot validate them, and the table has no light there. The "
+		"photographs see them near those places, but the point they give moves by up to 0.05 with the lens that is assumed for them. "
+		"Resolution path: a photograph square on to the mini-playfield from above that shows its bulbs, its posts and its lane slots, or two "
+		"photographs of one machine taken with one lens, close to the mini-playfield."
+	),
+	(f"{TOP_PANEL[0]}.1", f"{TOP_PANEL[0]}.2", f"{TOP_PANEL[0]}.3", f"{TOP_PANEL[1]}.1", f"{TOP_PANEL[1]}.2"): (
+		"The five domes on the top panel stand at the table's lights f15, f15b, f15c, f29 and f29b. A part on the back panel needs the "
+		"photographs of one machine and a separate source that agree along the panel within 0.02; a table light is no such source, and "
+		"the manual has no drawing of the panel. The four photographs are of four machines, and their sight lines put the domes up to 0.012, "
+		"0.018, 0.027, 0.036 and 0.045 along the panel from the lights, from the left dome to the right one. Resolution path: a photograph "
+		"square on to the panel, from the front or the back, that shows all five domes or sockets and both ends of the panel, and the same "
+		"of a second machine."
+	),
+	("lamp.matrix-42.emitter.2",): (
+		"The front socket of the 5C board lies beyond every feature that holds the board's photograph, and no photograph of a second board "
+		"measures it. That the middle of the two sockets falls on the centre of their round insert fits, but it is no second photograph. "
+		"Resolution path: a photograph of another 5C board, or of a wired playfield from below, that shows both sockets of lamp 42 with marks "
+		"on all sides of them."
+	),
+	("device.top-upper-playfield-es-flashers.emitter.1",): (
+		"The blue lamp cover at the rear left corner of the mini-playfield stands at the table's light f28. The photographs do not fix it: "
+		"their sight lines put it anywhere up to 0.17 from the light, beyond the limit of 0.07, and no numbered drawing of the playfield "
+		"shows it. Resolution path: the same photographs that settle the mini-playfield's bulbs."
+	),
+}
+
+
 PHOTO_LIMITS = {
 	"underside": 0.02, "held_out": 0.025, "ladder": 0.02, "gi_hole": 0.02, "wired_underside": 0.03, "flash_socket": 0.02,
 	"lamp_board": 0.025, "relaunch_middle": 0.01, "lane_slot": 0.005,
@@ -1923,6 +1958,15 @@ def apply_photographs(definition: dict[str, Any], measured: dict[str, Any], came
 				item["provenance"]["source_refs"].append(PHOTO_SOURCE)
 		if PHOTO_SOURCE not in device["provenance"]["source_refs"]:
 			device["provenance"]["source_refs"].append(PHOTO_SOURCE)
+	unsettled = {identifier for group in UNSETTLED for identifier in group}
+	for device in (*solenoid.values(), lamp):
+		for item in device["spatial"]["placements"]:
+			if item["id"] in unsettled:
+				unsettled.remove(item["id"])
+				item["provenance"]["status"] = "observed"
+				device["spatial"]["status"] = "observed"
+	if unsettled:
+		raise RuntimeError(f"unsettled placements that do not exist: {sorted(unsettled)}")
 	photo_cameras.check_placements(camera_seed, measured["cameras"], drawing_callouts.placements_of(definition))
 
 
@@ -2035,11 +2079,11 @@ def build_spatial_report(definition: dict[str, Any], decisions: dict[str, Any]) 
 		for item in (device.get("spatial") or {}).get("placements", []) if item["provenance"]["status"] != "validated"
 	)
 	return {
-		"format": "pinmame-spatial-audit",
+		"format": "pinmame-spatial-blockers",
 		"version": 1,
 		"machine_id": MACHINE_ID,
-		"status": "validated",
-		"blockers": [],
+		"status": "partial",
+		"blockers": [{"placements": list(identifiers), "reason": reason} for identifiers, reason in UNSETTLED.items()],
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": PLAYFIELD_WIDTH, "bottom": PLAYFIELD_HEIGHT},
@@ -2087,9 +2131,13 @@ def build_spatial_report(definition: dict[str, Any], decisions: dict[str, Any]) 
 def render_spatial_report(report: dict[str, Any]) -> str:
 	check, photo = report["callout_check"], report["photo_measurement"]
 	lines = [
-		"# Space Station (Williams, 1987) spatial review",
+		"# Space Station (Williams, 1987) spatial blockers",
 		"",
-		f"Status: {report['status']}. The machine record is `author_ready` at `machines/author-ready/williams/space-station-1987.json`.",
+		f"Status: {report['status']}. The machine record is `partial` at `machines/partial/williams/space-station-1987.json`.",
+		"",
+		"## Blockers",
+		"",
+		*(f"- {', '.join(f'`{identifier}`' for identifier in entry['placements'])}: observed only. {entry['reason']}" for entry in report["blockers"]),
 		"",
 		f"The geometry source is VPW's retained `Space Station (Williams 1987) VPW v1.0.vpx`, SHA-256 `{TABLE_SHA256}`, whose "
 		f"embedded script (SHA-256 `{EMBEDDED_SCRIPT_SHA256}`) is the pinned known-working v1.0.1 script (SHA-256 "
@@ -2106,7 +2154,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		f"- {check['validated']} of the {check['checked']} placements that the manual's numbered drawings check land within 0.07 "
 		"normalized of their own callout under both fits (rule below).",
 		"- Photographs of playfields from above and below check the G.I. and the flash lamps, which the manual does not draw, and "
-		"place the bulbs that the table lacks: the second lamp of output 42 and the mini-playfield's G.I. (below).",
+		"place the second lamp of output 42, which the table lacks (below).",
 		"- Sensors and coils with no table object of their own (the Space Station optos and motor, the outhole, feeder, popper, "
 		"drop-reset and dock coils) are documented projections onto their own mechanism's object.",
 		"- Backbox and cabinet devices take controlled `not_applicable` records: the insert-board lamps 37, 41, 46-49 and 57, the "
@@ -2143,13 +2191,18 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		f"{photo['flash_socket_offsets']['right']} (right) from the table's lights; worst leave-one-out {photo['wired_underside_fit_max']}.",
 		f"- Relaunch lamp (42): the 5C board's two sockets are at ({lamps['rear'][0]}, {lamps['rear'][1]}) and ({lamps['front'][0]}, "
 		f"{lamps['front'][1]}); worst leave-one-out {photo['lamp_board_fit_max']}. The front one is partly hidden and lies beyond the board's "
-		f"other sockets, so it has a second check: the middle of the two is {photo['relaunch_middle_offset']} from the centre of their round insert.",
+		f"other sockets, so it is observed only; the middle of the two is {photo['relaunch_middle_offset']} from the centre of their round insert.",
 		"- Mini-playfield G.I. (9): the assembly drawing R-11780 is to scale; its three lane slots fit switches 14-16 within "
 		f"{photo['mini_playfield_lane_max']} and give the bulbs " + ", ".join(f"({x}, {y})" for x, y in photo["mini_playfield_bulbs"].values()) + ".",
-		"- Raised parts, each located from the sight lines of two to four photographs whose cameras are fitted to 49-51 inserts "
-		"(offset from the placement's own object): " + "; ".join(
+		"- Raised parts, each located from the sight lines of three or four photographs, each of another machine, whose cameras are "
+		"fitted to 49-51 inserts (offset from the placement's own object): " + "; ".join(
 			f"{name.replace('_', ' ')} {part['offset']}" for name, part in cameras["parts"].items()
 		) + ".",
+		"- These offsets hold for the best-fitting lens of each photograph. With the reads moved by one pixel and every lens that leaves "
+		"the controls within a tenth of the best fit (with and without distortion, each photograph on its own), the left rear dome stays "
+		"within 0.015 of its light, the left front one within 0.011, the right rear one within 0.023, the right front one within 0.02 and "
+		"the centre one within 0.03, all inside the limit of 0.07. The three lane windows do not: up to 0.1. The lane windows, lamps "
+		"14-16, therefore rest on the table's lights and their callouts on the lamp drawing, not on the photographs.",
 		"- Which dome is which on the top panel: stickers beside the sockets on the back of an owner's panel read #1251, #89, #1251, "
 		"#89, #1251, so 15 has the outer and middle domes and 29 the two between.",
 		"- Jet-bumper G.I. (9): one bulb in each bumper, placed at the bumper's centre.",
@@ -2182,8 +2235,8 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"## Promotion decision",
 		"",
 		"Every controller address is enumerated with a semantic disposition, every printed wiring detail is recorded, the "
-		"mechanisms and both production insert boards are covered, polarity is settled by the ROM's Switch Levels test and every "
-		"placement is validated, so the record is `author_ready`.",
+		"mechanisms and both production insert boards are covered and polarity is settled by the ROM's Switch Levels test. The eleven "
+		"placements under Blockers are observed only, so the record stays `partial`.",
 		"",
 	]
 	return "\n".join(lines)

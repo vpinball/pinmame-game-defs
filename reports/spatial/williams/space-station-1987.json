@@ -1,5 +1,37 @@
 {
-  "blockers": [],
+  "blockers": [
+    {
+      "placements": [
+        "device.playfield-g-i-relay.emitter.55",
+        "device.playfield-g-i-relay.emitter.56",
+        "device.playfield-g-i-relay.emitter.57",
+        "device.playfield-g-i-relay.emitter.58"
+      ],
+      "reason": "The four bulbs of the 1-2-3 mini-playfield are placed from its assembly drawing, whose fit rests on the three lane slots. The slots stand almost in one line and do not surround the bulbs, so the drawing cannot validate them, and the table has no light there. The photographs see them near those places, but the point they give moves by up to 0.05 with the lens that is assumed for them. Resolution path: a photograph square on to the mini-playfield from above that shows its bulbs, its posts and its lane slots, or two photographs of one machine taken with one lens, close to the mini-playfield."
+    },
+    {
+      "placements": [
+        "device.playfield-top-panel-flashers.emitter.1",
+        "device.playfield-top-panel-flashers.emitter.2",
+        "device.playfield-top-panel-flashers.emitter.3",
+        "device.playfield-top-panel-ta-flashers.emitter.1",
+        "device.playfield-top-panel-ta-flashers.emitter.2"
+      ],
+      "reason": "The five domes on the top panel stand at the table's lights f15, f15b, f15c, f29 and f29b. A part on the back panel needs the photographs of one machine and a separate source that agree along the panel within 0.02; a table light is no such source, and the manual has no drawing of the panel. The four photographs are of four machines, and their sight lines put the domes up to 0.012, 0.018, 0.027, 0.036 and 0.045 along the panel from the lights, from the left dome to the right one. Resolution path: a photograph square on to the panel, from the front or the back, that shows all five domes or sockets and both ends of the panel, and the same of a second machine."
+    },
+    {
+      "placements": [
+        "lamp.matrix-42.emitter.2"
+      ],
+      "reason": "The front socket of the 5C board lies beyond every feature that holds the board's photograph, and no photograph of a second board measures it. That the middle of the two sockets falls on the centre of their round insert fits, but it is no second photograph. Resolution path: a photograph of another 5C board, or of a wired playfield from below, that shows both sockets of lamp 42 with marks on all sides of them."
+    },
+    {
+      "placements": [
+        "device.top-upper-playfield-es-flashers.emitter.1"
+      ],
+      "reason": "The blue lamp cover at the rear left corner of the mini-playfield stands at the table's light f28. The photographs do not fix it: their sight lines put it anywhere up to 0.17 from the light, beyond the limit of 0.07, and no numbered drawing of the playfield shows it. Resolution path: the same photographs that settle the mini-playfield's bulbs."
+    }
+  ],
   "callout_check": {
     "checked": 119,
     "limit": 0.07,
@@ -135,7 +167,7 @@
     "file_count": 3313,
     "source_ref": "vpx-extraction.space-station-vpw-1-0"
   },
-  "format": "pinmame-spatial-audit",
+  "format": "pinmame-spatial-blockers",
   "machine_id": "williams.space-station.1987",
   "not_applicable_inputs": {
     "cabinet_or_service": [
@@ -563,7 +595,8 @@
   },
   "placement_count": 217,
   "placement_status_counts": {
-    "validated": 217
+    "observed": 11,
+    "validated": 206
   },
   "projections": [
     {
@@ -1000,8 +1033,20 @@
     "manual_sha256": "71e3212599e733ed432cdc533190ead6a925ff7a5d62862d7c09897566aaddbc",
     "table_sha256": "3d595e21bc52cf39ba2741902526a0bcbce45de101490d24e3127dcefa4d1d25"
   },
-  "status": "validated",
+  "status": "partial",
   "unresolved": [],
-  "unvalidated_placements": [],
+  "unvalidated_placements": [
+    "device.playfield-g-i-relay.emitter.55",
+    "device.playfield-g-i-relay.emitter.56",
+    "device.playfield-g-i-relay.emitter.57",
+    "device.playfield-g-i-relay.emitter.58",
+    "device.playfield-top-panel-flashers.emitter.1",
+    "device.playfield-top-panel-flashers.emitter.2",
+    "device.playfield-top-panel-flashers.emitter.3",
+    "device.playfield-top-panel-ta-flashers.emitter.1",
+    "device.playfield-top-panel-ta-flashers.emitter.2",
+    "device.top-upper-playfield-es-flashers.emitter.1",
+    "lamp.matrix-42.emitter.2"
+  ],
   "version": 1
 }
