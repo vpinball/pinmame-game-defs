@@ -1,6 +1,6 @@
 # Seawitch solenoid identification
 
-Primary curator checked the complete table against the native render. Literal spelling, grouped ranges and blank cells are preserved. Source headings use Markdown punctuation; chart numbers are not assumed public bindings.
+The complete table was checked against the native render. Literal spelling, grouped ranges and blank cells are preserved. Source headings use Markdown punctuation; chart numbers are not assumed public bindings.
 
 Source: `Stern_1980_Seawitch_Manual.pdf`, PDF page 20, **SOLENOID IDENTIFICATION � SELF TEST DISPLAY NUMBERS**. Both printed columns are retained. The last row is a printed range and has deliberately not been expanded into assumed individual rows.
 

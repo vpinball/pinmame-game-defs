@@ -1,6 +1,6 @@
 # Seawitch switch identification
 
-Primary curator checked the complete table against the native render. Literal spelling, grouped ranges and blank cells are preserved. Source headings use Markdown punctuation; chart numbers are not assumed public bindings.
+The complete table was checked against the native render. Literal spelling, grouped ranges and blank cells are preserved. Source headings use Markdown punctuation; chart numbers are not assumed public bindings.
 
 Source: `Stern_1980_Seawitch_Manual.pdf`, PDF page 18, **SWITCH IDENTIFICATION � SELF TEST DISPLAY NUMBERS**. The two printed columns are retained exactly as `SWITCH NO.` and `SWITCH LOCATION`.
 

@@ -2,8 +2,8 @@
 
 Numbers in the lamp rows are LDA connector pins, not public addresses. The
 decoder-to-SCR and connector-to-SCR maps below are separate transcriptions.
-Coordinate candidates live in the pinned geometry seed and confer no socket
-identity on an insert overlay or GI glow.
+The place tables name positions of the photo register and objects of the pinned
+geometry seed.
 """
 
 MACHINE_ID = "stern.seawitch.1980"
@@ -157,3 +157,46 @@ DIPS = {
     **{n: "Coin chute 3 pricing bit %d" % (n-24) for n in range(25, 29)},
     29: "Minimum added extra balls", 30: "Maximum added extra balls", 31: "Special award bit 1", 32: "Special award bit 2",
 }
+
+
+# Places. A pair is (photo-register position, table object it is checked against
+# or None); the object gives the coordinate where there is one.
+SWITCH_PLACES = {
+    4: [("button.top", "sw4")], 5: [("contact.spinner", None)],
+    9: [("opening.bumper-top", "Bumper1")], 10: [("opening.bumper-left", "Bumper2")], 14: [("opening.bumper-right", "Bumper3")],
+    12: [("sling.left-upper", None), ("sling.left-lower", None)], 13: [("sling.right-upper", None), ("sling.right-lower", None)],
+    17: [("slot.stand-right", "sw17")], 18: [("slot.stand-left-top", "sw18")], 19: [("slot.stand-left-middle", "sw19")], 20: [("slot.stand-left-low", "sw20")],
+    25: [("button.runway", "sw25")], 33: [("opening.out-hole", None)],
+    34: [("slot.outlane-left", "sw34")], 35: [("slot.outlane-right", "sw35")], 36: [("slot.return-left", "sw36")], 37: [("slot.return-right", "sw37")],
+}
+# Banks: slot of the photo register, targets highest to lowest, SDU Q of the reset coil.
+BANKS = {"center": ("slot.middle-bank", (21, 22, 23, 24), 4), "top-right": ("slot.top-bank", (29, 30, 31, 32), 13), "left": ("slot.left-bank", (38, 39, 40), 8)}
+COIL_PLACES = {
+    1: ("opening.bumper-left", "Bumper2"), 2: ("opening.bumper-top", "Bumper1"), 9: ("opening.bumper-right", "Bumper3"),
+    4: ("slot.middle-bank", "bank.center"), 8: ("slot.left-bank", "bank.left"), 13: ("slot.top-bank", "bank.top-right"),
+    6: ("slot.sling-left", None), 7: ("slot.sling-right", None), 14: ("opening.out-hole", None),
+}
+FLIPPER_PLACES = {"left": [("shaft.left-lower", "LeftFlipper"), ("shaft.left-upper", "LeftFlipper1")], "right": [("shaft.right-lower", "RightFlipper"), ("shaft.right-upper", "RightFlipper1")]}
+
+# Public lamp -> inserts. Loop inserts are numbered from the front (1) to the rear (5).
+LAMP_PLACES = {
+    1: ["insert.loop-left-1"], 17: ["insert.loop-left-2"], 33: ["insert.loop-left-3"], 49: ["insert.loop-left-4"], 2: ["insert.loop-left-5"],
+    35: ["insert.loop-right-1"], 19: ["insert.loop-right-2"], 3: ["insert.loop-right-3"], 50: ["insert.loop-right-4"], 34: ["insert.loop-right-5"],
+    18: ["button.top"], 4: ["triangle.left", "triangle.right"],
+    55: ["insert.stand-right"], 39: ["insert.stand-left-top"], 23: ["insert.stand-left-middle"], 7: ["insert.stand-left-low"],
+    8: ["insert.spinner-1"], 24: ["insert.spinner-2"], 40: ["insert.spinner-3"], 56: ["insert.spinner-4"],
+    5: ["insert.bonus-1000"], 21: ["insert.bonus-2000"], 37: ["insert.bonus-3000"], 53: ["insert.bonus-4000"], 6: ["insert.bonus-5000"],
+    22: ["insert.bonus-6000"], 38: ["insert.bonus-7000"], 54: ["insert.bonus-8000"], 20: ["insert.bonus-9000"], 36: ["insert.bonus-10000"], 52: ["insert.bonus-20000"],
+    59: ["insert.extra-ball-1"], 43: ["insert.extra-ball-2"], 27: ["insert.extra-ball-3"],
+    28: ["insert.left-bank-1"], 26: ["insert.middle-bank-2"], 30: ["insert.top-bank-3"],
+    12: ["insert.left-bank-x"], 10: ["insert.middle-bank-x"], 14: ["insert.top-bank-x"],
+    60: ["insert.left-bank-score"], 58: ["insert.middle-bank-score"], 62: ["insert.top-bank-score"],
+    9: ["insert.return-left"], 25: ["insert.return-right"], 42: ["insert.special-left"], 44: ["insert.special-right"], 46: ["insert.runway-special"],
+    15: ["insert.1x"], 31: ["insert.2x"], 47: ["insert.4x"], 11: ["insert.shoot-again"],
+}
+UNFITTED_LAMPS = {29, 41, 51, 57}
+BACKBOX_LAMPS = {13, 45, 61, 63}
+LOOP_LAMPS = {1, 2, 3, 17, 18, 19, 33, 34, 35, 49, 50}
+# The table drives the light at each spinner insert from this public lamp.
+SPINNER_TABLE_BINDING = {8: 56, 24: 40, 40: 24, 56: 8}
+GI_SOCKETS = 27

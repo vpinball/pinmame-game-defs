@@ -623,7 +623,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 617 | 1980 | Galaxy | Stern | author_ready | 100% |
 | 618 | 1980 | Nine Ball | Stern | author_ready | 100% |
 | 619 | 1980 | Quicksilver | Stern | author_ready | 100% |
-| 620 | 1980 | Seawitch | Stern | partial | 88% |
+| 620 | 1980 | Seawitch | Stern | author_ready | 100% |
 | 621 | 1980 | Star Gazer | Stern | author_ready | 100% |
 | 622 | 1980 | Drakor | Taito | partial | 6% |
 | 623 | 1980 | Meteor (Taito) | Taito | partial | 6% |

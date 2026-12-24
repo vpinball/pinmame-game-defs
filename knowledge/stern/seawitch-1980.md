@@ -1,6 +1,7 @@
 # Seawitch (Stern, 1980)
 
-Coverage: **partial - full address dispositions and recreation notes, with four unknown lamp fitments and incomplete physical placement.** No author-ready promotion is claimed. The canonical missing dimensions are output semantics and spatial placement; the spatial report names the affected records and the evidence needed.
+Coverage: **author_ready**. Every address has a settled disposition and every playfield device a validated place. The [spatial audit](../../reports/spatial/stern/seawitch-1980.md) lists the checks.
+
 
 ## Physical identity and firmware
 
@@ -14,11 +15,12 @@ The read-only ROM archive's four members were checked against the pinned product
 
 The factory operations manual (22 PDF pages) and Seawitch schematics (10 PDF pages) control construction, fitment, wiring and normally-open/closed contacts. The source IDs are manual.seawitch.1980 and manual.seawitch.schematics. Their hashes, direct IPDB resource URLs, acquisition metadata and exact transcribed/cropped regions are pinned in the definition. The two printed lamp lists are different: schematic page 8 contains 52 rows; page 9 contains 57, adding the backbox Game Over, High Score to Date, Match, Tilt and Shoot Again (Insert) rows. They are copies within one document, not independent corroboration.
 
-The retained archive table is Seawitch (Stern 1980)2.0.0.vpx, SHA-256 cb91d8d726d8a451ba6f158e49e459812e8dca888b896e72dca69168d616e434. Its embedded script is a3483e9c4e00c68add7135cd0f3a0dbe216a418d17b9c4f02177da27f1239031. Blank table metadata does not establish an author, release or working-test history. A same-named corpus script explicitly says it was not verified; no filename grants runtime authority. The primary curator reconciled the retained script's actual handlers with the factory sheets and production-ROM traces. Where it has a concrete defect, the supported machine contract is recorded and the defect is stated below.
+The retained archive table is Seawitch (Stern 1980)2.0.0.vpx, SHA-256 cb91d8d726d8a451ba6f158e49e459812e8dca888b896e72dca69168d616e434. Its embedded script is a3483e9c4e00c68add7135cd0f3a0dbe216a418d17b9c4f02177da27f1239031. Blank table metadata does not establish an author, release or working-test history. A same-named corpus script explicitly says it was not verified; no filename grants runtime authority. The retained script's actual handlers were compared with the factory sheets and production-ROM traces. Where it has a concrete defect, the supported machine contract is recorded and the defect is stated below.
 
-Luna's extraction inventory and Terra's OCR/transcription research were candidates. The primary curator read every decisive chart/circuit from retained renders and checked the resulting facts. The original PDFs and source table remain external. Full printed factual tables are transcribed in evidence/excerpts/stern.seawitch.1980; drawing crops retain their derivation and hash. The schematic PDFs store tiled scan strips: the crop helper now derives native resolution from the union of coherent tiles, rather than misclassifying them as vector art. Width caps and resulting resolution are disclosed verbatim on each crop.
+Every decisive chart and circuit was read from retained renders. The original PDFs and source table remain external. Full printed factual tables are transcribed in evidence/excerpts/stern.seawitch.1980; drawing crops retain their derivation and hash. The schematic PDFs store tiled scan strips: the crop helper now derives native resolution from the union of coherent tiles, rather than misclassifying them as vector art. Width caps and resulting resolution are disclosed verbatim on each crop.
 
-The retained IPDB page and physical images corroborate title, count, side and topology. They do not settle a connector or socket count. The Gary Donovan Version 7 redraw and Pinside gallery were research leads; no SCR mapping or bulb coordinate was copied from the redraw.
+The retained IPDB page and physical images corroborate title, count, side and topology. IPDB image 52422 is a complete wired underside. Photographs of a second machine's restoration (Pinside, seshpilot) show its playfield bare from both sides, during reassembly, with its harness, and lit. They settle the lamp fitments, the illumination and the positions. The Gary Donovan Version 7 redraw and Pinside gallery were research leads; no SCR mapping or bulb coordinate was copied from the redraw.
+
 
 ## Inputs, polarity and service
 
@@ -26,7 +28,7 @@ Every matrix position 1-40 is represented. The factory marks 11, 15, 16, 26, 27 
 
 The cabinet sheet routes coins, credit, tilt and slam through A4J3; playfield switches use A4J2. Five strobes and eight returns are transcribed with their literal connector pins and wire order. Contacts are normally open and have series 1N4004 diodes. The unmasked BY35 read path and the ROM's own diagnostic agree on public 1 for a closure. Consume public states as delivered; do not apply a second controller-wide inversion.
 
-Tilt 7 combines roll and pendulum contacts. Slam 8 combines door/tilt-board contacts and the playfield contact described on manual page 5; the location drawing lists the first two outside the playfield but does not locate the playfield member. Operator additions are expressly allowed. No total slam quantity or fabricated playfield coordinate is asserted.
+Tilt 7 combines roll and pendulum contacts. Slam 8 combines the front-door and tilt-board contacts. Page 5 of the manual, in a paragraph Stern's manuals of the time share, also mentions one on the playfield. The switch drawing has none there and lists only `8 TILT BOARD` and `8 DOOR` off the playfield. Operator additions are expressly allowed, so no quantity is asserted. All slam contacts share public 8, so a recreation without a playfield contact loses nothing.
 
 Service -7 is the normally-open door Self Test button. Service -6 reaches the CPU NMI and corresponds to the separately drawn on-board S33 pushbutton, which the assembly drawing calls Memory Clear. The remote door S33 Memory Clear contact on A4J3-5 is labelled EXT. BOOKKEEPING RESET on the MPU sheet; it is retained as physical.input.direct identity 3, with no controller transport and no assumed host-write substitute. Generic sound diagnostic -5 is a meaningful virtual ST300 route: sndbrdIntf installs st300_switch_w, which sets voiceSw for st300_ctrl_w. No fitted Seawitch sound-diagnostic button is inferred from that route.
 
@@ -40,7 +42,7 @@ The printed solenoid numbers are SDU Q/transistor positions. Public 1-15 reach Q
 
 Used public outputs are top thumper 1, left thumper 2, left/right slings 4/5, knocker 6, center/left/upper-right bank reset 7/8/9, out-hole 10, right thumper 11, coin lockout 18 and flipper-enable relay 19. Isolated gameplay closures pair switches 9/10/12/13/14 with coils 1/2/4/5/11. The final target of each bank causes its corresponding reset. Tilt 7 drops relay 19; the next serve enables normal play again.
 
-Two dual-winding flippers share each side's hard-wired circuit through Q15's relay. Lower coils are J-25-475/34-4500, upper coils J-25-600/34-4500. The four winding-bypass contacts are normally closed at rest and open at stroke to insert the hold winding; the two side inventories are profile-local physical identities 1/2, projected onto their two flipper pivots. The factory drawing's additional E.O.S.-labelled series marks remain literal in the circuit excerpt. No extra contact quantity, independent public channel or physical staging time is invented from those marks.
+Two dual-winding flippers share each side's hard-wired circuit through Q15's relay. Lower coils are J-25-475/34-4500, upper coils J-25-600/34-4500. The four winding-bypass contacts are normally closed at rest and open at stroke to insert the hold winding; the two side inventories are profile-local physical identities 1/2, placed at the holes of the two flipper shafts. The factory drawing's additional E.O.S.-labelled series marks remain literal in the circuit excerpt. No extra contact quantity, independent public channel or physical staging time is invented from those marks.
 
 PinMAME synthesizes right 45/46 and left 47/48 together, for the full enabled button closure. 46 and 48 describe the two physical coils on each side; 45 and 47 are meaningful virtual states, not additional coils. These callbacks do not measure winding current or EOS motion. The retained script moves both flippers of a side on its lower callback; mechanical stroke/return timing remains table-owned.
 
@@ -52,13 +54,24 @@ All sixty discrete LDA-100 SCR outputs are represented. Public address is 16*k+s
 
 The easily crossed pairs were checked from Seawitch's own drawing: public 24 is Q25 (spinner second-bottom, J1-6), public 25 is Q24 (right return, J1-5); public 42 is Q41 (left special, J3-20), public 58 is Q46 (middle-bank last-target 10,000, J3-18). U3/U4 print S12-S14 above S0, which must not be read as part of the previous decoder. The full decoder/SCR/connector transcription is retained independently of the complete load list.
 
-Shoot Again shares Q3/public 11 between the separately printed J1-26 PLAYFIELD and J2-21 INSERT loads. INSERT denotes the backbox insert panel, corroborated by the separate playfield row and backbox construction. Both locations are preserved; the two connector/location rows do not establish a total socket quantity, so quantity stays unset. Four backbox-only outputs have controlled not_applicable placement records.
+Shoot Again shares Q3/public 11 between the separately printed J1-26 PLAYFIELD and J2-21 INSERT loads. INSERT denotes the backbox insert panel, corroborated by the separate playfield row and backbox construction. The placement is the playfield insert. No source gives the number of bulbs behind the backbox legend, so quantity stays unset. Four backbox-only outputs have controlled not_applicable placement records.
 
-Public 29/Q15/J2-23, 41/Q42/J3-21, 51/Q51/J3-15 and 57/Q56/J3-10 have no printed load in either game-specific list. All four stay availability unknown. Burn-in drives every SCR, including these. Public 51 also changes during the scripted game; the transition happens during the upper-button-83 action, alongside background lamp activity, and is not attributed to that button. A run cannot establish whether a bulb is physically fitted. Resolution requires tracing an unrestored harness/socket at the concrete connector pins. No #44 bulb part or quantity is asserted for unknown loads.
+Public 29/Q15/J2-23, 41/Q42/J3-21, 51/Q51/J3-15 and 57/Q56/J3-10 have no load. Neither list has a row for them, and the 52 rows of the playfield sheet use up the board: 50 inserts, the two DOUBLE LOOP VALUE triangles on one output, and the top star button. The bulb at the runway star button is on the general-illumination string. The ROM drives 29, 41 and 57 only in its lamp test. In play it switches 51 at the same instants as the eleven loop-value lamps (1, 2, 3, 17, 18, 19, 33, 34, 35, 49 and 50): it is the empty twelfth place of that block.
 
-General illumination is physically fitted and transformer-fed. The game's playfield sheet labels A2J1-8 W to A2J1-1 R as 6 VAC, and its cabinet sheet supplies front-door lighting on A2J2-1 to A2J2-5. The retained physical photograph corroborates backbox lamps, but the generic transformer diagram does not settle this game's populated backbox harness pins. No controlled GI relay or PinMAME GI output is fitted in these sources. physical.output.gi identity 1 records that physical circuit and has no controller transport; it must not be treated as a native GI channel.
+The loop inserts are numbered from the front. The unnumbered LOOP VALUE rows are the front pair and 5th the rear pair. In attract mode the ROM sends one light down both sides at once, from the top star button (18) through 2/34, 49/50, 33/3 and 17/19 to 1/35.
 
-The retained table turns its GI collection on. It contains 54 member occurrences, 53 distinct names and duplicate Light35, including glow/render helpers. Membership does not establish real socket count or branch wiring. The separate cosmetic bumper states 180-182 and VPX Flasher objects are not physical flasher outputs.
+The stand-up targets 17, 18, 19 and 20 light lamps 55, 39, 23 and 7, and with them the spinner values 56, 40, 24 and 8. The spinner values run from BOTTOM at the front to TOP at the rear: 8, 24, 40, 56. **The retained table binds these four inserts in reverse.** A photograph of the attract mode, the ROM's attract groups and the wire colours on two machines agree on the sheet's order.
+
+General illumination is transformer-fed and has no relay, so it is lit whenever the game has power. PinMAME publishes nothing for it; the four strings are physical.output.gi 1-4.
+
+| String | Feed | Return | Bulbs |
+| --- | --- | --- | --- |
+| Playfield | A2J1-8 W | A2J1-1 R | 31: 27 in drilled holes, one at the runway star button, one in each thumper cap |
+| Back box, red and white | A2J3-11 R | A2J3-2 W | not counted by any source |
+| Back box, orange and green | A2J3-10 O | A2J3-1 G | not counted by any source |
+| Coin door | A2J2-1 Y-B | A2J2-5 G-R | not counted by any source |
+
+The retained table turns its GI collection on. It contains 54 member occurrences, 53 distinct names and duplicate Light35, including glow/render helpers. Its positions are not those of the real sockets; use the recorded placements. The separate cosmetic bumper states 180-182 and VPX Flasher objects are not physical flasher outputs. The thumper caps are lit with the string, not by a lamp.
 
 ## Ball lifecycle and mechanisms
 
@@ -82,12 +95,14 @@ The initial switch-test run has runner failure null but remained in the solenoid
 
 The verified DLL SHA-256 is 2011243e8d2747cbeac5e42262c271bbdd6a467605acd5edf13dbeeefcbc3591. It was built from the clean exact pinned checkout, using an external path-absolutized copy of its official CMake project. An older ignored root CMake copy caused an initial link failure and was left untouched; no tracked source was patched. The complete build/ROM identity record and logs remain external. The usable verified DLL was restored to the original managed build output when it was absent.
 
-The deterministic curator reproduces the canonical definition, byte-identical seed, knowledge note and spatial JSON/Markdown. Its checks reject missing/changed excerpts, stale products and an existing author-ready artifact. Evidence-enabled checks rehash every retained extraction file, all pinned PDFs/photos, every stored coordinate and the complete runtime manifest/summary. No-evidence gates still validate all portable provenance and canonical data.
+The deterministic curator reproduces the canonical definition, byte-identical seed, knowledge note and spatial JSON/Markdown. Its checks reject missing/changed excerpts, stale products, a leftover partial record and any placement that neither the photographs nor the drawings validate. Evidence-enabled checks rehash every retained extraction file, all pinned PDFs/photos, every stored coordinate and the complete runtime manifest/summary. No-evidence gates still validate all portable provenance and canonical data.
 
-## Spatial limits and concrete remaining work
+## Positions
 
-Exact retained bounds are left 0, top 0, right 956, bottom 1979 VPX units. Normalize (x-left)/(right-left), (y-top)/(bottom-top), rounded by the repository helper to six decimals. x=0 is player-left, y=0 rear; y=1 apron. No photo pixel or another game's coordinate frame is substituted.
+Exact retained bounds are left 0, top 0, right 956, bottom 1979 VPX units. Normalize (x-left)/(right-left), (y-top)/(bottom-top). x=0 is player-left, y=0 rear; y=1 apron.
 
-Switch/coil positions are observed table geometry, with explicit projections: sling wall vertex means, reset effects on their own bank, EOS contacts on flipper pivots, and the hidden out-hole on the Drain collection proxy. The shooter-lane ballrelease is excluded as a physical out-hole anchor. The location drawings were visually reconciled for side/order/topology but have no independent quantitative control fit; none of these observations are promoted to validated placement.
-
-Every retained lN light is an insert overlay with is_bulb_light=false and show_bulb_mesh=false. The report preserves its exact candidate coordinate and exclusion reason; no overlay is presented as a physical socket. Locate controlled-lamp bulbs and GI emitters from a bulb-level drawing or a measured, independently reconciled underside photograph, retaining frame/control points, actual socket centers and transformation. Resolve the four named LDA fitments and locate the playfield slam contact/hidden out-hole hardware. Until those dimensions are settled, the machine stays partial.
+- Each slingshot has two leaf contacts, one behind each end of its rubber, wired in parallel. The kicker arm works through a slot between them. The table has one wall per slingshot.
+- The spinner's contact is a long leaf switch below the board. Its blade ends at a hole left of the target.
+- The out-hole switch and kicker share one opening under the apron. The table's Drain lies on that opening's left end, and its shooter-lane ballrelease is a virtual serve destination.
+- Each drop target is placed at its table object. The location drawing's callout confirms it, and each bank as a whole lies on its slot in a bare original board. The reset coils are placed at the slots, where the reset bar lifts the targets.
+- The bulb at each star button hangs on a bracket at the button's opening.

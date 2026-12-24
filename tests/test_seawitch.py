@@ -2,20 +2,24 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import io
 import os
 import re
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from pinmame_game_defs.jsonio import load_json
+from pinmame_game_defs.jsonio import canonical_bytes, load_json
 from pinmame_game_defs.validation import validate_machine
 from pinmame_game_defs.conflicts import unresolved_conflicts
 import curate_seawitch as curator
+import drawing_callouts
+import playfield_register
 import seawitch_data as data
 
 MACHINE_ID = "stern.seawitch.1980"
@@ -82,7 +86,7 @@ class SeawitchTests(unittest.TestCase):
         self.assertEqual("A4J3-2", self.inputs[2]["wiring"]["control_connection"])
         self.assertEqual("BRN-W", self.inputs[2]["wiring"]["return_wire"])
         self.assertTrue(self.inputs[33]["initial_active"])
-        self.assertNotIn("spatial", self.inputs[8])
+        self.assertEqual("cabinet_or_service", self.inputs[8]["spatial"]["reason"])
         self.assertNotIn("quantity", self.inputs[8]["physical"])
         for a, values in ((7, {"7", "07", "007"}), (13, {"13", "013"})):
             self.assertEqual(values, {v["value"] for v in self.inputs[a]["aliases"] if v["namespace"] == "vpe-legacy.switch"})
@@ -107,20 +111,21 @@ class SeawitchTests(unittest.TestCase):
             self.assertEqual(2, self.solenoids[held]["physical"]["quantity"])
             self.assertEqual(2, len(self.solenoids[held]["spatial"]["placements"]))
 
-    def test_lda_crossings_own_lists_and_unknown_fitment(self):
+    def test_lda_crossings_own_lists_and_unfitted_outputs(self):
         expected = {24:("Q25","Spinner, 2nd. bottom","A5J1-6"),25:("Q24","Right return","A5J1-5"),42:("Q41","Left special","A5J3-20"),58:("Q46","Middle drop target (last tar.) 10,000","A5J3-18")}
         for a,(q,label,pin) in expected.items():
             self.assertEqual((q,label,pin), (self.lamps[a]["wiring"]["driver_transistor"],self.lamps[a]["label"],self.lamps[a]["wiring"]["drive_connection"]))
-        self.assertEqual({29,41,51,57}, {a for a,i in self.lamps.items() if i["availability"] == "unknown"})
+        self.assertEqual({29,41,51,57}, {a for a,i in self.lamps.items() if i["availability"] == "unused"})
+        self.assertTrue(all(i["availability"] == "used" for a, i in self.lamps.items() if a not in (29,41,51,57)))
         for a in (29,41,51,57):
             self.assertNotIn("part_number", self.lamps[a]["physical"])
             self.assertNotIn("quantity", self.lamps[a]["physical"])
-            self.assertNotIn("spatial", self.lamps[a])
+            self.assertEqual("unused", self.lamps[a]["spatial"]["reason"])
         shoot = self.lamps[11]
         self.assertEqual("Q3", shoot["wiring"]["driver_transistor"])
         self.assertEqual("A5J2-21; A5J1-26", shoot["wiring"]["drive_connection"])
         self.assertNotIn("quantity", shoot["physical"])
-        self.assertNotIn("spatial", shoot)
+        self.assertEqual(1, len(shoot["spatial"]["placements"]))
         self.assertTrue(all(self.lamps[a]["spatial"]["reason"] == "cabinet_or_service" for a in (13,45,61,63)))
         driver = (ROOT/"evidence/excerpts/stern.seawitch.1980/lamp-identification.md").read_text(encoding="utf-8")
         playfield = (ROOT/"evidence/excerpts/stern.seawitch.1980/playfield-lamp-list.md").read_text(encoding="utf-8")
@@ -152,23 +157,112 @@ class SeawitchTests(unittest.TestCase):
         self.assertEqual([],mechanisms["mech.runway-gate"]["actuators"])
         self.assertEqual([],mechanisms["mech.spinner"]["actuators"])
 
-    def test_spatial_frame_projections_and_no_glow_as_bulbs(self):
+    def places(self, device):
+        return [(p["x"], p["y"]) for p in device["spatial"]["placements"]]
+
+    def test_spatial_frame_and_every_placement_validated(self):
         self.assertEqual((956,1979),(self.definition["machine"]["playfield"]["width"],self.definition["machine"]["playfield"]["height"]))
-        p=self.inputs[9]["spatial"]["placements"][0]
-        self.assertEqual((0.50954,0.193381),(p["x"],p["y"]))
-        drain=self.inputs[33]["spatial"]["placements"][0]
-        self.assertEqual((round(449.12253/956,6),round(1906.0793/1979,6)),(drain["x"],drain["y"]))
-        self.assertEqual((drain["x"],drain["y"]),(self.solenoids[10]["spatial"]["placements"][0]["x"],self.solenoids[10]["spatial"]["placements"][0]["y"]))
-        self.assertTrue(all("placements"not in i.get("spatial",{})for i in self.lamps.values()))
-        report=load_json(ROOT/curator.REPORT)
-        self.assertEqual("pinmame-spatial-blockers",report["format"])
-        self.assertTrue(report["lamp_overlay_candidates"])
-        self.assertTrue(all(not r["canonical_emitter"]and not r["is_bulb_light"]and not r["show_bulb_mesh"]for r in report["lamp_overlay_candidates"]))
-        gi=next(o for o in self.definition["outputs"]if o["kind"]=="gi")
-        self.assertEqual({"group":"physical.output.gi","device":1},gi["binding"])
-        self.assertNotIn("quantity",gi["physical"])
-        self.assertNotIn("spatial",gi)
-        self.assertNotIn("A2J3",gi["wiring"]["power_connection"])
+        self.assertEqual([(0.50954,0.193381)],self.places(self.inputs[9]))
+        seed = curator.callout_seed()
+        decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(self.definition), seed["limit"])["placements"]
+        agreeing = {key for key, decision in decisions.items() if decision["agrees"]}
+        self.assertEqual({"coil.center-bank-target-reset.effect.1", "coil.left-bank-target-reset.effect.1", "switch.left-slingshot.sensor.1", "switch.out-hole.sensor.1"}, set(decisions) - agreeing)
+        photographs = set(curator.PAGE_SOURCES.values()) - {curator.TABLE}
+        seen = set()
+        for device in self.definition["inputs"] + self.definition["outputs"]:
+            for item in device["spatial"].get("placements", []):
+                self.assertNotIn(item["id"], seen)
+                seen.add(item["id"])
+                self.assertTrue(0 <= item["x"] <= 1 and 0 <= item["y"] <= 1, item["id"])
+                self.assertEqual("validated", item["provenance"]["status"], item["id"])
+                refs = set(item["provenance"]["source_refs"])
+                self.assertTrue(item["id"] in agreeing if item["id"] in curator.DROP_TARGETS else photographs & refs, item["id"])
+        report = load_json(ROOT/curator.REPORT)
+        self.assertEqual(("pinmame-spatial-audit", len(seen), {"validated": len(seen)}), (report["format"], report["placement_count"], report["placement_statuses"]))
+        self.assertEqual(([], [], []), (report["unplaced_physical_devices"], report["unvalidated_placements"], report["open_conflicts"]))
+        self.assertEqual(hashlib.sha256((ROOT/curator.DEFINITION).read_bytes()).hexdigest(), report["definition_sha256"])
+        ids = {device["id"] for device in self.definition["inputs"] + self.definition["outputs"]}
+        for entry in report["projections"]:
+            self.assertLessEqual(set(entry["devices"]), ids)
+
+    def test_each_drop_target_lies_nearest_its_own_callout(self):
+        seed = curator.callout_seed()
+        page = seed["pages"]["pdf-19"]
+        transform = drawing_callouts.fit([(tuple(c["pixel"]), tuple(c["xy"])) for c in page["controls"]])
+        points = {key: point for key, point in drawing_callouts.placements_of(self.definition).items() if key in curator.DROP_TARGETS}
+        self.assertEqual(11, len(points))
+        for key in points:
+            read = next(read for read in page["reads"] if read["label"] == seed["checks"][key]["label"])
+            at = drawing_callouts.apply(transform, drawing_callouts._read_point(read))
+            self.assertEqual(key, min(points, key=lambda other: drawing_callouts.distance(at, points[other])))
+
+    def test_placement_counts_follow_the_hardware(self):
+        for a in (12, 13):
+            rear, front = self.inputs[a]["spatial"]["placements"]
+            arm = self.solenoids[{12: 4, 13: 5}[a]]["spatial"]["placements"][0]
+            self.assertEqual(2, self.inputs[a]["physical"]["quantity"])
+            self.assertTrue(rear["y"] < arm["y"] < front["y"])
+        self.assertEqual(self.places(self.inputs[33]), self.places(self.solenoids[10]))
+        drain = curator.OBJECTS["Drain"]
+        self.assertTrue(0.04 < self.places(self.inputs[33])[0][0] - drain[0] < 0.08)
+        placed = {a: self.places(lamp) for a, lamp in self.lamps.items() if "placements" in lamp["spatial"]}
+        self.assertEqual({4}, {a for a, points in placed.items() if len(points) == 2})
+        self.assertEqual((52, 53), (len(placed), len({point for points in placed.values() for point in points})))
+        self.assertEqual(50, sum(key.startswith("insert.") for key in curator.REGISTER["positions"]))
+
+    def test_loop_and_spinner_inserts_follow_the_sheet_not_the_table(self):
+        y = lambda a: self.places(self.lamps[a])[0][1]
+        for side in ((1, 17, 33, 49, 2), (35, 19, 3, 50, 34), (8, 24, 40, 56)):
+            self.assertEqual(sorted(side, key=y, reverse=True), list(side))
+        for a, other in data.SPINNER_TABLE_BINDING.items():
+            table = curator.OBJECTS[f"l{other}"]
+            self.assertEqual((round(table[0], 6), round(table[1], 6)), self.places(self.lamps[a])[0])
+            self.assertIn("Table defect", self.lamps[a]["physical"]["notes"])
+
+    def test_general_illumination_is_four_uncontrolled_strings(self):
+        strings = {o["binding"]["device"]: o for o in self.definition["outputs"] if o["kind"] == "gi"}
+        self.assertEqual({1: "gi.general-illumination", 2: "gi.back-box-red-white", 3: "gi.back-box-orange-green", 4: "gi.coin-door"}, {n: o["id"] for n, o in strings.items()})
+        self.assertEqual({"physical.output.gi"}, {o["binding"]["group"] for o in strings.values()})
+        rows = re.findall(r"^\| (J\d) \([A-Z-]+\) \| ([\d, ]+) \|([^|]*)\|([^|]*)\|$", (ROOT/"evidence/excerpts/stern.seawitch.1980/general-illumination.md").read_text(encoding="utf-8"), re.M)
+        printed = {f"A2{connector}-{pin.strip()}": (wire.strip().strip("-"), text.strip()) for connector, pins, wire, text in rows for pin in pins.split(",")}
+        for n, o in strings.items():
+            self.assertEqual((o["wiring"]["power_wire"], "GEN. ILL. BUS"), printed[o["wiring"]["power_connection"]], n)
+            self.assertEqual(o["wiring"]["return_wire"], printed[o["wiring"]["return_connection"]][0], n)
+        self.assertEqual({pin for pin, (_, text) in printed.items() if text == "GEN. ILL. BUS"}, {o["wiring"]["power_connection"] for o in strings.values()})
+        points = self.places(strings[1])
+        self.assertEqual((31, 31), (strings[1]["physical"]["quantity"], len(set(points))))
+        lamps = {point for lamp in self.lamps.values() if "placements" in lamp["spatial"] for point in self.places(lamp)}
+        self.assertFalse(lamps & set(points))
+        for n in (2, 3, 4):
+            self.assertEqual("cabinet_or_service", strings[n]["spatial"]["reason"])
+            self.assertNotIn("quantity", strings[n]["physical"])
+
+    def test_photo_register_is_pinned_and_refuses_moved_or_unenclosed_reads(self):
+        path = ROOT/curator.PHOTO_REGISTER
+        self.assertEqual(curator.PHOTO_REGISTER_SHA256, hashlib.sha256(path.read_bytes()).hexdigest())
+        seed = load_json(path)
+        self.assertEqual(107, len(seed["positions"]))
+        self.assertEqual(curator.REGISTER, playfield_register.evaluate(seed, curator.OBJECTS))
+        holes = seed["open_holes"]
+        self.assertTrue(all(("position" in hole) != ("part" in hole) for hole in holes))
+        self.assertEqual({key for key in seed["positions"] if key.startswith(("gi.", "shaft.", "contact."))}, {hole["position"] for hole in holes if "position" in hole})
+        moved = copy.deepcopy(seed)
+        moved["pages"]["wired-underside"]["reads"][next(check["read"] for check in seed["positions"]["insert.spinner-1"]["checks"] if check.get("page") == "wired-underside")]["pixel"][0] += 100
+        with self.assertRaises(ValueError):
+            playfield_register.evaluate(moved, curator.OBJECTS)
+        weak = copy.deepcopy(seed)
+        del weak["positions"]["gi.socket-01"]["extrapolation"]
+        with tempfile.TemporaryDirectory() as temporary:
+            other = Path(temporary)/"register.json"
+            other.write_bytes(canonical_bytes(weak))
+            with self.assertRaisesRegex(RuntimeError, "differ from the reviewed seed"):
+                curator.load_register(other)
+            with mock.patch.object(curator, "PHOTO_REGISTER_SHA256", hashlib.sha256(other.read_bytes()).hexdigest()), self.assertRaisesRegex(RuntimeError, "gi.socket-01"):
+                curator.load_register(other)
+
+    def test_build_refuses_a_placement_nothing_validates(self):
+        with mock.patch.object(curator, "unvalidated_placements", return_value=[{"id": "lamp.x.emitter.1", "status": "observed"}]), self.assertRaisesRegex(RuntimeError, "lamp.x"):
+            curator.build_definition(ROOT)
 
     def test_runtime_recomputable_contract_and_no_host_readback_claim(self):
         r=self.runtime["runtime"]
@@ -192,13 +286,13 @@ class SeawitchTests(unittest.TestCase):
         self.assertEqual([],game["flipper button position 83"]["held_synthetic_solenoid_addresses"])
         self.assertEqual([],game["flipper button position 81"]["held_synthetic_solenoid_addresses"])
         self.assertIn(51,r["observations"]["lamp_addresses_driven_outside_self_test"])
-        self.assertEqual("unknown",self.lamps[51]["availability"])
+        self.assertIn("only together with the eleven loop-value lamps",self.lamps[51]["physical"]["notes"])
         self.assertIn("background",obs["gameplay"]["note"])
 
-    def test_exact_portable_sources_and_partial_gate(self):
+    def test_exact_portable_sources_and_author_ready_gate(self):
         self.assertEqual([],validate_machine(self.definition,ROOT))
-        self.assertEqual("partial",self.definition["coverage"]["status"])
-        self.assertEqual(["output_semantics","spatial_placement"],self.definition["coverage"]["missing"])
+        self.assertEqual("author_ready",self.definition["coverage"]["status"])
+        self.assertEqual([],self.definition["coverage"]["missing"])
         self.assertEqual([],unresolved_conflicts(self.definition))
         self.assertEqual("03094f08af30bce956e56340acf95f9063ccdd88696d2ddbe6ba2a9c2064b5bb",self.sources[curator.MANUAL]["sha256"])
         self.assertEqual("2db99344ac439fe1a2622e515f40eef4a4af158500f51a9e3770f67fb45b417d",self.sources[curator.SCHEMATIC]["sha256"])
@@ -207,10 +301,7 @@ class SeawitchTests(unittest.TestCase):
         curator.verify_portable_evidence(ROOT)
         curator.check(ROOT)
         self.assertEqual((ROOT/curator.DEFINITION).read_bytes(),(ROOT/curator.SEED).read_bytes())
-        promoted=copy.deepcopy(self.definition)
-        promoted["coverage"]["status"]="author_ready"
-        promoted["coverage"]["missing"]=[]
-        self.assertTrue(validate_machine(promoted,ROOT))
+        self.assertFalse((ROOT/curator.PARTIAL).exists())
 
     def test_guards_fail_for_real_drift_missing_inputs_and_promotion(self):
         original=curator.sha256
@@ -232,10 +323,8 @@ class SeawitchTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,"inventory is incomplete"):
                 curator.build_definition(ROOT)
         original_exists=Path.exists
-        with mock.patch.object(Path,"exists",lambda p:True if p==ROOT/curator.AUTHOR_READY else original_exists(p)),mock.patch.object(Path,"write_bytes",side_effect=AssertionError("must not write")):
-            with self.assertRaisesRegex(RuntimeError,"author-ready"):
-                curator.generate(ROOT)
-            with self.assertRaisesRegex(RuntimeError,"author-ready"):
+        with mock.patch.object(Path,"exists",lambda p:True if p==ROOT/curator.PARTIAL else original_exists(p)):
+            with self.assertRaisesRegex(RuntimeError,"partial Seawitch"):
                 curator.check(ROOT)
         original_bytes=Path.read_bytes
         with mock.patch.object(Path,"read_bytes",lambda p:b"drift" if p==ROOT/curator.DEFINITION else original_bytes(p)):
