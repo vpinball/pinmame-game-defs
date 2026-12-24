@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -26,8 +28,50 @@ DRIVER_IDS = {
 MATRIX_ADDRESSES = {column * 10 + row for column in range(1, 9) for row in range(1, 9)}
 UNUSED_MATRIX_ADDRESSES = {11, 12, 67, 72, 81, 82, 83, 84, 85, 88}
 OPTO_ADDRESSES = {61, 62, 63, 64, 65, 66, 68, 86, 87}
-PINMAME_NORMALIZED_OPTO_ADDRESSES = {61, 62, 63, 64, 65, 67, 68, 86, 87}
+PINMAME_NORMALIZED_OPTO_ADDRESSES = OPTO_ADDRESSES
 AUX_LAMP_ADDRESSES = set(range(91, 99)) | set(range(101, 109))
+
+# Placement numbers and positions of the playfield G.I. sockets, per public string.
+GI_SOCKETS = {
+	0: {
+		20: (0.069905, 0.049364),
+		21: (0.14703, 0.284223),
+		22: (0.297868, 0.284726),
+		23: (0.289015, 0.219512),
+		24: (0.445662, 0.273675),
+		25: (0.889077, 0.270185),
+		26: (0.597949, 0.170504),
+		27: (0.925596, 0.062205),
+		28: (0.76403, 0.038537),
+		29: (0.734704, 0.234431),
+	},
+	1: {
+		12: (0.584603, 0.307178),
+		13: (0.645655, 0.341211),
+		14: (0.616953, 0.371582),
+		15: (0.626871, 0.396424),
+		16: (0.839592, 0.37793),
+		17: (0.038358, 0.353198),
+		18: (0.044313, 0.458105),
+		19: (0.088788, 0.490112),
+		20: (0.093079, 0.515137),
+		21: (0.097639, 0.540771),
+		22: (0.101931, 0.566406),
+		23: (0.043455, 0.647217),
+	},
+	2: {
+		1: (0.803874, 0.744388),
+		2: (0.757241, 0.795849),
+		3: (0.69655, 0.81497),
+		4: (0.102635, 0.74384),
+		5: (0.210608, 0.815112),
+		6: (0.149606, 0.79585),
+		9: (0.709601, 0.721011),
+		10: (0.688127, 0.75645),
+		12: (0.191395, 0.715705),
+		13: (0.218784, 0.758951),
+	},
+}
 
 
 def load_json(path: Path) -> dict[str, object]:
@@ -238,15 +282,9 @@ class WhiteWaterDefinitionTests(unittest.TestCase):
 			self.assertEqual("cabinet_or_service", lamp["spatial"]["reason"], address)
 			self.assertEqual(["cabinet.chase-lamp"], lamp["roles"], address)
 
-	def test_lamps_17_and_55_are_fitted_but_only_observed_pending_manual_reconciliation(self) -> None:
-		# Primitive99 (lamp 17) and Primitive100 (lamp 55) report position (0,0,0), size
-		# (1000,1000,1000), rot_and_tra (90,180,0) -- the retained table's world-space baked-mesh
-		# convention -- so their coordinate is the bounding-box center of their own exported OBJ mesh
-		# (world_x = -1000 * mean(min,max) of vertex x; world_y = -1000 * mean(min,max) of vertex z).
-		# The manual's own Lamp Locations drawing places each balloon roughly 0.10 normalized units
-		# away from that mesh-derived point, so both placements are `observed`, not `validated`, and
-		# the record stays partial for that reason alone (an earlier revision of this curator wrongly
-		# promoted these to `validated` and the whole machine to `author_ready`).
+	def test_lamps_17_and_55_are_fitted_and_observed(self) -> None:
+		# Both primitives use the table's world-space baked-mesh convention. The photographs of the raised
+		# sign triangulate the bulbs onto the same points, but from controls that do not reach as high.
 		expected = {17: (0.410223, 0.203674), 55: (0.484106, 0.170648)}
 		for address, (x, y) in expected.items():
 			lamp = self.lamps[address]
@@ -257,12 +295,161 @@ class WhiteWaterDefinitionTests(unittest.TestCase):
 			self.assertAlmostEqual(x, placements[0]["x"], places=6, msg=address)
 			self.assertAlmostEqual(y, placements[0]["y"], places=6, msg=address)
 			self.assertEqual("observed", placements[0]["provenance"]["status"], address)
+			self.assertIn("photographs.white-water.whirlpool-sign", placements[0]["provenance"]["source_refs"], address)
 			self.assertIn("vpx-table.ww-flupper", placements[0]["provenance"]["source_refs"], address)
 		self.assertIn("Primitive99", self.lamps[17]["physical"]["notes"])
 		self.assertIn("Primitive100", self.lamps[55]["physical"]["notes"])
 		self.assertIn("world-space baked-mesh", self.lamps[17]["physical"]["notes"])
 		self.assertIn("world-space baked-mesh", self.lamps[55]["physical"]["notes"])
 		self.assertIn("balloon", self.lamps[17]["physical"]["notes"])
+
+	def test_photographs_triangulate_lamps_17_and_55_onto_their_placements(self) -> None:
+		import curate_white_water as curator
+		import photo_triangulate
+
+		seed = load_json(curator.PHOTO_TRIANGULATION)
+		self.assertEqual([curator.TABLE_BOUNDS.split("right=")[1].split()[0], "2092"], [str(value) for value in seed["bounds"]])
+		result = photo_triangulate.measure(seed)
+		self.assertEqual(3, len(result["leave_one_out"]))
+		for name, check in result["leave_one_out"].items():
+			self.assertLess(check["rms"], 0.01, name)
+			self.assertLess(check["max"], 0.045, name)
+			artwork = [distance for control, distance in check["controls"].items() if not control.startswith("D")]
+			self.assertLess(max(artwork), 0.03, name)
+		for address in (17, 55):
+			target = result["targets"][f"lamp.matrix-{address}"]
+			placement = self.lamps[address]["spatial"]["placements"][0]
+			# The controls stop short of the sign's height, which is why the placement stays observed.
+			self.assertFalse(target["enclosed"], address)
+			self.assertLess(math.dist(target["position"], (placement["x"], placement["y"])), 0.015, address)
+			self.assertAlmostEqual(232, target["height"], delta=10, msg=address)
+		moved = json.loads(json.dumps(seed))
+		moved["photographs"]["pinside-89b6de4332fc"]["targets"]["lamp.matrix-17"][0] += 100
+		self.assertGreater(
+			math.dist(photo_triangulate.measure(moved)["targets"]["lamp.matrix-17"]["position"], result["targets"]["lamp.matrix-17"]["position"]),
+			0.01,
+		)
+
+	def test_triangulation_recovers_a_known_point_and_refuses_thin_evidence(self) -> None:
+		import photo_triangulate
+
+		points = {f"p{i}": [float(x), float(y), float(z)] for i, (x, y, z) in enumerate(
+			(x, y, z) for x in (0, 450, 900) for y in (0, 1000, 2000) for z in (0, 150)
+		)}
+		cameras = ([450.0, 3000.0, 1500.0], [-300.0, 2800.0, 1700.0])
+
+		def view(camera: list[float], point: list[float]) -> list[float]:
+			x, y, z = (a - c for a, c in zip(point, camera))
+			depth = -0.8 * y - 0.6 * z
+			return [1000 * x / depth, 1000 * (0.6 * y - 0.8 * z) / depth]
+
+		sights = [(photo_triangulate.fit(points, {k: view(c, p) for k, p in points.items()}), view(c, [400.0, 500.0, 230.0])) for c in cameras]
+		for expected, actual in zip([400.0, 500.0, 230.0], photo_triangulate.triangulate(sights)):
+			self.assertAlmostEqual(expected, actual, places=3)
+		with self.assertRaises(ValueError):
+			photo_triangulate.triangulate(sights[:1])
+		with self.assertRaises(ValueError):
+			photo_triangulate.fit(points, {k: view(cameras[0], points[k]) for k in list(points)[:9]})
+
+	def test_enclosure_is_judged_in_all_three_dimensions(self) -> None:
+		import photo_triangulate
+
+		box = [[float(x), float(y), float(z)] for x in (0, 10) for y in (0, 10) for z in (0, 10)]
+		self.assertTrue(photo_triangulate.enclosed([5.0, 5.0, 5.0], box))
+		self.assertFalse(photo_triangulate.enclosed([5.0, 5.0, 11.0], box))
+		self.assertFalse(photo_triangulate.enclosed([11.0, 5.0, 5.0], box))
+		self.assertFalse(photo_triangulate.enclosed([5.0, 5.0, 0.0], [p for p in box if p[2] == 0]))
+		# Nearly collinear controls on an edge leave the hull unchanged.
+		slab = [[x, y, z] for x in (0.0, 1.0) for y in (0.0, 1.0) for z in (0.0, 0.02)]
+		slab += [[0.001, 0.0, 0.0], [0.0, 0.000003, 0.0]]
+		self.assertTrue(photo_triangulate.enclosed([0.5, 0.5, 0.01], slab))
+		self.assertFalse(photo_triangulate.enclosed([0.5, 0.5, 0.03], slab))
+		sheet = [[x, y, z] for x in (0.0, 1.0) for y in (0.0, 1.0) for z in (0.0, 2e-7)]
+		self.assertFalse(photo_triangulate.enclosed([0.5, 0.5, 1.0], sheet))
+		self.assertFalse(photo_triangulate.enclosed([0.5, 0.5, 1e-7], sheet))
+
+	def test_check_refuses_a_missing_or_disagreeing_triangulation_seed(self) -> None:
+		import curate_white_water as curator
+
+		with tempfile.TemporaryDirectory() as folder:
+			path = Path(folder) / "seed.json"
+			with self.assertRaisesRegex(RuntimeError, "missing"):
+				curator.check_triangulation(path)
+			seed = load_json(curator.PHOTO_TRIANGULATION)
+			fewer = {**seed, "photographs": dict(list(seed["photographs"].items())[1:])}
+			path.write_text(json.dumps(fewer), encoding="utf-8")
+			with self.assertRaisesRegex(RuntimeError, "three cited"):
+				curator.check_triangulation(path)
+			name, *others = list(seed["photographs"])
+			reused = json.loads(json.dumps(seed))
+			for other in others:
+				reused["photographs"][other].update({key: seed["photographs"][name][key] for key in ("path", "sha256")})
+			path.write_text(json.dumps(reused), encoding="utf-8")
+			with self.assertRaisesRegex(RuntimeError, "three cited"):
+				curator.check_triangulation(path)
+			shifted = json.loads(json.dumps(seed))
+			shifted["photographs"][name]["targets"]["lamp.matrix-17"][0] += 50
+			path.write_text(json.dumps(shifted), encoding="utf-8")
+			with self.assertRaises(RuntimeError):
+				curator.check_triangulation(path)
+			# One read on the artwork beside the bulb, or one picture's reads under another's name, stays
+			# within the numeric limits.
+			beside = json.loads(json.dumps(seed))
+			beside["photographs"]["pinside-20003e5f5456"]["targets"]["lamp.matrix-17"][0] -= 50
+			swapped = json.loads(json.dumps(seed))
+			for key in ("reads", "targets", "width", "height"):
+				swapped["photographs"][others[0]][key] = seed["photographs"][others[1]][key]
+			outside = json.loads(json.dumps(seed))
+			outside["photographs"][name]["targets"]["lamp.matrix-17"][0] = float("nan")
+			for changed, message in ((beside, "checked on"), (swapped, "checked on"), (outside, "outside its frame")):
+				path.write_text(json.dumps(changed), encoding="utf-8")
+				with self.assertRaisesRegex(RuntimeError, message):
+					curator.check_triangulation(path)
+			for photograph in seed["photographs"].values():
+				photograph["targets"]["lamp.matrix-55"][0] += 60
+			path.write_text(json.dumps(seed), encoding="utf-8")
+			with self.assertRaisesRegex(RuntimeError, "lamp 55"):
+				curator.check_triangulation(path)
+
+	def test_photograph_hashes_match_the_retained_folders(self) -> None:
+		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not root:
+			self.skipTest("retained review artifacts are not configured")
+		import curate_white_water as curator
+		from build_external_evidence_manifest import check_manifest, sha256_file
+
+		folder = Path(root) / "white-water"
+		self.assertEqual(curator.PHOTOS_MANIFEST_SHA256, check_manifest(folder / "gallery-photographs", "ww_l5"))
+		self.assertEqual(curator.SIGN_PHOTOS_MANIFEST_SHA256, check_manifest(folder / "sign-photographs", "ww_l5"))
+		for name, photograph in load_json(curator.PHOTO_TRIANGULATION)["photographs"].items():
+			self.assertEqual(photograph["sha256"], sha256_file(Path(root) / photograph["path"]), name)
+
+	def test_flasher_23_sits_on_its_dome_over_the_hole(self) -> None:
+		placement = self.solenoids[23]["spatial"]["placements"][0]
+		self.assertEqual("validated", placement["provenance"]["status"])
+		self.assertLess(math.dist((placement["x"], placement["y"]), (1254 / 1864, 1471 / 4096)), 0.001)
+		self.assertEqual((0.672502, 0.359429), (placement["x"], placement["y"]))
+		root = os.environ.get("PINMAME_VPX_SOURCES_ROOT")
+		if not root:
+			self.skipTest("retained VPX sources are not configured")
+		extraction = Path(root) / "williams" / "white-water-1993" / "extracted-vpxtool"
+		dome = load_json(extraction / "gameitems" / "Primitive.Primitive77.json")["Primitive"]["position"]
+		self.assertEqual((round(dome["x"] / 952, 6), round(dome["y"] / 2092, 6)), (placement["x"], placement["y"]))
+		script = (extraction / "script.vbs").read_text(encoding="utf-8", errors="replace")
+		self.assertRegex(script, r'(?m)^\s*SolModCallback\(23\)\s*=\s*"Flasherset23"')
+		self.assertRegex(script, r"(?m)^\s*Sub Flasherset23\(value\).*Flasherlight23_Timer.*End Sub")
+		self.assertRegex(script, r"(?is)Sub Flasherlight23_Timer\(\).*?Primitive77.*?End Sub")
+
+	def test_flashers_21_and_22_are_observed(self) -> None:
+		# 21 sits at its wire hole, in pixels of the table's 1864x4096 picture of the bare playfield, and
+		# 22 at the table's dome Flasherbase22; the bulbs stand beside the one and near the other.
+		for address, expected in {
+			21: (round(98.9 / 1864, 6), round(1635.6 / 4096, 6)),
+			22: (round(111 / 952, 6), round(1262 / 2092, 6)),
+		}.items():
+			placement = self.solenoids[address]["spatial"]["placements"][0]
+			self.assertEqual(expected, (placement["x"], placement["y"]), address)
+			self.assertEqual("observed", placement["provenance"]["status"], address)
 
 	def test_lamp_17_physical_row_is_blank_and_lamp_37_bulb_is_44(self) -> None:
 		# Lamp 17's Lamp Locations row is genuinely blank (matching its own "every field blank" note);
@@ -276,24 +463,31 @@ class WhiteWaterDefinitionTests(unittest.TestCase):
 
 	def test_gi_playfield_strings_are_located_and_backbox_strings_are_cabinet(self) -> None:
 		for address in (0, 1, 2):
-			self.assertEqual("validated", self.gi[address]["spatial"]["status"], address)
-			placements = self.gi[address]["spatial"]["placements"]
-			self.assertEqual(self.gi[address]["physical"]["quantity"], len(placements), address)
-		self.assertEqual(29, len(self.gi[0]["spatial"]["placements"]))
-		self.assertEqual(11, len(self.gi[1]["spatial"]["placements"]))
-		self.assertEqual(21, len(self.gi[2]["spatial"]["placements"]))
+			self.assertEqual("observed", self.gi[address]["spatial"]["status"], address)
+			# No source counts the bulbs of a string, so the record carries none.
+			self.assertNotIn("quantity", self.gi[address]["physical"], address)
+		self.assertEqual(10, len(self.gi[0]["spatial"]["placements"]))
+		self.assertEqual(12, len(self.gi[1]["spatial"]["placements"]))
+		# Placement numbers published for the dropped ambient lights are not reused.
+		sockets = {
+			a: {int(p["id"].rsplit(".", 1)[1]): (p["x"], p["y"]) for p in self.gi[a]["spatial"]["placements"]} for a in (0, 1, 2)
+		}
+		self.assertEqual(GI_SOCKETS, sockets)
+		# The jet bumpers take #555 bulbs and the string is printed #44, so none is counted on it.
+		bumpers = {(p["x"], p["y"]) for a in (12, 13, 14) for p in self.solenoids[a]["spatial"]["placements"]}
+		self.assertFalse(bumpers & {(p["x"], p["y"]) for a in (0, 1, 2) for p in self.gi[a]["spatial"]["placements"]})
+		self.assertEqual(10, len(self.gi[2]["spatial"]["placements"]))
 		for address in (3, 4):
 			self.assertEqual("not_applicable", self.gi[address]["spatial"]["status"], address)
 			self.assertEqual("cabinet_or_service", self.gi[address]["spatial"]["reason"], address)
 			self.assertEqual(["cabinet.backbox"], self.gi[address]["roles"], address)
 
 	def test_every_spatial_placement_is_validated_or_observed_unique_and_in_range(self) -> None:
-		# Lamps 17 and 55 are the only devices whose spatial status is "observed"
-		# rather than "validated": their coordinates come from a confirmed
-		# world-space-baked-mesh formula that is unreconciled against the
-		# manual's own Lamp Locations balloon (about 0.10 normalized units away).
-		# Every other located device is fully validated.
-		observed_addresses = {17, 55}
+		# The string of each playfield G.I. bulb and five flasher positions rest on the table alone; two
+		# flashers sit at wire holes and the sign lamps rest on an extrapolated height.
+		observed = {("pinmame.output.solenoid", address) for address in (17, 18, 19, 20, 21, 22, 24)}
+		observed |= {("pinmame.output.lamp", address) for address in (17, 55)}
+		observed |= {("pinmame.output.gi", address) for address in (0, 1, 2)}
 		seen: set[str] = set()
 		located = 0
 		for device in list(self.definition["inputs"]) + list(self.definition["outputs"]):
@@ -301,11 +495,7 @@ class WhiteWaterDefinitionTests(unittest.TestCase):
 			if spatial is None or spatial["status"] == "not_applicable":
 				continue
 			binding = device.get("binding", {})
-			is_observed_lamp = (
-				binding.get("group") == "pinmame.output.lamp"
-				and binding.get("device") in observed_addresses
-			)
-			expected_status = "observed" if is_observed_lamp else "validated"
+			expected_status = "observed" if (binding.get("group"), binding.get("device")) in observed else "validated"
 			self.assertEqual(expected_status, spatial["status"], device["id"])
 			for placement in spatial["placements"]:
 				located += 1
@@ -561,8 +751,7 @@ class WhiteWaterRetainedEvidenceTests(unittest.TestCase):
 		# Independently re-derives the apron's own extents (should reproduce the table's own bounds)
 		# and three further control points against their already-validated device coordinates, the
 		# same evidence used to trust the world-space baked-mesh formula's scale/sign/axis mapping
-		# for lamps 17/55 (though not to promote those two lamps to "validated" -- see the review
-		# note below and in docs/archive/current-state-ledger-until-2026-10-01.md). "Rock3_Rightpopbumper" was dropped as a control point:
+		# for lamps 17/55. "Rock3_Rightpopbumper" was dropped as a control point:
 		# its own bounding box spans roughly 840 units of the table's ~2092-unit depth, so its
 		# centroid landing near switch 17 is not meaningful evidence of anything.
 		import curate_white_water as curator

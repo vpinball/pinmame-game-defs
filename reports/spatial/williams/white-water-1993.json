@@ -1,6 +1,9 @@
 {
   "blockers": [
-    "Lamps 17 (Lights Whirlpool) and 55 (Whirlpool Lit) drive dedicated image-cycling Primitives (Primitive99, Primitive100) whose position is recovered from the retained table's world-space baked-mesh convention rather than read off a declared position field. That formula is confirmed for scale/sign/axis mapping by the apron control point, but the manual's own Lamp Locations drawing places each address's balloon roughly 0.10 normalized units away from the mesh-derived coordinate (per an independent reviewer's local fit of that page to nine neighboring, already-validated lamp insert centers -- review.white-water.lamp-locations-fit, SHA-256 ced7819e3224 -- not independently reproduced here), and both meshes sit at a modeled height well above the playfield surface, consistent with an elevated emitter whose footprint differs from its balloon. This discrepancy is not reconciled, so both placements are recorded `observed` rather than `validated`. The drawing's own balloons at these two addresses carry no leader line, so re-measuring the same drawing again cannot settle the question further; what would settle it is a photograph of an unrestored physical playfield at the whirlpool-ramp entrance, or a second independently-authored VPX recreation of a different table lineage than the retained Flupper-based one, either of which could confirm or refute the mesh-derived coordinate against real hardware or an independent digitization. This is the only outstanding gap -- every other dimension this report audits, including the switch-matrix opto polarity sweep, is complete and validated with zero disagreement."
+    "General-illumination strings 1-3 (public 0-2): the sockets are known, but only the retained script puts them on strings. It fades the twenty Upper and Lower bulbs through its collections and Bulb17 directly; the other eleven Center sockets are inferred from its regional glows. The manual prints no bulb list per string, and one underside photograph seems to show the Lower string's yellow wire on left-side sockets that the script puts on the other strings. A closer underside photograph that shows the wire colors, or the ROM's G.I. test filmed on a real machine, would settle it, and with it the string of the three #555 jet-bumper bulbs, which no string places here.",
+    "Flashers 17, 18, 19, 20 and 24: each position is a table object that the drawing's leaderless balloon contradicts or does not check. Photographs of the rear corners, the Bigfoot figure and the Bigfoot cave with the bulbs visible would settle them.",
+    "Flashers 21 and 22: 21 is placed at its wire hole, up to about 0.05 from the bracketed bulb, and 22 at the table's dome, which a photograph supports only roughly. A photograph from straight above with both brackets in view would place the bulbs.",
+    "Lamps 17 and 55: photographs triangulate them onto the table's meshes, but no control near them is as high as the sign. A photograph from straight above, or one with a measured part above the sign, would settle them."
   ],
   "coordinate_convention": {
     "source_bounds": {
@@ -14,12 +17,11 @@
     "y": "y/2092; 0=rear/backglass, 1=apron/player"
   },
   "excluded_object_classes": [
-    "GImiddle member Light2 (normalized x=-0.041783, outside the 0..1 playfield bounds) -- table modeling anomaly, not a distinct physical bulb",
-    "GImiddle members l21b2..l21b6 -- brightness-doubling copies of lamp 21, not distinct GI bulbs",
-    "Flasherlight21/FlasherFlash21 helper objects (both outside the 0..1 playfield bounds); solenoid 21's placement uses the positioned Flasher16 object the same routine also toggles",
+    "GIupper, GImiddle and GIlower lights without a modeled bulb -- ambient glows, not sockets; l21b2..l21b6 are GImiddle glows near the RIVER targets, whose own sockets are placed from the playfield picture",
+    "Flasher16, Flasherlight21, FlasherFlash21 and Flasherlight22 -- glow sprites 0.20, 0.19 and 0.055 from the wire hole of flasher 21 (the first three) and 0.08 from the dome of 22",
     "Reflection-suffixed duplicates (l11b..l24b, l14b1, l21b1/l22b1/l23b1/l24b1) audited against their unsuffixed primaries and confirmed unused; every lamp placement in this report uses only the unsuffixed object",
-    "FlSolNNa/FlSolNNb and Flasher24-32 (all at negative normalized y, i.e. behind the translite) are the backbox-bulb helper objects for exactly the flashers whose printed complement includes a backbox bulb (8, 9, 15, 16, 17, 18, 20, and 24 -- objects exist only for these eight addresses, not for 19/21/22/23, which have no backbox bulb); every flasher placement in this report uses only the one playfield-positioned Light object its own script routine also toggles",
-    "FlasherFlash17/21/24 and Flasherflash18/19/22 (additive-blend 'flash1'/'redflash' quads, mostly is_visible=false) are large glow quads that cover their own flasher's position -- their own drag_points span well past the 0..1 playfield edge for five of the six (only Flasherflash19 stays fully in bounds) -- not a second physical bulb; every flasher placement in this report uses only the one primary Light/Flasher object (Flasherlight17-20/22-24, or Flasher16 for 21) its own script routine also toggles",
+    "FlSolNNa/FlSolNNb and Flasher24-32 (all at negative normalized y, i.e. behind the translite) are the backbox-bulb helper objects for exactly the flashers whose printed complement includes a backbox bulb (8, 9, 15, 16, 17, 18, 20, and 24 -- objects exist only for these eight addresses, not for 19/21/22/23, which have no backbox bulb); no flasher placement in this report uses them",
+    "FlasherFlash17/21/24 and Flasherflash18/19/22 (additive-blend 'flash1'/'redflash' quads, mostly is_visible=false) are large glow quads that cover their own flasher's position -- their own drag_points span well past the 0..1 playfield edge for five of the six (only Flasherflash19 stays fully in bounds) -- not a second physical bulb; every flasher placement in this report uses only the one primary Light/Flasher object (Flasherlight17, 20 and 24, dome bases 18, 19 and 22, dome Primitive77 for 23, and the measured hole for 21)",
     "Flasherlight17b (normalized x=0.758, y=0.272, genuinely on the playfield -- not off-table) is a secondary ambient-glow Light the script fades in at one-fifth the intensity of Flasherlight17 (script.vbs Flasherlight17_Timer); the manual's printed complement for solenoid 17 is exactly one playfield bulb (#89) plus one backbox bulb (#906), so this is a table-authored embellishment rather than a second physical socket, and Flasherlight17, the primary object, is used for the placement"
   ],
   "extraction": {
@@ -274,7 +276,7 @@
       }
     ]
   },
-  "placement_count": 196,
+  "placement_count": 167,
   "projections": [
     {
       "address": 86,
@@ -285,11 +287,6 @@
       "address": 87,
       "group": "pinmame.input.switch",
       "reason": "Projected onto the rotating Bigfoot figure (Primitive Primitive_BigFoot, table object center); see switch 86."
-    },
-    {
-      "address": 21,
-      "group": "pinmame.output.solenoid",
-      "reason": "Coordinate taken from Flasher16, the one positioned VPX object toggled by the retained script's Flasherset21 routine alongside the off-table Flasherlight21/FlasherFlash21 helper objects (both of which sit outside the 0..1 playfield bounds and are excluded as table-modeling anomalies)."
     },
     {
       "address": 25,
@@ -734,13 +731,13 @@
       "address": 17,
       "group": "pinmame.output.lamp",
       "object": "Primitive99",
-      "reason": "Drives a dedicated image-cycling Primitive whose own position/size/rot_and_tra fields are (0,0,0)/(1000,1000,1000)/(90,180,0), the retained table's world-space baked-mesh convention (shared by roughly forty other playfield-decoration Primitives). The coordinate is the bounding-box center of the Primitive's own exported OBJ mesh, scaled and axis-mapped per that convention (world_x = -1000 * mean(min,max) of vertex x; world_y = -1000 * mean(min,max) of vertex z). The apron control point reproduces the table's own bounds almost exactly, confirming the scale/sign/axis mapping; three further compact objects corroborate but do not prove placement-level accuracy (the left-slingshot plastic within 0.002 of its switch; the Bigfoot cave mesh 0.033 away; the plastic behind the whirlpool agreeing in x within 0.005 but off by 0.074 in y). The manual's own drawing places this address's balloon roughly 0.10 normalized units from the mesh-derived point, so the placement is recorded observed, not validated."
+      "reason": "Drives a dedicated image-cycling Primitive whose own position/size/rot_and_tra fields are (0,0,0)/(1000,1000,1000)/(90,180,0), the retained table's world-space baked-mesh convention (shared by roughly forty other playfield-decoration Primitives). The coordinate is the bounding-box center of the Primitive's own exported OBJ mesh, scaled and axis-mapped per that convention (world_x = -1000 * mean(min,max) of vertex x; world_y = -1000 * mean(min,max) of vertex z). The apron control point reproduces the table's own bounds almost exactly, confirming the scale/sign/axis mapping; three further compact objects corroborate but do not prove placement-level accuracy (the left-slingshot plastic within 0.002 of its switch; the Bigfoot cave mesh 0.033 away; the plastic behind the whirlpool agreeing in x within 0.005 but off by 0.074 in y). Triangulation from three photographs lands within 0.012 of the point and at the mesh's own height, but its controls reach no higher than the sign, so the point stays observed; the drawing's leaderless balloon, about 0.10 away, is not followed."
     },
     {
       "address": 55,
       "group": "pinmame.output.lamp",
       "object": "Primitive100",
-      "reason": "Drives a dedicated image-cycling Primitive whose own position/size/rot_and_tra fields are (0,0,0)/(1000,1000,1000)/(90,180,0), the retained table's world-space baked-mesh convention (shared by roughly forty other playfield-decoration Primitives). The coordinate is the bounding-box center of the Primitive's own exported OBJ mesh, scaled and axis-mapped per that convention (world_x = -1000 * mean(min,max) of vertex x; world_y = -1000 * mean(min,max) of vertex z). The apron control point reproduces the table's own bounds almost exactly, confirming the scale/sign/axis mapping; three further compact objects corroborate but do not prove placement-level accuracy (the left-slingshot plastic within 0.002 of its switch; the Bigfoot cave mesh 0.033 away; the plastic behind the whirlpool agreeing in x within 0.005 but off by 0.074 in y). The manual's own drawing places this address's balloon roughly 0.10 normalized units from the mesh-derived point, so the placement is recorded observed, not validated."
+      "reason": "Drives a dedicated image-cycling Primitive whose own position/size/rot_and_tra fields are (0,0,0)/(1000,1000,1000)/(90,180,0), the retained table's world-space baked-mesh convention (shared by roughly forty other playfield-decoration Primitives). The coordinate is the bounding-box center of the Primitive's own exported OBJ mesh, scaled and axis-mapped per that convention (world_x = -1000 * mean(min,max) of vertex x; world_y = -1000 * mean(min,max) of vertex z). The apron control point reproduces the table's own bounds almost exactly, confirming the scale/sign/axis mapping; three further compact objects corroborate but do not prove placement-level accuracy (the left-slingshot plastic within 0.002 of its switch; the Bigfoot cave mesh 0.033 away; the plastic behind the whirlpool agreeing in x within 0.005 but off by 0.074 in y). Triangulation from three photographs lands within 0.012 of the point and at the mesh's own height, but its controls reach no higher than the sign, so the point stays observed; the drawing's leaderless balloon, about 0.10 away, is not followed."
     }
   ]
 }
