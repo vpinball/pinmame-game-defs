@@ -1,0 +1,276 @@
+"""Placements measured by a photo register (tools/playfield_register.py) over one retained table's playfield picture.
+
+A machine's spatial module describes its game with a ``Game``: the two seeds, the retained table, who supplied
+each picture, and the plan that names a position for every placed device. This module turns that into
+placements, a spatial report and the check of the retained files.
+
+A position that bears a table object's name takes the object's coordinate, and only when the register checks
+that object. Every other position is the register's own measurement. A placement is ``validated`` when the
+position was measured on the table's playfield picture or inside a page's controls, and a page whose controls
+enclose the recorded coordinate confirms that coordinate within the seed's limit; otherwise it is ``observed``.
+A recorded coordinate farther than the limit from any page's read of the part stops the build.
+"""
+from __future__ import annotations
+
+import hashlib
+from collections import Counter
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Callable
+
+from build_external_evidence_manifest import check_manifest
+import playfield_register as register
+from pinmame_game_defs.jsonio import load_json
+from pinmame_game_defs.spatial import _item_point
+
+GROUPS = {"switch": "pinmame.input.switch", "lamp": "pinmame.output.lamp", "solenoid": "pinmame.output.solenoid"}
+ROLES = {"switch": "sensor", "lamp": "emitter", "solenoid": "effect"}
+GEOMETRY_FORMAT = "pinmame-table-geometry"
+MANIFEST_ALGORITHM = ("tools/build_external_evidence_manifest.py canonical sorted POSIX path/size/SHA256 entries, compact sorted-key JSON plus LF; "
+	"exclude only manifest.json/manifest.sha256")
+
+Key = tuple[str, int]
+
+
+@dataclass(frozen=True)
+class Table:
+	"""One retained table: its folder under the VPX root, its file, and the pins of its extraction."""
+	source: str
+	folder: Path
+	filename: str
+	sha256: str
+	size: int
+	manifest_sha256: str
+	file_count: int
+	byte_count: int
+	script_sha256: str
+
+	@property
+	def extraction(self) -> Path:
+		return self.folder / "extracted-vpxtool"
+
+
+@dataclass(frozen=True)
+class Game:
+	machine_id: str
+	title: str
+	driver: str
+	definition: Path
+	geometry: Path
+	geometry_sha256: str
+	register: Path
+	register_sha256: str
+	table: Table
+	# Part of a picture's path -> the source record it belongs to; exactly one part must match each picture.
+	page_sources: dict[str, str]
+	# Retained picture folders: (root variable, directory, manifest digest).
+	picture_folders: tuple[tuple[str, Path, str], ...]
+	# Every placed device -> its position name.
+	plan: dict[Key, str]
+	# What a position means where the device itself is not the measured part.
+	projections: dict[Key, str] = field(default_factory=dict)
+	# Sources beyond the pictures that a placement rests on.
+	extra_sources: dict[Key, tuple[str, ...]] = field(default_factory=dict)
+
+
+def sha(path: Path) -> str:
+	return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def read_seeds(game: Game, root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
+	for path, digest in ((game.geometry, game.geometry_sha256), (game.register, game.register_sha256)):
+		if not (root / path).is_file() or sha(root / path) != digest:
+			raise RuntimeError(f"spatial evidence absent or changed: {path}")
+	geometry, seed = load_json(root / game.geometry), load_json(root / game.register)
+	if geometry["format"] != GEOMETRY_FORMAT or {geometry["machine_id"], seed["machine_id"]} != {game.machine_id}:
+		raise RuntimeError("spatial seeds belong to another machine or format")
+	if (geometry["table_sha256"], geometry["extraction_manifest_sha256"]) != (game.table.sha256, game.table.manifest_sha256):
+		raise RuntimeError("the geometry seed was read from another table")
+	return geometry, seed
+
+
+def page_source(game: Game, page: dict[str, Any]) -> str:
+	matches = [source for part, source in game.page_sources.items() if part in page["image"]["path"]]
+	if len(matches) != 1:
+		raise RuntimeError(f"no single source for {page['image']['path']}")
+	return matches[0]
+
+
+def confirmed_inside(seed: dict[str, Any], objects: dict[str, register.Point], name: str, checks: list[dict[str, Any]], point: register.Point) -> bool:
+	"""Whether a page whose controls enclose ``point``, the recorded coordinate, confirms it; controls at the point are held out.
+
+	Every page's own read of the part must lie within the limit of ``point``. A check through ``like`` measures a
+	shift against other positions, so it confirms only a coordinate that is the measurement itself.
+	"""
+	item, confirmed = seed["positions"][name], False
+	pairs = {key: register._pairs(seed, key, objects) for key, page in seed["pages"].items() if page.get("frame") != "table"}
+	(measured,), _ = register._locate(seed, pairs, item["page"], [item["read"]], point)
+	if register.distance(measured, point) > seed["limit"]:
+		raise RuntimeError(f"{name}: the recorded coordinate lies {register.distance(measured, point):.4f} from its measurement")
+	for entry, check in zip(item["checks"], checks, strict=True):
+		if "page" not in entry:
+			continue
+		if "like" in entry:
+			near = name not in objects
+		else:
+			(seen,), _ = register._locate(seed, pairs, entry["page"], [entry["read"]], point)
+			if register.distance(seen, point) > seed["limit"]:
+				raise RuntimeError(f"{name}: the recorded coordinate lies {register.distance(seen, point):.4f} from {entry['page']}'s read of it")
+			near = True
+		if near and check["enclosed"]:
+			controls = [target for _, target in pairs.get(entry["page"], ()) if register.distance(target, point) >= register.HOLD_OUT]
+			confirmed |= not controls or register.inside(point, register.hull(controls))
+	return confirmed
+
+
+def positions(game: Game, root: Path) -> dict[str, Any]:
+	"""``{"register": ..., "positions": ...}``: every named position with its coordinate, basis, status, checks and sources."""
+	geometry, seed = read_seeds(game, root)
+	objects = {name: (o["x"], o["y"]) for name, o in geometry["objects"].items()}
+	measured = register.evaluate(seed, objects)
+	out: dict[str, dict[str, Any]] = {}
+	for name, item in measured["positions"].items():
+		pages = {item["page"], *(c["page"] for c in item["checks"] if "page" in c)}
+		refs = {page_source(game, seed["pages"][p]) for p in pages}
+		if name in objects:
+			if not any(c.get("object") == name for c in item["checks"]):
+				raise RuntimeError(f"{name}: the register does not check the table object")
+			x, y, basis = *objects[name], "table object, confirmed by the photo register"
+		else:
+			x, y, basis = item["x"], item["y"], "measured in the photo register"
+		enclosed = item["enclosed"] and confirmed_inside(seed, objects, name, item["checks"], (x, y))
+		out[name] = {"x": x, "y": y, "basis": basis, "status": "validated" if enclosed else "observed", "measured": {"page": item["page"], "x": item["x"], "y": item["y"]},
+			"checks": item["checks"], "sources": [game.table.source, *sorted(refs - {game.table.source})]}
+	return {"register": measured, "positions": out}
+
+
+def devices_by_key(definition: dict[str, Any]) -> dict[Key, dict[str, Any]]:
+	inverse = {v: k for k, v in GROUPS.items()}
+	return {(inverse[d["binding"]["group"]], d["binding"]["device"]): d for kind in ("inputs", "outputs") for d in definition[kind] if d["binding"]["group"] in inverse}
+
+
+def rows(game: Game, definition: dict[str, Any], root: Path) -> list[dict[str, Any]]:
+	known, devices, out = positions(game, root)["positions"], devices_by_key(definition), []
+	for (group, address), name in sorted(game.plan.items()):
+		position = known[name]
+		extra = [r for r in game.extra_sources.get((group, address), ()) if r not in position["sources"]]
+		row = {"group": group, "address": address, "device_id": devices[group, address]["id"], "placement_id": f"placement.{group}-{address}", "position": name,
+			"role": ROLES[group], "x": position["x"], "y": position["y"], "status": position["status"], "basis": position["basis"], "source_refs": [*position["sources"], *extra]}
+		if (group, address) in game.projections:
+			row["projection"] = game.projections[group, address]
+		out.append(row)
+	return out
+
+
+def apply(game: Game, definition: dict[str, Any], root: Path) -> dict[str, Any]:
+	"""Write every placement into ``definition``; a device left without a spatial disposition is an error."""
+	devices = devices_by_key(definition)
+	for row in rows(game, definition, root):
+		device = devices[row["group"], row["address"]]
+		if "spatial" in device:
+			raise RuntimeError(f"{device['id']} already carries a spatial disposition")
+		device["spatial"] = {"status": row["status"], "placements": [{"id": row["placement_id"], "role": row["role"], "space": "playfield", "x": row["x"], "y": row["y"],
+			"provenance": {"status": row["status"], "source_refs": row["source_refs"]}}]}
+		if "projection" in row:
+			physical = device.setdefault("physical", {})
+			physical["notes"] = (physical.get("notes", "") + f" Position: {row['projection']}.").strip()
+	missing = [d["id"] for kind in ("inputs", "outputs") for d in definition[kind] if "spatial" not in d]
+	if missing:
+		raise RuntimeError(f"devices without a spatial disposition: {missing}")
+	bounds = read_seeds(game, root)[0]["bounds"]
+	definition["machine"]["playfield"] = {"width": bounds["right"] - bounds["left"], "height": bounds["bottom"] - bounds["top"], "units": "vpx",
+		"provenance": {"status": "validated", "source_refs": [game.table.source]}}
+	return definition
+
+
+def report(game: Game, definition: dict[str, Any], root: Path) -> dict[str, Any]:
+	"""The audit of a finished machine. A placement that is not ``validated`` stops it."""
+	geometry, seed = read_seeds(game, root)
+	known, placed = positions(game, root), rows(game, definition, root)
+	open_rows = [r["placement_id"] for r in placed if r["status"] != "validated"]
+	if open_rows:
+		raise RuntimeError(f"placements without an enclosed confirmation: {open_rows}")
+	table = game.table
+	return {
+		"format": "pinmame-spatial-audit", "version": 1, "machine_id": game.machine_id, "status": f"validated and promoted to {game.definition.as_posix()}",
+		"coordinate_convention": {"space": "playfield", "source_bounds": geometry["bounds"], "x": f"x/{geometry['bounds']['right']}; 0=left, 1=right",
+			"y": f"y/{geometry['bounds']['bottom']}; 0=rear/backglass, 1=apron/player", "precision": "table objects six decimals, register measurements three"},
+		"table": {"path": (table.folder / table.filename).as_posix(), "sha256": table.sha256, "size": table.size, "transformation": geometry["transformation"]},
+		"extraction": {"path": table.extraction.as_posix(), "manifest_algorithm": MANIFEST_ALGORITHM, "manifest_sha256": table.manifest_sha256, "file_count": table.file_count,
+			"byte_count": table.byte_count},
+		"seeds": {game.geometry.as_posix(): game.geometry_sha256, game.register.as_posix(): game.register_sha256},
+		"picture_folders": {directory.as_posix(): digest for _, directory, digest in game.picture_folders},
+		"read_by": seed["read_by"], "retained_reads": seed["retained_artifacts"],
+		"register": {"limit": seed["limit"], "pages": {key: {"image": seed["pages"][key]["image"]["path"], "sha256": seed["pages"][key]["image"]["sha256"], "locator": seed["pages"][key]["locator"],
+			**values} for key, values in known["register"]["pages"].items()}},
+		"positions": {name: {k: v for k, v in item.items() if k != "sources"} for name, item in sorted(known["positions"].items())},
+		"counts": dict(sorted(Counter(r["group"] for r in placed).items())), "placement_count": len(placed), "placements": placed,
+		"projections": [{"placement_id": r["placement_id"], "projection": r["projection"]} for r in placed if "projection" in r],
+		"not_applicable": {d["id"]: d["spatial"]["reason"] for kind in ("inputs", "outputs", "displays") for d in definition[kind] if d["spatial"]["status"] == "not_applicable"},
+		"unresolved": [],
+	}
+
+
+def report_markdown(game: Game, data: dict[str, Any]) -> str:
+	counts = data["counts"]
+	lines = [f"# {game.title} spatial audit", "",
+		f"{counts['switch']} switches, {counts['lamp']} lamps and {counts['solenoid']} coils have one placement each, {data['placement_count']} in all, and every one is `validated`. "
+		"The JSON report lists every position with its checks.", "", "## Method", "",
+		"The frame is the retained table's own playfield picture, a scan of a real board that the table draws edge to edge, so a pixel divided by the picture's size is a table coordinate. "
+		"Every photograph and factory drawing is fitted to it by a homography through parts visible in both. A position is measured on one page and checked on others; "
+		f"generation fails when a check lies more than {data['register']['limit']} away. A table object supplies a coordinate only when the register confirms it. "
+		"A placement is `validated` only when a page whose controls surround it confirms it, with every control nearer than "
+		f"{register.HOLD_OUT} left out of the fit.", "", data["read_by"]["method"], "", data["read_by"]["verification"], "",
+		"| Page | Picture | Controls | Largest residual | Largest leave-one-out |", "| --- | --- | ---: | ---: | ---: |"]
+	for key, page in data["register"]["pages"].items():
+		lines.append(f"| `{key}` | {page['locator']} | {page['controls'] or 'frame'} | {page.get('residual_max', '-')} | {page.get('leave_one_out_max', '-')} |")
+	lines += ["", "## Projections", "", *(f"- `{p['placement_id']}`: {p['projection']}." for p in data["projections"]), ""]
+	return "\n".join(lines)
+
+
+def verify_external(game: Game, root: Path, configured_root: Callable[[str], Path | None]) -> None:
+	"""Check the retained table, extraction, pictures and reads under every configured root."""
+	geometry, seed = read_seeds(game, root)
+	variables = {"vpx-sources": "PINMAME_VPX_SOURCES_ROOT", "manuals": "PINMAME_MANUALS_ROOT", "review-artifacts": "PINMAME_REVIEW_ARTIFACTS_ROOT"}
+
+	def manifest(directory: Path, digest: str) -> None:
+		try:
+			found = check_manifest(directory, game.driver)
+		except (OSError, ValueError) as exc:
+			raise RuntimeError(f"spatial evidence manifest absent or changed: {directory}: {exc}") from exc
+		if found != digest:
+			raise RuntimeError(f"spatial evidence manifest absent or changed: {directory}")
+
+	if (review := configured_root(variables["review-artifacts"])) is not None:
+		manifest(review / seed["retained_artifacts"]["directory"], seed["retained_artifacts"]["manifest_sha256"])
+	for variable, directory, digest in game.picture_folders:
+		if (base := configured_root(variable)) is not None:
+			manifest(base / directory, digest)
+	table = game.table
+	if (vpx := configured_root(variables["vpx-sources"])) is not None:
+		source = vpx / table.folder / table.filename
+		if not source.is_file() or source.stat().st_size != table.size or sha(source) != table.sha256:
+			raise RuntimeError("retained spatial VPX absent or changed")
+		extracted = vpx / table.extraction
+		manifest(extracted, table.manifest_sha256)
+		files = load_json(extracted / "manifest.json")["files"]
+		if (len(files), sum(f["size"] for f in files)) != (table.file_count, table.byte_count) or sha(extracted / "script.vbs") != table.script_sha256:
+			raise RuntimeError("table extraction totals or script changed")
+		data, bounds = load_json(extracted / "gamedata.json"), geometry["bounds"]
+		if {k: data[k] for k in bounds} != bounds:
+			raise RuntimeError("table bounds changed")
+		for name, item in geometry["objects"].items():
+			path = extracted / item["file"]
+			if sha(path) != item["file_sha256"]:
+				raise RuntimeError(f"table object changed: {name}")
+			(kind, value), = load_json(path).items()
+			x, y, method = _item_point(kind, value)
+			if (kind, value["name"], method) != (item["type"], name, item["method"]) or (round(x, 4), round(y, 4)) != (item["raw_x"], item["raw_y"]) \
+					or (item["x"], item["y"]) != (round(x / bounds["right"], 6), round(y / bounds["bottom"], 6)):
+				raise RuntimeError(f"table object disagrees with the seed: {name}")
+	for page in seed["pages"].values():
+		base = configured_root(variables[page["image"]["root"]])
+		if base is not None:
+			path = base / page["image"]["path"]
+			if not path.is_file() or sha(path) != page["image"]["sha256"]:
+				raise RuntimeError(f"register picture absent or changed: {page['image']['path']}")

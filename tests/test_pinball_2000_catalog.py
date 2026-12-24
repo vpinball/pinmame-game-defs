@@ -71,12 +71,12 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Paragon's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 57,
+				"author_ready_count": 58,
 				"driver_count": 2981,
 				"game_count": 818,
 				"machine_count": 841,
 				"non_game_count": 23,
-				"partial_count": 758,
+				"partial_count": 757,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

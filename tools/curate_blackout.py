@@ -1,10 +1,10 @@
-"""Deterministic, deliberately partial Blackout (Williams, 1980) curation.
+"""Deterministic Blackout (Williams, 1980) curation.
 
 Authority: the instruction booklet and the instruction manual and drawing set for physical
 construction and wiring; the pinned PinMAME source for transport; the retained blkou_l1 harness runs
 for observed ROM behavior; the two pinned corpus scripts for runtime bindings. Placements come from
-one retained community table and stay `observed`; no lamp is placed because no public lamp in that
-table sits on a bulb.
+the photo register over a table built on the scan of a real playfield; the build refuses to finish
+while any of them is not validated.
 """
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ NVRAM_SHA = "f99409fbe04cff06460649a5b9a5befe6824aa9423f9d6578fa19410a012c9f1"
 HARNESS = runtime_evidence.HARNESS
 HARNESS_MANIFEST_SHA = "e5518329cebb092f177c4cac4096c15832f0b0828d1a163facc50dc88e85487f"
 OPDB_SHA = "690f784a7968987e39ef20e1aff7bd15ea0d67385bafb5556a027802d2032c93"
-DEFINITION = Path("machines/partial/williams/blackout-1980.json")
+DEFINITION = Path("machines/author-ready/williams/blackout-1980.json")
 SEED = Path("tools/seeds/williams/blackout-1980.json")
 KNOWLEDGE = Path("knowledge/williams/blackout-1980.md")
 REPORT = Path("reports/spatial/williams/blackout-1980.json")
@@ -64,6 +64,9 @@ REVISION_COMMITTED = "2026-10-25T20:16:49Z"
 SCRIPT_REVISION_COMMITTED = "2026-07-07T06:37:05Z"
 EXTRACTED = "2026-10-31T10:25:25Z"
 RUN_PERSISTED = "2026-10-31T10:50:36Z"
+TABLE_ACQUIRED = "2026-12-24T12:18:20Z"
+PHOTOS_ACQUIRED = "2026-12-24T11:46:39Z"
+IPDB_IMAGES_ACQUIRED = "2026-12-24T11:43:00Z"
 OPDB_ACQUIRED = "2026-08-14T17:53:43Z"
 MANUAL_RIGHTS = "NOASSERTION; retained for local research; original copyright retained; full document not redistributed"
 MANUAL_ATTRIBUTION = "Williams Electronics, Inc.; hosted by the Internet Pinball Database, retrieved from the Internet Archive's Wayback Machine"
@@ -78,7 +81,10 @@ CORE = "pinmame.system-6-current"
 SCRIPT = "vpx.blackout-sbr34-1-0-1"
 MOD_SCRIPT = "vpx.blackout-mod-s34-1-1"
 TABLE = spatial.TABLE
-EMBEDDED = spatial.EMBEDDED
+TABLE_SCRIPT = spatial.EMBEDDED
+EMBEDDED = "script.blackout-embedded"
+PINSIDE = spatial.PINSIDE
+IPDB_IMAGES = spatial.IPDB_IMAGES
 RUN = "runtime.blackout"
 
 # (filename, SHA-256, bytes, PDF pages, Wayback capture, revision, document type, acquisition time)
@@ -88,6 +94,10 @@ DOCUMENTS = {
 	DRAWINGS: ("Williams_1980_Blackout_Manual_with_paginated_schematics.pdf", "6872d8897436feb4cc5cd5d82634c5223d3d53287e4d3f85b235f5a6fc3f2dbf", 31087603, 23,
 		"20180814111822", "16P-495-101", "instruction manual and drawing set", "2026-10-31T10:14:49Z"),
 }
+# The older S34 v1.1 table, retained for its embedded script only.
+S34 = {"folder": Path("williams/blackout-1980"), "filename": "Blackout (Williams 1980)-S34 v1.1.vpx", "size": 32137216,
+	"sha256": "cc51bd61f64e8a614eb059c3f6cac183ab93d9e18d7088deb5c950f13534c4e3", "script_sha256": "4fe2fef60af899fc019e7a4adceab63c067e1e668448b3f704787cbbb08825b9",
+	"manifest_sha256": "89c90de651f993411e090234da2fe3306ae31e56fdb10c233e0620cbe72a2d71"}
 IPDB_PAGE = ("ipdb-317.html", "e2e18c1948b5684673b49d3b360b9a8ea1fee2bad33f9997dd61482f53e2399f", 29948)
 IPDB_ACQUIRED = "2026-10-31T10:15:24Z"
 SOURCE_FILES = {
@@ -129,7 +139,7 @@ LOCATORS = {
 	"script-bindings.md": "Embedded S34 v1.1 script lines 6-403, Mod - S34 v1.1 lines 43-76 and v1.0.1 - SBR34 lines 9-3640: solenoid callbacks, switch handlers, ball stacks, drop banks, the special-relay G.I. handlers and lamp bindings",
 	"solenoid-connections.md": "Booklet PDF page 9 / printed 9 Table 3 (every row, column and note) and PDF page 8 / printed 8 Figure 3 chart and locations; drawing set PDF page 21 right half / printed 25 Playfield Solenoid Wiring Diagram and left half / printed 24 cabinet coils",
 	"sound-board.md": "Drawing set PDF page 13 / printed 15/16 Sound Board Logic Diagram 16D-8224: DS1, R2/C2, R4/C4, the SR1 pull-ups, jumpers W4/W9 and IC10 PB5/PB6; the Electrical Adjustments; s6.h S6_COMPORTS and wmssnd.c s67s_cmd_w",
-	"spatial-method.md": "Retained table identity and extraction, every object and point method, the unplaced devices, the general-illumination bulbs and the not-applicable devices",
+	"spatial-method.md": "Retained SBR34 1.0.1 table identity, extraction and bounds, the photo register, the part that marks each device, and the not-applicable devices",
 	"switch-matrix.md": "Booklet PDF page 11 / printed 11 Figure 5 Switch Matrix (all 64 cells and headers) and PDF page 10 / printed 10 Figure 4 switch chart and locations; drawing set PDF page 22 left half / printed 26 Playfield Switch Wiring Diagram and PDF page 21 / printed 24 cabinet switches",
 }
 UNREVIEWED = {"identity.md", "script-bindings.md", "spatial-method.md"}
@@ -188,7 +198,6 @@ UNUSED_SOLENOIDS = {2: ("GRY-RED", "2P11-5, 8P3-18", "Q17"), 3: ("GRY-ORN", "2P1
 SPECIAL_SWITCHES = {17: 22, 18: 21, 19: 23, 20: 44, 21: 43}
 SPECIAL_WIRING = {17: ("ORN-BRN", "2P13-5, 8P3-5", "8SW65"), 18: ("ORN-RED", "2P13-3, 8P3-6", "8SW66"), 19: ("ORN-BLK", "2P13-2, 8P3-7", "8SW67"),
 	20: ("ORN-YEL", "2P13-4, 8P3-8", "8SW68"), 21: ("ORN-GRN", "2P13-8, 8P3-9", "8SW69")}
-MISSING = ["spatial_placement"]
 POLARITY = ("Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, "
 	"s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure.")
 
@@ -428,6 +437,8 @@ def inputs() -> list[dict[str, Any]]:
 
 
 LAMP_NOTES = {
+	25: "The booklet's lamp matrix names 25 RIGHT JET BUMPER. The SBR34 table draws its light l25 at the left bumper; that is a defect of the table.",
+	26: "The booklet's lamp matrix names 26 LEFT JET BUMPER. The SBR34 table draws its light l26 at the right bumper; that is a defect of the table.",
 	1: "The playfield shoot-again insert; lamp 63 is the backbox SAME PLAYER SHOOTS insert.",
 	11: "",
 	23: "Figure 6 prints this cell `CENTER 3 BANK ARROW` with no qualifier; the bulb list gives `(Center)`, which the record uses.",
@@ -437,7 +448,7 @@ LAMP_NOTES = {
 	44: "Figure 6 prints YELLOW, the bulb list Amber; the booklet's Top 3-Bank paragraph says the eject hole yellow lamp.",
 	46: "Lit when the eject hole green, yellow and red lamps are lit; when lit it doubles the eject hole value (booklet BLACKOUT paragraph). Entering the eject hole with it lit runs the special-relay sequence.",
 	56: ("The booklet's attract mode cycles 'all playfield lamps except for credit lamp'; the gameplay run's coin lit it and the start that used the only credit put it out. "
-		"Neither corpus script nor the embedded script binds lamp 56."),
+		"No retained script binds lamp 56. Its bulb stands in the round hole beside the left edge of the apron."),
 }
 
 
@@ -549,7 +560,7 @@ def outputs() -> list[dict[str, Any]]:
 				"state; no load is fitted.")}
 		elif address == 23:
 			d = base(solenoid_id(address), "Game On (Flipper Relay and Special Solenoid Enable)", "relay", "pinmame.output.solenoid", address, CORE, SOURCE, DRAWINGS, RUN)
-			d.update(roles=["cabinet.flipper-enable-relay"], spatial=na("internal_nonvisual", CORE, DRAWINGS), physical={"location": "backbox, driver board", "notes": (
+			d.update(roles=["cabinet.flipper-enable-relay"], spatial=na("cabinet_or_service", CORE, DRAWINGS), physical={"location": "backbox, driver board", "notes": (
 				"PinMAME's CORE_SSFLIPENSOL: the game-on line on the standard-solenoid PIA's CB2 (s6_gameon_w). It enables the six special solenoid drivers and, on the driver board, "
 				"relay Z1, whose contact grounds both flipper-button returns (2P12-1 ORN-VIO, 2P12-2 ORN-GRY). Table 3 has no row for it. The gameplay run energizes it 1.00 s after the "
 				"credit button and drops it 0.03 s after the ball roll tilt closes; entering Test 02 energizes it.")})
@@ -634,7 +645,7 @@ def document(identifier: str, names: list[str]) -> dict[str, Any]:
 
 def sources(root: Path) -> list[dict[str, Any]]:
 	common = {"license": "BSD-3-Clause", "attribution": "PinMAME contributors", "revision": REVISION, "acquired_at": REVISION_COMMITTED}
-	table = spatial.read_seed(root)["table"]
+	table = spatial.GAME.table
 	records = [
 		document(MANUAL, ["lamp-matrix.md", "switch-matrix.md", "solenoid-connections.md", "game-operation.md", "diagnostics.md", "cabinet-and-power.md"]),
 		document(DRAWINGS, ["lamp-wiring.md", "insert-board.md", "cabinet-and-power.md", "switch-matrix.md", "solenoid-connections.md", "game-operation.md", "sound-board.md"]),
@@ -672,22 +683,41 @@ def sources(root: Path) -> list[dict[str, Any]]:
 			"excerpts": [excerpt("script-bindings.md")]},
 		{"id": MOD_SCRIPT, "kind": "vpx_script", "uri": f"https://github.com/sverrewl/vpxtable_scripts/blob/{SCRIPT_REVISION}/{quote(mod_name, safe='/')}", "revision": SCRIPT_REVISION,
 			"sha256": mod_digest, "acquired_at": SCRIPT_REVISION_COMMITTED,
-			"locator": (f"{mod_name} in the same corpus, 782 lines, header 'Thalamus 2018-07-24'; the lineage of the retained table's embedded script, with the same bindings and "
+			"locator": (f"{mod_name} in the same corpus, 782 lines, header 'Thalamus 2018-07-24'; the lineage of the S34 v1.1 table's embedded script, with the same bindings and "
 				"UseSolenoids=2. It agrees with SBR34 on every address it binds."),
 			"license": "NOASSERTION", "attribution": "Thalamus (2018 revision) and the earlier S34 table author, who is not named in the script", "known_working": True,
 			"excerpts": [excerpt("script-bindings.md")]},
-		{"id": TABLE, "kind": "vpx_table", "uri": f"external:pinmame-vpx-sources/{table['path']}/{table['filename']}", "original_filename": table["filename"], "sha256": table["sha256"],
-			"acquired_at": table["acquired_at"],
-			"locator": (f"Community table (release label S34 v1.1; the embedded table info names no author) from the operator's read-only table archive, {table['size']} bytes; no download "
-				f"URL is asserted and it is not known to have been played. {table['extractor']} extraction {table['extraction']}: {table['file_count']} files, {table['byte_count']} bytes, "
-				f"manifest SHA-256 {table['manifest_sha256']} (tools/build_external_evidence_manifest.py). Bounds left 0, top 0, right 952, bottom 1974. The geometry source of every "
-				"observed placement."),
-			"license": "NOASSERTION", "attribution": "S34 table author, not named in the file; redistribution rights not granted", "rights": "NOASSERTION", "excerpts": [excerpt("spatial-method.md")]},
-		{"id": EMBEDDED, "kind": "vpx_script", "uri": f"external:pinmame-vpx-sources/{table['path']}/{table['extraction']}/script.vbs", "original_filename": "script.vbs",
-			"sha256": table["script_sha256"], "acquired_at": EXTRACTED,
-			"locator": ("The retained table's embedded script (S34 v1.1, ASCII, CRLF, 684 lines). It has the Mod - S34 v1.1 bindings: the one-ball bsTrough on 9, the eject saucer on 40, "
-				"both drop banks with AllDownSw 28 and 36, SolSpecial switching the GI collection from 15, and lamp bindings 1-10, 12-53, 55 and 57-64. It names each placed object."),
-			"license": "NOASSERTION", "attribution": "S34 table author, not named in the file", "known_working": False, "excerpts": [excerpt("script-bindings.md"), excerpt("spatial-method.md")]},
+		{"id": TABLE, "kind": "vpx_table", "uri": f"external:pinmame-vpx-sources/{(table.folder / table.filename).as_posix()}", "original_filename": table.filename, "sha256": table.sha256,
+			"acquired_at": TABLE_ACQUIRED,
+			"locator": (f"Community table downloaded from https://vpuniverse.com/files/file/9109-blackout-williams-1980-schlabber34/, {table.size} bytes. Its page says the dimensions, layout and "
+				f"posts follow a scan of a real playfield. vpxtool git:v0.33.3 extraction {table.extraction.as_posix()}: {table.file_count} files, {table.byte_count} bytes, manifest SHA-256 "
+				f"{table.manifest_sha256} (tools/build_external_evidence_manifest.py). Bounds left 0, top 0, right 952.9412, bottom 1976.471. Its playfield picture is the frame of the photo register."),
+			"license": "NOASSERTION", "attribution": "Schlabber34 and bord; playfield scan by Chris (download page credits); redistribution rights not granted", "rights": "NOASSERTION",
+			"excerpts": [excerpt("spatial-method.md")]},
+		{"id": TABLE_SCRIPT, "kind": "vpx_script", "uri": f"external:pinmame-vpx-sources/{(table.extraction / 'script.vbs').as_posix()}", "original_filename": "script.vbs",
+			"sha256": table.script_sha256, "acquired_at": TABLE_ACQUIRED,
+			"locator": ("Embedded script of the SBR34 1.0.1 table, 3759 lines. Apart from whitespace it differs from the corpus SBR34 script in four places: "
+				"it declares sw40_Hit twice (lines 648 and 674) and sw22_timer twice (784 and 822), where the corpus comments out the first sw40_Hit and names the second timer "
+				"sw23_timer, and two lines of its rubber physics leave out the vertical speed. It names the objects that the register "
+				"checks: the sw, tsw and psw handlers, the SpinnerRod primitives that follow sw18, sw37 and sw39, and Lampz.MassAssign for lamps 1-10 and 12-49."),
+			"license": "NOASSERTION", "attribution": "Schlabber34 and bord (download page credits)", "known_working": False, "excerpts": [excerpt("spatial-method.md")]},
+		{"id": PINSIDE, "kind": "human_review", "uri": "https://pinside.com/pinball/machine/blackout/gallery", "sha256": spatial.FOLDERS["threads"][2], "acquired_at": PHOTOS_ACQUIRED,
+			"locator": ("Owners' photographs of stripped boards, undersides and assembled playfields from Pinside forum posts and the Blackout gallery, retained at external:pinmame-manuals/"
+				f"{spatial.FOLDERS['threads'][1].as_posix()} (manifest SHA-256 {spatial.FOLDERS['threads'][2]}) and {spatial.FOLDERS['gallery'][1].as_posix()} (manifest SHA-256 "
+				f"{spatial.FOLDERS['gallery'][2]}); sources.json in each folder gives every picture's address and digest. The photo register names the pictures it measures."),
+			"license": "NOASSERTION", "attribution": "Pinside members; each post id is in its file name", "rights": "NOASSERTION; retained for local research, not redistributed",
+			"excerpts": [excerpt("spatial-method.md")]},
+		{"id": IPDB_IMAGES, "kind": "human_review", "uri": "https://www.ipdb.org/showpic.pl?id=317", "sha256": spatial.FOLDERS["ipdb"][2], "source_id": "ipdb:317", "acquired_at": IPDB_IMAGES_ACQUIRED,
+			"locator": (f"Pictures of IPDB machine 317 retained at external:pinmame-manuals/{spatial.FOLDERS['ipdb'][1].as_posix()}, manifest SHA-256 {spatial.FOLDERS['ipdb'][2]}. "
+				"image-9.jpg is the wired underside that the photo register measures."),
+			"license": "NOASSERTION", "attribution": "The Internet Pinball Database and its contributors", "rights": "NOASSERTION; retained for local research, not redistributed",
+			"excerpts": [excerpt("spatial-method.md")]},
+		{"id": EMBEDDED, "kind": "vpx_script", "uri": f"external:pinmame-vpx-sources/{S34['folder'].as_posix()}/extracted-vpxtool/script.vbs", "original_filename": "script.vbs",
+			"sha256": S34["script_sha256"], "acquired_at": EXTRACTED,
+			"locator": (f"Embedded script of the older community table {S34['filename']} (SHA-256 {S34['sha256']}, extraction manifest SHA-256 {S34['manifest_sha256']}), ASCII, CRLF, 684 lines. "
+				"It has the Mod - S34 v1.1 bindings: the one-ball bsTrough on 9, the eject saucer on 40, both drop banks with AllDownSw 28 and 36, SolSpecial switching the GI collection "
+				"from 15, and lamp bindings 1-10, 12-53, 55 and 57-64. No coordinate comes from that table."),
+			"license": "NOASSERTION", "attribution": "S34 table author, not named in the file", "known_working": False, "excerpts": [excerpt("script-bindings.md")]},
 	]
 	runtime = load_json(root / RUNTIME)
 	records.append({"id": RUN, "kind": "runtime_scenario", "uri": "repo:" + RUNTIME.as_posix(), "sha256": sha(root / RUNTIME), "revision": REVISION,
@@ -743,10 +773,10 @@ def build(root: Path = ROOT) -> dict[str, Any]:
 		"controller": {"platform": "pinmame.system-6", "hardware_generation": "0x20000", "inversion_applied_by_emulator": True},
 		"drivers": drivers(),
 		"inputs": inputs(), "outputs": outputs(), "displays": displays, "mechanisms": mechanisms(), "relationships": relationships,
-		"coverage": {"status": "partial", "missing": MISSING, "dimensions": {
+		"coverage": {"status": "author_ready", "missing": [], "dimensions": {
 			"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
-			"mechanisms": "observed", "variant_coverage": "validated", "recreation_knowledge": "observed", "spatial_placement": "observed"}},
-		"conflicts": [], "sources": sources(root), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "partial"}}
+			"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "validated"}},
+		"conflicts": [], "sources": sources(root), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "complete"}}
 	ids = [d["id"] for key in ("inputs", "outputs", "displays", "mechanisms", "relationships") for d in definition[key]]
 	if len(ids) != len(set(ids)):
 		raise RuntimeError("duplicate device identifiers")
@@ -755,11 +785,10 @@ def build(root: Path = ROOT) -> dict[str, Any]:
 
 KNOWLEDGE_TEXT = """# Blackout (Williams, 1980)
 
-Coverage remains **partial**: every requirement except spatial placement is met. Addresses,
-names, wiring, polarity, displays and mechanisms come from the instruction booklet and the
-instruction manual and drawing set, the pinned PinMAME source, four retained runs of the `blkou_l1`
-ROM and the two pinned corpus scripts. Placements are `observed` readings of one community table,
-and no lamp has a placement.
+Coverage is **author-ready**. Addresses, names, wiring, polarity, displays and mechanisms come from
+the instruction booklet and the instruction manual and drawing set, the pinned PinMAME source, four
+retained runs of the `blkou_l1` ROM and the two pinned corpus scripts. Placements are measured on the
+scan of a real playfield, or on photographs fitted to it, and each is confirmed on another picture.
 
 ## Identity
 
@@ -895,22 +924,27 @@ in `evidence/runtime/system-6/blackout-1980.json`, and every display frame it ci
 `tools/seeds/williams/blackout-1980-display-readings.json`. A run shows what a public address does
 under those conditions; it does not prove bulb counts or locations.
 
-## What would complete this record
+## Placements
 
-Spatial placement is the one open requirement:
+The frame is the playfield picture of the SBR34 1.0.1 table, which its authors made from the scan of a
+real board and on which they set every post. `reports/spatial/williams/blackout-1980.md` lists the ten
+images measured against it. A builder should know:
 
-- Lamps 1-10, 12-49 and 56 have no placement. The retained table draws every insert as a light with
-  no bulb, which marks no socket, and has no light for 56; no lamp-location drawing was measured. A
-  table that models the bulbs, or a measured factory playfield drawing, would supply them.
-- Switches 9, 19, 32 and 38 and solenoid 1 have no defensible position in the retained table; the
-  spatial report gives the reason for each.
-- Every placement is `observed` from one community table that is not known to have been played.
-  Measuring the callouts of Figure 3 and Figure 4 against the table would validate them.
+- Each spinner's sensor is placed at the hole through which its crank reaches the leaf switch below
+  the board. The blade hangs beside that hole, over the lane.
+- The two standups 19 and 38 are leaf switches behind rubbers. They are placed at their holes.
+- Lamps 25-27 are the cap lamps of the right, left and bottom jet bumper. The SBR34 table swaps 25
+  and 26; the booklet's matrix and the older S34 table agree with each other.
+- Lamp 56, the credits lamp, stands in a round hole beside the left edge of the apron. No retained
+  table or script drives it.
+- The tilt contact 32 hangs below the board near the right front corner.
+- The bulbs of the playfield's general illumination are not placed. The strings have no controller
+  address, and no source prints their count.
 """
 
 
 def verify_files(root: Path = ROOT) -> None:
-	spatial.read_seed(root)
+	spatial.read_seeds(root)
 	for name, digest in [*EXCERPTS.items(), *((image, digest) for image, digest, _ in IMAGES.values())]:
 		path = root / "evidence/excerpts" / MACHINE_ID / name
 		if not path.is_file() or sha(path) != digest:
@@ -933,25 +967,21 @@ def expected_artifacts(root: Path = ROOT) -> dict[Path, bytes]:
 
 
 def guard_destination(root: Path) -> None:
-	tail = DEFINITION.relative_to("machines/partial")
-	for directory in ["author-ready", "stubs"]:
+	tail = DEFINITION.relative_to("machines/author-ready")
+	for directory in ["partial", "stubs"]:
 		path = root / "machines" / directory / tail
 		if path.exists():
-			raise RuntimeError(f"refusing stale or author-ready destination: {path}")
-	path = root / DEFINITION
-	if path.exists():
-		try:
-			status = load_json(path)["coverage"]["status"]
-		except (ValueError, KeyError, TypeError) as exc:
-			raise RuntimeError(f"curator drift: invalid destination {DEFINITION}") from exc
-		if status == "author_ready":
-			raise RuntimeError("refusing to overwrite an existing author-ready artifact")
+			raise RuntimeError(f"a stale {directory} copy of the author-ready record exists: {path}")
 
 
 def regenerate(root: Path = ROOT) -> None:
+	"""Write every artifact. A changed author-ready definition is never overwritten: move it away first."""
 	guard_destination(root)
 	verify_external(root)
-	for relative, content in expected_artifacts(root).items():
+	artifacts = expected_artifacts(root)
+	if (root / DEFINITION).exists() and (root / DEFINITION).read_bytes() != artifacts[DEFINITION]:
+		raise RuntimeError(f"refusing to overwrite a changed author-ready definition: {DEFINITION}")
+	for relative, content in artifacts.items():
 		path = root / relative
 		path.parent.mkdir(parents=True, exist_ok=True)
 		path.write_bytes(content)
@@ -977,13 +1007,15 @@ def configured_root(variable: str) -> Path | None:
 
 def manifest_targets() -> list[tuple[str, Path, str]]:
 	"""(root variable, directory under that root, pinned manifest SHA-256) for each retained directory."""
-	table = load_json(ROOT / spatial.SEED)["table"]
-	return [("PINMAME_VPX_SOURCES_ROOT", Path(table["path"]) / table["extraction"], table["manifest_sha256"]),
-		("PINMAME_REVIEW_ARTIFACTS_ROOT", HARNESS, HARNESS_MANIFEST_SHA)]
+	table, reads = spatial.GAME.table, spatial.read_seeds(ROOT)[1]["retained_artifacts"]
+	return [("PINMAME_VPX_SOURCES_ROOT", table.extraction, table.manifest_sha256),
+		("PINMAME_VPX_SOURCES_ROOT", S34["folder"] / "extracted-vpxtool", S34["manifest_sha256"]),
+		("PINMAME_REVIEW_ARTIFACTS_ROOT", HARNESS, HARNESS_MANIFEST_SHA),
+		("PINMAME_REVIEW_ARTIFACTS_ROOT", Path(reads["directory"]), reads["manifest_sha256"]), *spatial.FOLDERS.values()]
 
 
 def write_manifests() -> None:
-	"""Write the canonical manifests of the retained extraction and harness directories; refuse a result that differs from the pin."""
+	"""Write the canonical manifest of every retained directory; refuse a result that differs from the pin."""
 	for variable, relative, pinned in manifest_targets():
 		root = configured_root(variable)
 		if root is None:
@@ -1040,6 +1072,14 @@ def verify_external(root: Path = ROOT) -> None:
 		if members != ROM_MEMBERS:
 			raise RuntimeError("ROM members differ from the pinned s6games.c declarations")
 	spatial.verify_external(root, configured_root)
+	vpx = configured_root("PINMAME_VPX_SOURCES_ROOT")
+	if vpx is not None:
+		source = vpx / S34["folder"] / S34["filename"]
+		if not source.is_file() or source.stat().st_size != S34["size"] or sha(source) != S34["sha256"]:
+			raise RuntimeError("retained S34 table absent or changed")
+		extracted = vpx / S34["folder"] / "extracted-vpxtool"
+		if check_manifest(extracted, GAME) != S34["manifest_sha256"] or sha(extracted / "script.vbs") != S34["script_sha256"]:
+			raise RuntimeError("retained S34 extraction or script changed")
 
 
 def main() -> None:
@@ -1047,18 +1087,18 @@ def main() -> None:
 	mode = parser.add_mutually_exclusive_group(required=True)
 	mode.add_argument("--check", action="store_true")
 	mode.add_argument("--regenerate", action="store_true")
-	mode.add_argument("--write-manifests", action="store_true", help="rewrite the retained extraction and harness manifests and require the pinned digests")
+	mode.add_argument("--write-manifests", action="store_true", help="rewrite the manifests of the retained evidence and require the pinned digests")
 	args = parser.parse_args()
 	if args.check:
 		check()
 		verify_external()
-		print("Blackout definition, seed, knowledge, excerpts, runtime evidence and spatial blockers match.")
+		print("Blackout definition, seed, knowledge, excerpts, runtime evidence and spatial audit match.")
 	elif args.write_manifests:
 		write_manifests()
-		print("Blackout extraction and harness manifests rewritten and match their pins.")
+		print("Blackout evidence manifests rewritten and match their pins.")
 	else:
 		regenerate()
-		print("Regenerated Blackout partial artifacts.")
+		print("Regenerated Blackout artifacts.")
 
 
 if __name__ == "__main__":

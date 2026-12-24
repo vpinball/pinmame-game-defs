@@ -9,17 +9,15 @@
     "dimensions": {
       "address_enumeration": "validated",
       "catalog_identity": "validated",
-      "mechanisms": "observed",
+      "mechanisms": "validated",
       "physical_wiring": "validated",
-      "recreation_knowledge": "observed",
+      "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "observed",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -1026,7 +1024,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Ball-presence contact: closed while a drained ball rests in the outhole. In the gameplay run a closure fires the 3-bank resets 4 and 5 and then ball release 1 1.06 s later. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial unresolved: The outhole switch has no sensor object: the script's one-ball bsTrough stack sets 9 from the hit handler of the invisible Drain kicker (414.0, 1827.5), a script drain, and Figure 4's dashed 09 callout was not measured."
+        "notes": "Ball-presence contact: closed while a drained ball rests in the outhole. In the gameplay run a closure fires the 3-bank resets 4 and 5 and then ball release 1 1.06 s later. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the outhole opening in the board, which the drained ball rests in."
       },
       "provenance": {
         "source_refs": [
@@ -1034,6 +1032,26 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-9",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.563,
+            "y": 0.944
+          }
         ],
         "status": "validated"
       },
@@ -1071,7 +1089,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Scores 2,000 (switch chart). Figure 4 draws it in the left outlane. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object sw10 (center); observed only, no drawing check."
+        "notes": "Scores 2,000 (switch chart). Figure 4 draws it in the left outlane. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure."
       },
       "provenance": {
         "source_refs": [
@@ -1088,18 +1106,21 @@
             "id": "placement.switch-10",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.045044,
-            "y": 0.702449
+            "x": 0.057161,
+            "y": 0.735775
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1135,7 +1156,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Bottom one of the five green standup targets, 2,000 or 5,000 when lit. Making all five scores 10,000 and lights eject-hole green lamp 43 (booklet Green Targets paragraph; the gameplay run lit 43 on the fifth). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object sw11 (position); observed only, no drawing check."
+        "notes": "Bottom one of the five green standup targets, 2,000 or 5,000 when lit. Making all five scores 10,000 and lights eject-hole green lamp 43 (booklet Green Targets paragraph; the gameplay run lit 43 on the fifth). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure."
       },
       "provenance": {
         "source_refs": [
@@ -1152,18 +1173,21 @@
             "id": "placement.switch-11",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.073398,
-            "y": 0.495251
+            "x": 0.085604,
+            "y": 0.528251
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1199,7 +1223,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object sw12 (position); observed only, no drawing check."
+        "notes": "Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure."
       },
       "provenance": {
         "source_refs": [
@@ -1216,18 +1240,21 @@
             "id": "placement.switch-12",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.083246,
-            "y": 0.467705
+            "x": 0.094504,
+            "y": 0.499099
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1263,7 +1290,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object sw13 (position); observed only, no drawing check."
+        "notes": "Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure."
       },
       "provenance": {
         "source_refs": [
@@ -1280,18 +1307,21 @@
             "id": "placement.switch-13",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.09375,
-            "y": 0.439083
+            "x": 0.103475,
+            "y": 0.470067
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1327,7 +1357,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object sw14 (position); observed only, no drawing check."
+        "notes": "Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure."
       },
       "provenance": {
         "source_refs": [
@@ -1344,18 +1374,21 @@
             "id": "placement.switch-14",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.102153,
-            "y": 0.411221
+            "x": 0.112516,
+            "y": 0.440467
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1391,7 +1424,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Top green standup target. Figure 5 prints this cell `5 BANK #5 (TOP)`; the switch chart and the wiring sheet's list call it a green target, which the record follows. The wiring sheet draws 8SW15 in lighter print. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object sw15 (position); observed only, no drawing check."
+        "notes": "Top green standup target. Figure 5 prints this cell `5 BANK #5 (TOP)`; the switch chart and the wiring sheet's list call it a green target, which the record follows. The wiring sheet draws 8SW15 in lighter print. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure."
       },
       "provenance": {
         "source_refs": [
@@ -1408,18 +1441,21 @@
             "id": "placement.switch-15",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.111345,
-            "y": 0.384245
+            "x": 0.121334,
+            "y": 0.41175
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1563,7 +1599,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Scores 100. With the upper right spinner 37 it makes the spinner loop that collects and advances the left spinner lamps 33-36 (booklet Spinner Loop paragraph). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object Spinner3 (center); observed only, no drawing check."
+        "notes": "Scores 100. With the upper right spinner 37 it makes the spinner loop that collects and advances the left spinner lamps 33-36 (booklet Spinner Loop paragraph). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the hole through which the spinner's crank reaches the leaf switch below the board, not the blade above it."
       },
       "provenance": {
         "source_refs": [
@@ -1580,18 +1616,20 @@
             "id": "placement.switch-18",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.124601,
-            "y": 0.312809
+            "x": 0.076,
+            "y": 0.342
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1627,7 +1665,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Scores 50. The retained table and both corpus scripts model it as a rubber hit contact; no assembly drawing was read. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial unresolved: The retained table models the Left Spinner Standup as a rubber Wall whose one slingshot edge pulses 19 (sw19_Slingshot); the edge is where the table counts a rubber hit, not where the leaf switch is, and Figure 4 was not measured. Candidate geometry is listed in the spatial report."
+        "notes": "Scores 50. The retained table and both corpus scripts model it as a rubber hit contact; no assembly drawing was read. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the hole in the board behind the rubber, where the leaf switch stands."
       },
       "provenance": {
         "source_refs": [
@@ -1635,6 +1673,28 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-19",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.169,
+            "y": 0.281
+          }
         ],
         "status": "validated"
       },
@@ -1672,7 +1732,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Scores 1,000 and advances the bonus; with the center 3-bank it controls the jet bumper lamps (booklet). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object sw20 (position); observed only, no drawing check."
+        "notes": "Scores 1,000 and advances the bonus; with the center 3-bank it controls the jet bumper lamps (booklet). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure."
       },
       "provenance": {
         "source_refs": [
@@ -1689,18 +1749,20 @@
             "id": "placement.switch-20",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.152705,
-            "y": 0.173442
+            "x": 0.147569,
+            "y": 0.185834
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1736,7 +1798,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Scoring contact of the right jet bumper; PinMAME also uses it as the special-switch slot for solenoid 18. The factory's direct-drive special contact is 8SW66 on the special-switch harness, which is not a public input. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: assembly sensor projection from retained-table object Bumper2 (center); observed only, no drawing check."
+        "notes": "Scoring contact of the right jet bumper; PinMAME also uses it as the special-switch slot for solenoid 18. The factory's direct-drive special contact is 8SW66 on the special-switch harness, which is not a public input. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the jet bumper's centre."
       },
       "provenance": {
         "source_refs": [
@@ -1753,18 +1815,20 @@
             "id": "placement.switch-21",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.519564,
-            "y": 0.224481
+            "x": 0.525505,
+            "y": 0.24571
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1800,7 +1864,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Scoring contact of the left jet bumper; special-switch slot for solenoid 17 (factory special contact 8SW65). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: assembly sensor projection from retained-table object Bumper1 (center); observed only, no drawing check."
+        "notes": "Scoring contact of the left jet bumper; special-switch slot for solenoid 17 (factory special contact 8SW65). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the jet bumper's centre."
       },
       "provenance": {
         "source_refs": [
@@ -1817,18 +1881,20 @@
             "id": "placement.switch-22",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.301864,
-            "y": 0.222328
+            "x": 0.312346,
+            "y": 0.244191
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1864,7 +1930,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Scoring contact of the bottom jet bumper; special-switch slot for solenoid 19 (factory special contact 8SW67). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: assembly sensor projection from retained-table object Bumper3 (center); observed only, no drawing check."
+        "notes": "Scoring contact of the bottom jet bumper; special-switch slot for solenoid 19 (factory special contact 8SW67). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the jet bumper's centre."
       },
       "provenance": {
         "source_refs": [
@@ -1881,18 +1947,20 @@
             "id": "placement.switch-23",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.401917,
-            "y": 0.3106
+            "x": 0.412198,
+            "y": 0.333704
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -1982,7 +2050,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Closed while the target is down. Center 3-bank reset 4 raises the bank. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object sw25 (position); observed only, no drawing check."
+        "notes": "Closed while the target is down. Center 3-bank reset 4 raises the bank. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the drop target in its slot; the contact that reads it is on the target bank below the board."
       },
       "provenance": {
         "source_refs": [
@@ -1999,18 +2067,20 @@
             "id": "placement.switch-25",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.349659,
-            "y": 0.380509
+            "x": 0.354971,
+            "y": 0.406179
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2046,7 +2116,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Closed while the target is down. Center 3-bank reset 4 raises the bank. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object sw26 (position); observed only, no drawing check."
+        "notes": "Closed while the target is down. Center 3-bank reset 4 raises the bank. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the drop target in its slot; the contact that reads it is on the target bank below the board."
       },
       "provenance": {
         "source_refs": [
@@ -2063,18 +2133,20 @@
             "id": "placement.switch-26",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.409533,
-            "y": 0.385195
+            "x": 0.415308,
+            "y": 0.410347
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2110,7 +2182,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Closed while the target is down. Center 3-bank reset 4 raises the bank. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object sw27 (position); observed only, no drawing check."
+        "notes": "Closed while the target is down. Center 3-bank reset 4 raises the bank. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the drop target in its slot; the contact that reads it is on the target bank below the board."
       },
       "provenance": {
         "source_refs": [
@@ -2127,18 +2199,20 @@
             "id": "placement.switch-27",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.472295,
-            "y": 0.389754
+            "x": 0.475023,
+            "y": 0.414863
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2174,7 +2248,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "The bank's series switch, one matrix contact 8SW28 with its own diode. The ROM treats the bank as made when it closes: in the gameplay run the reset 4 fired at the closure and not while the three targets were down with 28 open. The embedded script sets 28 while 25-27 are all down. Making the bank lights eject-hole red lamp 45. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: assembly sensor projection from retained-table object sw25, sw26, sw27 (object centroid); observed only, no drawing check."
+        "notes": "The bank's series switch, one matrix contact 8SW28 with its own diode. The ROM treats the bank as made when it closes: in the gameplay run the reset 4 fired at the closure and not while the three targets were down with 28 open. The embedded script sets 28 while 25-27 are all down. Making the bank lights eject-hole red lamp 45. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the middle of the slot of the bank whose series contact it is."
       },
       "provenance": {
         "source_refs": [
@@ -2191,18 +2265,20 @@
             "id": "placement.switch-28",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.410495,
-            "y": 0.385153
+            "x": 0.42,
+            "y": 0.409
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2238,7 +2314,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Top rollover \"1\", 1,000 and a bonus advance; lights lamp 28. Spotting \"1-2-3\" advances the bonus multiplier, and the right flipper rotates the lit lamps (Lane Change). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object sw29 (center); observed only, no drawing check."
+        "notes": "Top rollover \"1\", 1,000 and a bonus advance; lights lamp 28. Spotting \"1-2-3\" advances the bonus multiplier, and the right flipper rotates the lit lamps (Lane Change). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure."
       },
       "provenance": {
         "source_refs": [
@@ -2255,18 +2331,21 @@
             "id": "placement.switch-29",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.26228,
-            "y": 0.126038
+            "x": 0.269532,
+            "y": 0.142436
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2302,7 +2381,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Top rollover \"2\", 1,000; lights lamp 29. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object sw30 (center); observed only, no drawing check."
+        "notes": "Top rollover \"2\", 1,000; lights lamp 29. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure."
       },
       "provenance": {
         "source_refs": [
@@ -2319,18 +2398,21 @@
             "id": "placement.switch-30",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.369069,
-            "y": 0.127134
+            "x": 0.376332,
+            "y": 0.142423
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2366,7 +2448,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Top rollover \"3\", 1,000; lights lamp 30. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object sw31 (center); observed only, no drawing check."
+        "notes": "Top rollover \"3\", 1,000; lights lamp 30. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure."
       },
       "provenance": {
         "source_refs": [
@@ -2383,18 +2465,21 @@
             "id": "placement.switch-31",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.476091,
-            "y": 0.126675
+            "x": 0.483787,
+            "y": 0.141945
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2430,7 +2515,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Playfield tilt contact; the first closure tilts (booklet Tilts paragraph). Figure 4 prints 32 near the base of the right flipper. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial unresolved: The playfield tilt has no table object or script binding; Figure 4 prints 32 near the base of the right flipper but its callout was not measured, and a nudge helper is not its contact.",
+        "notes": "Playfield tilt contact; the first closure tilts (booklet Tilts paragraph). Figure 4 prints 32 near the base of the right flipper. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure.",
         "switch_type": "tilt"
       },
       "provenance": {
@@ -2439,6 +2524,26 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-32",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.86,
+            "y": 0.853
+          }
         ],
         "status": "validated"
       },
@@ -2476,7 +2581,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Closed while the target is down. Top 3-bank reset 5 raises the bank; the top 3-bank targets advance the bonus. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object sw33 (position); observed only, no drawing check."
+        "notes": "Closed while the target is down. Top 3-bank reset 5 raises the bank; the top 3-bank targets advance the bonus. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the drop target in its slot; the contact that reads it is on the target bank below the board."
       },
       "provenance": {
         "source_refs": [
@@ -2493,18 +2598,21 @@
             "id": "placement.switch-33",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.659864,
-            "y": 0.075058
+            "x": 0.667666,
+            "y": 0.08896
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2540,7 +2648,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Closed while the target is down. Top 3-bank reset 5 raises the bank. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object sw34 (position); observed only, no drawing check."
+        "notes": "Closed while the target is down. Top 3-bank reset 5 raises the bank. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the drop target in its slot; the contact that reads it is on the target bank below the board."
       },
       "provenance": {
         "source_refs": [
@@ -2557,18 +2665,21 @@
             "id": "placement.switch-34",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.707336,
-            "y": 0.092458
+            "x": 0.715857,
+            "y": 0.107009
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2604,7 +2715,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Closed while the target is down. Top 3-bank reset 5 raises the bank. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object sw35 (position); observed only, no drawing check."
+        "notes": "Closed while the target is down. Top 3-bank reset 5 raises the bank. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the drop target in its slot; the contact that reads it is on the target bank below the board."
       },
       "provenance": {
         "source_refs": [
@@ -2621,18 +2732,21 @@
             "id": "placement.switch-35",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.755249,
-            "y": 0.110249
+            "x": 0.762982,
+            "y": 0.125205
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2668,7 +2782,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "The top bank's series switch 8SW36. In the gameplay run the reset 5 fired 0.015 s after it closed, and making the bank lit eject-hole yellow lamp 44 and BLACKOUT 46. The embedded script sets 36 while 33-35 are all down. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: assembly sensor projection from retained-table object sw33, sw34, sw35 (object centroid); observed only, no drawing check."
+        "notes": "The top bank's series switch 8SW36. In the gameplay run the reset 5 fired 0.015 s after it closed, and making the bank lit eject-hole yellow lamp 44 and BLACKOUT 46. The embedded script sets 36 while 33-35 are all down. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the middle of the slot of the bank whose series contact it is."
       },
       "provenance": {
         "source_refs": [
@@ -2685,18 +2799,20 @@
             "id": "placement.switch-36",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.707483,
-            "y": 0.092588
+            "x": 0.719,
+            "y": 0.107
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2732,7 +2848,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Scores 100, or 1,000 when lit (lamp 41). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object Spinner1 (center); observed only, no drawing check."
+        "notes": "Scores 100, or 1,000 when lit (lamp 41). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the hole through which the spinner's crank reaches the leaf switch below the board, not the blade above it."
       },
       "provenance": {
         "source_refs": [
@@ -2749,18 +2865,21 @@
             "id": "placement.switch-37",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.85476,
-            "y": 0.116341
+            "x": 0.813,
+            "y": 0.111
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2796,7 +2915,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Scores 50. The retained table and both corpus scripts model it as a rubber hit contact; no assembly drawing was read. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial unresolved: The retained table models the Middle Right Standup as a rubber Wall whose one slingshot edge pulses 38 (sw38_Slingshot); the edge is where the table counts a rubber hit, not where the leaf switch is, and Figure 4 was not measured. Candidate geometry is listed in the spatial report."
+        "notes": "Scores 50. The retained table and both corpus scripts model it as a rubber hit contact; no assembly drawing was read. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the hole in the board behind the rubber, where the leaf switch stands."
       },
       "provenance": {
         "source_refs": [
@@ -2804,6 +2923,28 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-38",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.775,
+            "y": 0.34
+          }
         ],
         "status": "validated"
       },
@@ -2841,7 +2982,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Scores 100, or 1,000 when lit (lamp 42). The wiring sheet's matrix drawing leaves the column 5, row 7 position empty (no 8SW39), while its own switch list, Figure 5, the chart, the Test 03 run and both scripts carry 39; the omission is a drafting gap, not a missing switch. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object Spinner2 (center); observed only, no drawing check."
+        "notes": "Scores 100, or 1,000 when lit (lamp 42). The wiring sheet's matrix drawing leaves the column 5, row 7 position empty (no 8SW39), while its own switch list, Figure 5, the chart, the Test 03 run and both scripts carry 39; the omission is a drafting gap, not a missing switch. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the hole through which the spinner's crank reaches the leaf switch below the board, not the blade above it."
       },
       "provenance": {
         "source_refs": [
@@ -2858,18 +2999,21 @@
             "id": "placement.switch-39",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.822137,
-            "y": 0.375003
+            "x": 0.788,
+            "y": 0.384
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2905,7 +3049,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Ball-presence contact of the eject hole: closed while a ball rests in it. Solenoid 6 kicks it out; with BLACKOUT lit, entering it runs the special-relay sequence first (see the knowledge note). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object sw40 (center); observed only, no drawing check."
+        "notes": "Ball-presence contact of the eject hole: closed while a ball rests in it. Solenoid 6 kicks it out; with BLACKOUT lit, entering it runs the special-relay sequence first (see the knowledge note). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the eject hole; the contact that senses the ball is on the kicker assembly below it."
       },
       "provenance": {
         "source_refs": [
@@ -2922,18 +3066,21 @@
             "id": "placement.switch-40",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.82128,
-            "y": 0.487486
+            "x": 0.818189,
+            "y": 0.508232
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -2969,7 +3116,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Scores 2,000; the right outlane. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object sw41 (center); observed only, no drawing check."
+        "notes": "Scores 2,000; the right outlane. Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure."
       },
       "provenance": {
         "source_refs": [
@@ -2986,18 +3133,21 @@
             "id": "placement.switch-41",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.854675,
-            "y": 0.710759
+            "x": 0.853403,
+            "y": 0.735355
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -3033,7 +3183,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Scores 1,000, or 3,000 when lit (lamp 32). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object sw42 (center); observed only, no drawing check."
+        "notes": "Scores 1,000, or 3,000 when lit (lamp 32). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure."
       },
       "provenance": {
         "source_refs": [
@@ -3050,18 +3200,21 @@
             "id": "placement.switch-42",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.786988,
-            "y": 0.687844
+            "x": 0.785509,
+            "y": 0.712477
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -3097,7 +3250,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Scoring contact of the right kicker (slingshot), 10; special-switch slot for solenoid 21 (factory special contact 8SW69, drawn as two contacts in parallel). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: assembly sensor projection from retained-table object RightSlingShot (slingshot edge midpoint); observed only, no drawing check."
+        "notes": "Scoring contact of the right kicker (slingshot), 10; special-switch slot for solenoid 21 (factory special contact 8SW69, drawn as two contacts in parallel). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the slot of the kicker arm in the board; its two leaf contacts stand on either side of the slot."
       },
       "provenance": {
         "source_refs": [
@@ -3114,18 +3267,20 @@
             "id": "placement.switch-43",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.680023,
-            "y": 0.674585
+            "x": 0.699,
+            "y": 0.708
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -3161,7 +3316,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Scoring contact of the left kicker (slingshot), 10; special-switch slot for solenoid 20 (factory special contact 8SW68, drawn as two contacts in parallel). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: assembly sensor projection from retained-table object LeftSlingShot (slingshot edge midpoint); observed only, no drawing check."
+        "notes": "Scoring contact of the left kicker (slingshot), 10; special-switch slot for solenoid 20 (factory special contact 8SW68, drawn as two contacts in parallel). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Position: the slot of the kicker arm in the board; its two leaf contacts stand on either side of the slot."
       },
       "provenance": {
         "source_refs": [
@@ -3178,18 +3333,20 @@
             "id": "placement.switch-44",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.220967,
-            "y": 0.671739
+            "x": 0.208,
+            "y": 0.708
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -3225,7 +3382,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Scores 1,000, or 3,000 when lit (lamp 31). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure. Spatial: direct sensor from retained-table object sw45 (center); observed only, no drawing check."
+        "notes": "Scores 1,000, or 3,000 when lit (lamp 31). Normally open: the playfield switch sheet draws every matrix switch as an open contact in series with its diode, the cabinet sheet draws 7SW1-7SW8 the same way, s6.c returns the switch rows through core_getSwCol without inversion and blkou_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure."
       },
       "provenance": {
         "source_refs": [
@@ -3242,18 +3399,20 @@
             "id": "placement.switch-45",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.112114,
-            "y": 0.681047
+            "x": 0.124438,
+            "y": 0.711971
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -5337,7 +5496,7 @@
   ],
   "knowledge": {
     "path": "knowledge/williams/blackout-1980.md",
-    "status": "partial"
+    "status": "complete"
   },
   "machine": {
     "id": "williams.blackout.1980",
@@ -5348,15 +5507,15 @@
     "name": "Blackout",
     "opdb_id": "GRwYo-MQoPw",
     "playfield": {
-      "height": 1974,
+      "height": 1976.471,
       "provenance": {
         "source_refs": [
-          "geometry.blackout-s34"
+          "geometry.blackout-sbr34-1-0-1"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "units": "vpx",
-      "width": 952
+      "width": 952.9412
     },
     "year": 1980
   },
@@ -5686,7 +5845,7 @@
       "label": "Same Player Shoots Again (Playfield)",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B1 with its own diode 8D65; no cell draws more than one bulb. The playfield shoot-again insert; lamp 63 is the backbox SAME PLAYER SHOOTS insert. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B1 with its own diode 8D65; no cell draws more than one bulb. The playfield shoot-again insert; lamp 63 is the backbox SAME PLAYER SHOOTS insert. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -5695,6 +5854,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-1",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.454,
+            "y": 0.86
+          }
         ],
         "status": "validated"
       },
@@ -5727,7 +5907,7 @@
       "label": "1,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B2 with its own diode 8D66; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B2 with its own diode 8D66; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -5736,6 +5916,26 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-2",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.454,
+            "y": 0.588
+          }
         ],
         "status": "validated"
       },
@@ -5768,7 +5968,7 @@
       "label": "2,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B3 with its own diode 8D67; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B3 with its own diode 8D67; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -5777,6 +5977,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-3",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.532,
+            "y": 0.6
+          }
         ],
         "status": "validated"
       },
@@ -5809,7 +6030,7 @@
       "label": "3,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B4 with its own diode 8D68; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B4 with its own diode 8D68; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -5818,6 +6039,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-4",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.577,
+            "y": 0.632
+          }
         ],
         "status": "validated"
       },
@@ -5850,7 +6092,7 @@
       "label": "4,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B5 with its own diode 8D69; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B5 with its own diode 8D69; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -5859,6 +6101,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-5",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.574,
+            "y": 0.67
+          }
         ],
         "status": "validated"
       },
@@ -5891,7 +6154,7 @@
       "label": "5,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B6 with its own diode 8D70; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B6 with its own diode 8D70; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -5900,6 +6163,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-6",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.525,
+            "y": 0.701
+          }
         ],
         "status": "validated"
       },
@@ -5932,7 +6216,7 @@
       "label": "6,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B7 with its own diode 8D71; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B7 with its own diode 8D71; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -5941,6 +6225,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-7",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.454,
+            "y": 0.712
+          }
         ],
         "status": "validated"
       },
@@ -5973,7 +6278,7 @@
       "label": "7,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B8 with its own diode 8D72; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B8 with its own diode 8D72; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -5982,6 +6287,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-8",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.377,
+            "y": 0.7
+          }
         ],
         "status": "validated"
       },
@@ -6014,7 +6340,7 @@
       "label": "8,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B9 with its own diode 8D73; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B9 with its own diode 8D73; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -6023,6 +6349,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-9",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.329,
+            "y": 0.667
+          }
         ],
         "status": "validated"
       },
@@ -6055,7 +6402,7 @@
       "label": "9,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B10 with its own diode 8D74; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B10 with its own diode 8D74; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -6064,6 +6411,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-10",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.331,
+            "y": 0.631
+          }
         ],
         "status": "validated"
       },
@@ -6146,7 +6514,7 @@
       "label": "10,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B12 with its own diode 8D76; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B12 with its own diode 8D76; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -6155,6 +6523,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-12",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.378,
+            "y": 0.599
+          }
         ],
         "status": "validated"
       },
@@ -6187,7 +6576,7 @@
       "label": "2X Bonus Multiplier",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B13 with its own diode 8D77; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B13 with its own diode 8D77; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -6196,6 +6585,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-13",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.359,
+            "y": 0.79
+          }
         ],
         "status": "validated"
       },
@@ -6228,7 +6638,7 @@
       "label": "3X Bonus Multiplier",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B14 with its own diode 8D78; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B14 with its own diode 8D78; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -6237,6 +6647,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-14",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.454,
+            "y": 0.761
+          }
         ],
         "status": "validated"
       },
@@ -6269,7 +6700,7 @@
       "label": "4X Bonus Multiplier",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B15 with its own diode 8D79; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B15 with its own diode 8D79; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -6278,6 +6709,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-15",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.549,
+            "y": 0.789
+          }
         ],
         "status": "validated"
       },
@@ -6310,7 +6762,7 @@
       "label": "5X Bonus Multiplier",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B16 with its own diode 8D80; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B16 with its own diode 8D80; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -6319,6 +6771,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-16",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.454,
+            "y": 0.817
+          }
         ],
         "status": "validated"
       },
@@ -6351,7 +6824,7 @@
       "label": "Green Target #1 Arrow (Bottom)",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B17 with its own diode 8D81; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B17 with its own diode 8D81; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -6360,6 +6833,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-17",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.217,
+            "y": 0.589
+          }
         ],
         "status": "validated"
       },
@@ -6392,7 +6886,7 @@
       "label": "Green Target #2 Arrow",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B18 with its own diode 8D82; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B18 with its own diode 8D82; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -6401,6 +6895,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-18",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.226,
+            "y": 0.559
+          }
         ],
         "status": "validated"
       },
@@ -6433,7 +6948,7 @@
       "label": "Green Target #3 Arrow",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B19 with its own diode 8D83; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B19 with its own diode 8D83; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -6442,6 +6957,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-19",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.235,
+            "y": 0.53
+          }
         ],
         "status": "validated"
       },
@@ -6474,7 +7010,7 @@
       "label": "Green Target #4 Arrow",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B20 with its own diode 8D84; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B20 with its own diode 8D84; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -6483,6 +7019,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-20",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.244,
+            "y": 0.5
+          }
         ],
         "status": "validated"
       },
@@ -6515,7 +7072,7 @@
       "label": "Green Target #5 Arrow (Top)",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B21 with its own diode 8D85; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B21 with its own diode 8D85; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -6524,6 +7081,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-21",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.253,
+            "y": 0.469
+          }
         ],
         "status": "validated"
       },
@@ -6556,7 +7134,7 @@
       "label": "Center 3 Bank Arrow (Left)",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B22 with its own diode 8D86; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B22 with its own diode 8D86; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6565,6 +7143,26 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-22",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.36,
+            "y": 0.468
+          }
         ],
         "status": "validated"
       },
@@ -6597,7 +7195,7 @@
       "label": "Center 3 Bank Arrow (Center)",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B23 with its own diode 8D87; no cell draws more than one bulb. Figure 6 prints this cell `CENTER 3 BANK ARROW` with no qualifier; the bulb list gives `(Center)`, which the record uses. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B23 with its own diode 8D87; no cell draws more than one bulb. Figure 6 prints this cell `CENTER 3 BANK ARROW` with no qualifier; the bulb list gives `(Center)`, which the record uses. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -6606,6 +7204,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-23",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.422,
+            "y": 0.473
+          }
         ],
         "status": "validated"
       },
@@ -6638,7 +7257,7 @@
       "label": "Center 3 Bank Arrow (Right)",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B24 with its own diode 8D88; no cell draws more than one bulb. Figure 6 prints this cell `CENTER 3 BANK ARROW` with no qualifier; the bulb list gives `(Right)`, which the record uses. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B24 with its own diode 8D88; no cell draws more than one bulb. Figure 6 prints this cell `CENTER 3 BANK ARROW` with no qualifier; the bulb list gives `(Right)`, which the record uses. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -6647,6 +7266,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-24",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.483,
+            "y": 0.478
+          }
         ],
         "status": "validated"
       },
@@ -6679,7 +7319,7 @@
       "label": "Right Jet Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B25 with its own diode 8D89; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B25 with its own diode 8D89; no cell draws more than one bulb. The booklet's lamp matrix names 25 RIGHT JET BUMPER. The SBR34 table draws its light l25 at the left bumper; that is a defect of the table. Position: the jet bumper's centre.",
         "quantity": 1
       },
       "provenance": {
@@ -6688,6 +7328,26 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-25",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-pinside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.525505,
+            "y": 0.24571
+          }
         ],
         "status": "validated"
       },
@@ -6720,7 +7380,7 @@
       "label": "Left Jet Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B26 with its own diode 8D90; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B26 with its own diode 8D90; no cell draws more than one bulb. The booklet's lamp matrix names 26 LEFT JET BUMPER. The SBR34 table draws its light l26 at the right bumper; that is a defect of the table. Position: the jet bumper's centre.",
         "quantity": 1
       },
       "provenance": {
@@ -6729,6 +7389,26 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-26",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-pinside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.312346,
+            "y": 0.244191
+          }
         ],
         "status": "validated"
       },
@@ -6761,7 +7441,7 @@
       "label": "Bottom Jet Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B27 with its own diode 8D91; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B27 with its own diode 8D91; no cell draws more than one bulb. Position: the jet bumper's centre.",
         "quantity": 1
       },
       "provenance": {
@@ -6770,6 +7450,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-27",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.412198,
+            "y": 0.333704
+          }
         ],
         "status": "validated"
       },
@@ -6802,7 +7503,7 @@
       "label": "\"1\" Rollover",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B28 with its own diode 8D92; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B28 with its own diode 8D92; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -6811,6 +7512,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-28",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.27,
+            "y": 0.084
+          }
         ],
         "status": "validated"
       },
@@ -6843,7 +7565,7 @@
       "label": "\"2\" Rollover",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B29 with its own diode 8D93; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B29 with its own diode 8D93; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -6852,6 +7574,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-29",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.377,
+            "y": 0.084
+          }
         ],
         "status": "validated"
       },
@@ -6884,7 +7627,7 @@
       "label": "\"3\" Rollover",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B30 with its own diode 8D94; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B30 with its own diode 8D94; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -6893,6 +7636,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-30",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.483,
+            "y": 0.084
+          }
         ],
         "status": "validated"
       },
@@ -6925,7 +7689,7 @@
       "label": "Left Inside Rollover",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B31 with its own diode 8D95; no cell draws more than one bulb. Figure 6 prints `LEFT INSIDE ROLLOVER (CENTER)`; the bulb list prints `Left Inside Rollover`. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B31 with its own diode 8D95; no cell draws more than one bulb. Figure 6 prints `LEFT INSIDE ROLLOVER (CENTER)`; the bulb list prints `Left Inside Rollover`. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -6934,6 +7698,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-31",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.126,
+            "y": 0.66
+          }
         ],
         "status": "validated"
       },
@@ -6966,7 +7751,7 @@
       "label": "Right Inside Rollover",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B32 with its own diode 8D96; no cell draws more than one bulb. Figure 6 prints `RIGHT INSIDE ROLLOVER (RIGHT)`; the bulb list prints `Right Inside Rollover`. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B32 with its own diode 8D96; no cell draws more than one bulb. Figure 6 prints `RIGHT INSIDE ROLLOVER (RIGHT)`; the bulb list prints `Right Inside Rollover`. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -6975,6 +7760,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-32",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.786,
+            "y": 0.659
+          }
         ],
         "status": "validated"
       },
@@ -7007,7 +7813,7 @@
       "label": "Loop 5,000",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B33 with its own diode 8D97; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B33 with its own diode 8D97; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -7016,6 +7822,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-33",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.078,
+            "y": 0.268
+          }
         ],
         "status": "validated"
       },
@@ -7048,7 +7875,7 @@
       "label": "Loop 10,000",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B34 with its own diode 8D98; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B34 with its own diode 8D98; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -7057,6 +7884,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-34",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.062,
+            "y": 0.233
+          }
         ],
         "status": "validated"
       },
@@ -7089,7 +7937,7 @@
       "label": "Loop 15,000",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B35 with its own diode 8D99; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B35 with its own diode 8D99; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -7098,6 +7946,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-35",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.063,
+            "y": 0.197
+          }
         ],
         "status": "validated"
       },
@@ -7130,7 +7999,7 @@
       "label": "Loop 20,000",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B36 with its own diode 8D100; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B36 with its own diode 8D100; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -7139,6 +8008,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-36",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.064,
+            "y": 0.161
+          }
         ],
         "status": "validated"
       },
@@ -7171,7 +8061,7 @@
       "label": "Extra Ball When Lit",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B37 with its own diode 8D101; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B37 with its own diode 8D101; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -7180,6 +8070,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-37",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.752,
+            "y": 0.469
+          }
         ],
         "status": "validated"
       },
@@ -7212,7 +8123,7 @@
       "label": "Top 3 Bank Arrow (Left)",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B38 with its own diode 8D102; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B38 with its own diode 8D102; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -7221,6 +8132,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-38",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.631,
+            "y": 0.167
+          }
         ],
         "status": "validated"
       },
@@ -7253,7 +8185,7 @@
       "label": "Top 3 Bank Arrow (Center)",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B39 with its own diode 8D103; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B39 with its own diode 8D103; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -7262,6 +8194,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-39",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.675,
+            "y": 0.186
+          }
         ],
         "status": "validated"
       },
@@ -7294,7 +8247,7 @@
       "label": "Top 3 Bank Arrow (Right)",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B40 with its own diode 8D104; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B40 with its own diode 8D104; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -7303,6 +8256,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-40",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.717,
+            "y": 0.203
+          }
         ],
         "status": "validated"
       },
@@ -7335,7 +8309,7 @@
       "label": "Top Right Spinner",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B41 with its own diode 8D105; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B41 with its own diode 8D105; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -7344,6 +8318,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-41",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.843,
+            "y": 0.151
+          }
         ],
         "status": "validated"
       },
@@ -7376,7 +8371,7 @@
       "label": "Middle Right Spinner",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B42 with its own diode 8D106; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B42 with its own diode 8D106; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -7385,6 +8380,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-42",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.873,
+            "y": 0.334
+          }
         ],
         "status": "validated"
       },
@@ -7417,7 +8433,7 @@
       "label": "Eject Hole Green 5,000",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B43 with its own diode 8D107; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B43 with its own diode 8D107; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -7426,6 +8442,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-43",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.61,
+            "y": 0.387
+          }
         ],
         "status": "validated"
       },
@@ -7458,7 +8495,7 @@
       "label": "Eject Hole Yellow 5,000",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B44 with its own diode 8D108; no cell draws more than one bulb. Figure 6 prints YELLOW, the bulb list Amber; the booklet's Top 3-Bank paragraph says the eject hole yellow lamp. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B44 with its own diode 8D108; no cell draws more than one bulb. Figure 6 prints YELLOW, the bulb list Amber; the booklet's Top 3-Bank paragraph says the eject hole yellow lamp. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -7467,6 +8504,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-44",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.643,
+            "y": 0.405
+          }
         ],
         "status": "validated"
       },
@@ -7499,7 +8557,7 @@
       "label": "Eject Hole Red 5,000",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B45 with its own diode 8D109; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B45 with its own diode 8D109; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -7508,6 +8566,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-45",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.675,
+            "y": 0.424
+          }
         ],
         "status": "validated"
       },
@@ -7540,7 +8619,7 @@
       "label": "Eject Hole BLACKOUT",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B46 with its own diode 8D110; no cell draws more than one bulb. Lit when the eject hole green, yellow and red lamps are lit; when lit it doubles the eject hole value (booklet BLACKOUT paragraph). Entering the eject hole with it lit runs the special-relay sequence. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B46 with its own diode 8D110; no cell draws more than one bulb. Lit when the eject hole green, yellow and red lamps are lit; when lit it doubles the eject hole value (booklet BLACKOUT paragraph). Entering the eject hole with it lit runs the special-relay sequence. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -7549,6 +8628,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-46",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.711,
+            "y": 0.444
+          }
         ],
         "status": "validated"
       },
@@ -7581,7 +8681,7 @@
       "label": "Left Special",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B47 with its own diode 8D111; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B47 with its own diode 8D111; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -7590,6 +8690,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-47",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.058,
+            "y": 0.684
+          }
         ],
         "status": "validated"
       },
@@ -7622,7 +8743,7 @@
       "label": "Right Special",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B48 with its own diode 8D112; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B48 with its own diode 8D112; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -7631,6 +8752,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-48",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.858,
+            "y": 0.684
+          }
         ],
         "status": "validated"
       },
@@ -7663,7 +8805,7 @@
       "label": "20,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B49 with its own diode 8D113; no cell draws more than one bulb. Spatial unresolved: The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B49 with its own diode 8D113; no cell draws more than one bulb. Position: the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening.",
         "quantity": 1
       },
       "provenance": {
@@ -7672,6 +8814,27 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-49",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.454,
+            "y": 0.65
+          }
         ],
         "status": "validated"
       },
@@ -8034,7 +9197,7 @@
       "label": "Credits (Playfield)",
       "physical": {
         "location": "playfield",
-        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B56 with its own diode 8D120; no cell draws more than one bulb. The booklet's attract mode cycles 'all playfield lamps except for credit lamp'; the gameplay run's coin lit it and the start that used the only credit put it out. Neither corpus script nor the embedded script binds lamp 56. Spatial unresolved: The playfield credits lamp has no table light: the embedded script binds no lamp 56 and no light object is named for it. No lamp-location drawing was measured.",
+        "notes": "The playfield lamp sheet draws this cell as one designated bulb 8B56 with its own diode 8D120; no cell draws more than one bulb. The booklet's attract mode cycles 'all playfield lamps except for credit lamp'; the gameplay run's coin lit it and the start that used the only credit put it out. No retained script binds lamp 56. Its bulb stands in the round hole beside the left edge of the apron. Position: the round hole in the board through which the bulb shines.",
         "quantity": 1
       },
       "provenance": {
@@ -8043,6 +9206,26 @@
           "manual.blackout-drawing-set",
           "pinmame.system-6-current",
           "runtime.blackout"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-56",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.097,
+            "y": 0.866
+          }
         ],
         "status": "validated"
       },
@@ -8515,7 +9698,7 @@
       "label": "Ball Release",
       "physical": {
         "location": "playfield",
-        "notes": "Table 3 wiring and part number as printed; the Test 02 run pulses this public address at step 01. The wiring sheet draws 8L1 BALL RELEASE, diode 8D129. Kicks the drained ball from the outhole (switch 9) into the shooter lane: the gameplay run fires it 3.80 s after Start and 1.06 s after a drain, and the embedded script's one-ball trough serves the ball with it. Figure 3 prints 01 below the outhole, under the apron. Spatial unresolved: The outhole ball release kicks the drained ball from the outhole into the shooter lane; the table's invisible Drain kicker (414.0, 1827.5) and BallRelease kicker (812.1, 1611.5) are ball-stack helpers, not the coil, and Figure 3's 01 callout under the apron was not measured.",
+        "notes": "Table 3 wiring and part number as printed; the Test 02 run pulses this public address at step 01. The wiring sheet draws 8L1 BALL RELEASE, diode 8D129. Kicks the drained ball from the outhole (switch 9) into the shooter lane: the gameplay run fires it 3.80 s after Start and 1.06 s after a drain, and the embedded script's one-ball trough serves the ball with it. Figure 3 prints 01 below the outhole, under the apron. Position: the outhole opening in the board, through which the coil below it kicks the ball.",
         "part_number": "SA-23-850-DC"
       },
       "provenance": {
@@ -8525,6 +9708,26 @@
           "pinmame.system-6-current",
           "runtime.blackout",
           "vpx.blackout-sbr34-1-0-1"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.solenoid-1",
+            "provenance": {
+              "source_refs": [
+                "geometry.blackout-sbr34-1-0-1",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.563,
+            "y": 0.944
+          }
         ],
         "status": "validated"
       },
@@ -8654,7 +9857,7 @@
       "label": "Center 3-Bank Reset",
       "physical": {
         "location": "playfield",
-        "notes": "Table 3 wiring and part number as printed; the Test 02 run pulses this public address at step 04. The wiring sheet draws 8L4 CENTER 3-BANK RESET, diode 8D132. Raises the center 3-bank (25-27); Figure 3's chart calls it Center 3-Bank Drop Targets Reset and prints 04 under the bank. The gameplay run fires it at Start (3.25 s), at once on the series switch 28 and again on a drain. Spatial: assembly effect projection from retained-table object sw25, sw26, sw27 (object centroid); observed only, no drawing check.",
+        "notes": "Table 3 wiring and part number as printed; the Test 02 run pulses this public address at step 04. The wiring sheet draws 8L4 CENTER 3-BANK RESET, diode 8D132. Raises the center 3-bank (25-27); Figure 3's chart calls it Center 3-Bank Drop Targets Reset and prints 04 under the bank. The gameplay run fires it at Start (3.25 s), at once on the series switch 28 and again on a drain. Position: the middle of the slot of the bank that it raises.",
         "part_number": "SA3-23-850-DC"
       },
       "provenance": {
@@ -8673,18 +9876,20 @@
             "id": "placement.solenoid-4",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.410495,
-            "y": 0.385153
+            "x": 0.42,
+            "y": 0.409
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -8714,7 +9919,7 @@
       "label": "Top 3-Bank Reset",
       "physical": {
         "location": "playfield",
-        "notes": "Table 3 wiring and part number as printed; the Test 02 run pulses this public address at step 05. The wiring sheet draws 8L5 TOP 3-BANK RESET, diode 8D133. Raises the top 3-bank (33-35); Figure 3 prints 05 on the bank at the upper right. The gameplay run fires it at Start (3.34 s), 0.015 s after the series switch 36 and again on a drain. Spatial: assembly effect projection from retained-table object sw33, sw34, sw35 (object centroid); observed only, no drawing check.",
+        "notes": "Table 3 wiring and part number as printed; the Test 02 run pulses this public address at step 05. The wiring sheet draws 8L5 TOP 3-BANK RESET, diode 8D133. Raises the top 3-bank (33-35); Figure 3 prints 05 on the bank at the upper right. The gameplay run fires it at Start (3.34 s), 0.015 s after the series switch 36 and again on a drain. Position: the middle of the slot of the bank that it raises.",
         "part_number": "SA3-23-850-DC"
       },
       "provenance": {
@@ -8733,18 +9938,20 @@
             "id": "placement.solenoid-5",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.707483,
-            "y": 0.092588
+            "x": 0.719,
+            "y": 0.107
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -8774,7 +9981,7 @@
       "label": "Eject Hole",
       "physical": {
         "location": "playfield",
-        "notes": "Table 3 wiring and part number as printed; the Test 02 run pulses this public address at step 06. The wiring sheet draws 8L6 EJECT HOLE, diode 8D135. Kicks the ball out of the eject hole (switch 40); Figure 3 prints 06 at the hole on the right side. With BLACKOUT lit the gameplay run fires it 5.09 s after the entry, once the special-relay sequence is over. Spatial: assembly effect projection from retained-table object sw40 (center); observed only, no drawing check.",
+        "notes": "Table 3 wiring and part number as printed; the Test 02 run pulses this public address at step 06. The wiring sheet draws 8L6 EJECT HOLE, diode 8D135. Kicks the ball out of the eject hole (switch 40); Figure 3 prints 06 at the hole on the right side. With BLACKOUT lit the gameplay run fires it 5.09 s after the entry, once the special-relay sequence is over. Position: the eject hole that the coil below it empties.",
         "part_number": "SG-23-850-DC"
       },
       "provenance": {
@@ -8793,18 +10000,21 @@
             "id": "placement.solenoid-6",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-ipdb",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.82128,
-            "y": 0.487486
+            "x": 0.818189,
+            "y": 0.508232
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -9367,7 +10577,7 @@
       "label": "Left Jet Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "Table 3 wiring and part number as printed; the Test 02 run pulses this public address at step 17. The wiring sheet draws 8L17 LEFT JET BUMPER, diode 8D137. Special solenoid: its direct-drive special switch 8SW65 is wired ORN-BRN 2P13-5, 8P3-5 (Table 3 note 1). In PinMAME the scoring matrix switch 22 supplies this slot while game-on 23 is set; the gameplay run fires 17 within 16 ms of a closure of 22, and the Test 03 run holds it on while 22 is held. Spatial: assembly effect projection from retained-table object Bumper1 (center); observed only, no drawing check.",
+        "notes": "Table 3 wiring and part number as printed; the Test 02 run pulses this public address at step 17. The wiring sheet draws 8L17 LEFT JET BUMPER, diode 8D137. Special solenoid: its direct-drive special switch 8SW65 is wired ORN-BRN 2P13-5, 8P3-5 (Table 3 note 1). In PinMAME the scoring matrix switch 22 supplies this slot while game-on 23 is set; the gameplay run fires 17 within 16 ms of a closure of 22, and the Test 03 run holds it on while 22 is held. Position: the jet bumper's centre.",
         "part_number": "SG-23-850-DC"
       },
       "provenance": {
@@ -9386,18 +10596,20 @@
             "id": "placement.solenoid-17",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.301864,
-            "y": 0.222328
+            "x": 0.312346,
+            "y": 0.244191
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -9427,7 +10639,7 @@
       "label": "Right Jet Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "Table 3 wiring and part number as printed; the Test 02 run pulses this public address at step 18. The wiring sheet draws 8L18 RIGHT JET BUMPER, diode 8D138. Special solenoid: its direct-drive special switch 8SW66 is wired ORN-RED 2P13-3, 8P3-6 (Table 3 note 1). In PinMAME the scoring matrix switch 21 supplies this slot while game-on 23 is set; the gameplay run fires 18 within 16 ms of a closure of 21, and the Test 03 run holds it on while 21 is held. Spatial: assembly effect projection from retained-table object Bumper2 (center); observed only, no drawing check.",
+        "notes": "Table 3 wiring and part number as printed; the Test 02 run pulses this public address at step 18. The wiring sheet draws 8L18 RIGHT JET BUMPER, diode 8D138. Special solenoid: its direct-drive special switch 8SW66 is wired ORN-RED 2P13-3, 8P3-6 (Table 3 note 1). In PinMAME the scoring matrix switch 21 supplies this slot while game-on 23 is set; the gameplay run fires 18 within 16 ms of a closure of 21, and the Test 03 run holds it on while 21 is held. Position: the jet bumper's centre.",
         "part_number": "SG-23-850-DC"
       },
       "provenance": {
@@ -9446,18 +10658,20 @@
             "id": "placement.solenoid-18",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.519564,
-            "y": 0.224481
+            "x": 0.525505,
+            "y": 0.24571
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -9487,7 +10701,7 @@
       "label": "Bottom Jet Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "Table 3 wiring and part number as printed; the Test 02 run pulses this public address at step 19. The wiring sheet draws 8L19 BOTTOM JET BUMPER, diode 8D139. Special solenoid: its direct-drive special switch 8SW67 is wired ORN-BLK 2P13-2, 8P3-7 (Table 3 note 1). In PinMAME the scoring matrix switch 23 supplies this slot while game-on 23 is set; the gameplay run fires 19 within 16 ms of a closure of 23, and the Test 03 run holds it on while 23 is held. Spatial: assembly effect projection from retained-table object Bumper3 (center); observed only, no drawing check.",
+        "notes": "Table 3 wiring and part number as printed; the Test 02 run pulses this public address at step 19. The wiring sheet draws 8L19 BOTTOM JET BUMPER, diode 8D139. Special solenoid: its direct-drive special switch 8SW67 is wired ORN-BLK 2P13-2, 8P3-7 (Table 3 note 1). In PinMAME the scoring matrix switch 23 supplies this slot while game-on 23 is set; the gameplay run fires 19 within 16 ms of a closure of 23, and the Test 03 run holds it on while 23 is held. Position: the jet bumper's centre.",
         "part_number": "SG-23-850-DC"
       },
       "provenance": {
@@ -9506,18 +10720,20 @@
             "id": "placement.solenoid-19",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.401917,
-            "y": 0.3106
+            "x": 0.412198,
+            "y": 0.333704
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -9547,7 +10763,7 @@
       "label": "Left Kicker",
       "physical": {
         "location": "playfield",
-        "notes": "Table 3 wiring and part number as printed; the Test 02 run pulses this public address at step 20. The wiring sheet draws 8L20 LEFT KICKER, diode 8D140. Special solenoid: its direct-drive special switch 8SW68 is wired ORN-YEL 2P13-4, 8P3-8 (Table 3 note 1). In PinMAME the scoring matrix switch 44 supplies this slot while game-on 23 is set; the gameplay run fires 20 within 16 ms of a closure of 44, and the Test 03 run holds it on while 44 is held. Spatial: assembly effect projection from retained-table object LeftSlingShot (slingshot edge midpoint); observed only, no drawing check.",
+        "notes": "Table 3 wiring and part number as printed; the Test 02 run pulses this public address at step 20. The wiring sheet draws 8L20 LEFT KICKER, diode 8D140. Special solenoid: its direct-drive special switch 8SW68 is wired ORN-YEL 2P13-4, 8P3-8 (Table 3 note 1). In PinMAME the scoring matrix switch 44 supplies this slot while game-on 23 is set; the gameplay run fires 20 within 16 ms of a closure of 44, and the Test 03 run holds it on while 44 is held. Position: the slot of the kicker arm in the board.",
         "part_number": "SG-23-850-DC"
       },
       "provenance": {
@@ -9566,18 +10782,20 @@
             "id": "placement.solenoid-20",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.220967,
-            "y": 0.671739
+            "x": 0.208,
+            "y": 0.708
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -9607,7 +10825,7 @@
       "label": "Right Kicker",
       "physical": {
         "location": "playfield",
-        "notes": "Table 3 wiring and part number as printed; the Test 02 run pulses this public address at step 21. The wiring sheet draws 8L21 RIGHT KICKER, diode 8D143. Special solenoid: its direct-drive special switch 8SW69 is wired ORN-GRN 2P13-8, 8P3-9 (Table 3 note 1). In PinMAME the scoring matrix switch 43 supplies this slot while game-on 23 is set; the gameplay run fires 21 within 16 ms of a closure of 43, and the Test 03 run holds it on while 43 is held. Spatial: assembly effect projection from retained-table object RightSlingShot (slingshot edge midpoint); observed only, no drawing check.",
+        "notes": "Table 3 wiring and part number as printed; the Test 02 run pulses this public address at step 21. The wiring sheet draws 8L21 RIGHT KICKER, diode 8D143. Special solenoid: its direct-drive special switch 8SW69 is wired ORN-GRN 2P13-8, 8P3-9 (Table 3 note 1). In PinMAME the scoring matrix switch 43 supplies this slot while game-on 23 is set; the gameplay run fires 21 within 16 ms of a closure of 43, and the Test 03 run holds it on while 43 is held. Position: the slot of the kicker arm in the board.",
         "part_number": "SG-23-850-DC"
       },
       "provenance": {
@@ -9626,18 +10844,20 @@
             "id": "placement.solenoid-21",
             "provenance": {
               "source_refs": [
-                "geometry.blackout-s34",
-                "script.blackout-embedded"
+                "geometry.blackout-sbr34-1-0-1",
+                "manual.blackout-booklet",
+                "photos.blackout-pinside",
+                "script.blackout-sbr34-embedded"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.680023,
-            "y": 0.674585
+            "x": 0.699,
+            "y": 0.708
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Williams System 6 driver board",
@@ -9734,7 +10954,7 @@
           ],
           "status": "validated"
         },
-        "reason": "internal_nonvisual",
+        "reason": "cabinet_or_service",
         "status": "not_applicable"
       },
       "wiring": {
@@ -10320,33 +11540,101 @@
       "kind": "vpx_script",
       "known_working": true,
       "license": "NOASSERTION",
-      "locator": "Blackout (Williams 1980) Mod - S34 v1.1.vbs in the same corpus, 782 lines, header 'Thalamus 2018-07-24'; the lineage of the retained table's embedded script, with the same bindings and UseSolenoids=2. It agrees with SBR34 on every address it binds.",
+      "locator": "Blackout (Williams 1980) Mod - S34 v1.1.vbs in the same corpus, 782 lines, header 'Thalamus 2018-07-24'; the lineage of the S34 v1.1 table's embedded script, with the same bindings and UseSolenoids=2. It agrees with SBR34 on every address it binds.",
       "revision": "0c036bb61b4b4e8c778c37559f6795df8cd1521e",
       "sha256": "1853655480d0e3f423dd9a8ad384ea99d47c5687daf4c704c0d7badb01f24b8b",
       "uri": "https://github.com/sverrewl/vpxtable_scripts/blob/0c036bb61b4b4e8c778c37559f6795df8cd1521e/Blackout%20%28Williams%201980%29%20Mod%20-%20S34%20v1.1.vbs"
     },
     {
-      "acquired_at": "2026-10-31T10:25:18Z",
-      "attribution": "S34 table author, not named in the file; redistribution rights not granted",
+      "acquired_at": "2026-12-24T12:18:20Z",
+      "attribution": "Schlabber34 and bord; playfield scan by Chris (download page credits); redistribution rights not granted",
       "excerpts": [
         {
           "id": "excerpt.spatial-method",
-          "locator": "Retained table identity and extraction, every object and point method, the unplaced devices, the general-illumination bulbs and the not-applicable devices",
+          "locator": "Retained SBR34 1.0.1 table identity, extraction and bounds, the photo register, the part that marks each device, and the not-applicable devices",
           "method": "manual",
           "path": "evidence/excerpts/williams.blackout.1980/spatial-method.md",
           "reviewed": false,
-          "sha256": "61744cf8bee9121898a78a81fbc6178e1ce38ebbaacd9284bbfae6bb4b191c06",
+          "sha256": "18b66cae83233cfe32564d252c49f1c7f022b5e54426f1bba6306a8c855c1734",
           "transcribed_by": "curator; source text and data files read directly"
         }
       ],
-      "id": "geometry.blackout-s34",
+      "id": "geometry.blackout-sbr34-1-0-1",
       "kind": "vpx_table",
       "license": "NOASSERTION",
-      "locator": "Community table (release label S34 v1.1; the embedded table info names no author) from the operator's read-only table archive, 32137216 bytes; no download URL is asserted and it is not known to have been played. vpxtool git:v0.33.3 extraction extracted-vpxtool: 911 files, 44095253 bytes, manifest SHA-256 89c90de651f993411e090234da2fe3306ae31e56fdb10c233e0620cbe72a2d71 (tools/build_external_evidence_manifest.py). Bounds left 0, top 0, right 952, bottom 1974. The geometry source of every observed placement.",
-      "original_filename": "Blackout (Williams 1980)-S34 v1.1.vpx",
+      "locator": "Community table downloaded from https://vpuniverse.com/files/file/9109-blackout-williams-1980-schlabber34/, 112779264 bytes. Its page says the dimensions, layout and posts follow a scan of a real playfield. vpxtool git:v0.33.3 extraction williams/blackout-1980/sbr34-1.0.1/extracted-vpxtool: 1288 files, 149422129 bytes, manifest SHA-256 59f4d6100868769d07d42b71ab5552065eae9e4577dee94f9f464358495fe841 (tools/build_external_evidence_manifest.py). Bounds left 0, top 0, right 952.9412, bottom 1976.471. Its playfield picture is the frame of the photo register.",
+      "original_filename": "Blackout (Williams 1980) v1.0.1 - SBR34.vpx",
       "rights": "NOASSERTION",
-      "sha256": "cc51bd61f64e8a614eb059c3f6cac183ab93d9e18d7088deb5c950f13534c4e3",
-      "uri": "external:pinmame-vpx-sources/williams/blackout-1980/Blackout (Williams 1980)-S34 v1.1.vpx"
+      "sha256": "8b62fa464257f7fabfb2a6ac6c85c3360c7a6dfb2b60db50830dc6e792d2c483",
+      "uri": "external:pinmame-vpx-sources/williams/blackout-1980/sbr34-1.0.1/Blackout (Williams 1980) v1.0.1 - SBR34.vpx"
+    },
+    {
+      "acquired_at": "2026-12-24T12:18:20Z",
+      "attribution": "Schlabber34 and bord (download page credits)",
+      "excerpts": [
+        {
+          "id": "excerpt.spatial-method",
+          "locator": "Retained SBR34 1.0.1 table identity, extraction and bounds, the photo register, the part that marks each device, and the not-applicable devices",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.blackout.1980/spatial-method.md",
+          "reviewed": false,
+          "sha256": "18b66cae83233cfe32564d252c49f1c7f022b5e54426f1bba6306a8c855c1734",
+          "transcribed_by": "curator; source text and data files read directly"
+        }
+      ],
+      "id": "script.blackout-sbr34-embedded",
+      "kind": "vpx_script",
+      "known_working": false,
+      "license": "NOASSERTION",
+      "locator": "Embedded script of the SBR34 1.0.1 table, 3759 lines. Apart from whitespace it differs from the corpus SBR34 script in four places: it declares sw40_Hit twice (lines 648 and 674) and sw22_timer twice (784 and 822), where the corpus comments out the first sw40_Hit and names the second timer sw23_timer, and two lines of its rubber physics leave out the vertical speed. It names the objects that the register checks: the sw, tsw and psw handlers, the SpinnerRod primitives that follow sw18, sw37 and sw39, and Lampz.MassAssign for lamps 1-10 and 12-49.",
+      "original_filename": "script.vbs",
+      "sha256": "bf07e51ad81d77d358c6b94132100bca087ab0e7f696bb9cbf9133e9cde2a508",
+      "uri": "external:pinmame-vpx-sources/williams/blackout-1980/sbr34-1.0.1/extracted-vpxtool/script.vbs"
+    },
+    {
+      "acquired_at": "2026-12-24T11:46:39Z",
+      "attribution": "Pinside members; each post id is in its file name",
+      "excerpts": [
+        {
+          "id": "excerpt.spatial-method",
+          "locator": "Retained SBR34 1.0.1 table identity, extraction and bounds, the photo register, the part that marks each device, and the not-applicable devices",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.blackout.1980/spatial-method.md",
+          "reviewed": false,
+          "sha256": "18b66cae83233cfe32564d252c49f1c7f022b5e54426f1bba6306a8c855c1734",
+          "transcribed_by": "curator; source text and data files read directly"
+        }
+      ],
+      "id": "photos.blackout-pinside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Owners' photographs of stripped boards, undersides and assembled playfields from Pinside forum posts and the Blackout gallery, retained at external:pinmame-manuals/by-machine/williams.blackout.1980/photos/pinside-threads (manifest SHA-256 f50eba4de763d091e387b92374e950864a30c61ad7f7bdf59d5538a2b3674d4d) and by-machine/williams.blackout.1980/photos/pinside-gallery (manifest SHA-256 30441f52a1a67285adef21b4fcf61b299f85eb9accf3ccb59c50d181ecea3ebe); sources.json in each folder gives every picture's address and digest. The photo register names the pictures it measures.",
+      "rights": "NOASSERTION; retained for local research, not redistributed",
+      "sha256": "f50eba4de763d091e387b92374e950864a30c61ad7f7bdf59d5538a2b3674d4d",
+      "uri": "https://pinside.com/pinball/machine/blackout/gallery"
+    },
+    {
+      "acquired_at": "2026-12-24T11:43:00Z",
+      "attribution": "The Internet Pinball Database and its contributors",
+      "excerpts": [
+        {
+          "id": "excerpt.spatial-method",
+          "locator": "Retained SBR34 1.0.1 table identity, extraction and bounds, the photo register, the part that marks each device, and the not-applicable devices",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.blackout.1980/spatial-method.md",
+          "reviewed": false,
+          "sha256": "18b66cae83233cfe32564d252c49f1c7f022b5e54426f1bba6306a8c855c1734",
+          "transcribed_by": "curator; source text and data files read directly"
+        }
+      ],
+      "id": "photos.blackout-ipdb",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pictures of IPDB machine 317 retained at external:pinmame-manuals/by-machine/williams.blackout.1980/photos/ipdb-317, manifest SHA-256 a517f7839fca76566ba25ca9bb5163ffac1a2a8e23234561367d737f27deb6b1. image-9.jpg is the wired underside that the photo register measures.",
+      "rights": "NOASSERTION; retained for local research, not redistributed",
+      "sha256": "a517f7839fca76566ba25ca9bb5163ffac1a2a8e23234561367d737f27deb6b1",
+      "source_id": "ipdb:317",
+      "uri": "https://www.ipdb.org/showpic.pl?id=317"
     },
     {
       "acquired_at": "2026-10-31T10:25:25Z",
@@ -10360,22 +11648,13 @@
           "reviewed": false,
           "sha256": "1d79ead0a051e9fd5594bdc70c922a425788c502cf544a48a9dc50551b424002",
           "transcribed_by": "curator; source text and data files read directly"
-        },
-        {
-          "id": "excerpt.spatial-method",
-          "locator": "Retained table identity and extraction, every object and point method, the unplaced devices, the general-illumination bulbs and the not-applicable devices",
-          "method": "manual",
-          "path": "evidence/excerpts/williams.blackout.1980/spatial-method.md",
-          "reviewed": false,
-          "sha256": "61744cf8bee9121898a78a81fbc6178e1ce38ebbaacd9284bbfae6bb4b191c06",
-          "transcribed_by": "curator; source text and data files read directly"
         }
       ],
       "id": "script.blackout-embedded",
       "kind": "vpx_script",
       "known_working": false,
       "license": "NOASSERTION",
-      "locator": "The retained table's embedded script (S34 v1.1, ASCII, CRLF, 684 lines). It has the Mod - S34 v1.1 bindings: the one-ball bsTrough on 9, the eject saucer on 40, both drop banks with AllDownSw 28 and 36, SolSpecial switching the GI collection from 15, and lamp bindings 1-10, 12-53, 55 and 57-64. It names each placed object.",
+      "locator": "Embedded script of the older community table Blackout (Williams 1980)-S34 v1.1.vpx (SHA-256 cc51bd61f64e8a614eb059c3f6cac183ab93d9e18d7088deb5c950f13534c4e3, extraction manifest SHA-256 89c90de651f993411e090234da2fe3306ae31e56fdb10c233e0620cbe72a2d71), ASCII, CRLF, 684 lines. It has the Mod - S34 v1.1 bindings: the one-ball bsTrough on 9, the eject saucer on 40, both drop banks with AllDownSw 28 and 36, SolSpecial switching the GI collection from 15, and lamp bindings 1-10, 12-53, 55 and 57-64. No coordinate comes from that table.",
       "original_filename": "script.vbs",
       "sha256": "4fe2fef60af899fc019e7a4adceab63c067e1e668448b3f704787cbbb08825b9",
       "uri": "external:pinmame-vpx-sources/williams/blackout-1980/extracted-vpxtool/script.vbs"

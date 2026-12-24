@@ -1,10 +1,9 @@
 # Blackout (Williams, 1980)
 
-Coverage remains **partial**: every requirement except spatial placement is met. Addresses,
-names, wiring, polarity, displays and mechanisms come from the instruction booklet and the
-instruction manual and drawing set, the pinned PinMAME source, four retained runs of the `blkou_l1`
-ROM and the two pinned corpus scripts. Placements are `observed` readings of one community table,
-and no lamp has a placement.
+Coverage is **author-ready**. Addresses, names, wiring, polarity, displays and mechanisms come from
+the instruction booklet and the instruction manual and drawing set, the pinned PinMAME source, four
+retained runs of the `blkou_l1` ROM and the two pinned corpus scripts. Placements are measured on the
+scan of a real playfield, or on photographs fitted to it, and each is confirmed on another picture.
 
 ## Identity
 
@@ -140,14 +139,19 @@ in `evidence/runtime/system-6/blackout-1980.json`, and every display frame it ci
 `tools/seeds/williams/blackout-1980-display-readings.json`. A run shows what a public address does
 under those conditions; it does not prove bulb counts or locations.
 
-## What would complete this record
+## Placements
 
-Spatial placement is the one open requirement:
+The frame is the playfield picture of the SBR34 1.0.1 table, which its authors made from the scan of a
+real board and on which they set every post. `reports/spatial/williams/blackout-1980.md` lists the ten
+images measured against it. A builder should know:
 
-- Lamps 1-10, 12-49 and 56 have no placement. The retained table draws every insert as a light with
-  no bulb, which marks no socket, and has no light for 56; no lamp-location drawing was measured. A
-  table that models the bulbs, or a measured factory playfield drawing, would supply them.
-- Switches 9, 19, 32 and 38 and solenoid 1 have no defensible position in the retained table; the
-  spatial report gives the reason for each.
-- Every placement is `observed` from one community table that is not known to have been played.
-  Measuring the callouts of Figure 3 and Figure 4 against the table would validate them.
+- Each spinner's sensor is placed at the hole through which its crank reaches the leaf switch below
+  the board. The blade hangs beside that hole, over the lane.
+- The two standups 19 and 38 are leaf switches behind rubbers. They are placed at their holes.
+- Lamps 25-27 are the cap lamps of the right, left and bottom jet bumper. The SBR34 table swaps 25
+  and 26; the booklet's matrix and the older S34 table agree with each other.
+- Lamp 56, the credits lamp, stands in a round hole beside the left edge of the apron. No retained
+  table or script drives it.
+- The tilt contact 32 hangs below the board near the right front corner.
+- The bulbs of the playfield's general illumination are not placed. The strings have no controller
+  address, and no source prints their count.

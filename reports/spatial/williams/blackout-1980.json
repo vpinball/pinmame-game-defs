@@ -1,27 +1,30 @@
 {
-  "blockers": [
-    "Lamps 1-10, 12-49 and 56 have no placement: the retained table draws every playfield lamp as an insert light with no bulb (and has no light for 56), and no lamp-location drawing was measured. A table that models the bulbs, or a measured factory drawing, would supply them.",
-    "Switches 9, 19, 32 and 38 and solenoid 1 have no defensible contact or coil geometry in the retained table; the reasons are listed per device.",
-    "Every placement is observed from one community table that is not known to have been played; none is checked against a factory drawing."
-  ],
-  "coordinate_convention": "x 0 left / 1 right; y 0 rear / 1 apron, player view; VPX normalized by the table's own bounds with the shared six-decimal rounding",
+  "coordinate_convention": {
+    "precision": "table objects six decimals, register measurements three",
+    "source_bounds": {
+      "bottom": 1976.471,
+      "left": 0.0,
+      "right": 952.9412,
+      "top": 0.0
+    },
+    "space": "playfield",
+    "x": "x/952.9412; 0=left, 1=right",
+    "y": "y/1976.471; 0=rear/backglass, 1=apron/player"
+  },
   "counts": {
-    "solenoid": 8,
-    "switch": 30
+    "lamp": 49,
+    "solenoid": 9,
+    "switch": 34
   },
-  "decision": "partial",
-  "extraction_manifest": {
-    "algorithm": "tools/build_external_evidence_manifest.py canonical sorted POSIX path/size/SHA256 entries, compact sorted-key JSON plus LF; exclude only manifest.json/manifest.sha256",
-    "byte_count": 44095253,
-    "file_count": 911,
-    "sha256": "89c90de651f993411e090234da2fe3306ae31e56fdb10c233e0620cbe72a2d71"
+  "extraction": {
+    "byte_count": 149422129,
+    "file_count": 1288,
+    "manifest_algorithm": "tools/build_external_evidence_manifest.py canonical sorted POSIX path/size/SHA256 entries, compact sorted-key JSON plus LF; exclude only manifest.json/manifest.sha256",
+    "manifest_sha256": "59f4d6100868769d07d42b71ab5552065eae9e4577dee94f9f464358495fe841",
+    "path": "williams/blackout-1980/sbr34-1.0.1/extracted-vpxtool"
   },
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
   "machine_id": "williams.blackout.1980",
-  "method_excerpt": {
-    "path": "evidence/excerpts/williams.blackout.1980/spatial-method.md",
-    "sha256": "61744cf8bee9121898a78a81fbc6178e1ce38ebbaacd9284bbfae6bb4b191c06"
-  },
   "not_applicable": {
     "coil.coin-lockout": "cabinet_or_service",
     "coil.credit-knocker": "cabinet_or_service",
@@ -64,7 +67,7 @@
     "lamp.not-used-11": "unused",
     "lamp.same-player-shoots-again-backbox": "cabinet_or_service",
     "lamp.tilt": "cabinet_or_service",
-    "relay.game-on-flipper-enable": "internal_nonvisual",
+    "relay.game-on-flipper-enable": "cabinet_or_service",
     "relay.special-relay": "cabinet_or_service",
     "signal.sound-line-1": "internal_nonvisual",
     "signal.sound-line-2": "internal_nonvisual",
@@ -124,1230 +127,4731 @@
     "virtual.right-flipper-hold-synthetic": "virtual",
     "virtual.right-flipper-power-synthetic": "virtual"
   },
+  "picture_folders": {
+    "by-machine/williams.blackout.1980/photos/ipdb-317": "a517f7839fca76566ba25ca9bb5163ffac1a2a8e23234561367d737f27deb6b1",
+    "by-machine/williams.blackout.1980/photos/pinside-gallery": "30441f52a1a67285adef21b4fcf61b299f85eb9accf3ccb59c50d181ecea3ebe",
+    "by-machine/williams.blackout.1980/photos/pinside-threads": "f50eba4de763d091e387b92374e950864a30c61ad7f7bdf59d5538a2b3674d4d",
+    "by-machine/williams.blackout.1980/register-pages": "124192a5a5f1cf3e00d036dd8174dc28549d3592efa1197a06cf4394c74ea4ae"
+  },
+  "placement_count": 92,
   "placements": [
     {
-      "address": 10,
-      "classification": "direct_sensor",
-      "device_id": "switch.left-outside-rollover",
-      "group": "switch",
-      "method": "center",
-      "objects": [
-        "sw10"
+      "address": 1,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.same-player-shoots-again-playfield",
+      "group": "lamp",
+      "placement_id": "placement.lamp-1",
+      "position": "insert-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
       ],
-      "placement_id": "placement.switch-10",
-      "raw_point": [
-        42.88155,
-        1386.6343
-      ],
-      "status": "observed",
-      "x": 0.045044,
-      "y": 0.702449
+      "status": "validated",
+      "x": 0.454,
+      "y": 0.86
     },
     {
-      "address": 11,
-      "classification": "direct_sensor",
-      "device_id": "switch.green-target-1-bottom",
-      "group": "switch",
-      "method": "position",
-      "objects": [
-        "sw11"
+      "address": 2,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.1-000-bonus",
+      "group": "lamp",
+      "placement_id": "placement.lamp-2",
+      "position": "insert-2",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
       ],
-      "placement_id": "placement.switch-11",
-      "raw_point": [
-        69.875,
-        977.625
-      ],
-      "status": "observed",
-      "x": 0.073398,
-      "y": 0.495251
+      "status": "validated",
+      "x": 0.454,
+      "y": 0.588
     },
     {
-      "address": 12,
-      "classification": "direct_sensor",
-      "device_id": "switch.green-target-2",
-      "group": "switch",
-      "method": "position",
-      "objects": [
-        "sw12"
+      "address": 3,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.2-000-bonus",
+      "group": "lamp",
+      "placement_id": "placement.lamp-3",
+      "position": "insert-3",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
       ],
-      "placement_id": "placement.switch-12",
-      "raw_point": [
-        79.25,
-        923.25
-      ],
-      "status": "observed",
-      "x": 0.083246,
-      "y": 0.467705
-    },
-    {
-      "address": 13,
-      "classification": "direct_sensor",
-      "device_id": "switch.green-target-3",
-      "group": "switch",
-      "method": "position",
-      "objects": [
-        "sw13"
-      ],
-      "placement_id": "placement.switch-13",
-      "raw_point": [
-        89.25,
-        866.75
-      ],
-      "status": "observed",
-      "x": 0.09375,
-      "y": 0.439083
-    },
-    {
-      "address": 14,
-      "classification": "direct_sensor",
-      "device_id": "switch.green-target-4",
-      "group": "switch",
-      "method": "position",
-      "objects": [
-        "sw14"
-      ],
-      "placement_id": "placement.switch-14",
-      "raw_point": [
-        97.25,
-        811.75
-      ],
-      "status": "observed",
-      "x": 0.102153,
-      "y": 0.411221
-    },
-    {
-      "address": 15,
-      "classification": "direct_sensor",
-      "device_id": "switch.green-target-5-top",
-      "group": "switch",
-      "method": "position",
-      "objects": [
-        "sw15"
-      ],
-      "placement_id": "placement.switch-15",
-      "raw_point": [
-        106.0,
-        758.5
-      ],
-      "status": "observed",
-      "x": 0.111345,
-      "y": 0.384245
-    },
-    {
-      "address": 18,
-      "classification": "direct_sensor",
-      "device_id": "switch.left-spinner",
-      "group": "switch",
-      "method": "center",
-      "objects": [
-        "Spinner3"
-      ],
-      "placement_id": "placement.switch-18",
-      "raw_point": [
-        118.62056,
-        617.4852
-      ],
-      "status": "observed",
-      "x": 0.124601,
-      "y": 0.312809
-    },
-    {
-      "address": 20,
-      "classification": "direct_sensor",
-      "device_id": "switch.upper-left-target",
-      "group": "switch",
-      "method": "position",
-      "objects": [
-        "sw20"
-      ],
-      "placement_id": "placement.switch-20",
-      "raw_point": [
-        145.375,
-        342.375
-      ],
-      "status": "observed",
-      "x": 0.152705,
-      "y": 0.173442
-    },
-    {
-      "address": 25,
-      "classification": "direct_sensor",
-      "device_id": "switch.center-3-bank-left",
-      "group": "switch",
-      "method": "position",
-      "objects": [
-        "sw25"
-      ],
-      "placement_id": "placement.switch-25",
-      "raw_point": [
-        332.875,
-        751.125
-      ],
-      "status": "observed",
-      "x": 0.349659,
-      "y": 0.380509
-    },
-    {
-      "address": 26,
-      "classification": "direct_sensor",
-      "device_id": "switch.center-3-bank-center",
-      "group": "switch",
-      "method": "position",
-      "objects": [
-        "sw26"
-      ],
-      "placement_id": "placement.switch-26",
-      "raw_point": [
-        389.875,
-        760.375
-      ],
-      "status": "observed",
-      "x": 0.409533,
-      "y": 0.385195
-    },
-    {
-      "address": 27,
-      "classification": "direct_sensor",
-      "device_id": "switch.center-3-bank-right",
-      "group": "switch",
-      "method": "position",
-      "objects": [
-        "sw27"
-      ],
-      "placement_id": "placement.switch-27",
-      "raw_point": [
-        449.625,
-        769.375
-      ],
-      "status": "observed",
-      "x": 0.472295,
-      "y": 0.389754
-    },
-    {
-      "address": 29,
-      "classification": "direct_sensor",
-      "device_id": "switch.1-rollover",
-      "group": "switch",
-      "method": "center",
-      "objects": [
-        "sw29"
-      ],
-      "placement_id": "placement.switch-29",
-      "raw_point": [
-        249.69078,
-        248.7994
-      ],
-      "status": "observed",
-      "x": 0.26228,
-      "y": 0.126038
-    },
-    {
-      "address": 30,
-      "classification": "direct_sensor",
-      "device_id": "switch.2-rollover",
-      "group": "switch",
-      "method": "center",
-      "objects": [
-        "sw30"
-      ],
-      "placement_id": "placement.switch-30",
-      "raw_point": [
-        351.35413,
-        250.96277
-      ],
-      "status": "observed",
-      "x": 0.369069,
-      "y": 0.127134
-    },
-    {
-      "address": 31,
-      "classification": "direct_sensor",
-      "device_id": "switch.3-rollover",
-      "group": "switch",
-      "method": "center",
-      "objects": [
-        "sw31"
-      ],
-      "placement_id": "placement.switch-31",
-      "raw_point": [
-        453.23904,
-        250.05656
-      ],
-      "status": "observed",
-      "x": 0.476091,
-      "y": 0.126675
-    },
-    {
-      "address": 33,
-      "classification": "direct_sensor",
-      "device_id": "switch.top-3-bank-left",
-      "group": "switch",
-      "method": "position",
-      "objects": [
-        "sw33"
-      ],
-      "placement_id": "placement.switch-33",
-      "raw_point": [
-        628.1901,
-        148.16418
-      ],
-      "status": "observed",
-      "x": 0.659864,
-      "y": 0.075058
-    },
-    {
-      "address": 34,
-      "classification": "direct_sensor",
-      "device_id": "switch.top-3-bank-center",
-      "group": "switch",
-      "method": "position",
-      "objects": [
-        "sw34"
-      ],
-      "placement_id": "placement.switch-34",
-      "raw_point": [
-        673.38367,
-        182.51152
-      ],
-      "status": "observed",
-      "x": 0.707336,
-      "y": 0.092458
-    },
-    {
-      "address": 35,
-      "classification": "direct_sensor",
-      "device_id": "switch.top-3-bank-right",
-      "group": "switch",
-      "method": "position",
-      "objects": [
-        "sw35"
-      ],
-      "placement_id": "placement.switch-35",
-      "raw_point": [
-        718.9966,
-        217.63147
-      ],
-      "status": "observed",
-      "x": 0.755249,
-      "y": 0.110249
-    },
-    {
-      "address": 37,
-      "classification": "direct_sensor",
-      "device_id": "switch.upper-right-spinner",
-      "group": "switch",
-      "method": "center",
-      "objects": [
-        "Spinner1"
-      ],
-      "placement_id": "placement.switch-37",
-      "raw_point": [
-        813.73114,
-        229.65642
-      ],
-      "status": "observed",
-      "x": 0.85476,
-      "y": 0.116341
-    },
-    {
-      "address": 39,
-      "classification": "direct_sensor",
-      "device_id": "switch.middle-right-spinner",
-      "group": "switch",
-      "method": "center",
-      "objects": [
-        "Spinner2"
-      ],
-      "placement_id": "placement.switch-39",
-      "raw_point": [
-        782.67395,
-        740.2553
-      ],
-      "status": "observed",
-      "x": 0.822137,
-      "y": 0.375003
-    },
-    {
-      "address": 40,
-      "classification": "direct_sensor",
-      "device_id": "switch.eject-hole",
-      "group": "switch",
-      "method": "center",
-      "objects": [
-        "sw40"
-      ],
-      "placement_id": "placement.switch-40",
-      "raw_point": [
-        781.8589,
-        962.29755
-      ],
-      "status": "observed",
-      "x": 0.82128,
-      "y": 0.487486
-    },
-    {
-      "address": 41,
-      "classification": "direct_sensor",
-      "device_id": "switch.right-outside-rollover",
-      "group": "switch",
-      "method": "center",
-      "objects": [
-        "sw41"
-      ],
-      "placement_id": "placement.switch-41",
-      "raw_point": [
-        813.6505,
-        1403.0392
-      ],
-      "status": "observed",
-      "x": 0.854675,
-      "y": 0.710759
-    },
-    {
-      "address": 42,
-      "classification": "direct_sensor",
-      "device_id": "switch.right-inside-rollover",
-      "group": "switch",
-      "method": "center",
-      "objects": [
-        "sw42"
-      ],
-      "placement_id": "placement.switch-42",
-      "raw_point": [
-        749.213,
-        1357.8048
-      ],
-      "status": "observed",
-      "x": 0.786988,
-      "y": 0.687844
-    },
-    {
-      "address": 45,
-      "classification": "direct_sensor",
-      "device_id": "switch.left-inside-rollover",
-      "group": "switch",
-      "method": "center",
-      "objects": [
-        "sw45"
-      ],
-      "placement_id": "placement.switch-45",
-      "raw_point": [
-        106.73231,
-        1344.3872
-      ],
-      "status": "observed",
-      "x": 0.112114,
-      "y": 0.681047
-    },
-    {
-      "address": 21,
-      "classification": "assembly_sensor_projection",
-      "device_id": "switch.right-jet-bumper",
-      "group": "switch",
-      "method": "center",
-      "objects": [
-        "Bumper2"
-      ],
-      "placement_id": "placement.switch-21",
-      "raw_point": [
-        494.625,
-        443.125
-      ],
-      "status": "observed",
-      "x": 0.519564,
-      "y": 0.224481
-    },
-    {
-      "address": 22,
-      "classification": "assembly_sensor_projection",
-      "device_id": "switch.left-jet-bumper",
-      "group": "switch",
-      "method": "center",
-      "objects": [
-        "Bumper1"
-      ],
-      "placement_id": "placement.switch-22",
-      "raw_point": [
-        287.375,
-        438.875
-      ],
-      "status": "observed",
-      "x": 0.301864,
-      "y": 0.222328
-    },
-    {
-      "address": 23,
-      "classification": "assembly_sensor_projection",
-      "device_id": "switch.bottom-jet-bumper",
-      "group": "switch",
-      "method": "center",
-      "objects": [
-        "Bumper3"
-      ],
-      "placement_id": "placement.switch-23",
-      "raw_point": [
-        382.625,
-        613.125
-      ],
-      "status": "observed",
-      "x": 0.401917,
-      "y": 0.3106
-    },
-    {
-      "address": 43,
-      "classification": "assembly_sensor_projection",
-      "device_id": "switch.right-kicker",
-      "group": "switch",
-      "method": "slingshot_edge_midpoint",
-      "objects": [
-        "RightSlingShot"
-      ],
-      "placement_id": "placement.switch-43",
-      "raw_point": [
-        647.38192,
-        1331.63
-      ],
-      "status": "observed",
-      "x": 0.680023,
-      "y": 0.674585
-    },
-    {
-      "address": 44,
-      "classification": "assembly_sensor_projection",
-      "device_id": "switch.left-kicker",
-      "group": "switch",
-      "method": "slingshot_edge_midpoint",
-      "objects": [
-        "LeftSlingShot"
-      ],
-      "placement_id": "placement.switch-44",
-      "raw_point": [
-        210.36086,
-        1326.0132
-      ],
-      "status": "observed",
-      "x": 0.220967,
-      "y": 0.671739
-    },
-    {
-      "address": 28,
-      "classification": "assembly_sensor_projection",
-      "device_id": "switch.center-3-bank-series",
-      "group": "switch",
-      "method": "object_centroid",
-      "objects": [
-        "sw25",
-        "sw26",
-        "sw27"
-      ],
-      "placement_id": "placement.switch-28",
-      "raw_point": [
-        390.79167,
-        760.29167
-      ],
-      "status": "observed",
-      "x": 0.410495,
-      "y": 0.385153
-    },
-    {
-      "address": 36,
-      "classification": "assembly_sensor_projection",
-      "device_id": "switch.top-3-bank-series",
-      "group": "switch",
-      "method": "object_centroid",
-      "objects": [
-        "sw33",
-        "sw34",
-        "sw35"
-      ],
-      "placement_id": "placement.switch-36",
-      "raw_point": [
-        673.52346,
-        182.76906
-      ],
-      "status": "observed",
-      "x": 0.707483,
-      "y": 0.092588
+      "status": "validated",
+      "x": 0.532,
+      "y": 0.6
     },
     {
       "address": 4,
-      "classification": "assembly_effect_projection",
-      "device_id": "coil.center-3-bank-reset",
-      "group": "solenoid",
-      "method": "object_centroid",
-      "objects": [
-        "sw25",
-        "sw26",
-        "sw27"
+      "basis": "measured in the photo register",
+      "device_id": "lamp.3-000-bonus",
+      "group": "lamp",
+      "placement_id": "placement.lamp-4",
+      "position": "insert-4",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
       ],
-      "placement_id": "placement.solenoid-4",
-      "raw_point": [
-        390.79167,
-        760.29167
-      ],
-      "status": "observed",
-      "x": 0.410495,
-      "y": 0.385153
+      "status": "validated",
+      "x": 0.577,
+      "y": 0.632
     },
     {
       "address": 5,
-      "classification": "assembly_effect_projection",
-      "device_id": "coil.top-3-bank-reset",
-      "group": "solenoid",
-      "method": "object_centroid",
-      "objects": [
-        "sw33",
-        "sw34",
-        "sw35"
+      "basis": "measured in the photo register",
+      "device_id": "lamp.4-000-bonus",
+      "group": "lamp",
+      "placement_id": "placement.lamp-5",
+      "position": "insert-5",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
       ],
-      "placement_id": "placement.solenoid-5",
-      "raw_point": [
-        673.52346,
-        182.76906
-      ],
-      "status": "observed",
-      "x": 0.707483,
-      "y": 0.092588
+      "status": "validated",
+      "x": 0.574,
+      "y": 0.67
     },
     {
       "address": 6,
-      "classification": "assembly_effect_projection",
-      "device_id": "coil.eject-hole",
-      "group": "solenoid",
-      "method": "center",
-      "objects": [
-        "sw40"
+      "basis": "measured in the photo register",
+      "device_id": "lamp.5-000-bonus",
+      "group": "lamp",
+      "placement_id": "placement.lamp-6",
+      "position": "insert-6",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
       ],
-      "placement_id": "placement.solenoid-6",
-      "raw_point": [
-        781.8589,
-        962.29755
+      "status": "validated",
+      "x": 0.525,
+      "y": 0.701
+    },
+    {
+      "address": 7,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.6-000-bonus",
+      "group": "lamp",
+      "placement_id": "placement.lamp-7",
+      "position": "insert-7",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
       ],
-      "status": "observed",
-      "x": 0.82128,
-      "y": 0.487486
+      "status": "validated",
+      "x": 0.454,
+      "y": 0.712
+    },
+    {
+      "address": 8,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.7-000-bonus",
+      "group": "lamp",
+      "placement_id": "placement.lamp-8",
+      "position": "insert-8",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.377,
+      "y": 0.7
+    },
+    {
+      "address": 9,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.8-000-bonus",
+      "group": "lamp",
+      "placement_id": "placement.lamp-9",
+      "position": "insert-9",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.329,
+      "y": 0.667
+    },
+    {
+      "address": 10,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.9-000-bonus",
+      "group": "lamp",
+      "placement_id": "placement.lamp-10",
+      "position": "insert-10",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.331,
+      "y": 0.631
+    },
+    {
+      "address": 12,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.10-000-bonus",
+      "group": "lamp",
+      "placement_id": "placement.lamp-12",
+      "position": "insert-12",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.378,
+      "y": 0.599
+    },
+    {
+      "address": 13,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.2x-bonus-multiplier",
+      "group": "lamp",
+      "placement_id": "placement.lamp-13",
+      "position": "insert-13",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.359,
+      "y": 0.79
+    },
+    {
+      "address": 14,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.3x-bonus-multiplier",
+      "group": "lamp",
+      "placement_id": "placement.lamp-14",
+      "position": "insert-14",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.454,
+      "y": 0.761
+    },
+    {
+      "address": 15,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.4x-bonus-multiplier",
+      "group": "lamp",
+      "placement_id": "placement.lamp-15",
+      "position": "insert-15",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.549,
+      "y": 0.789
+    },
+    {
+      "address": 16,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.5x-bonus-multiplier",
+      "group": "lamp",
+      "placement_id": "placement.lamp-16",
+      "position": "insert-16",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.454,
+      "y": 0.817
     },
     {
       "address": 17,
-      "classification": "assembly_effect_projection",
-      "device_id": "coil.left-jet-bumper",
-      "group": "solenoid",
-      "method": "center",
-      "objects": [
-        "Bumper1"
+      "basis": "measured in the photo register",
+      "device_id": "lamp.green-target-1-arrow-bottom",
+      "group": "lamp",
+      "placement_id": "placement.lamp-17",
+      "position": "insert-17",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
       ],
-      "placement_id": "placement.solenoid-17",
-      "raw_point": [
-        287.375,
-        438.875
-      ],
-      "status": "observed",
-      "x": 0.301864,
-      "y": 0.222328
+      "status": "validated",
+      "x": 0.217,
+      "y": 0.589
     },
     {
       "address": 18,
-      "classification": "assembly_effect_projection",
-      "device_id": "coil.right-jet-bumper",
-      "group": "solenoid",
-      "method": "center",
-      "objects": [
-        "Bumper2"
+      "basis": "measured in the photo register",
+      "device_id": "lamp.green-target-2-arrow",
+      "group": "lamp",
+      "placement_id": "placement.lamp-18",
+      "position": "insert-18",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
       ],
-      "placement_id": "placement.solenoid-18",
-      "raw_point": [
-        494.625,
-        443.125
-      ],
-      "status": "observed",
-      "x": 0.519564,
-      "y": 0.224481
+      "status": "validated",
+      "x": 0.226,
+      "y": 0.559
     },
     {
       "address": 19,
-      "classification": "assembly_effect_projection",
-      "device_id": "coil.bottom-jet-bumper",
-      "group": "solenoid",
-      "method": "center",
-      "objects": [
-        "Bumper3"
+      "basis": "measured in the photo register",
+      "device_id": "lamp.green-target-3-arrow",
+      "group": "lamp",
+      "placement_id": "placement.lamp-19",
+      "position": "insert-19",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
       ],
-      "placement_id": "placement.solenoid-19",
-      "raw_point": [
-        382.625,
-        613.125
-      ],
-      "status": "observed",
-      "x": 0.401917,
-      "y": 0.3106
+      "status": "validated",
+      "x": 0.235,
+      "y": 0.53
     },
     {
       "address": 20,
-      "classification": "assembly_effect_projection",
-      "device_id": "coil.left-kicker",
-      "group": "solenoid",
-      "method": "slingshot_edge_midpoint",
-      "objects": [
-        "LeftSlingShot"
+      "basis": "measured in the photo register",
+      "device_id": "lamp.green-target-4-arrow",
+      "group": "lamp",
+      "placement_id": "placement.lamp-20",
+      "position": "insert-20",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
       ],
-      "placement_id": "placement.solenoid-20",
-      "raw_point": [
-        210.36086,
-        1326.0132
-      ],
-      "status": "observed",
-      "x": 0.220967,
-      "y": 0.671739
+      "status": "validated",
+      "x": 0.244,
+      "y": 0.5
     },
     {
       "address": 21,
-      "classification": "assembly_effect_projection",
+      "basis": "measured in the photo register",
+      "device_id": "lamp.green-target-5-arrow-top",
+      "group": "lamp",
+      "placement_id": "placement.lamp-21",
+      "position": "insert-21",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.253,
+      "y": 0.469
+    },
+    {
+      "address": 22,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.center-3-bank-arrow-left",
+      "group": "lamp",
+      "placement_id": "placement.lamp-22",
+      "position": "insert-22",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.36,
+      "y": 0.468
+    },
+    {
+      "address": 23,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.center-3-bank-arrow-center",
+      "group": "lamp",
+      "placement_id": "placement.lamp-23",
+      "position": "insert-23",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.422,
+      "y": 0.473
+    },
+    {
+      "address": 24,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.center-3-bank-arrow-right",
+      "group": "lamp",
+      "placement_id": "placement.lamp-24",
+      "position": "insert-24",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.483,
+      "y": 0.478
+    },
+    {
+      "address": 25,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "lamp.right-jet-bumper",
+      "group": "lamp",
+      "placement_id": "placement.lamp-25",
+      "position": "sw21",
+      "projection": "the jet bumper's centre",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-pinside"
+      ],
+      "status": "validated",
+      "x": 0.525505,
+      "y": 0.24571
+    },
+    {
+      "address": 26,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "lamp.left-jet-bumper",
+      "group": "lamp",
+      "placement_id": "placement.lamp-26",
+      "position": "sw22",
+      "projection": "the jet bumper's centre",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-pinside"
+      ],
+      "status": "validated",
+      "x": 0.312346,
+      "y": 0.244191
+    },
+    {
+      "address": 27,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "lamp.bottom-jet-bumper",
+      "group": "lamp",
+      "placement_id": "placement.lamp-27",
+      "position": "sw23",
+      "projection": "the jet bumper's centre",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.412198,
+      "y": 0.333704
+    },
+    {
+      "address": 28,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.1-rollover",
+      "group": "lamp",
+      "placement_id": "placement.lamp-28",
+      "position": "insert-28",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.27,
+      "y": 0.084
+    },
+    {
+      "address": 29,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.2-rollover",
+      "group": "lamp",
+      "placement_id": "placement.lamp-29",
+      "position": "insert-29",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.377,
+      "y": 0.084
+    },
+    {
+      "address": 30,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.3-rollover",
+      "group": "lamp",
+      "placement_id": "placement.lamp-30",
+      "position": "insert-30",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.483,
+      "y": 0.084
+    },
+    {
+      "address": 31,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.left-inside-rollover",
+      "group": "lamp",
+      "placement_id": "placement.lamp-31",
+      "position": "insert-31",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.126,
+      "y": 0.66
+    },
+    {
+      "address": 32,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.right-inside-rollover",
+      "group": "lamp",
+      "placement_id": "placement.lamp-32",
+      "position": "insert-32",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.786,
+      "y": 0.659
+    },
+    {
+      "address": 33,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.loop-5-000",
+      "group": "lamp",
+      "placement_id": "placement.lamp-33",
+      "position": "insert-33",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.078,
+      "y": 0.268
+    },
+    {
+      "address": 34,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.loop-10-000",
+      "group": "lamp",
+      "placement_id": "placement.lamp-34",
+      "position": "insert-34",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.062,
+      "y": 0.233
+    },
+    {
+      "address": 35,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.loop-15-000",
+      "group": "lamp",
+      "placement_id": "placement.lamp-35",
+      "position": "insert-35",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.063,
+      "y": 0.197
+    },
+    {
+      "address": 36,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.loop-20-000",
+      "group": "lamp",
+      "placement_id": "placement.lamp-36",
+      "position": "insert-36",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.064,
+      "y": 0.161
+    },
+    {
+      "address": 37,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.extra-ball-when-lit",
+      "group": "lamp",
+      "placement_id": "placement.lamp-37",
+      "position": "insert-37",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.752,
+      "y": 0.469
+    },
+    {
+      "address": 38,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.top-3-bank-arrow-left",
+      "group": "lamp",
+      "placement_id": "placement.lamp-38",
+      "position": "insert-38",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.631,
+      "y": 0.167
+    },
+    {
+      "address": 39,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.top-3-bank-arrow-center",
+      "group": "lamp",
+      "placement_id": "placement.lamp-39",
+      "position": "insert-39",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.675,
+      "y": 0.186
+    },
+    {
+      "address": 40,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.top-3-bank-arrow-right",
+      "group": "lamp",
+      "placement_id": "placement.lamp-40",
+      "position": "insert-40",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.717,
+      "y": 0.203
+    },
+    {
+      "address": 41,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.top-right-spinner",
+      "group": "lamp",
+      "placement_id": "placement.lamp-41",
+      "position": "insert-41",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.843,
+      "y": 0.151
+    },
+    {
+      "address": 42,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.middle-right-spinner",
+      "group": "lamp",
+      "placement_id": "placement.lamp-42",
+      "position": "insert-42",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.873,
+      "y": 0.334
+    },
+    {
+      "address": 43,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.eject-hole-green-5-000",
+      "group": "lamp",
+      "placement_id": "placement.lamp-43",
+      "position": "insert-43",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.61,
+      "y": 0.387
+    },
+    {
+      "address": 44,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.eject-hole-yellow-5-000",
+      "group": "lamp",
+      "placement_id": "placement.lamp-44",
+      "position": "insert-44",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.643,
+      "y": 0.405
+    },
+    {
+      "address": 45,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.eject-hole-red-5-000",
+      "group": "lamp",
+      "placement_id": "placement.lamp-45",
+      "position": "insert-45",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.675,
+      "y": 0.424
+    },
+    {
+      "address": 46,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.eject-hole-blackout",
+      "group": "lamp",
+      "placement_id": "placement.lamp-46",
+      "position": "insert-46",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.711,
+      "y": 0.444
+    },
+    {
+      "address": 47,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.left-special",
+      "group": "lamp",
+      "placement_id": "placement.lamp-47",
+      "position": "insert-47",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.058,
+      "y": 0.684
+    },
+    {
+      "address": 48,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.right-special",
+      "group": "lamp",
+      "placement_id": "placement.lamp-48",
+      "position": "insert-48",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.858,
+      "y": 0.684
+    },
+    {
+      "address": 49,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.20-000-bonus",
+      "group": "lamp",
+      "placement_id": "placement.lamp-49",
+      "position": "insert-49",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.454,
+      "y": 0.65
+    },
+    {
+      "address": 56,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.credits-playfield",
+      "group": "lamp",
+      "placement_id": "placement.lamp-56",
+      "position": "credits-lamp",
+      "projection": "the round hole in the board through which the bulb shines",
+      "role": "emitter",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside"
+      ],
+      "status": "validated",
+      "x": 0.097,
+      "y": 0.866
+    },
+    {
+      "address": 1,
+      "basis": "measured in the photo register",
+      "device_id": "coil.ball-release",
+      "group": "solenoid",
+      "placement_id": "placement.solenoid-1",
+      "position": "outhole",
+      "projection": "the outhole opening in the board, through which the coil below it kicks the ball",
+      "role": "effect",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.563,
+      "y": 0.944
+    },
+    {
+      "address": 4,
+      "basis": "measured in the photo register",
+      "device_id": "coil.center-3-bank-reset",
+      "group": "solenoid",
+      "placement_id": "placement.solenoid-4",
+      "position": "center-bank",
+      "projection": "the middle of the slot of the bank that it raises",
+      "role": "effect",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.42,
+      "y": 0.409
+    },
+    {
+      "address": 5,
+      "basis": "measured in the photo register",
+      "device_id": "coil.top-3-bank-reset",
+      "group": "solenoid",
+      "placement_id": "placement.solenoid-5",
+      "position": "top-bank",
+      "projection": "the middle of the slot of the bank that it raises",
+      "role": "effect",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.719,
+      "y": 0.107
+    },
+    {
+      "address": 6,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "coil.eject-hole",
+      "group": "solenoid",
+      "placement_id": "placement.solenoid-6",
+      "position": "sw40",
+      "projection": "the eject hole that the coil below it empties",
+      "role": "effect",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.818189,
+      "y": 0.508232
+    },
+    {
+      "address": 17,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "coil.left-jet-bumper",
+      "group": "solenoid",
+      "placement_id": "placement.solenoid-17",
+      "position": "sw22",
+      "projection": "the jet bumper's centre",
+      "role": "effect",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.312346,
+      "y": 0.244191
+    },
+    {
+      "address": 18,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "coil.right-jet-bumper",
+      "group": "solenoid",
+      "placement_id": "placement.solenoid-18",
+      "position": "sw21",
+      "projection": "the jet bumper's centre",
+      "role": "effect",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.525505,
+      "y": 0.24571
+    },
+    {
+      "address": 19,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "coil.bottom-jet-bumper",
+      "group": "solenoid",
+      "placement_id": "placement.solenoid-19",
+      "position": "sw23",
+      "projection": "the jet bumper's centre",
+      "role": "effect",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.412198,
+      "y": 0.333704
+    },
+    {
+      "address": 20,
+      "basis": "measured in the photo register",
+      "device_id": "coil.left-kicker",
+      "group": "solenoid",
+      "placement_id": "placement.solenoid-20",
+      "position": "left-kicker",
+      "projection": "the slot of the kicker arm in the board",
+      "role": "effect",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.208,
+      "y": 0.708
+    },
+    {
+      "address": 21,
+      "basis": "measured in the photo register",
       "device_id": "coil.right-kicker",
       "group": "solenoid",
-      "method": "slingshot_edge_midpoint",
-      "objects": [
-        "RightSlingShot"
-      ],
       "placement_id": "placement.solenoid-21",
-      "raw_point": [
-        647.38192,
-        1331.63
+      "position": "right-kicker",
+      "projection": "the slot of the kicker arm in the board",
+      "role": "effect",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
       ],
-      "status": "observed",
-      "x": 0.680023,
-      "y": 0.674585
-    }
-  ],
-  "seed": {
-    "path": "tools/seeds/williams/blackout-1980-spatial.json",
-    "sha256": "0afb8cedd8d45765c7e72f322ab8ef89a241f67536affda6a53179999d4f44e2"
-  },
-  "standup_candidate_geometry": [
-    {
-      "drag_points": [
-        {
-          "is_slingshot": false,
-          "x": 123.80968,
-          "y": 482.6152
-        },
-        {
-          "is_slingshot": false,
-          "x": 168.55968,
-          "y": 568.36523
-        },
-        {
-          "is_slingshot": true,
-          "x": 197.47108,
-          "y": 579.8289
-        },
-        {
-          "is_slingshot": false,
-          "x": 128.20207,
-          "y": 441.7576
-        }
-      ],
-      "normalized_drag_point_centroid": [
-        0.162301,
-        0.262483
-      ],
-      "normalized_slingshot_edge_midpoint": [
-        0.171047,
-        0.258761
-      ],
-      "object": "sw19",
-      "role": "rubber hit edge; not a leaf-switch position"
+      "status": "validated",
+      "x": 0.699,
+      "y": 0.708
     },
     {
-      "drag_points": [
-        {
-          "is_slingshot": true,
-          "x": 755.5,
-          "y": 550.8024
-        },
-        {
-          "is_slingshot": false,
-          "x": 699.36993,
-          "y": 696.1522
-        },
-        {
-          "is_slingshot": false,
-          "x": 751.75,
-          "y": 673.1875
-        },
-        {
-          "is_slingshot": false,
-          "x": 774.25,
-          "y": 592.3125
-        }
+      "address": 9,
+      "basis": "measured in the photo register",
+      "device_id": "switch.outhole",
+      "group": "switch",
+      "placement_id": "placement.switch-9",
+      "position": "outhole",
+      "projection": "the outhole opening in the board, which the drained ball rests in",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
       ],
-      "normalized_drag_point_centroid": [
-        0.782791,
-        0.318193
+      "status": "validated",
+      "x": 0.563,
+      "y": 0.944
+    },
+    {
+      "address": 10,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.left-outside-rollover",
+      "group": "switch",
+      "placement_id": "placement.switch-10",
+      "position": "sw10",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
       ],
-      "normalized_slingshot_edge_midpoint": [
-        0.764112,
-        0.315845
+      "status": "validated",
+      "x": 0.057161,
+      "y": 0.735775
+    },
+    {
+      "address": 11,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.green-target-1-bottom",
+      "group": "switch",
+      "placement_id": "placement.switch-11",
+      "position": "tsw11",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
       ],
-      "object": "sw38",
-      "role": "rubber hit edge; not a leaf-switch position"
+      "status": "validated",
+      "x": 0.085604,
+      "y": 0.528251
+    },
+    {
+      "address": 12,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.green-target-2",
+      "group": "switch",
+      "placement_id": "placement.switch-12",
+      "position": "tsw12",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.094504,
+      "y": 0.499099
+    },
+    {
+      "address": 13,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.green-target-3",
+      "group": "switch",
+      "placement_id": "placement.switch-13",
+      "position": "tsw13",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.103475,
+      "y": 0.470067
+    },
+    {
+      "address": 14,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.green-target-4",
+      "group": "switch",
+      "placement_id": "placement.switch-14",
+      "position": "tsw14",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.112516,
+      "y": 0.440467
+    },
+    {
+      "address": 15,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.green-target-5-top",
+      "group": "switch",
+      "placement_id": "placement.switch-15",
+      "position": "tsw15",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.121334,
+      "y": 0.41175
+    },
+    {
+      "address": 18,
+      "basis": "measured in the photo register",
+      "device_id": "switch.left-spinner",
+      "group": "switch",
+      "placement_id": "placement.switch-18",
+      "position": "spinner-18",
+      "projection": "the hole through which the spinner's crank reaches the leaf switch below the board, not the blade above it",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.076,
+      "y": 0.342
+    },
+    {
+      "address": 19,
+      "basis": "measured in the photo register",
+      "device_id": "switch.left-spinner-standup",
+      "group": "switch",
+      "placement_id": "placement.switch-19",
+      "position": "standup-19",
+      "projection": "the hole in the board behind the rubber, where the leaf switch stands",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.169,
+      "y": 0.281
+    },
+    {
+      "address": 20,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.upper-left-target",
+      "group": "switch",
+      "placement_id": "placement.switch-20",
+      "position": "tsw20",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.147569,
+      "y": 0.185834
+    },
+    {
+      "address": 21,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.right-jet-bumper",
+      "group": "switch",
+      "placement_id": "placement.switch-21",
+      "position": "sw21",
+      "projection": "the jet bumper's centre",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.525505,
+      "y": 0.24571
+    },
+    {
+      "address": 22,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.left-jet-bumper",
+      "group": "switch",
+      "placement_id": "placement.switch-22",
+      "position": "sw22",
+      "projection": "the jet bumper's centre",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.312346,
+      "y": 0.244191
+    },
+    {
+      "address": 23,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.bottom-jet-bumper",
+      "group": "switch",
+      "placement_id": "placement.switch-23",
+      "position": "sw23",
+      "projection": "the jet bumper's centre",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.412198,
+      "y": 0.333704
+    },
+    {
+      "address": 25,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.center-3-bank-left",
+      "group": "switch",
+      "placement_id": "placement.switch-25",
+      "position": "psw25",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.354971,
+      "y": 0.406179
+    },
+    {
+      "address": 26,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.center-3-bank-center",
+      "group": "switch",
+      "placement_id": "placement.switch-26",
+      "position": "psw26",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.415308,
+      "y": 0.410347
+    },
+    {
+      "address": 27,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.center-3-bank-right",
+      "group": "switch",
+      "placement_id": "placement.switch-27",
+      "position": "psw27",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.475023,
+      "y": 0.414863
+    },
+    {
+      "address": 28,
+      "basis": "measured in the photo register",
+      "device_id": "switch.center-3-bank-series",
+      "group": "switch",
+      "placement_id": "placement.switch-28",
+      "position": "center-bank",
+      "projection": "the middle of the slot of the bank whose series contact it is",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.42,
+      "y": 0.409
+    },
+    {
+      "address": 29,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.1-rollover",
+      "group": "switch",
+      "placement_id": "placement.switch-29",
+      "position": "sw29",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.269532,
+      "y": 0.142436
+    },
+    {
+      "address": 30,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.2-rollover",
+      "group": "switch",
+      "placement_id": "placement.switch-30",
+      "position": "sw30",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.376332,
+      "y": 0.142423
+    },
+    {
+      "address": 31,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.3-rollover",
+      "group": "switch",
+      "placement_id": "placement.switch-31",
+      "position": "sw31",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.483787,
+      "y": 0.141945
+    },
+    {
+      "address": 32,
+      "basis": "measured in the photo register",
+      "device_id": "switch.playfield-tilt",
+      "group": "switch",
+      "placement_id": "placement.switch-32",
+      "position": "playfield-tilt",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside"
+      ],
+      "status": "validated",
+      "x": 0.86,
+      "y": 0.853
+    },
+    {
+      "address": 33,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.top-3-bank-left",
+      "group": "switch",
+      "placement_id": "placement.switch-33",
+      "position": "psw33",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.667666,
+      "y": 0.08896
+    },
+    {
+      "address": 34,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.top-3-bank-center",
+      "group": "switch",
+      "placement_id": "placement.switch-34",
+      "position": "psw34",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.715857,
+      "y": 0.107009
+    },
+    {
+      "address": 35,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.top-3-bank-right",
+      "group": "switch",
+      "placement_id": "placement.switch-35",
+      "position": "psw35",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.762982,
+      "y": 0.125205
+    },
+    {
+      "address": 36,
+      "basis": "measured in the photo register",
+      "device_id": "switch.top-3-bank-series",
+      "group": "switch",
+      "placement_id": "placement.switch-36",
+      "position": "top-bank",
+      "projection": "the middle of the slot of the bank whose series contact it is",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.719,
+      "y": 0.107
+    },
+    {
+      "address": 37,
+      "basis": "measured in the photo register",
+      "device_id": "switch.upper-right-spinner",
+      "group": "switch",
+      "placement_id": "placement.switch-37",
+      "position": "spinner-37",
+      "projection": "the hole through which the spinner's crank reaches the leaf switch below the board, not the blade above it",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.813,
+      "y": 0.111
+    },
+    {
+      "address": 38,
+      "basis": "measured in the photo register",
+      "device_id": "switch.middle-right-standup",
+      "group": "switch",
+      "placement_id": "placement.switch-38",
+      "position": "standup-38",
+      "projection": "the hole in the board behind the rubber, where the leaf switch stands",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.775,
+      "y": 0.34
+    },
+    {
+      "address": 39,
+      "basis": "measured in the photo register",
+      "device_id": "switch.middle-right-spinner",
+      "group": "switch",
+      "placement_id": "placement.switch-39",
+      "position": "spinner-39",
+      "projection": "the hole through which the spinner's crank reaches the leaf switch below the board, not the blade above it",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.788,
+      "y": 0.384
+    },
+    {
+      "address": 40,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.eject-hole",
+      "group": "switch",
+      "placement_id": "placement.switch-40",
+      "position": "sw40",
+      "projection": "the eject hole; the contact that senses the ball is on the kicker assembly below it",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.818189,
+      "y": 0.508232
+    },
+    {
+      "address": 41,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.right-outside-rollover",
+      "group": "switch",
+      "placement_id": "placement.switch-41",
+      "position": "sw41",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.853403,
+      "y": 0.735355
+    },
+    {
+      "address": 42,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.right-inside-rollover",
+      "group": "switch",
+      "placement_id": "placement.switch-42",
+      "position": "sw42",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-ipdb",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.785509,
+      "y": 0.712477
+    },
+    {
+      "address": 43,
+      "basis": "measured in the photo register",
+      "device_id": "switch.right-kicker",
+      "group": "switch",
+      "placement_id": "placement.switch-43",
+      "position": "right-kicker",
+      "projection": "the slot of the kicker arm in the board; its two leaf contacts stand on either side of the slot",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.699,
+      "y": 0.708
+    },
+    {
+      "address": 44,
+      "basis": "measured in the photo register",
+      "device_id": "switch.left-kicker",
+      "group": "switch",
+      "placement_id": "placement.switch-44",
+      "position": "left-kicker",
+      "projection": "the slot of the kicker arm in the board; its two leaf contacts stand on either side of the slot",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.208,
+      "y": 0.708
+    },
+    {
+      "address": 45,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.left-inside-rollover",
+      "group": "switch",
+      "placement_id": "placement.switch-45",
+      "position": "sw45",
+      "role": "sensor",
+      "source_refs": [
+        "geometry.blackout-sbr34-1-0-1",
+        "manual.blackout-booklet",
+        "photos.blackout-pinside",
+        "script.blackout-sbr34-embedded"
+      ],
+      "status": "validated",
+      "x": 0.124438,
+      "y": 0.711971
     }
   ],
-  "table_geometry": {
-    "acquired_at": "2026-10-31T10:25:18Z",
-    "author": "Not asserted: the embedded table info is empty apart from author_website http://www.vpforums.org/; the file name carries the release label S34 v1.1",
-    "bounds": {
-      "bottom": 1974.0,
-      "left": 0.0,
-      "right": 952.0,
-      "top": 0.0
+  "positions": {
+    "center-bank": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0033,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0036,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.003,
+          "page": "figure-4"
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.42,
+        "y": 0.409
+      },
+      "status": "validated",
+      "x": 0.42,
+      "y": 0.409
     },
-    "byte_count": 44095253,
-    "extraction": "extracted-vpxtool",
-    "extractor": "vpxtool git:v0.33.3",
-    "file_count": 911,
-    "filename": "Blackout (Williams 1980)-S34 v1.1.vpx",
-    "inputs": {
-      "collections.json": "984feb31820855bca88b007f6f7aa4cd0be5fd341b14b33851176962e422ce59",
-      "gamedata.json": "fba0b223f64300f154ae1f3e42d110429725d12760e021936da6103dc59b99ba",
-      "info.json": "2f301104979590be5e3d22a69a4989422afe6d3c1ad59f0e63a1fc76607cb6e5",
-      "script.vbs": "4fe2fef60af899fc019e7a4adceab63c067e1e668448b3f704787cbbb08825b9"
+    "credits-lamp": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0121,
+          "page": "front-without-apron"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0146,
+          "page": "underside"
+        }
+      ],
+      "measured": {
+        "page": "bare-board",
+        "x": 0.097,
+        "y": 0.866
+      },
+      "status": "validated",
+      "x": 0.097,
+      "y": 0.866
     },
-    "known_working": false,
-    "manifest_sha256": "89c90de651f993411e090234da2fe3306ae31e56fdb10c233e0620cbe72a2d71",
-    "path": "williams/blackout-1980",
-    "retention_sha256": "c60e94aab17d75dcef9f18150871d1834e1b4b0610c2abc8fa09c72cc6348846",
-    "script_sha256": "4fe2fef60af899fc019e7a4adceab63c067e1e668448b3f704787cbbb08825b9",
-    "sha256": "cc51bd61f64e8a614eb059c3f6cac183ab93d9e18d7088deb5c950f13534c4e3",
-    "size": 32137216
+    "insert-1": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0042,
+          "page": "underside"
+        },
+        {
+          "object": "l1",
+          "offset": 0.001
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.454,
+        "y": 0.86
+      },
+      "status": "validated",
+      "x": 0.454,
+      "y": 0.86
+    },
+    "insert-10": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0077,
+          "page": "underside"
+        },
+        {
+          "object": "L10",
+          "offset": 0.0009
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.331,
+        "y": 0.631
+      },
+      "status": "validated",
+      "x": 0.331,
+      "y": 0.631
+    },
+    "insert-12": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.003,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0045,
+          "page": "underside"
+        },
+        {
+          "object": "L12",
+          "offset": 0.0008
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.378,
+        "y": 0.599
+      },
+      "status": "validated",
+      "x": 0.378,
+      "y": 0.599
+    },
+    "insert-13": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0026,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "underside"
+        },
+        {
+          "object": "l13",
+          "offset": 0.0013
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.359,
+        "y": 0.79
+      },
+      "status": "validated",
+      "x": 0.359,
+      "y": 0.79
+    },
+    "insert-14": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0065,
+          "page": "underside"
+        },
+        {
+          "object": "l14",
+          "offset": 0.0003
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.454,
+        "y": 0.761
+      },
+      "status": "validated",
+      "x": 0.454,
+      "y": 0.761
+    },
+    "insert-15": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0073,
+          "page": "underside"
+        },
+        {
+          "object": "l15",
+          "offset": 0.0015
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.549,
+        "y": 0.789
+      },
+      "status": "validated",
+      "x": 0.549,
+      "y": 0.789
+    },
+    "insert-16": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0065,
+          "page": "underside"
+        },
+        {
+          "object": "l16",
+          "offset": 0.0011
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.454,
+        "y": 0.817
+      },
+      "status": "validated",
+      "x": 0.454,
+      "y": 0.817
+    },
+    "insert-17": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0076,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0044,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0102,
+          "page": "underside"
+        },
+        {
+          "object": "l17",
+          "offset": 0.0065
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.217,
+        "y": 0.589
+      },
+      "status": "validated",
+      "x": 0.217,
+      "y": 0.589
+    },
+    "insert-18": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0068,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0039,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0116,
+          "page": "underside"
+        },
+        {
+          "object": "l18",
+          "offset": 0.0073
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.226,
+        "y": 0.559
+      },
+      "status": "validated",
+      "x": 0.226,
+      "y": 0.559
+    },
+    "insert-19": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0076,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0038,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0092,
+          "page": "underside"
+        },
+        {
+          "object": "l19",
+          "offset": 0.005
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.235,
+        "y": 0.53
+      },
+      "status": "validated",
+      "x": 0.235,
+      "y": 0.53
+    },
+    "insert-2": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0027,
+          "page": "sanded-board"
+        },
+        {
+          "object": "L2",
+          "offset": 0.0008
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.454,
+        "y": 0.588
+      },
+      "status": "validated",
+      "x": 0.454,
+      "y": 0.588
+    },
+    "insert-20": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0068,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0086,
+          "page": "underside"
+        },
+        {
+          "object": "l20",
+          "offset": 0.004
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.244,
+        "y": 0.5
+      },
+      "status": "validated",
+      "x": 0.244,
+      "y": 0.5
+    },
+    "insert-21": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0071,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0047,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0103,
+          "page": "underside"
+        },
+        {
+          "object": "l21",
+          "offset": 0.0022
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.253,
+        "y": 0.469
+      },
+      "status": "validated",
+      "x": 0.253,
+      "y": 0.469
+    },
+    "insert-22": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0032,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "sanded-board"
+        },
+        {
+          "object": "l22",
+          "offset": 0.0012
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.36,
+        "y": 0.468
+      },
+      "status": "validated",
+      "x": 0.36,
+      "y": 0.468
+    },
+    "insert-23": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0035,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "underside"
+        },
+        {
+          "object": "l23",
+          "offset": 0.001
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.422,
+        "y": 0.473
+      },
+      "status": "validated",
+      "x": 0.422,
+      "y": 0.473
+    },
+    "insert-24": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0056,
+          "page": "underside"
+        },
+        {
+          "object": "l24",
+          "offset": 0.0002
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.483,
+        "y": 0.478
+      },
+      "status": "validated",
+      "x": 0.483,
+      "y": 0.478
+    },
+    "insert-28": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0047,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.005,
+          "page": "underside"
+        },
+        {
+          "object": "l28",
+          "offset": 0.0006
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.27,
+        "y": 0.084
+      },
+      "status": "validated",
+      "x": 0.27,
+      "y": 0.084
+    },
+    "insert-29": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0039,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0041,
+          "page": "underside"
+        },
+        {
+          "object": "l29",
+          "offset": 0.0002
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.377,
+        "y": 0.084
+      },
+      "status": "validated",
+      "x": 0.377,
+      "y": 0.084
+    },
+    "insert-3": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0029,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0039,
+          "page": "underside"
+        },
+        {
+          "object": "L3",
+          "offset": 0.0005
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.532,
+        "y": 0.6
+      },
+      "status": "validated",
+      "x": 0.532,
+      "y": 0.6
+    },
+    "insert-30": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0056,
+          "page": "underside"
+        },
+        {
+          "object": "l30",
+          "offset": 0.0038
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.483,
+        "y": 0.084
+      },
+      "status": "validated",
+      "x": 0.483,
+      "y": 0.084
+    },
+    "insert-31": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0052,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0073,
+          "page": "underside"
+        },
+        {
+          "object": "l31",
+          "offset": 0.0007
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.126,
+        "y": 0.66
+      },
+      "status": "validated",
+      "x": 0.126,
+      "y": 0.66
+    },
+    "insert-32": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0031,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0026,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0129,
+          "page": "underside"
+        },
+        {
+          "object": "l32",
+          "offset": 0.0021
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.786,
+        "y": 0.659
+      },
+      "status": "validated",
+      "x": 0.786,
+      "y": 0.659
+    },
+    "insert-33": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0125,
+          "page": "underside"
+        },
+        {
+          "object": "l33",
+          "offset": 0.0016
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.078,
+        "y": 0.268
+      },
+      "status": "validated",
+      "x": 0.078,
+      "y": 0.268
+    },
+    "insert-34": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0096,
+          "page": "underside"
+        },
+        {
+          "object": "l34",
+          "offset": 0.003
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.062,
+        "y": 0.233
+      },
+      "status": "validated",
+      "x": 0.062,
+      "y": 0.233
+    },
+    "insert-35": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0133,
+          "page": "underside"
+        },
+        {
+          "object": "l35",
+          "offset": 0.0014
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.063,
+        "y": 0.197
+      },
+      "status": "validated",
+      "x": 0.063,
+      "y": 0.197
+    },
+    "insert-36": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0078,
+          "page": "underside"
+        },
+        {
+          "object": "l36",
+          "offset": 0.002
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.064,
+        "y": 0.161
+      },
+      "status": "validated",
+      "x": 0.064,
+      "y": 0.161
+    },
+    "insert-37": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0039,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0046,
+          "page": "underside"
+        },
+        {
+          "object": "l37",
+          "offset": 0.0018
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.752,
+        "y": 0.469
+      },
+      "status": "validated",
+      "x": 0.752,
+      "y": 0.469
+    },
+    "insert-38": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0041,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0037,
+          "page": "underside"
+        },
+        {
+          "object": "l38",
+          "offset": 0.003
+        }
+      ],
+      "measured": {
+        "page": "bare-board",
+        "x": 0.631,
+        "y": 0.167
+      },
+      "status": "validated",
+      "x": 0.631,
+      "y": 0.167
+    },
+    "insert-39": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0026,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0051,
+          "page": "underside"
+        },
+        {
+          "object": "l39",
+          "offset": 0.0023
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.675,
+        "y": 0.186
+      },
+      "status": "validated",
+      "x": 0.675,
+      "y": 0.186
+    },
+    "insert-4": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0043,
+          "page": "underside"
+        },
+        {
+          "object": "L4",
+          "offset": 0.0011
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.577,
+        "y": 0.632
+      },
+      "status": "validated",
+      "x": 0.577,
+      "y": 0.632
+    },
+    "insert-40": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0022,
+          "page": "underside"
+        },
+        {
+          "object": "l40",
+          "offset": 0.0081
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.717,
+        "y": 0.203
+      },
+      "status": "validated",
+      "x": 0.717,
+      "y": 0.203
+    },
+    "insert-41": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0033,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0052,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0137,
+          "page": "underside"
+        },
+        {
+          "object": "l41",
+          "offset": 0.0022
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.843,
+        "y": 0.151
+      },
+      "status": "validated",
+      "x": 0.843,
+      "y": 0.151
+    },
+    "insert-42": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0073,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.004,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0062,
+          "page": "underside"
+        },
+        {
+          "object": "l42",
+          "offset": 0.0052
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.873,
+        "y": 0.334
+      },
+      "status": "validated",
+      "x": 0.873,
+      "y": 0.334
+    },
+    "insert-43": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0035,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0089,
+          "page": "underside"
+        },
+        {
+          "object": "l43",
+          "offset": 0.0018
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.61,
+        "y": 0.387
+      },
+      "status": "validated",
+      "x": 0.61,
+      "y": 0.387
+    },
+    "insert-44": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "underside"
+        },
+        {
+          "object": "l44",
+          "offset": 0.0003
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.643,
+        "y": 0.405
+      },
+      "status": "validated",
+      "x": 0.643,
+      "y": 0.405
+    },
+    "insert-45": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.005,
+          "page": "underside"
+        },
+        {
+          "object": "l45",
+          "offset": 0.0014
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.675,
+        "y": 0.424
+      },
+      "status": "validated",
+      "x": 0.675,
+      "y": 0.424
+    },
+    "insert-46": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.005,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0058,
+          "page": "underside"
+        },
+        {
+          "object": "l46",
+          "offset": 0.0005
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.711,
+        "y": 0.444
+      },
+      "status": "validated",
+      "x": 0.711,
+      "y": 0.444
+    },
+    "insert-47": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0042,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0045,
+          "page": "underside"
+        },
+        {
+          "object": "l47",
+          "offset": 0.0018
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.058,
+        "y": 0.684
+      },
+      "status": "validated",
+      "x": 0.058,
+      "y": 0.684
+    },
+    "insert-48": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0055,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0043,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0046,
+          "page": "underside"
+        },
+        {
+          "object": "l48",
+          "offset": 0.0039
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.858,
+        "y": 0.684
+      },
+      "status": "validated",
+      "x": 0.858,
+      "y": 0.684
+    },
+    "insert-49": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0057,
+          "page": "underside"
+        },
+        {
+          "object": "L49",
+          "offset": 0.0004
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.454,
+        "y": 0.65
+      },
+      "status": "validated",
+      "x": 0.454,
+      "y": 0.65
+    },
+    "insert-5": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0062,
+          "page": "underside"
+        },
+        {
+          "object": "L5",
+          "offset": 0.0013
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.574,
+        "y": 0.67
+      },
+      "status": "validated",
+      "x": 0.574,
+      "y": 0.67
+    },
+    "insert-6": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0084,
+          "page": "underside"
+        },
+        {
+          "object": "L6",
+          "offset": 0.0015
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.525,
+        "y": 0.701
+      },
+      "status": "validated",
+      "x": 0.525,
+      "y": 0.701
+    },
+    "insert-7": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0001,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0092,
+          "page": "underside"
+        },
+        {
+          "object": "L7",
+          "offset": 0.0009
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.454,
+        "y": 0.712
+      },
+      "status": "validated",
+      "x": 0.454,
+      "y": 0.712
+    },
+    "insert-8": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0002,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0103,
+          "page": "underside"
+        },
+        {
+          "object": "L8",
+          "offset": 0.0008
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.377,
+        "y": 0.7
+      },
+      "status": "validated",
+      "x": 0.377,
+      "y": 0.7
+    },
+    "insert-9": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0031,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0089,
+          "page": "underside"
+        },
+        {
+          "object": "L9",
+          "offset": 0.0013
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.329,
+        "y": 0.667
+      },
+      "status": "validated",
+      "x": 0.329,
+      "y": 0.667
+    },
+    "left-kicker": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0043,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0036,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0033,
+          "page": "figure-4"
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.208,
+        "y": 0.708
+      },
+      "status": "validated",
+      "x": 0.208,
+      "y": 0.708
+    },
+    "outhole": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0004,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0054,
+          "page": "underside-front"
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.563,
+        "y": 0.944
+      },
+      "status": "validated",
+      "x": 0.563,
+      "y": 0.944
+    },
+    "playfield-tilt": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0146,
+          "page": "underside-front"
+        }
+      ],
+      "measured": {
+        "page": "underside",
+        "x": 0.86,
+        "y": 0.853
+      },
+      "status": "validated",
+      "x": 0.86,
+      "y": 0.853
+    },
+    "psw25": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0082,
+          "page": "assembled"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0119,
+          "page": "assembled-rear"
+        },
+        {
+          "object": "psw25",
+          "offset": 0.0052
+        }
+      ],
+      "measured": {
+        "page": "figure-4",
+        "x": 0.36,
+        "y": 0.407
+      },
+      "status": "validated",
+      "x": 0.354971,
+      "y": 0.406179
+    },
+    "psw26": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0051,
+          "page": "assembled"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0073,
+          "page": "assembled-rear"
+        },
+        {
+          "object": "psw26",
+          "offset": 0.0042
+        }
+      ],
+      "measured": {
+        "page": "figure-4",
+        "x": 0.419,
+        "y": 0.412
+      },
+      "status": "validated",
+      "x": 0.415308,
+      "y": 0.410347
+    },
+    "psw27": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0038,
+          "page": "assembled"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0054,
+          "page": "assembled-rear"
+        },
+        {
+          "object": "psw27",
+          "offset": 0.0073
+        }
+      ],
+      "measured": {
+        "page": "figure-4",
+        "x": 0.482,
+        "y": 0.416
+      },
+      "status": "validated",
+      "x": 0.475023,
+      "y": 0.414863
+    },
+    "psw33": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.007,
+          "page": "figure-4"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0023,
+          "page": "rear-targets-down"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0112,
+          "page": "assembled"
+        },
+        {
+          "object": "psw33",
+          "offset": 0.0063
+        }
+      ],
+      "measured": {
+        "page": "assembled-rear-right",
+        "x": 0.671,
+        "y": 0.095
+      },
+      "status": "validated",
+      "x": 0.667666,
+      "y": 0.08896
+    },
+    "psw34": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0065,
+          "page": "figure-4"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0035,
+          "page": "rear-targets-down"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0116,
+          "page": "assembled"
+        },
+        {
+          "object": "psw34",
+          "offset": 0.0072
+        }
+      ],
+      "measured": {
+        "page": "assembled-rear-right",
+        "x": 0.719,
+        "y": 0.113
+      },
+      "status": "validated",
+      "x": 0.715857,
+      "y": 0.107009
+    },
+    "psw35": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0069,
+          "page": "figure-4"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0043,
+          "page": "rear-targets-down"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0121,
+          "page": "assembled"
+        },
+        {
+          "object": "psw35",
+          "offset": 0.0087
+        }
+      ],
+      "measured": {
+        "page": "assembled-rear-right",
+        "x": 0.768,
+        "y": 0.132
+      },
+      "status": "validated",
+      "x": 0.762982,
+      "y": 0.125205
+    },
+    "right-kicker": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0032,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "figure-4"
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.699,
+        "y": 0.708
+      },
+      "status": "validated",
+      "x": 0.699,
+      "y": 0.708
+    },
+    "spinner-18": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0004,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0035,
+          "page": "underside"
+        },
+        {
+          "object": "SpinnerRod1",
+          "offset": 0.0053
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.076,
+        "y": 0.342
+      },
+      "status": "validated",
+      "x": 0.076,
+      "y": 0.342
+    },
+    "spinner-37": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0124,
+          "page": "underside"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0026,
+          "page": "figure-4"
+        },
+        {
+          "object": "SpinnerRod2",
+          "offset": 0.0016
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.813,
+        "y": 0.111
+      },
+      "status": "validated",
+      "x": 0.813,
+      "y": 0.111
+    },
+    "spinner-39": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0028,
+          "page": "underside"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "figure-4"
+        },
+        {
+          "object": "SpinnerRod3",
+          "offset": 0.002
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.788,
+        "y": 0.384
+      },
+      "status": "validated",
+      "x": 0.788,
+      "y": 0.384
+    },
+    "standup-19": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0045,
+          "page": "underside"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0076,
+          "page": "figure-4"
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.169,
+        "y": 0.281
+      },
+      "status": "validated",
+      "x": 0.169,
+      "y": 0.281
+    },
+    "standup-38": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0035,
+          "page": "underside"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "figure-4"
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.775,
+        "y": 0.34
+      },
+      "status": "validated",
+      "x": 0.775,
+      "y": 0.34
+    },
+    "sw10": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0075,
+          "page": "underside"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0031,
+          "page": "figure-4"
+        },
+        {
+          "object": "sw10",
+          "offset": 0.0001
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.057,
+        "y": 0.736
+      },
+      "status": "validated",
+      "x": 0.057161,
+      "y": 0.735775
+    },
+    "sw21": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "figure-4"
+        },
+        {
+          "object": "sw21",
+          "offset": 0.0008
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.526,
+        "y": 0.246
+      },
+      "status": "validated",
+      "x": 0.525505,
+      "y": 0.24571
+    },
+    "sw22": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0027,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "figure-4"
+        },
+        {
+          "object": "sw22",
+          "offset": 0.0003
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.312,
+        "y": 0.244
+      },
+      "status": "validated",
+      "x": 0.312346,
+      "y": 0.244191
+    },
+    "sw23": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0036,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "figure-4"
+        },
+        {
+          "object": "sw23",
+          "offset": 0.0008
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.412,
+        "y": 0.334
+      },
+      "status": "validated",
+      "x": 0.412198,
+      "y": 0.333704
+    },
+    "sw29": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0039,
+          "page": "underside"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0035,
+          "page": "figure-4"
+        },
+        {
+          "object": "sw29",
+          "offset": 0.0008
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.269,
+        "y": 0.142
+      },
+      "status": "validated",
+      "x": 0.269532,
+      "y": 0.142436
+    },
+    "sw30": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0027,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.001,
+          "page": "underside"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0033,
+          "page": "figure-4"
+        },
+        {
+          "object": "sw30",
+          "offset": 0.0009
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.376,
+        "y": 0.142
+      },
+      "status": "validated",
+      "x": 0.376332,
+      "y": 0.142423
+    },
+    "sw31": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0057,
+          "page": "underside"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "figure-4"
+        },
+        {
+          "object": "sw31",
+          "offset": 0.0001
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.484,
+        "y": 0.142
+      },
+      "status": "validated",
+      "x": 0.483787,
+      "y": 0.141945
+    },
+    "sw40": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0046,
+          "page": "underside"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0049,
+          "page": "figure-4"
+        },
+        {
+          "object": "sw40",
+          "offset": 0.0022
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.82,
+        "y": 0.508
+      },
+      "status": "validated",
+      "x": 0.818189,
+      "y": 0.508232
+    },
+    "sw41": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0019,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0042,
+          "page": "underside"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0012,
+          "page": "figure-4"
+        },
+        {
+          "object": "sw41",
+          "offset": 0.0001
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.853,
+        "y": 0.735
+      },
+      "status": "validated",
+      "x": 0.853403,
+      "y": 0.735355
+    },
+    "sw42": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0029,
+          "page": "underside"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "figure-4"
+        },
+        {
+          "object": "sw42",
+          "offset": 0.0001
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.785,
+        "y": 0.713
+      },
+      "status": "validated",
+      "x": 0.785509,
+      "y": 0.712477
+    },
+    "sw45": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0029,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "figure-4"
+        },
+        {
+          "object": "sw45",
+          "offset": 0.0001
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.125,
+        "y": 0.712
+      },
+      "status": "validated",
+      "x": 0.124438,
+      "y": 0.711971
+    },
+    "top-bank": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "figure-4"
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.719,
+        "y": 0.107
+      },
+      "status": "validated",
+      "x": 0.719,
+      "y": 0.107
+    },
+    "tsw11": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0042,
+          "page": "figure-4"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0148,
+          "page": "assembled"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0075,
+          "page": "assembled-rear"
+        },
+        {
+          "object": "tsw11",
+          "offset": 0.0084
+        }
+      ],
+      "measured": {
+        "page": "underside",
+        "x": 0.078,
+        "y": 0.526
+      },
+      "status": "validated",
+      "x": 0.085604,
+      "y": 0.528251
+    },
+    "tsw12": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0056,
+          "page": "figure-4"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0177,
+          "page": "assembled"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0068,
+          "page": "assembled-rear"
+        },
+        {
+          "object": "tsw12",
+          "offset": 0.0088
+        }
+      ],
+      "measured": {
+        "page": "underside",
+        "x": 0.086,
+        "y": 0.496
+      },
+      "status": "validated",
+      "x": 0.094504,
+      "y": 0.499099
+    },
+    "tsw13": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0057,
+          "page": "figure-4"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0159,
+          "page": "assembled"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0088,
+          "page": "assembled-rear"
+        },
+        {
+          "object": "tsw13",
+          "offset": 0.0084
+        }
+      ],
+      "measured": {
+        "page": "underside",
+        "x": 0.096,
+        "y": 0.466
+      },
+      "status": "validated",
+      "x": 0.103475,
+      "y": 0.470067
+    },
+    "tsw14": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.003,
+          "page": "figure-4"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0129,
+          "page": "assembled"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0092,
+          "page": "assembled-rear"
+        },
+        {
+          "object": "tsw14",
+          "offset": 0.0039
+        }
+      ],
+      "measured": {
+        "page": "underside",
+        "x": 0.11,
+        "y": 0.438
+      },
+      "status": "validated",
+      "x": 0.112516,
+      "y": 0.440467
+    },
+    "tsw15": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0038,
+          "page": "figure-4"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0121,
+          "page": "assembled"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0088,
+          "page": "assembled-rear"
+        },
+        {
+          "object": "tsw15",
+          "offset": 0.0038
+        }
+      ],
+      "measured": {
+        "page": "underside",
+        "x": 0.121,
+        "y": 0.408
+      },
+      "status": "validated",
+      "x": 0.121334,
+      "y": 0.41175
+    },
+    "tsw20": {
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0063,
+          "page": "bare-board"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0117,
+          "page": "sanded-board"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0045,
+          "page": "underside"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0234,
+          "page": "assembled"
+        },
+        {
+          "object": "tsw20",
+          "offset": 0.0105
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.138,
+        "y": 0.181
+      },
+      "status": "validated",
+      "x": 0.147569,
+      "y": 0.185834
+    }
   },
-  "unbound_bulb_geometry": {
-    "authority": "The table's bulb-mesh Lights, every one in its GI collection, which the embedded script switches off while solenoid 15 (Special Relay) is energized. They model general-illumination sockets on the playfield; the drawing set draws the playfield G.I. string with four bulbs and a dashed continuation and prints no count, so these are not evidence of a stock socket quantity or position.",
-    "lights": [
-      {
-        "normalized_center": [
-          0.160516,
-          0.647299
-        ],
-        "object": "gi2",
-        "raw_center": [
-          152.8109,
-          1277.7688
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
+  "projections": [
+    {
+      "placement_id": "placement.lamp-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-2",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "placement.lamp-3",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-4",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-5",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-6",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-7",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-8",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-9",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-10",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-12",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-13",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-14",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-15",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-16",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-17",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-18",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-19",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-20",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-21",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-22",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "placement.lamp-23",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-24",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-25",
+      "projection": "the jet bumper's centre"
+    },
+    {
+      "placement_id": "placement.lamp-26",
+      "projection": "the jet bumper's centre"
+    },
+    {
+      "placement_id": "placement.lamp-27",
+      "projection": "the jet bumper's centre"
+    },
+    {
+      "placement_id": "placement.lamp-28",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-29",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-30",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-31",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-32",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-33",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-34",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-35",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-36",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-37",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-38",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-39",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-40",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-41",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-42",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-43",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-44",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-45",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-46",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-47",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-48",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-49",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it, which the wired underside shows within 0.015 of the opening"
+    },
+    {
+      "placement_id": "placement.lamp-56",
+      "projection": "the round hole in the board through which the bulb shines"
+    },
+    {
+      "placement_id": "placement.solenoid-1",
+      "projection": "the outhole opening in the board, through which the coil below it kicks the ball"
+    },
+    {
+      "placement_id": "placement.solenoid-4",
+      "projection": "the middle of the slot of the bank that it raises"
+    },
+    {
+      "placement_id": "placement.solenoid-5",
+      "projection": "the middle of the slot of the bank that it raises"
+    },
+    {
+      "placement_id": "placement.solenoid-6",
+      "projection": "the eject hole that the coil below it empties"
+    },
+    {
+      "placement_id": "placement.solenoid-17",
+      "projection": "the jet bumper's centre"
+    },
+    {
+      "placement_id": "placement.solenoid-18",
+      "projection": "the jet bumper's centre"
+    },
+    {
+      "placement_id": "placement.solenoid-19",
+      "projection": "the jet bumper's centre"
+    },
+    {
+      "placement_id": "placement.solenoid-20",
+      "projection": "the slot of the kicker arm in the board"
+    },
+    {
+      "placement_id": "placement.solenoid-21",
+      "projection": "the slot of the kicker arm in the board"
+    },
+    {
+      "placement_id": "placement.switch-9",
+      "projection": "the outhole opening in the board, which the drained ball rests in"
+    },
+    {
+      "placement_id": "placement.switch-18",
+      "projection": "the hole through which the spinner's crank reaches the leaf switch below the board, not the blade above it"
+    },
+    {
+      "placement_id": "placement.switch-19",
+      "projection": "the hole in the board behind the rubber, where the leaf switch stands"
+    },
+    {
+      "placement_id": "placement.switch-21",
+      "projection": "the jet bumper's centre"
+    },
+    {
+      "placement_id": "placement.switch-22",
+      "projection": "the jet bumper's centre"
+    },
+    {
+      "placement_id": "placement.switch-23",
+      "projection": "the jet bumper's centre"
+    },
+    {
+      "placement_id": "placement.switch-25",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board"
+    },
+    {
+      "placement_id": "placement.switch-26",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board"
+    },
+    {
+      "placement_id": "placement.switch-27",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board"
+    },
+    {
+      "placement_id": "placement.switch-28",
+      "projection": "the middle of the slot of the bank whose series contact it is"
+    },
+    {
+      "placement_id": "placement.switch-33",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board"
+    },
+    {
+      "placement_id": "placement.switch-34",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board"
+    },
+    {
+      "placement_id": "placement.switch-35",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board"
+    },
+    {
+      "placement_id": "placement.switch-36",
+      "projection": "the middle of the slot of the bank whose series contact it is"
+    },
+    {
+      "placement_id": "placement.switch-37",
+      "projection": "the hole through which the spinner's crank reaches the leaf switch below the board, not the blade above it"
+    },
+    {
+      "placement_id": "placement.switch-38",
+      "projection": "the hole in the board behind the rubber, where the leaf switch stands"
+    },
+    {
+      "placement_id": "placement.switch-39",
+      "projection": "the hole through which the spinner's crank reaches the leaf switch below the board, not the blade above it"
+    },
+    {
+      "placement_id": "placement.switch-40",
+      "projection": "the eject hole; the contact that senses the ball is on the kicker assembly below it"
+    },
+    {
+      "placement_id": "placement.switch-43",
+      "projection": "the slot of the kicker arm in the board; its two leaf contacts stand on either side of the slot"
+    },
+    {
+      "placement_id": "placement.switch-44",
+      "projection": "the slot of the kicker arm in the board; its two leaf contacts stand on either side of the slot"
+    }
+  ],
+  "read_by": {
+    "method": "Pixel reads by independent readers who were given the images and a list of parts to look for, and saw no table or definition data. Handbook Figure 4 was read on crops that start 300 pixels below the top of the page; its reads carry that offset here. The small screw holes along the edges of the two boards were read in a separate pass, and so were the printed marks around the top 3-bank, which were placed by eye from their neighbours.",
+    "verification": "The curator fitted every page, projected each read onto the table's playfield picture and looked at the images wherever two reads disagreed. A read that was taken for the wrong part was dropped, not moved."
+  },
+  "register": {
+    "limit": 0.035,
+    "pages": {
+      "assembled": {
+        "controls": 43,
+        "image": "by-machine/williams.blackout.1980/photos/pinside-gallery/pinside_archive_58_be572e4f1769.jpg",
+        "leave_one_out_max": 0.0064,
+        "locator": "Pinside gallery: an assembled playfield from above the player's end",
+        "residual_max": 0.0056,
+        "sha256": "aa69c12a79388b6dcb6569fd88d4594a94447d5a2bb160d32dc27337fc0988c6"
       },
-      {
-        "normalized_center": [
-          0.696854,
-          0.719181
-        ],
-        "object": "gi6",
-        "raw_center": [
-          663.4047,
-          1419.6642
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
+      "assembled-rear": {
+        "controls": 18,
+        "image": "by-machine/williams.blackout.1980/photos/pinside-gallery/pinside_archive_58_79414d848613.jpg",
+        "leave_one_out_max": 0.0036,
+        "locator": "Pinside gallery: the rear two thirds of an assembled playfield",
+        "residual_max": 0.0024,
+        "sha256": "00aadc259f90a7a912798e0756b07bc0c8309c1018ed5fb45e403aa452095654"
       },
-      {
-        "normalized_center": [
-          0.732756,
-          0.649039
-        ],
-        "object": "gi7",
-        "raw_center": [
-          697.58356,
-          1281.2029
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
+      "assembled-rear-right": {
+        "controls": 32,
+        "image": "by-machine/williams.blackout.1980/photos/pinside-gallery/pinside_archive_58_fc038a5b6189.jpg",
+        "leave_one_out_max": 0.0038,
+        "locator": "Pinside gallery: the rear of an assembled playfield from the front left, the top 3-bank up",
+        "residual_max": 0.0036,
+        "sha256": "7a5b159660d3b8645fc827ee9343fc03472fefed30486f1c3a8f532181ef361d"
       },
-      {
-        "normalized_center": [
-          0.023261,
-          0.516713
-        ],
-        "object": "gi11",
-        "raw_center": [
-          22.144241,
-          1019.99097
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
+      "bare-board": {
+        "controls": 99,
+        "image": "by-machine/williams.blackout.1980/photos/pinside-threads/pinside_forum_5716398_90ffe8db040a.jpg",
+        "leave_one_out_max": 0.0061,
+        "locator": "Pinside forum post 5716398: a stripped board, inserts out, seen from the player's side",
+        "residual_max": 0.0059,
+        "sha256": "7349a2122968da7b8c1f4bf923ea42411093ea6f0dcbe33f27ce53e0651dd5dd"
       },
-      {
-        "normalized_center": [
-          0.04308,
-          0.348603
-        ],
-        "object": "gi13",
-        "raw_center": [
-          41.011852,
-          688.143
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
+      "figure-4": {
+        "controls": 19,
+        "image": "by-machine/williams.blackout.1980/register-pages/handbook-page-10.png",
+        "leave_one_out_max": 0.0131,
+        "locator": "instruction booklet PDF page 10, Figure 4 (switch locations): the native page scan",
+        "residual_max": 0.0106,
+        "sha256": "64fc1e025f290b9692d74746074a5b1817dd92df2f35c4e1c4b38ff5d988c0cc"
       },
-      {
-        "normalized_center": [
-          0.126176,
-          0.111632
-        ],
-        "object": "gi17",
-        "raw_center": [
-          120.11928,
-          220.3621
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
+      "front-without-apron": {
+        "controls": 20,
+        "image": "by-machine/williams.blackout.1980/photos/pinside-threads/pinside_forum_9266933_3_4d6c56835c31.jpg",
+        "leave_one_out_max": 0.013,
+        "locator": "Pinside forum post 9266933: the front of an assembled playfield with the apron off, seen from the rear",
+        "residual_max": 0.0116,
+        "sha256": "b68f24957239078af3c34a3094e3aac28650a106591433de9500679f577a1f77"
       },
-      {
-        "normalized_center": [
-          0.194459,
-          0.711773
-        ],
-        "object": "gi20",
-        "raw_center": [
-          185.12474,
-          1405.0399
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
+      "rear-targets-down": {
+        "controls": 25,
+        "image": "by-machine/williams.blackout.1980/photos/ipdb-317/image-4.jpg",
+        "leave_one_out_max": 0.0037,
+        "locator": "IPDB 317 image 4: the rear of an assembled playfield, the top 3-bank down",
+        "residual_max": 0.0033,
+        "sha256": "f94274555a176336605ca6f527f3550efd26474e55813cef2a16305ad96462ae"
       },
-      {
-        "normalized_center": [
-          0.030489,
-          0.407397
-        ],
-        "object": "gi22",
-        "raw_center": [
-          29.025919,
-          804.20166
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
+      "sanded-board": {
+        "controls": 111,
+        "image": "by-machine/williams.blackout.1980/photos/pinside-threads/pinside_forum_9267614_630f6598d41e.jpg",
+        "leave_one_out_max": 0.0041,
+        "locator": "Pinside forum post 9267614: another stripped board, sanded, inserts in",
+        "residual_max": 0.0039,
+        "sha256": "025dc9bcb21ab0b06a284e5632262ae8a23a2e8e38f2125ed8784456a8f0e865"
       },
-      {
-        "normalized_center": [
-          0.151075,
-          0.258129
-        ],
-        "object": "gi26",
-        "raw_center": [
-          143.82298,
-          509.54727
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
+      "table-playfield": {
+        "controls": 0,
+        "image": "williams/blackout-1980/sbr34-1.0.1/extracted-vpxtool/images/BO-Playfield_GI-ON.png",
+        "locator": "BO-Playfield_GI-ON.png of the retained table: the scan of a real playfield on which its authors placed every post, drawn edge to edge, with the drilled holes, the outhole opening and the screw holes under the apron",
+        "sha256": "148f8596612b8dbc62cb699e3741b3317c6953e1383dd61c3475da21d109aeb2"
       },
-      {
-        "normalized_center": [
-          0.692763,
-          0.050911
-        ],
-        "object": "gi29",
-        "raw_center": [
-          659.50995,
-          100.49744
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
+      "underside": {
+        "controls": 14,
+        "image": "by-machine/williams.blackout.1980/photos/ipdb-317/image-9.jpg",
+        "leave_one_out_max": 0.0135,
+        "locator": "IPDB 317 image 9: a wired underside, player's end at the top",
+        "residual_max": 0.0062,
+        "sha256": "a71fa9e758023255ae95521661b1418456a0d05aab1e8e15255c28390461e069"
       },
-      {
-        "normalized_center": [
-          0.782472,
-          0.079199
-        ],
-        "object": "gi32",
-        "raw_center": [
-          744.9136,
-          156.33835
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
-      },
-      {
-        "normalized_center": [
-          0.810712,
-          0.332453
-        ],
-        "object": "gi35",
-        "raw_center": [
-          771.798,
-          656.26276
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
-      },
-      {
-        "normalized_center": [
-          0.861084,
-          0.541371
-        ],
-        "object": "gi38",
-        "raw_center": [
-          819.7519,
-          1068.6669
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
-      },
-      {
-        "normalized_center": [
-          0.864297,
-          0.446408
-        ],
-        "object": "gi41",
-        "raw_center": [
-          822.8105,
-          881.20917
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
-      },
-      {
-        "normalized_center": [
-          0.463741,
-          0.356226
-        ],
-        "object": "gi44",
-        "raw_center": [
-          441.4818,
-          703.1893
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
-      },
-      {
-        "normalized_center": [
-          0.372786,
-          0.356801
-        ],
-        "object": "gi47",
-        "raw_center": [
-          354.89264,
-          704.32513
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
-      },
-      {
-        "normalized_center": [
-          0.529155,
-          0.126701
-        ],
-        "object": "gi55",
-        "raw_center": [
-          503.75525,
-          250.10735
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
-      },
-      {
-        "normalized_center": [
-          0.423454,
-          0.125701
-        ],
-        "object": "gi58",
-        "raw_center": [
-          403.12808,
-          248.13425
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
-      },
-      {
-        "normalized_center": [
-          0.31449,
-          0.126427
-        ],
-        "object": "gi61",
-        "raw_center": [
-          299.39423,
-          249.56624
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
-      },
-      {
-        "normalized_center": [
-          0.210646,
-          0.126476
-        ],
-        "object": "gi64",
-        "raw_center": [
-          200.53535,
-          249.66333
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
-      },
-      {
-        "normalized_center": [
-          0.205386,
-          0.775291
-        ],
-        "object": "gi69",
-        "raw_center": [
-          195.52783,
-          1530.4238
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
-      },
-      {
-        "normalized_center": [
-          0.132885,
-          0.750833
-        ],
-        "object": "gi70",
-        "raw_center": [
-          126.50623,
-          1482.144
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
-      },
-      {
-        "normalized_center": [
-          0.761551,
-          0.757882
-        ],
-        "object": "gi71",
-        "raw_center": [
-          724.997,
-          1496.0581
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
-      },
-      {
-        "normalized_center": [
-          0.690461,
-          0.779958
-        ],
-        "object": "gi72",
-        "raw_center": [
-          657.3184,
-          1539.6373
-        ],
-        "role": "general-illumination bulb geometry switched by the script from solenoid 15; no public lamp drives it",
-        "show_bulb_mesh": true
+      "underside-front": {
+        "controls": 11,
+        "image": "by-machine/williams.blackout.1980/photos/pinside-threads/pinside_forum_6838974_3c56ff4d5db8.jpg",
+        "leave_one_out_max": 0.0196,
+        "locator": "Pinside forum post 6838974: the front of another machine's wired underside, player's end at the left",
+        "residual_max": 0.0051,
+        "sha256": "53b7b2dd74645ed66a0a6a7664d4f62d4421fd1b9327b7fb6bd5d9416ff17ac8"
       }
-    ]
+    }
   },
-  "unplaced_devices": [
-    "coil.ball-release",
-    "lamp.1-000-bonus",
-    "lamp.1-rollover",
-    "lamp.10-000-bonus",
-    "lamp.2-000-bonus",
-    "lamp.2-rollover",
-    "lamp.20-000-bonus",
-    "lamp.2x-bonus-multiplier",
-    "lamp.3-000-bonus",
-    "lamp.3-rollover",
-    "lamp.3x-bonus-multiplier",
-    "lamp.4-000-bonus",
-    "lamp.4x-bonus-multiplier",
-    "lamp.5-000-bonus",
-    "lamp.5x-bonus-multiplier",
-    "lamp.6-000-bonus",
-    "lamp.7-000-bonus",
-    "lamp.8-000-bonus",
-    "lamp.9-000-bonus",
-    "lamp.bottom-jet-bumper",
-    "lamp.center-3-bank-arrow-center",
-    "lamp.center-3-bank-arrow-left",
-    "lamp.center-3-bank-arrow-right",
-    "lamp.credits-playfield",
-    "lamp.eject-hole-blackout",
-    "lamp.eject-hole-green-5-000",
-    "lamp.eject-hole-red-5-000",
-    "lamp.eject-hole-yellow-5-000",
-    "lamp.extra-ball-when-lit",
-    "lamp.green-target-1-arrow-bottom",
-    "lamp.green-target-2-arrow",
-    "lamp.green-target-3-arrow",
-    "lamp.green-target-4-arrow",
-    "lamp.green-target-5-arrow-top",
-    "lamp.left-inside-rollover",
-    "lamp.left-jet-bumper",
-    "lamp.left-special",
-    "lamp.loop-10-000",
-    "lamp.loop-15-000",
-    "lamp.loop-20-000",
-    "lamp.loop-5-000",
-    "lamp.middle-right-spinner",
-    "lamp.right-inside-rollover",
-    "lamp.right-jet-bumper",
-    "lamp.right-special",
-    "lamp.same-player-shoots-again-playfield",
-    "lamp.top-3-bank-arrow-center",
-    "lamp.top-3-bank-arrow-left",
-    "lamp.top-3-bank-arrow-right",
-    "lamp.top-right-spinner",
-    "switch.left-spinner-standup",
-    "switch.middle-right-standup",
-    "switch.outhole",
-    "switch.playfield-tilt"
-  ],
-  "unplaced_reasons": {
-    "coil.ball-release": "The outhole ball release kicks the drained ball from the outhole into the shooter lane; the table's invisible Drain kicker (414.0, 1827.5) and BallRelease kicker (812.1, 1611.5) are ball-stack helpers, not the coil, and Figure 3's 01 callout under the apron was not measured.",
-    "lamp.1-000-bonus": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.1-rollover": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.10-000-bonus": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.2-000-bonus": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.2-rollover": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.20-000-bonus": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.2x-bonus-multiplier": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.3-000-bonus": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.3-rollover": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.3x-bonus-multiplier": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.4-000-bonus": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.4x-bonus-multiplier": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.5-000-bonus": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.5x-bonus-multiplier": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.6-000-bonus": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.7-000-bonus": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.8-000-bonus": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.9-000-bonus": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.bottom-jet-bumper": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.center-3-bank-arrow-center": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.center-3-bank-arrow-left": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.center-3-bank-arrow-right": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.credits-playfield": "The playfield credits lamp has no table light: the embedded script binds no lamp 56 and no light object is named for it. No lamp-location drawing was measured.",
-    "lamp.eject-hole-blackout": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.eject-hole-green-5-000": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.eject-hole-red-5-000": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.eject-hole-yellow-5-000": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.extra-ball-when-lit": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.green-target-1-arrow-bottom": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.green-target-2-arrow": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.green-target-3-arrow": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.green-target-4-arrow": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.green-target-5-arrow-top": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.left-inside-rollover": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.left-jet-bumper": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.left-special": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.loop-10-000": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.loop-15-000": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.loop-20-000": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.loop-5-000": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.middle-right-spinner": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.right-inside-rollover": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.right-jet-bumper": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.right-special": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.same-player-shoots-again-playfield": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.top-3-bank-arrow-center": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.top-3-bank-arrow-left": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.top-3-bank-arrow-right": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "lamp.top-right-spinner": "The retained table draws this lamp as an insert Light with no bulb mesh, so it marks no socket (docs/SPATIAL.md: a light that sits on no bulb makes no socket). No lamp-location drawing was measured; the drawing set's lamp page is a wiring diagram.",
-    "switch.left-spinner-standup": "The retained table models the Left Spinner Standup as a rubber Wall whose one slingshot edge pulses 19 (sw19_Slingshot); the edge is where the table counts a rubber hit, not where the leaf switch is, and Figure 4 was not measured. Candidate geometry is listed in the spatial report.",
-    "switch.middle-right-standup": "The retained table models the Middle Right Standup as a rubber Wall whose one slingshot edge pulses 38 (sw38_Slingshot); the edge is where the table counts a rubber hit, not where the leaf switch is, and Figure 4 was not measured. Candidate geometry is listed in the spatial report.",
-    "switch.outhole": "The outhole switch has no sensor object: the script's one-ball bsTrough stack sets 9 from the hit handler of the invisible Drain kicker (414.0, 1827.5), a script drain, and Figure 4's dashed 09 callout was not measured.",
-    "switch.playfield-tilt": "The playfield tilt has no table object or script binding; Figure 4 prints 32 near the base of the right flipper but its callout was not measured, and a nudge helper is not its contact."
+  "retained_reads": {
+    "directory": "blackout-1980/photo-reads",
+    "manifest_sha256": "afa17fc05af783cdcd5340f84800ec18eb44e834e8b6265c8c3a23fc5d8b950b"
   },
-  "version": 2
+  "seeds": {
+    "tools/seeds/williams/blackout-1980-photo-register.json": "376d519609213dc5db130600bc7815d3227baf1707b39847ad39ee706750107d",
+    "tools/seeds/williams/blackout-1980-spatial.json": "e2b58dba763217ea189c19332624aba3198d5d1cca337ec201bd1b699ce33a46"
+  },
+  "status": "validated and promoted to machines/author-ready/williams/blackout-1980.json",
+  "table": {
+    "path": "williams/blackout-1980/sbr34-1.0.1/Blackout (Williams 1980) v1.0.1 - SBR34.vpx",
+    "sha256": "8b62fa464257f7fabfb2a6ac6c85c3360c7a6dfb2b60db50830dc6e792d2c483",
+    "size": 112779264,
+    "transformation": "x = raw_x / 952.9412, y = raw_y / 1976.471, rounded to six places. raw_x and raw_y are the point pinmame_game_defs.spatial._item_point returns for the object."
+  },
+  "unresolved": [],
+  "version": 1
 }

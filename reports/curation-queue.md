@@ -629,7 +629,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 623 | 1980 | Algar | Williams | partial | 13% |
 | 624 | 1980 | Alien Poker | Williams | partial | 88% |
 | 625 | 1980 | Black Knight | Williams | author_ready | 100% |
-| 626 | 1980 | Blackout | Williams | partial | 94% |
+| 626 | 1980 | Blackout | Williams | author_ready | 100% |
 | 627 | 1980 | Firepower | Williams | author_ready | 100% |
 | 628 | 1980 | Omni (Shuffle) (L-1) | Williams | partial | 6% |
 | 629 | 1980 | Scorpion | Williams | partial | 13% |

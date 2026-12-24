@@ -2,52 +2,57 @@
 
 Sources:
 
-- Retained community table `Blackout (Williams 1980)-S34 v1.1.vpx`, SHA-256 `cc51bd61f64e8a614eb059c3f6cac183ab93d9e18d7088deb5c950f13534c4e3`, 32137216 bytes, retained externally at `external:pinmame-vpx-sources/williams/blackout-1980/`. It came from the user's read-only table archive; no download URL is asserted, its embedded table info names no author (only `author_website` `http://www.vpforums.org/`), and it is not known to have been played.
-- Its vpxtool (git:v0.33.3) extraction `extracted-vpxtool`: 911 files, 44095253 bytes, manifest SHA-256 `89c90de651f993411e090234da2fe3306ae31e56fdb10c233e0620cbe72a2d71`. `gamedata.json` gives table bounds left 0, top 0, right 952, bottom 1974.
-- The table's embedded script `script.vbs`, SHA-256 `4fe2fef60af899fc019e7a4adceab63c067e1e668448b3f704787cbbb08825b9` (bindings in `script-bindings.md`).
+- Retained community table `Blackout (Williams 1980) v1.0.1 - SBR34.vpx`, SHA-256 `8b62fa464257f7fabfb2a6ac6c85c3360c7a6dfb2b60db50830dc6e792d2c483`, 112779264 bytes, at `external:pinmame-vpx-sources/williams/blackout-1980/sbr34-1.0.1/`. Downloaded from `https://vpuniverse.com/files/file/9109-blackout-williams-1980-schlabber34/`; `retention.json` beside it records the download.
+- The download page says: "Bord managed to get a complete set of scans including the playfield (thanks Chris)! The table dimensions and layout are as accurate as possible thanks to those scans. All posts were positioned on the corresponding holes in the PF scan."
+- Its vpxtool (git:v0.33.3) extraction `extracted-vpxtool`: 1288 files, 149422129 bytes, manifest SHA-256 `59f4d6100868769d07d42b71ab5552065eae9e4577dee94f9f464358495fe841`. `gamedata.json` gives table bounds left 0, top 0, right 952.9412, bottom 1976.471.
+- The table's playfield picture `images/BO-Playfield_GI-ON.png`, 1999 x 4091 pixels, drawn edge to edge. It is made from the scan of a real board and shows the drilled holes, slots and inserts, the outhole opening and the screw holes that the apron covers. One hole is missing from it: at the credits lamp 56 it shows plain wood, and that hole is measured on the stripped boards.
+- The photographs under `external:pinmame-manuals/by-machine/williams.blackout.1980/photos/` and the native scan of the booklet's Figure 4 (PDF page 10) under `register-pages/`. The seed names each file with its digest.
 
-Method: object fields were read from the extracted `gameitems/*.json` files; every object used, its file hash and the fields read are pinned in `tools/seeds/williams/blackout-1980-spatial.json`. Coordinates are normalized as x = (x - left) / (right - left) and y = (y - top) / (bottom - top), rounded to six decimals with the repository helper. No drawing callout check was made, so every placement is `observed`.
+## Method
 
-## Objects and how a point is taken
+`tools/seeds/williams/blackout-1980-photo-register.json` holds every read, control and check. Independent readers measured the images without seeing table or definition data. Ten images are fitted to the playfield picture through parts visible in both: two stripped boards, a wired underside, the front of another underside, four assembled playfields, the front of a playfield with its apron off, and Figure 4. `tools/playfield_register.py` leaves out every control within 0.02 of the part it is checking.
 
-| Public address | Object | Type | Point |
-|---|---|---|---|
-| switches 10, 45, 42, 41 | `sw10`, `sw45`, `sw42`, `sw41` | Trigger, wire_a, visible | center |
-| switches 29, 30, 31 | `sw29`, `sw30`, `sw31` | Trigger, wire_a, visible | center |
-| switches 11-15 | `sw11` ... `sw15` | HitTarget, round | position |
-| switch 20 | `sw20` | HitTarget, fat rectangle | position |
-| switches 25, 26, 27 | `sw25`, `sw26`, `sw27` | HitTarget, drop target | position |
-| switches 33, 34, 35 | `sw33`, `sw34`, `sw35` | HitTarget, drop target | position |
-| switch 18 | `Spinner3` | Spinner | center |
-| switch 37 | `Spinner1` | Spinner | center |
-| switch 39 | `Spinner2` | Spinner | center |
-| switch 40, solenoid 6 | `sw40` | Kicker, cup2 | center |
-| switch 22, solenoid 17 | `Bumper1` | Bumper | center (skirt switch and coil projected onto the bumper) |
-| switch 21, solenoid 18 | `Bumper2` | Bumper | center |
-| switch 23, solenoid 19 | `Bumper3` | Bumper | center |
-| switch 44, solenoid 20 | `LeftSlingShot` | Wall | midpoint of its one slingshot edge |
-| switch 43, solenoid 21 | `RightSlingShot` | Wall | midpoint of its one slingshot edge |
-| switch 28, solenoid 4 | `sw25`, `sw26`, `sw27` | HitTarget | mean of the three positions (series switch and reset coil projected onto the bank) |
-| switch 36, solenoid 5 | `sw33`, `sw34`, `sw35` | HitTarget | mean of the three positions |
+`tools/seeds/williams/blackout-1980-spatial.json` holds the table objects, their file hashes and their points. Coordinates are x = raw_x / 952.9412 and y = raw_y / 1976.471, rounded to six decimals. A position that bears an object's name takes that object's coordinate, because the register confirms it. Every other position is the register's own measurement, to three decimals.
 
-The table's objects agree with the booklet's charts and drawings (`switch-matrix.md`, `solenoid-connections.md`). `Bumper1` (287.4, 438.9) is the upper left jet bumper, `Bumper2` (494.6, 443.1) the upper right one and `Bumper3` (382.6, 613.1) the bottom one; the script pulses 22, 21 and 23 from them, which is the chart's left, right and bottom jet bumper, and Figure 3 prints 17 on the left, 18 on the right and 19 on the bottom bumper. The green targets run from `sw11` (69.9, 977.6) at the bottom to `sw15` (106.0, 758.5) at the top, as the chart's `Green Target #1 Bottom` and `#5 Top` say. The centre 3-bank `sw25`-`sw27` (332.9-449.6, 751.1-769.4) lies below the bottom bumper, and the top 3-bank `sw33`-`sw35` (628.2-719.0, 148.2-217.6) is at the upper right, where Figure 3 prints 04 and 05. `Spinner3` (118.6, 617.5) is on the left, `Spinner1` (813.7, 229.7) at the upper right and `Spinner2` (782.7, 740.3) at the middle right, matching switches 18, 37 and 39. The eject hole `sw40` (781.9, 962.3) is on the right side, where Figure 3 prints 06.
+## What marks each device
 
-## Not placed
+| Public address | Part measured | Table object |
+|---|---|---|
+| switches 10, 45, 42, 41, 29, 30, 31 | the rollover's slot | `sw10`, `sw45`, `sw42`, `sw41`, `sw29`, `sw30`, `sw31` |
+| switches 11-15 | the leaf switch of each green target on the underside, and the target's slot on Figure 4 | `tsw11` ... `tsw15` |
+| switch 20 | the target's slot | `tsw20` |
+| switches 25-27 | the targets' slots on Figure 4; the contacts are on the bank below the board | `psw25` ... `psw27` |
+| switches 33-35 | the foot of each raised target on a photograph, and its slot on Figure 4; the contacts are on the bank below the board | `psw33` ... `psw35` |
+| switches 28, 36; solenoids 4, 5 | the bank's long slot in the board | none |
+| switches 18, 37, 39 | the hole through which the spinner's crank reaches its leaf switch | `SpinnerRod1`, `SpinnerRod2`, `SpinnerRod3` check it |
+| switches 19, 38 | the hole behind the rubber, with the leaf switch below it on the underside | none |
+| switch 40, solenoid 6 | the eject hole | `sw40` |
+| switches 21, 22, 23; solenoids 18, 17, 19; lamps 25, 26, 27 | the right, left and bottom jet bumper | `sw21`, `sw22`, `sw23` |
+| switches 44, 43; solenoids 20, 21 | the slot of the left and right kicker arm | none |
+| switch 9, solenoid 1 | the outhole opening | none |
+| switch 32 | the contact of the tilt below the board, seen on both undersides | none |
+| lamps 1-10, 12-24, 28-49 | the insert's opening in the board; the bulb stands in a socket below it | `l1`, `L2` ... `l48`, `L49` check it; they show no bulb and place nothing |
+| lamp 56 | the round hole beside the apron's left edge, with a bulb in it where the apron is off | none |
 
-- Switch 9 (outhole) and solenoid 1 (ball release): the script's one-ball `bsTrough` sets 9 from the hit handler of the invisible kicker `Drain` (414.0, 1827.5) and kicks out through the invisible kicker `BallRelease` (812.1, 1611.5). Both are ball-stack helpers, not the outhole switch or the coil, and Figure 3's `01` and Figure 4's dashed `09` callouts were not measured.
-- Switches 19 and 38 (standups): each is a rubber Wall with one slingshot edge that pulses the switch. Drag points: `sw19` (123.8, 482.6), (168.6, 568.4), (197.5, 579.8, slingshot edge start), (128.2, 441.8); `sw38` (755.5, 550.8, slingshot edge start), (699.4, 696.2), (751.8, 673.2), (774.2, 592.3). A rubber edge is where the table counts a hit, not where the leaf switch is.
-- Switch 32 (playfield tilt): no object or binding. Figure 4 prints 32 near the base of the right flipper; the callout was not measured.
-- Lamps 1-10, 12-49 and 56: the script maps them onto insert Light objects `l1` ... `l49`, none of which shows a bulb mesh, and no light object exists for 56 (the playfield credits lamp). The drawing set's lamp page is a wiring diagram, not a location drawing.
+The lamp placements are projections: the bulb hangs below its insert, and the insert's opening marks it. The wired underside shows a socket under each of these inserts except those of lamps 2 and 22, which its reader did not list; the farthest lies 0.015 from the opening. The controls of that photograph do not surround all of them, so the openings, not the sockets, are published.
+
+Three lamps need a word:
+
+- Lamps 25-27 are the jet bumpers' cap lamps. The booklet's lamp matrix gives 25 to the right bumper, 26 to the left and 27 to the lower one. The SBR34 table draws `l25` at the left bumper and `l26` at the right; the older S34 table follows the booklet. The record follows the booklet, so the SBR34 lights check neither lamp.
+- Lamp 38 is measured on the stripped boards. The reader of the playfield picture did not list its insert.
+- Lamp 56, the playfield credits lamp, has no light in the SBR34 table.
+
+The top 3-bank's targets are measured on a photograph of an assembled playfield. The stars and prints that the reader matched on it, two of them behind the bank near the rear outline, surround the bank. Figure 4 confirms the targets and its controls surround them too. A second photograph shows the three targets down, level with the board, within 0.006 of the table's objects. The long slot that holds them is measured on the playfield picture from (0.650, 0.080) to (0.788, 0.133) and confirmed by both stripped boards. Figure 3 is another print of Figure 4's drawing, so it checks nothing here.
+
+## Not used
+
+- The playfield picture of the older S34 v1.1 table is blank under the apron and its y scale differs: FIRE AGAIN lies at .829 there and at .860 on the scan. No coordinate comes from that table.
+- One small diode socket stands below FIRE AGAIN on the second underside, at about (.43, .90). It has no hole of its own in the board, and no source names it.
 
 ## General illumination
 
-The table's `GI` collection holds 70 Light objects. The embedded script switches every one of them off while solenoid 15 (Special Relay) is energized and back on when it drops (`script-bindings.md`). 24 of them show a bulb mesh: `gi2`, `gi6`, `gi7`, `gi11`, `gi13`, `gi17`, `gi20`, `gi22`, `gi26`, `gi29`, `gi32`, `gi35`, `gi38`, `gi41`, `gi44`, `gi47`, `gi55`, `gi58`, `gi61`, `gi64`, `gi69`, `gi70`, `gi71` and `gi72`. No public lamp drives them and they are not placed: the G.I. strings have no controller address, and the drawing set draws the playfield G.I. string with four bulbs and a dashed continuation and prints no count (`lamp-wiring.md`), so the table's bulbs are neither a stock socket count nor socket positions. Their centers are listed in the spatial report.
+The SBR34 script switches its general illumination with solenoid 15, as the drawing set does. The strings have no controller address of their own, no source prints a socket count, and their bulbs are not placed.
 
 ## Not applicable
 
 Lamps 50-55 and 57-64 are backbox insert-board lamps (`insert-board.md`, `lamp-wiring.md`); lamp 11 is unused. Switches 1-8, the cabinet flipper buttons and the service inputs are cabinet or service devices; switches 16, 17, 24 and 47-64 are unused; switch 46 is PinMAME's copy of the right flipper button. Solenoids 2, 3, 7, 8 and 22 are unused; 9-13 (sound lines), 14 (knocker), 15 (Special Relay), 16 (coin lockout) and 23 (game-on relay) are backbox, cabinet or internal devices; 45-48 are PinMAME's fabricated flipper outputs.
-
-## Notes
-
-- The normalization bounds are the table's own; no point lies outside them.
-- No object of the table is named for switch 32, 46 or any unused address.
