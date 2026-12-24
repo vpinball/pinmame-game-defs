@@ -1,0 +1,23 @@
+# South Park: how the placements were measured
+
+The frame is the retained table's playfield picture, the artwork of a bare board with its holes, seen square on: x is the column
+over its width, y the row over its height. The table's lights and triggers lie on the holes of this picture.
+
+1. **Five playfields.** Twelve photographs show boards 1 to 5 from above or below, some bare and some with their assemblies.
+   Each is fitted to between 15 and 165 holes, inserts and sockets, and every control is predicted within 0.026 when it is left
+   out. Two pictures must find a part within 0.035 of each other, and the part must lie between the controls of both.
+2. **Outside the controls.** The auto launch coil and the trough switches 10, 11 and 12 lie in front of the last controls. They are
+   measured on boards 1 and 5, which agree within 0.015, and the same fits predict the controls they were not given within 0.022.
+3. **Printed numbers.** The four location drawings of DR. 5 and DR. 7 are fitted to drawn inserts, bumpers, flippers and corners. A
+   number confirms a placement within 0.07 of it. Table objects that no photograph shows, and measured parts at the edge
+   of the photographs' controls or between the controls of one board only, need their number.
+4. **Back panel.** A photograph of the panel face on gives its windows between its two ends. A photograph from behind shows the two
+   bulbs behind the oblong window; it was fitted to the ends of that window and the middle of the red one, and puts the
+   panel's right-hand edge 0.007 from where it is. A film of a game shows another machine's window lit in five frames, with its two
+   bright spots within 0.035 and 0.018 of the bulbs. A post stands between the spots and may hide part of them. The table's
+   light at the left bulb lies 0.002 from it.
+5. **General illumination.** The wiring drawing on printed page 83 letters 30 sockets. Fitted to the measured sockets, each letter
+   lies within 0.018 of one of them, and that gives the strings.
+
+Each picture was read in gridded crops by readers who did not see the table's coordinates; the pairing of parts between
+pictures was made afterwards. The offset of every read is in the spatial report.

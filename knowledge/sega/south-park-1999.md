@@ -1,9 +1,7 @@
 # South Park (Sega, 1999)
 
-Coverage: **partial - every I/O address, controller binding, polarity, wiring detail, mechanism, variant and
-recreation note is source-reconciled; only `spatial_placement` is missing, because the retained table does not model
-the trough, the under-trough or the UK equipment, the toy coils are placed on the figures they move, and no placement
-has yet been checked against the factory location drawings**
+Coverage: **author_ready - every I/O address, controller binding, polarity, wiring detail, mechanism, variant and
+recreation note is source-reconciled, and every playfield placement rests on two sources that agree**
 
 ## Identity and evidence precedence
 
@@ -102,39 +100,40 @@ A UK machine adds two outlane ball deflectors (Q21 left, Q22 right, coil 28-1050
 flippers (Q23, coil 23-1100), all on the main I/O board, and two Sav-A-Ball cabinet buttons on 1 (left) and 8 (right).
 The UK-only box of the cabinet wiring diagram prints the two buttons' CN7 pins crossed against the Switch Matrix Grid;
 the wire colours agree with the grid, and the record follows it. The coil location drawing draws the three coils in grey
-boxes at the two outlanes and between the flippers; the placements are projections from it onto the US table's objects.
+boxes at the two outlanes and between the flippers. The playfield is made for them: the slots of the two deflectors and
+the hole of the post are there on the playfield picture and on photographs of three boards, and the three coils are placed
+there.
 
 ## Lamps, flashers and general illumination
 
 - **Lamps.** 60 #555 inserts, every one bound by the retained table's `InitLamps` and every one driven by the ROM.
 - **Flashers.** Q7 (four #89 around the turbo bumpers), Q18 (top VUK dome), Q25-Q29 (two #89 each, under each character's
   face and arrow inserts: Stan, Chef, Kenny, Kyle, Cartman), Q30 (one #906 inside Kenny and two #89 on the back panel), Q31
-  (two at the toilet) and Q32 (super VUK dome). The flash lamp location drawing draws the two back-panel Q30 bulbs; only
-  the Kenny bulb is placed.
+  (two at the toilet) and Q32 (super VUK dome). The two back-panel bulbs of Q30 stand side by side behind the oblong window at
+  the right of the panel, x 0.808 and 0.893; Q18 lights the panel's round red window at x 0.52.
 - **G.I.** One relay switches four fused 6.3v AC strings: 31 #44 playfield bulbs and two #555 coin-door bulbs. The G.I.
   page warns that bulb quantities may change during production. The ROM blinks the G.I. on some events (the outlanes,
   the right ramp exit). The retained table does not bind G.I. 0; its own subs switch the G.I. on table events.
+  Two of the sockets stand above the playfield, over the lane guides at the slingshots. The lettered wiring drawing gives the
+  strings: B feeds the seven sockets at the left, from the slingshot up to y 0.25, G the six at the lower right, V nine at
+  both sides and Y nine along the rear. The gi device lists them by placement.
 
-## Spatial status and why the record stays partial
+## Spatial status
 
-Placements come from the retained table's script-bound objects, normalized against its 952 x 2162 bounds. They stay
-`observed` and `spatial_placement` stays missing because:
+Every placement is `validated`. The coordinates start from the retained table's script-bound objects, normalized against its
+952 x 2162 bounds, and are checked against twelve photographs of five playfields, the location drawings of the manual and,
+for the back panel, two more photographs and a film. The method is in the `placement-method` excerpt; every offset is in the
+spatial report. What a table author should know:
 
-- **Projections onto mechanism objects.** The table does not model the trough (10-15), which is projected onto the
-  release kicker, or the under-trough switches 43, 44 and 48, which sit on the kickers that pulse them. The EOS contacts
-  sit on the flippers.
-- **Toy coils on figures.** The toilet seat, Mr. Hankey and Kenny coils and the Kenny flasher bulb are placed on the
-  primitives the script animates, not on the coil bodies under the playfield.
-- **UK coils.** Q21-Q23 are projections from the coil location drawing.
-- **No callout check.** No placement has been fitted against the switch, lamp, coil and flash location drawings (DR. 5
-  and DR. 7), whose crops are in the excerpts.
-- **G.I.** The table models 29 G.I. sockets, each a bulb-drawing light with its glow double merged, against the 31
-  playfield bulbs the G.I. page prints; three more GI-collection lights sit in the turbo bumper caps on matrix lamps 38-40
-  and are not G.I. sockets. The page's mirrored bottom-view drawing
-  labels every socket with its circuit (B, Y, G, V); matching the 29 table bulbs to it, which would also locate the two the
-  table lacks, is not done.
-
-Nothing here is a disagreement about the machine; the blockers are missing geometry, so the record carries no conflicts.
+- **Parts the table lacks.** The trough switches, the three under-trough switches, the auto launch coil, the toy coils of
+  the toilet lid and Kenny, the UK equipment, three G.I. sockets and one back-panel bulb are measured. The table puts some
+  of them up to 0.24 from their place.
+- **Mr. Hankey.** The coils Q6 and Q13 sit on one assembly under the toilet and are both recorded at the figure they
+  move. No photograph shows either coil.
+- **G.I.** The table's light Gis26 at the upper left has no socket on the machine and is left out. The number
+  `gi.relay.emitter.29` that it had is not used again.
+- **Heights.** Coordinates are x and y only. The two raised G.I. sockets, the bumper caps, Kenny, the toilet and the back
+  panel are above the playfield.
 
 ## Author construction checklist
 
@@ -156,6 +155,8 @@ Nothing here is a disagreement about the machine; the blockers are missing geome
   English manual; excerpts under `evidence/excerpts/sega.south-park.1999/`.
 - `vpx-table.south-park-knorr-1-3` and its embedded script (`63881ced...`), with the retained extraction and its
   manifest.
+- `photographs.south-park.owners`: photographs from three Pinside topics and frames of one film, with their addresses in
+  `sources.json` of the retained folder.
 - `vpx-script.51b7c24a7b284174`: the pinned corpus script (`51b7c24a...`).
 - `vpm-script-library.sega-vbs`: `sega.vbs` (`d6e508aa...`).
 - `runtime.south-park.sprk-103` and `runtime.south-park.sprk-096`: three LibPinMAME runs, summarized in

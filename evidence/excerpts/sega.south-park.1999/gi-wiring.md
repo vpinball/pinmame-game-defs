@@ -22,5 +22,8 @@ Circuit legend:
 | V | J15-P9 to J15-P4 | F27 | VIOLET to WHT-VIO | Mid Lt. & Rt. Playfield | 9 ea #44 |
 
 J15 pin 5 is unconnected. Note on the page: "✻ G.I. Bulb quantities may change during production." The rest of the page
-draws the playfield as a mirrored "Bottom of Playfield" view with one lettered circle (B, Y, G or V) per socket, and an
-"Above P/F Rt. Outlane" callout on one G socket.
+draws the bottom of the playfield leaning on the backbox: the front edge is at the top, and left and right are those of the
+player. One lettered circle marks each of 30 sockets: nine Y, nine V, six B and six G. The seventh B of the legend has no
+circle; a socket symbol without a letter stands at the left outlane. Two circles sit at raised sockets, B at "Above P/F Lt.
+Outlane" and G at "Above P/F Rt. Outlane". The B circles are on the left of the playfield and the G circles on the right, so
+the legend's outlane words ("Rt. Outlane" for B, "Lt. Outlane" for G) are the wrong way round against the drawing.

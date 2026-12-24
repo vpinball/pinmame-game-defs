@@ -43,6 +43,7 @@ TOILET = "ToiletSeatLid rotates the invisible helper flipper ToiletFlipper that 
 HANKEY = "MrHankeyUp/MrHankeyDown rotate the helper flippers MrHankeyFlipper and CisternFlipper the MrHankey primitive follows; projected onto that primitive"
 KENNY = "KennyDead/KennyLeft/KennyRight rotate the Kenny primitive; projected onto it"
 KENNY_FLASH = "FlashKennyandBack swaps the Kenny primitive for its lit copy KennyL; the #906 bulb inside Kenny is projected onto the Kenny primitive"
+KENNY_PANEL = "FlashKennyandBack also lights F6b, the flasher that the table draws on the back panel"
 UK_LEFT = "the US table models no UK outlane deflector; the coil location drawing (DR. 7) draws coil 21 at the left outlane, projected onto its rollover sw57"
 UK_RIGHT = "the US table models no UK outlane deflector; the coil location drawing (DR. 7) draws coil 22 at the right outlane, projected onto its rollover sw60"
 UK_POST = "the US table models no UK up/down post; the coil location drawing (DR. 7) draws coil 23 between the flippers, projected onto the flippers' midpoint"
@@ -74,7 +75,7 @@ SOLENOIDS = {
 	21: [("Trigger", "sw57", UK_LEFT)], 22: [("Trigger", "sw60", UK_RIGHT)], 23: [("midpoint", "Flipper:FlipperLeft|Flipper:FlipperRight", UK_POST)],
 	25: [("Light", "F1", None), ("Light", "F1a", None)], 26: [("Light", "F2", None), ("Light", "F2a", None)],
 	27: [("Light", "F3", None), ("Light", "F3a", None)], 28: [("Light", "F4", None), ("Light", "F4a", None)],
-	29: [("Light", "F5", None), ("Light", "F5a", None)], 30: [("Primitive", "Kenny", KENNY_FLASH)],
+	29: [("Light", "F5", None), ("Light", "F5a", None)], 30: [("Primitive", "Kenny", KENNY_FLASH), ("Light", "F6b", KENNY_PANEL)],
 	31: [("Light", "F7l", None), ("Light", "F7r", None)], 32: [("Light", "F8", None)],
 	45: [("Flipper", "FlipperRight", None)], 46: [("Flipper", "FlipperRight", None)],
 	47: [("Flipper", "FlipperLeft", None)], 48: [("Flipper", "FlipperLeft", None)],

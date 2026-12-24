@@ -1,9 +1,9 @@
 """Curate the physical Sega South Park (1999) machine definition.
 
 The builder is side-effect free and deterministic: it embeds every reviewed label, wiring detail and runtime-derived
-fact as a literal and reads one committed seed, the placements (the retained table's object coordinates, rebuilt by
-tools/south_park_spatial_seed.py), so regeneration reproduces the canonical artifact byte-for-byte without reading the
-external evidence roots. ``--check`` refuses drift, and ``--regenerate`` is the only path that writes the definition,
+fact as a literal and reads committed seeds: the retained table's object coordinates, rebuilt by
+tools/south_park_spatial_seed.py, and the measurements that tools/south_park_spatial.py evaluates. Regeneration therefore
+reproduces the canonical artifact byte-for-byte without reading the external evidence roots. ``--check`` refuses drift, and ``--regenerate`` is the only path that writes the definition,
 its knowledge note and its spatial report.
 """
 
@@ -17,14 +17,16 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
+import south_park_spatial as spatial_evidence
+from drawing_callouts import placements_of
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 MACHINE_ID = "sega.south-park.1999"
-PARTIAL_PATH = ROOT / "machines/partial/sega/south-park-1999.json"
-AUTHOR_READY_PATH = ROOT / "machines/author-ready/sega/south-park-1999.json"
+DEFINITION_PATH = ROOT / "machines/author-ready/sega/south-park-1999.json"
+STALE_PARTIAL_PATH = ROOT / "machines/partial/sega/south-park-1999.json"
 KNOWLEDGE_PATH = ROOT / "knowledge/sega/south-park-1999.md"
 KNOWLEDGE_SEED_PATH = ROOT / "tools/seeds/sega/south-park-1999.md"
 SPATIAL_SEED_PATH = ROOT / "tools/seeds/sega/south-park-1999-spatial.json"
@@ -284,7 +286,8 @@ def located(category: str, address: int, identifier: str, role: str) -> dict[str
 		return None
 	placements = []
 	for index, entry in enumerate(entries, start=1):
-		suffix = f".{index}" if len(entries) > 1 else ""
+		# Flasher 30's Kenny bulb was published without a number, so the back-panel bulbs count on from 2.
+		suffix = f".{index}" if len(entries) > 1 and (category, address, index) != ("solenoid", 30, 1) else ""
 		placements.append({
 			"id": f"{identifier}.{role}{suffix}", "role": role, "space": "playfield", "x": entry["x"], "y": entry["y"],
 			"provenance": provenance("observed", VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE),
@@ -302,7 +305,7 @@ def _placement_note(category: str, address: int) -> str:
 		if entry.get("note"):
 			text += f" ({entry['note']})"
 		parts.append(text)
-	return f" Placement from the retained table's {', '.join(parts)}." if parts else ""
+	return f" Retained table object: {', '.join(parts)}." if parts else ""
 
 
 def _device(identifier: str, label: str, kind: str, group: str, address: int, availability: str, refs: tuple[str, ...], status: str = "validated", **extra: Any) -> dict[str, Any]:
@@ -685,7 +688,7 @@ def _q_output(number: int) -> dict[str, Any]:
 	if number == 30:
 		notes += (
 			" The flash lamp location drawing marks F6 once on Kenny (white box, the #906 bulb inside the figure per the Kenny Assembly "
-			"page) and twice side by side on the back panel at the top right; only the Kenny bulb is placed."
+			"page) and twice side by side on the back panel at the top right. The two #89 bulbs stand behind the panel's oblong window."
 		)
 	if number == 7:
 		notes += " The flash lamp location drawing marks four '7' bulbs around the turbo bumpers."
@@ -906,27 +909,34 @@ def lamp_outputs() -> list[dict[str, Any]]:
 	return items
 
 
+# The table's G.I. light at a place where the playfield has no socket.
+NOT_A_SOCKET = ("Gis26",)
+# The placements that each G.I. circuit feeds, by the letters of the wiring drawing.
+GI_STRINGS = {"B": (1, 7, 8, 12, 22, 26, 31), "Y": (11, 13, 14, 15, 16, 17, 18, 19, 20), "G": (23, 24, 25, 27, 30, 32), "V": (2, 3, 4, 5, 6, 9, 10, 21, 28)}
+
+
 def gi_outputs() -> list[dict[str, Any]]:
 	entries = _spatial_seed()["gi"]["0"]
 	placements = [{
 		"id": f"gi.relay.emitter.{index}", "role": "emitter", "space": "playfield", "x": entry["x"], "y": entry["y"],
 		"provenance": provenance("observed", VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE),
-	} for index, entry in enumerate(entries, start=1)]
+	} for index, entry in enumerate(entries, start=1) if entry["object"] not in NOT_A_SOCKET]
 	notes = (
 		"One G.I. relay on the I/O Power Driver board 520-5137-01 (U206 data latch D0 through R254 and Q200 2N3904, coil on 20v DC with "
 		"D229 across it) switches the 6.3v AC G.I. supply from J14 to four separately fused circuits on J15 (General Illumination Circuit "
 		"Detailed Wiring Diagram, printed page 83): B, F24, BRN-WHT to WHT-BRN, Left Playfield & Rt. Outlane, 7 #44; Y, F25, YELLOW to "
 		"WHT-YEL, Top Lt. & Rt. Playfield, 9 #44; G, F26, GREEN to WHT-GRN, Rt. P/F & Lt. Outlane + Coin Door, 6 #44 plus 2 #555 on the "
 		"coin door; V, F27, VIOLET to WHT-VIO, Mid Lt. & Rt. Playfield, 9 #44. The page warns that G.I. bulb quantities may change during "
-		"production. The quantity 33 is the printed 31 playfield bulbs plus the two coin-door bulbs. se.c publishes the relay as GI 0, and "
-		"the harness runs saw it switch on in attract mode and blink with the outlanes and the right ramp exit. The retained table does not "
-		f"bind GI 0: its GIOn/GIOff/GiBlinking subs (lines 1098-1130) follow table events. Its GI collection pairs a bulb-drawing Gis light with "
-		"a glow-only Gi double at 28 sockets, and has one lone Gis26 at the upper left; each socket is placed on its Gis light. Three more "
-		"collection lights, Gis11-13, sit on the turbo bumper caps' bulbs, which are matrix lamps 38-40 (one #555 per Turbo Bumper "
-		f"Assembly, printed page 68), so they are table rendering proxies and are not G.I. sockets. That leaves {len(entries)} placed sockets "
-		"against the 31 playfield bulbs the page prints. They are placed as playfield bulbs, observed only; "
-		"the page's mirrored bottom-view drawing labels each socket with its circuit (B, Y, G or V), but the placements have not yet been matched "
-		"to it, so no placement carries a string. The two coin-door bulbs are counted but not placed."
+		"production. The quantity 33 is the printed 31 playfield bulbs plus the two coin-door bulbs, which have no placement. se.c "
+		"publishes the relay as GI 0, and the harness runs saw it switch on in attract mode and blink with the outlanes and the right ramp "
+		"exit. The retained table does not bind GI 0: its GIOn/GIOff/GiBlinking subs (lines 1098-1130) follow table events. Its GI "
+		"collection pairs a bulb-drawing Gis light with a glow-only Gi double at 28 sockets, and each socket is placed on its Gis light. Three "
+		"more collection lights, Gis11-13, sit on the turbo bumper caps' bulbs, which are matrix lamps 38-40 (one #555 per Turbo Bumper "
+		"Assembly, printed page 68), and are not G.I. sockets. The lone Gis26 at the upper left stands where neither the "
+		"playfield picture nor a photograph shows a hole or a socket, so it has no placement and the number 29 stays free. The lettered circles of the page's drawing give the strings: "
+		+ "; ".join(f"{letter} feeds placements {', '.join(str(number) for number in numbers)}" for letter, numbers in GI_STRINGS.items())
+		+ ". The drawing letters 30 of the 31 sockets; the one it leaves out, 26 at the left outlane, is the one B bulb of the legend without a letter. The drawing puts "
+		"the B sockets on the left and the G sockets on the right, against the legend's 'Rt. Outlane' for B and 'Lt. Outlane' for G."
 	)
 	return [_device(
 		"gi.relay", "General Illumination Relay", "gi", GI_GROUP, 0, "used", (MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE, VPX_SCRIPT_SOURCE, VPX_TABLE_SOURCE, RUNTIME_SOURCE),
@@ -941,8 +951,8 @@ def displays() -> list[dict[str, Any]]:
 	return [{
 		"id": "display.dmd", "label": "Dot Matrix Display", "kind": "dmd", "controller_index": 0, "width": 128, "height": 32,
 		"physical_location": "cabinet_or_service",
-		"provenance": provenance("validated", CORE_SOURCE, RUNTIME_SOURCE),
-		"spatial": not_applicable("cabinet_or_service", CORE_SOURCE),
+		"provenance": provenance("validated", CORE_SOURCE, MANUAL_SOURCE, RUNTIME_SOURCE),
+		"spatial": not_applicable("cabinet_or_service", CORE_SOURCE, MANUAL_SOURCE),
 	}]
 
 
@@ -1079,6 +1089,7 @@ def _manual_excerpts() -> list[dict[str, Any]]:
 		_excerpt("gi-wiring", "PDF page 49 (right half), printed page 83, General Illumination Circuit Detailed Wiring Diagram"),
 		_excerpt("flipper-circuit", "PDF page 51 (left half), printed page 86, 2-Flipper Circuit Wiring Diagram"),
 		_excerpt("cabinet-wiring", "PDF page 52 (left half), printed page 88, Cabinet / Coin Door Wiring Diagram"),
+		_excerpt("backbox-display", "PDF page 32 (right half), printed page 49, speaker panel assembly of the backbox; PDF page 30 (left half), printed page 44, backbox layout"),
 		_excerpt("mechanism-assemblies", "PDF pages 40-47 and 52, printed pages 64-78 and 89, major assemblies and the trough opto boards (selected items)", reviewed=False),
 	]
 
@@ -1133,6 +1144,17 @@ def source_records() -> list[dict[str, Any]]:
 			),
 			"license": "NOASSERTION", "rights": "NOASSERTION", "attribution": "Sega Pinball, Inc.; hosted by the Internet Pinball Machine Database",
 			"excerpts": _manual_excerpts(),
+		},
+		{
+			"id": spatial_evidence.PHOTOS, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/a-south-park-playfield-swap-by-a-noob-with-lots-of-questions/page/2",
+			"sha256": spatial_evidence.FOLDERS["photographs"], "acquired_at": "2026-12-24T20:38:00Z",
+			"locator": (
+				f"external:review-artifacts/{spatial_evidence.RETAINED}/photographs. 14 photographs from three forum topics and 7 crops of frames of one film: "
+				"the tops and undersides of five playfields, one back panel face on and one from behind, and the lit back panel of a machine in play. sources.json in the folder gives "
+				"the page and address of each picture; sha256 is the manifest over all of them."
+			),
+			"license": "NOASSERTION", "attribution": "Pinside members who posted the photographs, and the maker of the YouTube film 4LZqsTBkW9Y",
+			"excerpts": [_excerpt("placement-method", "How the playfield positions were measured on the photographs, the film and the manual's drawings", credit="curator")],
 		},
 		{
 			"id": VPX_TABLE_SOURCE, "kind": "vpx_table", "known_working": True,
@@ -1224,7 +1246,8 @@ def source_records() -> list[dict[str, Any]]:
 
 
 # --- Build ---------------------------------------------------------------------------------------------
-def build() -> dict[str, Any]:
+def table_definition() -> dict[str, Any]:
+	"""The record with the table's own coordinates, before the measurements settle them."""
 	definition: dict[str, Any] = {
 		"format": "pinmame-machine-definition",
 		"schema_version": 2,
@@ -1234,11 +1257,11 @@ def build() -> dict[str, Any]:
 			"playfield": {"width": PLAYFIELD_WIDTH, "height": PLAYFIELD_HEIGHT, "units": "vpx"},
 		},
 		"coverage": {
-			"status": "partial",
-			"missing": ["spatial_placement"],
+			"status": "author_ready",
+			"missing": [],
 			"dimensions": {
 				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
-				"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "observed",
+				"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "validated",
 			},
 		},
 		"controller": {"platform": "pinmame.whitestar", "inversion_applied_by_emulator": True},
@@ -1261,6 +1284,12 @@ def build() -> dict[str, Any]:
 		unknown = [item for item in mechanism["actuators"] + mechanism["sensors"] if item not in known]
 		if unknown:
 			raise RuntimeError(f"South Park mechanism {mechanism['id']} names unknown devices: {unknown}")
+	return definition
+
+
+def build() -> dict[str, Any]:
+	definition = table_definition()
+	spatial_evidence.apply(definition, ROOT)
 	return definition
 
 
@@ -1305,23 +1334,40 @@ def write_extraction_manifest(source_root: Path) -> Path:
 
 
 # --- Spatial report ------------------------------------------------------------------------------------
-def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
-	devices = definition["inputs"] + definition["outputs"]
-	statuses: dict[str, list[str]] = {"validated": [], "observed": [], "candidate": []}
-	without: list[str] = []
-	not_applicable_count = 0
+def _addresses(devices: list[dict[str, Any]], reason: str | None) -> list[dict[str, Any]]:
+	"""The bindings with a playfield placement, or with the given controlled reason."""
+	found = []
 	for device in devices:
 		spatial = device.get("spatial")
-		if spatial is None:
-			if device["availability"] in {"used", "optional"}:
-				without.append(device["id"])
-			continue
-		if spatial["status"] == "not_applicable":
-			not_applicable_count += 1
-			continue
-		statuses[spatial["status"]].append(device["id"])
+		if spatial is not None and (spatial["status"] != "not_applicable" if reason is None else spatial.get("reason") == reason):
+			found.append({"group": device["binding"]["group"], "address": device["binding"]["device"]})
+	return sorted(found, key=lambda item: (item["group"], item["address"]))
+
+
+PROJECTIONS = {
+	"flippers": "The flipper coils and the end-of-stroke contacts are recorded at the pivot of their flipper.",
+	"turbo bumpers": "The coil and the switch of a bumper are recorded at its middle. DR. 5 prints the switch numbers 0.1 to the right of the bumpers.",
+	"Mr. Hankey": (
+		"The coils Q6 and Q13 sit on one assembly below the toilet and act on one figure, at which both are recorded. DR. 7 prints 13 within 0.05 of it and 6 "
+		"0.07 to 0.09 away, on the front left of the assembly, where the trip coil is mounted. No photograph shows either coil."
+	),
+	"kenny": "The coils Q14, Q19 and Q20 are recorded where they hang below the playfield; the #906 bulb of Q30 and the lamp 30 at the figure.",
+	"trough optos": "Switches 14 and 15 are the two beams of one opto board pair at the up-kicker; both are recorded at the middle of the board.",
+	"trough up-kicker": "Q1 is recorded at the opening through which the trough serves a ball.",
+	"auto launch": "Q2 is recorded at its coil; the table's Plunger object stands 0.12 in front of it.",
+	"UK equipment": "Q21 and Q22 are recorded at the slots for the outlane ball deflectors and Q23 at the hole for the post. The playfield picture and boards 2, 3 and 4 have all three, although only UK machines were fitted with the parts.",
+	"inserts": "A lamp or flasher under the playfield is recorded at the insert it lights. The two bulbs of Q25 to Q29 share their inserts with the lamps of the same face and arrow.",
+	"back panel": "Q18 and two bulbs of Q30 are on the back panel; their y is that of the panel. Their height on the panel is not recorded.",
+}
+
+
+def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
+	inputs, outputs = definition["inputs"], definition["outputs"]
+	placements = [item for device in inputs + outputs for item in (device.get("spatial") or {}).get("placements", [])]
+	statuses = [item["provenance"]["status"] for item in placements]
+	reasons = sorted({device["spatial"]["reason"] for device in inputs + outputs if (device.get("spatial") or {}).get("status") == "not_applicable"})
 	return {
-		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID,
+		"format": "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID, "status": "validated",
 		"coordinate_convention": {
 			"space": "playfield", "source_bounds": {"left": 0.0, "top": 0.0, "right": PLAYFIELD_WIDTH, "bottom": PLAYFIELD_HEIGHT},
 			"x": f"x/{PLAYFIELD_WIDTH:g}; 0=left, 1=right", "y": f"y/{PLAYFIELD_HEIGHT:g}; 0=rear/backglass, 1=apron/player",
@@ -1332,67 +1378,97 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		},
 		"extraction": {
 			"fail_closed": True, "file_count": EXTRACTION_FILE_COUNT, "total_bytes": EXTRACTION_TOTAL_BYTES, "manifest_sha256": EXTRACTION_MANIFEST_SHA256,
-			"manifest_uri": "external:pinmame-vpx-sources/sega/south-park-1999/v1-3/extracted-vpxtool.manifest.json", "source_ref": VPX_EXTRACTION_SOURCE,
+			"manifest_uri": f"external:pinmame-vpx-sources/{EXTRACTION_MANIFEST_RELATIVE_PATH.as_posix()}", "source_ref": VPX_EXTRACTION_SOURCE,
 		},
-		"placement_status": {name: sorted(items) for name, items in statuses.items()},
-		"not_applicable_device_count": not_applicable_count,
-		"without_placements": sorted(without),
-		"projection_classes": {
-			"switch": "The centre of the VPX object the embedded script binds to each switch (trigger, target wall, kicker, slingshot wall, bumper). The trough switches and the stacking opto, which the table does not model, are projected onto the release kicker BallRelease; the three under-trough switches onto the kickers that pulse them; each end-of-stroke contact onto its flipper.",
-			"lamp": "The centre of the Light InitLamps assigns to each lamp.",
-			"solenoid": "The kicker, slingshot wall, bumper or flipper the script fires, and for flashers the script-driven Lights. The auto launch is placed on the table's Plunger; the toilet seat on the ToiletSeat primitive; the Mr. Hankey coils on the MrHankey primitive; the Kenny coils and the Kenny bulb of flasher 30 on the Kenny primitive. The UK-only coils 21-23, which the US table does not model, are projected where the coil location drawing draws them: the two outlane rollovers and the flippers' midpoint.",
-			"gi": "The Light members of the table's GI collection, each render-double cluster placed on its member that draws the bulb (show_bulb_mesh); the three turbo-bumper-cap lights on matrix lamps 38-40 are excluded; observed only, without per-string assignment.",
-		},
-		"unresolved_geometry": [
-			"The trough switches 10-15 and the under-trough switches 43, 44 and 48 are not modelled by the table; their placements are projections onto mechanism objects.",
-			"The UK-only coils 21-23 are projections from the coil location drawing onto US-table objects.",
-			"The toy coils (5, 6, 13, 14, 19, 20) and the Kenny flasher bulb are placed on the primitives the script animates, not on the coil bodies under the playfield.",
-			"No placement has been checked against the factory location drawings by a callout fit, so every placement stays observed.",
-			"The table models 29 G.I. sockets against the 31 playfield bulbs the G.I. page prints (its three GI lights in the turbo bumper caps sit on matrix lamps 38-40 and are excluded); matching the 29 table bulbs to the circuit-labelled sockets of the page's mirrored bottom-view drawing, which would locate the two the table lacks, is not done.",
-		],
-		"promotion_decision": "partial: every used device has a placement or a controlled not-applicable record, but projections and placements the drawings do not yet confirm keep spatial_placement in coverage.missing.",
+		"placement_count": len(placements),
+		"placement_status_counts": {status: statuses.count(status) for status in sorted(set(statuses))},
+		"resolved_input_addresses": [item["address"] for item in _addresses(inputs, None)],
+		"resolved_output_bindings": _addresses(outputs, None),
+		"not_applicable_inputs": {reason: [item["address"] for item in _addresses(inputs, reason)] for reason in reasons if _addresses(inputs, reason)},
+		"not_applicable_outputs": {reason: _addresses(outputs, reason) for reason in reasons if _addresses(outputs, reason)},
+		"omitted_outputs": sorted(device["id"] for device in outputs if device.get("spatial") is None),
+		"projections": PROJECTIONS,
+		"unresolved": [],
+		"evidence": spatial_evidence.summary(ROOT, placements_of(table_definition())),
 	}
 
 
 def render_spatial_report(report: dict[str, Any]) -> str:
+	evidence = report["evidence"]
+	photos, drawings, panel = evidence["photo_register"], evidence["drawing_callouts"], evidence["back_panel"]
 	lines = [
-		"# South Park (Sega, 1999) spatial blockers", "",
-		f"Retained VPX SHA-256 `{TABLE_SHA256}`; script `{SCRIPT_SHA256}`; {EXTRACTION_FILE_COUNT}-file extraction manifest `{EXTRACTION_MANIFEST_SHA256}`; manual `{MANUAL_SHA256}`.", "",
-		f"Bounds: `{TABLE_BOUNDS}`. Every canonical coordinate is x/{PLAYFIELD_WIDTH:g} and y/{PLAYFIELD_HEIGHT:g} rounded to at most six places.", "",
-		"## Placement status", "",
+		"# South Park (Sega, 1999) spatial review", "",
+		f"Status: {report['status']}. The machine record is `author_ready` at `{DEFINITION_PATH.relative_to(ROOT).as_posix()}`.", "",
+		f"The coordinates start from the retained table, SHA-256 `{TABLE_SHA256}`, whose embedded script (SHA-256 `{SCRIPT_SHA256}`) binds its objects "
+		f"to addresses. Bounds are `{TABLE_BOUNDS}`; a table coordinate is x/{PLAYFIELD_WIDTH:g} and y/{PLAYFIELD_HEIGHT:g}, rounded to at most six places. "
+		"Every placement is then checked against the machine.", "",
+		"## Evidence decisions", "",
+		f"- A table coordinate stays when a measurement lies within {spatial_evidence.TABLE_AGREEMENT} of it or its printed number confirms it; otherwise the measured position is recorded.",
+		"- The location drawings of the manual only check points that the table or a photograph gave. No placement rests on two drawings.",
+		f"- {len(evidence['moved_from_the_table'])} placements moved away from the table: " + ", ".join(f"`{name}` ({offset})" for name, offset in evidence["moved_from_the_table"].items()) + ".",
+		"- The table has no object for one of Q30's back-panel bulbs and for three G.I. sockets; those four placements are measured.",
+		"- The table's G.I. light Gis26 (0.019, 0.205) stands where the playfield picture and the photographs show neither hole nor socket. Its former placement `gi.relay.emitter.29` is withdrawn and the number is not used again.",
+		"- The trough switches 13 to 15, switch 45, Q14, Q19, Q23 and lamp 53 lie at the edge of the photographs' controls, and Q5, Q20 and switch 48 lie between the controls on one playfield only. Two photographs agree on each, and its printed number is the independent check.", "",
+		"## Photo register", "",
+		"| Page | Picture | Controls | Largest residual | Largest leave-one-out error |", "| --- | --- | --- | --- | --- |",
 	]
-	for name, items in report["placement_status"].items():
-		lines.append(f"- `{name}`: {len(items)} devices")
-	lines += [f"- controlled `not_applicable` records: {report['not_applicable_device_count']}", f"- used devices with no placement record: {len(report['without_placements'])}", ""]
-	lines += [f"  - `{item}`" for item in report["without_placements"]]
-	lines += ["", "## Projection classes", ""]
-	lines += [f"- **{name}:** {text}" for name, text in report["projection_classes"].items()]
-	lines += ["", "## Unresolved physical geometry", ""]
-	lines += [f"- {item}" for item in report["unresolved_geometry"]]
-	lines += ["", "## Promotion decision", "", report["promotion_decision"], ""]
+	lines += [f"| {key} | {page['locator']} | {page['controls']} | {page.get('residual_max', 'frame')} | {page.get('leave_one_out_max', 'frame')} |" for key, page in photos["pages"].items()]
+	lines += ["", f"Two pictures must agree within {photos['limit']}.", "", "## Location drawings", "", "| Drawing | Controls | Largest leave-one-out control error | Callouts that agree |", "| --- | --- | --- | --- |"]
+	lines += [f"| {page['locator']} | {page['controls']} | {page['control_loo_max']} | {sum(item['agrees'] and item['page'] == key for item in drawings['placements'].values())} |" for key, page in drawings["pages"].items()]
+	lines += ["", f"A number must stand within {drawings['limit']} of its placement. Placements that no number checks:", ""]
+	by_reason: dict[str, list[str]] = {}
+	for name, reason in drawings["excluded"].items():
+		by_reason.setdefault(reason, []).append(name)
+	lines += [f"- {', '.join(f'`{name}`' for name in names)}: {reason}" for reason, names in by_reason.items()]
+	lines += [
+		"", "## Back panel", "",
+		f"- Windows on the panel face on: red x {panel['windows']['red'][0]} to {panel['windows']['red'][1]}, oblong x {panel['windows']['oblong'][0]} to {panel['windows']['oblong'][1]}.",
+		f"- The photograph from behind puts the panel's right-hand edge {panel['rear_held_out_error']} from where it is; the film's largest leave-one-out error along the panel is {panel['film_leave_one_out_max']}.",
+		"- In the film a post stands between the two bright spots and may hide part of each, and the bulbs sit behind the panel, so the film is the weaker check: it shows the left spot 0.016 to 0.035 and the right one up to 0.018 from the bulbs. The table's F6b lies 0.002 from the left bulb.", "",
+		"| Placement | x | Checks |", "| --- | --- | --- |",
+	]
+	lines += [f"| `{name}` | {item['x']} | {', '.join(f'{key} {value}' for key, value in item['checks'].items())} |" for name, item in panel["positions"].items()]
+	lines += ["", "## Projections", ""]
+	lines += [f"- **{name[0].upper()}{name[1:]}.** {text}" for name, text in report["projections"].items()]
+	lines += [
+		"", "## Counts", "",
+		f"- Placements: {report['placement_count']} ({', '.join(f'{name} {count}' for name, count in report['placement_status_counts'].items())})",
+		f"- Located input addresses: {len(report['resolved_input_addresses'])}",
+		f"- Located output bindings: {len(report['resolved_output_bindings'])}",
+		f"- Outputs with an omitted spatial key: {len(report['omitted_outputs'])}",
+	]
+	lines += [f"- Inputs with a controlled `{reason}` record: {len(values)}" for reason, values in report["not_applicable_inputs"].items()]
+	lines += [f"- Outputs with a controlled `{reason}` record: {len(values)}" for reason, values in report["not_applicable_outputs"].items()]
+	lines += [
+		"", "## Retained evidence", "",
+		f"- Table extraction: {EXTRACTION_FILE_COUNT} files, manifest SHA-256 `{EXTRACTION_MANIFEST_SHA256}`.",
+		f"- Manual SHA-256 `{MANUAL_SHA256}`; committed excerpts under `evidence/excerpts/{MACHINE_ID}/`.",
+		*(f"- `external:pinmame-review-artifacts/{name}/`, manifest SHA-256 `{digest}`." for name, digest in evidence["retained_folders"].items()), "",
+	]
 	return "\n".join(lines)
 
 
 # --- Generation ----------------------------------------------------------------------------------------
 def generate(root: Path = ROOT) -> Path:
-	if AUTHOR_READY_PATH.exists():
-		raise RuntimeError(f"Refusing to overwrite an author-ready South Park artifact: {AUTHOR_READY_PATH}")
+	if STALE_PARTIAL_PATH.exists():
+		raise RuntimeError(f"Refusing to write beside a partial South Park artifact: {STALE_PARTIAL_PATH}")
 	definition = build()
-	write_json(PARTIAL_PATH, definition)
+	write_json(DEFINITION_PATH, definition)
 	report = build_spatial_report(definition)
 	write_json(SPATIAL_REPORT_PATH, report)
 	write_text(SPATIAL_REPORT_MARKDOWN_PATH, render_spatial_report(report))
+	KNOWLEDGE_PATH.parent.mkdir(parents=True, exist_ok=True)
 	KNOWLEDGE_PATH.write_bytes(KNOWLEDGE_SEED_PATH.read_bytes())
-	return PARTIAL_PATH
+	return DEFINITION_PATH
 
 
 def check(root: Path = ROOT) -> None:
-	if AUTHOR_READY_PATH.exists():
-		raise RuntimeError(f"Stale South Park author-ready artifact: {AUTHOR_READY_PATH}")
+	if STALE_PARTIAL_PATH.exists():
+		raise RuntimeError(f"Stale South Park partial artifact: {STALE_PARTIAL_PATH}")
 	definition = build()
 	report = build_spatial_report(definition)
 	expected = (
-		(PARTIAL_PATH, canonical_bytes(definition)),
+		(DEFINITION_PATH, canonical_bytes(definition)),
 		(SPATIAL_REPORT_PATH, canonical_bytes(report)),
 		(SPATIAL_REPORT_MARKDOWN_PATH, render_spatial_report(report).encode("utf-8")),
 		(KNOWLEDGE_PATH, KNOWLEDGE_SEED_PATH.read_bytes()),
