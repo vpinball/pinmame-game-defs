@@ -3,7 +3,8 @@
 ``curate_xmen.build_le`` supplies the inventory. This module corrects it from the Limited Edition's own
 charts and places every playfield device. The register seed
 ``tools/seeds/stern/x-men-limited-edition-2012-photo-register.json`` fits the manual's drawings to the board
-of the Limited Edition table and measures each part on one drawing and checks it on another. The record stays
+of the Limited Edition table and measures each part on them. The drawings are one drawing printed several times, so the
+checks that count are a scan of a bare Limited Edition board, the table's objects, and photographs. The record stays
 partial while the two outputs of the disc flashers are not told apart. ``--check`` compares the committed
 artifacts with what this module builds.
 """
@@ -28,7 +29,7 @@ import playfield_register as register  # noqa: E402
 import xmen_le_rom_names as rom_names  # noqa: E402
 from build_external_evidence_manifest import check_manifest  # noqa: E402
 from curate_xmen import CABINET_INPUT_ROLES, CORE_SOURCE, LE_KNOWLEDGE, LE_VPX_SOURCE, MANUAL_HIRES_SOURCE, build_le  # noqa: E402
-from curate_xmen_pro_spatial import _note, callouts, configured_root, provenance, raised, sha  # noqa: E402
+from curate_xmen_pro_spatial import _note, callouts, configured_root, openings, provenance, raised, sha  # noqa: E402
 from pinmame_game_defs.jsonio import canonical_bytes, content_sha256, load_json  # noqa: E402
 
 MACHINE_ID = "stern.x-men-limited-edition.2012"
@@ -45,8 +46,8 @@ REGISTER = SEEDS / "x-men-limited-edition-2012-photo-register.json"
 OBJECTS = SEEDS / "x-men-limited-edition-2012-table-objects.json"
 ROM_NAMES = SEEDS / "x-men-limited-edition-2012-rom-names.json"
 PINS = {
-	REGISTER: "a943b467326e74e192b399f38b71a313e5c7fd3907bb21cb8d1f40bff907e818",
-	OBJECTS: "e5147bbdbd64ccd3d9998e2ef7154836c924c9c9abf9fcb84f413df933791f74",
+	REGISTER: "1a80e227cbee2a93b5b14fbe79485f44bcaa0a96b688893a1b7f961a4364f5fb",
+	OBJECTS: "9cadccc83c4dca8895355d21f9bce2944d48c9a535f6e5305691f09d1ef6f8d5",
 	ROM_NAMES: "1d7f66bfeadaed60423f3f70c396f051c2879dbee04f19418dc5d4155e9960be",
 }
 MANUAL_FILE = "by-machine/stern.x-men-pro-limited-edition.2012/primetime-amusements/XMenManual_042214-high-resolution.pdf"
@@ -60,6 +61,7 @@ TABLE_SOURCE = "vpx-table.x-men-le-vpw-1.0"
 ROM_SOURCE = "rom.x-men-le-151.names"
 CHASE_SOURCE = "runtime.x-men-le.disc-flashers"
 VIDEO_SOURCE = "video.x-men-le.tournament-play"
+BOARD_PICTURE = "photo.x-men-le.bare-board"
 BULLETIN_SOURCE = "manufacturer.sam.service-bulletin-178"
 PHOTO = "photo.x-men-le."
 DISC_PHOTOS = (f"{PHOTO}219568-25", f"{PHOTO}226808-10")
@@ -172,7 +174,8 @@ def plan() -> dict[tuple[str, int], dict[str, str]]:
 
 
 NOTES: dict[tuple[str, int], str] = {
-	**{("switch", n): "A stand-up target. No page of the manual draws its contacts, so their construction is not recorded." for n in (1, 2, 7, 8, 41, 42)},
+	**{("switch", n): "A stand-up target. No page of the manual draws its contacts, so their construction is not recorded." for n in (1, 2, 41, 42)},
+	**{("switch", n): "A stand-up target. No page of the manual draws its contacts, so their construction is not recorded. The placement is the block of contacts behind the target's face, over the opening of the board." for n in (7, 8)},
 	("switch", 4): "The placement is the middle of the scoop's drawn opening, where the ball rests.",
 	**{("switch", n): "The gate stands above the board on its ramp. Its part is a microswitch with a wire, not an opto. The placement is the middle of the gate in plan." for n in (11, 13, 48, 52)},
 	**{("switch", n): "The switch closes when the figure is fully down. The placement is the middle of the opening the figure rises through." for n in (12, 56)},
@@ -191,7 +194,7 @@ NOTES: dict[tuple[str, int], str] = {
 	**{("switch", n): "The contact is part of the flipper mechanism; the placement is the flipper's pivot." for n in (81, 83)},
 	("solenoid", 1): "The placement is the trough's exit, over the coil.",
 	("solenoid", 2): "The placement is the launcher drawn at the front of the shooter lane.",
-	("solenoid", 3): "The placement is the hatched coil that the drawing shows under the board in front of the scoop.",
+	("solenoid", 3): "The placement is the middle of the eject's mechanism plate, which the drawing shows under the board in front of the scoop.",
 	**{("solenoid", n): "The placement is the centre of the magnet's core." for n in (4, 51)},
 	("solenoid", 5): "The placement is the opening of the up-kicker.",
 	**{("solenoid", n): "Outputs 6 and 7 work the same pair of posts at the open end of the lock: 6 raises them, 7 releases the latch. The placement is the middle between the two posts." for n in (6, 7)},
@@ -214,11 +217,13 @@ NOTES: dict[tuple[str, int], str] = {
 	**{("solenoid", n): "The output raises the figure. The placement is the middle of its opening." for n in (52, 53)},
 	**{("solenoid", n): "The output pulls the latch that holds the figure up. The placement is the middle of its opening." for n in (57, 58)},
 	**{("solenoid", n): f"A relay under the board. Its normally closed contact carries the {colour} string, so the string is lit while GI is on and this output is off. The placement is the relay as two photographs of undersides show it; the number box of the coil drawing stands up to .05 to its right." for n, colour in GI_RELAYS.items()},
+	("lamp", 32): "The placement is the insert on the bare board, where two undersides show its LED board. The manual's drawings put the insert .022 farther to the front.",
 	("lamp", 40): "The lamp of the tournament button in the cabinet. The wording of the ID is historical.",
 	**{("lamp", n): "An LED in the bumper cap; the placement is the bumper's centre." for n in (41, 42, 43)},
 	("lamp", 59): "The bulb stands above the scoop and lights it. The placement is the bulb in plan, triangulated from photographs.",
 	("lamp", 63): "A double LED inside the Wolverine figure. The placement is the figure's middle in plan, triangulated from photographs. The wording of the ID is historical.",
 	("gi", 0): "One public address carries all strings. The placements are 40 sockets of the playfield drawings and six behind the back panel, projected onto the rear edge. The words white, red and blue in the placement IDs follow the leader lines of the three G.I. maps; three sockets whose line is not clear and the two spotlights behind the slingshots have the word base. "
+		"The spotlight behind the right slingshot is placed by photographs: on three Limited Editions, as in the table, it stands at the front post of the slingshot, while the manual draws it at the rear post, where the Pro has it. "
 		"Bulbs in the cabinet are not counted.",
 }
 
@@ -236,11 +241,21 @@ def board_objects(seed: dict[str, Any]) -> dict[str, register.Point]:
 	return out
 
 
+def single_drawing(known: dict[str, dict[str, Any]]) -> dict[str, list[str]]:
+	"""The playfield positions that no table object, bare board or photograph confirms."""
+	published = {name for places in plan().values() for name in places.values()}
+	drawn = {name: item for name, item in known.items() if name in published and not name.startswith("panel-") and not any({"object", "photograph", "photographs"} & set(check) or check.get("page") == "board" and "offset" in check for check in item["checks"]) and "photograph" not in item["basis"]}
+	inside_an_opening = {name for name, item in drawn.items() if any("inside_opening" in check for check in item["checks"])}
+	projected = {name for name, item in drawn.items() if item["basis"].startswith("projected")}
+	# ``positions`` refuses a part that the drawing it is measured on does not enclose.
+	return {"measured_inside_the_controls": sorted(set(drawn) - projected - inside_an_opening), "measured_beyond_the_controls": [], "projected": sorted(projected)}
+
+
 def positions(root: Path) -> dict[str, Any]:
 	"""Every named position with its coordinate, basis, checks and sources; raises when any check fails."""
 	seed, objects = read_seed(root, REGISTER), board_objects(read_seed(root, OBJECTS))
 	measured = register.evaluate(seed, objects)
-	pairs = {key: register._pairs(seed, key, objects) for key in seed["pages"]}
+	pairs = {key: register._pairs(seed, key, objects) for key, page in seed["pages"].items() if "controls" in page}
 	limit = seed["limit"]
 
 	def read(page: str, *names: str) -> list[register.Point]:
@@ -261,13 +276,31 @@ def positions(root: Path) -> dict[str, Any]:
 			raise ValueError(f"{name}: a position needs an edge reason exactly when no second drawing encloses it")
 		if not item["enclosed"] and not register._locate(seed, pairs, item["page"], [item["read"]], (item["x"], item["y"]))[1]:
 			raise ValueError(f"{name}: the drawing it is measured on does not enclose it")
-		out[name] = {"x": item["x"], "y": item["y"], "basis": f"drawing, PDF {item['page'].replace('-0', ' ').replace('-', ' ')}", "checks": item["checks"], "sources": list(MEASURED)}
+		out[name] = {"x": item["x"], "y": item["y"], "basis": "scan of a bare board" if item["page"] == "board" else f"drawing, PDF {item['page'].replace('-0', ' ').replace('-', ' ')}", "checks": item["checks"], "sources": list(MEASURED)}
 		if name in seed["edge"]:
 			out[name]["edge"] = seed["edge"][name]
 	out.update(raised(seed, objects, out, PHOTO, MEASURED))
+	for name, item in seed["raised"]["positions"].items():
+		if "object" in item:
+			offset = round(register.distance(objects[item["object"]], (out[name]["x"], out[name]["y"])), 4)
+			if offset > limit:
+				raise ValueError(f"{name}: the table's object stands {offset} away")
+			out[name]["checks"].append({"object": item["object"], "offset": offset})
 
 	# The relays, on two photographs of undersides that are fitted to the measured sockets and coils.
-	seen = register.evaluate({"format": seed["format"], "limit": limit, **seed["underside"]}, {name: (item["x"], item["y"]) for name, item in out.items()})
+	under, measured_parts = {"format": seed["format"], "limit": limit, **seed["underside"]}, {name: (item["x"], item["y"]) for name, item in out.items()}
+	seen = register.evaluate(under, measured_parts)
+	under_pairs = {key: register._pairs(under, key, measured_parts) for key in under["pages"]}
+	for key, parts in under["confirmed"].items():
+		for name, pixel in parts.items():
+			page = {**under, "pages": {key: {**under["pages"][key], "reads": {name: {"pixel": pixel}}}}}
+			(there,), enclosed = register._locate(page, under_pairs, key, [name], measured_parts[name])
+			offset = round(register.distance(there, measured_parts[name]), 4)
+			# The scan already places the insert in front of the last controls, so there the photograph may reach a little beyond them.
+			if offset > limit or not enclosed and out[name]["basis"] != "scan of a bare board":
+				raise ValueError(f"{name}: the photograph {key} does not confirm it ({offset} away)")
+			out[name]["checks"].append({"photograph": key, "offset": offset, "enclosed": enclosed})
+			out[name]["sources"].append(DISC_PHOTOS[list(under["pages"]).index(key)])
 	for name in ("relay-44", "relay-45", "relay-46"):
 		item = seen["positions"][name]
 		if not item["enclosed"]:
@@ -317,7 +350,15 @@ def positions(root: Path) -> dict[str, Any]:
 	for name, item in out.items():
 		if not (0 <= item["x"] <= 1 and 0 <= item["y"] <= 1):
 			raise ValueError(f"{name}: off the board")
-	numbers = callouts(seed, pairs, out)
+	openings(seed, out)
+	for name, item in out.items():
+		if item["basis"] == "scan of a bare board" or any(check.get("page") == "board" for check in item["checks"]):
+			item["sources"].append(BOARD_PICTURE)
+		if name in seed["raised"]["agreement"]:
+			item["sources"] += [f"{PHOTO}{key}" for key, photo in seed["photographs"].items() if seed["raised"]["agreement"][name][0] in photo["reads"]]
+	# The spotlight behind the slingshot carries no printed number.
+	numbered = {name: item for name, item in seed["raised"]["positions"].items() if "callout" in item}
+	numbers = callouts({**seed, "raised": {**seed["raised"], "positions": numbered}}, pairs, out)
 	return {"register": measured, "underside": seen["pages"], "positions": out, "callouts": numbers}
 
 
@@ -457,6 +498,9 @@ def add_sources(definition: dict[str, Any], root: Path) -> None:
 		{"id": BULLETIN_SOURCE, "kind": "service_bulletin", "uri": "https://sternpinball.com/wp-content/uploads/2018/10/sb178.pdf", "sha256": "9eb0e9f6eaa277a1c4f005d575b3015720f31df0fe083760bfe1b44c152cecf9", "original_filename": "sb178.pdf", "acquired_at": "2026-11-07T01:20:26.238568+00:00", "locator": "Service Bulletin 178, board type table: X-MEN (L/E) has I/O Power Driver 520-5317-00, not the Pro's 520-5249-00.", "attribution": "Stern Pinball", **closed,
 			"excerpts": [excerpt(root, "sb178-board-type-table", "Pages 1-2, the whole Board Type Table", BULLETIN_EXCERPT)]},
 	]
+	board = seed["pages"]["board"]["image"]
+	definition["sources"].append({"id": BOARD_PICTURE, "kind": "human_review", "uri": f"external:pinmame-vpx-sources/{board['path']}", "sha256": board["sha256"], "original_filename": Path(board["path"]).name,
+		"locator": "The playfield picture inside the Limited Edition table v2.0.1, 1844 by 4096: a scan of a bare Limited Edition board, with the disc's hole and the two square openings of the Nightcrawlers that the Pro does not have. Every socket hole, insert and opening shows.", "attribution": "EBisLit and the table's credited authors", **closed})
 	for source_id, picture in seed["pictures"].items():
 		definition["sources"].append({"id": source_id, "kind": "human_review", "uri": picture["url"], "acquired_at": picture["acquired_at"], "sha256": picture["sha256"], "original_filename": Path(picture["file"]).name,
 			"locator": f"Photograph of a Limited Edition: {picture['shows']}. Shown on {picture['page']}. Retained as external:pinmame-review-artifacts/{folder}/{picture['file']}.", "attribution": "Pinside member", **closed})
@@ -481,23 +525,28 @@ def report(built: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
 	placed = rows(built, known["positions"])
 	return {
 		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID, "status": "partial", "definition_sha256": content_sha256(built),
-		"promotion_decision": "Partial: every playfield device has a measured and checked placement, but the sources disagree about which two of the four disc flashers belong to output 19 and which to output 20.",
+		"promotion_decision": "Partial: every playfield device has a measured placement, but the sources disagree about which two of the four disc flashers belong to output 19 and which to output 20.",
 		"coordinate_convention": "x 0 left / 1 right; y 0 rear / 1 apron, player view; the bounds of the Limited Edition table, to three decimals",
-		"frame": "The board of the Limited Edition table, 952 by 2115, is the frame. Its inserts, lights, slots, posts, pivots and corners are the controls that fit the seven drawings of the manual. Every position is measured on a drawing or on photographs, never copied from the table.",
+		"frame": "The board of the Limited Edition table, 952 by 2115, is the frame. Its inserts, lights, slots, posts, pivots and corners are the controls that fit the seven drawings of the manual. The seven pages print one drawing, so a check on another page only catches a wrong read and does not confirm a place. The scan of a bare board fills the same frame: the centres of 14 round inserts on it lie within .002 of the measured lamps. Every position is measured on a drawing, on the scan or on photographs, never copied from the table.",
 		"register": {"seed": REGISTER.as_posix(), "sha256": PINS[REGISTER], "table_objects": OBJECTS.as_posix(), "limit": seed["limit"], "pages": {key: {"image": seed["pages"][key]["image"]["path"], "sha256": seed["pages"][key]["image"]["sha256"], **values} for key, values in known["register"]["pages"].items()}},
-		"underside_photographs": {"pages": known["underside"], "use": "Only for the four relays, whose places on the drawings are covered by their number boxes. The two photographs are of two machines and put each of the three G.I. relays within .02 of each other, but leaving a control out moves the second one's fit by up to .029, more than the register's limit, so read these three places as good to .03."},
+		"underside_photographs": {"pages": known["underside"], "use": f"They place the three G.I. relays, whose places on the drawings are covered by their number boxes, and confirm the disc's relay, the eject plate, two of the disc's sockets and lamp 32. The two photographs are of two machines and put each of the three G.I. relays within .016 of each other; leaving a control out moves the second one's fit by up to {known['underside']['underside-226808']['leave_one_out_max']:.3f}."},
 		"retained_evidence": seed["retained_evidence"], "read_by": seed["read_by"],
+		"single_drawing": {"meaning": "Positions that rest on the manual's one drawing. No table object, hole of the bare board or photograph confirms them.", **single_drawing(known["positions"]),
+			"tried": "One photograph of an underside shows both slingshot coils and the ramp's motor. They stand off the board and shift with the camera, and wires hide the diverter's lever, so none of them is counted. The other half of the disc's sockets is hidden behind the disc's motor. The arch covers its two bulbs."},
 		"positions": {name: {k: v for k, v in item.items() if k != "sources"} for name, item in sorted(known["positions"].items())},
 		"printed_numbers": {"use": f"The numbers name the parts. They stand beside them, so they confirm which part is meant, not where it is. A number farther than {seed['callout_limit']} from its part needs a reason.", "offsets": known["callouts"]},
 		"placements": placed, "placement_count": len(placed), "placed_devices": dict(sorted(Counter(group for group, _ in plan()).items())),
 		"not_applicable": {d["id"]: d["spatial"]["reason"] for kind in ("inputs", "outputs", "displays") for d in built[kind] if d["spatial"]["status"] == "not_applicable"},
-		"raised_parts": "The spotlight, the scoop's bulb, the Wolverine figure and the Magneto figure stand above the board, so a flat fit would shift them. Each photograph's camera is fitted to the inserts it shows, and a part lies where the sight lines meet. Three parts that the drawings also show come out within the register's limit by the same method, and leaving any one photograph out moves no result by more than .01.",
+		"raised_parts": "The spotlight, the scoop's bulb, the Wolverine figure and the Magneto figure stand above the board, so a flat fit would shift them. Each photograph's camera is fitted to the inserts it shows, and a part lies where the sight lines meet. Seven parts that the drawings also show, among them the three domes and the left spotlight, come out within the register's limit by the same method, and leaving any one photograph out moves no result by more than .01.",
 		"observations": [
+			"Targets 7 and 8 were first read on the feet of their brackets under the printed strip, .037 too far to the left. They are now read on the contacts behind the targets' faces, like targets 1 and 2. The contacts stand in the opening of the bare Limited Edition board.",
+			"Lamp 32 is the one insert that the drawings misplace: they put SHOOT AGAIN .022 in front of the insert of the board.",
+			"The drawings show the spotlight behind the right slingshot at its rear post, where the Pro has it. Three photographed Limited Editions and the table have it at the front post.",
 			"The coil drawing covers the three G.I. relays with number boxes that stand up to .05 to the right of the relays; page 42 and the photographs agree on the places used.",
 			"The two contacts of each Nightcrawler and its two coils are parts of one assembly under the opening its figure rises through; all four share the middle of that opening.",
 			"The coil drawing prints 18 twice. Chart and ROM count one bulb, and only the rear place has a dome.",
 			"The switch drawing carries a second 12 and a second 54 at places where the chart has no switch.",
-			"Three trough places are projections from the exit, whose own place is measured.",
+			"Three trough places are projections from the exit, whose own place is measured. All four stand in the trough's opening of the bare board.",
 			"The back panel's sockets and bulbs come from its drawing alone.",
 		],
 		"withdrawn": {"device.iceman-ramp-motor.effect.1": "stood at a table trigger of the ramp's right-hand route, not at the motor", "device.iceman-ramp-motor.effect.2": "stood at a table trigger of the ramp's far end, not at the motor"},
@@ -541,6 +590,8 @@ def verify_external(root: Path, configured_root: Callable[[str], Path | None] = 
 	if (tables := configured_root("PINMAME_VPX_SOURCES_ROOT")) is not None:
 		if table_objects(tables / VPX_FOLDER / "extraction/VPW_v1.0", list(objects["objects"])) != objects["objects"]:
 			raise RuntimeError("the table's extraction gives other objects than the seed")
+		if sha(tables / seed["pages"]["board"]["image"]["path"]) != seed["pages"]["board"]["image"]["sha256"]:
+			raise RuntimeError("the picture of the bare board changed")
 	if (manuals := configured_root("PINMAME_MANUALS_ROOT")) is not None:
 		if sha(manuals / MANUAL_FILE) != MANUAL_SHA:
 			raise RuntimeError("the retained manual changed")
@@ -548,7 +599,7 @@ def verify_external(root: Path, configured_root: Callable[[str], Path | None] = 
 		kept = seed["retained_evidence"]
 		if check_manifest(review / kept["directory"], GAME) != kept["manifest_sha256"]:
 			raise RuntimeError("retained pictures, reads or runs changed")
-		pictures = [page["image"] for group in (seed["pages"], seed["photographs"], seed["underside"]["pages"]) for page in group.values()]
+		pictures = [page["image"] for group in ({key: page for key, page in seed["pages"].items() if key != "board"}, seed["photographs"], seed["underside"]["pages"]) for page in group.values()]
 		for path, digest in [*((image["path"], image["sha256"]) for image in pictures), *((f"{kept['directory']}/{picture['file']}", picture["sha256"]) for picture in seed["pictures"].values())]:
 			if sha(review / path) != digest:
 				raise RuntimeError(f"retained picture changed: {path}")

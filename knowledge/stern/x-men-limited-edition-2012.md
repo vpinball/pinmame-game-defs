@@ -6,7 +6,7 @@ Coverage: **partial. Everything is identified, placed and checked but one questi
 
 This definition covers both artwork packages of the Limited Edition: Magneto LE (IPDB 5823, 250 units) and Wolverine LE (IPDB 5824, 300 units), Stern model I-00D2. They share playfield and I/O and differ in trim, such as a red or a blue bottom arch. Drivers `xmn_*h`/`xmn_*hc` are their firmware, and PinMAME names early `xmn_102` a Limited Edition ROM too. The Pro has other hardware and its own record.
 
-The known-working `X-Men LE (Stern 2012) VPW v1.0.6.vbs` decides public addresses, callbacks, initial states and causality. The manual decides the physical inventory, wiring and assemblies; the V1.51 ROM's own name tables confirm every switch, lamp and output name and the number of bulbs per flasher output. Positions are measured on the manual's drawings and on photographs of real machines, not copied from a table. The machine has I/O Power Driver board 520-5317-00, not the Pro's 520-5249-00.
+The known-working `X-Men LE (Stern 2012) VPW v1.0.6.vbs` decides public addresses, callbacks, initial states and causality. The manual decides the physical inventory, wiring and assemblies; the V1.51 ROM's own name tables confirm every switch, lamp and output name and the number of bulbs per flasher output. Positions are measured on the manual's drawings, on a scan of a bare Limited Edition board and on photographs of real machines, not copied from a table. The drawings are wrong about two places: SHOOT AGAIN (lamp 32) is at (.424, .854), and the spotlight behind the right slingshot stands at its front post, at (.620, .739), not at the rear post as on the Pro. The machine has I/O Power Driver board 520-5317-00, not the Pro's 520-5249-00.
 
 ## Controller and start
 

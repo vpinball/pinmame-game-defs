@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import math
 import os
 import re
 import sys
@@ -95,6 +96,31 @@ class XMenLimitedEditionSpatialTests(unittest.TestCase):
 		self.assertEqual({(50, "VIO-YEL"), (50, "VIO"), (20, "BRN")}, {(outputs[n]["wiring"]["nominal_voltage_v"], outputs[n]["wiring"]["power_wire"]) for n in range(51, 59)})
 		self.assertEqual({"used"}, {self.groups["lamp"][n]["availability"] for n in (40, 63)})
 
+	def test_what_rests_on_the_drawing_alone_is_listed(self) -> None:
+		single = self.report["single_drawing"]
+		self.assertEqual(["arch-left", "arch-right", "disc-front-right", "disc-rear-right", "diverter", "iceman-left-limit", "iceman-motor", "iceman-right-limit", "launch", "sling-coil-left", "sling-coil-right"], single["measured_inside_the_controls"])
+		self.assertEqual([], single["measured_beyond_the_controls"])
+		self.assertEqual(["trough-2", "trough-3", "trough-4"], single["projected"])
+		# Another page of the same drawing is no confirmation, a hole of the board is.
+		page = {"basis": "drawing, PDF page 42", "checks": [{"page": "page-061", "offset": 0.0}]}
+		hole = {"basis": "drawing, PDF page 42", "checks": [{"page": "board", "offset": 0.0}]}
+		self.assertEqual(["launch"], curator.single_drawing({"launch": page, "diverter": hole})["measured_inside_the_controls"])
+
+	def test_places_that_the_drawings_misled(self) -> None:
+		seed = curator.read_seed(ROOT, curator.REGISTER)
+		# The contacts of targets 7 and 8 stand in the opening of the bare Limited Edition board.
+		for address in (7, 8):
+			x, _ = self.at("switch", address)
+			self.assertTrue(1543 / 1844 < x < 1571 / 1844, address)
+			self.assertIn(curator.BOARD_PICTURE, self.groups["switch"][address]["spatial"]["placements"][0]["provenance"]["source_refs"])
+		pixel, image = seed["pages"]["board"]["reads"]["lamp-32"]["pixel"], seed["pages"]["board"]["image"]
+		self.assertEqual((round(pixel[0] / image["width"], 3), round(pixel[1] / image["height"], 3)), self.at("lamp", 32))
+		# The right spotlight stands by the front contact of its slingshot, not by the rear one.
+		spot, = [(p["x"], p["y"]) for p in self.groups["gi"][0]["spatial"]["placements"] if p["id"].endswith(".base.02")]
+		rear, front = self.points(self.groups["switch"][27])
+		self.assertLess(math.dist(spot, front), .01)
+		self.assertGreater(math.dist(spot, rear), .04)
+
 	def test_position_checks_can_fail(self) -> None:
 		seed, objects = curator.read_seed(ROOT, curator.REGISTER), curator.read_seed(ROOT, curator.OBJECTS)
 		known = curator.positions(ROOT)["positions"]
@@ -115,6 +141,29 @@ class XMenLimitedEditionSpatialTests(unittest.TestCase):
 			self.assertTrue(pages, name)
 			for page in pages:
 				rejected(shift(page, name, 90))
+		# The bare board, the openings in it, the undersides and the photographs can each refute the drawing.
+		for name in seed["pages"]["board"]["reads"]:
+			with self.subTest(read=name):
+				rejected(shift("board", name, 80))
+		for name, opening in seed["openings"]["parts"].items():
+			def moved(mutated, opening=opening) -> None:
+				mutated["openings"]["outlines"][opening] = [[x + 250, y] for x, y in mutated["openings"]["outlines"][opening]]
+			with self.subTest(name=name):
+				rejected(moved)
+		for page, parts in seed["underside"]["confirmed"].items():
+			for name in parts:
+				def aside(mutated, page=page, name=name) -> None:
+					mutated["underside"]["confirmed"][page][name][0] += 120
+				with self.subTest(page=page, name=name):
+					rejected(aside)
+		for name, reads in seed["raised"]["agreement"].items():
+			def displaced(mutated, reads=reads) -> None:
+				for item in mutated["photographs"].values():
+					for read in reads:
+						if read in item["reads"]:
+							item["reads"][read][0] += 200
+			with self.subTest(name=name):
+				rejected(displaced)
 		rejected(shift("page-042", seed["iceman"]["motor"], 90))
 		rejected(shift("page-061", seed["arch"]["bulb"], 90))
 		# A part that is read 90 pixels aside in one photograph is refused, or the other photographs hold it in place.
