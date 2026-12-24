@@ -25,7 +25,7 @@ FLIPPER_COLUMN_MASKS = {
 	"williams.indiana-jones-the-pinball-adventure.1993": 0x70,
 }
 # Records whose buttons still state the wrong rest. Empty this as each is corrected.
-CORRECTION_PENDING = {"williams.the-getaway-high-speed-ii.1992"}
+CORRECTION_PENDING: set[str] = set()
 
 
 class WpcFlipperColumnTest(unittest.TestCase):

@@ -1,9 +1,6 @@
 {
   "blockers": [
-    "G.I. strings 1 and 2 (public 0 and 1): no source says which playfield socket hangs on which string. The manual gives no list, the retained script lights one 25-member collection for both, and the underside photographs show a string's own wires at a few sockets only; the rest are chained with plain yellow wire. A closer set of underside photographs that follows each chain, or the ROM's G.I. test filmed on a real machine, would settle it.",
-    "Supercharger dome flashers 18, 21 and 23: the retained script alone says which of the three domes belongs to which flasher. A photograph of the cover's wiring, or the ROM's flasher test filmed on a real machine, would settle it.",
-    "Switches 56, 57 and 58: the drawing prints the numbers on the trough slot without leaders, so the positions are approximate. The retained underside photograph shows the switch bodies on the trough plate, but not the levers that sense the balls or which body is which number. A photograph into the trough from above, or of the numbered wires, would place them.",
-    "Lamps 66 and 67: the drawing prints both numbers between the two lamp boards of the left ramp, so only the table says which board is which. The ROM's single-lamp test on a real machine would settle it."
+    "G.I. strings 1 and 2 (public 0 and 1): 14 sockets have their string; the string of the others is open. Recordings of the multiball light show separate a socket only where its own bulb is resolved, and the rest are lit by both strings there or hidden under ramps and plastics. The four sockets left of the jet bumpers change strings from machine to machine: the socket at (0.2423, 0.2280) has string 1's brown pair on the machine of post 8353865 and string 2's orange pair on those of posts 2683397 and 4309486. One picture of the playfield with only connector J120's string 1 plugged in and one with only string 2, ramps and plastics off and the room dark, would settle every socket of that machine; a second machine photographed the same way would show which sockets production wired either way."
   ],
   "coordinate_convention": {
     "source_bounds": {
@@ -81,7 +78,7 @@
     },
     "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
     "seed": "tools/seeds/williams/the-getaway-high-speed-ii-1992-callouts.json",
-    "seed_sha256": "6710604edabcf2b18160c707a6cdc32e0e02448ea87803c1caadd94651bc1119",
+    "seed_sha256": "614ac0b9ca050f0e2ede8c955e1367c97c68125c31767f0d0bd79e2ade7dc8a7",
     "validated": 90
   },
   "drawing_measurements": [
@@ -123,45 +120,6 @@
         991.5
       ],
       "placement": "device.enable-3.effect"
-    },
-    {
-      "normalized": [
-        0.602,
-        0.936
-      ],
-      "note": "Centre of label 56, printed on the trough slot.",
-      "page": "101",
-      "pixel": [
-        3765.0,
-        4905.0
-      ],
-      "placement": "switch.matrix-56.sensor"
-    },
-    {
-      "normalized": [
-        0.712,
-        0.907
-      ],
-      "note": "Centre of label 57, printed on the trough slot.",
-      "page": "101",
-      "pixel": [
-        3990.0,
-        4770.0
-      ],
-      "placement": "switch.matrix-57.sensor"
-    },
-    {
-      "normalized": [
-        0.826,
-        0.876
-      ],
-      "note": "Centre of label 58, printed on the trough slot.",
-      "page": "101",
-      "pixel": [
-        4225.0,
-        4625.0
-      ],
-      "placement": "switch.matrix-58.sensor"
     },
     {
       "normalized": [
@@ -231,6 +189,787 @@
     "vpxtool_version": "vpxtool"
   },
   "format": "pinmame-spatial-blockers",
+  "gi_video_check": {
+    "rule": {
+      "amplitude": 0.2,
+      "coverage": 0.06,
+      "explained": 0.6,
+      "margin": 0.25,
+      "pixels": 30,
+      "reach_inches": 1.7
+    },
+    "sockets": {
+      "jet-left": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.7,
+            "string_1_share": 0.82
+          },
+          "machine-2": {
+            "coverage": 0.83,
+            "string_1_share": 0.99
+          },
+          "machine-3": {
+            "coverage": 0.51,
+            "string_1_share": 0.77
+          },
+          "machine-4": {
+            "coverage": 0.59,
+            "string_1_share": 0.99
+          }
+        },
+        "string": 1,
+        "traced": null,
+        "xy": [
+          0.3381,
+          0.2235
+        ]
+      },
+      "jet-lower": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.91,
+            "string_1_share": 0.92
+          },
+          "machine-2": {
+            "coverage": 0.35,
+            "string_1_share": 0.01
+          },
+          "machine-3": {
+            "coverage": 0.61,
+            "string_1_share": 0.09
+          },
+          "machine-4": {
+            "coverage": 0.13,
+            "string_1_share": 0.12
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.5134,
+          0.2733
+        ]
+      },
+      "jet-right": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.98,
+            "string_1_share": 0.86
+          },
+          "machine-2": {
+            "coverage": 0.96,
+            "string_1_share": 0.99
+          },
+          "machine-3": {
+            "coverage": 0.27,
+            "string_1_share": 0.47
+          },
+          "machine-4": {
+            "coverage": 0.75,
+            "string_1_share": 0.97
+          }
+        },
+        "string": 1,
+        "traced": null,
+        "xy": [
+          0.5242,
+          0.1816
+        ]
+      },
+      "left-guide": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.08,
+            "string_1_share": 0.97
+          },
+          "machine-2": {
+            "coverage": 0.27,
+            "string_1_share": 0.94
+          },
+          "machine-3": {
+            "coverage": 0.45,
+            "string_1_share": 0.85
+          },
+          "machine-4": {
+            "coverage": 0.3,
+            "string_1_share": 0.7
+          }
+        },
+        "string": 1,
+        "traced": null,
+        "xy": [
+          0.2139,
+          0.8213
+        ]
+      },
+      "left-lane-front": {
+        "readings": {
+          "machine-2": {
+            "coverage": 0.39,
+            "string_1_share": 0.04
+          },
+          "machine-3": {
+            "coverage": 0.32,
+            "string_1_share": 0.1
+          },
+          "machine-4": {
+            "coverage": 0.65,
+            "string_1_share": 0.16
+          }
+        },
+        "string": 2,
+        "traced": null,
+        "xy": [
+          0.0822,
+          0.5372
+        ]
+      },
+      "left-lane-inner": {
+        "readings": {
+          "machine-2": {
+            "coverage": 0.38,
+            "string_1_share": 0.84
+          },
+          "machine-3": {
+            "coverage": 0.38,
+            "string_1_share": 0.81
+          },
+          "machine-4": {
+            "coverage": 0.18,
+            "string_1_share": 0.87
+          }
+        },
+        "string": 1,
+        "traced": null,
+        "xy": [
+          0.1186,
+          0.4833
+        ]
+      },
+      "left-lane-middle": {
+        "readings": {
+          "machine-2": {
+            "coverage": 0.53,
+            "string_1_share": 0.0
+          },
+          "machine-3": {
+            "coverage": 0.31,
+            "string_1_share": 0.85
+          },
+          "machine-4": {
+            "coverage": 0.55,
+            "string_1_share": 0.26
+          }
+        },
+        "string": 2,
+        "traced": 2,
+        "xy": [
+          0.0817,
+          0.4386
+        ]
+      },
+      "left-lane-rear": {
+        "readings": {
+          "machine-2": {
+            "coverage": 0.34,
+            "string_1_share": 0.86
+          },
+          "machine-3": {
+            "coverage": 0.18,
+            "string_1_share": 0.71
+          },
+          "machine-4": {
+            "coverage": 0.31,
+            "string_1_share": 0.96
+          }
+        },
+        "string": 1,
+        "traced": null,
+        "xy": [
+          0.0482,
+          0.3885
+        ]
+      },
+      "left-orbit": {
+        "readings": {
+          "machine-2": {
+            "coverage": 0.3,
+            "string_1_share": 0.0
+          },
+          "machine-3": {
+            "coverage": 0.26,
+            "string_1_share": 0.02
+          },
+          "machine-4": {
+            "coverage": 0.3,
+            "string_1_share": 0.14
+          }
+        },
+        "string": 2,
+        "traced": null,
+        "xy": [
+          0.1528,
+          0.2783
+        ]
+      },
+      "left-sling-lower": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.03,
+            "string_1_share": 0.0
+          },
+          "machine-2": {
+            "coverage": 0.82,
+            "string_1_share": 0.98
+          },
+          "machine-3": {
+            "coverage": 0.5,
+            "string_1_share": 0.19
+          },
+          "machine-4": {
+            "coverage": 0.37,
+            "string_1_share": 0.1
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.2108,
+          0.7626
+        ]
+      },
+      "left-sling-upper": {
+        "readings": {
+          "machine-2": {
+            "coverage": 0.38,
+            "string_1_share": 0.94
+          },
+          "machine-3": {
+            "coverage": 0.26,
+            "string_1_share": 0.82
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.1729,
+          0.7015
+        ]
+      },
+      "middle-bank": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.97,
+            "string_1_share": 0.93
+          },
+          "machine-2": {
+            "coverage": 0.12,
+            "string_1_share": 0.16
+          },
+          "machine-3": {
+            "coverage": 0.71,
+            "string_1_share": 0.22
+          },
+          "machine-4": {
+            "coverage": 0.09,
+            "string_1_share": 0.07
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.4443,
+          0.2964
+        ]
+      },
+      "ramp-sign": {
+        "readings": {
+          "machine-3": {
+            "coverage": 0.06,
+            "string_1_share": 0.55
+          },
+          "machine-4": {
+            "coverage": 0.06,
+            "string_1_share": 0.66
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.2727,
+          0.3616
+        ]
+      },
+      "rear-left-back": {
+        "readings": {
+          "machine-2": {
+            "coverage": 0.15,
+            "string_1_share": 0.07
+          },
+          "machine-4": {
+            "coverage": 0.17,
+            "string_1_share": 0.35
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.2387,
+          0.1749
+        ]
+      },
+      "rear-left-front": {
+        "readings": {
+          "machine-2": {
+            "coverage": 0.24,
+            "string_1_share": 0.79
+          },
+          "machine-3": {
+            "coverage": 0.46,
+            "string_1_share": 0.54
+          },
+          "machine-4": {
+            "coverage": 0.07,
+            "string_1_share": 0.52
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.2423,
+          0.228
+        ]
+      },
+      "rear-left-inner": {
+        "readings": {
+          "machine-2": {
+            "coverage": 0.7,
+            "string_1_share": 0.67
+          },
+          "machine-3": {
+            "coverage": 0.74,
+            "string_1_share": 0.95
+          },
+          "machine-4": {
+            "coverage": 0.72,
+            "string_1_share": 0.45
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.2856,
+          0.1851
+        ]
+      },
+      "rear-left-middle": {
+        "readings": {
+          "machine-2": {
+            "coverage": 0.34,
+            "string_1_share": 0.65
+          },
+          "machine-3": {
+            "coverage": 0.52,
+            "string_1_share": 0.54
+          },
+          "machine-4": {
+            "coverage": 0.55,
+            "string_1_share": 0.41
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.2492,
+          0.2052
+        ]
+      },
+      "rear-right-1": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.72,
+            "string_1_share": 0.94
+          },
+          "machine-2": {
+            "coverage": 0.86,
+            "string_1_share": 1.0
+          },
+          "machine-3": {
+            "coverage": 0.92,
+            "string_1_share": 0.85
+          },
+          "machine-4": {
+            "coverage": 0.13,
+            "string_1_share": 0.56
+          }
+        },
+        "string": 1,
+        "traced": null,
+        "xy": [
+          0.6577,
+          0.1136
+        ]
+      },
+      "rear-right-2": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.59,
+            "string_1_share": 0.64
+          },
+          "machine-2": {
+            "coverage": 0.8,
+            "string_1_share": 0.96
+          },
+          "machine-3": {
+            "coverage": 0.47,
+            "string_1_share": 0.91
+          },
+          "machine-4": {
+            "coverage": 0.31,
+            "string_1_share": 0.74
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.7057,
+          0.1066
+        ]
+      },
+      "rear-right-3": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.74,
+            "string_1_share": 0.69
+          },
+          "machine-2": {
+            "coverage": 0.37,
+            "string_1_share": 0.21
+          },
+          "machine-3": {
+            "coverage": 0.45,
+            "string_1_share": 0.97
+          },
+          "machine-4": {
+            "coverage": 0.38,
+            "string_1_share": 0.26
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.7263,
+          0.1303
+        ]
+      },
+      "rear-right-edge": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.24,
+            "string_1_share": 0.22
+          },
+          "machine-3": {
+            "coverage": 0.4,
+            "string_1_share": 0.55
+          },
+          "machine-4": {
+            "coverage": 0.15,
+            "string_1_share": 0.17
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.867,
+          0.1317
+        ]
+      },
+      "rear-right-inner": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.37,
+            "string_1_share": 0.66
+          },
+          "machine-2": {
+            "coverage": 0.21,
+            "string_1_share": 0.11
+          },
+          "machine-3": {
+            "coverage": 0.52,
+            "string_1_share": 0.92
+          },
+          "machine-4": {
+            "coverage": 0.08,
+            "string_1_share": 0.36
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.7325,
+          0.1765
+        ]
+      },
+      "right-bank-front": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.16,
+            "string_1_share": 0.15
+          },
+          "machine-2": {
+            "coverage": 0.35,
+            "string_1_share": 0.99
+          },
+          "machine-3": {
+            "coverage": 0.75,
+            "string_1_share": 0.88
+          },
+          "machine-4": {
+            "coverage": 0.11,
+            "string_1_share": 0.52
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.883,
+          0.6248
+        ]
+      },
+      "right-bank-middle": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.34,
+            "string_1_share": 0.15
+          },
+          "machine-2": {
+            "coverage": 0.37,
+            "string_1_share": 0.96
+          },
+          "machine-3": {
+            "coverage": 0.41,
+            "string_1_share": 0.78
+          },
+          "machine-4": {
+            "coverage": 0.14,
+            "string_1_share": 0.35
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.8737,
+          0.6005
+        ]
+      },
+      "right-bank-rear": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.2,
+            "string_1_share": 0.41
+          },
+          "machine-2": {
+            "coverage": 0.65,
+            "string_1_share": 0.99
+          },
+          "machine-3": {
+            "coverage": 0.65,
+            "string_1_share": 0.9
+          },
+          "machine-4": {
+            "coverage": 0.05,
+            "string_1_share": 0.96
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.8247,
+          0.5673
+        ]
+      },
+      "right-edge-front": {
+        "readings": {
+          "machine-2": {
+            "coverage": 0.19,
+            "string_1_share": 0.49
+          },
+          "machine-3": {
+            "coverage": 0.07,
+            "string_1_share": 0.61
+          },
+          "machine-4": {
+            "coverage": 0.08,
+            "string_1_share": 0.37
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.9464,
+          0.422
+        ]
+      },
+      "right-edge-rear": {
+        "readings": {
+          "machine-2": {
+            "coverage": 0.33,
+            "string_1_share": 0.99
+          },
+          "machine-3": {
+            "coverage": 0.48,
+            "string_1_share": 0.85
+          },
+          "machine-4": {
+            "coverage": 0.13,
+            "string_1_share": 0.92
+          }
+        },
+        "string": 1,
+        "traced": null,
+        "xy": [
+          0.9459,
+          0.3882
+        ]
+      },
+      "right-guide": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.35,
+            "string_1_share": 0.08
+          },
+          "machine-2": {
+            "coverage": 0.39,
+            "string_1_share": 0.06
+          },
+          "machine-3": {
+            "coverage": 0.65,
+            "string_1_share": 0.38
+          },
+          "machine-4": {
+            "coverage": 0.39,
+            "string_1_share": 0.13
+          }
+        },
+        "string": 2,
+        "traced": 2,
+        "xy": [
+          0.6881,
+          0.8213
+        ]
+      },
+      "right-ramp-front": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.37,
+            "string_1_share": 0.03
+          },
+          "machine-2": {
+            "coverage": 0.28,
+            "string_1_share": 0.44
+          },
+          "machine-3": {
+            "coverage": 0.58,
+            "string_1_share": 0.89
+          },
+          "machine-4": {
+            "coverage": 0.17,
+            "string_1_share": 0.38
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.799,
+          0.2992
+        ]
+      },
+      "right-ramp-rear": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.22,
+            "string_1_share": 1.0
+          },
+          "machine-2": {
+            "coverage": 0.11,
+            "string_1_share": 0.93
+          },
+          "machine-3": {
+            "coverage": 0.55,
+            "string_1_share": 0.96
+          },
+          "machine-4": {
+            "coverage": 0.26,
+            "string_1_share": 1.0
+          }
+        },
+        "string": 1,
+        "traced": null,
+        "xy": [
+          0.8165,
+          0.2703
+        ]
+      },
+      "right-sling-lower": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.43,
+            "string_1_share": 0.84
+          },
+          "machine-2": {
+            "coverage": 0.74,
+            "string_1_share": 1.0
+          },
+          "machine-3": {
+            "coverage": 0.85,
+            "string_1_share": 0.98
+          },
+          "machine-4": {
+            "coverage": 0.22,
+            "string_1_share": 0.99
+          }
+        },
+        "string": 1,
+        "traced": 1,
+        "xy": [
+          0.6948,
+          0.7625
+        ]
+      },
+      "right-sling-upper": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.09,
+            "string_1_share": 0.19
+          },
+          "machine-2": {
+            "coverage": 0.37,
+            "string_1_share": 0.53
+          },
+          "machine-3": {
+            "coverage": 0.05,
+            "string_1_share": 0.53
+          },
+          "machine-4": {
+            "coverage": 0.2,
+            "string_1_share": 0.17
+          }
+        },
+        "string": 2,
+        "traced": null,
+        "xy": [
+          0.7312,
+          0.7011
+        ]
+      }
+    },
+    "used_clips": [
+      "machine-1",
+      "machine-2",
+      "machine-4"
+    ]
+  },
   "machine_id": "williams.the-getaway-high-speed-ii.1992",
   "not_applicable_inputs": {
     "cabinet_or_service": [
@@ -406,7 +1145,7 @@
       }
     ]
   },
-  "placement_count": 148,
+  "placement_count": 162,
   "projections": [
     {
       "address": 31,
@@ -545,6 +1284,14 @@
     88
   ],
   "resolved_output_bindings": [
+    {
+      "address": 0,
+      "group": "pinmame.output.gi"
+    },
+    {
+      "address": 1,
+      "group": "pinmame.output.gi"
+    },
     {
       "address": 11,
       "group": "pinmame.output.lamp"
@@ -903,8 +1650,9 @@
     }
   ],
   "source_hashes": {
-    "callout_seed_sha256": "6710604edabcf2b18160c707a6cdc32e0e02448ea87803c1caadd94651bc1119",
+    "callout_seed_sha256": "614ac0b9ca050f0e2ede8c955e1367c97c68125c31767f0d0bd79e2ade7dc8a7",
     "embedded_script_sha256": "4f91dbf71bf134b1113939a517900c27d87fa1a142109e79ad64306a40aeb78e",
+    "gi_video_seed_sha256": "dec1aaa72c75e549ae1ba61bf23aafe35d7fcfda0dd103e9d3d4df7066af77d7",
     "manual_sha256": "9d59b0d38fff9cf8b87cbee5defb205700ae42b79f00cdd509a1137a7ce96558",
     "table_sha256": "22e7257316dcb3c414f62a0543f6a68063e8f50524ad9559f1ff98bd38184efc"
   },
@@ -923,21 +1671,50 @@
       0.301751
     ]
   },
+  "trough_photographs": {
+    "agreement_limit": 0.02,
+    "photographs": [
+      "getaway/owner-photographs-2026-12-24/2619607-64e12a5e5bf8.jpg",
+      "getaway/owner-photographs-2026-12-24/4309486-3459e4cc1836.jpg",
+      "getaway/pinside-underside-8353865/1-0896fa9d465b.jpg"
+    ],
+    "positions": {
+      "56": [
+        0.7474,
+        0.9
+      ],
+      "57": [
+        0.8021,
+        0.8837
+      ],
+      "58": [
+        0.8486,
+        0.8695
+      ]
+    }
+  },
   "unresolved": [
-    "gi.string-1",
-    "gi.string-2"
+    "gi socket jet-lower at (0.5134, 0.2733): string open",
+    "gi socket left-sling-lower at (0.2108, 0.7626): string open",
+    "gi socket left-sling-upper at (0.1729, 0.7015): string open",
+    "gi socket middle-bank at (0.4443, 0.2964): string open",
+    "gi socket ramp-sign at (0.2727, 0.3616): string open",
+    "gi socket rear-left-back at (0.2387, 0.1749): string open",
+    "gi socket rear-left-front at (0.2423, 0.228): string open",
+    "gi socket rear-left-inner at (0.2856, 0.1851): string open",
+    "gi socket rear-left-middle at (0.2492, 0.2052): string open",
+    "gi socket rear-right-2 at (0.7057, 0.1066): string open",
+    "gi socket rear-right-3 at (0.7263, 0.1303): string open",
+    "gi socket rear-right-edge at (0.867, 0.1317): string open",
+    "gi socket rear-right-inner at (0.7325, 0.1765): string open",
+    "gi socket right-bank-front at (0.883, 0.6248): string open",
+    "gi socket right-bank-middle at (0.8737, 0.6005): string open",
+    "gi socket right-bank-rear at (0.8247, 0.5673): string open",
+    "gi socket right-edge-front at (0.9464, 0.422): string open",
+    "gi socket right-ramp-front at (0.799, 0.2992): string open"
   ],
   "unresolved_input_addresses": [],
-  "unresolved_output_bindings": [
-    {
-      "address": 0,
-      "group": "pinmame.output.gi"
-    },
-    {
-      "address": 1,
-      "group": "pinmame.output.gi"
-    }
-  ],
+  "unresolved_output_bindings": [],
   "version": 1,
   "visual_review_cache": {
     "root": "external:pinmame-manuals/rendered/williams.the-getaway-high-speed-ii.1992/",

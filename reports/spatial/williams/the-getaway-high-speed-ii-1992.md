@@ -9,13 +9,17 @@ The matching source is the retained known-working `Getaway, The - High Speed II 
 - The embedded VPW-style script is the runtime address and causality authority; the Williams operations manual is the physical inventory, quantity, polarity, and wiring authority; pinned PinMAME owns controller topology; the retained table supplies geometry. The pinned driver source's own #define comment labels are treated with reduced authority for semantic device identity specifically, because the driver's own header comment states its author had no access to the physical machine and guessed most switch/solenoid labels from a photo and the rulesheet; its numeric public addresses remain real hardware regardless.
 - The retained manual PDF carries an Adobe Acrobat Pro Paper Capture OCR text layer that is present but garbled for the multi-column wiring tables. Every printed table used here was read from rendered pages and transcribed into `external:pinmame-review-artifacts/getaway/manual-transcription.md`.
 - The three location drawings were read callout by callout and fitted to the jet bumpers and to the corners and large holes of the bare playfield. 90 placements have a callout with a leader or a marked part; 90 lie within 0.07 of it under both fits. Numbers printed without a leader check nothing and are listed in the seed.
-- The drawing itself places the three accelerator coils (25/26/28), their optos (81-83), the left-ramp opto (84) and, roughly, the trough switches (56-58). The table's triggers for 83 and 84 lay 0.15 and 0.11 from the drawn optos.
+- The drawing itself places the three accelerator coils (25/26/28), their optos (81-83), the left-ramp opto (84). The table's triggers for 83 and 84 lay 0.15 and 0.11 from the drawn optos.
+- The trough switches (56-58) are measured on photographs of the trough from below, each fitted to holes and slots of the bare playfield that enclose the trough. Levers 56 and 57 were read twice on three machines, the second time without sight of any coordinate, and every reading lies within 0.02 of the mean. Rod 58 was read twice on one photograph; another machine puts it within 0.03. The wire colours name 56 and 57, the parts list's leaf switch 58.
+- Lamps 66 and 67 stand behind the sign over the left ramp, whose print names the left lens SUPER CHARGER and the right one RED LINE MANIA.
 - The bare playfield has exactly nine 78-pixel lamp holes, and the drawing points exactly nine #89 callouts at the flashers (17 twice, 19, 21 twice, 22 twice, 23, 24). Seven leaders end on such a hole. Those of 19 and 24 end on the small hole beside it, but an underside photograph shows the flash sockets in the large ones.
-- The three #906 bulbs of flashers 18, 21 and 23 sit under the domes on the Supercharger cover, at the centres of the table's dome meshes in the world-space export; the dome order is the script's alone, so they are observed.
+- The three #906 bulbs of flashers 18, 21 and 23 sit under the domes on the Supercharger cover, at the centres of the table's dome meshes in the world-space export. The script's order of the domes is confirmed by an owner who ran the ROM's flasher test; two more owners name the left one 21 and the middle one Supercharger.
 - Lamps 73-75 are the three bulbs of one raised traffic light, one above the other. They are projected onto the pivot of the table's lenses, about an inch in front of the bulb board. The drawing has one leader for the three, to the housing. The middle of the housing it marks lies 0.014 from that position, so it confirms the fixture, not a single bulb.
 - The gear shifter (33/34) is a lever on the cabinet front and has no playfield position.
 - Switches 31/32 (slingshots) and solenoid 54's causing pair (2/3, the ramp lift) are documented projections onto the mechanism object the retained script actually manipulates in the same event that sets the switch/solenoid state, not onto an unrelated placeholder.
-- GI addresses 0 and 1 are both playfield-wired per the manual, but the retained script's UpdateGI ignores its own GI-address parameter and drives one shared 25-member object collection for any GI address; neither address carries a validated per-address placement as a result.
+- GI addresses 0 and 1 are both playfield-wired per the manual, and the retained script drives one shared 25-member collection for either. The ROM blinks them against each other when multiball starts. In recordings of that moment every pixel is fitted to the two strings' brightness, and a socket gets a string where at least three quarters of the light around it, out to 1.7 inches or halfway to the next socket, comes from one string on two machines, or on one machine and its wires agree. A machine is used only if it reads the traced sockets as their wires show; machine-3, filmed from low down, fails that and is left out. Machine-2 has added spotlights at the slingshots and is not used there.
+- The harness run fixes which series is which string: string 2 goes dark first and string 1 0.125 s later. The two used recordings that show the first blink have 0.125 s and 0.130 s. The traced sockets, one on string 1 and two on string 2, agree without having been used for it.
+- G.I. wiring is not the same on every machine. Left of the jet bumpers the heavy pairs of the two strings sit on exchanged sockets on three photographed machines, so those sockets stay open whatever a recording shows.
 - The 128x32 DMD is backbox hardware, so its spatial record is a controlled `not_applicable` with both PinMAME core and manual provenance.
 
 ## Explicit projections
@@ -40,11 +44,11 @@ The matching source is the retained known-working `Getaway, The - High Speed II 
 
 ## Counts
 
-- Placements: 148
+- Placements: 162
 - Located input addresses: 48
-- Located output bindings: 89
+- Located output bindings: 91
 - Unresolved (no spatial key) input addresses: 0
-- Unresolved (no spatial key) output bindings: 2
+- Unresolved (no spatial key) output bindings: 0
 - Inputs with a controlled `cabinet_or_service` record: 18
 - Inputs with a controlled `constant` record: 1
 - Inputs with a controlled `dip_switch` record: 8
@@ -57,10 +61,10 @@ The matching source is the retained known-working `Getaway, The - High Speed II 
 
 ## Promotion decision
 
-This record stays `partial` with `coverage.missing = ["spatial_placement"]`. No source assigns the playfield G.I. sockets to strings 1 and 2, and the dome flashers, the trough switches and lamps 66 and 67 are only `observed`. The blockers in the JSON report name what would settle each.
+This record stays `partial` with `coverage.missing = ["spatial_placement"]`. The string of about half the playfield G.I. sockets is open. Everything else is validated. The blocker in the JSON report names the pictures that would settle it.
 
 ## Retained evidence
 
-- Drawing renders, callout readings and the playfield scan: `external:pinmame-review-artifacts/getaway/callout-check`; photographs: `pinside-underside-8353865` and `pinside-gallery` beside it, each with a manifest.
+- Drawing renders, callout readings and the playfield scan: `external:pinmame-review-artifacts/getaway/callout-check`; photographs: `pinside-underside-8353865`, `pinside-gallery`, `owner-photographs-2026-12-24` and `gameplay-video-2026-12-24` beside it, each with a manifest.
 - Extraction manifest `external:pinmame-vpx-sources/williams/the-getaway-high-speed-ii-1992/extracted-vpxtool.manifest.json`, 875 files.
 - Human transcription of every printed table read from the rendered manual pages, SHA-256 `a450922126d99280fb9accedbe3c40cf00a70fde102ad541fb322b0521f0743f`.

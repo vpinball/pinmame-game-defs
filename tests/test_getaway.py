@@ -26,10 +26,6 @@ DRIVER_IDS = {
 MATRIX_ADDRESSES = {column * 10 + row for column in range(1, 9) for row in range(1, 9)}
 UNUSED_MATRIX_ADDRESSES = {11, 12, 35, 47, 48, 64, 66, 68}
 OPTO_ADDRESSES = {81, 82, 83, 84, 85}
-OBSERVED_DEVICES = {
-	"switch.matrix-56", "switch.matrix-57", "switch.matrix-58", "lamp.matrix-66", "lamp.matrix-67",
-	"device.supercharger-flasher", "device.left-ramp-flasher", "device.flipper-flasher",
-}
 PINNED_LIBRARY_SHA256 = "deb2c99f44af3ae669a716943e737aca4b6b5126d5a786544206d0e7bd77e83c"
 SWITCH_EDGES_SOURCES = {
 	"gw_l5": "runtime.getaway.gw-l5.switch-edges",
@@ -166,17 +162,43 @@ class GetawayDefinitionTests(unittest.TestCase):
 		self.assertTrue(self.switches[24]["initial_active"])
 		self.assertEqual("constant", self.switches[24]["spatial"]["reason"])
 
-	def test_the_gear_shifter_is_cabinet_hardware_and_the_trough_is_read_from_the_drawing(self) -> None:
+	def test_the_gear_shifter_is_cabinet_hardware_and_the_trough_is_measured_on_photographs(self) -> None:
 		for address in (33, 34):
 			self.assertEqual("used", self.switches[address]["availability"], address)
 			self.assertEqual("cabinet_or_service", self.switches[address]["spatial"]["reason"], address)
 			self.assertEqual("cabinet front, gear shift lever", self.switches[address]["physical"]["location"], address)
 			self.assertNotIn("cabinet side", self.switches[address]["physical"]["notes"], address)
-		# The numbers are printed on the trough slot without leaders, so the positions stay observed.
 		trough = [self.switches[address]["spatial"]["placements"][0] for address in (56, 57, 58)]
-		self.assertEqual({"observed"}, {placement["provenance"]["status"] for placement in trough})
+		self.assertEqual({"validated"}, {placement["provenance"]["status"] for placement in trough})
+		# The printed order, which the wire colours at the switches give as well.
 		self.assertLess(trough[0]["x"], trough[1]["x"])
 		self.assertLess(trough[1]["x"], trough[2]["x"])
+		for placement, expected in zip(trough, ((0.7474, 0.9000), (0.8020, 0.8841), (0.8486, 0.8695))):
+			self.assertAlmostEqual(expected[0], placement["x"], delta=0.001)
+			self.assertAlmostEqual(expected[1], placement["y"], delta=0.001)
+
+	def test_trough_photographs_that_disagree_or_leave_the_controls_are_refused(self) -> None:
+		import curate_getaway as curator
+		import photo_fit
+
+		seed = curator.callout_seed()
+		photographs = seed["trough_photographs"]["photographs"]
+		self.assertEqual(3, len(photographs))
+		scan = seed["playfield_scan"]["image"]
+		for name, photograph in photographs.items():
+			pairs = [(c["pixel"], (c["scan"][0] / scan["width"], c["scan"][1] / scan["height"])) for c in photograph["controls"]]
+			self.assertGreaterEqual(len(pairs), 8, name)
+			self.assertLess(max(photo_fit.leave_one_out(pairs)), 0.015, name)
+		moved = json.loads(json.dumps(seed))
+		moved["trough_photographs"]["photographs"]["4309486-3459e4cc1836.jpg"]["reads"]["56"][0] = [350.0, 1621.0]
+		with unittest.mock.patch.object(curator, "callout_seed", return_value=moved):
+			with self.assertRaisesRegex(RuntimeError, "disagree about trough switch 56"):
+				curator.trough_switch(56)
+		outside = json.loads(json.dumps(seed))
+		outside["trough_photographs"]["photographs"]["4309486-3459e4cc1836.jpg"]["reads"]["58"][0] = [20.0, 1583.0]
+		with unittest.mock.patch.object(curator, "callout_seed", return_value=outside):
+			with self.assertRaisesRegex(RuntimeError, "outside the controls"):
+				curator.trough_switch(58)
 
 	def test_accelerator_coils_and_optos_alternate_along_the_tray(self) -> None:
 		placements = [
@@ -233,11 +255,19 @@ class GetawayDefinitionTests(unittest.TestCase):
 		}.items():
 			self.assertEqual(expected, (placements[placement_id]["x"], placements[placement_id]["y"]), placement_id)
 			self.assertIn(curator.UNDERSIDE_SOURCE, placements[placement_id]["provenance"]["source_refs"])
-		# The three dome bulbs rest on the script's binding alone.
-		self.assertEqual(
-			{"device.supercharger-flasher.emitter", "device.left-ramp-flasher.emitter.3", "device.flipper-flasher.emitter.2"},
-			{key for key, placement in placements.items() if placement["provenance"]["status"] == "observed"},
-		)
+		# The domes stand left to right as 21, 18 and 23, which an owner's flasher test confirms.
+		domes = ["device.left-ramp-flasher.emitter.3", "device.supercharger-flasher.emitter", "device.flipper-flasher.emitter.2"]
+		self.assertEqual(domes, sorted(domes, key=lambda key: placements[key]["x"]))
+		for key in domes:
+			self.assertEqual("validated", placements[key]["provenance"]["status"], key)
+			self.assertIn(curator.OWNER_SOURCE, placements[key]["provenance"]["source_refs"], key)
+
+	def test_the_ramp_sign_names_its_two_lamps(self) -> None:
+		left, right = (self.lamps[address] for address in (66, 67))
+		self.assertEqual(("Supercharger", "Red Line Mania"), (left["label"], right["label"]))
+		self.assertLess(left["spatial"]["placements"][0]["x"], right["spatial"]["placements"][0]["x"])
+		for lamp in (left, right):
+			self.assertIn("photographs.getaway.owners", lamp["spatial"]["placements"][0]["provenance"]["source_refs"])
 
 	def test_the_stop_light_is_one_fixture_and_the_drawing_checks_no_single_bulb(self) -> None:
 		import curate_getaway as curator
@@ -271,7 +301,7 @@ class GetawayDefinitionTests(unittest.TestCase):
 		for placement_id in seed["measurements"]:
 			self.assertEqual(placements[placement_id], drawing_callouts.measured(seed, placement_id))
 			self.assertTrue(curator.within_controls(seed, placement_id, placements[placement_id]), placement_id)
-		self.assertFalse(curator.within_controls(seed, "switch.matrix-56.sensor", (1.02, 0.5)))
+		self.assertFalse(curator.within_controls(seed, "switch.matrix-81.sensor", (1.02, 0.5)))
 		# A misplaced lamp is refused, so the check could have failed.
 		moved = {**placements, "lamp.matrix-71.emitter": (0.6, 0.3)}
 		self.assertFalse(drawing_callouts.evaluate(seed, moved, seed["limit"])["placements"]["lamp.matrix-71.emitter"]["agrees"])
@@ -310,6 +340,9 @@ class GetawayDefinitionTests(unittest.TestCase):
 		folder = Path(root) / "getaway"
 		self.assertEqual(curator.UNDERSIDE_MANIFEST_SHA256, check_manifest(folder / "pinside-underside-8353865", "gw_l5"))
 		self.assertEqual(curator.GALLERY_MANIFEST_SHA256, check_manifest(folder / "pinside-gallery", "gw_l5"))
+		self.assertEqual(curator.OWNER_MANIFEST_SHA256, check_manifest(folder / "owner-photographs-2026-12-24", "gw_l5"))
+		for photograph in seed["trough_photographs"]["photographs"].values():
+			self.assertTrue((Path(root) / photograph["path"]).is_file(), photograph["path"])
 
 	def test_upper_left_flipper_is_confirmed_unfitted_by_three_independent_sources(self) -> None:
 		for address in (111, 112, 113, 114, 115, 116):
@@ -362,14 +395,69 @@ class GetawayDefinitionTests(unittest.TestCase):
 		self.assertEqual("not_applicable", knocker["spatial"]["status"])
 		self.assertEqual("cabinet_or_service", knocker["spatial"]["reason"])
 
-	def test_gi_playfield_strings_are_undifferentiated_and_backbox_strings_are_cabinet(self) -> None:
+	def test_gi_playfield_strings_have_their_proved_sockets_and_backbox_strings_are_cabinet(self) -> None:
+		expected = {
+			0: {
+				"jet-left", "jet-right", "left-guide", "left-lane-inner", "left-lane-rear", "rear-right-1",
+				"right-edge-rear", "right-ramp-rear", "right-sling-lower",
+			},
+			1: {"left-lane-front", "left-lane-middle", "left-orbit", "right-guide", "right-sling-upper"},
+		}
 		for address in (0, 1):
-			self.assertNotIn("spatial", self.gi[address], address)
+			prefix = f"gi.string-{address + 1}.emitter."
+			self.assertEqual(
+				{prefix + name for name in expected[address]},
+				{placement["id"] for placement in self.gi[address]["spatial"]["placements"]},
+			)
+			self.assertNotIn("quantity", self.gi[address]["physical"])
 			self.assertEqual(["playfield.gi"], self.gi[address]["roles"], address)
 		for address in (2, 3, 4):
 			self.assertEqual("not_applicable", self.gi[address]["spatial"]["status"], address)
 			self.assertEqual("cabinet_or_service", self.gi[address]["spatial"]["reason"], address)
 			self.assertEqual(["cabinet.insert-panel"], self.gi[address]["roles"], address)
+
+	def test_gi_strings_follow_the_filmed_light_show(self) -> None:
+		import curate_getaway as curator
+		import gi_video
+
+		seed = curator.gi_video_seed()
+
+		def strings(changed: dict[str, object]) -> dict[str, int | None]:
+			return {name: item["string"] for name, item in gi_video.decide(changed).items()}
+
+		decided = strings(seed)
+		# The sign comes from the ROM: string 2 goes dark first, and string 1 an eighth of a second later.
+		def first_dark(crossings: dict[str, list[list[float]]]) -> dict[str, float]:
+			return {name: next(time for time, lit in items if not lit) for name, items in crossings.items()}
+
+		rom = first_dark(seed["rom"]["crossings"])
+		delay = rom["string_1"] - rom["string_2"]
+		self.assertAlmostEqual(0.125, delay, places=3)
+		for clip_id in ("machine-1", "machine-3", "machine-4"):
+			found = first_dark(seed["clips"][clip_id]["measured"]["crossings"])
+			self.assertAlmostEqual(delay, found["string_1"] - found["string_2"], delta=0.04, msg=clip_id)
+		# Only recordings that read the traced sockets as their wires show take part.
+		used = {clip_id for clip_id, clip in seed["clips"].items() if gi_video.reads_traced_sockets(seed, clip)}
+		self.assertEqual({"machine-1", "machine-2", "machine-4"}, used)
+		self.assertEqual({"right-guide": 2, "left-lane-middle": 2, "right-sling-lower": 1}, {
+			name: socket["traced"] for name, socket in seed["sockets"].items() if "traced" in socket
+		})
+		for name, socket in seed["sockets"].items():
+			if "varies" in socket:
+				self.assertIsNone(decided[name], name)
+		# With the two strings exchanged every recording contradicts the wires, so nothing is decided.
+		swapped = json.loads(json.dumps(seed))
+		for clip in swapped["clips"].values():
+			for reading in clip["measured"]["readings"].values():
+				reading["string_1_share"] = 1 - reading["string_1_share"]
+		self.assertEqual({None}, set(strings(swapped).values()))
+		# One machine alone, or two that disagree, decide nothing.
+		alone = json.loads(json.dumps(seed))
+		del alone["clips"]["machine-4"]["measured"]["readings"]["left-orbit"]
+		self.assertIsNone(strings(alone)["left-orbit"])
+		split = json.loads(json.dumps(seed))
+		split["clips"]["machine-4"]["measured"]["readings"]["left-orbit"]["string_1_share"] = 0.95
+		self.assertIsNone(strings(split)["left-orbit"])
 
 	def test_lamp_quantities_and_the_stop_light_are_explicit(self) -> None:
 		doubled = {16, 18, 35, 63, 64, 65}
@@ -388,15 +476,14 @@ class GetawayDefinitionTests(unittest.TestCase):
 			self.assertAlmostEqual(0.3017, placement["y"], delta=0.0002, msg=str(address))
 			self.assertEqual("validated", placement["provenance"]["status"], address)
 
-	def test_every_spatial_placement_is_validated_or_observed_unique_and_in_range(self) -> None:
+	def test_every_spatial_placement_is_validated_unique_and_in_range(self) -> None:
 		seen: set[str] = set()
 		located = 0
 		for device in list(self.definition["inputs"]) + list(self.definition["outputs"]):
 			spatial = device.get("spatial")
 			if spatial is None or spatial["status"] == "not_applicable":
 				continue
-			expected = "observed" if device["id"] in OBSERVED_DEVICES else "validated"
-			self.assertEqual(expected, spatial["status"], device["id"])
+			self.assertEqual("validated", spatial["status"], device["id"])
 			for placement in spatial["placements"]:
 				located += 1
 				self.assertNotIn(placement["id"], seen)
@@ -406,7 +493,7 @@ class GetawayDefinitionTests(unittest.TestCase):
 					self.assertGreaterEqual(placement[axis], 0.0)
 					self.assertLessEqual(placement[axis], 1.0)
 					self.assertLessEqual(len(str(placement[axis]).partition(".")[2]), 6)
-				self.assertIn(placement["provenance"]["status"], {"validated", expected})
+				self.assertEqual("validated", placement["provenance"]["status"], placement["id"])
 		report = load_json(SPATIAL_REPORT_PATH)
 		self.assertEqual(located, report["placement_count"])
 		self.assertEqual("partial", report["status"])
@@ -477,7 +564,7 @@ class GetawayDefinitionTests(unittest.TestCase):
 			sources["vpx-table.gw-v1.2"]["sha256"],
 		)
 		runtime = {source["id"]: source for source in self.definition["sources"] if source["kind"] == "runtime_scenario"}
-		self.assertEqual(set(SWITCH_EDGES_SOURCES.values()) | {FLIPPER_ENABLE_SOURCE}, set(runtime))
+		self.assertEqual(set(SWITCH_EDGES_SOURCES.values()) | {FLIPPER_ENABLE_SOURCE, "runtime.getaway.gw-l5.multiball-gi"}, set(runtime))
 		for game, source_id in SWITCH_EDGES_SOURCES.items():
 			self.assertEqual(f"internal:evidence/runtime/wpc-fliptronic/getaway-{game}-switch-edges.json", runtime[source_id]["uri"])
 		self.assertEqual(
@@ -836,6 +923,42 @@ class GetawayRetainedEvidenceTests(unittest.TestCase):
 		for pixel in scan["other_holes"].values():
 			self.assertIsNotNone(hole(pixel["pixel"]))
 			self.assertFalse(is_flash_hole(pixel["pixel"]))
+
+	def test_gi_sockets_are_small_holes_of_the_scan_and_their_readings_repeat(self) -> None:
+		import curate_getaway as curator
+		import gi_video
+
+		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not root:
+			self.skipTest("retained evidence not configured")
+		seed = curator.gi_video_seed()
+		folder = Path(root) / "getaway/gameplay-video-2026-12-24"
+		self.assertEqual(curator.VIDEO_MANIFEST_SHA256, curator._file_sha256(folder / "manifest.json"))
+		for item in load_json(folder / "manifest.json")["files"]:
+			self.assertEqual(item["sha256"], curator._file_sha256(folder / item["path"]), item["path"])
+		self.assertEqual(seed["rom"]["run"]["sha256"], curator._file_sha256(Path(root) / seed["rom"]["run"]["path"]))
+		self.assertEqual(seed["rom"]["scenario_sha256"], curator._file_sha256(folder / "rom/scenario.json"))
+		events = [event for event in load_json(folder / "rom/run.json")["events"] if event["event"] == "gi"]
+		for number, name in ((0, "string_1"), (1, "string_2")):
+			full = [
+				[round(event["time_s"], 3), event["state"] // 8] for event in events
+				if event["number"] == number and event["state"] in (0, 8) and event["time_s"] > 79
+			]
+			self.assertEqual(seed["rom"]["crossings"][name], full[:12])
+		if importlib.util.find_spec("PIL") is not None:
+			from PIL import Image
+
+			scan = curator.callout_seed()["playfield_scan"]
+			with Image.open(Path(root) / scan["image"]["path"]) as image:
+				grey = image.convert("L")
+			for name, socket in seed["sockets"].items():
+				x, y = socket["xy"][0] * scan["image"]["width"], socket["xy"][1] * scan["image"]["height"]
+				offsets = ((0, 0), (15, 0), (-15, 0), (0, 15), (0, -15))
+				dark = [grey.getpixel((round(x + dx), round(y + dy))) <= 60 for dx, dy in offsets]
+				self.assertGreaterEqual(sum(dark), 4, name)
+		if importlib.util.find_spec("numpy") is not None:
+			for clip_id, clip in seed["clips"].items():
+				self.assertEqual(clip["measured"], gi_video.measure(seed, clip, Path(root) / clip["frames"]["path"]), clip_id)
 
 	def test_manual_transcription_matches_its_pinned_hash(self) -> None:
 		import curate_getaway as curator

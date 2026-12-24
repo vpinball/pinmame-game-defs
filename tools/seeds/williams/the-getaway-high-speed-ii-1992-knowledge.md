@@ -1,8 +1,7 @@
 # Williams The Getaway: High Speed II (1992)
 
-Coverage: **partial**. Everything needed to rebuild the game is recorded except which of the playfield's
-G.I. sockets hang on string 1 and which on string 2. The Supercharger's three dome flashers, the three
-trough switches and lamps 66 and 67 have approximate or table-only positions.
+Coverage: **partial**. Everything needed to rebuild the game is recorded except the string of about half the
+playfield's G.I. sockets.
 
 Sequel to Williams High Speed (1986, a different physical machine on an earlier, unrelated
 electromechanical/System-6 platform, and out of scope for this record). The Getaway: High Speed II
@@ -65,7 +64,9 @@ swings it across the exit and keeps the ball in the loop, off swings it 43 degre
 to the left ramp. The manual calls the loop position "open".
 
 Three red domes stand in a row on the cover, each with a #906 bulb. The retained script lights the left one
-with flasher 21, the middle one with 18 and the right one with 23.
+with flasher 21, the middle one with 18 and the right one with 23, and an owner who ran the ROM's flasher test
+names the same order. The left dome flashes together with the two "Left Ramp" bulbs on the playfield, the right
+one with the "Flipper" bulb. Owners see the middle one blink on every lap of the ball.
 
 ### Switch 84/85 identity: settled by the ROM
 
@@ -180,11 +181,20 @@ recreation can use public 31 as this game's flipper-enable signal.
 Five printed illumination strings: strings 1 and 2 (public 0 and 1, #44 bulbs) feed the playfield only;
 strings 3 to 5 (public 2 to 4) feed the backbox insert panel, and string 5 also a cabinet connector.
 
-Which playfield socket hangs on string 1 and which on string 2 is open, so neither has a placement. The
-manual gives no list and the retained script lights one collection of 25 lights for both. Underside
-photographs show each string's own wires (string 1 brown and white-brown, string 2 orange and
-white-orange) at a few sockets only: the inner hole of the right guide plate is on string 2, and a socket
-beside the lower lamp board on string 1. The rest are chained with plain yellow wire.
+Neighbouring bulbs mostly hang on different strings, so when one string is dark the playfield is lit in patches: at
+the right of the bottom, the slingshot's upper bulb, its lower bulb and the bulb under the guide plate alternate, and
+so do the four bulbs down the left lane. When multiball starts the ROM uses this. String 2 goes dark, comes back an
+eighth of a second later as string 1 goes dark, and the two alternate about four times a second while the display says
+SHOOT THE SUPERCHARGER. The bulbs in the jet bumpers belong to the same strings.
+
+The manual gives no list of sockets and the retained script lights one collection of 25 lights for both strings. The
+definition places the 14 sockets whose string is proved, by recordings of that light show and at three sockets by
+the string's own heavy wires (string 1 brown and white-brown, string 2 orange and white-orange): the inner hole of the
+right guide plate (0.6881, 0.8213) and the hole inside the left lane at (0.0817, 0.4386) are on string 2, the socket
+beside the lower lamp board (0.6948, 0.7625) is on string 1. The other sockets exist but are not placed, because their
+string is open. Machines were not all wired alike: in the group of four left of the jet bumpers the two strings sit on
+exchanged sockets on some of them, so either arrangement is right there. Two pictures of the playfield in a dark
+room, each with only one string plugged in at J120, would settle all of them.
 
 ## Flashers
 
@@ -212,8 +222,9 @@ identical.
 
 ## Recreation checklist
 
-- Start with three balls in the trough: switches 56, 57 and 58 on, 55 (outhole) off. The outhole coil (16)
-  sends a drained ball into the trough; the release coil (11) feeds the shooter lane (78).
+- Start with three balls in the trough: switches 56, 57 and 58 on, 55 (outhole) off. The levers of 56 and 57
+  turn into the slot from two microswitches on opposite sides; 58, nearest the release, is a leaf switch with a
+  rod. The outhole coil (16) sends a drained ball into the trough; the release coil (11) feeds the shooter lane (78).
 - The gear lever, not a plunger rod, launches the ball, moved either way: 34 is up, 33 is down.
 - Start with the coin door closed (22 on) and switch 24 on.
 - Drive the ramp from coils 2 (up) and 3 (down) and set 54 while it is down. Down leads to the right ramp and

@@ -17,6 +17,8 @@ from pathlib import Path
 from typing import Any
 
 import drawing_callouts
+import gi_video
+import photo_fit
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
 
@@ -28,6 +30,7 @@ SEED_PATH = ROOT / "tools/seeds/williams/the-getaway-high-speed-ii-1992.json"
 KNOWLEDGE_PATH = ROOT / "knowledge/williams/the-getaway-high-speed-ii-1992.md"
 KNOWLEDGE_SEED_PATH = ROOT / "tools/seeds/williams/the-getaway-high-speed-ii-1992-knowledge.md"
 CALLOUT_SEED_PATH = ROOT / "tools/seeds/williams/the-getaway-high-speed-ii-1992-callouts.json"
+GI_VIDEO_SEED_PATH = ROOT / "tools/seeds/williams/the-getaway-high-speed-ii-1992-gi-video.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/williams/the-getaway-high-speed-ii-1992.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/williams/the-getaway-high-speed-ii-1992.md"
 
@@ -44,6 +47,9 @@ CALLOUT_SOURCE = "drawing-callouts.getaway"
 SCAN_SOURCE = "playfield-scan.getaway"
 UNDERSIDE_SOURCE = "photographs.getaway.underside"
 GALLERY_SOURCE = "photographs.getaway.gallery"
+OWNER_SOURCE = "photographs.getaway.owners"
+VIDEO_SOURCE = "gameplay-video.getaway"
+MULTIBALL_SOURCE = "runtime.getaway.gw-l5.multiball-gi"
 RUNTIME_PINMAME_REVISION = "8371478a7640f1896dcdf565aed340dc5df989ba"
 SWITCH_EDGES_SOURCES = {
 	"gw_l5": "runtime.getaway.gw-l5.switch-edges",
@@ -56,9 +62,11 @@ SCRIPT_SHA256 = "4f91dbf71bf134b1113939a517900c27d87fa1a142109e79ad64306a40aeb78
 MANUAL_SHA256 = "9d59b0d38fff9cf8b87cbee5defb205700ae42b79f00cdd509a1137a7ce96558"
 MANUAL_TRANSCRIPTION_SHA256 = "a450922126d99280fb9accedbe3c40cf00a70fde102ad541fb322b0521f0743f"
 
-PHOTOGRAPHS_EXCERPT_SHA256 = "192ecdbf42bf7ca2251a46be950df50e61358b6f66b00d1af6a6f189172554bc"
+PHOTOGRAPHS_EXCERPT_SHA256 = "7ce03621e7c8720444a7c8137ad5efca1da9747b19d1dde4ce113cc070826b93"
 UNDERSIDE_MANIFEST_SHA256 = "ec0128038559dda82ff1d2c45132999086e3c4002c1ea3bc974e5d04f8c98d61"
 GALLERY_MANIFEST_SHA256 = "46e05f7e485b8b2629ea7bc6d6ccdf039cfd2af416320582767123063716de9b"
+OWNER_MANIFEST_SHA256 = "7af7c8ae4f2e7fe0cbaba7516f05dc6fdeb10b469670e1d51fe0dfc7f25a9bd0"
+VIDEO_MANIFEST_SHA256 = "9e7172a3130fe0836058796390c4fda4356133a35c4038789f758991696f7e09"
 PLAYFIELD_SCAN_SHA256 = "396b003e4a2f43040b5f512e62af3803a9f518ef390283761f85c5397654af9c"
 
 EXTRACTION_RELATIVE_PATH = Path("williams/the-getaway-high-speed-ii-1992/extracted-vpxtool")
@@ -379,9 +387,8 @@ STOP_LIGHT_PROJECTION = (
 	"One of three bulbs on one board in the raised traffic light, one above the other; all three are projected onto the "
 	"pivot of the table's lenses, about an inch in front of the board."
 )
-# The drawing prints 66 and 67 between the two ramp lamp boards without a leader, so nothing outside the
-# table says which board is which.
-OBSERVED_LAMPS = {66, 67}
+# The drawing prints 66 and 67 between the two ramp lamps without a leader; the printed ramp sign names them.
+RAMP_SIGN_LAMPS = {66, 67}
 
 GI_STRINGS = {
 	0: ("Illumination String 1", "J120-1", "Q18", "J120-7", "#44", "playfield"),
@@ -418,13 +425,12 @@ SWITCH_PROJECTIONS = {
 }
 # The gear shifter hangs on the cabinet front.
 CABINET_SWITCHES = {33, 34}
-# Read from the factory drawing through the callout seed: the trough positions, which the table keeps
-# inside a ball-stack class, and the ramp and Supercharger optos, which it places 0.05-0.15 from the
-# drawn opto brackets.
-SWITCHES_ON_DRAWING = {56, 57, 58, 81, 82, 83, 84}
-# The trough labels are printed on the trough slot without a leader, so they fix the order and the
-# rough position only.
-OBSERVED_ON_DRAWING = {56, 57, 58}
+# Read from the factory drawing through the callout seed: the ramp and Supercharger optos, which the table
+# places 0.05-0.15 from the drawn opto brackets.
+SWITCHES_ON_DRAWING = {81, 82, 83, 84}
+# The table keeps the trough inside a ball-stack class and the drawing prints its numbers on the slot without
+# leaders, so these are measured on photographs of the trough from below. The value is the switch's own wire.
+TROUGH_SWITCHES = {56: "White-Blue", 57: "White-Violet", 58: "White-Gray"}
 
 SOLENOID_POSITIONS = {
 	2: [(0.668544, 0.0646)], 3: [(0.668544, 0.0646)],
@@ -447,6 +453,10 @@ UNLABELLED_PLACEMENTS = {
 	"switch.matrix-37.sensor", "switch.matrix-42.sensor", "switch.matrix-52.sensor", "switch.matrix-71.sensor",
 	"switch.matrix-77.sensor", "switch.matrix-85.sensor",
 	"lamp.matrix-46.emitter", "lamp.matrix-47.emitter", "lamp.matrix-48.emitter",
+}
+# The owner's flasher test names each dome, and the drawing prints no callout at them.
+DOME_PLACEMENTS = {
+	"device.supercharger-flasher.emitter", "device.left-ramp-flasher.emitter.3", "device.flipper-flasher.emitter.2",
 }
 # The three dome lenses are baked meshes, so their positions come from the world-space export.
 WORLD_BOUNDS = {
@@ -638,6 +648,31 @@ def measured_on_drawing(identifier: str, role: str, status: str = "validated") -
 	return located(identifier, role, [position], MANUAL_SOURCE, CALLOUT_SOURCE, status=status)
 
 
+def trough_switch(address: int) -> tuple[float, float]:
+	"""Where the lever of a trough switch reaches into the slot, averaged over the photographs that show it."""
+	seed = callout_seed()
+	trough, scan = seed["trough_photographs"], seed["playfield_scan"]["image"]
+	found: list[tuple[float, float]] = []
+	checks: list[tuple[float, float]] = []
+	for name, photograph in trough["photographs"].items():
+		pairs = [
+			(control["pixel"], (control["scan"][0] / scan["width"], control["scan"][1] / scan["height"]))
+			for control in photograph["controls"]
+		]
+		transform, hull = photo_fit.fit(pairs), photo_fit.convex_hull(known for _, known in pairs)
+		for group, pixels in ((found, photograph["reads"].get(str(address), [])), (checks, [photograph.get("cross_check", {}).get(str(address))])):
+			for pixel in filter(None, pixels):
+				point = photo_fit.apply(transform, pixel)
+				if not photo_fit.inside(point, hull):
+					raise RuntimeError(f"The Getaway trough switch {address} lies outside the controls of {name}")
+				group.append(point)
+	centre = tuple(sum(axis) / len(found) for axis in zip(*found))
+	for points, limit in ((found, trough["agreement_limit"]), (checks, trough["cross_check_limit"])):
+		if any(photo_fit.distance(point, centre) > limit for point in points):
+			raise RuntimeError(f"The Getaway photographs disagree about trough switch {address}")
+	return round(centre[0], 4), round(centre[1], 4)
+
+
 def stop_light_offset(seed: dict[str, Any]) -> float:
 	"""How far the stop light's shared position lies from the middle of its housing on the location drawing."""
 	item = seed["fixtures"]["stop-light"]
@@ -665,6 +700,26 @@ def flash_hole(placement_id: str) -> tuple[float, float]:
 	return round(x / scan["image"]["width"], 6), round(y / scan["image"]["height"], 6)
 
 
+def gi_video_seed() -> dict[str, Any]:
+	return load_json(GI_VIDEO_SEED_PATH)
+
+
+def gi_spatial(address: int, identifier: str) -> dict[str, Any]:
+	"""The sockets that two machines' recordings, or one and a traced wire, give to this string."""
+	seed = gi_video_seed()
+	placements = []
+	for name, item in gi_video.decide(seed).items():
+		if item["string"] != address + 1:
+			continue
+		x, y = seed["sockets"][name]["xy"]
+		refs = (SCAN_SOURCE, VIDEO_SOURCE, MULTIBALL_SOURCE) + ((UNDERSIDE_SOURCE,) if item["traced"] else ())
+		placements.append({
+			"id": f"{identifier}.emitter.{name}", "role": "emitter", "space": "playfield", "x": x, "y": y,
+			"provenance": provenance(*refs),
+		})
+	return {"status": "validated", "placements": placements}
+
+
 def flasher_spatial(address: int, identifier: str) -> dict[str, Any]:
 	placements = []
 	for suffix, kind, dome in FLASHER_SOCKETS[address]:
@@ -673,14 +728,13 @@ def flasher_spatial(address: int, identifier: str) -> dict[str, Any]:
 			position, status = flash_hole(placement_id), "validated"
 			refs = (SCAN_SOURCE, MANUAL_SOURCE) + ((UNDERSIDE_SOURCE,) if address in {19, 24} else ())
 		else:
-			position, status = dome, "observed"
-			refs = (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE)
+			position, status = dome, "validated"
+			refs = (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE, OWNER_SOURCE)
 		placements.append({
 			"id": placement_id, "role": "emitter", "space": "playfield", "x": position[0], "y": position[1],
 			"provenance": provenance(*refs, status=status),
 		})
-	statuses = {placement["provenance"]["status"] for placement in placements}
-	return {"status": "observed" if "observed" in statuses else "validated", "placements": placements}
+	return {"status": "validated", "placements": placements}
 
 
 def not_applicable(reason: str, *source_refs: str) -> dict[str, Any]:
@@ -985,6 +1039,22 @@ def source_records() -> list[dict[str, Any]]:
 			"excerpts": [PHOTOGRAPHS_EXCERPT],
 		},
 		{
+			"id": OWNER_SOURCE,
+			"kind": "human_review",
+			"uri": "https://pinside.com/pinball/forum/topic/getaway-club-dispatch-run-a-make-on-license-plate-kingpin",
+			"sha256": OWNER_MANIFEST_SHA256,
+			"acquired_at": "2026-12-24T15:56:58Z",
+			"locator": (
+				"Eight photographs of three machines from three playfield-work topics, and posts 8844550, 2765609 and "
+				"3477075 of the club topic, retained at external:pinmame-review-artifacts/getaway/"
+				"owner-photographs-2026-12-24 with the address of each; this record's digest is that folder's manifest."
+			),
+			"license": "NOASSERTION",
+			"rights": "NOASSERTION; retained locally for curation and not redistributed",
+			"attribution": "Pinside forum contributors",
+			"excerpts": [{**PHOTOGRAPHS_EXCERPT, "id": "excerpt.getaway.owner-photographs"}],
+		},
+		{
 			"id": GALLERY_SOURCE,
 			"kind": "human_review",
 			"uri": "https://pinside.com/pinball/machine/getaway-high-speed-ii/gallery",
@@ -998,6 +1068,37 @@ def source_records() -> list[dict[str, Any]]:
 			"rights": "NOASSERTION; retained locally for curation and not redistributed",
 			"attribution": "Pinside gallery contributors",
 			"excerpts": [{**PHOTOGRAPHS_EXCERPT, "id": "excerpt.getaway.gallery-photographs"}],
+		},
+		{
+			"id": VIDEO_SOURCE,
+			"kind": "human_review",
+			"uri": "https://www.youtube.com/watch?v=vBFwToTjWy4",
+			"sha256": VIDEO_MANIFEST_SHA256,
+			"acquired_at": "2026-12-24T17:30:00Z",
+			"locator": (
+				"The start of multiball on four owners' machines: ifnWpgBrEN8 at 222.0-229.0 s, pobyDrpwGjc at "
+				"305.8-310.35 s, Kz7PDfH49fA at 185.6-191.4 s and vBFwToTjWy4 at 114.2-119.4 s. The frames are retained at "
+				"external:pinmame-review-artifacts/getaway/gameplay-video-2026-12-24 with three owner photographs; this "
+				"record's digest is that folder's manifest. tools/gi_video.py reads them by the committed seed."
+			),
+			"license": "NOASSERTION",
+			"rights": "NOASSERTION; retained locally for curation and not redistributed",
+			"attribution": "YouTube uploaders of the four videos; Pinside forum contributors",
+			"excerpts": [{**PHOTOGRAPHS_EXCERPT, "id": "excerpt.getaway.gameplay-video"}],
+		},
+		{
+			"id": MULTIBALL_SOURCE,
+			"kind": "runtime_scenario",
+			"uri": "external:pinmame-review-artifacts/getaway/gameplay-video-2026-12-24/rom/run.json",
+			"sha256": gi_video_seed()["rom"]["run"]["sha256"],
+			"revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+			"locator": (
+				"One LibPinMAME harness run of gw_l5 that locks three balls. When multiball starts, public G.I. 1 goes "
+				"dark at 79.602 s and lights again as public G.I. 0 goes dark at 79.727 s, and the two then alternate about "
+				"four times a second."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
 		},
 	] + [
 		{
@@ -1191,15 +1292,14 @@ def input_devices() -> list[dict[str, Any]]:
 						f"drives this address from a key ({'LeftMagnaSave' if address == 33 else 'PlungerKey'})."
 					)
 				elif address in SWITCHES_ON_DRAWING:
-					observed = address in OBSERVED_ON_DRAWING
-					extra["spatial"] = measured_on_drawing(identifier, "sensor", "observed" if observed else "validated")
+					extra["spatial"] = measured_on_drawing(identifier, "sensor")
 					physical["notes"] += (
-						" The position is read from the Switch Locations drawing, which prints this number on the "
-						"trough slot without a leader; the retained script keeps the trough inside a ball-stack class."
-						if observed else
 						" The position is read from the Switch Locations drawing, at the middle of the opto brackets "
 						"across the ball path. The retained table's trigger sits elsewhere along the same path."
 					)
+				elif address in TROUGH_SWITCHES:
+					extra["spatial"] = located(identifier, "sensor", [trough_switch(address)], OWNER_SOURCE, UNDERSIDE_SOURCE, SCAN_SOURCE)
+					physical["notes"] += TROUGH_NOTES[address]
 				else:
 					coordinate_refs = (VPX_TABLE_SOURCE, MANUAL_SOURCE) if address in SWITCH_PROJECTIONS else (VPX_TABLE_SOURCE,)
 					extra["spatial"] = located(identifier, "sensor", SWITCH_POSITIONS[address], *coordinate_refs)
@@ -1207,11 +1307,11 @@ def input_devices() -> list[dict[str, Any]]:
 
 	flipper_inputs = {
 		111: ("Lower Right Flipper EOS", "internal.flipper.lower.right.eos", "used", False),
-		112: ("Lower Right Flipper Button", "flipper.lower.right.button", "used", True),
+		112: ("Lower Right Flipper Button", "flipper.lower.right.button", "used", False),
 		113: ("Lower Left Flipper EOS", "internal.flipper.lower.left.eos", "used", False),
-		114: ("Lower Left Flipper Button", "flipper.lower.left.button", "used", True),
+		114: ("Lower Left Flipper Button", "flipper.lower.left.button", "used", False),
 		115: ("Upper Right Flipper EOS", "internal.flipper.upper.right.eos", "used", False),
-		116: ("Upper Right Flipper Button", "flipper.upper.right.button", "used", True),
+		116: ("Upper Right Flipper Button", "flipper.upper.right.button", "used", False),
 		117: ("Not Used Upper Left Flipper EOS", "internal.unused.flipper", "unused", None),
 		118: ("Not Used Upper Left Flipper Button", "internal.unused.flipper", "unused", None),
 	}
@@ -1234,6 +1334,11 @@ def input_devices() -> list[dict[str, Any]]:
 			physical["location"] = "not installed"
 		else:
 			notes += " Fitted; gwGameData sets FLIP_SW(FLIP_L|FLIP_UR)|FLIP_SOL(FLIP_L|FLIP_UR)."
+			if role.endswith(".button"):
+				notes += (
+					" The contact rests open: WPC_FLIPPERS returns the complement of the public column and gwGameData's "
+					"mask leaves the column alone, so public 1 is a contact closed to ground, which is the pressed button."
+				)
 		physical["notes"] = notes
 		extra: dict[str, Any] = {
 			"aliases": [
@@ -1278,6 +1383,25 @@ def input_devices() -> list[dict[str, Any]]:
 	return items
 
 
+TROUGH_POSITION_NOTE = (
+	" The position is where the switch's lever reaches into the trough slot, measured on {photographs} from below and "
+	"fitted to the holes of the bare playfield. "
+)
+TROUGH_NOTES = {
+	56: TROUGH_POSITION_NOTE.format(photographs="photographs of three machines") + (
+		"It is the microswitch on the player's side of the slot, whose lever turns in at the slot's closed left end; its "
+		"White-Blue row wire shows."
+	),
+	57: TROUGH_POSITION_NOTE.format(photographs="photographs of three machines") + (
+		"It is the microswitch on the far side of the slot; its White-Violet row wire shows."
+	),
+	58: TROUGH_POSITION_NOTE.format(photographs="a photograph") + (
+		"It is the separate leaf switch whose straight rod ends in the wide right end of the slot. A second machine "
+		"photographed from another side puts the blade 0.03 further right, so allow half an inch."
+	),
+}
+
+
 def output_id(label: str) -> str:
 	return f"device.{slug(label)}"
 
@@ -1285,7 +1409,8 @@ def output_id(label: str) -> str:
 HOLE_NOTE = " The #89 socket{s} sit{v} at {w} of the nine flash-lamp holes of the bare playfield that the location drawing points at."
 DOME_NOTE = (
 	" The #906 bulb stands under the {which} of three red domes on the Supercharger cover, placed at the table's dome "
-	"that the retained script lights with this flasher; the order of the three domes rests on that script alone."
+	"that the retained script lights with this flasher. An owner who ran the ROM's flasher test names the same order: "
+	"left 21, middle 18, right 23."
 )
 GUIDE_NOTE = (
 	" The #89 socket sits in the upper hole of the {side} guide plate: an underside photograph shows the large bayonet "
@@ -1536,10 +1661,10 @@ def lamp_outputs() -> list[dict[str, Any]]:
 					" The retained table's UpdateLamps sub only references the \"a\"-suffixed Light object for this "
 					"address (l66a / l67a); no non-suffixed object exists for it in this recreation."
 				)
-			if address in OBSERVED_LAMPS:
+			if address in RAMP_SIGN_LAMPS:
 				notes += (
-					" The drawing prints 66 and 67 between the two lamp boards at the sides of the left ramp without "
-					"leaders, so which board is which rests on the table."
+					" The lamp stands behind the raised sign over the left ramp. Photographs of two states of one machine show "
+					"the printed sign: SUPER CHARGER on the left lens, RED LINE MANIA on the right one."
 				)
 			if address in STOP_LIGHT_LAMPS:
 				notes += (
@@ -1573,8 +1698,9 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 			else:
 				refs = (VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE, MANUAL_SOURCE, CALLOUT_SOURCE) if address in STOP_LIGHT_LAMPS else (VPX_TABLE_SOURCE,)
-				status = "observed" if address in OBSERVED_LAMPS else "validated"
-				extra["spatial"] = located(identifier, "emitter", LAMP_POSITIONS[address], *refs, status=status)
+				if address in RAMP_SIGN_LAMPS:
+					refs += (VPX_SCRIPT_SOURCE, OWNER_SOURCE)
+				extra["spatial"] = located(identifier, "emitter", LAMP_POSITIONS[address], *refs)
 			items.append(
 				_device(identifier, label, "lamp", "pinmame.output.lamp", address, "used", (MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE), **extra)
 			)
@@ -1600,15 +1726,16 @@ def gi_outputs() -> list[dict[str, Any]]:
 		}
 		physical: dict[str, Any] = {}
 		if placement == "playfield":
+			extra["spatial"] = gi_spatial(address, identifier)
+			sockets = len(extra["spatial"]["placements"])
 			notes += (
 				" Routed exclusively to the playfield (General Illumination Circuits page, printed 3-22). The "
 				"retained script's UpdateGI sub ignores its own GI-address parameter and drives one shared 25-member "
-				"\"GI\" object collection for every GI address uniformly, so this recreation cannot distinguish "
-				"which specific playfield bulb(s) belong to this string versus the other playfield string (GI "
-				"address 0 or 1); no per-address coordinate is recorded for either. Underside photographs show the "
-				"string's own wires at a few sockets only: the lower hole of the right guide plate has string 2's orange "
-				"and white-orange, and one socket beside the lower lamp board string 1's brown and white-brown. The other "
-				"sockets are chained with plain yellow wire."
+				"\"GI\" object collection for every GI address, so the table names no string for any bulb. At the start "
+				"of multiball the ROM blinks strings 1 and 2 against each other, string 2 going dark first; recordings of "
+				f"that moment on owners' machines give this string {sockets} sockets. Those positions are the socket holes "
+				"of the bare playfield. The string has more bulbs, so no quantity is stated: the other sockets "
+				"are lit by both strings at once in the recordings, or change strings from machine to machine."
 			)
 			extra["roles"] = ["playfield.gi"]
 		else:
@@ -1755,7 +1882,8 @@ def mechanisms() -> list[dict[str, Any]]:
 			"ball stack as an abstract queue rather than four individually named table objects. The two physically "
 			"modeled endpoints are Kicker.Drain (the drain/outhole entry point, solenoid 16) and Kicker.BallRelease (the ball-release exit point, solenoid 11). "
 			"The class fills 58 (Right Trough, next to the release) first, then 57 and 56. The balls rest in a row "
-			"along the sloping trough slot, 56 at its left end and 58 at its right.",
+			"along the sloping trough slot, 56 at its left end and 58 at its right. The levers of 56 and 57 turn into the slot "
+			"from two microswitches on opposite sides of it; 58 is a leaf switch with a rod.",
 			[("outhole", "Ball at the outhole", ["switch.matrix-55"], "Drain entry, modeled by Kicker.Drain.")],
 			VPX_SCRIPT_SOURCE, MANUAL_SOURCE,
 			assembly_part_number="C-9638",
@@ -1946,11 +2074,13 @@ def build() -> dict[str, Any]:
 		"conflicts": conflicts(),
 	}
 	seed = callout_seed()
+	strings = {f"gi.string-{item['string']}.emitter.{name}" for name, item in gi_video.decide(gi_video_seed()).items()}
 	for device in definition["inputs"] + definition["outputs"]:
 		for placement in (device.get("spatial") or {}).get("placements") or []:
 			# A callout decides every placement, except where its number has no leader, the seed says why
-			# it cannot check it, or the flash socket is a hole on the playfield scan.
-			settled = {*seed["excluded_checks"], *seed["measurements"], *seed["playfield_scan"]["flash_holes"], *UNLABELLED_PLACEMENTS}
+			# it cannot check it, the flash socket is a hole on the playfield scan, the bulb stands under a dome
+			# that the flasher test names, or recordings give a G.I. socket its string (gi_spatial).
+			settled = {*seed["excluded_checks"], *seed["measurements"], *seed["playfield_scan"]["flash_holes"], *UNLABELLED_PLACEMENTS, *DOME_PLACEMENTS, *strings}
 			if placement["id"] in seed["checks"] or placement["id"] not in settled:
 				placement["provenance"]["status"] = "observed"
 	drawing_callouts.apply_to_definition(definition, seed, CALLOUT_SOURCE)
@@ -1995,6 +2125,9 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		spatial = device.get("spatial")
 		if spatial is not None and spatial["status"] != "not_applicable":
 			placement_count += len(spatial["placements"])
+	video = gi_video_seed()
+	strings = gi_video.decide(video)
+	settled = sum(1 for item in strings.values() if item["string"])
 	seed = callout_seed()
 	decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition), seed["limit"])
 	return {
@@ -2003,20 +2136,14 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"machine_id": definition["machine"]["id"],
 		"status": "partial",
 		"blockers": [
-			"G.I. strings 1 and 2 (public 0 and 1): no source says which playfield socket hangs on which string. "
-			"The manual gives no list, the retained script lights one 25-member collection for both, and the "
-			"underside photographs show a string's own wires at a few sockets only; the rest are chained with "
-			"plain yellow wire. A closer set of underside photographs that follows each chain, or the ROM's G.I. "
-			"test filmed on a real machine, would settle it.",
-			"Supercharger dome flashers 18, 21 and 23: the retained script alone says which of the three domes "
-			"belongs to which flasher. A photograph of the cover's wiring, or the ROM's flasher test filmed on a "
-			"real machine, would settle it.",
-			"Switches 56, 57 and 58: the drawing prints the numbers on the trough slot without leaders, so the "
-			"positions are approximate. The retained underside photograph shows the switch bodies on the trough "
-			"plate, but not the levers that sense the balls or which body is which number. A photograph into the "
-			"trough from above, or of the numbered wires, would place them.",
-			"Lamps 66 and 67: the drawing prints both numbers between the two lamp boards of the left ramp, so "
-			"only the table says which board is which. The ROM's single-lamp test on a real machine would settle it.",
+			f"G.I. strings 1 and 2 (public 0 and 1): {settled} sockets have their string; the string of the others is "
+			"open. Recordings of the multiball light show separate a socket only where its own bulb is resolved, and "
+			"the rest are lit by both strings there or hidden under ramps and plastics. The four sockets left of the jet "
+			"bumpers change strings from machine to machine: the socket at (0.2423, 0.2280) has string 1's brown pair on "
+			"the machine of post 8353865 and string 2's orange pair on those of posts 2683397 and 4309486. One picture "
+			"of the playfield with only connector J120's string 1 plugged in and one with only string 2, ramps and "
+			"plastics off and the room dark, would settle every socket of that machine; a second machine "
+			"photographed the same way would show which sockets production wired either way.",
 		],
 		"coordinate_convention": {
 			"space": "playfield",
@@ -2037,6 +2164,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"manual_sha256": MANUAL_SHA256,
 			"table_sha256": TABLE_SHA256,
 			"callout_seed_sha256": _file_sha256(CALLOUT_SEED_PATH),
+			"gi_video_seed_sha256": _file_sha256(GI_VIDEO_SEED_PATH),
 		},
 		"world_bounds": WORLD_BOUNDS,
 		"placement_count": placement_count,
@@ -2069,6 +2197,25 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			{"placement": placement_id, "page": item["page"], "pixel": item["pixel"], "normalized": item["normalized"], "note": item["note"]}
 			for placement_id, item in sorted(seed["measurements"].items())
 		],
+		"gi_video_check": {
+			"rule": video["rule"],
+			"used_clips": sorted(name for name, clip in video["clips"].items() if gi_video.reads_traced_sockets(video, clip)),
+			"sockets": {
+				name: {
+					"xy": video["sockets"][name]["xy"], "string": item["string"], "traced": item["traced"],
+					"readings": {
+						clip_id: clip["measured"]["readings"][name]
+						for clip_id, clip in video["clips"].items() if name in clip["measured"]["readings"]
+					},
+				}
+				for name, item in strings.items()
+			},
+		},
+		"trough_photographs": {
+			"agreement_limit": seed["trough_photographs"]["agreement_limit"],
+			"photographs": sorted(item["path"] for item in seed["trough_photographs"]["photographs"].values()),
+			"positions": {str(address): list(trough_switch(address)) for address in TROUGH_SWITCHES},
+		},
 		"visual_review_cache": {
 			"root": "external:pinmame-manuals/rendered/williams.the-getaway-high-speed-ii.1992/",
 			"transcription": {
@@ -2088,7 +2235,8 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"the render-doubling pattern documented on other curated titles.",
 		],
 		"unresolved": [
-			"gi.string-1", "gi.string-2",
+			f"gi socket {name} at ({video['sockets'][name]['xy'][0]}, {video['sockets'][name]['xy'][1]}): string open"
+			for name, item in strings.items() if item["string"] is None
 		],
 	}
 
@@ -2124,14 +2272,21 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		f"{report['drawing_callout_check']['validated']} lie within 0.07 of it under both fits. Numbers printed "
 		"without a leader check nothing and are listed in the seed.",
 		"- The drawing itself places the three accelerator coils (25/26/28), their optos (81-83), the left-ramp "
-		"opto (84) and, roughly, the trough switches (56-58). The table's triggers for 83 and 84 lay 0.15 and "
-		"0.11 from the drawn optos.",
+		"opto (84). The table's triggers for 83 and 84 lay 0.15 and 0.11 from the drawn optos.",
+		"- The trough switches (56-58) are measured on photographs of the trough from below, each fitted to holes and "
+		"slots of the bare playfield that enclose the trough. Levers 56 and 57 were read twice on three machines, "
+		"the second time without sight of any coordinate, and every reading lies within "
+		f"{report['trough_photographs']['agreement_limit']} of the mean. Rod 58 was read twice on one photograph; "
+		"another machine puts it within 0.03. The wire colours name 56 and 57, the parts list's leaf switch 58.",
+		"- Lamps 66 and 67 stand behind the sign over the left ramp, whose print names the left lens SUPER CHARGER and the "
+		"right one RED LINE MANIA.",
 		"- The bare playfield has exactly nine 78-pixel lamp holes, and the drawing points exactly nine #89 "
 		"callouts at the flashers (17 twice, 19, 21 twice, 22 twice, 23, 24). Seven leaders end on such a hole. "
 		"Those of 19 and 24 end on the small hole beside it, but an underside photograph shows the flash "
 		"sockets in the large ones.",
 		"- The three #906 bulbs of flashers 18, 21 and 23 sit under the domes on the Supercharger cover, at the "
-		"centres of the table's dome meshes in the world-space export; the dome order is the script's alone, so they are observed.",
+		"centres of the table's dome meshes in the world-space export. The script's order of the domes is confirmed by "
+		"an owner who ran the ROM's flasher test; two more owners name the left one 21 and the middle one Supercharger.",
 		"- Lamps 73-75 are the three bulbs of one raised traffic light, one above the other. They are projected onto "
 		"the pivot of the table's lenses, about an inch in front of the bulb board. The drawing has one leader for the three, "
 		f"to the housing. The middle of the housing it marks lies {report['stop_light_check']['offset']:.3f} from that position, so it "
@@ -2141,9 +2296,18 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"- Switches 31/32 (slingshots) and solenoid 54's causing pair (2/3, the ramp lift) are documented "
 		"projections onto the mechanism object the retained script actually manipulates in the same event that "
 		"sets the switch/solenoid state, not onto an unrelated placeholder.",
-		"- GI addresses 0 and 1 are both playfield-wired per the manual, but the retained script's UpdateGI "
-		"ignores its own GI-address parameter and drives one shared 25-member object collection for any GI "
-		"address; neither address carries a validated per-address placement as a result.",
+		"- GI addresses 0 and 1 are both playfield-wired per the manual, and the retained script drives one shared "
+		"25-member collection for either. The ROM blinks them against each other when multiball starts. In recordings of "
+		"that moment every pixel is fitted to the two strings' brightness, and a socket gets a string where at least "
+		"three quarters of the light around it, out to 1.7 inches or halfway to the next socket, comes from one string on "
+		"two machines, or on one machine and its wires agree. A machine is used only if it reads the "
+		"traced sockets as their wires show; machine-3, filmed from low down, fails that and is left out. Machine-2 has "
+		"added spotlights at the slingshots and is not used there.",
+		"- The harness run fixes which series is which string: string 2 goes dark first and string 1 0.125 s later. The "
+		"two used recordings that show the first blink have 0.125 s and 0.130 s. The traced sockets, one on string 1 and two on "
+		"string 2, agree without having been used for it.",
+		"- G.I. wiring is not the same on every machine. Left of the jet bumpers the heavy pairs of the two strings sit "
+		"on exchanged sockets on three photographed machines, so those sockets stay open whatever a recording shows.",
 		"- The 128x32 DMD is backbox hardware, so its spatial record is a controlled `not_applicable` with both "
 		"PinMAME core and manual provenance.",
 		"",
@@ -2170,15 +2334,15 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"## Promotion decision",
 		"",
-		"This record stays `partial` with `coverage.missing = [\"spatial_placement\"]`. No source assigns the "
-		"playfield G.I. sockets to strings 1 and 2, and the dome flashers, the trough switches and lamps 66 and "
-		"67 are only `observed`. The blockers in the JSON report name what would settle each.",
+		"This record stays `partial` with `coverage.missing = [\"spatial_placement\"]`. The "
+		"string of about half the playfield G.I. sockets is open. Everything else is validated. The blocker in the JSON report "
+		"names the pictures that would settle it.",
 		"",
 		"## Retained evidence",
 		"",
 		"- Drawing renders, callout readings and the playfield scan: "
-		"`external:pinmame-review-artifacts/getaway/callout-check`; photographs: `pinside-underside-8353865` and "
-		"`pinside-gallery` beside it, each with a manifest.",
+		"`external:pinmame-review-artifacts/getaway/callout-check`; photographs: `pinside-underside-8353865`, "
+		"`pinside-gallery`, `owner-photographs-2026-12-24` and `gameplay-video-2026-12-24` beside it, each with a manifest.",
 		f"- Extraction manifest `{report['extraction']['manifest_uri']}`, {EXTRACTION_FILE_COUNT} files.",
 		f"- Human transcription of every printed table read from the rendered manual pages, SHA-256 "
 		f"`{MANUAL_TRANSCRIPTION_SHA256}`.",

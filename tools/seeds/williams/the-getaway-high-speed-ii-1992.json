@@ -2590,7 +2590,7 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "A-8925",
-        "notes": "Printed switch-matrix drive column 5, return row 6. The position is read from the Switch Locations drawing, which prints this number on the trough slot without a leader; the retained script keeps the trough inside a ball-stack class.",
+        "notes": "Printed switch-matrix drive column 5, return row 6. The position is where the switch's lever reaches into the trough slot, measured on photographs of three machines from below and fitted to the holes of the bare playfield. It is the microswitch on the player's side of the slot, whose lever turns in at the slot's closed left end; its White-Blue row wire shows.",
         "part_number": "5647-09557-00",
         "switch_type": "microswitch"
       },
@@ -2608,18 +2608,19 @@
             "id": "switch.matrix-56.sensor",
             "provenance": {
               "source_refs": [
-                "manual.williams.the-getaway-high-speed-ii.1992",
-                "drawing-callouts.getaway"
+                "photographs.getaway.owners",
+                "photographs.getaway.underside",
+                "playfield-scan.getaway"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.602,
-            "y": 0.936
+            "x": 0.7474,
+            "y": 0.9
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II CPU board",
@@ -2648,7 +2649,7 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "A-8925",
-        "notes": "Printed switch-matrix drive column 5, return row 7. The position is read from the Switch Locations drawing, which prints this number on the trough slot without a leader; the retained script keeps the trough inside a ball-stack class.",
+        "notes": "Printed switch-matrix drive column 5, return row 7. The position is where the switch's lever reaches into the trough slot, measured on photographs of three machines from below and fitted to the holes of the bare playfield. It is the microswitch on the far side of the slot; its White-Violet row wire shows.",
         "part_number": "5647-09557-00",
         "switch_type": "microswitch"
       },
@@ -2666,18 +2667,19 @@
             "id": "switch.matrix-57.sensor",
             "provenance": {
               "source_refs": [
-                "manual.williams.the-getaway-high-speed-ii.1992",
-                "drawing-callouts.getaway"
+                "photographs.getaway.owners",
+                "photographs.getaway.underside",
+                "playfield-scan.getaway"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.712,
-            "y": 0.907
+            "x": 0.8021,
+            "y": 0.8837
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II CPU board",
@@ -2706,7 +2708,7 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "A-11680",
-        "notes": "Printed switch-matrix drive column 5, return row 8. The position is read from the Switch Locations drawing, which prints this number on the trough slot without a leader; the retained script keeps the trough inside a ball-stack class.",
+        "notes": "Printed switch-matrix drive column 5, return row 8. The position is where the switch's lever reaches into the trough slot, measured on a photograph from below and fitted to the holes of the bare playfield. It is the separate leaf switch whose straight rod ends in the wide right end of the slot. A second machine photographed from another side puts the blade 0.03 further right, so allow half an inch.",
         "part_number": "5647-12693-08",
         "switch_type": "microswitch"
       },
@@ -2724,18 +2726,19 @@
             "id": "switch.matrix-58.sensor",
             "provenance": {
               "source_refs": [
-                "manual.williams.the-getaway-high-speed-ii.1992",
-                "drawing-callouts.getaway"
+                "photographs.getaway.owners",
+                "photographs.getaway.underside",
+                "playfield-scan.getaway"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.826,
-            "y": 0.876
+            "x": 0.8486,
+            "y": 0.8695
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II CPU board",
@@ -4125,10 +4128,10 @@
       "id": "switch.generic-112",
       "kind": "switch",
       "label": "Lower Right Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "location": "cabinet flipper button",
-        "notes": "Printed Fliptronic grounded switch F2. Fitted; gwGameData sets FLIP_SW(FLIP_L|FLIP_UR)|FLIP_SOL(FLIP_L|FLIP_UR)."
+        "notes": "Printed Fliptronic grounded switch F2. Fitted; gwGameData sets FLIP_SW(FLIP_L|FLIP_UR)|FLIP_SOL(FLIP_L|FLIP_UR). The contact rests open: WPC_FLIPPERS returns the complement of the public column and gwGameData's mask leaves the column alone, so public 1 is a contact closed to ground, which is the pressed button."
       },
       "provenance": {
         "source_refs": [
@@ -4227,10 +4230,10 @@
       "id": "switch.generic-114",
       "kind": "switch",
       "label": "Lower Left Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "location": "cabinet flipper button",
-        "notes": "Printed Fliptronic grounded switch F4. Fitted; gwGameData sets FLIP_SW(FLIP_L|FLIP_UR)|FLIP_SOL(FLIP_L|FLIP_UR)."
+        "notes": "Printed Fliptronic grounded switch F4. Fitted; gwGameData sets FLIP_SW(FLIP_L|FLIP_UR)|FLIP_SOL(FLIP_L|FLIP_UR). The contact rests open: WPC_FLIPPERS returns the complement of the public column and gwGameData's mask leaves the column alone, so public 1 is a contact closed to ground, which is the pressed button."
       },
       "provenance": {
         "source_refs": [
@@ -4329,10 +4332,10 @@
       "id": "switch.generic-116",
       "kind": "switch",
       "label": "Upper Right Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "location": "cabinet flipper button",
-        "notes": "Printed Fliptronic grounded switch F6. Fitted; gwGameData sets FLIP_SW(FLIP_L|FLIP_UR)|FLIP_SOL(FLIP_L|FLIP_UR)."
+        "notes": "Printed Fliptronic grounded switch F6. Fitted; gwGameData sets FLIP_SW(FLIP_L|FLIP_UR)|FLIP_SOL(FLIP_L|FLIP_UR). The contact rests open: WPC_FLIPPERS returns the complement of the public column and gwGameData's mask leaves the column alone, so public 1 is a contact closed to ground, which is the pressed button."
       },
       "provenance": {
         "source_refs": [
@@ -4982,7 +4985,7 @@
         "device.outhole"
       ],
       "assembly_part_number": "C-9638",
-      "behavior": "The retained script's cvpmBallStack class (bsTrough.InitSw 55,58,57,56) manages the outhole/trough ball stack as an abstract queue rather than four individually named table objects. The two physically modeled endpoints are Kicker.Drain (the drain/outhole entry point, solenoid 16) and Kicker.BallRelease (the ball-release exit point, solenoid 11). The class fills 58 (Right Trough, next to the release) first, then 57 and 56. The balls rest in a row along the sloping trough slot, 56 at its left end and 58 at its right.",
+      "behavior": "The retained script's cvpmBallStack class (bsTrough.InitSw 55,58,57,56) manages the outhole/trough ball stack as an abstract queue rather than four individually named table objects. The two physically modeled endpoints are Kicker.Drain (the drain/outhole entry point, solenoid 16) and Kicker.BallRelease (the ball-release exit point, solenoid 11). The class fills 58 (Right Trough, next to the release) first, then 57 and 56. The balls rest in a row along the sloping trough slot, 56 at its left end and 58 at its right. The levers of 56 and 57 turn into the slot from two microswitches on opposite sides of it; 58 is a leaf switch with a rod.",
       "id": "mechanism.trough",
       "kind": "kicker",
       "label": "Three-ball trough and ball release",
@@ -6272,7 +6275,7 @@
       "label": "Supercharger Flasher",
       "physical": {
         "assembly_part_number": "C-13337",
-        "notes": "Printed solenoid-table entry 18 (Flasher). Printed flashlamp complement: #906 (1) on the playfield and #906 (1) on the insert panel. The #906 bulb stands under the middle of three red domes on the Supercharger cover, placed at the table's dome that the retained script lights with this flasher; the order of the three domes rests on that script alone. Retained script callback: SetLamp 118,.",
+        "notes": "Printed solenoid-table entry 18 (Flasher). Printed flashlamp complement: #906 (1) on the playfield and #906 (1) on the insert panel. The #906 bulb stands under the middle of three red domes on the Supercharger cover, placed at the table's dome that the retained script lights with this flasher. An owner who ran the ROM's flasher test names the same order: left 21, middle 18, right 23. Retained script callback: SetLamp 118,.",
         "quantity": 2
       },
       "provenance": {
@@ -6290,9 +6293,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.gw-v1.2",
-                "vpx-script.gw-v1.2"
+                "vpx-script.gw-v1.2",
+                "photographs.getaway.owners"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6300,7 +6304,7 @@
             "y": 0.147561
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II power driver board",
@@ -6446,7 +6450,7 @@
       "label": "Left Ramp Flasher",
       "physical": {
         "assembly_part_number": "A-8789",
-        "notes": "Printed solenoid-table entry 21 (Special). Printed flashlamp complement: #89 (2) and #906 (1), all on the playfield, plus #906 (1) on the insert panel. The #89 sockets sit at two of the nine flash-lamp holes of the bare playfield that the location drawing points at. The #906 bulb stands under the left of three red domes on the Supercharger cover, placed at the table's dome that the retained script lights with this flasher; the order of the three domes rests on that script alone. Retained script callback: SetLamp 121,.",
+        "notes": "Printed solenoid-table entry 21 (Special). Printed flashlamp complement: #89 (2) and #906 (1), all on the playfield, plus #906 (1) on the insert panel. The #89 sockets sit at two of the nine flash-lamp holes of the bare playfield that the location drawing points at. The #906 bulb stands under the left of three red domes on the Supercharger cover, placed at the table's dome that the retained script lights with this flasher. An owner who ran the ROM's flasher test names the same order: left 21, middle 18, right 23. Retained script callback: SetLamp 121,.",
         "quantity": 4
       },
       "provenance": {
@@ -6494,9 +6498,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.gw-v1.2",
-                "vpx-script.gw-v1.2"
+                "vpx-script.gw-v1.2",
+                "photographs.getaway.owners"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6504,7 +6509,7 @@
             "y": 0.163171
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II power driver board",
@@ -6607,7 +6612,7 @@
       "label": "Flipper Flasher",
       "physical": {
         "assembly_part_number": "A-8789",
-        "notes": "Printed solenoid-table entry 23 (Special). Printed flashlamp complement: #89 (1) and #906 (1) on the playfield, plus #906 (1) on the insert panel. The #89 socket sits at one of the nine flash-lamp holes of the bare playfield that the location drawing points at. The #906 bulb stands under the right of three red domes on the Supercharger cover, placed at the table's dome that the retained script lights with this flasher; the order of the three domes rests on that script alone. Retained script callback: SetLamp 123,.",
+        "notes": "Printed solenoid-table entry 23 (Special). Printed flashlamp complement: #89 (1) and #906 (1) on the playfield, plus #906 (1) on the insert panel. The #89 socket sits at one of the nine flash-lamp holes of the bare playfield that the location drawing points at. The #906 bulb stands under the right of three red domes on the Supercharger cover, placed at the table's dome that the retained script lights with this flasher. An owner who ran the ROM's flasher test names the same order: left 21, middle 18, right 23. Retained script callback: SetLamp 123,.",
         "quantity": 3
       },
       "provenance": {
@@ -6640,9 +6645,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.gw-v1.2",
-                "vpx-script.gw-v1.2"
+                "vpx-script.gw-v1.2",
+                "photographs.getaway.owners"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6650,7 +6656,7 @@
             "y": 0.1319
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II power driver board",
@@ -10609,7 +10615,7 @@
       "label": "Supercharger",
       "physical": {
         "assembly_part_number": "A-15456-6",
-        "notes": "Printed lamp-matrix drive column 6, return row 6. Printed bulb type #555. The retained table's UpdateLamps sub only references the \"a\"-suffixed Light object for this address (l66a / l67a); no non-suffixed object exists for it in this recreation. The drawing prints 66 and 67 between the two lamp boards at the sides of the left ramp without leaders, so which board is which rests on the table.",
+        "notes": "Printed lamp-matrix drive column 6, return row 6. Printed bulb type #555. The retained table's UpdateLamps sub only references the \"a\"-suffixed Light object for this address (l66a / l67a); no non-suffixed object exists for it in this recreation. The lamp stands behind the raised sign over the left ramp. Photographs of two states of one machine show the printed sign: SUPER CHARGER on the left lens, RED LINE MANIA on the right one.",
         "quantity": 1
       },
       "provenance": {
@@ -10626,9 +10632,11 @@
             "id": "lamp.matrix-66.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.gw-v1.2"
+                "vpx-table.gw-v1.2",
+                "vpx-script.gw-v1.2",
+                "photographs.getaway.owners"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10636,7 +10644,7 @@
             "y": 0.438209
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II power driver board",
@@ -10668,7 +10676,7 @@
       "label": "Red Line Mania",
       "physical": {
         "assembly_part_number": "A-15456-6",
-        "notes": "Printed lamp-matrix drive column 6, return row 7. Printed bulb type #555. The retained table's UpdateLamps sub only references the \"a\"-suffixed Light object for this address (l66a / l67a); no non-suffixed object exists for it in this recreation. The drawing prints 66 and 67 between the two lamp boards at the sides of the left ramp without leaders, so which board is which rests on the table.",
+        "notes": "Printed lamp-matrix drive column 6, return row 7. Printed bulb type #555. The retained table's UpdateLamps sub only references the \"a\"-suffixed Light object for this address (l66a / l67a); no non-suffixed object exists for it in this recreation. The lamp stands behind the raised sign over the left ramp. Photographs of two states of one machine show the printed sign: SUPER CHARGER on the left lens, RED LINE MANIA on the right one.",
         "quantity": 1
       },
       "provenance": {
@@ -10685,9 +10693,11 @@
             "id": "lamp.matrix-67.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.gw-v1.2"
+                "vpx-table.gw-v1.2",
+                "vpx-script.gw-v1.2",
+                "photographs.getaway.owners"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10695,7 +10705,7 @@
             "y": 0.43396
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Fliptronic II power driver board",
@@ -11746,7 +11756,7 @@
       "kind": "gi",
       "label": "Illumination String 1",
       "physical": {
-        "notes": "Printed general-illumination string 01 (Illumination String 1); printed bulb type #44. Routed exclusively to the playfield (General Illumination Circuits page, printed 3-22). The retained script's UpdateGI sub ignores its own GI-address parameter and drives one shared 25-member \"GI\" object collection for every GI address uniformly, so this recreation cannot distinguish which specific playfield bulb(s) belong to this string versus the other playfield string (GI address 0 or 1); no per-address coordinate is recorded for either. Underside photographs show the string's own wires at a few sockets only: the lower hole of the right guide plate has string 2's orange and white-orange, and one socket beside the lower lamp board string 1's brown and white-brown. The other sockets are chained with plain yellow wire."
+        "notes": "Printed general-illumination string 01 (Illumination String 1); printed bulb type #44. Routed exclusively to the playfield (General Illumination Circuits page, printed 3-22). The retained script's UpdateGI sub ignores its own GI-address parameter and drives one shared 25-member \"GI\" object collection for every GI address, so the table names no string for any bulb. At the start of multiball the ROM blinks strings 1 and 2 against each other, string 2 going dark first; recordings of that moment on owners' machines give this string 9 sockets. Those positions are the socket holes of the bare playfield. The string has more bulbs, so no quantity is stated: the other sockets are lit by both strings at once in the recordings, or change strings from machine to machine."
       },
       "provenance": {
         "source_refs": [
@@ -11759,6 +11769,147 @@
       "roles": [
         "playfield.gi"
       ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.string-1.emitter.jet-left",
+            "provenance": {
+              "source_refs": [
+                "playfield-scan.getaway",
+                "gameplay-video.getaway",
+                "runtime.getaway.gw-l5.multiball-gi"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.3381,
+            "y": 0.2235
+          },
+          {
+            "id": "gi.string-1.emitter.jet-right",
+            "provenance": {
+              "source_refs": [
+                "playfield-scan.getaway",
+                "gameplay-video.getaway",
+                "runtime.getaway.gw-l5.multiball-gi"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.5242,
+            "y": 0.1816
+          },
+          {
+            "id": "gi.string-1.emitter.left-guide",
+            "provenance": {
+              "source_refs": [
+                "playfield-scan.getaway",
+                "gameplay-video.getaway",
+                "runtime.getaway.gw-l5.multiball-gi"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.2139,
+            "y": 0.8213
+          },
+          {
+            "id": "gi.string-1.emitter.left-lane-inner",
+            "provenance": {
+              "source_refs": [
+                "playfield-scan.getaway",
+                "gameplay-video.getaway",
+                "runtime.getaway.gw-l5.multiball-gi"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.1186,
+            "y": 0.4833
+          },
+          {
+            "id": "gi.string-1.emitter.left-lane-rear",
+            "provenance": {
+              "source_refs": [
+                "playfield-scan.getaway",
+                "gameplay-video.getaway",
+                "runtime.getaway.gw-l5.multiball-gi"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.0482,
+            "y": 0.3885
+          },
+          {
+            "id": "gi.string-1.emitter.rear-right-1",
+            "provenance": {
+              "source_refs": [
+                "playfield-scan.getaway",
+                "gameplay-video.getaway",
+                "runtime.getaway.gw-l5.multiball-gi"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.6577,
+            "y": 0.1136
+          },
+          {
+            "id": "gi.string-1.emitter.right-edge-rear",
+            "provenance": {
+              "source_refs": [
+                "playfield-scan.getaway",
+                "gameplay-video.getaway",
+                "runtime.getaway.gw-l5.multiball-gi"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.9459,
+            "y": 0.3882
+          },
+          {
+            "id": "gi.string-1.emitter.right-ramp-rear",
+            "provenance": {
+              "source_refs": [
+                "playfield-scan.getaway",
+                "gameplay-video.getaway",
+                "runtime.getaway.gw-l5.multiball-gi"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.8165,
+            "y": 0.2703
+          },
+          {
+            "id": "gi.string-1.emitter.right-sling-lower",
+            "provenance": {
+              "source_refs": [
+                "playfield-scan.getaway",
+                "gameplay-video.getaway",
+                "runtime.getaway.gw-l5.multiball-gi",
+                "photographs.getaway.underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.6948,
+            "y": 0.7625
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "Fliptronic II power driver board",
         "control_connection": "J120-1",
@@ -11786,7 +11937,7 @@
       "kind": "gi",
       "label": "Illumination String 2",
       "physical": {
-        "notes": "Printed general-illumination string 02 (Illumination String 2); printed bulb type #44. Routed exclusively to the playfield (General Illumination Circuits page, printed 3-22). The retained script's UpdateGI sub ignores its own GI-address parameter and drives one shared 25-member \"GI\" object collection for every GI address uniformly, so this recreation cannot distinguish which specific playfield bulb(s) belong to this string versus the other playfield string (GI address 0 or 1); no per-address coordinate is recorded for either. Underside photographs show the string's own wires at a few sockets only: the lower hole of the right guide plate has string 2's orange and white-orange, and one socket beside the lower lamp board string 1's brown and white-brown. The other sockets are chained with plain yellow wire."
+        "notes": "Printed general-illumination string 02 (Illumination String 2); printed bulb type #44. Routed exclusively to the playfield (General Illumination Circuits page, printed 3-22). The retained script's UpdateGI sub ignores its own GI-address parameter and drives one shared 25-member \"GI\" object collection for every GI address, so the table names no string for any bulb. At the start of multiball the ROM blinks strings 1 and 2 against each other, string 2 going dark first; recordings of that moment on owners' machines give this string 5 sockets. Those positions are the socket holes of the bare playfield. The string has more bulbs, so no quantity is stated: the other sockets are lit by both strings at once in the recordings, or change strings from machine to machine."
       },
       "provenance": {
         "source_refs": [
@@ -11799,6 +11950,88 @@
       "roles": [
         "playfield.gi"
       ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.string-2.emitter.left-lane-front",
+            "provenance": {
+              "source_refs": [
+                "playfield-scan.getaway",
+                "gameplay-video.getaway",
+                "runtime.getaway.gw-l5.multiball-gi"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.0822,
+            "y": 0.5372
+          },
+          {
+            "id": "gi.string-2.emitter.left-lane-middle",
+            "provenance": {
+              "source_refs": [
+                "playfield-scan.getaway",
+                "gameplay-video.getaway",
+                "runtime.getaway.gw-l5.multiball-gi",
+                "photographs.getaway.underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.0817,
+            "y": 0.4386
+          },
+          {
+            "id": "gi.string-2.emitter.left-orbit",
+            "provenance": {
+              "source_refs": [
+                "playfield-scan.getaway",
+                "gameplay-video.getaway",
+                "runtime.getaway.gw-l5.multiball-gi"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.1528,
+            "y": 0.2783
+          },
+          {
+            "id": "gi.string-2.emitter.right-guide",
+            "provenance": {
+              "source_refs": [
+                "playfield-scan.getaway",
+                "gameplay-video.getaway",
+                "runtime.getaway.gw-l5.multiball-gi",
+                "photographs.getaway.underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.6881,
+            "y": 0.8213
+          },
+          {
+            "id": "gi.string-2.emitter.right-sling-upper",
+            "provenance": {
+              "source_refs": [
+                "playfield-scan.getaway",
+                "gameplay-video.getaway",
+                "runtime.getaway.gw-l5.multiball-gi"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.7312,
+            "y": 0.7011
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "Fliptronic II power driver board",
         "control_connection": "J120-2",
@@ -12204,7 +12437,7 @@
       "kind": "human_review",
       "license": "NOASSERTION",
       "locator": "2026-12-24 reading of the manual's switch, lamp and solenoid/flasher location drawings (printed 2-40 to 2-42). Each page is fitted to the jet bumpers, the board's corners and large holes of the bare playfield, which enclose the whole drawing. The seed holds every callout, the placements it checks (tools/drawing_callouts.py) and the positions measured on the drawing. Renders and readings are retained at external:pinmame-review-artifacts/getaway/callout-check with a pinned manifest.",
-      "sha256": "6710604edabcf2b18160c707a6cdc32e0e02448ea87803c1caadd94651bc1119",
+      "sha256": "614ac0b9ca050f0e2ede8c955e1367c97c68125c31767f0d0bd79e2ade7dc8a7",
       "uri": "internal:tools/seeds/williams/the-getaway-high-speed-ii-1992-callouts.json"
     },
     {
@@ -12228,7 +12461,7 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.the-getaway-high-speed-ii.1992/photographs.md",
           "reviewed": true,
-          "sha256": "192ecdbf42bf7ca2251a46be950df50e61358b6f66b00d1af6a6f189172554bc",
+          "sha256": "7ce03621e7c8720444a7c8137ad5efca1da9747b19d1dde4ce113cc070826b93",
           "transcribed_by": "curator; photographs read visually"
         }
       ],
@@ -12241,6 +12474,28 @@
       "uri": "https://pinside.com/pinball/forum/topic/playfield-undersides-pics-pics-pics"
     },
     {
+      "acquired_at": "2026-12-24T15:56:58Z",
+      "attribution": "Pinside forum contributors",
+      "excerpts": [
+        {
+          "id": "excerpt.getaway.owner-photographs",
+          "locator": "The photographs named in the text",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.the-getaway-high-speed-ii.1992/photographs.md",
+          "reviewed": true,
+          "sha256": "7ce03621e7c8720444a7c8137ad5efca1da9747b19d1dde4ce113cc070826b93",
+          "transcribed_by": "curator; photographs read visually"
+        }
+      ],
+      "id": "photographs.getaway.owners",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Eight photographs of three machines from three playfield-work topics, and posts 8844550, 2765609 and 3477075 of the club topic, retained at external:pinmame-review-artifacts/getaway/owner-photographs-2026-12-24 with the address of each; this record's digest is that folder's manifest.",
+      "rights": "NOASSERTION; retained locally for curation and not redistributed",
+      "sha256": "7af7c8ae4f2e7fe0cbaba7516f05dc6fdeb10b469670e1d51fe0dfc7f25a9bd0",
+      "uri": "https://pinside.com/pinball/forum/topic/getaway-club-dispatch-run-a-make-on-license-plate-kingpin"
+    },
+    {
       "acquired_at": "2026-12-24T12:07:33Z",
       "attribution": "Pinside gallery contributors",
       "excerpts": [
@@ -12250,7 +12505,7 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.the-getaway-high-speed-ii.1992/photographs.md",
           "reviewed": true,
-          "sha256": "192ecdbf42bf7ca2251a46be950df50e61358b6f66b00d1af6a6f189172554bc",
+          "sha256": "7ce03621e7c8720444a7c8137ad5efca1da9747b19d1dde4ce113cc070826b93",
           "transcribed_by": "curator; photographs read visually"
         }
       ],
@@ -12261,6 +12516,38 @@
       "rights": "NOASSERTION; retained locally for curation and not redistributed",
       "sha256": "46e05f7e485b8b2629ea7bc6d6ccdf039cfd2af416320582767123063716de9b",
       "uri": "https://pinside.com/pinball/machine/getaway-high-speed-ii/gallery"
+    },
+    {
+      "acquired_at": "2026-12-24T17:30:00Z",
+      "attribution": "YouTube uploaders of the four videos; Pinside forum contributors",
+      "excerpts": [
+        {
+          "id": "excerpt.getaway.gameplay-video",
+          "locator": "The photographs named in the text",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.the-getaway-high-speed-ii.1992/photographs.md",
+          "reviewed": true,
+          "sha256": "7ce03621e7c8720444a7c8137ad5efca1da9747b19d1dde4ce113cc070826b93",
+          "transcribed_by": "curator; photographs read visually"
+        }
+      ],
+      "id": "gameplay-video.getaway",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "The start of multiball on four owners' machines: ifnWpgBrEN8 at 222.0-229.0 s, pobyDrpwGjc at 305.8-310.35 s, Kz7PDfH49fA at 185.6-191.4 s and vBFwToTjWy4 at 114.2-119.4 s. The frames are retained at external:pinmame-review-artifacts/getaway/gameplay-video-2026-12-24 with three owner photographs; this record's digest is that folder's manifest. tools/gi_video.py reads them by the committed seed.",
+      "rights": "NOASSERTION; retained locally for curation and not redistributed",
+      "sha256": "9e7172a3130fe0836058796390c4fda4356133a35c4038789f758991696f7e09",
+      "uri": "https://www.youtube.com/watch?v=vBFwToTjWy4"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.getaway.gw-l5.multiball-gi",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "One LibPinMAME harness run of gw_l5 that locks three balls. When multiball starts, public G.I. 1 goes dark at 79.602 s and lights again as public G.I. 0 goes dark at 79.727 s, and the two then alternate about four times a second.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "0e4f93369f93cda4660c86db6ff95fb8e8de0130941955315b3317ba1fe4f544",
+      "uri": "external:pinmame-review-artifacts/getaway/gameplay-video-2026-12-24/rom/run.json"
     },
     {
       "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
