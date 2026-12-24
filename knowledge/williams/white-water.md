@@ -1,6 +1,6 @@
 # White Water (Williams, 1993)
 
-Coverage: **partial - complete physical I/O inventory, WPC-Fliptronic bindings, physical wiring (including a clean switch-matrix opto polarity sweep with zero disagreement), mechanism causality, driver-variant boundary, and recreation behavior validated; the string of each playfield G.I. bulb and the positions of seven flashers and lamps 17 and 55 only observed**
+Coverage: **author ready - complete physical I/O inventory, WPC-Fliptronic bindings, physical wiring (including a clean switch-matrix opto polarity sweep with zero disagreement), mechanism causality, driver-variant boundary, recreation behavior and placements validated**
 
 ## Identity and evidence precedence
 
@@ -65,17 +65,34 @@ Their *position* looked genuinely unresolved at first: both driving primitives (
 
 This formula's scale, sign, and axis mapping are confirmed by `Primitive23` (the apron), which reproduces the table's own asserted `952x2092` bounds almost exactly, with its own x/z extents spanning `0..951.9` and `1690.5..2091.9`. Three further compact objects corroborate the formula without proving it accurate to placement tolerance: `Primitive27` (the left-slingshot plastic) lands within 0.002 of the already-validated switch 51 (Left Sling) position; `Rock5_bigfoot_cave` lands 0.033 from the already-validated switch 58 (Bigfoot Cave) position; and `Primitive62` (the plastic behind the whirlpool) agrees with the already-validated switch 62 (Whirlpool Exit) position in x (within 0.005) but not in y (off by 0.074) — the same class of elevated, set-back decorative plastic as lamps 17/55's own primitives. (`Rock3_Rightpopbumper`, tried as a fourth control point, was rejected: it spans roughly 840 units of the table's own depth, so its bounding-box center landing near switch 17 is not meaningful evidence.) Applying the formula to `Primitive99` and `Primitive100` gives normalized `(0.410223, 0.203674)` and `(0.484106, 0.170648)`, both within 0.05 normalized units of `Primitive98` ("plastics 0.60 whirlpoolislit.obj"), the static "Whirlpool Is Lit" plastic insert they sit directly behind — coherent, but not itself an independent check.
 
-Both bulbs stand on the raised "Whirlpool Is Lit" sign, about 230 table units above the playfield, so the coordinate is the footprint of an elevated bulb. Three owner photographs of two machines support it. Each photograph was fitted to artwork at two heights, the playfield and the mini-playfield, and to the rear flasher domes: both in two of the pictures, one in the third. The lines of sight to each bulb meet within 0.012 of the mesh points and at the meshes' own height. The controls enclose the bulbs in plan, but above those two spots they reach only about 194 and 229 units, just below the sign, so the height is extrapolated and both placements stay `observed`. The Lamp Locations drawing puts leaderless balloons at roughly `(0.305, 0.194)` and `(0.389, 0.147)`, about 0.10 away; they are not followed.
+Both bulbs stand on the raised "Whirlpool Is Lit" sign, about 230 table units above the playfield, so the coordinate is the footprint of an elevated bulb. Three owner photographs of the sign, each fitted to about sixty points of artwork on the playfield and the mini-playfield, put the bulbs at `(0.419, 0.211)` and `(0.496, 0.185)`, about 240 units up: within 0.02 of the mesh points and at the meshes' own height. The same photographs put the two rear flasher domes, which stand higher than the sign, within 0.025 of their table objects, so both placements are validated. The Lamp Locations drawing puts leaderless balloons at roughly `(0.305, 0.194)` and `(0.389, 0.147)`, about 0.10 away; they are not followed.
 
-## Playfield G.I. and the edge flashers
+## Playfield G.I. strings
 
-The table spreads its G.I. over ambient lights, so its light collections do not count sockets. The record places only real bulbs: ten the table models for the Upper string (five on the main playfield, five on the mini-playfield), ten for the Lower string (two per slingshot, three per inlane and outlane guide side), and twelve for the Center string. The table models one of those twelve (`Bulb17`); the other eleven are sockets read from its picture of the bare playfield. Only `Bulb17` is tied to the string by the script; the others are put there by inference from its regional glows. The twelve are two sockets above the ramps, two beside the bounceback target, one right of the whirlpool, and seven down the left side, four of them behind the RIVER targets.
+Three strands leave J120 for the playfield, and most of the wire between the sockets is yellow whatever the string, so underside photographs mislead. One owner rebuilt the machine twice, wired as an original, and photographed it with one string lit at a time; the captions name the string. The table's script fades its lights by region instead, and puts `Bulb17` beside the bounceback target on the Center string, which is wrong.
 
-The three jet-bumper bulbs are left off every string. The script lights the area around them with the Center string but has no object for the bulbs. The bumper assembly takes a #555 wedge bulb, and the manual prints #44 for Center. For Lower it prints #555 on page 2-41, but #44 for the playfield and #555 for the backbox on page 3-8, so it does not settle their string.
+- **Upper (white-brown, public 0): 15 bulbs.** One in the rear left corner, four around the left ramp and the upper middle, two above the ramps, two beside the bounceback target, one at the left edge rear of flasher 21, and all five on the mini-playfield. The mini-playfield's five hang on one connector and light together.
+- **Center (white-orange, public 1): 10 bulbs.** One right of the whirlpool, one behind the right rail, one at the left edge ahead of flasher 21, four behind the RIVER targets, and the bulb in each of the three jet bumpers. The bumpers take #555 wedge bulbs, the rest #44. The three bumpers go on and off together.
+- **Lower (white-yellow, public 2): 11 bulbs.** Two per slingshot, three per inlane and outlane guide side, and one at the left edge ahead of the kickback lane's upper end.
 
-Which string feeds which bulb is open. The manual lists no bulbs per string. The script fades the twenty Upper and Lower bulbs through its collections and one Center bulb directly; the other eleven Center sockets are inferred from its regional glows. One underside photograph seems to show the Lower string's yellow wire on left-side sockets that the script gives to the other two strings. A closer underside photograph that shows the wire colors would settle it, as would the ROM's G.I. test on a real machine.
+The manual prints no bulb count per string. A light under the ball trough, which photographs of rebuilt machines show, is an owner's addition.
 
-Flashers 21 and 22 are #89 bulbs mounted beside two wire holes on the left edge, `(0.053, 0.399)` and `(0.056, 0.558)`. 21 stands on a small bracket up to about 0.05 from its hole, and the record gives the hole as an observed proxy because the table has only glow sprites for it. 22 stands on top of a metal box in front of its hole and further from the edge; the record gives the table's dome `Flasherbase22`, about 0.08 from the hole in that direction, also as observed. Flasher 23 is the table's red dome, which sits on its hole in the playfield picture. The positions of flashers 17, 18, 19, 20 and 24 come from the table alone.
+## Flash bulbs on the playfield
+
+All eight are #89 bulbs, and most stand well above the main playfield. Heights are in table units.
+
+| Solenoid | Where the bulb stands | Position | Height |
+| --- | --- | --- | --- |
+| 17 | Lying in a socket beside the Bigfoot coil on the mini-playfield, pointing at the figure | `(0.799, 0.114)` | 166 |
+| 18 | On a post at the rear right corner of the mini-playfield, under a red dome on the rear rock | dome `(0.876, 0.015)` | 316 |
+| 19 | Under a red dome on the rear rock, left | dome `(0.262, 0.060)` | 350 |
+| 20 | In the large hole in the rear left corner of the main playfield | `(0.115, 0.054)` | 0 |
+| 21 | On a small bracket at the left edge, beside its wire hole at `(0.053, 0.399)` | `(0.049, 0.422)` | 99 |
+| 22 | On top of a metal box in front of its wire hole at `(0.056, 0.558)` | dome `(0.117, 0.603)` | 188 |
+| 23 | Under a red dome on its own hole, below the ramp | `(0.673, 0.359)` | 0 |
+| 24 | Upright in a socket at the front right corner of the mini-playfield | `(0.890, 0.384)` | 124 |
+
+The bracket of 18 turns on its post, so machines carry that bulb at slightly different places under the dome. The table's `Flasherlight17`, `20`, `21`, `22` and `24` are glows, not bulbs. Owner photographs place 17, 18, 19, 21, 22 and 24, that of 17 from an original and a rebuilt machine; `reports/spatial/williams/white-water-1993.md` lists the figures.
 
 ## Switch-matrix opto polarity sweep: zero disagreement
 
@@ -95,7 +112,8 @@ Solenoids 8, 9, 15 and 16 have no playfield bulb and take a controlled `cabinet_
 - Preserve opto polarity for 61-66, 68, 86, and 87; do not invert what PinMAME already normalizes. The sweep found no exceptions on this machine.
 - Bind every dedicated switch 1-8, every matrix position 11-88 including the printed Not Used positions, Fliptronic 111-118 with 117/118 explicitly not installed, the eight CPU DIP bits, solenoids 1-50, lamps 11-88 (with 17 and 55 fitted despite one blank parts-list row) plus the sixteen backbox chase-lamp addresses 91-98/101-108, GI 0-4, and the 128x32 DMD.
 - Wire each flipper's hold winding to the lower-numbered J902 pin and its power winding to the higher, per page 3-36; do not assume the page-3-8 combined pin pair is printed Pwr-then-Hold.
-- Mount lamps 17 and 55 on the raised whirlpool sign. Treat the string of each playfield G.I. bulb as provisional.
+- Mount lamps 17 and 55 on the raised whirlpool sign, about 240 units up.
+- Put each G.I. bulb on the string listed above, not on the region the retained table fades it with; light the jet bumpers with the Center string.
 
 ## Sources
 
@@ -105,4 +123,5 @@ Solenoids 8, 9, 15 and 16 have no playfield bulb and take a controlled `cabinet_
 - `vpx-script.ww-flupper`: retained known-working Flupper embedded script, SHA-256 `0676acb1e610bda8f42f94a915a70bb1b71b6e48462326dd43083a3ab4fa0096`, binding `ww_lh6`.
 - `vpx-table.ww-flupper`: retained table, SHA-256 `7c59095e9c6a7e100e79f80d7d83497b1c87817bc9daf939721f1a8727a781cd`, bounds `left=0 top=0 right=952 bottom=2092`.
 - `pinmame.core.8371478a7640`: `src/wpc/sims/wpc/full/ww.c` and the WPC-Fliptronic core/solenoid/flipper handling at the pinned revision.
+- `photographs.white-water.strings-and-lamps`: owner photographs with one G.I. string lit at a time and of the raised flash bulbs, with the posts quoted in `evidence/excerpts/williams.white-water.1993/string-and-lamp-photographs.md`.
 - `excerpt.white-water.fliptronic-ii-interboard-wiring`: A-15472 Fliptronic II Board Interboard Wiring page (3-36), the per-pin J901-J907 function table.

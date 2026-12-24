@@ -190,7 +190,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 184 | 1993 | Bram Stoker's Dracula | Williams | author_ready | 100% |
 | 185 | 1993 | Indiana Jones: The Pinball Adventure | Williams | author_ready | 100% |
 | 186 | 1993 | Star Trek: The Next Generation | Williams | author_ready | 100% |
-| 187 | 1993 | White Water | Williams | partial | 94% |
+| 187 | 1993 | White Water | Williams | author_ready | 100% |
 | 188 | 1992 | Al's Garage Band goes on a World Tour | Alvin G | partial | 13% |
 | 189 | 1992 | U.S.A. Football | Alvin G | partial | 13% |
 | 190 | 1992 | Black Rose | Bally | partial | 88% |

@@ -19,11 +19,12 @@ from pathlib import Path
 from typing import Any
 
 import photo_triangulate
+import white_water_spatial
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
 
 ROOT = Path(__file__).resolve().parents[1]
-# White Water is kept `partial`. Lamps 17 and 55 drive dedicated image-cycling
+# Lamps 17 and 55 drive dedicated image-cycling
 # Primitives (Primitive99/Primitive100) whose own position/size/rot_and_tra fields
 # read (0,0,0)/(1000,1000,1000)/(90,180,0) -- the retained table's "world-space
 # baked mesh" convention shared by roughly forty other playfield-decoration
@@ -42,15 +43,13 @@ ROOT = Path(__file__).resolve().parents[1]
 # left-slingshot plastic, within 0.002 of switch 51; Rock5_bigfoot_cave, 0.033
 # from switch 58; Primitive62, the plastic behind the whirlpool, agreeing with
 # switch 62 in x within 0.005 but off by 0.074 in y). Both meshes stand on a
-# raised sign. Three owner photographs triangulate the two bulbs onto the same
-# points (PHOTO_TRIANGULATION below), but the controls there reach no higher than
-# the sign, so lamps 17 and 55 stay observed.
-# The record stays partial because no source settles which bulb hangs on which
-# of the three playfield G.I. strings, and because seven flashers and the
-# two sign lamps rest on positions that no enclosing measurement confirms.
+# raised sign. Three photographs triangulate the two bulbs onto the same points
+# (PHOTO_TRIANGULATION below), and a second fit, with controls on the playfield and
+# on the mini-playfield, places them again (CAMERA_SEED). Photographs with one G.I.
+# string lit at a time put every bulb on its string (STRING_SEED).
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/williams/white-water-1993.json"
 PARTIAL_PATH = ROOT / "machines/partial/williams/white-water-1993.json"
-DEFINITION_PATH = PARTIAL_PATH
+DEFINITION_PATH = AUTHOR_READY_PATH
 SEED_PATH = ROOT / "tools/seeds/williams/white-water-1993.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/williams/white-water-1993.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/williams/white-water-1993.md"
@@ -437,26 +436,26 @@ SOLENOID_POSITIONS = {
 	4: [(0.653491, 0.098234)], 5: [(0.05714, 0.80622)], 6: [(0.694655, 0.139067)],
 	10: [(0.229235, 0.730515)], 11: [(0.676448, 0.730377)],
 	12: [(0.686754, 0.48341)], 13: [(0.908207, 0.482965)], 14: [(0.808768, 0.568005)],
-	17: [(0.757729, 0.128745)], 18: [(0.876292, 0.015408)], 19: [(0.261635, 0.059671)],
-	20: [(0.055373, 0.07929)], 21: [hole(98.9, 1635.6)], 22: [(0.116597, 0.60325)],
-	23: [(0.672502, 0.359429)], 24: [(0.942258, 0.389003)],
+	17: [(0.7993, 0.1136)], 18: [(0.876292, 0.015408)], 19: [(0.261635, 0.059671)],
+	20: [hole(215.0, 221.0)], 21: [(0.0492, 0.4221)], 22: [(0.116597, 0.60325)],
+	23: [(0.672502, 0.359429)], 24: [(0.8904, 0.3838)],
 	25: [(0.813025, 0.176864)], 26: [(0.813025, 0.176864)],
 	33: [(0.858037, 0.307226)], 34: [(0.858037, 0.307226)],
 	45: [(0.624182, 0.839867)], 46: [(0.624182, 0.839867)],
 	47: [(0.283103, 0.839867)], 48: [(0.283103, 0.839867)],
 }
-# A photograph shows these three bulbs; 21 is placed at its wire hole, 22 and 23 at the table's domes.
-PHOTOGRAPHED_FLASHERS = (21, 22, 23)
-VALIDATED_FLASHERS = (23,)
+# The part of the camera seed that places each flash bulb, or checks its table object. 20 and 23 stand at holes
+# of the bare playfield, which one photograph each shows filled.
+FLASHER_CAMERA_PARTS = {17: "socket_17", 18: "dome_18", 19: "dome_19", 21: "bulb_21", 22: "bulb_22", 24: "socket_24"}
 FLASHER_POSITION_NOTES = {
-	17: "Position of the table's Flasherlight17. The Solenoid/Flasher Locations drawing puts its balloon elsewhere on the mini-playfield, and no photograph read here shows the bulb, so the position is observed.",
-	18: "Position of the table's dome base Flasherbase18, not of the Flasherlight18 glow in front of it. The drawing carries no balloon 18 to check it against, so the position is observed.",
-	19: "Position of the table's dome base Flasherbase19, not of the Flasherlight19 glow in front of it. The drawing's leaderless balloon 19 sits about 0.2 further left, so the position is observed.",
-	20: "Position of the table's Flasherlight20. The drawing's leaderless balloon 20 sits about 0.07 away, so the position is observed.",
-	21: "Position of the wire hole at the left edge on the retained table's picture of the bare playfield. The photograph pinside-a8dc2df9e077.jpg shows the bulb standing on a bracket beside that hole, up to about 0.05 further along the edge, so the position is an observed proxy. The drawing's balloon 21 lies within 0.01 of the hole. The table's own objects for this address (Flasher16, Flasherlight21, FlasherFlash21) are glow sprites up to 0.2 away.",
-	22: "Position of the table's dome for this address, Flasherbase22, lit by Flasherlit22. The photograph pinside-a8dc2df9e077.jpg, taken with the parts off, shows the bulb on top of a metal box in front of its wire hole and further from the edge, in the same direction as the dome. The bulb stands well above the playfield, so the photograph gives no exact point and the position is observed. The drawing's balloon 22 lies at the wire hole, about 0.08 from the dome. The table's Flasherlight22 is a glow further away.",
+	17: "The bulb lies in a socket beside the Bigfoot coil on the mini-playfield, about 166 table units above the main playfield, and points at the figure. The position is the socket's open end, triangulated from two photographs of different machines. The table's Flasherlight17 is a glow 0.04 away.",
+	18: "Position of the table's dome base Flasherbase18, the red dome on the moulded rear rock. Three photographs, two of them of different machines, place the dome within 0.025 of it, about 316 table units up. The bulb stands on a post at the rear right corner of the mini-playfield, in a bracket that turns, so machines carry it at slightly different places under the dome.",
+	19: "Position of the table's dome base Flasherbase19, the red dome on the moulded rear rock. Four photographs place the dome within 0.018 of it, about 350 table units up. The drawing's balloon 19 has no leader and sits about 0.2 further left.",
+	20: "The bulb stands in the large hole in the rear left corner of the main playfield, at pixel 215,221 of the 1864x4096 picture of the bare playfield. A photograph shows a flash lamp filling that hole. The table's Flasherlight20 is a glow 0.065 away.",
+	21: "The bulb stands on a bracket at the left edge, about 99 table units up, triangulated from two photographs taken from opposite sides. Its wire hole, pixel 98.9,1635.6 of the picture of the bare playfield, lies 0.02 behind it. The table's own objects for this address (Flasher16, Flasherlight21, FlasherFlash21) are glow sprites up to 0.2 away.",
+	22: "Position of the table's dome for this address, Flasherbase22, lit by Flasherlit22. Two photographs taken from opposite sides place the bulb, on top of a metal box about 188 table units up, within 0.021 of it. The drawing's balloon 22 lies at the wire hole, about 0.08 from the dome. The table's Flasherlight22 is a glow further away.",
 	23: "Position of the table's dome Primitive77, which the retained script lights with this flasher. It lies within 0.001 of the dome's own hole, pixel 1254,1471 of the 1864x4096 picture of the bare playfield, and the photograph pinside-e3beb68fe950.jpg shows the red dome there, under the ramp.",
-	24: "Position of the table's Flasherlight24. The drawing carries no balloon 24 and no photograph read here shows the bulb, so the position is observed.",
+	24: "The bulb stands upright in a socket on a bracket at the front right corner of the mini-playfield, about 124 table units up. The position is the socket's rim, triangulated from two photographs; the same two put the bracket's screw 0.001 from its hole. The table's Flasherlight24 is a glow 0.05 away.",
 }
 SOLENOID_PROJECTION_NOTES = {
 	25: "Projected onto the rotating Bigfoot figure (Primitive Primitive_BigFoot, table object center); solenoid 25 is the H-bridge-style drive pulse for the head motor.",
@@ -492,6 +491,11 @@ PHOTOS_MANIFEST_SHA256 = "7c0c101b49eecfdee12d331d9338d610d76f029cb55603a113ebe2
 PHOTOGRAPHS_EXCERPT_SHA256 = "859f64e3b869b37447f6b68307e75a50e7f1a1e0a33acf6569632408c62cfb14"
 SIGN_PHOTOS_SOURCE = "photographs.white-water.whirlpool-sign"
 SIGN_PHOTOS_MANIFEST_SHA256 = "b6a6c7ee4de31ca3ca30215423bbbababc64d0c59e4bfa34b1a53d90a843996b"
+STRING_PHOTOS_SOURCE = "photographs.white-water.strings-and-lamps"
+STRING_PHOTOS_MANIFEST_SHA256 = "9ccdc8c127e45b277191f753a8bc10495fc68d7a0b45013453a5a9d358a4fe93"
+STRING_PHOTOS_EXCERPT_SHA256 = "17a7fadd6b41f4b9e3432bef9295acd70f56e1e6d0b3d4c11079206838467aa2"
+CAMERA_SEED = ROOT / "tools/seeds/williams/white-water-1993-cameras.json"
+STRING_SEED = ROOT / "tools/seeds/williams/white-water-1993-gi-strings.json"
 PHOTO_TRIANGULATION = ROOT / "tools/seeds/williams/white-water-1993-photo-triangulation.json"
 
 LAMP_POSITIONS = {
@@ -522,43 +526,47 @@ LAMP_POSITIONS = {
 
 GI_POSITIONS = {
 	0: [
-		(0.069905, 0.049364), (0.14703, 0.284223), (0.297868, 0.284726),
+		hole(157.5, 126.5), (0.14703, 0.284223), (0.297868, 0.284726),
 		(0.289015, 0.219512), (0.445662, 0.273675), (0.889077, 0.270185),
 		(0.597949, 0.170504), (0.925596, 0.062205), (0.76403, 0.038537),
 		(0.734704, 0.234431),
+		hole(1089.7, 1258.2), hole(1203.5, 1397.6), hole(1150.0, 1522.0),
+		(0.626871, 0.396424), hole(71.5, 1446.7),
 	],
 	1: [
-		hole(1089.7, 1258.2), hole(1203.5, 1397.6), hole(1150.0, 1522.0),
-		(0.626871, 0.396424), hole(1565.0, 1548.0), hole(71.5, 1446.7),
+		hole(1565.0, 1548.0),
 		hole(82.6, 1876.4), hole(165.5, 2007.5), hole(173.5, 2110.0),
-		hole(182.0, 2215.0), hole(190.0, 2320.0), hole(81.0, 2651.0),
+		hole(182.0, 2215.0), hole(190.0, 2320.0),
+		(0.686754, 0.48341), (0.908207, 0.482965), (0.808768, 0.568005),
+		hole(1783.6, 1694.5),
 	],
 	2: [
 		(0.803874, 0.744388), (0.757241, 0.795849), (0.69655, 0.81497),
 		(0.102635, 0.74384), (0.210608, 0.815112), (0.149606, 0.79585),
 		(0.709601, 0.721011), (0.688127, 0.75645), (0.191395, 0.715705),
-		(0.218784, 0.758951),
+		(0.218784, 0.758951), hole(81.0, 2651.0),
 	],
 }
 
 # Placement numbers are permanent. A socket kept from an earlier revision keeps its number, and a
-# number whose ambient light was dropped is not given out again.
+# number whose light was dropped or moved to another string is not given out again.
 GI_PLACEMENT_NUMBERS = {
-	0: range(20, 30),
-	1: range(12, 24),
-	2: (1, 2, 3, 4, 5, 6, 9, 10, 12, 13),
+	0: tuple(range(20, 35)),
+	1: (16, 18, 19, 20, 21, 22, 24, 25, 26, 27),
+	2: (1, 2, 3, 4, 5, 6, 9, 10, 12, 13, 22),
 }
+JET_BUMPER_GI = {"gi.string-2.emitter.24", "gi.string-2.emitter.25", "gi.string-2.emitter.26"}
 
 GI_GROUPING_NOTES = {
-	0: " The retained script fades these bulbs with this string.",
-	1: " The retained script fades Bulb17 with this string. It has no object for the other eleven sockets; they are put here by inference from its regional glows for the string.",
-	2: " The retained script fades these lights with this string.",
+	0: " This is the white-brown strand of J120. Photographs of two machines rebuilt by one owner, captioned with the one string that is lit, show each of its bulbs lit; three of the four sockets between the ramps and the whirlpool, and the one at the left edge, are dark while only the Center string is lit. Three of the mini-playfield's five bulbs are seen on this string; all five hang on its one G.I. connector and light together.",
+	1: " This is the white-orange strand of J120. Photographs of two machines rebuilt by one owner, captioned with the one string that is lit, show each of its bulbs lit; the owner of a copied original harness also names the jet bumpers as its last leg.",
+	2: " This is the white-yellow strand of J120. Photographs of two machines rebuilt by one owner, captioned with the one string that is lit, show each of its bulbs lit. A light under the ball trough on one of them is that owner's addition.",
 }
 
 GI_POSITION_NOTES = {
-	0: "The ten emitters are the table's modeled bulbs (Bulb6-Bulb10 on the main playfield, Bulb12-Bulb16 on the mini-playfield, which has five G.I. holes); GIupper's ambient lights are left out.",
-	1: "The twelve emitters are the table's one modeled bulb, Bulb17 beside the bounceback target, and eleven socket holes read from its picture of the bare playfield: two above the ramps, one more beside the bounceback target, one right of the whirlpool and seven down the left side. GImiddle's lights are glows, not sockets. The three jet-bumper bulbs are not counted. The script lights the area around the bumpers with this string and has no object for the bulbs themselves. The manual's bumper assembly takes a #555 wedge bulb, and this string is printed #44. For the Lower string page 2-41 prints #555, while page 3-8 prints #44 for the playfield and #555 for the backbox, so the bumpers' string is open.",
-	2: "The ten emitters are the table's lights that show a bulb: two in each slingshot and three beside each inlane and outlane guide; GIlower's ambient lights are left out.",
+	0: "The fifteen emitters are ten bulbs on the main playfield and the five of the mini-playfield. Ten are the table's modeled bulbs (Bulb6-Bulb10, Bulb12-Bulb16), the first moved to its own hole in the rear left corner; Bulb17 beside the bounceback target is an eleventh, which the script fades with the Center string. The other four are holes in the table's picture of the bare playfield: two above the ramps, one beside the bounceback target and one at the left edge.",
+	1: "The ten emitters are six holes and one more behind the right rail in the table's picture of the bare playfield (one right of the whirlpool, one at the left edge, four behind the RIVER targets) and the bulbs in the three jet bumpers, placed at their bumpers. The bumper assembly takes a #555 wedge bulb; the others are #44. GImiddle's lights in the table are glows, not sockets.",
+	2: "The eleven emitters are the table's ten lights that show a bulb, two in each slingshot and three beside each inlane and outlane guide, and a hole at the left edge ahead of the kickback in its picture of the bare playfield. GIlower's ambient lights are left out.",
 }
 
 
@@ -924,6 +932,34 @@ def source_records() -> list[dict[str, Any]]:
 					"sha256": PHOTOGRAPHS_EXCERPT_SHA256,
 					"method": "manual",
 					"transcribed_by": "curator; photographs read visually",
+					"reviewed": True,
+				}
+			],
+		},
+		{
+			"id": STRING_PHOTOS_SOURCE,
+			"kind": "human_review",
+			"uri": "https://pinside.com/pinball/forum/topic/white-water-wh2o-scratch-build-2",
+			"sha256": STRING_PHOTOS_MANIFEST_SHA256,
+			"acquired_at": "2026-12-24T12:00:00Z",
+			"locator": (
+				"Owner photographs with one G.I. string lit at a time, and of the raised flash bulbs, retained at "
+				"external:pinmame-review-artifacts/white-water/string-and-lamp-photographs, each with its post in "
+				"provenance.txt; this record's digest is that folder's manifest. The controls and pixel reads are in "
+				f"{STRING_SEED.relative_to(ROOT).as_posix()} and {CAMERA_SEED.relative_to(ROOT).as_posix()}, "
+				"measured by tools/white_water_spatial.py; the second also uses pictures of the other two folders."
+			),
+			"license": "NOASSERTION",
+			"rights": "NOASSERTION; retained locally for curation and not redistributed",
+			"attribution": "Pinside forum contributors",
+			"excerpts": [
+				{
+					"id": "excerpt.white-water.string-and-lamp-photographs",
+					"locator": "The posts and photographs named in the text",
+					"path": "evidence/excerpts/williams.white-water.1993/string-and-lamp-photographs.md",
+					"sha256": STRING_PHOTOS_EXCERPT_SHA256,
+					"method": "manual",
+					"transcribed_by": "curator; posts quoted and photographs read visually",
 					"reviewed": True,
 				}
 			],
@@ -1305,14 +1341,16 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 					if address in SOLENOID_PROJECTION_NOTES:
 						notes += " " + SOLENOID_PROJECTION_NOTES[address]
 						physical["notes"] = notes
-					status = "validated"
 					if address in FLASHER_POSITION_NOTES:
 						physical["notes"] = f"{notes} {FLASHER_POSITION_NOTES[address]}"
-						if address in PHOTOGRAPHED_FLASHERS:
-							coordinate_refs = (VPX_TABLE_SOURCE, PHOTOS_SOURCE, MANUAL_SOURCE)
-						if address not in VALIDATED_FLASHERS:
-							status = "observed"
-					extra["spatial"] = located(identifier, role, SOLENOID_POSITIONS[address], *coordinate_refs, status=status)
+						coordinate_refs = (VPX_TABLE_SOURCE, PHOTOS_SOURCE if address == 23 else STRING_PHOTOS_SOURCE)
+						if address in {21, 22, 23}:
+							coordinate_refs += (MANUAL_SOURCE,)
+						if address in {17, 21, 22, 24}:
+							coordinate_refs += (PHOTOS_SOURCE,)
+						if address in {18, 19}:
+							coordinate_refs += (SIGN_PHOTOS_SOURCE,)
+					extra["spatial"] = located(identifier, role, SOLENOID_POSITIONS[address], *coordinate_refs)
 			refs = (MANUAL_SOURCE, CORE_SOURCE)
 			if address in SOLENOID_CALLBACKS:
 				refs = (MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE)
@@ -1410,10 +1448,10 @@ def lamp_outputs() -> list[dict[str, Any]]:
 					"whirlpool, agrees with switch 62 in x (within 0.005) but not y (off by 0.074) -- the "
 					"same class of elevated, set-back decorative plastic as this address's own primitive. "
 					"Both bulbs stand on the raised \"Whirlpool Is Lit\" sign, so this coordinate is their "
-					"footprint. Three owner photographs of two machines, each fitted to artwork at two "
-					"heights and to the rear flasher domes (two, two and one of them), triangulate this bulb to within 0.012 of it and "
-					"to about 230 table units above the playfield, where the mesh stands. The controls there "
-					"reach no higher than the sign, so the height is extrapolated and the position observed. The drawing's "
+					"footprint. Three owner photographs of the sign, each fitted to about sixty points of artwork on "
+					"the playfield and the mini-playfield, triangulate this bulb to within 0.02 of it and about 240 "
+					"table units up, where the mesh stands. The same photographs put the two rear flasher domes, "
+					"which stand higher than the sign, within 0.025 of their table objects. The drawing's "
 					"leaderless balloon lies about 0.10 away "
 					f"({LAMP_LOCATIONS_FIT_SOURCE}) and is not followed."
 				)
@@ -1450,11 +1488,10 @@ def lamp_outputs() -> list[dict[str, Any]]:
 			else:
 				availability = "used"
 				if address in LAMP_WORLD_MESH_ADDRESSES:
-					spatial_refs: tuple[str, ...] = (VPX_TABLE_SOURCE, SIGN_PHOTOS_SOURCE)
+					spatial_refs: tuple[str, ...] = (VPX_TABLE_SOURCE, SIGN_PHOTOS_SOURCE, STRING_PHOTOS_SOURCE)
 				else:
 					spatial_refs = (VPX_TABLE_SOURCE,)
-				status = "observed" if address in LAMP_WORLD_MESH_ADDRESSES else "validated"
-				extra["spatial"] = located(identifier, "emitter", LAMP_POSITIONS[address], *spatial_refs, status=status)
+				extra["spatial"] = located(identifier, "emitter", LAMP_POSITIONS[address], *spatial_refs)
 			items.append(
 				_device(
 					identifier,
@@ -1524,12 +1561,9 @@ def gi_outputs() -> list[dict[str, Any]]:
 		if address in GI_POSITIONS:
 			positions = GI_POSITIONS[address]
 			notes += " The manual prints no bulb count per string, so none is recorded. " + GI_POSITION_NOTES[address] + (
-				GI_GROUPING_NOTES[address] + " Photographs confirm the "
-				"sockets but not the grouping: one underside photograph seems to show the Lower string's "
-				"yellow wire on left-side sockets that the script puts on the other two strings, too coarsely "
-				"to be sure. The positions and their number are therefore provisional."
+				GI_GROUPING_NOTES[address]
 			)
-			extra["spatial"] = located(identifier, "emitter", positions, VPX_TABLE_SOURCE, PHOTOS_SOURCE, status="observed", numbers=GI_PLACEMENT_NUMBERS[address])
+			extra["spatial"] = located(identifier, "emitter", positions, VPX_TABLE_SOURCE, STRING_PHOTOS_SOURCE, numbers=GI_PLACEMENT_NUMBERS[address])
 		else:
 			notes += (
 				" Backbox illumination behind the translite; the retained script's UpdateGI handles only "
@@ -1868,8 +1902,8 @@ def build() -> dict[str, Any]:
 			"opdb_id": "GRQKz-MyNXz",
 		},
 		"coverage": {
-			"status": "partial",
-			"missing": ["spatial_placement"],
+			"status": "author_ready",
+			"missing": [],
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
@@ -1878,7 +1912,7 @@ def build() -> dict[str, Any]:
 				"mechanisms": "validated",
 				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
-				"spatial_placement": "observed",
+				"spatial_placement": "validated",
 			},
 		},
 		"controller": {
@@ -1932,28 +1966,10 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		if device["spatial"]["status"] != "not_applicable":
 			placement_count += len(device["spatial"]["placements"])
 	return {
-		"format": "pinmame-spatial-blockers",
+		"format": "pinmame-spatial-audit",
 		"version": 1,
 		"machine_id": definition["machine"]["id"],
-		"status": "candidate",
-		"blockers": [
-			"General-illumination strings 1-3 (public 0-2): the sockets are known, but only the retained script "
-			"puts them on strings. It fades the twenty Upper and Lower bulbs through its collections and Bulb17 directly; the other eleven "
-			"Center sockets are inferred from its regional glows. The manual prints no "
-			"bulb list per string, and one underside photograph seems to show the Lower string's yellow wire "
-			"on left-side sockets that the script puts on the other strings. A closer underside photograph "
-			"that shows the wire colors, or the ROM's G.I. test filmed on a real machine, would settle it, and "
-			"with it the string of the three #555 jet-bumper bulbs, which no string places here.",
-			"Flashers 17, 18, 19, 20 and 24: each position is a table object that the drawing's leaderless "
-			"balloon contradicts or does not check. Photographs of the rear corners, the Bigfoot figure and "
-			"the Bigfoot cave with the bulbs visible would settle them.",
-			"Flashers 21 and 22: 21 is placed at its wire hole, up to about 0.05 from the bracketed bulb, and 22 at the "
-			"table's dome, which a photograph supports only roughly. "
-			"A photograph from straight above with both brackets in view would place the bulbs.",
-			"Lamps 17 and 55: photographs triangulate them onto the table's meshes, but no control near them is "
-			"as high as the sign. A photograph from straight above, or one with a measured part above the sign, "
-			"would settle them.",
-		],
+		"status": "validated",
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": 952.0, "bottom": 2092.0},
@@ -2022,12 +2038,14 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 					"corroborate but do not prove placement-level accuracy (the left-slingshot plastic within "
 					"0.002 of its switch; the Bigfoot cave mesh 0.033 away; the plastic behind the whirlpool "
 					"agreeing in x within 0.005 but off by 0.074 in y). Triangulation from three photographs "
-					"lands within 0.012 of the point and at the mesh's own height, but its controls reach no "
-					"higher than the sign, so the point stays observed; the drawing's leaderless balloon, about 0.10 away, is not followed."
+					"lands within 0.02 of the point and at the mesh's own height, below the two rear domes that the same "
+					"photographs place within 0.025 of their table objects; the drawing's leaderless balloon, about 0.10 away, is not followed."
 				),
 			}
 			for address in LAMP_WORLD_MESH_ADDRESSES
 		],
+		"camera_measurements": camera_measurements(),
+		"gi_string_reads": gi_string_reads(definition),
 		# Every output carries a spatial key (located or not_applicable), so this is always empty; kept
 		# for envelope symmetry with the promoted-report shape rather than asserted as meaningful.
 		"unresolved": [],
@@ -2038,10 +2056,10 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines = [
 		"# White Water (Williams, 1993) spatial review",
 		"",
-		f"Status: {report['status']}. The physical machine record remains `partial` at "
-		"`machines/partial/williams/white-water-1993.json` because the G.I. string of each bulb and the "
-		"positions of seven flashers and of lamps 17 and 55, on the raised whirlpool sign, are only "
-		"`observed`.",
+		f"Status: {report['status']}. The physical machine record is `author_ready` at "
+		"`machines/author-ready/williams/white-water-1993.json`: photographs with one G.I. string lit put every bulb "
+		"on its string, and photographs of several machines place the flash bulbs and the two lamps on the raised "
+		"whirlpool sign.",
 		"",
 		"The matching source is the retained known-working `Whitewater (Williams 1993).vpx` at SHA-256 "
 		f"`{TABLE_SHA256}`. The retained extraction produced the embedded script at SHA-256 "
@@ -2065,18 +2083,14 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"retained primitive.",
 		"- Solenoids 25/26 (Bigfoot Drive/Enable) project onto the same Bigfoot figure primitive for the "
 		"same reason.",
-		"- Flasher 21 sits at its wire hole on the left edge of the table's bare-playfield picture. A photograph "
-		"shows the bulb on a bracket up to about 0.05 from the hole, so it is an observed proxy; the table's own "
-		"objects for it are glow sprites. Flasher 22 takes the table's dome Flasherbase22: the same photograph "
-		"shows its bulb on a metal box in front of its wire hole, in the direction of the dome, about 0.08 from "
-		"the hole. The bulb stands too high for an exact reading, so it stays observed. The drawing's balloons "
-		"21 and 22 sit within 0.01 of the two holes. Flashers 18 and 19 take their dome bases.",
-		"- G.I. strings 1 (Upper) and 3 (Lower), public 0 and 2, place only bulbs the table models, ten each. String 2 (Center), public "
-		"1, has one in the table, which the script fades with that string; its other eleven sockets are holes "
-		"on the bare-playfield picture, put on this string by inference from the script's regional glows. The three jet-bumper bulbs are on "
-		"no string here: they take #555, string 2 is printed #44, and the manual gives the Lower string #555 on page "
-		"2-41 but #44 (playfield) and #555 (backbox) on page 3-8. Earlier "
-		"revisions counted ambient lights and drew the same bulb twice.",
+		"- Flashers 17 to 24 stand off the main playfield except 20 and 23, which fill holes of the bare playfield. "
+		"The camera table below places 17, 21 and 24, for which the table has only glows, and checks the table's domes "
+		"for 18, 19 and 22. The drawing's balloons 21 and 22 lie at the two wire holes on the left edge; those of 17 to "
+		"20 have no leader and are not followed.",
+		"- G.I. strings 1 to 3 (public 0 to 2) have fifteen, ten and eleven bulbs on the playfields. The script fades the table's own bulbs "
+		"by region; photographs with one string lit put Bulb17, which it fades with the Center string, and five more "
+		"sockets that earlier revisions put there by inference on the strings that light them, and add the jet bumpers "
+		"and a socket behind the right rail to the Center string. A placement number whose bulb changed string is retired.",
 		"- G.I. strings 4 and 5 (Backglass Boat, Backglass Sky), public 3 and 4, print no Playfield connection at all on the "
 		"solenoid/flasher wiring page, and the retained script's UpdateGI has no case for public GI "
 		"addresses 3/4 -- full agreement between the manual and the runtime script -- so both take a "
@@ -2119,16 +2133,45 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"evidence. Lamps 17 and 55 use this same convention and land within 0.05 normalized units of "
 		"Primitive98 (\"plastics 0.60 whirlpoolislit.obj\"), the static \"Whirlpool Is Lit\" plastic insert "
 		"they sit behind. "
-		"Both stand on a raised sign, so a flat photograph fit cannot place them. Three photographs of two "
+		"Both stand on a raised sign, so a flat photograph fit cannot place them. In a first measurement three photographs of two "
 		"machines were instead fitted to artwork on the playfield and the mini-playfield and to the two "
 		"rear domes. The bulbs triangulate to within 0.012 of the mesh points, at the meshes' own height, "
-		"and without the domes the result moves by less than 0.01. The controls enclose both bulbs in plan but "
-		"reach only about 194 and 229 table units at their footprints, below the sign, so both stay observed. The "
+		"and without the domes the result moves by less than 0.01. The controls enclose both bulbs in plan. A second "
+		"fit of the same photographs to about sixty artwork controls each gives the figures in the camera table below; it puts "
+		"the two rear domes, higher than the sign, within 0.025 of their table objects. The "
 		"leaderless balloons on the drawing lie about 0.10 away and are not followed.",
 		"",
 	]
 	for entry in report["world_space_mesh_derivations"]:
 		lines.append(f"- {entry['group'].rsplit('.', 1)[-1].capitalize()} {entry['address']} ({entry['object']}): {entry['reason']}")
+	lines += [
+		"",
+		"## Raised bulbs from photographs",
+		"",
+		"Each camera is fitted to patches of the table's pictures of the bare playfield (height 0) and of the mini-playfield "
+		"(height 132) found on the photograph. A part is placed where the sight lines of two or more photographs meet, and "
+		"read a second time by a separate pass. Heights are in table units; the distance is to the table object or part named.",
+		"",
+		"| Part | x | y | Height | Photographs | Largest miss (pixels) | Second reading | Distance |",
+		"| --- | --- | --- | --- | --- | --- | --- | --- |",
+	]
+	for name, part in report["camera_measurements"]["parts"].items():
+		against = part.get("object") or part.get("agrees_with")
+		lines.append(
+			f"| {name} | {part['x']} | {part['y']} | {part['height']} | {part['photos']} | {part['largest_pixels']} | "
+			f"{part['second_reading_offset']} away | {part['offset']} from {against} |" if against else
+			f"| {name} | {part['x']} | {part['y']} | {part['height']} | {part['photos']} | {part['largest_pixels']} | "
+			f"{part['second_reading_offset']} away | |"
+		)
+	lines += [
+		"",
+		"## G.I. bulbs on photographs with one string lit",
+		"",
+		"| Placement | Seen lit | Seen glowing | Seen dark on another string |",
+		"| --- | --- | --- | --- |",
+	]
+	for name, seen in report["gi_string_reads"].items():
+		lines.append(f"| {name} | {', '.join(seen['lit'])} | {', '.join(seen['glow'])} | {', '.join(seen['dark'])} |")
 	lines += [
 		"",
 		"## Counts",
@@ -2149,18 +2192,17 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"## Promotion decision",
 		"",
-		"Promotion to `author_ready` is refused; the record stays `partial` with `coverage.missing = "
-		"[\"spatial_placement\"]`. No source settles which bulb hangs on which playfield G.I. string, and "
-		"flashers 17, 18, 19, 20 and 24 rest on table objects that nothing confirms, flashers 21 and 22 on "
-		"a wire hole and a dome that a photograph supports only roughly, and lamps 17 and 55 on an extrapolated height. The blockers in the "
-		"JSON report name the photographs that would settle them.",
+		"The record is `author_ready`. Every placement is validated: the last open ones were the string of each playfield "
+		"G.I. bulb, seven flash bulbs, and lamps 17 and 55. The curator recomputes both photograph seeds and refuses a "
+		"bulb that no photograph shows lit on its string, one read lit on another string, and a raised part that its "
+		"photographs, its second reading or its table object contradict.",
 		"",
 		"## Retained evidence",
 		"",
 		f"- Extraction manifest `{report['extraction']['manifest_uri']}`, SHA-256 `{EXTRACTION_MANIFEST_SHA256}`, "
 		f"{EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES} bytes.",
 		f"- Owner photographs, manifests SHA-256 `{PHOTOS_MANIFEST_SHA256}` (gallery) and "
-		f"`{SIGN_PHOTOS_MANIFEST_SHA256}` (whirlpool sign).",
+		f"`{SIGN_PHOTOS_MANIFEST_SHA256}` (whirlpool sign) and `{STRING_PHOTOS_MANIFEST_SHA256}` (G.I. strings and flash bulbs).",
 		f"- Human transcription index of every printed table read from the rendered manual pages, SHA-256 "
 		f"`{MANUAL_TRANSCRIPTION_SHA256}`.",
 		"",
@@ -2200,6 +2242,42 @@ def check_triangulation(path: Path = PHOTO_TRIANGULATION) -> dict[str, Any]:
 	return result
 
 
+def table_objects() -> dict[str, tuple[float, float]]:
+	"""The points that camera parts are checked against: the published domes and the bracket's screw hole."""
+	return {
+		"Flasherbase18": SOLENOID_POSITIONS[18][0],
+		"Flasherbase19": SOLENOID_POSITIONS[19][0],
+		"Flasherbase22": SOLENOID_POSITIONS[22][0],
+		"bracket hole 24": hole(1670.0, 1519.0),
+	}
+
+
+def camera_measurements(path: Path = CAMERA_SEED) -> dict[str, Any]:
+	"""Measure the raised bulbs, and refuse a published position that differs from its measurement."""
+	result = white_water_spatial.cameras(load_json(path), table_objects())
+	for address, name in FLASHER_CAMERA_PARTS.items():
+		part = result["parts"][name]
+		if "object" not in part and (part["x"], part["y"]) != SOLENOID_POSITIONS[address][0]:
+			raise RuntimeError(f"White Water flasher {address} is not where its photographs put it: {part}")
+	for address in LAMP_WORLD_MESH_ADDRESSES:
+		part = result["parts"][f"lamp_{address}"]
+		part["offset"] = round(math.dist((part["x"], part["y"]), LAMP_POSITIONS[address][0]), 3)
+		part["object"] = "Primitive99" if address == 17 else "Primitive100"
+		if part["offset"] > 0.03:
+			raise RuntimeError(f"White Water photographs put lamp {address} {part['offset']} from its placement")
+	return result
+
+
+def gi_string_reads(definition: dict[str, Any], path: Path = STRING_SEED) -> dict[str, Any]:
+	"""The photographs behind each playfield G.I. bulb's string."""
+	placements = {
+		placement["id"]: (placement["x"], placement["y"])
+		for device in definition["outputs"] if device["kind"] == "gi" and device["spatial"]["status"] != "not_applicable"
+		for placement in device["spatial"]["placements"]
+	}
+	return white_water_spatial.strings(load_json(path), placements, JET_BUMPER_GI)
+
+
 def generate(root: Path = ROOT) -> Path:
 	definition = build()
 	check_triangulation(root / PHOTO_TRIANGULATION.relative_to(ROOT))
@@ -2208,18 +2286,18 @@ def generate(root: Path = ROOT) -> Path:
 	report = build_spatial_report(definition)
 	write_json(root / SPATIAL_REPORT_PATH.relative_to(ROOT), report)
 	write_text(root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT), render_spatial_report(report))
-	stale_author_ready = root / AUTHOR_READY_PATH.relative_to(ROOT)
-	if stale_author_ready.exists():
-		stale_author_ready.unlink()
+	stale_partial = root / PARTIAL_PATH.relative_to(ROOT)
+	if stale_partial.exists():
+		stale_partial.unlink()
 	return root / DEFINITION_PATH.relative_to(ROOT)
 
 
 def check(root: Path = ROOT) -> None:
 	definition_path = root / DEFINITION_PATH.relative_to(ROOT)
 	seed_path = root / SEED_PATH.relative_to(ROOT)
-	stale_author_ready_path = root / AUTHOR_READY_PATH.relative_to(ROOT)
-	if stale_author_ready_path.exists():
-		raise RuntimeError(f"Stale White Water author-ready definition is still present: {stale_author_ready_path}")
+	stale_partial_path = root / PARTIAL_PATH.relative_to(ROOT)
+	if stale_partial_path.exists():
+		raise RuntimeError(f"Stale White Water partial definition is still present: {stale_partial_path}")
 	if not definition_path.is_file():
 		raise RuntimeError(f"White Water definition is missing: {definition_path}")
 	if not seed_path.is_file():

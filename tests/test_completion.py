@@ -52,7 +52,7 @@ class CompletionScoreTests(unittest.TestCase):
 		catalog = load_json(ROOT / "catalog" / "pinmame.json")
 		by_id = {machine["id"]: machine for machine in catalog["machines"]}
 		self.assertEqual(100, by_id["williams.medieval-madness.1997"]["completion_score"])
-		self.assertEqual(94, by_id["williams.white-water.1993"]["completion_score"])
+		self.assertEqual(100, by_id["williams.white-water.1993"]["completion_score"])
 		self.assertEqual(100, by_id["williams.monster-bash.1998"]["completion_score"])
 		self.assertEqual(100, by_id["stern.lord-of-the-rings.2003"]["completion_score"])
 		# Guns N' Roses now resolves thirteen requirements; exact socket placement,

@@ -95,14 +95,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Galaxy's too.
 		# F-14 Tomcat's too.
 		# South Park's too.
+		# White Water's likewise.
 		self.assertEqual(
 			{
-				"author_ready_count": 101,
+				"author_ready_count": 102,
 				"driver_count": 2981,
 				"game_count": 820,
 				"machine_count": 843,
 				"non_game_count": 23,
-				"partial_count": 716,
+				"partial_count": 715,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},
