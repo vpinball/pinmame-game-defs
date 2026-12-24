@@ -93,19 +93,19 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Viking's likewise.
 		# Gorgar's too.
 		# Galaxy's too.
-		# F-14 Tomcat's too.
+		# F-14 Tomcat went back to partial.
 		# South Park's too.
 		# Grand Lizard's too.
 		# White Water's likewise.
 		# Meteor's too; Cactus Canyon went back to partial.
 		self.assertEqual(
 			{
-				"author_ready_count": 102,
+				"author_ready_count": 101,
 				"driver_count": 2981,
 				"game_count": 820,
 				"machine_count": 843,
 				"non_game_count": 23,
-				"partial_count": 715,
+				"partial_count": 716,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

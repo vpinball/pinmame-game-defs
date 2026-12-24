@@ -236,13 +236,13 @@ class AuthoredSeedTests(TempCase):
     def save_seed(self, definition):
         write_json(self.root / curator.SEED, definition)
 
-    def test_identity_address_enumeration_and_author_ready_status(self):
+    def test_identity_address_enumeration_and_partial_status(self):
         d = self.definition
         self.assertEqual("williams.f-14-tomcat.1987", d["machine"]["id"])
         self.assertEqual({"f14_l1", "f14_p3", "f14_p4", "f14_p5"}, {x["id"] for x in d["drivers"]})
         self.assertEqual(4, len(d["drivers"]))
-        self.assertEqual(("author_ready", []), (d["coverage"]["status"], d["coverage"]["missing"]))
-        self.assertEqual({"validated"}, set(d["coverage"]["dimensions"].values()))
+        self.assertEqual(("partial", ["spatial_placement"]), (d["coverage"]["status"], d["coverage"]["missing"]))
+        self.assertEqual({"spatial_placement"}, {name for name, state in d["coverage"]["dimensions"].items() if state != "validated"})
         self.assertEqual(
             [("display.player-1", 0, 1, 7), ("display.player-2", 1, 9, 7),
              ("display.player-3", 2, 21, 7), ("display.player-4", 3, 29, 7)],
@@ -289,7 +289,7 @@ class AuthoredSeedTests(TempCase):
             for device in d[collection]:
                 for p in device.get("spatial", {}).get("placements", []):
                     self.assertTrue({spatial.PHOTOS, spatial.MANUAL}.intersection(p["provenance"]["source_refs"]), p["id"])
-                    self.assertEqual("validated", p["provenance"]["status"], p["id"])
+                    self.assertEqual("observed" if p["id"] in curator.OPEN_PLACES else "validated", p["provenance"]["status"], p["id"])
                     for axis in ("x", "y"):
                         self.assertGreaterEqual(p[axis], 0)
                         self.assertLessEqual(p[axis], 1)
@@ -373,17 +373,17 @@ class AuthoredSeedTests(TempCase):
             self.assertEqual(before, {q: (self.root / q).read_bytes() for q in paths})
             path.write_bytes(first[p])
 
-    def test_a_partial_artifact_blocks_both_modes_without_writes(self):
+    def test_an_author_ready_artifact_blocks_both_modes_without_writes(self):
         curator.run(root=self.root)
         paths = (curator.DEFINITION, curator.KNOWLEDGE, curator.REPORT, curator.REPORT_MD)
-        ready = self.root / curator.PARTIAL
+        ready = self.root / curator.AUTHOR_READY
         ready.parent.mkdir(parents=True, exist_ok=True)
-        ready.write_bytes(b"existing partial artifact")
+        ready.write_bytes(b"existing author-ready artifact")
         before = {p: (self.root / p).read_bytes() for p in paths}
         for check in (True, False):
-            with self.subTest(check=check), self.assertRaisesRegex(RuntimeError, "partial"):
+            with self.subTest(check=check), self.assertRaisesRegex(RuntimeError, "author-ready"):
                 curator.run(check=check, root=self.root)
-            self.assertEqual(b"existing partial artifact", ready.read_bytes())
+            self.assertEqual(b"existing author-ready artifact", ready.read_bytes())
             self.assertEqual(before, {p: (self.root / p).read_bytes() for p in paths})
 
 
@@ -405,7 +405,7 @@ class MeasuredPlacementTests(unittest.TestCase):
     def test_every_placement_has_a_check_besides_the_table(self):
         self.assertEqual(171, len(self.rows))
         for name, row in self.rows.items():
-            self.assertEqual("validated", row["status"], name)
+            self.assertEqual("observed" if name in curator.OPEN_PLACES else "validated", row["status"], name)
             self.assertTrue(row.get("callout", {}).get("agrees") or {"measurement", "cameras", "apart"} & set(row), name)
 
     def test_bulb_populations(self):
@@ -433,6 +433,35 @@ class MeasuredPlacementTests(unittest.TestCase):
             for key, page in item["pages"].items():
                 self.assertGreaterEqual(page["hold_out_distance"], 2 * page["beyond_hull"], (name, key))
                 self.assertLessEqual(page["worst_held_out_error"], spatial.MACHINES_LIMIT, (name, key))
+
+    def test_parts_that_only_cameras_place_stay_open_when_the_reads_move_by_their_error(self):
+        parts = self.results["apart"]
+        self.assertEqual(curator.OPEN_PLACES, sorted(parts))
+        errors = {name: item["stability"]["read_error"] for name, item in parts.items()}
+        self.assertIsNone(errors.pop("device.flasher-6c-bottom-blue.flasherbase11"))
+        self.assertEqual([5.0, 5.1, 6.0, 7.6, 10.7, 11.7], sorted(errors.values()))
+        for name, item in parts.items():
+            seen = item["stability"]
+            self.assertFalse(seen["stable"], name)
+            self.assertLessEqual(seen["disagreement"]["lenses only"], spatial.MACHINES_LIMIT, name)
+            if name in errors:
+                self.assertGreater(seen["disagreement"]["read error"], spatial.MACHINES_LIMIT, name)
+                self.assertLessEqual(seen["mixed_reads"], seen["disagreement"]["read error"], name)
+        report = curator.spatial_report(self.definition, measurements=spatial.summary(self.seed, curator.ROOT))
+        self.assertEqual("pinmame-spatial-blockers", report["format"])
+        self.assertTrue(all("Resolution path:" in item for item in report["blockers"]))
+
+    def test_a_part_is_settled_only_by_two_readers_on_both_machines(self):
+        views = copy.deepcopy(self.seeds["cameras"])
+        name = "device.flasher-3c-right-lane.flasherbase7"
+        views["two_machines"] = {name: views["two_machines"][name]}
+        for key, photo in views["photos"].items():
+            if "rear 3C" in photo["reads"]:
+                views["second_reads"]["photos"][key]["rear 3C"] = photo["reads"]["rear 3C"]
+        self.assertTrue(spatial.stability(views)[name]["stable"])
+        for key in ("D2", "D3"):
+            del views["second_reads"]["photos"][key]["rear 3C"]
+        self.assertFalse(spatial.stability(views)[name]["stable"])
 
     def test_devices_the_table_misplaces_or_lacks(self):
         self.assertEqual({"laserkick": (0.063, 0.832)}, self.places(self.solenoids[13]))

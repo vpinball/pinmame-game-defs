@@ -1,4 +1,8 @@
 {
+  "blockers": [
+    "The six domes of circuits 01C to 06C on the rear panel are observed only. Two machines agree on them within 0.006 along the panel, but two readers of the same photographs differ by 5 to 12 pixels on five domes, and reads moved that far let the machines differ by more than 0.02. The sixth, 06C, the second reader could not make out on the second machine. The manual prints only their order. Resolution path: a sharp photograph of the whole rear panel of each machine from nearly straight in front, or a factory drawing of the panel.",
+    "The coil of the rescue kickback (public 13) is observed only. It lies on top of the board in the lower left corner, where no printed artwork stands on its left, and two readers of its body differ by up to 5 pixels, which lets the two machines differ by more than 0.02. Resolution path: a photograph of each machine from above the lower left corner with the apron off, or a bare board that shows the screw holes of the coil's bracket."
+  ],
   "coordinate_convention": "playfield: x0 left, x1 right, y0 rear, y1 front; at most six decimals",
   "coverage": {
     "dimensions": {
@@ -8,13 +12,15 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "validated",
+      "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
-    "missing": [],
-    "status": "author_ready"
+    "missing": [
+      "spatial_placement"
+    ],
+    "status": "partial"
   },
-  "definition_sha256": "67a5fdea61f2ada6591a14068e0025fbded84ff1cb6d3f08f2e746fee249e9e3",
+  "definition_sha256": "348df1f67cab451e0a59754d8e184c4230e38f6a7c41cc87d89f71b167393f2c",
   "evidence": {
     "extractions": [
       {
@@ -178,7 +184,7 @@
       }
     ]
   },
-  "format": "pinmame-spatial-audit",
+  "format": "pinmame-spatial-blockers",
   "located": [
     {
       "aliases": [
@@ -4616,7 +4622,7 @@
       "kind": "coil",
       "label": "Rescue Kickback (left outlane)",
       "physical": {
-        "notes": "Factory printed circuit 13; exact wiring and complete original quantities are retained in manual-tables.md. The coil lies on top of the board in the lower left corner, under the apron. Position (see the spatial report): the body of its coil, which lies on top of the board, located on two machines, each by its own photographs: the first machine gives (0.0567, 0.8352) from 2 photographs; the second machine gives (0.0689, 0.8296) from 4 photographs; they differ by 0.0134 and the middle is recorded. It stands up to 0.0813 outside the controls; on every photograph controls held out over at least twice that photograph's distance come out within 0.0023; the table's object lies 0.0462 from it and is not used; callout 13 of the manual's drawing \"Solenoids/Flashers locations\" ends 0.0499 away.",
+        "notes": "Factory printed circuit 13; exact wiring and complete original quantities are retained in manual-tables.md. The coil lies on top of the board in the lower left corner, under the apron. Position (see the spatial report): the body of its coil, which lies on top of the board, located on two machines, each by its own photographs: the first machine gives (0.0567, 0.8352) from 2 photographs; the second machine gives (0.0689, 0.8296) from 4 photographs; they differ by 0.0134 and the middle is recorded. It stands up to 0.0813 outside the controls; on every photograph controls held out over at least twice that photograph's distance come out within 0.0023; with every read moved by the 5.1 pixels that two readers differ by, and with other lenses, the machines differ by up to 0.0382, more than 0.02, so the position stays observed; the table's object lies 0.0462 from it and is not used; callout 13 of the manual's drawing \"Solenoids/Flashers locations\" ends 0.0499 away.",
         "part_number": "AE-23-800-11",
         "quantity": 1
       },
@@ -4637,7 +4643,7 @@
                 "photographs.f14.owners",
                 "manual.f14.factory"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "effect",
             "space": "playfield",
@@ -4645,7 +4651,7 @@
             "y": 0.832
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "drive_connection": "1P12-6; 8P3-13",
@@ -5174,7 +5180,7 @@
       "label": "Flasher 1",
       "physical": {
         "location": "Playfield (including rear panel)",
-        "notes": "Factory printed circuit 01C; exact wiring and complete original quantities are retained in manual-tables.md. One flashlamp is on the playfield and one under a dome on the panel behind it; none is in the backbox. SS41 does not change this circuit. Position (see the spatial report): Placement 1: the table's own object; callout 01C of the manual's drawing \"Solenoids/Flashers locations\" ends 0.0141 away. Placement 2: the dome on the panel behind the playfield, located on two machines, each by its own photographs: the first machine gives (0.8024, 0.0012) from 2 photographs; the second machine gives (0.807, -0.0047) from 2 photographs; they differ by 0.0075 and the middle is recorded, at the rear edge. It stands up to 0.1939 outside the controls; on every photograph controls held out over at least twice that photograph's distance come out within 0.0085.",
+        "notes": "Factory printed circuit 01C; exact wiring and complete original quantities are retained in manual-tables.md. One flashlamp is on the playfield and one under a dome on the panel behind it; none is in the backbox. SS41 does not change this circuit. Position (see the spatial report): Placement 1: the table's own object; callout 01C of the manual's drawing \"Solenoids/Flashers locations\" ends 0.0141 away. Placement 2: the dome on the panel behind the playfield, located on two machines, each by its own photographs: the first machine gives (0.8024, 0.0012) from 2 photographs; the second machine gives (0.807, -0.0047) from 2 photographs; they differ by 0.0075 and the middle is recorded, at the rear edge. It stands up to 0.1939 outside the controls; on every photograph controls held out over at least twice that photograph's distance come out within 0.0085; with every read moved by the 7.6 pixels that two readers differ by, and with other lenses, the machines differ by up to 0.038, more than 0.02, so the position stays observed.",
         "part_number": "#89 flashlamps",
         "quantity": 2
       },
@@ -5210,7 +5216,7 @@
               "source_refs": [
                 "photographs.f14.owners"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5218,7 +5224,7 @@
             "y": 0.0
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "drive_connection": "(Gry-Brn); 8P3-1 (to B1 on Diode Sw. Bd.)",
@@ -5268,7 +5274,7 @@
       "label": "Flasher 2",
       "physical": {
         "location": "Playfield (including rear panel)",
-        "notes": "Factory printed circuit 02C; exact wiring and complete original quantities are retained in manual-tables.md. One flashlamp is on the playfield and one under a dome on the panel behind it; none is in the backbox. SS41 does not change this circuit. Position (see the spatial report): Placement 1: its opening in the lane, measured on the picture of the playfield and seen within 0.002 on the bare underside, the stripped underside, the new underside; the table's object lies 0.0004 from it and gives the coordinate; callout 02C of the manual's drawing \"Solenoids/Flashers locations\" ends 0.0129 away. Placement 2: the dome on the panel behind the playfield, located on two machines, each by its own photographs: the first machine gives (0.7191, 0.0032) from 4 photographs; the second machine gives (0.7242, -0.0031) from 2 photographs; they differ by 0.0081 and the middle is recorded, at the rear edge. It stands up to 0.1719 outside the controls; on every photograph controls held out over at least twice that photograph's distance come out within 0.0091.",
+        "notes": "Factory printed circuit 02C; exact wiring and complete original quantities are retained in manual-tables.md. One flashlamp is on the playfield and one under a dome on the panel behind it; none is in the backbox. SS41 does not change this circuit. Position (see the spatial report): Placement 1: its opening in the lane, measured on the picture of the playfield and seen within 0.002 on the bare underside, the stripped underside, the new underside; the table's object lies 0.0004 from it and gives the coordinate; callout 02C of the manual's drawing \"Solenoids/Flashers locations\" ends 0.0129 away. Placement 2: the dome on the panel behind the playfield, located on two machines, each by its own photographs: the first machine gives (0.7191, 0.0032) from 4 photographs; the second machine gives (0.7242, -0.0031) from 2 photographs; they differ by 0.0081 and the middle is recorded, at the rear edge. It stands up to 0.1719 outside the controls; on every photograph controls held out over at least twice that photograph's distance come out within 0.0091; with every read moved by the 5.0 pixels that two readers differ by, and with other lenses, the machines differ by up to 0.0256, more than 0.02, so the position stays observed.",
         "part_number": "#89 flashlamps",
         "quantity": 2
       },
@@ -5305,7 +5311,7 @@
               "source_refs": [
                 "photographs.f14.owners"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5313,7 +5319,7 @@
             "y": 0.0
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "drive_connection": "(Gry-Red); 8P3-2 (to B2 on Diode Sw. Bd.)",
@@ -5363,7 +5369,7 @@
       "label": "Flasher 3",
       "physical": {
         "location": "Playfield (including rear panel)",
-        "notes": "Factory printed circuit 03C; exact wiring and complete original quantities are retained in manual-tables.md. One flashlamp is on the playfield and one under a dome on the panel behind it; none is in the backbox. SS41 does not change this circuit. Position (see the spatial report): Placement 1: its opening in the lane, measured on the picture of the playfield and seen within 0.0019 on the bare underside, the stripped underside, the new underside; 0.0245 outside the controls on the bare underside (controls held out as far as 0.0498 from the rest come out within 0.0027) and 0.0242 outside the controls on the stripped underside (controls held out as far as 0.0492 from the rest come out within 0.0027), where the photographs of two boards differ by 0.0011; the table's object lies 0.001 from it and gives the coordinate; callout 03C of the manual's drawing \"Solenoids/Flashers locations\" ends 0.0222 away. Placement 2: the dome on the panel behind the playfield, located on two machines, each by its own photographs: the first machine gives (0.6349, 0.0019) from 4 photographs; the second machine gives (0.635, -0.0035) from 2 photographs; they differ by 0.0054 and the middle is recorded, at the rear edge. It stands up to 0.157 outside the controls; on every photograph controls held out over at least twice that photograph's distance come out within 0.0091.",
+        "notes": "Factory printed circuit 03C; exact wiring and complete original quantities are retained in manual-tables.md. One flashlamp is on the playfield and one under a dome on the panel behind it; none is in the backbox. SS41 does not change this circuit. Position (see the spatial report): Placement 1: its opening in the lane, measured on the picture of the playfield and seen within 0.0019 on the bare underside, the stripped underside, the new underside; 0.0245 outside the controls on the bare underside (controls held out as far as 0.0498 from the rest come out within 0.0027) and 0.0242 outside the controls on the stripped underside (controls held out as far as 0.0492 from the rest come out within 0.0027), where the photographs of two boards differ by 0.0011; the table's object lies 0.001 from it and gives the coordinate; callout 03C of the manual's drawing \"Solenoids/Flashers locations\" ends 0.0222 away. Placement 2: the dome on the panel behind the playfield, located on two machines, each by its own photographs: the first machine gives (0.6349, 0.0019) from 4 photographs; the second machine gives (0.635, -0.0035) from 2 photographs; they differ by 0.0054 and the middle is recorded, at the rear edge. It stands up to 0.157 outside the controls; on every photograph controls held out over at least twice that photograph's distance come out within 0.0091; with every read moved by the 6.0 pixels that two readers differ by, and with other lenses, the machines differ by up to 0.0243, more than 0.02, so the position stays observed.",
         "part_number": "#89 flashlamps",
         "quantity": 2
       },
@@ -5400,7 +5406,7 @@
               "source_refs": [
                 "photographs.f14.owners"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5408,7 +5414,7 @@
             "y": 0.0
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "drive_connection": "(Gry-Orn); 8P3-3 (to B3 on Diode Sw. Bd.)",
@@ -5458,7 +5464,7 @@
       "label": "Flasher 4",
       "physical": {
         "location": "Playfield (including rear panel)",
-        "notes": "Factory printed circuit 04C; exact wiring and complete original quantities are retained in manual-tables.md. One flashlamp is on the playfield and one under a dome on the panel behind it; none is in the backbox. SS41 does not change this circuit. Position (see the spatial report): Placement 1: the table's own object; callout 04C of the manual's drawing \"Solenoids/Flashers locations\" ends 0.0107 away. Placement 2: the dome on the panel behind the playfield, located on two machines, each by its own photographs: the first machine gives (0.5499, -0.0002) from 4 photographs; the second machine gives (0.5545, -0.0074) from 2 photographs; they differ by 0.0085 and the middle is recorded, at the rear edge. It stands up to 0.1427 outside the controls; on every photograph controls held out over at least twice that photograph's distance come out within 0.0073.",
+        "notes": "Factory printed circuit 04C; exact wiring and complete original quantities are retained in manual-tables.md. One flashlamp is on the playfield and one under a dome on the panel behind it; none is in the backbox. SS41 does not change this circuit. Position (see the spatial report): Placement 1: the table's own object; callout 04C of the manual's drawing \"Solenoids/Flashers locations\" ends 0.0107 away. Placement 2: the dome on the panel behind the playfield, located on two machines, each by its own photographs: the first machine gives (0.5499, -0.0002) from 4 photographs; the second machine gives (0.5545, -0.0074) from 2 photographs; they differ by 0.0085 and the middle is recorded, at the rear edge. It stands up to 0.1427 outside the controls; on every photograph controls held out over at least twice that photograph's distance come out within 0.0073; with every read moved by the 11.7 pixels that two readers differ by, and with other lenses, the machines differ by up to 0.0477, more than 0.02, so the position stays observed.",
         "part_number": "#89 flashlamps",
         "quantity": 2
       },
@@ -5494,7 +5500,7 @@
               "source_refs": [
                 "photographs.f14.owners"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5502,7 +5508,7 @@
             "y": 0.0
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "drive_connection": "(Gry-Yel); 8P3-4 (to B4 on Diode Sw. Bd.)",
@@ -5552,7 +5558,7 @@
       "label": "Flasher 5",
       "physical": {
         "location": "Playfield (including rear panel)",
-        "notes": "Factory printed circuit 05C; exact wiring and complete original quantities are retained in manual-tables.md. One flashlamp is on the playfield and one under a dome on the panel behind it; none is in the backbox. SS41 does not change this circuit. Position (see the spatial report): Placement 1: the table's own object; callout 05C of the manual's drawing \"Solenoids/Flashers locations\" ends 0.0158 away. Placement 2: the dome on the panel behind the playfield, located on two machines, each by its own photographs: the first machine gives (0.4683, -0.0016) from 4 photographs; the second machine gives (0.4681, -0.005) from 2 photographs; they differ by 0.0034 and the middle is recorded, at the rear edge. It stands up to 0.1284 outside the controls; on every photograph controls held out over at least twice that photograph's distance come out within 0.0073.",
+        "notes": "Factory printed circuit 05C; exact wiring and complete original quantities are retained in manual-tables.md. One flashlamp is on the playfield and one under a dome on the panel behind it; none is in the backbox. SS41 does not change this circuit. Position (see the spatial report): Placement 1: the table's own object; callout 05C of the manual's drawing \"Solenoids/Flashers locations\" ends 0.0158 away. Placement 2: the dome on the panel behind the playfield, located on two machines, each by its own photographs: the first machine gives (0.4683, -0.0016) from 4 photographs; the second machine gives (0.4681, -0.005) from 2 photographs; they differ by 0.0034 and the middle is recorded, at the rear edge. It stands up to 0.1284 outside the controls; on every photograph controls held out over at least twice that photograph's distance come out within 0.0073; with every read moved by the 10.7 pixels that two readers differ by, and with other lenses, the machines differ by up to 0.0406, more than 0.02, so the position stays observed.",
         "part_number": "#89 flashlamps",
         "quantity": 2
       },
@@ -5588,7 +5594,7 @@
               "source_refs": [
                 "photographs.f14.owners"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5596,7 +5602,7 @@
             "y": 0.0
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "drive_connection": "(Gry-Grn); 8P3-5 (to B5 on Diode Sw. Bd.)",
@@ -5646,7 +5652,7 @@
       "label": "Flasher 6",
       "physical": {
         "location": "Playfield (including rear panel)",
-        "notes": "Factory printed circuit 06C; exact wiring and complete original quantities are retained in manual-tables.md. One flashlamp is on the playfield and one under a dome on the panel behind it; none is in the backbox. SS41 does not change this circuit. Position (see the spatial report): Placement 1: the table's own object; callout 06C of the manual's drawing \"Solenoids/Flashers locations\" ends 0.02 away. Placement 2: the dome on the panel behind the playfield, located on two machines, each by its own photographs: the first machine gives (0.3787, 0.0009) from 2 photographs; the second machine gives (0.3797, -0.0101) from 2 photographs; they differ by 0.011 and the middle is recorded, at the rear edge. It stands up to 0.1354 outside the controls; on every photograph controls held out over at least twice that photograph's distance come out within 0.0059.",
+        "notes": "Factory printed circuit 06C; exact wiring and complete original quantities are retained in manual-tables.md. One flashlamp is on the playfield and one under a dome on the panel behind it; none is in the backbox. SS41 does not change this circuit. Position (see the spatial report): Placement 1: the table's own object; callout 06C of the manual's drawing \"Solenoids/Flashers locations\" ends 0.02 away. Placement 2: the dome on the panel behind the playfield, located on two machines, each by its own photographs: the first machine gives (0.3787, 0.0009) from 2 photographs; the second machine gives (0.3797, -0.0101) from 2 photographs; they differ by 0.011 and the middle is recorded, at the rear edge. It stands up to 0.1354 outside the controls; on every photograph controls held out over at least twice that photograph's distance come out within 0.0059; a second reader could not make it out on one of the machines, so the error of the reads is not known and the position stays observed.",
         "part_number": "#89 flashlamps",
         "quantity": 2
       },
@@ -5682,7 +5688,7 @@
               "source_refs": [
                 "photographs.f14.owners"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5690,7 +5696,7 @@
             "y": 0.0
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "drive_connection": "(Gry-Blu); 8P3-6 (to B6 on Diode Sw. Bd.)",
@@ -13148,7 +13154,7 @@
       "pixel_limit": 9,
       "read_by": "An independent reader who saw gridded crops of one photograph at a time and no table data. The controls are points of the printed artwork matched by a feature search between the picture of the playfield and each photograph.",
       "seed": "tools/seeds/williams/f-14-tomcat-1987-cameras.json",
-      "sha256": "434a70b7862be72fe2db484d37b03be86029af2064b75a052227c26784aa3988"
+      "sha256": "633766f128fe60f1a428c5ee32a6ad371f3ea5aceb3ee779dd3a00659315fa81"
     },
     "photo_register": {
       "limit": 0.02,
@@ -15734,7 +15740,8 @@
     },
     "retained_folders": {
       "williams.f-14-tomcat.1987/photos": "1ab628202fc93359e8f778895e1c5e660c6d10eb532405c81f6d01371fc13033",
-      "williams.f-14-tomcat.1987/placement-reads": "242cf2df06b4adab0054a36578dd76111d6f4ead78605f11714bcfa7f5ef6f8e"
+      "williams.f-14-tomcat.1987/placement-reads": "242cf2df06b4adab0054a36578dd76111d6f4ead78605f11714bcfa7f5ef6f8e",
+      "williams.f-14-tomcat.1987/second-reads": "cad4cf1de0b036a480f1b09c5dd94f191e90f2faadc7576ee86ac98d13d7967e"
     },
     "retired_placements": {
       "device.general-illumination-relay.pbulb005": "pBulb005",
@@ -15742,7 +15749,36 @@
       "device.general-illumination-relay.pbulb024": "pBulb024"
     },
     "two_machines": {
+      "common_lens": {
+        "first machine": [
+          [
+            0.8143,
+            0.0192
+          ],
+          [
+            0.808,
+            0.0
+          ]
+        ],
+        "second machine": [
+          [
+            0.774,
+            0.0131
+          ],
+          [
+            0.7731,
+            0.0
+          ]
+        ]
+      },
       "drawing": "The page prints the six labels a second time in a row above the playfield, without leaders. The row gives the order of the domes on the rear panel, not their places.",
+      "focal_shares": [
+        1.0,
+        0.95,
+        0.97,
+        1.03,
+        1.05
+      ],
       "limit": 0.02,
       "parts": {
         "device.flasher-1c-yagov-white.flasherbase10": {
@@ -15801,6 +15837,25 @@
             }
           },
           "panel": true,
+          "stability": {
+            "axes": "x",
+            "disagreement": {
+              "1 px": 0.0125,
+              "2 px": 0.0164,
+              "lenses only": 0.0086,
+              "read error": 0.038
+            },
+            "mixed_reads": 0.0128,
+            "read_error": 7.6,
+            "reader_distances": {
+              "D2": 7.6,
+              "D3": 7.0,
+              "Y1": 3.2,
+              "Y8": 3.6
+            },
+            "stable": false,
+            "worst_lens": "common lens without distortion, focal length +5%"
+          },
           "x": 0.805,
           "y": 0.0
         },
@@ -15876,6 +15931,27 @@
             }
           },
           "panel": true,
+          "stability": {
+            "axes": "x",
+            "disagreement": {
+              "1 px": 0.0102,
+              "2 px": 0.014,
+              "lenses only": 0.0063,
+              "read error": 0.0256
+            },
+            "mixed_reads": 0.0102,
+            "read_error": 5.0,
+            "reader_distances": {
+              "D2": 3.2,
+              "D3": 5.0,
+              "Y1": 2.5,
+              "Y11": null,
+              "Y7": 2.5,
+              "Y8": 1.0
+            },
+            "stable": false,
+            "worst_lens": "common lens, focal length +3%"
+          },
           "x": 0.722,
           "y": 0.0
         },
@@ -15951,6 +16027,27 @@
             }
           },
           "panel": true,
+          "stability": {
+            "axes": "x",
+            "disagreement": {
+              "1 px": 0.0064,
+              "2 px": 0.01,
+              "lenses only": 0.0028,
+              "read error": 0.0243
+            },
+            "mixed_reads": 0.0064,
+            "read_error": 6.0,
+            "reader_distances": {
+              "D2": 3.2,
+              "D3": 6.0,
+              "Y1": 2.1,
+              "Y11": 1.8,
+              "Y7": 5.4,
+              "Y8": 2.2
+            },
+            "stable": false,
+            "worst_lens": "common lens, focal length -5%"
+          },
           "x": 0.635,
           "y": 0.0
         },
@@ -16026,6 +16123,27 @@
             }
           },
           "panel": true,
+          "stability": {
+            "axes": "x",
+            "disagreement": {
+              "1 px": 0.0124,
+              "2 px": 0.0157,
+              "lenses only": 0.0091,
+              "read error": 0.0477
+            },
+            "mixed_reads": 0.0108,
+            "read_error": 11.7,
+            "reader_distances": {
+              "D2": 2.0,
+              "D3": 10.0,
+              "Y1": 11.7,
+              "Y11": 1.4,
+              "Y7": 11.2,
+              "Y8": 3.0
+            },
+            "stable": false,
+            "worst_lens": "common lens, focal length -5%"
+          },
           "x": 0.552,
           "y": 0.0
         },
@@ -16101,6 +16219,27 @@
             }
           },
           "panel": true,
+          "stability": {
+            "axes": "x",
+            "disagreement": {
+              "1 px": 0.009,
+              "2 px": 0.0122,
+              "lenses only": 0.0057,
+              "read error": 0.0406
+            },
+            "mixed_reads": 0.0087,
+            "read_error": 10.7,
+            "reader_distances": {
+              "D2": 1.4,
+              "D3": 10.7,
+              "Y1": 9.2,
+              "Y11": 0.7,
+              "Y7": 1.0,
+              "Y8": 2.5
+            },
+            "stable": false,
+            "worst_lens": "common lens, focal length -5%"
+          },
           "x": 0.468,
           "y": 0.0
         },
@@ -16160,6 +16299,24 @@
             }
           },
           "panel": true,
+          "stability": {
+            "axes": "x",
+            "disagreement": {
+              "1 px": 0.0118,
+              "2 px": 0.0154,
+              "lenses only": 0.0082
+            },
+            "mixed_reads": null,
+            "read_error": null,
+            "reader_distances": {
+              "D2": null,
+              "D3": null,
+              "Y11": 1.0,
+              "Y7": 1.0
+            },
+            "stable": false,
+            "worst_lens": "common lens, focal length -5%"
+          },
           "x": 0.379,
           "y": 0.0
         },
@@ -16235,10 +16392,32 @@
             }
           },
           "panel": false,
+          "stability": {
+            "axes": "x and y",
+            "disagreement": {
+              "1 px": 0.0182,
+              "2 px": 0.0231,
+              "lenses only": 0.0134,
+              "read error": 0.0382
+            },
+            "mixed_reads": 0.0161,
+            "read_error": 5.1,
+            "reader_distances": {
+              "D5": 3.0,
+              "D7": 4.7,
+              "D8": 4.5,
+              "DB": 5.1,
+              "YA": 1.0,
+              "YB": 3.3
+            },
+            "stable": false,
+            "worst_lens": "own lenses"
+          },
           "x": 0.063,
           "y": 0.832
         }
-      }
+      },
+      "second_reads_by": "Another independent reader, who saw new gridded crops with other margins and the same description of every point, and neither the first reads nor any result. A part missing here was called hidden or unsure."
     }
   },
   "missing_spatial": [],
@@ -20328,7 +20507,7 @@
     }
   ],
   "projection_policy": "Coils below the playfield are placed where they act and switches where the ball works them. The domes on the rear panel are recorded at the rear edge, y = 0. No render helper, lightmap or primitive origin gives a position.",
-  "promotion_decision": "Author-ready. Every placement is confirmed by photographs of real boards or by the manual's location drawings, not by the table alone.",
+  "promotion_decision": "Partial. Every placement is confirmed by photographs of real boards or by the manual's location drawings, not by the table alone, except the seven parts listed as blockers.",
   "sources": [
     {
       "acquired_at": "2026-11-06T18:06:56.0648219Z",
@@ -20683,7 +20862,7 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.f-14-tomcat.1987/placement-method.md",
           "reviewed": true,
-          "sha256": "c602dae4165019670c90474e9e014e377dae468072e55b1c6daa35169608660a",
+          "sha256": "aaaf16ac1727461bbbef59af69042e3218dcf503de4c45f0de802d655cc315b0",
           "transcribed_by": "Curator, summarizing the measurements in the spatial seeds"
         },
         {
@@ -20699,7 +20878,7 @@
       "id": "photographs.f14.owners",
       "kind": "human_review",
       "license": "NOASSERTION",
-      "locator": "Owners' photographs of two machines and three boards from Pinside: the first machine (posts 4602497, 4753308, 4762132, 4808788, 4878342, 4878370) and the second machine with its replacement board (posts 7326860, 7326873, 7326879, 7337719, 7353756, 7373415, 7375496, 7376640), a merged scan of a bare playfield, and forum posts on Flasher 8 and on games with prototype ROMs. Retained under external:pinmame-review-artifacts/williams.f-14-tomcat.1987/photos/ with sources.json, which gives every picture's address and digest, and forum-posts.json; manifest SHA-256 1ab628202fc93359e8f778895e1c5e660c6d10eb532405c81f6d01371fc13033. The readings are retained beside them in placement-reads/, manifest SHA-256 242cf2df06b4adab0054a36578dd76111d6f4ead78605f11714bcfa7f5ef6f8e.",
+      "locator": "Owners' photographs of two machines and three boards from Pinside: the first machine (posts 4602497, 4753308, 4762132, 4808788, 4878342, 4878370) and the second machine with its replacement board (posts 7326860, 7326873, 7326879, 7337719, 7353756, 7373415, 7375496, 7376640), a merged scan of a bare playfield, and forum posts on Flasher 8 and on games with prototype ROMs. Retained under external:pinmame-review-artifacts/williams.f-14-tomcat.1987/photos/ with sources.json, which gives every picture's address and digest, and forum-posts.json; manifest SHA-256 1ab628202fc93359e8f778895e1c5e660c6d10eb532405c81f6d01371fc13033. The readings are retained beside them in placement-reads/, manifest SHA-256 242cf2df06b4adab0054a36578dd76111d6f4ead78605f11714bcfa7f5ef6f8e. A second reading of the parts that only cameras place is in second-reads/, manifest SHA-256 cad4cf1de0b036a480f1b09c5dd94f191e90f2faadc7576ee86ac98d13d7967e.",
       "rights": "NOASSERTION; retained for local research, not redistributed",
       "sha256": "1ab628202fc93359e8f778895e1c5e660c6d10eb532405c81f6d01371fc13033",
       "uri": "https://pinside.com/pinball/forum/topic/f-14-tomcat-playfield-swap-this-is-your-captain-speaking-#post-7326879"

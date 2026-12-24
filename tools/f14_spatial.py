@@ -4,7 +4,8 @@ Three pinned seeds carry the evidence. The photo register compares insert openin
 table's flat picture of the playfield, on photographs of the undersides of three boards and on a scan of a bare board. The
 callout seed fits the numbered callouts of the manual's three location drawings. The camera seed locates the parts above
 the board from photographs taken at an angle; what stands outside the printed artwork, the six domes on the rear panel and one coil in
-the lower left corner, is located on two machines, each by itself.
+the lower left corner, is located on two machines, each by itself. Such a part is settled only if the two machines still agree when
+the lenses are changed and every read is moved by as much as a second reader differs from the first.
 
 ``apply`` settles the table placements of the authored seed, moves those that the measurement contradicts, retires table
 lights without a socket and adds the placements the table has no usable object for; ``summary`` reports how each was settled.
@@ -14,8 +15,10 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import itertools
 import json
 import math
+import operator
 from pathlib import Path
 from typing import Any
 
@@ -30,18 +33,25 @@ GAME = "f14_l1"
 SEEDS = {
 	"register": (Path("tools/seeds/williams/f-14-tomcat-1987-photo-register.json"), "5b4413a7ef4a6cebddd44923a69e7897d27414f026c835847bc3539f37bac895"),
 	"callouts": (Path("tools/seeds/williams/f-14-tomcat-1987-callouts.json"), "dd02b016e32049cc0650c452351b851fc3328eff8b96154ca995ebb5294849c5"),
-	"cameras": (Path("tools/seeds/williams/f-14-tomcat-1987-cameras.json"), "434a70b7862be72fe2db484d37b03be86029af2064b75a052227c26784aa3988"),
+	"cameras": (Path("tools/seeds/williams/f-14-tomcat-1987-cameras.json"), "633766f128fe60f1a428c5ee32a6ad371f3ea5aceb3ee779dd3a00659315fa81"),
 }
 # Retained folders under the review-artifacts root, with their manifest digests.
 FOLDERS = {
 	"photos": "1ab628202fc93359e8f778895e1c5e660c6d10eb532405c81f6d01371fc13033",
 	"placement-reads": "242cf2df06b4adab0054a36578dd76111d6f4ead78605f11714bcfa7f5ef6f8e",
+	"second-reads": "cad4cf1de0b036a480f1b09c5dd94f191e90f2faadc7576ee86ac98d13d7967e",
 }
 EXTRACTION = Path("williams/f-14-tomcat-1987/vpw-2025/extracted")
 # A table coordinate stays when the measurement lies this close to it; otherwise the measurement is recorded.
 TABLE_AGREEMENT = 0.02
 # The places that two machines give for a part outside the controls have to agree this well, and so do held-out controls.
 MACHINES_LIMIT = 0.02
+# The focal length, in lengths of a picture's long side, and the distortion that fit all photographs of a machine best
+# together: with the distortion fitted and without any.
+COMMON_LENS = {"first machine": ((0.8143, 0.0192), (0.808, 0.0)), "second machine": ((0.774, 0.0131), (0.7731, 0.0))}
+FOCAL_SHARES = (1.0, 0.95, 0.97, 1.03, 1.05)
+# A read counts as at least this uncertain, however well two readers agree.
+SMALLEST_READ_ERROR = 1.0
 
 TABLE = "vpx-table.f14.vpw2025"
 GEOMETRY = "vpx-geometry.f14.vpw2025"
@@ -162,6 +172,99 @@ def two_machines(seed: dict[str, Any]) -> dict[str, dict[str, Any]]:
 	return result
 
 
+def lens_models(seed: dict[str, Any]) -> dict[str, dict[str, list[float]]]:
+	"""The cameras under every lens tried: each photograph its own, or one lens for all photographs of a machine."""
+	bounds, models = tuple(seed["bounds"]), {}
+	used = {part["read"] for part in seed["two_machines"].values()}
+	for key, photo in seed["photos"].items():
+		if not used & set(photo["reads"]):
+			continue
+		size = (photo["image"]["width"], photo["image"]["height"])
+		controls = [(tuple(photo["reads"][read]), [seed["matched"][name][0] * bounds[0], seed["matched"][name][1] * bounds[1], 0.0]) for read, name in photo["controls"].items()]
+		own = cameras.solve_camera(photo["start"], size, controls, photo.get("focal"))
+		models.setdefault("own lenses", {})[key] = own
+		for lens, title in zip(COMMON_LENS[photo["machine"]], ("common lens", "common lens without distortion")):
+			for share in FOCAL_SHARES:
+				fixed = [lens[0] * share * max(size) / 1000, lens[1]]
+
+				def residuals(free: list[float]) -> list[float]:
+					return [offset for pixel, point in controls for offset in map(operator.sub, cameras.image_of(fixed + free, size, point), pixel)]
+				free = cameras.least_squares(residuals, own[2:], cameras.CAMERA_STEPS[2:])
+				models.setdefault(title if share == 1 else f"{title}, focal length {share - 1:+.0%}", {})[key] = fixed + free
+	return models
+
+
+def _place(views: list[tuple[list[float], tuple[int, int]]], pixels: list[tuple[float, float]], near: list[float], bounds: tuple[float, float]) -> list[float]:
+	"""The place that the views see at the pixels, searched from a nearby one."""
+	def residuals(point: list[float]) -> list[float]:
+		return [offset for (camera, size), pixel in zip(views, pixels) for offset in map(operator.sub, cameras.image_of(camera, size, point), pixel)]
+	point = cameras.least_squares(residuals, [near[0] * bounds[0], near[1] * bounds[1], -near[2]], [1.0, 1.0, 1.0])
+	return [point[0] / bounds[0], point[1] / bounds[1], -point[2]]
+
+
+def read_errors(seed: dict[str, Any], read: str) -> dict[str, float | None]:
+	"""The distance in pixels between the two readers on every photograph; None where the second one called the part hidden or unsure."""
+	second = seed["second_reads"]["photos"]
+	return {
+		key: round(math.dist(photo["reads"][read], second[key][read]), 1) if read in second.get(key, {}) else None
+		for key, photo in seed["photos"].items() if read in photo["reads"]
+	}
+
+
+def stability(seed: dict[str, Any]) -> dict[str, dict[str, Any]]:
+	"""How far the places of the two machines come apart when the lenses and the reads are changed.
+
+	The read error of a part is the largest distance between its two readers. ``disagreement`` moves every read by that
+	much at once, in the worst directions, under every lens. A move of a read moves the place in proportion, so the worst
+	case adds up the moves of the single reads. ``mixed_reads`` instead takes the first or the second reader's own read on
+	each photograph, in every mixture and under every lens; it is reported and decides nothing. A part on the panel is
+	compared along the panel only. A part is ``stable`` if the machines still agree within ``MACHINES_LIMIT`` with every
+	read moved by the read error, and if the second reader saw it on both machines.
+	"""
+	bounds, models, result = tuple(seed["bounds"]), lens_models(seed), {}
+	second_reads = seed["second_reads"]["photos"]
+	for name, part in seed["two_machines"].items():
+		read, axes = part["read"], (0,) if part["panel"] else (0, 1)
+		errors = read_errors(seed, read)
+		machines: dict[str, list[str]] = {}
+		for key in errors:
+			machines.setdefault(seed["photos"][key]["machine"], []).append(key)
+		confirmed = all(any(errors[key] is not None for key in keys) for keys in machines.values())
+		error = max(SMALLEST_READ_ERROR, *(value for value in errors.values() if value is not None)) if confirmed else None
+		ways = [(1.0,)] if len(axes) == 1 else [(math.cos(math.radians(angle)), math.sin(math.radians(angle))) for angle in range(0, 360, 5)]
+		amounts = {"lenses only": 0.0, "1 px": 1.0, "2 px": 2.0, **({"read error": error} if error else {})}
+		worst = {title: (0.0, "") for title in amounts}
+		mixed = (0.0, "")
+		for title, lens in models.items():
+			places, moves, mixtures = [], [], []
+			for side, machine in zip((1, -1), sorted(machines)):
+				keys = machines[machine]
+				views = [(lens[key], (seed["photos"][key]["image"]["width"], seed["photos"][key]["image"]["height"])) for key in keys]
+				pixels = [tuple(seed["photos"][key]["reads"][read]) for key in keys]
+				place = cameras.locate([(*view, pixel) for view, pixel in zip(views, pixels)], bounds)[0]
+				places.append(place)
+				for index, (x, y) in enumerate(pixels):
+					for step in ((x + 1, y), (x, y + 1)):
+						moved = _place(views, [*pixels[:index], step, *pixels[index + 1:]], place, bounds)
+						moves.append([side * (moved[axis] - place[axis]) for axis in axes])
+				choices = [[pixel, *([tuple(second_reads[key][read])] if errors[key] is not None else [])] for key, pixel in zip(keys, pixels)]
+				mixtures.append([_place(views, list(chosen), place, bounds) for chosen in itertools.product(*choices)] if confirmed else [])
+			apart = [places[0][axis] - places[1][axis] for axis in axes]
+			for amount, pixels_moved in amounts.items():
+				for way, side in itertools.product(ways, (1, -1)):
+					signs = [side * math.copysign(pixels_moved, sum(map(operator.mul, move, way))) for move in moves]
+					reached = math.hypot(*(apart[axis] + sum(sign * move[axis] for sign, move in zip(signs, moves)) for axis in range(len(axes))))
+					worst[amount] = max(worst[amount], (reached, title))
+			mixed = max([mixed, *((math.hypot(*(a[axis] - b[axis] for axis in axes)), title) for a, b in itertools.product(*mixtures))])
+		result[name] = {
+			"axes": "x" if part["panel"] else "x and y", "reader_distances": errors, "read_error": error,
+			"disagreement": {amount: round(value, 4) for amount, (value, _) in worst.items()}, "worst_lens": worst["read error" if error else "2 px"][1],
+			"mixed_reads": round(mixed[0], 4) if confirmed else None,
+			"stable": confirmed and round(worst["read error"][0], 4) <= MACHINES_LIMIT,
+		}
+	return result
+
+
 _RESOLVED: dict[str, tuple[dict[str, dict[str, Any]], dict[str, Any]]] = {}
 
 
@@ -179,6 +282,8 @@ def _resolve(seeds: dict[str, dict[str, Any]], table: dict[str, tuple[float, flo
 	points = {name: tuple(point) for name, point in views["matched"].items()}
 	points.update({part["object"]: table[part["placement"]] for part in views["parts"].values() if "object" in part})
 	located, apart = cameras.evaluate(views, points), two_machines(views)
+	for name, item in stability(views).items():
+		apart[name]["stability"] = item
 	rows: dict[str, dict[str, Any]] = {}
 	for name, item in measured["positions"].items():
 		rows[name] = {"x": item["x"], "y": item["y"], "measurement": item}
@@ -205,7 +310,11 @@ def _resolve(seeds: dict[str, dict[str, Any]], table: dict[str, tuple[float, flo
 		rows[name]["callout"] = {field: item.get(field) for field in ("page", "label", "control_offset", "callout_offset", "agrees")}
 	for row in rows.values():
 		seen = row.get("measurement", {})
-		settled = seen.get("enclosed") or "extrapolation" in seen or "apart" in row or row.get("callout", {}).get("agrees")
+		if "apart" in row:
+			# The drawing's limit checks a table object; it does not settle a place measured away from the table's.
+			settled = row["apart"]["stability"]["stable"]
+		else:
+			settled = seen.get("enclosed") or "extrapolation" in seen or row.get("callout", {}).get("agrees")
 		row["status"] = "validated" if settled else "observed"
 	return rows, {"register": measured, "callouts": decided, "cameras": located, "apart": apart}
 
@@ -234,10 +343,16 @@ def apart_sentence(what: str, item: dict[str, Any]) -> str:
 	worst = max(page["worst_held_out_error"] for page in item["pages"].values())
 	far = max(page["beyond_hull"] for page in item["pages"].values())
 	machines = "; ".join(f"the {name} gives ({seen['x']}, {seen['y']}) from {len(seen['photos'])} photographs" for name, seen in item["machines"].items())
+	stable = item["stability"]
+	if stable["read_error"] is None:
+		doubt = "a second reader could not make it out on one of the machines, so the error of the reads is not known and the position stays observed"
+	else:
+		reached = f"with every read moved by the {stable['read_error']} pixels that two readers differ by, and with other lenses, the machines differ by up to {stable['disagreement']['read error']}"
+		doubt = reached if stable["stable"] else f"{reached}, more than {MACHINES_LIMIT}, so the position stays observed"
 	return (
 		f"{what}, located on two machines, each by its own photographs: {machines}; they differ by {item['disagreement']} and the middle is recorded"
 		f"{', at the rear edge' if item['panel'] else ''}. It stands up to {far} outside the controls; on every photograph controls held out over at least twice "
-		f"that photograph's distance come out within {worst}"
+		f"that photograph's distance come out within {worst}; {doubt}"
 	)
 
 
@@ -336,7 +451,7 @@ def summary(definition: dict[str, Any], root: Path) -> dict[str, Any]:
 			"photos": {key: {**value, "machine": views["photos"][key]["machine"], "locator": views["photos"][key]["locator"], "image_sha256": views["photos"][key]["image"]["sha256"]} for key, value in results["cameras"]["photos"].items()},
 			"parts": results["cameras"]["parts"],
 		},
-		"two_machines": {"limit": MACHINES_LIMIT, "drawing": callouts["excluded"]["solenoids 01C-06C, rear row"], "parts": results["apart"]},
+		"two_machines": {"limit": MACHINES_LIMIT, "drawing": callouts["excluded"]["solenoids 01C-06C, rear row"], "parts": results["apart"], "common_lens": COMMON_LENS, "focal_shares": FOCAL_SHARES, "second_reads_by": views["second_reads"]["read_by"]},
 		"measured_parts": MEASURED_PART, "retired_placements": REMOVED,
 		"retained_folders": {f"{MACHINE_ID}/{name}": digest for name, digest in FOLDERS.items()},
 	}
@@ -353,6 +468,10 @@ def verify_external(root: Path, vpx_sources: Path | None, review_artifacts: Path
 			for page in (seed.get("pages") or seed["photos"]).values():
 				if page["image"].get("root") != "vpx-sources" and sha(review_artifacts / page["image"]["path"]) != page["image"]["sha256"]:
 					raise RuntimeError(f"retained picture changed: {page['image']['path']}")
+		reads = load_json(review_artifacts / MACHINE_ID / "second-reads/second-reads.json")["reads"]
+		kept = sorted(pixel for page in seeds["cameras"]["second_reads"]["photos"].values() for pixel in page.values())
+		if kept != sorted(pixel for value in reads.values() for pixel in (value.values() if isinstance(value, dict) else [value])):
+			raise RuntimeError("the second reads differ from the retained ones")
 	if vpx_sources is None:
 		return
 	picture = seeds["register"]["pages"]["picture"]["image"]

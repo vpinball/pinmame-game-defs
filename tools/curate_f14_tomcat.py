@@ -1,8 +1,8 @@
 """Materialize the reviewed F-14 Tomcat seed and its spatial report.
 
 The seed owns source-authority decisions and carries the table's own anchors.
-``f14_spatial`` replaces them with the measured and checked placements; the
-record is author-ready only while every one of them is validated.
+``f14_spatial`` replaces them with the measured and checked placements. The
+record stays partial while the seven parts of ``OPEN_PLACES`` are not settled.
 """
 from __future__ import annotations
 
@@ -26,13 +26,28 @@ SLUG = "f-14-tomcat-1987"
 SEED = Path(f"tools/seeds/williams/{SLUG}.json")
 KNOWLEDGE_SEED = Path(f"tools/seeds/williams/{SLUG}.md")
 EVIDENCE = Path(f"tools/seeds/williams/{SLUG}-evidence.json")
-DEFINITION = Path(f"machines/author-ready/williams/{SLUG}.json")
-PARTIAL = Path(f"machines/partial/williams/{SLUG}.json")
+DEFINITION = Path(f"machines/partial/williams/{SLUG}.json")
+AUTHOR_READY = Path(f"machines/author-ready/williams/{SLUG}.json")
 KNOWLEDGE = Path(f"knowledge/williams/{SLUG}.md")
 REPORT = Path(f"reports/spatial/williams/{SLUG}.json")
 REPORT_MD = Path(f"reports/spatial/williams/{SLUG}.md")
 PINMAME_REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
 DRIVERS = {"f14_l1", "f14_p3", "f14_p4", "f14_p5"}
+# The six domes on the rear panel and the coil of the rescue kickback, which only cameras place.
+OPEN_PLACES = sorted([
+	"device.flasher-1c-yagov-white.flasherbase10", "device.flasher-2c-left-lane.flasherbase8", "device.flasher-3c-right-lane.flasherbase7",
+	"device.flasher-4c-bottom-red.flasherbase6", "device.flasher-5c-bottom-white.flasherbase5", "device.flasher-6c-bottom-blue.flasherbase11",
+	"device.rescue-kickback-left-outlane.laserkick",
+])
+BLOCKERS = [
+	"The six domes of circuits 01C to 06C on the rear panel are observed only. Two machines agree on them within 0.006 along the panel, but two readers of "
+	"the same photographs differ by 5 to 12 pixels on five domes, and reads moved that far let the machines differ by more than 0.02. The sixth, 06C, the second "
+	"reader could not make out on the second machine. The manual prints only their order. Resolution path: a sharp photograph of the whole rear panel of each "
+	"machine from nearly straight in front, or a factory drawing of the panel.",
+	"The coil of the rescue kickback (public 13) is observed only. It lies on top of the board in the lower left corner, where no printed artwork stands on its "
+	"left, and two readers of its body differ by up to 5 pixels, which lets the two machines differ by more than 0.02. Resolution path: a photograph of each "
+	"machine from above the lower left corner with the apron off, or a bare board that shows the screw holes of the coil's bracket.",
+]
 SWITCHES = set(range(-7, -3)) | set(range(1, 65)) | set(FLIPPER_COLUMN_ADDRESSES)
 
 
@@ -112,9 +127,8 @@ def build(root: Path = ROOT) -> dict[str, Any]:
 	definition = authored(root)
 	rows = spatial.apply(definition, root)
 	open_places = sorted(name for name, row in rows.items() if row["status"] != "validated")
-	if open_places:
+	if open_places != OPEN_PLACES:
 		raise RuntimeError(f"F-14 placements not settled: {open_places}")
-	definition["coverage"] = {"status": "author_ready", "missing": [], "dimensions": {**definition["coverage"]["dimensions"], "spatial_placement": "validated"}}
 	errors = validate_against_schema(definition, ROOT / "schemas/machine.schema.json", "F-14 definition")
 	errors.extend(validate_machine(definition))
 	if errors:
@@ -147,7 +161,7 @@ def spatial_report(definition: dict[str, Any], root: Path = ROOT, measurements: 
 		for device in definition[collection]:
 			devices.append({"collection": collection, **device})
 	return {
-		"format": "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID,
+		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID,
 		"definition_sha256": hashlib.sha256(canonical_bytes(definition)).hexdigest(),
 		"coordinate_convention": "playfield: x0 left, x1 right, y0 rear, y1 front; at most six decimals",
 		"transformation": "x = (VPW 2025 x - 0) / 952; y = (VPW 2025 y - 0) / 1974; round once to six decimals. Earlier 964x2162 extractions are not coordinate sources.",
@@ -157,13 +171,14 @@ def spatial_report(definition: dict[str, Any], root: Path = ROOT, measurements: 
 		"missing_spatial": [d for d in devices if "spatial" not in d],
 		"measurements": measurements or {},
 		"coverage": definition["coverage"],
-		"promotion_decision": "Author-ready. Every placement is confirmed by photographs of real boards or by the manual's location drawings, not by the table alone.",
+		"promotion_decision": "Partial. Every placement is confirmed by photographs of real boards or by the manual's location drawings, not by the table alone, except the seven parts listed as blockers.",
+		"blockers": BLOCKERS,
 		"projection_policy": "Coils below the playfield are placed where they act and switches where the ball works them. The domes on the rear panel are recorded at the rear edge, y = 0. No render helper, lightmap or primitive origin gives a position.",
 	}
 
 
 def report_markdown(report: dict[str, Any]) -> str:
-	lines = ["# F-14 Tomcat spatial report", "", report["promotion_decision"], "",
+	lines = ["# F-14 Tomcat spatial blockers", "", report["promotion_decision"], "", *(f"- {item}" for item in report["blockers"]), "",
 		f"Definition SHA-256: `{report['definition_sha256']}`", "", report["coordinate_convention"], "",
 		report["transformation"], "", report["projection_policy"], "", "## Exact retained artifacts", ""]
 	for entry in report["evidence"]["files"]:
@@ -183,6 +198,18 @@ def report_markdown(report: dict[str, Any]) -> str:
 		first, second = item["machines"]["first machine"], item["machines"]["second machine"]
 		pages = "; ".join(f"{key}: {page['beyond_hull']} / {page['hold_out_distance']} / {page['worst_held_out_error']}" for key, page in item["pages"].items())
 		lines.append(f"| `{name}` | ({first['x']}, {first['y']}) | ({second['x']}, {second['y']}) | {item['disagreement']} | ({item['x']}, {item['y']}) | {pages} |")
+	machines = report["measurements"].get("two_machines", {})
+	lines += ["", "### How stable these places are", "",
+		"A second reader read the same photographs on new crops, without the first reads. The read error is the largest distance between the two readers, but at least one pixel. "
+		f"Every place was located again with eleven lenses: each photograph's own, and one common lens for all photographs of a machine, with and without distortion, at {', '.join(f'{share:.0%}' for share in machines.get('focal_shares', []))} "
+		"of the focal length that fits best. The columns give the largest distance between the two machines over all lenses: with the reads as they are, with every read moved by one, two and the read error's pixels "
+		"at once in the worst directions, and with every mixture of the two readers' own reads. A dome is compared along the panel only. "
+		"The column \"Read error, all reads\" decides: beyond 0.02 the part stays observed. \"Mixed reads\" is for information only.", "",
+		"| Placement | Distance between the readers, in pixels | Read error | Lenses only | 1 px | 2 px | Read error, all reads | Mixed reads | Status |", "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |"]
+	for name, item in machines.get("parts", {}).items():
+		seen = item["stability"]
+		moved, readers = seen["disagreement"], ", ".join(f"{key} {'not made out' if error is None else error}" for key, error in seen["reader_distances"].items())
+		lines.append(f"| `{name}` | {readers} | {seen['read_error'] or 'not known'} | {moved['lenses only']} | {moved['1 px']} | {moved['2 px']} | {moved.get('read error', 'not known')} | {'not known' if seen['mixed_reads'] is None else seen['mixed_reads']} | {'validated' if seen['stable'] else 'observed'} |")
 	if report["missing_spatial"]:
 		lines += ["", "## Unplaced records", ""]
 	for device in report["missing_spatial"]:
@@ -195,8 +222,8 @@ def report_markdown(report: dict[str, Any]) -> str:
 
 def run(*, check: bool = False, root: Path = ROOT) -> dict[str, Any]:
 	definition = build(root)
-	if (root / PARTIAL).exists():
-		raise RuntimeError("Refusing to coexist with a partial F-14 artifact")
+	if (root / AUTHOR_READY).exists():
+		raise RuntimeError("Refusing to coexist with an author-ready F-14 artifact")
 	report = spatial_report(definition, root, spatial.summary(authored(root), root))
 	artifacts = {DEFINITION: canonical_bytes(definition), KNOWLEDGE: (root / KNOWLEDGE_SEED).read_bytes(),
 		REPORT: canonical_bytes(report), REPORT_MD: report_markdown(report).encode("utf-8")}
@@ -223,7 +250,7 @@ def main() -> int:
 			raise RuntimeError("--verify-retained requires all three evidence roots")
 		verify_retained(*(Path(os.environ[key]) for key in variables))
 	run(check=args.check)
-	print(f"{MACHINE_ID}: {'checked' if args.check else 'regenerated'} (author_ready)")
+	print(f"{MACHINE_ID}: {'checked' if args.check else 'regenerated'} (partial)")
 	return 0
 
 

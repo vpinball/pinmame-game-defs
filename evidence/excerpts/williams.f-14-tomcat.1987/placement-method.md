@@ -36,6 +36,11 @@ Heights are in table units (952 to the width of the playfield) above it.
 The domes stand on the upright panel behind the playfield, which is the rear edge, y = 0. The solenoid drawing prints 06C, 05C, 04C,
 03C, 02C and 01C in this order, left to right, in a row above the playfield without leaders.
 
+A second reader read the seven parts again on new crops of the same photographs. The largest distance between the two readers is
+7.6 (01C), 5.0 (02C), 6.0 (03C), 11.7 (04C), 10.7 (05C) and 5.1 pixels (coil). On the second machine the second reader could not make out
+06C. With every read moved that far at once, in the worst directions, and with lenses of 95 to 105 per cent of the best focal length, the
+machines differ by more than 0.02 on the other six, so all seven positions are observed, not validated. The spatial report gives every value.
+
 ## What the photographs show
 
 - **General illumination.** Twenty-six bulbs on the playfield. Twenty-three have a bulb in the table. Three have none: one at the
