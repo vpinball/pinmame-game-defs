@@ -70,14 +70,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Star Wars Episode I's curation splits the 0.40 prototype code into a partial record of its own.
 		# Paragon's too.
 		# Harlem Globetrotters On Tour's too.
+		# TRON: Legacy Pro's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 59,
+				"author_ready_count": 60,
 				"driver_count": 2981,
 				"game_count": 818,
 				"machine_count": 841,
 				"non_game_count": 23,
-				"partial_count": 756,
+				"partial_count": 755,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

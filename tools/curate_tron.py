@@ -7,8 +7,7 @@ import json
 import re
 from pathlib import Path
 
-from pinmame_game_defs.jsonio import write_json, write_text
-from pinmame_game_defs.spatial import fail_closed_spatial_knowledge, fail_closed_spatial_partial, spatial_partial_path
+from pinmame_game_defs.jsonio import write_json
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -320,7 +319,7 @@ def lamps(limited_edition: bool) -> list[dict[str, object]]:
 	for address in range(1, 81):
 		label = manual_lamps.get(address, f"Unused lamp {address}")
 		availability = "used" if address in manual_lamps else "unused"
-		physical = {"notes": "Factory LED on Limited Edition."} if limited_edition and availability == "used" else {"notes": "Factory LED on Pro; other populated Pro matrix lamps use incandescent #555 lamps."} if address in {60, 61, 62} else None
+		physical = {"notes": "Factory LED on Limited Edition."} if limited_edition and availability == "used" else {"notes": "Factory LED on Pro."} if address in {60, 61, 62} else {"notes": "The Pro lamp chart prints a #44 bulb here; the other populated positions use #555, except the three LED bumper lamps."} if address in {35, 44} else None
 		used_sources = (MANUAL_SOURCE, VPX_SOURCE, runtime_source) if limited_edition else (MANUAL_SOURCE, runtime_source)
 		items.append(output(address, label, "lamp", availability, used_sources if availability == "used" else (MANUAL_SOURCE,), "pinmame.output.lamp", str(address), physical, output_id=f"lamp.{slug(label)}-{address}"))
 	for address, label in RGB_LAMPS.items():
@@ -431,7 +430,8 @@ def build(limited_edition: bool) -> dict[str, object]:
 	}
 
 
-def pro_extraction_report() -> dict[str, object]:
+def pro_table_search() -> dict[str, object]:
+	"""The search for a table of the physical Pro: every candidate found was a Limited Edition."""
 	return {'acquisition': {'exact_pro_extraction_performed': False,
 	                 'exact_source_copied': False,
 	                 'exact_source_target': 'external:pinmame-vpx-sources/stern/tron-legacy-pro-2011/source',
@@ -450,7 +450,6 @@ def pro_extraction_report() -> dict[str, object]:
 	                                     'retained under the sibling rejected tree and do not satisfy exact physical Pro acquisition.',
 	                 'tool': 'vpxtool',
 	                 'tool_version': 'git:v0.33.3'},
-	 'author_ready': False,
 	 'candidates': [{'accepted': False,
 	                 'bytes': 102346752,
 	                 'classification': 'limited_edition',
@@ -546,14 +545,6 @@ def pro_extraction_report() -> dict[str, object]:
 	                                          'revision': '0c036bb61b4b4e8c778c37559f6795df8cd1521e',
 	                                          'role': 'shared semantic/runtime reference only; not Pro geometry',
 	                                          'sha256': 'd257913fb05fa054bbf15a8605d4b9b3af2887514355784cbfbc5c92a36adfcc'}},
-	 'fail_closed_gates': {'canonical_definition': 'machines/partial/stern/tron-legacy-pro-2011.json',
-	                       'canonical_promotion': 'not_performed',
-	                       'canonical_status': 'partial',
-	                       'exact_pro_vpx_geometry': 'blocked',
-	                       'exact_pro_vpx_identity': 'blocked',
-	                       'normalized_spatial_placements': 'blocked'},
-	 'format': 'pinmame-spatial-blockers',
-	 'machine_id': 'stern.tron-legacy-pro.2011',
 	 'machine': {'id': 'stern.tron-legacy-pro.2011',
 	             'ipdb_id': 5682,
 	             'manufacturer': 'Stern',
@@ -561,14 +552,6 @@ def pro_extraction_report() -> dict[str, object]:
 	             'name': 'TRON: Legacy Pro',
 	             'required_edition': 'physical Pro',
 	             'year': 2011, "opdb_id": "GrkL5-MLvrX"},
-	 'next_actions': ['Acquire an exact physical Pro VPX or VPT from an authorized source and record its path, size, and SHA-256 before '
-	                  'extraction.',
-	                  'Copy and hash that exact source under the target path without replacing or deleting any existing source.',
-	                  'Run vpxtool extraction into the same retained source tree; hash the extracted script and metadata.',
-	                  'Confirm Pro identity from table metadata, script ROM, and physical edition boundary before using geometry.',
-	                  'Recover only evidenced individual switches, coils, lamps, flashers, GI, mechanisms, multiplicities, and ball paths; '
-	                  'normalize x left-right and y rear-apron.',
-	                  'Promote spatial evidence and author-ready coverage only after deterministic regeneration and all validations pass.'],
 	 'qualification_policy': {'geometry_truth': 'the exact physical Pro VPX/VPT after identity',
 	                          'physical_truth': 'official Stern manual and Pro service charts',
 	                          'rejection_rules': ['Reject Limited Edition tables, LE-only ROM identities, VR-room/rethemes, and mods when '
@@ -577,8 +560,6 @@ def pro_extraction_report() -> dict[str, object]:
 	                                              'Do not infer missing individual devices, placements, mechanisms, or ball paths.'],
 	                          'semantic_truth': 'a known-working VPX script, after exact edition identity'},
 	 'recorded_on': '2026-08-04',
-	 'version': 1,
-	 'status': 'blocked_partial',
 	 'web_candidates': [{'accepted': False,
 	                     'rejection': 'A user list mentions a Pro filename but does not provide an acquired exact Pro VPX/VPT source.',
 	                     'result': 'mention_only',
@@ -601,7 +582,20 @@ Coverage: **author-ready - complete physical inventory, PinMAME bindings, wiring
 
 This definition covers non-`h` drivers `trn_110`, `trn_120`, `trn_140`, `trn_150`, `trn_160`, `trn_170`, `trn_174`, and `trn_17402`. PinMAME roots them under LE firmware for software lineage, but they run the physically different Pro playfield. The official Pro service charts govern installed hardware and wiring. The known-working LE script is ground truth only for shared callbacks, motion, ball routing, and controller behavior; no LE-only device is projected onto Pro. IPDB 5682 identifies this first-edition Pro product as model I-00B9.
 
-The exact physical Pro VPX/VPT acquisition gate remains blocked. The VPForums showfile 15427 candidate `Tron Legacy (Stern 2011)_Bigus(MOD)4.0.vpx` is retained under `external:pinmame-vpx-sources/stern/tron-legacy-pro-2011/rejected/vpforums-showfile-15427/source` and was extracted with vpxtool `git:v0.33.3` under the corresponding rejected `analysis` and `extraction` folders. It is conclusively Limited Edition, not Pro: the script declares `cGameName = "trn_174h"`, working output 3 resets a four-drop bank through `DTBank4.SolDropUp`, and the upper-left flipper is staged from `SolLFlipper` through `LeftFlipper1` with the dedicated `SolCallback(12)` hook commented out and no D13/D14 (public 88/87) inputs—the LE control topology, not the Pro one. This candidate is explicitly rejected and retained only as negative identity evidence; it must not supply Pro coordinates or provenance. The downloaded ZIP is retained beside it under `download-archive`. The deterministic acquisition record is `reports/spatial/stern/tron-legacy-pro-2011.json`. Therefore no VPX geometry is treated as Pro evidence, and normalized spatial placements remain fail-closed until an exact Pro source is acquired and identity-checked.
+No table of the physical Pro exists in the searched collections. The VPForums showfile 15427 candidate `Tron Legacy (Stern 2011)_Bigus(MOD)4.0.vpx` is retained under `external:pinmame-vpx-sources/stern/tron-legacy-pro-2011/rejected/vpforums-showfile-15427/source` and was extracted with vpxtool `git:v0.33.3` under the corresponding rejected `analysis` and `extraction` folders. It is conclusively Limited Edition, not Pro: the script declares `cGameName = "trn_174h"`, working output 3 resets a four-drop bank through `DTBank4.SolDropUp`, and the upper-left flipper is staged from `SolLFlipper` through `LeftFlipper1` with the dedicated `SolCallback(12)` hook commented out and no D13/D14 (public 88/87) inputs—the LE control topology, not the Pro one. This candidate is explicitly rejected and retained only as negative identity evidence; it must not supply Pro coordinates or provenance. The downloaded ZIP is retained beside it under `download-archive`.
+
+## Placements
+
+Every placement is measured on the Pro itself. The coordinate frame is a flat picture of the bare Pro board, whose holes, slots and inserts give most positions directly. The manual's Pro location drawings (PDF pages 50, 52 and 54) and its rubber parts drawing (PDF page 41) are fitted to that board and supply what the board does not show: the parts under and above it. Two photographs of Pros are fitted the same way. Most positions are confirmed by a second picture, within .025 of the board's size for a measured part and within .07 for a number printed beside a part. The others have a check of their own: the back panel drawing is compared with a photograph of the lit panel, the ramp switches and flasher 29 with the Limited Edition table, the trough with its printed number, and the bulb under the FLYNN'S plastic with the size of its hole. `reports/spatial/stern/tron-legacy-pro-2011.json` lists every position, its basis and its checks.
+
+- Ramp switches 34, 35, 37 and 38 stand at the numbers the manual prints on the ramps. The retained Limited Edition table has the same four switches within .025 of them; it supplies no coordinate.
+- Trough balls 18, 19 and 20 are projected along the trough at one ball diameter each. The six back panel bulbs, the two back panel domes, the video game's flasher and flasher 29 are projected onto the playfield.
+- The general illumination has 25 bulbs in the playfield, one #555 bulb in the reflector on each slingshot plastic and six bulbs on the back panel. The wiring diagram prints ten back panel bulbs and says quantities may change during production; the Pro's own back panel assembly and a photograph of a lit Pro show six. The same circuit lights the coin door, with two bulbs in the US and three in Europe.
+- Flasher 29 (RECOGNIZER) shines through the RECOGNIZER insert in front of the three-target bank, together with lamp 44. The Recognizer model that stands on the clear plastic over the front of the disc has no lamp on a Pro; its parts list names none. The manual's location drawings show the model further forward and print the numbers 29 and 52, 53 on it.
+- Down switch 52 and up switch 53 share one placement, the middle of the four fixing points of the target bank's motor assembly. No source shows where in the assembly the two switches stand.
+- Switch 41 is placed in the middle of its beam, between the two housings at the disc's front corners.
+- The four TRON standups share one long opening on the left and face right. The four CLU and Zen rollovers, both outlanes, the inner loop and both orbits have their own slots in the board.
+- The disc motor's direction and power relays (outputs 3 and 30) and the target bank's motor relay (output 6) are small tilted relay boards under the rear of the playfield, not at the parts they control.
 
 ## Initial balls, launcher, and eject
 
@@ -609,7 +603,7 @@ Four balls occupy trough switches 18-21. Output 1 ejects through jam opto 22 tow
 
 ## Pro TRON bank and Recognizer bank
 
-Pro switches 1-4 are fixed TRON standups, not drop targets. Output 3 is therefore the disc-direction relay and must not reset or animate them. The common three-target Recognizer bank uses hit switches 49-51, output 6, down switch 52, and up switch 53. The proven 29-step recreation starts down, raises targets to Z -20, lowers them to -76, and removes target collisions near the lower endpoint. Pro has no separate moving Recognizer toy and switches 54-56/output 23 retain their Pro service-chart meanings instead of the LE motion system.
+Pro switches 1-4 are fixed TRON standups, not drop targets. Output 3 is therefore the disc-direction relay and must not reset or animate them. The common three-target Recognizer bank uses hit switches 49-51, output 6, down switch 52, and up switch 53. The proven 29-step recreation starts down, raises targets to Z -20, lowers them to -76, and removes target collisions near the lower endpoint. The Pro's Recognizer model is fixed and switches 54-56/output 23 retain their Pro service-chart meanings instead of the LE motion system.
 
 ## Spinning disc and orbit post
 
@@ -621,7 +615,7 @@ Output 12 drives the upper-left flipper used for the right ramp. The official Pr
 
 ## Lighting and edition boundary
 
-The Pro lamp map is physically different from LE: 1-35, 37-45, 48-53, 55-64, and 66 are populated; 36, 46, 47, 54, and 65 are unused. Start/Tournament are 1/2. Bumper lamps 60-62 are factory LEDs; the other populated Pro matrix positions use #555 lamps. Public custom channels 101-106 exist through the common PinMAME TRON transport but the stock Pro lacks the LE tricolor ramp assembly, so they are explicit unpopulated channels. Do not import the LE four-drop reset, moving Recognizer/sensors, LED lamp numbering, dome mapping, or ramp-light hardware.
+The Pro lamp map is physically different from LE: 1-35, 37-45, 48-53, 55-64, and 66 are populated; 36, 46, 47, 54, and 65 are unused. Start/Tournament are 1/2. Bumper lamps 60-62 are factory LEDs; 35 and 44 use #44 bulbs; the other populated Pro matrix positions use #555 bulbs. Public custom channels 101-106 exist through the common PinMAME TRON transport but the stock Pro lacks the LE tricolor ramp assembly, so they are explicit unpopulated channels. Do not import the LE four-drop reset, moving Recognizer/sensors, LED lamp numbering, dome mapping, or ramp-light hardware.
 
 ## Author construction checklist
 
@@ -631,7 +625,9 @@ The Pro lamp map is physically different from LE: 1-35, 37-45, 48-53, 55-64, and
 
 ## Sources
 
-- `manual.tron-legacy-pro-le.2011`: official Stern manual, SHA-256 `1212d9f1f5bdb33e9b248299d0e1693ad1103f82129234a1348f0aa8edd47e84`; Pro switches/coils/lamps PDF pages 49/51/53 and location maps 50/52/54.
+- `manual.tron-legacy-pro-le.2011`: official Stern manual, SHA-256 `1212d9f1f5bdb33e9b248299d0e1693ad1103f82129234a1348f0aa8edd47e84`; Pro switches/coils/lamps PDF pages 49/51/53, location maps 50/52/54, Recognizer assembly 23, back panel assembly 28, playfield drawing without domes 41 and general illumination wiring 94.
+- `scan.tron-legacy-pro.bare-playfield` and the `photo.tron-legacy-pro` sources: the bare board and seven photographs of Pros, retained under `external:pinmame-manuals/by-machine/stern.tron-legacy-pro.2011`.
+- `vpx-table.tron-legacy-le-v11`: Limited Edition table, a second reading of ramp switches 34, 35, 37 and 38 and of flasher 29 only.
 - `vpx.tron-legacy-le-vpm-1.1.4`: known-working shared-hardware reference at revision `0c036bb61b4b4e8c778c37559f6795df8cd1521e`, SHA-256 `d257913fb05fa054bbf15a8605d4b9b3af2887514355784cbfbc5c92a36adfcc`.
 - `runtime.tron-legacy-pro.boot-start`: exact `trn_174` harness with the shared target bank initialized down on switch 52, SHA-256 `51af7aa06cbdd8286101a9dba0b8d2376f957d14a9ae6b0172ed6806683be490`.
 - `pinmame.core.4ec52ff0ac13`: pinned SAM transport, driver family, DMD, GI, tricolor address allocation, and game-on output.
@@ -719,13 +715,13 @@ def runtime_evidence(limited_edition: bool) -> dict[str, object]:
 
 
 def main() -> None:
-	write_json(spatial_partial_path(ROOT / "machines/partial/stern/tron-legacy-pro-2011.json"), fail_closed_spatial_partial(build(False)))
-	write_json(ROOT / "reports/spatial/stern/tron-legacy-pro-2011.json", pro_extraction_report())
+	from curate_tron_pro_spatial import promote as promote_pro, verify_external
+	verify_external(ROOT)
 	write_json(ROOT / "evidence/runtime/sam/tron-legacy-pro-boot-start.json", runtime_evidence(False))
 	write_json(ROOT / "evidence/runtime/sam/tron-legacy-limited-edition-boot-start.json", runtime_evidence(True))
-	write_text(ROOT / "knowledge/stern/tron-legacy-pro-2011.md", fail_closed_spatial_knowledge("stern.tron-legacy-pro.2011", PRO_KNOWLEDGE))
 	from curate_tron_le_spatial import promote as promote_limited_edition
 	promote_limited_edition()
+	promote_pro()
 
 
 if __name__ == "__main__":

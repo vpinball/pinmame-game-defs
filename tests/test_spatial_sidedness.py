@@ -106,6 +106,13 @@ KNOWN_INVERSIONS: dict[str, dict[tuple[str, str], str]] = {
 			"at the far right of the playfield frame and 47 well to its left, and the retained VPW 1.01 "
 			"table's sw57 and sw47 trigger objects sit at the same two places (x = 0.907 and 0.456).",
 	},
+	"stern.tron-legacy-pro.2011": {
+		("switch.left-ramp-exit", "switch.right-ramp-exit"):
+			"CORRECT: (verified 2026-12-24) each ramp is named for its entrance and ends on the other "
+			"side. The manual's Pro switch location drawing (PDF page 50) prints 34, the right ramp's "
+			"exit, at the left edge and 37, the left ramp's exit, right of centre. The retained Limited "
+			"Edition table, whose ramps are the same, has its sw34 and sw37 triggers within .025 of both.",
+	},
 	"stern.the-walking-dead-premium-limited-edition.2014": {
 		("switch.left-ramp-exit", "switch.right-ramp-exit"):
 			"CORRECT: same crossing-ramp geometry as the Pro edition above. Both editions share "
@@ -270,6 +277,19 @@ class DeviceAssemblyCoLocationTests(unittest.TestCase):
 				"slingshots) want ~0.02, while scoop/VUK/popper/eject-hole assemblies genuinely "
 				"want ~0.05. The Premium sibling collapses both onto one object, so the editions "
 				"legitimately differ here.",
+		},
+		"stern.tron-legacy-pro.2011": {
+			("switch.video-game-eject", "device.video-game-eject"):
+				"CORRECT: verified 2026-12-24. The switch is placed at the scoop's opening, measured on the scan of "
+				"the bare board. The manual's location drawings (PDF pages 50 and 52) show the coil in front of the "
+				"opening and to its left.",
+			**{
+				(f"switch.{side}-slingshot", f"device.{side}-slingshot"):
+					"CORRECT: verified 2026-12-24. The switch has two contacts, one behind each end of the "
+					"rubber, and the test compares the first. The manual's location drawings show the coil "
+					"behind the middle of the rubber, nearer the centre of the board."
+				for side in ("left", "right")
+			},
 		},
 		"gottlieb.joker-poker.1978": {
 			("switch.outhole", "coil.outhole"):

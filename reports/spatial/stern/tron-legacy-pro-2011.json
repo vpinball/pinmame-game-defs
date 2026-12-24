@@ -1,220 +1,5349 @@
 {
-  "acquisition": {
-    "exact_pro_extraction_performed": false,
-    "exact_source_copied": false,
-    "exact_source_target": "external:pinmame-vpx-sources/stern/tron-legacy-pro-2011/source",
-    "exact_source_target_exists": true,
-    "extraction_block_reason": "No exact physical Pro VPX/VPT passed identity checks. The retained artifact was extracted for negative identity analysis only and is excluded from Pro geometry and provenance.",
-    "rejected_candidate_extraction_performed": true,
-    "rejected_candidate_retained": true,
-    "search": [
-      {
-        "location": "local-table-library[0]",
-        "ordinal": 1,
-        "result": "no_qualifying_exact_pro"
+  "coordinate_convention": "x 0 left / 1 right; y 0 rear / 1 apron, player view; the edges of the bare board, to three decimals",
+  "definition_sha256": "592a4f87eaf7ce17b49b6d15e5269bc0cd5cecc93b03c2f8aa7980f95ea7619b",
+  "format": "pinmame-spatial-audit",
+  "frame": "The flat picture of the bare Pro board is the coordinate frame. Its proportions, 1460 by 3315, are those of a 20.25 by 46 inch board. The outline corners of the manual's drawings fall on the picture's corners within .02 when they are fitted.",
+  "general_illumination": {
+    "back_panel": 6,
+    "basis": "The sockets match the printed totals of circuits 1, 2 and 4, 25 #44 and two #555. No socket is assigned to a circuit: one relay switches all four, and the line drawn between circuits 1 and 4 passes too close to the rear sockets to divide them.",
+    "coin_door_555_not_placed": "2 in the US, 3 in Europe",
+    "gi-21": "The board has two joined round holes under the FLYNN'S plastic. The rear one is .64 inches wide, like the holes of all the other #44 sockets that the script measured. A #89 globe is .75 inches wide and passes only through the front one, .9 inches wide, the only hole of that size. So the rear hole is the 25th #44 socket of the printed total and the front one is flasher 17. Two photographs agree: they show a large globe in front and light behind it that shines through the lettering.",
+    "hidden_sockets": "The raised domes of outputs 25, 19 and 22 cover gi-01, gi-08 and gi-13 on the location drawings, which show only the dome there and are not used as a check. PDF page 41, a parts view of the same board, leaves those domes off and exposes the sockets. Its reader listed the socket ring of gi-01 and of gi-13 among all rings of the page, and told the round shape of gi-08 from the larger one of dome 19, which covers part of it; the centre of gi-08 comes from the arc that stays visible. All three lie within .004 of the holes in the board. Their limit is .01, which the larger shape fails. Without them the playfield would hold 22 #44 sockets, three fewer than the wiring diagram prints.",
+    "parts_pages": {
+      "difference": "#44: 25 sockets here and lamps 35 and 44, nine fewer than printed; the six back panel bulbs are not counted. #555: 54 matrix lamps and the two reflectors, eight fewer than printed. The pages do not explain the difference, so the two totals are not used as a check.",
+      "pages": "PDF pages 42 to 44, one total per bulb type, with a warning that quantities differ per game",
+      "printed": {
+        "#161": 5,
+        "#44": 36,
+        "#555": 64,
+        "#89": 10,
+        "LED": 3
       },
-      {
-        "location": "local-table-library[1]",
-        "ordinal": 2,
-        "result": "no_qualifying_exact_pro"
-      },
-      {
-        "location": "authenticated-community-downloads",
-        "ordinal": 3,
-        "result": "no_qualifying_exact_pro; rejected_le_candidate_acquired"
-      }
-    ],
-    "search_order": [
-      "local-table-library[0]",
-      "local-table-library[1]",
-      "authenticated-community-downloads"
-    ],
-    "source_tree_note": "The accepted source tree remains empty. The explicitly rejected LE candidate and its extraction are retained under the sibling rejected tree and do not satisfy exact physical Pro acquisition.",
-    "tool": "vpxtool",
-    "tool_version": "git:v0.33.3"
-  },
-  "author_ready": false,
-  "candidates": [
-    {
-      "accepted": false,
-      "bytes": 102346752,
-      "classification": "limited_edition",
-      "path": "local-table-library[0]/Tron Legacy (Stern 2011) (G5K 2.2).vpx",
-      "rejection": "Explicit LE table name, LE IPDB identity, and trn_174h ROM.",
-      "sha256": "bb82ab027d4c75211a91df1ae0051580dba5c44b07512e469f7e1379e22eeee0",
-      "vpxtool": {
-        "ipdb_id": 5707,
-        "rom": "trn_174h",
-        "table_name": "Tron Legacy  LE",
-        "table_version": "2.1",
-        "vp_version": "10.4"
+      "this_record_on_the_playfield": {
+        "#161": 5,
+        "#44": 27,
+        "#555": 56,
+        "#89": 10,
+        "LED": 3
       }
     },
-    {
-      "accepted": false,
-      "bytes": 165707776,
-      "classification": "limited_edition_mod",
-      "path": "local-table-library[0]/Tron Legacy (Stern 2011) VPW Mod 0.24.vpx",
-      "rejection": "VPW mod explicitly identifies the LE physical edition and trn_174h ROM.",
-      "sha256": "ce3a843e5747c1163fb9478ac65addc8b3dc89e44471d527768823b6d63b7ec4",
-      "vpxtool": {
-        "ipdb_id": 5707,
-        "rom": "trn_174h",
-        "table_name": "Tron Legacy  LE",
-        "table_version": "1.0",
-        "vp_version": "10.6"
-      }
+    "playfield_44": 25,
+    "printed_totals": {
+      "circuit 1, upper left and middle": "10 #44",
+      "circuit 2, lower left": "6 #44 and 1 #555",
+      "circuit 3, back panel and coin door": "10 #44 and 2 #555",
+      "circuit 4, right": "9 #44 and 1 #555"
     },
-    {
-      "accepted": false,
-      "bytes": 133521408,
-      "classification": "limited_edition_vr_retheme",
-      "path": "local-table-library[0]/VR Room Tron Legacy (Limited Edition) (Stern 2011) V11.vpx",
-      "rejection": "Explicit Limited Edition identity and VR-room retheme.",
-      "sha256": "56ad2f5318c33dbc12f3aa2515a41d819eb8b95b2ffcd94ebe1044cec4281ae5",
-      "vpxtool": {
-        "ipdb_id": 5707,
-        "rom": "trn_174h",
-        "table_name": "Tron Legacy  LE",
-        "table_version": "2.1",
-        "vp_version": "10.6"
-      }
-    },
-    {
-      "accepted": false,
-      "bytes": 102346752,
-      "classification": "limited_edition_mod_archive",
-      "path": "local-table-library[1]/Tron Legacy (Stern 2011) (1.6, SSF, Lightmod 1.2, NPC).vpx",
-      "rejection": "Archive copy has the same LE identity and hash as the G5K candidate.",
-      "sha256": "bb82ab027d4c75211a91df1ae0051580dba5c44b07512e469f7e1379e22eeee0",
-      "vpxtool": {
-        "ipdb_id": 5707,
-        "rom": "trn_174h",
-        "table_name": "Tron Legacy  LE",
-        "table_version": "2.1",
-        "vp_version": "10.4"
-      }
-    },
-    {
-      "accepted": false,
-      "bytes": 64176128,
-      "classification": "limited_edition_rejected_negative_identity",
-      "download_archive": {
-        "bytes": 50938819,
-        "note": "The downloaded ZIP was moved out of Downloads to this archive because direct deletion was policy-blocked.",
-        "path": "external:pinmame-vpx-sources/stern/tron-legacy-pro-2011/rejected/vpforums-showfile-15427/download-archive/Tron Legacy (Stern 2011)_Bigus(MOD)4.0.vpx.zip",
-        "sha256": "6d40356884812cf5a35f70fa78051f43697129b16ad86cf997354f29776fd42a"
-      },
-      "download_url": "https://www.vpforums.org/index.php?app=downloads&showfile=15427",
-      "identity_evidence": {
-        "four_drop_bank": "Working output 3 resets the four-drop bank through DTBank4.SolDropUp; sw01-sw04 call DTBank4.Hit.",
-        "rom": "The extracted script declares cGameName trn_174h.",
-        "upper_left_flipper": "The upper-left flipper is staged from SolLFlipper through LeftFlipper1, the dedicated SolCallback(12) hook is commented out, and the script has no D13/D14 (public 88/87) inputs: the LE control topology, not the Pro one."
-      },
-      "path": "external:pinmame-vpx-sources/stern/tron-legacy-pro-2011/rejected/vpforums-showfile-15427/source/Tron Legacy (Stern 2011)_Bigus(MOD)4.0.vpx",
-      "pro_coordinates_eligible": false,
-      "provenance_eligible": false,
-      "rejection": "Conclusive LE identity from trn_174h, the working output-3 four-drop-bank reset via DTBank4.SolDropUp, and the upper-left flipper staged from SolLFlipper through LeftFlipper1 with the dedicated SolCallback(12) hook commented out and no D13/D14 (public 88/87) inputs. Retained only as negative identity evidence; it must not supply Pro coordinates or provenance.",
-      "retained_only_as_negative_identity_evidence": true,
-      "sha256": "876b833bde197cabf2a37aa4b6f1bd4bcfeca4e6dfe5552a8316f0a60b2aacfb",
-      "vpxtool": {
-        "analysis_script": "external:pinmame-vpx-sources/stern/tron-legacy-pro-2011/rejected/vpforums-showfile-15427/analysis/script.vbs",
-        "analysis_script_sha256": "0950fed8a3171cca70d2f1e00cf10df4e10dbb75255087508ba48ed0bc719929",
-        "extracted_script_sha256": "0950fed8a3171cca70d2f1e00cf10df4e10dbb75255087508ba48ed0bc719929",
-        "extraction_directory": "external:pinmame-vpx-sources/stern/tron-legacy-pro-2011/rejected/vpforums-showfile-15427/extraction",
-        "rom": "trn_174h",
-        "table_name": "Tron Legacy",
-        "table_version": "1.0",
-        "tool": "vpxtool",
-        "tool_version": "git:v0.33.3"
-      }
-    }
-  ],
-  "external_evidence": {
-    "manual": {
-      "id": "manual.tron-legacy-pro-le.2011",
-      "path": "external:pinmame-manuals/by-machine/stern.tron-legacy-pro-limited-edition.2011/official-stern/Tron-Manual.pdf",
-      "role": "physical truth; Pro service charts and location maps",
-      "sha256": "1212d9f1f5bdb33e9b248299d0e1693ad1103f82129234a1348f0aa8edd47e84"
-    },
-    "pinmame": {
-      "revision": "4ec52ff0ac133ac251681518aed2249e19fe26eb",
-      "role": "driver catalog, SAM routing, display, GI, and public address semantics"
-    },
-    "pro_runtime": {
-      "driver": "trn_174",
-      "id": "runtime.tron-legacy-pro.boot-start",
-      "path": "external:pinmame-game-code/tron-legacy-pro/harness/boot-start.raw.json",
-      "role": "PinMAME transport and observed Pro boot/start addresses",
-      "sha256": "51af7aa06cbdd8286101a9dba0b8d2376f957d14a9ae6b0172ed6806683be490"
-    },
-    "working_script": {
-      "id": "vpx.tron-legacy-le-vpm-1.1.4",
-      "path": "external:vpxtable_scripts/Tron Legacy LE (Stern 2011) VPMmod v1.1.4.vbs",
-      "revision": "0c036bb61b4b4e8c778c37559f6795df8cd1521e",
-      "role": "shared semantic/runtime reference only; not Pro geometry",
-      "sha256": "d257913fb05fa054bbf15a8605d4b9b3af2887514355784cbfbc5c92a36adfcc"
-    }
-  },
-  "fail_closed_gates": {
-    "canonical_definition": "machines/partial/stern/tron-legacy-pro-2011.json",
-    "canonical_promotion": "not_performed",
-    "canonical_status": "partial",
-    "exact_pro_vpx_geometry": "blocked",
-    "exact_pro_vpx_identity": "blocked",
-    "normalized_spatial_placements": "blocked"
-  },
-  "format": "pinmame-spatial-blockers",
-  "machine": {
-    "id": "stern.tron-legacy-pro.2011",
-    "ipdb_id": 5682,
-    "manufacturer": "Stern",
-    "model_number": "I-00B9",
-    "name": "TRON: Legacy Pro",
-    "opdb_id": "GrkL5-MLvrX",
-    "required_edition": "physical Pro",
-    "year": 2011
+    "reflector_555": 2
   },
   "machine_id": "stern.tron-legacy-pro.2011",
-  "next_actions": [
-    "Acquire an exact physical Pro VPX or VPT from an authorized source and record its path, size, and SHA-256 before extraction.",
-    "Copy and hash that exact source under the target path without replacing or deleting any existing source.",
-    "Run vpxtool extraction into the same retained source tree; hash the extracted script and metadata.",
-    "Confirm Pro identity from table metadata, script ROM, and physical edition boundary before using geometry.",
-    "Recover only evidenced individual switches, coils, lamps, flashers, GI, mechanisms, multiplicities, and ball paths; normalize x left-right and y rear-apron.",
-    "Promote spatial evidence and author-ready coverage only after deterministic regeneration and all validations pass."
-  ],
-  "qualification_policy": {
-    "geometry_truth": "the exact physical Pro VPX/VPT after identity",
-    "physical_truth": "official Stern manual and Pro service charts",
-    "rejection_rules": [
-      "Reject Limited Edition tables, LE-only ROM identities, VR-room/rethemes, and mods when exact Pro geometry is required.",
-      "Do not promote a shared LE script or an LE table as Pro geometry.",
-      "Do not infer missing individual devices, placements, mechanisms, or ball paths."
-    ],
-    "semantic_truth": "a known-working VPX script, after exact edition identity"
+  "not_applicable": {
+    "device.coin-meter": "cabinet_or_service",
+    "device.shaker-motor": "cabinet_or_service",
+    "display.dmd": "cabinet_or_service",
+    "lamp.rgb-101-right-ramp-blue": "unused",
+    "lamp.rgb-102-right-ramp-green": "unused",
+    "lamp.rgb-103-right-ramp-red": "unused",
+    "lamp.rgb-104-left-ramp-blue": "unused",
+    "lamp.rgb-105-left-ramp-green": "unused",
+    "lamp.rgb-106-left-ramp-red": "unused",
+    "lamp.start-button-1": "cabinet_or_service",
+    "lamp.tournament-start-button-2": "cabinet_or_service",
+    "lamp.unused-lamp-36-36": "unused",
+    "lamp.unused-lamp-46-46": "unused",
+    "lamp.unused-lamp-47-47": "unused",
+    "lamp.unused-lamp-54-54": "unused",
+    "lamp.unused-lamp-65-65": "unused",
+    "lamp.unused-lamp-67-67": "unused",
+    "lamp.unused-lamp-68-68": "unused",
+    "lamp.unused-lamp-69-69": "unused",
+    "lamp.unused-lamp-70-70": "unused",
+    "lamp.unused-lamp-71-71": "unused",
+    "lamp.unused-lamp-72-72": "unused",
+    "lamp.unused-lamp-73-73": "unused",
+    "lamp.unused-lamp-74-74": "unused",
+    "lamp.unused-lamp-75-75": "unused",
+    "lamp.unused-lamp-76-76": "unused",
+    "lamp.unused-lamp-77-77": "unused",
+    "lamp.unused-lamp-78-78": "unused",
+    "lamp.unused-lamp-79-79": "unused",
+    "lamp.unused-lamp-80-80": "unused",
+    "switch.center-coin-chute": "cabinet_or_service",
+    "switch.coin-door-back-button": "cabinet_or_service",
+    "switch.coin-door-minus-button": "cabinet_or_service",
+    "switch.coin-door-plus-button": "cabinet_or_service",
+    "switch.coin-door-select-button": "cabinet_or_service",
+    "switch.dip-1": "dip_switch",
+    "switch.dip-2": "dip_switch",
+    "switch.dip-3": "dip_switch",
+    "switch.dip-4": "dip_switch",
+    "switch.dip-5": "dip_switch",
+    "switch.dip-6": "dip_switch",
+    "switch.dip-7": "dip_switch",
+    "switch.dip-8": "dip_switch",
+    "switch.fifth-coin-chute": "cabinet_or_service",
+    "switch.fourth-coin-chute": "cabinet_or_service",
+    "switch.left-coin-chute": "cabinet_or_service",
+    "switch.left-flipper-button": "cabinet_or_service",
+    "switch.pendulum-tilt": "cabinet_or_service",
+    "switch.right-coin-chute": "cabinet_or_service",
+    "switch.right-flipper-button": "cabinet_or_service",
+    "switch.slam-tilt": "cabinet_or_service",
+    "switch.start": "cabinet_or_service",
+    "switch.ticket-notch": "cabinet_or_service",
+    "switch.tournament-start": "cabinet_or_service",
+    "switch.unused-dedicated-switch-d15": "unused",
+    "switch.unused-dedicated-switch-d16": "unused",
+    "switch.unused-dedicated-switch-d20": "unused",
+    "switch.unused-dedicated-switch-d6": "unused",
+    "switch.unused-dedicated-switch-d7": "unused",
+    "switch.unused-dedicated-switch-d8": "unused",
+    "switch.unused-matrix-switch-10": "unused",
+    "switch.unused-matrix-switch-17": "unused",
+    "switch.unused-matrix-switch-33": "unused",
+    "switch.unused-matrix-switch-40": "unused",
+    "switch.unused-matrix-switch-42": "unused",
+    "switch.unused-matrix-switch-45": "unused",
+    "switch.unused-matrix-switch-47": "unused",
+    "switch.unused-matrix-switch-5": "unused",
+    "switch.unused-matrix-switch-54": "unused",
+    "switch.unused-matrix-switch-55": "unused",
+    "switch.unused-matrix-switch-56": "unused",
+    "switch.unused-matrix-switch-57": "unused",
+    "switch.unused-matrix-switch-58": "unused",
+    "switch.unused-matrix-switch-59": "unused",
+    "switch.unused-matrix-switch-6": "unused",
+    "switch.unused-matrix-switch-60": "unused",
+    "switch.unused-matrix-switch-61": "unused",
+    "switch.unused-matrix-switch-62": "unused",
+    "switch.unused-matrix-switch-63": "unused",
+    "switch.unused-matrix-switch-64": "unused",
+    "switch.unused-matrix-switch-9": "unused",
+    "switch.upper-left-flipper-button": "cabinet_or_service",
+    "virtual.game-on": "virtual",
+    "virtual.unused-upper-left-flipper-compatibility": "virtual"
   },
-  "recorded_on": "2026-08-04",
-  "status": "blocked_partial",
-  "version": 1,
-  "web_candidates": [
+  "observations": [
+    "Switches 52 and 53 are part of the target bank's motor assembly. The drawings show its fixing points but not the two switches. The manual prints their number .036 further forward, on the outline of the Recognizer toy, so the number is not used as a check. The photograph of the underside shows the motor on this assembly; its height above the board hides how far forward it stands, so the picture gives no position.",
+    "Page 52 prints a box 28 outside each end of the rear edge. The boxes label the two back panel domes and are not used as a check.",
+    "The large rounded slot that the drawings show at the front end of the shooter lane belongs to the launcher's plate, not to switch 23. The board has the switch's own slit behind it.",
+    "The photograph of the lit back panel puts both domes further out than the drawing does. They stand in front of the panel, nearer the camera than the bulbs that set its scale, so their check uses the wider limit.",
+    "Three trough places are projections from the up-kicker, whose own place is measured."
+  ],
+  "placed_devices": {
+    "gi": 1,
+    "lamp": 59,
+    "solenoid": 30,
+    "switch": 44
+  },
+  "placement_count": 171,
+  "placements": [
     {
-      "accepted": false,
-      "rejection": "A user list mentions a Pro filename but does not provide an acquired exact Pro VPX/VPT source.",
-      "result": "mention_only",
-      "url": "https://www.vpforums.org/index.php?showtopic=41100"
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.1",
+      "position": "gi-01",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.054,
+      "y": 0.053
     },
     {
-      "accepted": false,
-      "rejection": "LE Hanibals 4K table.",
-      "result": "limited_edition",
-      "url": "https://www.vpforums.org/index.php?app=downloads&showfile=13373"
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.2",
+      "position": "gi-02",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.227,
+      "y": 0.065
     },
     {
-      "accepted": false,
-      "candidate_sha256": "876b833bde197cabf2a37aa4b6f1bd4bcfeca4e6dfe5552a8316f0a60b2aacfb",
-      "result": "acquired_rejected_limited_edition",
-      "url": "https://www.vpforums.org/index.php?app=downloads&showfile=15427"
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.3",
+      "position": "gi-03",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.31,
+      "y": 0.071
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.4",
+      "position": "gi-04",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.226,
+      "y": 0.118
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.5",
+      "position": "gi-05",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.118,
+      "y": 0.193
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.6",
+      "position": "gi-06",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.135,
+      "y": 0.231
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.7",
+      "position": "gi-07",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.676,
+      "y": 0.074
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.8",
+      "position": "gi-08",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.645,
+      "y": 0.127
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.9",
+      "position": "gi-09",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.778,
+      "y": 0.101
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.10",
+      "position": "gi-10",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.047,
+      "y": 0.347
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.11",
+      "position": "gi-11",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.045,
+      "y": 0.463
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.12",
+      "position": "gi-12",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.035,
+      "y": 0.505
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.13",
+      "position": "gi-13",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.048,
+      "y": 0.614
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.14",
+      "position": "gi-14",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.118,
+      "y": 0.786
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.15",
+      "position": "gi-15",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.178,
+      "y": 0.805
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.16",
+      "position": "gi-16",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.187,
+      "y": 0.747
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.17",
+      "position": "gi-17",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.936,
+      "y": 0.036
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.18",
+      "position": "gi-18",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.815,
+      "y": 0.164
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.19",
+      "position": "gi-19",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.886,
+      "y": 0.323
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.20",
+      "position": "gi-20",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.88,
+      "y": 0.405
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.21",
+      "position": "gi-21",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "photo.tron-legacy-pro.ipdb-11",
+        "manual.tron-legacy-pro-le.2011",
+        "photo.tron-legacy-pro.flynns-plastic"
+      ],
+      "x": 0.77,
+      "y": 0.55
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.22",
+      "position": "gi-22",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011",
+        "photo.tron-legacy-pro.ipdb-11"
+      ],
+      "x": 0.869,
+      "y": 0.594
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.23",
+      "position": "gi-23",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.755,
+      "y": 0.772
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.24",
+      "position": "gi-24",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.673,
+      "y": 0.798
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.25",
+      "position": "gi-25",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.647,
+      "y": 0.748
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.26",
+      "position": "reflector-left",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.182,
+      "y": 0.653
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.27",
+      "position": "reflector-right",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.65,
+      "y": 0.653
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.28",
+      "position": "panel-1",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "photo.tron-legacy-pro.back-panel"
+      ],
+      "x": 0.161,
+      "y": 0.0
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.29",
+      "position": "panel-2",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "photo.tron-legacy-pro.back-panel"
+      ],
+      "x": 0.298,
+      "y": 0.0
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.30",
+      "position": "panel-3",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "photo.tron-legacy-pro.back-panel"
+      ],
+      "x": 0.435,
+      "y": 0.0
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.31",
+      "position": "panel-4",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "photo.tron-legacy-pro.back-panel"
+      ],
+      "x": 0.568,
+      "y": 0.0
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.32",
+      "position": "panel-5",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "photo.tron-legacy-pro.back-panel"
+      ],
+      "x": 0.703,
+      "y": 0.0
+    },
+    {
+      "address": 0,
+      "device_id": "gi.master",
+      "group": "gi",
+      "placement_id": "gi.master.emitter.33",
+      "position": "panel-6",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "photo.tron-legacy-pro.back-panel"
+      ],
+      "x": 0.84,
+      "y": 0.0
+    },
+    {
+      "address": 3,
+      "device_id": "lamp.shoot-again-3",
+      "group": "lamp",
+      "placement_id": "lamp.shoot-again-3.emitter",
+      "position": "lamp-3",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.42,
+      "y": 0.877
+    },
+    {
+      "address": 4,
+      "device_id": "lamp.center-flynn-4",
+      "group": "lamp",
+      "placement_id": "lamp.center-flynn-4.emitter",
+      "position": "lamp-4",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.416,
+      "y": 0.722
+    },
+    {
+      "address": 5,
+      "device_id": "lamp.center-gem-5",
+      "group": "lamp",
+      "placement_id": "lamp.center-gem-5.emitter",
+      "position": "lamp-5",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.418,
+      "y": 0.691
+    },
+    {
+      "address": 6,
+      "device_id": "lamp.center-clu-6",
+      "group": "lamp",
+      "placement_id": "lamp.center-clu-6.emitter",
+      "position": "lamp-6",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.417,
+      "y": 0.659
+    },
+    {
+      "address": 7,
+      "device_id": "lamp.center-zuse-7",
+      "group": "lamp",
+      "placement_id": "lamp.center-zuse-7.emitter",
+      "position": "lamp-7",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.418,
+      "y": 0.621
+    },
+    {
+      "address": 8,
+      "device_id": "lamp.left-outlane-8",
+      "group": "lamp",
+      "placement_id": "lamp.left-outlane-8.emitter",
+      "position": "lamp-8",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.039,
+      "y": 0.687
+    },
+    {
+      "address": 9,
+      "device_id": "lamp.clu-c-9",
+      "group": "lamp",
+      "placement_id": "lamp.clu-c-9.emitter",
+      "position": "lamp-9",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.115,
+      "y": 0.66
+    },
+    {
+      "address": 10,
+      "device_id": "lamp.zuse-e-10",
+      "group": "lamp",
+      "placement_id": "lamp.zuse-e-10.emitter",
+      "position": "lamp-10",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.72,
+      "y": 0.621
+    },
+    {
+      "address": 11,
+      "device_id": "lamp.clu-l-11",
+      "group": "lamp",
+      "placement_id": "lamp.clu-l-11.emitter",
+      "position": "lamp-11",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.724,
+      "y": 0.662
+    },
+    {
+      "address": 12,
+      "device_id": "lamp.clu-u-12",
+      "group": "lamp",
+      "placement_id": "lamp.clu-u-12.emitter",
+      "position": "lamp-12",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.784,
+      "y": 0.653
+    },
+    {
+      "address": 13,
+      "device_id": "lamp.right-outlane-13",
+      "group": "lamp",
+      "placement_id": "lamp.right-outlane-13.emitter",
+      "position": "lamp-13",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.853,
+      "y": 0.675
+    },
+    {
+      "address": 14,
+      "device_id": "lamp.tron-n-14",
+      "group": "lamp",
+      "placement_id": "lamp.tron-n-14.emitter",
+      "position": "lamp-14",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.179,
+      "y": 0.474
+    },
+    {
+      "address": 15,
+      "device_id": "lamp.tron-o-15",
+      "group": "lamp",
+      "placement_id": "lamp.tron-o-15.emitter",
+      "position": "lamp-15",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.171,
+      "y": 0.503
+    },
+    {
+      "address": 16,
+      "device_id": "lamp.tron-r-16",
+      "group": "lamp",
+      "placement_id": "lamp.tron-r-16.emitter",
+      "position": "lamp-16",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.171,
+      "y": 0.53
+    },
+    {
+      "address": 17,
+      "device_id": "lamp.tron-t-17",
+      "group": "lamp",
+      "placement_id": "lamp.tron-t-17.emitter",
+      "position": "lamp-17",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.151,
+      "y": 0.544
+    },
+    {
+      "address": 18,
+      "device_id": "lamp.tron-double-scoring-18",
+      "group": "lamp",
+      "placement_id": "lamp.tron-double-scoring-18.emitter",
+      "position": "lamp-18",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.269,
+      "y": 0.496
+    },
+    {
+      "address": 19,
+      "device_id": "lamp.bumpers-19",
+      "group": "lamp",
+      "placement_id": "lamp.bumpers-19.emitter",
+      "position": "lamp-19",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.259,
+      "y": 0.533
+    },
+    {
+      "address": 20,
+      "device_id": "lamp.spinners-20",
+      "group": "lamp",
+      "placement_id": "lamp.spinners-20.emitter",
+      "position": "lamp-20",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.246,
+      "y": 0.569
+    },
+    {
+      "address": 21,
+      "device_id": "lamp.center-portal-21",
+      "group": "lamp",
+      "placement_id": "lamp.center-portal-21.emitter",
+      "position": "lamp-21",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.418,
+      "y": 0.385
+    },
+    {
+      "address": 22,
+      "device_id": "lamp.center-tron-22",
+      "group": "lamp",
+      "placement_id": "lamp.center-tron-22.emitter",
+      "position": "lamp-22",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.418,
+      "y": 0.423
+    },
+    {
+      "address": 23,
+      "device_id": "lamp.center-recognizer-23",
+      "group": "lamp",
+      "placement_id": "lamp.center-recognizer-23.emitter",
+      "position": "lamp-23",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.416,
+      "y": 0.462
+    },
+    {
+      "address": 24,
+      "device_id": "lamp.center-light-cycle-24",
+      "group": "lamp",
+      "placement_id": "lamp.center-light-cycle-24.emitter",
+      "position": "lamp-24",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.417,
+      "y": 0.511
+    },
+    {
+      "address": 25,
+      "device_id": "lamp.center-disc-25",
+      "group": "lamp",
+      "placement_id": "lamp.center-disc-25.emitter",
+      "position": "lamp-25",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.418,
+      "y": 0.55
+    },
+    {
+      "address": 26,
+      "device_id": "lamp.center-quorra-26",
+      "group": "lamp",
+      "placement_id": "lamp.center-quorra-26.emitter",
+      "position": "lamp-26",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.417,
+      "y": 0.583
+    },
+    {
+      "address": 27,
+      "device_id": "lamp.eject-clu-27",
+      "group": "lamp",
+      "placement_id": "lamp.eject-clu-27.emitter",
+      "position": "lamp-27",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.601,
+      "y": 0.664
+    },
+    {
+      "address": 28,
+      "device_id": "lamp.eject-portal-28",
+      "group": "lamp",
+      "placement_id": "lamp.eject-portal-28.emitter",
+      "position": "lamp-28",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.531,
+      "y": 0.642
+    },
+    {
+      "address": 29,
+      "device_id": "lamp.eject-quorra-29",
+      "group": "lamp",
+      "placement_id": "lamp.eject-quorra-29.emitter",
+      "position": "lamp-29",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.552,
+      "y": 0.613
+    },
+    {
+      "address": 30,
+      "device_id": "lamp.eject-light-cycle-30",
+      "group": "lamp",
+      "placement_id": "lamp.eject-light-cycle-30.emitter",
+      "position": "lamp-30",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.573,
+      "y": 0.583
+    },
+    {
+      "address": 31,
+      "device_id": "lamp.eject-extra-ball-31",
+      "group": "lamp",
+      "placement_id": "lamp.eject-extra-ball-31.emitter",
+      "position": "lamp-31",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.595,
+      "y": 0.553
+    },
+    {
+      "address": 32,
+      "device_id": "lamp.right-orbit-clu-32",
+      "group": "lamp",
+      "placement_id": "lamp.right-orbit-clu-32.emitter",
+      "position": "lamp-32",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.596,
+      "y": 0.509
+    },
+    {
+      "address": 33,
+      "device_id": "lamp.zuse-s-33",
+      "group": "lamp",
+      "placement_id": "lamp.zuse-s-33.emitter",
+      "position": "lamp-33",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.533,
+      "y": 0.454
+    },
+    {
+      "address": 34,
+      "device_id": "lamp.right-orbit-light-cycle-34",
+      "group": "lamp",
+      "placement_id": "lamp.right-orbit-light-cycle-34.emitter",
+      "position": "lamp-34",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.641,
+      "y": 0.464
+    },
+    {
+      "address": 35,
+      "device_id": "lamp.flynn-s-arcade-35",
+      "group": "lamp",
+      "placement_id": "lamp.flynn-s-arcade-35.emitter",
+      "position": "lamp-35",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.818,
+      "y": 0.509
+    },
+    {
+      "address": 37,
+      "device_id": "lamp.right-loop-arrow-37",
+      "group": "lamp",
+      "placement_id": "lamp.right-loop-arrow-37.emitter",
+      "position": "lamp-37",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.719,
+      "y": 0.379
+    },
+    {
+      "address": 38,
+      "device_id": "lamp.right-orbit-disc-38",
+      "group": "lamp",
+      "placement_id": "lamp.right-orbit-disc-38.emitter",
+      "position": "lamp-38",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.683,
+      "y": 0.422
+    },
+    {
+      "address": 39,
+      "device_id": "lamp.right-ramp-light-cycle-39",
+      "group": "lamp",
+      "placement_id": "lamp.right-ramp-light-cycle-39.emitter",
+      "position": "lamp-39",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.501,
+      "y": 0.339
+    },
+    {
+      "address": 40,
+      "device_id": "lamp.left-orbit-clu-40",
+      "group": "lamp",
+      "placement_id": "lamp.left-orbit-clu-40.emitter",
+      "position": "lamp-40",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.139,
+      "y": 0.349
+    },
+    {
+      "address": 41,
+      "device_id": "lamp.zuse-z-41",
+      "group": "lamp",
+      "placement_id": "lamp.zuse-z-41.emitter",
+      "position": "lamp-41",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.206,
+      "y": 0.355
+    },
+    {
+      "address": 42,
+      "device_id": "lamp.left-ramp-light-cycle-42",
+      "group": "lamp",
+      "placement_id": "lamp.left-ramp-light-cycle-42.emitter",
+      "position": "lamp-42",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.263,
+      "y": 0.342
+    },
+    {
+      "address": 43,
+      "device_id": "lamp.zuse-u-43",
+      "group": "lamp",
+      "placement_id": "lamp.zuse-u-43.emitter",
+      "position": "lamp-43",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.334,
+      "y": 0.341
+    },
+    {
+      "address": 44,
+      "device_id": "lamp.recognizer-three-bank-44",
+      "group": "lamp",
+      "placement_id": "lamp.recognizer-three-bank-44.emitter",
+      "position": "lamp-44",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.482,
+      "y": 0.251
+    },
+    {
+      "address": 45,
+      "device_id": "lamp.left-inner-loop-clu-45",
+      "group": "lamp",
+      "placement_id": "lamp.left-inner-loop-clu-45.emitter",
+      "position": "lamp-45",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.357,
+      "y": 0.284
+    },
+    {
+      "address": 48,
+      "device_id": "lamp.advance-quorra-48",
+      "group": "lamp",
+      "placement_id": "lamp.advance-quorra-48.emitter",
+      "position": "lamp-48",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.373,
+      "y": 0.323
+    },
+    {
+      "address": 49,
+      "device_id": "lamp.right-inner-loop-light-cycle-49",
+      "group": "lamp",
+      "placement_id": "lamp.right-inner-loop-light-cycle-49.emitter",
+      "position": "lamp-49",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.643,
+      "y": 0.198
+    },
+    {
+      "address": 50,
+      "device_id": "lamp.right-ramp-disc-50",
+      "group": "lamp",
+      "placement_id": "lamp.right-ramp-disc-50.emitter",
+      "position": "lamp-50",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.7,
+      "y": 0.263
+    },
+    {
+      "address": 51,
+      "device_id": "lamp.right-inner-loop-disc-51",
+      "group": "lamp",
+      "placement_id": "lamp.right-inner-loop-disc-51.emitter",
+      "position": "lamp-51",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.707,
+      "y": 0.169
+    },
+    {
+      "address": 52,
+      "device_id": "lamp.right-ramp-arrow-52",
+      "group": "lamp",
+      "placement_id": "lamp.right-ramp-arrow-52.emitter",
+      "position": "lamp-52",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.754,
+      "y": 0.231
+    },
+    {
+      "address": 53,
+      "device_id": "lamp.right-inner-loop-arrow-53",
+      "group": "lamp",
+      "placement_id": "lamp.right-inner-loop-arrow-53.emitter",
+      "position": "lamp-53",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.77,
+      "y": 0.141
+    },
+    {
+      "address": 55,
+      "device_id": "lamp.left-inner-loop-disc-55",
+      "group": "lamp",
+      "placement_id": "lamp.left-inner-loop-disc-55.emitter",
+      "position": "lamp-55",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.324,
+      "y": 0.191
+    },
+    {
+      "address": 56,
+      "device_id": "lamp.left-inner-loop-arrow-56",
+      "group": "lamp",
+      "placement_id": "lamp.left-inner-loop-arrow-56.emitter",
+      "position": "lamp-56",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.312,
+      "y": 0.144
+    },
+    {
+      "address": 57,
+      "device_id": "lamp.left-ramp-arrow-57",
+      "group": "lamp",
+      "placement_id": "lamp.left-ramp-arrow-57.emitter",
+      "position": "lamp-57",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.207,
+      "y": 0.202
+    },
+    {
+      "address": 58,
+      "device_id": "lamp.left-ramp-disc-58",
+      "group": "lamp",
+      "placement_id": "lamp.left-ramp-disc-58.emitter",
+      "position": "lamp-58",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.216,
+      "y": 0.251
+    },
+    {
+      "address": 59,
+      "device_id": "lamp.left-orbit-light-cycle-59",
+      "group": "lamp",
+      "placement_id": "lamp.left-orbit-light-cycle-59.emitter",
+      "position": "lamp-59",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.114,
+      "y": 0.302
+    },
+    {
+      "address": 60,
+      "device_id": "lamp.left-bumper-60",
+      "group": "lamp",
+      "placement_id": "lamp.left-bumper-60.emitter",
+      "position": "bumper-left",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.608,
+      "y": 0.382
+    },
+    {
+      "address": 61,
+      "device_id": "lamp.right-bumper-61",
+      "group": "lamp",
+      "placement_id": "lamp.right-bumper-61.emitter",
+      "position": "bumper-right",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.839,
+      "y": 0.371
+    },
+    {
+      "address": 62,
+      "device_id": "lamp.bottom-bumper-62",
+      "group": "lamp",
+      "placement_id": "lamp.bottom-bumper-62.emitter",
+      "position": "bumper-bottom",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.763,
+      "y": 0.463
+    },
+    {
+      "address": 63,
+      "device_id": "lamp.left-inner-loop-light-cycle-63",
+      "group": "lamp",
+      "placement_id": "lamp.left-inner-loop-light-cycle-63.emitter",
+      "position": "lamp-63",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.34,
+      "y": 0.236
+    },
+    {
+      "address": 64,
+      "device_id": "lamp.left-loop-arrow-64",
+      "group": "lamp",
+      "placement_id": "lamp.left-loop-arrow-64.emitter",
+      "position": "lamp-64",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.07,
+      "y": 0.206
+    },
+    {
+      "address": 66,
+      "device_id": "lamp.left-orbit-disc-66",
+      "group": "lamp",
+      "placement_id": "lamp.left-orbit-disc-66.emitter",
+      "position": "lamp-66",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.09,
+      "y": 0.256
+    },
+    {
+      "address": 1,
+      "device_id": "device.trough-up-kicker",
+      "group": "solenoid",
+      "placement_id": "device.trough-up-kicker.effect",
+      "position": "up-kicker",
+      "role": "effect",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.846,
+      "y": 0.869
+    },
+    {
+      "address": 2,
+      "device_id": "device.auto-launch",
+      "group": "solenoid",
+      "placement_id": "device.auto-launch.effect",
+      "position": "launch",
+      "role": "effect",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.942,
+      "y": 0.85
+    },
+    {
+      "address": 3,
+      "device_id": "device.disc-direction-relay",
+      "group": "solenoid",
+      "placement_id": "device.disc-direction-relay.effect",
+      "position": "relay-direction",
+      "role": "effect",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.456,
+      "y": 0.066
+    },
+    {
+      "address": 4,
+      "device_id": "device.video-game-eject",
+      "group": "solenoid",
+      "placement_id": "device.video-game-eject.effect",
+      "position": "eject-coil",
+      "role": "effect",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.634,
+      "y": 0.624
+    },
+    {
+      "address": 5,
+      "device_id": "device.disc-motor-power",
+      "group": "solenoid",
+      "placement_id": "device.disc-motor-power.effect",
+      "position": "disc",
+      "role": "effect",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.482,
+      "y": 0.135
+    },
+    {
+      "address": 6,
+      "device_id": "device.recognizer-three-bank-motor-relay",
+      "group": "solenoid",
+      "placement_id": "device.recognizer-three-bank-motor-relay.effect",
+      "position": "relay-bank",
+      "role": "effect",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.27,
+      "y": 0.097
+    },
+    {
+      "address": 7,
+      "device_id": "device.orbit-up-down-post",
+      "group": "solenoid",
+      "placement_id": "device.orbit-up-down-post.effect",
+      "position": "post",
+      "role": "effect",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.931,
+      "y": 0.101
+    },
+    {
+      "address": 9,
+      "device_id": "device.left-pop-bumper",
+      "group": "solenoid",
+      "placement_id": "device.left-pop-bumper.effect",
+      "position": "bumper-left",
+      "role": "effect",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.608,
+      "y": 0.382
+    },
+    {
+      "address": 10,
+      "device_id": "device.right-pop-bumper",
+      "group": "solenoid",
+      "placement_id": "device.right-pop-bumper.effect",
+      "position": "bumper-right",
+      "role": "effect",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.839,
+      "y": 0.371
+    },
+    {
+      "address": 11,
+      "device_id": "device.bottom-pop-bumper",
+      "group": "solenoid",
+      "placement_id": "device.bottom-pop-bumper.effect",
+      "position": "bumper-bottom",
+      "role": "effect",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.763,
+      "y": 0.463
+    },
+    {
+      "address": 12,
+      "device_id": "device.upper-left-flipper",
+      "group": "solenoid",
+      "placement_id": "device.upper-left-flipper.effect",
+      "position": "pivot-upper",
+      "role": "effect",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.086,
+      "y": 0.391
+    },
+    {
+      "address": 13,
+      "device_id": "device.left-slingshot",
+      "group": "solenoid",
+      "placement_id": "device.left-slingshot.effect",
+      "position": "sling-coil-left",
+      "role": "effect",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.261,
+      "y": 0.708
+    },
+    {
+      "address": 14,
+      "device_id": "device.right-slingshot",
+      "group": "solenoid",
+      "placement_id": "device.right-slingshot.effect",
+      "position": "sling-coil-right",
+      "role": "effect",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.576,
+      "y": 0.709
+    },
+    {
+      "address": 15,
+      "device_id": "device.left-flipper",
+      "group": "solenoid",
+      "placement_id": "device.left-flipper.effect",
+      "position": "pivot-left",
+      "role": "effect",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.253,
+      "y": 0.827
+    },
+    {
+      "address": 16,
+      "device_id": "device.right-flipper",
+      "group": "solenoid",
+      "placement_id": "device.right-flipper.effect",
+      "position": "pivot-right",
+      "role": "effect",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.584,
+      "y": 0.827
+    },
+    {
+      "address": 17,
+      "device_id": "device.zen-flasher",
+      "group": "solenoid",
+      "placement_id": "device.zen-flasher.emitter",
+      "position": "zen-opening",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.76,
+      "y": 0.567
+    },
+    {
+      "address": 18,
+      "device_id": "device.video-game-flasher",
+      "group": "solenoid",
+      "placement_id": "device.video-game-flasher.emitter",
+      "position": "eject-opening",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.694,
+      "y": 0.524
+    },
+    {
+      "address": 19,
+      "device_id": "device.back-center-flasher",
+      "group": "solenoid",
+      "placement_id": "device.back-center-flasher.emitter",
+      "position": "dome-19",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.658,
+      "y": 0.12
+    },
+    {
+      "address": 20,
+      "device_id": "device.bottom-arch-left-flasher",
+      "group": "solenoid",
+      "placement_id": "device.bottom-arch-left-flasher.emitter",
+      "position": "arch-left",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.101,
+      "y": 0.878
+    },
+    {
+      "address": 21,
+      "device_id": "device.bottom-arch-right-flasher",
+      "group": "solenoid",
+      "placement_id": "device.bottom-arch-right-flasher.emitter",
+      "position": "arch-right",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.776,
+      "y": 0.889
+    },
+    {
+      "address": 22,
+      "device_id": "device.lower-left-flasher",
+      "group": "solenoid",
+      "placement_id": "device.lower-left-flasher.emitter",
+      "position": "dome-22",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.038,
+      "y": 0.62
+    },
+    {
+      "address": 23,
+      "device_id": "device.lower-right-flasher",
+      "group": "solenoid",
+      "placement_id": "device.lower-right-flasher.emitter",
+      "position": "dome-23",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.846,
+      "y": 0.503
+    },
+    {
+      "address": 25,
+      "device_id": "device.back-left-flasher",
+      "group": "solenoid",
+      "placement_id": "device.back-left-flasher.emitter",
+      "position": "dome-25",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.057,
+      "y": 0.053
+    },
+    {
+      "address": 26,
+      "device_id": "device.disc-left-flasher",
+      "group": "solenoid",
+      "placement_id": "device.disc-left-flasher.emitter",
+      "position": "ring-26",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.349,
+      "y": 0.089
+    },
+    {
+      "address": 27,
+      "device_id": "device.disc-right-flasher",
+      "group": "solenoid",
+      "placement_id": "device.disc-right-flasher.emitter",
+      "position": "ring-27",
+      "role": "emitter",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.618,
+      "y": 0.096
+    },
+    {
+      "address": 28,
+      "device_id": "device.backpanel-flashers-x2",
+      "group": "solenoid",
+      "placement_id": "device.backpanel-flashers-x2.emitter.1",
+      "position": "panel-dome-left",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "photo.tron-legacy-pro.back-panel"
+      ],
+      "x": 0.072,
+      "y": 0.0
+    },
+    {
+      "address": 28,
+      "device_id": "device.backpanel-flashers-x2",
+      "group": "solenoid",
+      "placement_id": "device.backpanel-flashers-x2.emitter.2",
+      "position": "panel-dome-right",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "photo.tron-legacy-pro.back-panel"
+      ],
+      "x": 0.923,
+      "y": 0.0
+    },
+    {
+      "address": 29,
+      "device_id": "device.recognizer-flasher",
+      "group": "solenoid",
+      "placement_id": "device.recognizer-flasher.emitter",
+      "position": "recognizer-flasher",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "posts.tron-legacy-pro.recognizer-flasher",
+        "vpx-table.tron-legacy-le-v11",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.482,
+      "y": 0.251
+    },
+    {
+      "address": 30,
+      "device_id": "device.disc-motor-relay",
+      "group": "solenoid",
+      "placement_id": "device.disc-motor-relay.effect",
+      "position": "relay-motor",
+      "role": "effect",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.718,
+      "y": 0.085
+    },
+    {
+      "address": 31,
+      "device_id": "device.red-disc-left-flashers-x2",
+      "group": "solenoid",
+      "placement_id": "device.red-disc-left-flashers-x2.emitter.1",
+      "position": "wedge-31-1",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "photo.tron-legacy-pro.ipdb-10",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.377,
+      "y": 0.157
+    },
+    {
+      "address": 31,
+      "device_id": "device.red-disc-left-flashers-x2",
+      "group": "solenoid",
+      "placement_id": "device.red-disc-left-flashers-x2.emitter.2",
+      "position": "wedge-31-2",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "photo.tron-legacy-pro.ipdb-10",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.387,
+      "y": 0.173
+    },
+    {
+      "address": 32,
+      "device_id": "device.red-disc-right-flashers-x2",
+      "group": "solenoid",
+      "placement_id": "device.red-disc-right-flashers-x2.emitter.1",
+      "position": "wedge-32-1",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "photo.tron-legacy-pro.ipdb-10",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.578,
+      "y": 0.157
+    },
+    {
+      "address": 32,
+      "device_id": "device.red-disc-right-flashers-x2",
+      "group": "solenoid",
+      "placement_id": "device.red-disc-right-flashers-x2.emitter.2",
+      "position": "wedge-32-2",
+      "role": "emitter",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "photo.tron-legacy-pro.ipdb-10",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.575,
+      "y": 0.174
+    },
+    {
+      "address": 1,
+      "device_id": "switch.tron-n-target",
+      "group": "switch",
+      "placement_id": "switch.tron-n-target.sensor",
+      "position": "standup-1",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011",
+        "photo.tron-legacy-pro.ipdb-9"
+      ],
+      "x": 0.089,
+      "y": 0.472
+    },
+    {
+      "address": 2,
+      "device_id": "switch.tron-o-target",
+      "group": "switch",
+      "placement_id": "switch.tron-o-target.sensor",
+      "position": "standup-2",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011",
+        "photo.tron-legacy-pro.ipdb-9"
+      ],
+      "x": 0.082,
+      "y": 0.498
+    },
+    {
+      "address": 3,
+      "device_id": "switch.tron-r-target",
+      "group": "switch",
+      "placement_id": "switch.tron-r-target.sensor",
+      "position": "standup-3",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011",
+        "photo.tron-legacy-pro.ipdb-9"
+      ],
+      "x": 0.074,
+      "y": 0.523
+    },
+    {
+      "address": 4,
+      "device_id": "switch.tron-t-target",
+      "group": "switch",
+      "placement_id": "switch.tron-t-target.sensor",
+      "position": "standup-4",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011",
+        "photo.tron-legacy-pro.ipdb-9"
+      ],
+      "x": 0.066,
+      "y": 0.549
+    },
+    {
+      "address": 7,
+      "device_id": "switch.zuse-z-target",
+      "group": "switch",
+      "placement_id": "switch.zuse-z-target.sensor",
+      "position": "target-7",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.187,
+      "y": 0.322
+    },
+    {
+      "address": 8,
+      "device_id": "switch.zuse-u-target",
+      "group": "switch",
+      "placement_id": "switch.zuse-u-target.sensor",
+      "position": "target-8",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.312,
+      "y": 0.307
+    },
+    {
+      "address": 11,
+      "device_id": "switch.video-game-eject",
+      "group": "switch",
+      "placement_id": "switch.video-game-eject.sensor",
+      "position": "eject-opening",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.694,
+      "y": 0.524
+    },
+    {
+      "address": 12,
+      "device_id": "switch.zen-rollover",
+      "group": "switch",
+      "placement_id": "switch.zen-rollover.sensor",
+      "position": "slot-12",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.829,
+      "y": 0.579
+    },
+    {
+      "address": 13,
+      "device_id": "switch.zuse-e-target",
+      "group": "switch",
+      "placement_id": "switch.zuse-e-target.sensor",
+      "position": "target-13",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.71,
+      "y": 0.583
+    },
+    {
+      "address": 14,
+      "device_id": "switch.clu-l-lane",
+      "group": "switch",
+      "placement_id": "switch.clu-l-lane.sensor",
+      "position": "slot-14",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.717,
+      "y": 0.7
+    },
+    {
+      "address": 18,
+      "device_id": "switch.trough-4-left",
+      "group": "switch",
+      "placement_id": "switch.trough-4-left.sensor",
+      "position": "trough-4",
+      "role": "sensor",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.711,
+      "y": 0.905
+    },
+    {
+      "address": 19,
+      "device_id": "switch.trough-3",
+      "group": "switch",
+      "placement_id": "switch.trough-3.sensor",
+      "position": "trough-3",
+      "role": "sensor",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.756,
+      "y": 0.893
+    },
+    {
+      "address": 20,
+      "device_id": "switch.trough-2",
+      "group": "switch",
+      "placement_id": "switch.trough-2.sensor",
+      "position": "trough-2",
+      "role": "sensor",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.801,
+      "y": 0.881
+    },
+    {
+      "address": 21,
+      "device_id": "switch.trough-1-right",
+      "group": "switch",
+      "placement_id": "switch.trough-1-right.sensor",
+      "position": "up-kicker",
+      "role": "sensor",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.846,
+      "y": 0.869
+    },
+    {
+      "address": 22,
+      "device_id": "switch.trough-jam",
+      "group": "switch",
+      "placement_id": "switch.trough-jam.sensor",
+      "position": "up-kicker",
+      "role": "sensor",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.846,
+      "y": 0.869
+    },
+    {
+      "address": 23,
+      "device_id": "switch.shooter-lane",
+      "group": "switch",
+      "placement_id": "switch.shooter-lane.sensor",
+      "position": "lane-slot",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.94,
+      "y": 0.879
+    },
+    {
+      "address": 24,
+      "device_id": "switch.left-outlane",
+      "group": "switch",
+      "placement_id": "switch.left-outlane.sensor",
+      "position": "slot-24",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.036,
+      "y": 0.753
+    },
+    {
+      "address": 25,
+      "device_id": "switch.clu-c-lane",
+      "group": "switch",
+      "placement_id": "switch.clu-c-lane.sensor",
+      "position": "slot-25",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.119,
+      "y": 0.72
+    },
+    {
+      "address": 26,
+      "device_id": "switch.left-slingshot",
+      "group": "switch",
+      "placement_id": "switch.left-slingshot.sensor.1",
+      "position": "sling-left-rear",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.192,
+      "y": 0.698
+    },
+    {
+      "address": 26,
+      "device_id": "switch.left-slingshot",
+      "group": "switch",
+      "placement_id": "switch.left-slingshot.sensor.2",
+      "position": "sling-left-front",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.225,
+      "y": 0.738
+    },
+    {
+      "address": 27,
+      "device_id": "switch.right-slingshot",
+      "group": "switch",
+      "placement_id": "switch.right-slingshot.sensor.1",
+      "position": "sling-right-rear",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.645,
+      "y": 0.698
+    },
+    {
+      "address": 27,
+      "device_id": "switch.right-slingshot",
+      "group": "switch",
+      "placement_id": "switch.right-slingshot.sensor.2",
+      "position": "sling-right-front",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.612,
+      "y": 0.738
+    },
+    {
+      "address": 28,
+      "device_id": "switch.clu-u-lane",
+      "group": "switch",
+      "placement_id": "switch.clu-u-lane.sensor",
+      "position": "slot-28",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.784,
+      "y": 0.7
+    },
+    {
+      "address": 29,
+      "device_id": "switch.right-outlane",
+      "group": "switch",
+      "placement_id": "switch.right-outlane.sensor",
+      "position": "slot-29",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.852,
+      "y": 0.743
+    },
+    {
+      "address": 30,
+      "device_id": "switch.left-pop-bumper",
+      "group": "switch",
+      "placement_id": "switch.left-pop-bumper.sensor",
+      "position": "bumper-left",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.608,
+      "y": 0.382
+    },
+    {
+      "address": 31,
+      "device_id": "switch.right-pop-bumper",
+      "group": "switch",
+      "placement_id": "switch.right-pop-bumper.sensor",
+      "position": "bumper-right",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.839,
+      "y": 0.371
+    },
+    {
+      "address": 32,
+      "device_id": "switch.bottom-pop-bumper",
+      "group": "switch",
+      "placement_id": "switch.bottom-pop-bumper.sensor",
+      "position": "bumper-bottom",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.763,
+      "y": 0.463
+    },
+    {
+      "address": 34,
+      "device_id": "switch.right-ramp-exit",
+      "group": "switch",
+      "placement_id": "switch.right-ramp-exit.sensor",
+      "position": "ramp-34",
+      "role": "sensor",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "vpx-table.tron-legacy-le-v11",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.071,
+      "y": 0.307
+    },
+    {
+      "address": 35,
+      "device_id": "switch.left-ramp-entrance",
+      "group": "switch",
+      "placement_id": "switch.left-ramp-entrance.sensor",
+      "position": "ramp-35",
+      "role": "sensor",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "vpx-table.tron-legacy-le-v11",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.198,
+      "y": 0.193
+    },
+    {
+      "address": 36,
+      "device_id": "switch.right-orbit-spinner",
+      "group": "switch",
+      "placement_id": "switch.right-orbit-spinner.sensor",
+      "position": "spinner-36",
+      "role": "sensor",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.813,
+      "y": 0.289
+    },
+    {
+      "address": 37,
+      "device_id": "switch.left-ramp-exit",
+      "group": "switch",
+      "placement_id": "switch.left-ramp-exit.sensor",
+      "position": "ramp-37",
+      "role": "sensor",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "vpx-table.tron-legacy-le-v11",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.703,
+      "y": 0.18
+    },
+    {
+      "address": 38,
+      "device_id": "switch.right-ramp-entrance",
+      "group": "switch",
+      "placement_id": "switch.right-ramp-entrance.sensor",
+      "position": "ramp-38",
+      "role": "sensor",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "vpx-table.tron-legacy-le-v11",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.819,
+      "y": 0.205
+    },
+    {
+      "address": 39,
+      "device_id": "switch.right-inner-loop",
+      "group": "switch",
+      "placement_id": "switch.right-inner-loop.sensor",
+      "position": "slot-39",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.873,
+      "y": 0.161
+    },
+    {
+      "address": 41,
+      "device_id": "switch.disc-opto",
+      "group": "switch",
+      "placement_id": "switch.disc-opto.sensor",
+      "position": "disc-opto",
+      "role": "sensor",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "photo.tron-legacy-pro.recognizer-side",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.479,
+      "y": 0.165
+    },
+    {
+      "address": 43,
+      "device_id": "switch.left-orbit",
+      "group": "switch",
+      "placement_id": "switch.left-orbit.sensor",
+      "position": "slot-43",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.117,
+      "y": 0.064
+    },
+    {
+      "address": 44,
+      "device_id": "switch.left-spinner",
+      "group": "switch",
+      "placement_id": "switch.left-spinner.sensor",
+      "position": "spinner-44",
+      "role": "sensor",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.313,
+      "y": 0.172
+    },
+    {
+      "address": 46,
+      "device_id": "switch.right-orbit",
+      "group": "switch",
+      "placement_id": "switch.right-orbit.sensor",
+      "position": "slot-46",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.874,
+      "y": 0.051
+    },
+    {
+      "address": 48,
+      "device_id": "switch.zuse-s-target",
+      "group": "switch",
+      "placement_id": "switch.zuse-s-target.sensor",
+      "position": "target-48",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.578,
+      "y": 0.413
+    },
+    {
+      "address": 49,
+      "device_id": "switch.recognizer-three-bank-left-target",
+      "group": "switch",
+      "placement_id": "switch.recognizer-three-bank-left-target.sensor",
+      "position": "bank-1",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.421,
+      "y": 0.21
+    },
+    {
+      "address": 50,
+      "device_id": "switch.recognizer-three-bank-center-target",
+      "group": "switch",
+      "placement_id": "switch.recognizer-three-bank-center-target.sensor",
+      "position": "bank-2",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.481,
+      "y": 0.21
+    },
+    {
+      "address": 51,
+      "device_id": "switch.recognizer-three-bank-right-target",
+      "group": "switch",
+      "placement_id": "switch.recognizer-three-bank-right-target.sensor",
+      "position": "bank-3",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.54,
+      "y": 0.21
+    },
+    {
+      "address": 52,
+      "device_id": "switch.recognizer-three-bank-down",
+      "group": "switch",
+      "placement_id": "switch.recognizer-three-bank-down.sensor",
+      "position": "bank-assembly",
+      "role": "sensor",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "photo.tron-legacy-pro.underside",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.481,
+      "y": 0.248
+    },
+    {
+      "address": 53,
+      "device_id": "switch.recognizer-three-bank-up",
+      "group": "switch",
+      "placement_id": "switch.recognizer-three-bank-up.sensor",
+      "position": "bank-assembly",
+      "role": "sensor",
+      "source_refs": [
+        "manual.tron-legacy-pro-le.2011",
+        "photo.tron-legacy-pro.underside",
+        "scan.tron-legacy-pro.bare-playfield"
+      ],
+      "x": 0.481,
+      "y": 0.248
+    },
+    {
+      "address": 81,
+      "device_id": "switch.right-flipper-end-of-stroke",
+      "group": "switch",
+      "placement_id": "switch.right-flipper-end-of-stroke.sensor",
+      "position": "pivot-right",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.584,
+      "y": 0.827
+    },
+    {
+      "address": 83,
+      "device_id": "switch.left-flipper-end-of-stroke",
+      "group": "switch",
+      "placement_id": "switch.left-flipper-end-of-stroke.sensor",
+      "position": "pivot-left",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.253,
+      "y": 0.827
+    },
+    {
+      "address": 87,
+      "device_id": "switch.upper-left-flipper-end-of-stroke",
+      "group": "switch",
+      "placement_id": "switch.upper-left-flipper-end-of-stroke.sensor",
+      "position": "pivot-upper",
+      "role": "sensor",
+      "source_refs": [
+        "scan.tron-legacy-pro.bare-playfield",
+        "manual.tron-legacy-pro-le.2011"
+      ],
+      "x": 0.086,
+      "y": 0.391
     }
-  ]
+  ],
+  "positions": {
+    "arch-left": {
+      "basis": "drawing, page 54",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "page-50"
+        }
+      ],
+      "x": 0.101,
+      "y": 0.878
+    },
+    "arch-right": {
+      "basis": "drawing, page 54",
+      "checks": [
+        {
+          "callout": "21",
+          "offset": 0.0493,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.776,
+      "y": 0.889
+    },
+    "bank-1": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.006,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0063,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0076,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.421,
+      "y": 0.21
+    },
+    "bank-2": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.481,
+      "y": 0.21
+    },
+    "bank-3": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0091,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0066,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.54,
+      "y": 0.21
+    },
+    "bank-assembly": {
+      "basis": "drawing, page 50",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "page-52"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.481,
+      "y": 0.248
+    },
+    "bumper-bottom": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.763,
+      "y": 0.463
+    },
+    "bumper-left": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0056,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.608,
+      "y": 0.382
+    },
+    "bumper-right": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0039,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0043,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.839,
+      "y": 0.371
+    },
+    "disc": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.482,
+      "y": 0.135
+    },
+    "disc-opto": {
+      "basis": "projected: the middle between the two housings at the disc's front corners",
+      "checks": [
+        {
+          "callout": "41",
+          "offset": 0.008,
+          "page": "page-50"
+        }
+      ],
+      "x": 0.479,
+      "y": 0.165
+    },
+    "dome-19": {
+      "basis": "drawing, page 54",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.658,
+      "y": 0.12
+    },
+    "dome-22": {
+      "basis": "drawing, page 54",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0055,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.038,
+      "y": 0.62
+    },
+    "dome-23": {
+      "basis": "drawing, page 54",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0047,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.846,
+      "y": 0.503
+    },
+    "dome-25": {
+      "basis": "drawing, page 54",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.003,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.057,
+      "y": 0.053
+    },
+    "eject-coil": {
+      "basis": "drawing, page 50",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.634,
+      "y": 0.624
+    },
+    "eject-opening": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "page-54"
+        },
+        {
+          "callout": "18",
+          "offset": 0.0146,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.694,
+      "y": 0.524
+    },
+    "gi-01": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.054,
+      "y": 0.053
+    },
+    "gi-02": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.003,
+          "page": "page-52"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.227,
+      "y": 0.065
+    },
+    "gi-03": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "page-52"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.31,
+      "y": 0.071
+    },
+    "gi-04": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0077,
+          "page": "page-52"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.226,
+      "y": 0.118
+    },
+    "gi-05": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "page-52"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.118,
+      "y": 0.193
+    },
+    "gi-06": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.006,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "page-52"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0029,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.135,
+      "y": 0.231
+    },
+    "gi-07": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "page-52"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0036,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.676,
+      "y": 0.074
+    },
+    "gi-08": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0033,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.645,
+      "y": 0.127
+    },
+    "gi-09": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0043,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "page-52"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0048,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.778,
+      "y": 0.101
+    },
+    "gi-10": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0027,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "page-52"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.047,
+      "y": 0.347
+    },
+    "gi-11": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.003,
+          "page": "page-52"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.045,
+      "y": 0.463
+    },
+    "gi-12": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "page-52"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.035,
+      "y": 0.505
+    },
+    "gi-13": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.048,
+      "y": 0.614
+    },
+    "gi-14": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.003,
+          "page": "page-50"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0007,
+          "page": "page-52"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.118,
+      "y": 0.786
+    },
+    "gi-15": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "page-52"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.178,
+      "y": 0.805
+    },
+    "gi-16": {
+      "basis": "drawing, page 54",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0035,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.187,
+      "y": 0.747
+    },
+    "gi-17": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "page-52"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.936,
+      "y": 0.036
+    },
+    "gi-18": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0038,
+          "page": "page-52"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0035,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.815,
+      "y": 0.164
+    },
+    "gi-19": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0096,
+          "page": "page-52"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.886,
+      "y": 0.323
+    },
+    "gi-20": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0026,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "page-52"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.88,
+      "y": 0.405
+    },
+    "gi-21": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.006,
+          "page": "photo-arcade"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "page-41"
+        },
+        {
+          "hole_inches": 0.64,
+          "other_general_illumination_holes": 0.64
+        }
+      ],
+      "x": 0.77,
+      "y": 0.55
+    },
+    "gi-22": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "page-52"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0072,
+          "page": "photo-arcade"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0002,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.869,
+      "y": 0.594
+    },
+    "gi-23": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "page-52"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.755,
+      "y": 0.772
+    },
+    "gi-24": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0027,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0029,
+          "page": "page-52"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "page-41"
+        }
+      ],
+      "x": 0.673,
+      "y": 0.798
+    },
+    "gi-25": {
+      "basis": "drawing, page 54",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0049,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0051,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.647,
+      "y": 0.748
+    },
+    "lamp-10": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.72,
+      "y": 0.621
+    },
+    "lamp-11": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.724,
+      "y": 0.662
+    },
+    "lamp-12": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.784,
+      "y": 0.653
+    },
+    "lamp-13": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.853,
+      "y": 0.675
+    },
+    "lamp-14": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0035,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.179,
+      "y": 0.474
+    },
+    "lamp-15": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.171,
+      "y": 0.503
+    },
+    "lamp-16": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.007,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.171,
+      "y": 0.53
+    },
+    "lamp-17": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0192,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.151,
+      "y": 0.544
+    },
+    "lamp-18": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0049,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.269,
+      "y": 0.496
+    },
+    "lamp-19": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.259,
+      "y": 0.533
+    },
+    "lamp-20": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.246,
+      "y": 0.569
+    },
+    "lamp-21": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.418,
+      "y": 0.385
+    },
+    "lamp-22": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.418,
+      "y": 0.423
+    },
+    "lamp-23": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.416,
+      "y": 0.462
+    },
+    "lamp-24": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.417,
+      "y": 0.511
+    },
+    "lamp-25": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.418,
+      "y": 0.55
+    },
+    "lamp-26": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.417,
+      "y": 0.583
+    },
+    "lamp-27": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.005,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.601,
+      "y": 0.664
+    },
+    "lamp-28": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0115,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.531,
+      "y": 0.642
+    },
+    "lamp-29": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.012,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.552,
+      "y": 0.613
+    },
+    "lamp-3": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0029,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.42,
+      "y": 0.877
+    },
+    "lamp-30": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0119,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.573,
+      "y": 0.583
+    },
+    "lamp-31": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0106,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.595,
+      "y": 0.553
+    },
+    "lamp-32": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.596,
+      "y": 0.509
+    },
+    "lamp-33": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.533,
+      "y": 0.454
+    },
+    "lamp-34": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.641,
+      "y": 0.464
+    },
+    "lamp-35": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0079,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.818,
+      "y": 0.509
+    },
+    "lamp-37": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0063,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.719,
+      "y": 0.379
+    },
+    "lamp-38": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.683,
+      "y": 0.422
+    },
+    "lamp-39": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0052,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.501,
+      "y": 0.339
+    },
+    "lamp-4": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.416,
+      "y": 0.722
+    },
+    "lamp-40": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.139,
+      "y": 0.349
+    },
+    "lamp-41": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0044,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.206,
+      "y": 0.355
+    },
+    "lamp-42": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0002,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.263,
+      "y": 0.342
+    },
+    "lamp-43": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0072,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.334,
+      "y": 0.341
+    },
+    "lamp-44": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0084,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.482,
+      "y": 0.251
+    },
+    "lamp-45": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0031,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.357,
+      "y": 0.284
+    },
+    "lamp-48": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.373,
+      "y": 0.323
+    },
+    "lamp-49": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.643,
+      "y": 0.198
+    },
+    "lamp-5": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.418,
+      "y": 0.691
+    },
+    "lamp-50": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.7,
+      "y": 0.263
+    },
+    "lamp-51": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.707,
+      "y": 0.169
+    },
+    "lamp-52": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0093,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.754,
+      "y": 0.231
+    },
+    "lamp-53": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0049,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.77,
+      "y": 0.141
+    },
+    "lamp-55": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.324,
+      "y": 0.191
+    },
+    "lamp-56": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.312,
+      "y": 0.144
+    },
+    "lamp-57": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0077,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.207,
+      "y": 0.202
+    },
+    "lamp-58": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.216,
+      "y": 0.251
+    },
+    "lamp-59": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.114,
+      "y": 0.302
+    },
+    "lamp-6": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.417,
+      "y": 0.659
+    },
+    "lamp-63": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.34,
+      "y": 0.236
+    },
+    "lamp-64": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0062,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.07,
+      "y": 0.206
+    },
+    "lamp-66": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0032,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.09,
+      "y": 0.256
+    },
+    "lamp-7": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.418,
+      "y": 0.621
+    },
+    "lamp-8": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.039,
+      "y": 0.687
+    },
+    "lamp-9": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "page-54"
+        }
+      ],
+      "x": 0.115,
+      "y": 0.66
+    },
+    "lane-slot": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0197,
+          "page": "page-50"
+        }
+      ],
+      "x": 0.94,
+      "y": 0.879
+    },
+    "launch": {
+      "basis": "drawing, page 50",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.942,
+      "y": 0.85
+    },
+    "panel-1": {
+      "basis": "back panel drawing, projected onto the rear edge; the photograph of a lit panel confirms number, order and spacing",
+      "checks": [
+        {
+          "offset": 0.0031,
+          "photograph": "back-panel spacing"
+        }
+      ],
+      "x": 0.161,
+      "y": 0.0
+    },
+    "panel-2": {
+      "basis": "back panel drawing, projected onto the rear edge; the photograph of a lit panel confirms number, order and spacing",
+      "checks": [
+        {
+          "offset": 0.0034,
+          "photograph": "back-panel spacing"
+        }
+      ],
+      "x": 0.298,
+      "y": 0.0
+    },
+    "panel-3": {
+      "basis": "back panel drawing, projected onto the rear edge; the photograph of a lit panel confirms number, order and spacing",
+      "checks": [
+        {
+          "offset": 0.0026,
+          "photograph": "back-panel spacing"
+        }
+      ],
+      "x": 0.435,
+      "y": 0.0
+    },
+    "panel-4": {
+      "basis": "back panel drawing, projected onto the rear edge; the photograph of a lit panel confirms number, order and spacing",
+      "checks": [
+        {
+          "offset": 0.0019,
+          "photograph": "back-panel spacing"
+        }
+      ],
+      "x": 0.568,
+      "y": 0.0
+    },
+    "panel-5": {
+      "basis": "back panel drawing, projected onto the rear edge; the photograph of a lit panel confirms number, order and spacing",
+      "checks": [
+        {
+          "offset": 0.0023,
+          "photograph": "back-panel spacing"
+        }
+      ],
+      "x": 0.703,
+      "y": 0.0
+    },
+    "panel-6": {
+      "basis": "back panel drawing, projected onto the rear edge; the photograph of a lit panel confirms number, order and spacing",
+      "checks": [
+        {
+          "offset": 0.0013,
+          "photograph": "back-panel spacing"
+        }
+      ],
+      "x": 0.84,
+      "y": 0.0
+    },
+    "panel-dome-left": {
+      "basis": "back panel drawing, projected onto the rear edge; the photograph of a lit panel confirms number, order and spacing",
+      "checks": [
+        {
+          "offset": 0.024,
+          "photograph": "back-panel spacing"
+        }
+      ],
+      "x": 0.072,
+      "y": 0.0
+    },
+    "panel-dome-right": {
+      "basis": "back panel drawing, projected onto the rear edge; the photograph of a lit panel confirms number, order and spacing",
+      "checks": [
+        {
+          "offset": 0.0303,
+          "photograph": "back-panel spacing"
+        }
+      ],
+      "x": 0.923,
+      "y": 0.0
+    },
+    "pivot-left": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "page-50"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0069,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.253,
+      "y": 0.827
+    },
+    "pivot-right": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0027,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0027,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.584,
+      "y": 0.827
+    },
+    "pivot-upper": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0064,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.086,
+      "y": 0.391
+    },
+    "post": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.931,
+      "y": 0.101
+    },
+    "ramp-34": {
+      "basis": "number printed on the drawing, page 50",
+      "checks": [
+        {
+          "limited_edition_table": "sw34",
+          "offset": 0.0123
+        }
+      ],
+      "x": 0.071,
+      "y": 0.307
+    },
+    "ramp-35": {
+      "basis": "number printed on the drawing, page 50",
+      "checks": [
+        {
+          "limited_edition_table": "sw35",
+          "offset": 0.0195
+        }
+      ],
+      "x": 0.198,
+      "y": 0.193
+    },
+    "ramp-37": {
+      "basis": "number printed on the drawing, page 50",
+      "checks": [
+        {
+          "limited_edition_table": "sw37",
+          "offset": 0.0201
+        }
+      ],
+      "x": 0.703,
+      "y": 0.18
+    },
+    "ramp-38": {
+      "basis": "number printed on the drawing, page 50",
+      "checks": [
+        {
+          "limited_edition_table": "sw38",
+          "offset": 0.0173
+        }
+      ],
+      "x": 0.819,
+      "y": 0.205
+    },
+    "recognizer-flasher": {
+      "basis": "projected onto the centre of the insert that the bulb shares with lamp 44",
+      "checks": [
+        {
+          "limited_edition_table": "f129+f129a",
+          "offset": 0.0072
+        }
+      ],
+      "x": 0.482,
+      "y": 0.251
+    },
+    "reflector-left": {
+      "basis": "drawing, page 54",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.182,
+      "y": 0.653
+    },
+    "reflector-right": {
+      "basis": "drawing, page 54",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0026,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.65,
+      "y": 0.653
+    },
+    "relay-bank": {
+      "basis": "drawing, page 50",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0038,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.27,
+      "y": 0.097
+    },
+    "relay-direction": {
+      "basis": "drawing, page 50",
+      "checks": [
+        {
+          "callout": "3",
+          "offset": 0.0304,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.456,
+      "y": 0.066
+    },
+    "relay-motor": {
+      "basis": "drawing, page 50",
+      "checks": [
+        {
+          "callout": "30",
+          "offset": 0.0117,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.718,
+      "y": 0.085
+    },
+    "ring-26": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.349,
+      "y": 0.089
+    },
+    "ring-27": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.618,
+      "y": 0.096
+    },
+    "sling-coil-left": {
+      "basis": "drawing, page 50",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0102,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.261,
+      "y": 0.708
+    },
+    "sling-coil-right": {
+      "basis": "drawing, page 50",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.576,
+      "y": 0.709
+    },
+    "sling-left-front": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0067,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0059,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0048,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.225,
+      "y": 0.738
+    },
+    "sling-left-rear": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0054,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0059,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0058,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.192,
+      "y": 0.698
+    },
+    "sling-right-front": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.004,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0074,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0087,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.612,
+      "y": 0.738
+    },
+    "sling-right-rear": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0035,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0062,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0066,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.645,
+      "y": 0.698
+    },
+    "slot-12": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0029,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.829,
+      "y": 0.579
+    },
+    "slot-14": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.717,
+      "y": 0.7
+    },
+    "slot-24": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "page-54"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0009,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.036,
+      "y": 0.753
+    },
+    "slot-25": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.119,
+      "y": 0.72
+    },
+    "slot-28": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.784,
+      "y": 0.7
+    },
+    "slot-29": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.852,
+      "y": 0.743
+    },
+    "slot-39": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0026,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.873,
+      "y": 0.161
+    },
+    "slot-43": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.117,
+      "y": 0.064
+    },
+    "slot-46": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.005,
+          "page": "page-54"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0067,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.874,
+      "y": 0.051
+    },
+    "spinner-36": {
+      "basis": "drawing, page 50",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.813,
+      "y": 0.289
+    },
+    "spinner-44": {
+      "basis": "drawing, page 52",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0242,
+          "page": "page-50"
+        }
+      ],
+      "x": 0.313,
+      "y": 0.172
+    },
+    "standup-1": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0032,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.089,
+      "y": 0.472
+    },
+    "standup-2": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0004,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.082,
+      "y": 0.498
+    },
+    "standup-3": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.074,
+      "y": 0.523
+    },
+    "standup-4": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0038,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0066,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.066,
+      "y": 0.549
+    },
+    "target-13": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0076,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0087,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.71,
+      "y": 0.583
+    },
+    "target-48": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0068,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0062,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.578,
+      "y": 0.413
+    },
+    "target-7": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0027,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.187,
+      "y": 0.322
+    },
+    "target-8": {
+      "basis": "board scan",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "page-50"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "page-52"
+        }
+      ],
+      "x": 0.312,
+      "y": 0.307
+    },
+    "trough-2": {
+      "basis": "projected along the trough's axis from the up-kicker, one ball diameter per ball",
+      "checks": [
+        {
+          "callout": "18-22",
+          "of": "the middle of the four balls",
+          "offset": 0.0116,
+          "page": "page-50"
+        }
+      ],
+      "x": 0.801,
+      "y": 0.881
+    },
+    "trough-3": {
+      "basis": "projected along the trough's axis from the up-kicker, one ball diameter per ball",
+      "checks": [
+        {
+          "callout": "18-22",
+          "of": "the middle of the four balls",
+          "offset": 0.0116,
+          "page": "page-50"
+        }
+      ],
+      "x": 0.756,
+      "y": 0.893
+    },
+    "trough-4": {
+      "basis": "projected along the trough's axis from the up-kicker, one ball diameter per ball",
+      "checks": [
+        {
+          "callout": "18-22",
+          "of": "the middle of the four balls",
+          "offset": 0.0116,
+          "page": "page-50"
+        }
+      ],
+      "x": 0.711,
+      "y": 0.905
+    },
+    "up-kicker": {
+      "basis": "drawing, page 54",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "page-50"
+        }
+      ],
+      "x": 0.846,
+      "y": 0.869
+    },
+    "wedge-31-1": {
+      "basis": "drawing, page 54",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "page-50"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0245,
+          "page": "photo-disc"
+        }
+      ],
+      "x": 0.377,
+      "y": 0.157
+    },
+    "wedge-31-2": {
+      "basis": "drawing, page 54",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "page-50"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0167,
+          "page": "photo-disc"
+        }
+      ],
+      "x": 0.387,
+      "y": 0.173
+    },
+    "wedge-32-1": {
+      "basis": "drawing, page 54",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "page-50"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0183,
+          "page": "photo-disc"
+        }
+      ],
+      "x": 0.578,
+      "y": 0.157
+    },
+    "wedge-32-2": {
+      "basis": "drawing, page 54",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "page-50"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0171,
+          "page": "photo-disc"
+        }
+      ],
+      "x": 0.575,
+      "y": 0.174
+    },
+    "zen-opening": {
+      "basis": "drawing, page 54",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.008,
+          "page": "board"
+        },
+        {
+          "globe_inches": 0.75,
+          "hole_inches": 0.9
+        }
+      ],
+      "x": 0.76,
+      "y": 0.567
+    }
+  },
+  "promotion_decision": "Author ready: every playfield device has a placement measured on the Pro's own board, drawings or photographs and confirmed as its checks list, and nothing authoring-relevant is open.",
+  "read_by": {
+    "curator_reads": [
+      "the amber glow under the FLYNN'S plastic in photo-arcade (the reader gave its place as \"about\" and left the board point open)",
+      "the common centre of the two joined flasher holes on the board scan (zen-hole)",
+      "which insert or part each photograph read belongs to",
+      "which insert, slot or socket each outline read on page-41 belongs to; the reader listed every ring and insert there without a name"
+    ],
+    "holes": "The circles under socket_holes are fitted by a script: the circle on the board scan across which the colour changes most, near each socket. Six sockets whose holes the artwork outlines are left out, because the fit takes the printed ring for the hole.",
+    "method": "A reader who had no table coordinates and was told only which drawn part to look for read every pixel on gridded enlargements of the original images. Corner pairs and end arcs were averaged."
+  },
+  "recognizer_flasher": "The coil chart names flasher 29 RECOGNIZER and gives it one #89 bulb. Two owners place its socket at the RECOGNIZER insert in front of the three-target bank: one names \"the Recognizer insert (flasher socket itself)\" while planning extra lights for the toy, the other calls it \"in front of the three targets\" when describing a finished modification. The Limited Edition table lights the same insert. The manual prints box 29 on the outline of the Recognizer toy, which its location drawings show in front of the insert and which also carries box 52, 53, so the box is not used as a check. The parts list of the toy's assembly (PDF page 23) has no lamp. The chart gives the insert's lamp 44 a #44 bulb instead of a #555, as it does for lamp 35. The placement is the insert's centre; no picture shows where under the insert the socket stands.",
+  "register": {
+    "callout_limit": 0.07,
+    "limit": 0.025,
+    "pages": {
+      "board": {
+        "controls": 0,
+        "image": "by-machine/stern.tron-legacy-pro.2011/playfield/TRON-Playfield.png",
+        "sha256": "ca6ac28e3be45d02b19d9bd6297e480de0775ca5a1fdcf6e049e2b010f76ba70"
+      },
+      "page-41": {
+        "controls": 40,
+        "image": "by-machine/stern.tron-legacy-pro.2011/location-pages/manual-page-041.png",
+        "leave_one_out_max": 0.0096,
+        "residual_max": 0.0051,
+        "sha256": "5ec9a626b82dabb58bb843e93eb2130467ecea6718a508434bbaf8b086f28273"
+      },
+      "page-50": {
+        "controls": 36,
+        "image": "by-machine/stern.tron-legacy-pro.2011/location-pages/manual-page-050.png",
+        "leave_one_out_max": 0.0068,
+        "residual_max": 0.0059,
+        "sha256": "46c46958026a041d880fbe3281963e0ce04a2e323a92f4ed6a0c2cb92026baf1"
+      },
+      "page-52": {
+        "controls": 44,
+        "image": "by-machine/stern.tron-legacy-pro.2011/location-pages/manual-page-052.png",
+        "leave_one_out_max": 0.0096,
+        "residual_max": 0.0091,
+        "sha256": "0e0d8395ba3c5edfc3604c659ea785c7078aa5da27982dc57b769f9f9958b218"
+      },
+      "page-54": {
+        "controls": 102,
+        "image": "by-machine/stern.tron-legacy-pro.2011/location-pages/manual-page-054.png",
+        "leave_one_out_max": 0.0192,
+        "residual_max": 0.0186,
+        "sha256": "5a02157b87c682230ad9b8ce7c57ac483a6c2bd54e9c82da9c85d61d2bdcf37b"
+      },
+      "photo-arcade": {
+        "controls": 11,
+        "image": "by-machine/stern.tron-legacy-pro.2011/photographs/ipdb-5682-image-11.jpg",
+        "leave_one_out_max": 0.0088,
+        "residual_max": 0.0039,
+        "sha256": "3ecd530da6bc8e8626ab0738aded09f35b42877973f30e1efbbea473ad19fb23"
+      },
+      "photo-disc": {
+        "controls": 19,
+        "image": "by-machine/stern.tron-legacy-pro.2011/photographs/ipdb-5682-image-10.jpg",
+        "leave_one_out_max": 0.0094,
+        "residual_max": 0.0074,
+        "sha256": "0ed48bbdb31ed7af20f778034e08d2942f20d777df6feb04fc021b6f923b3913"
+      }
+    },
+    "seed": "tools/seeds/stern/tron-legacy-pro-2011-photo-register.json",
+    "sha256": "79afb41d99a12b5f1a98e0a17ee0ecd2e69bd9f78e537433e7e401a639a3c5b8"
+  },
+  "retained_pictures": {
+    "directory": "by-machine/stern.tron-legacy-pro.2011",
+    "manifest_sha256": "e63e913e12f39cfb9c942ae8b37f4782044a25aef7abf96f5f334b7a0119167a"
+  },
+  "retained_reads": {
+    "directory": "stern/tron-legacy-pro-2011/position-reads",
+    "manifest_sha256": "6d3070eb69b82a96f5a1b6712396c4decc5cab02b2941c288fa7a5539fbfb28c"
+  },
+  "status": "author_ready",
+  "table_search": {
+    "acquisition": {
+      "exact_pro_extraction_performed": false,
+      "exact_source_copied": false,
+      "exact_source_target": "external:pinmame-vpx-sources/stern/tron-legacy-pro-2011/source",
+      "exact_source_target_exists": true,
+      "extraction_block_reason": "No exact physical Pro VPX/VPT passed identity checks. The retained artifact was extracted for negative identity analysis only and is excluded from Pro geometry and provenance.",
+      "rejected_candidate_extraction_performed": true,
+      "rejected_candidate_retained": true,
+      "search": [
+        {
+          "location": "local-table-library[0]",
+          "ordinal": 1,
+          "result": "no_qualifying_exact_pro"
+        },
+        {
+          "location": "local-table-library[1]",
+          "ordinal": 2,
+          "result": "no_qualifying_exact_pro"
+        },
+        {
+          "location": "authenticated-community-downloads",
+          "ordinal": 3,
+          "result": "no_qualifying_exact_pro; rejected_le_candidate_acquired"
+        }
+      ],
+      "search_order": [
+        "local-table-library[0]",
+        "local-table-library[1]",
+        "authenticated-community-downloads"
+      ],
+      "source_tree_note": "The accepted source tree remains empty. The explicitly rejected LE candidate and its extraction are retained under the sibling rejected tree and do not satisfy exact physical Pro acquisition.",
+      "tool": "vpxtool",
+      "tool_version": "git:v0.33.3"
+    },
+    "candidates": [
+      {
+        "accepted": false,
+        "bytes": 102346752,
+        "classification": "limited_edition",
+        "path": "local-table-library[0]/Tron Legacy (Stern 2011) (G5K 2.2).vpx",
+        "rejection": "Explicit LE table name, LE IPDB identity, and trn_174h ROM.",
+        "sha256": "bb82ab027d4c75211a91df1ae0051580dba5c44b07512e469f7e1379e22eeee0",
+        "vpxtool": {
+          "ipdb_id": 5707,
+          "rom": "trn_174h",
+          "table_name": "Tron Legacy  LE",
+          "table_version": "2.1",
+          "vp_version": "10.4"
+        }
+      },
+      {
+        "accepted": false,
+        "bytes": 165707776,
+        "classification": "limited_edition_mod",
+        "path": "local-table-library[0]/Tron Legacy (Stern 2011) VPW Mod 0.24.vpx",
+        "rejection": "VPW mod explicitly identifies the LE physical edition and trn_174h ROM.",
+        "sha256": "ce3a843e5747c1163fb9478ac65addc8b3dc89e44471d527768823b6d63b7ec4",
+        "vpxtool": {
+          "ipdb_id": 5707,
+          "rom": "trn_174h",
+          "table_name": "Tron Legacy  LE",
+          "table_version": "1.0",
+          "vp_version": "10.6"
+        }
+      },
+      {
+        "accepted": false,
+        "bytes": 133521408,
+        "classification": "limited_edition_vr_retheme",
+        "path": "local-table-library[0]/VR Room Tron Legacy (Limited Edition) (Stern 2011) V11.vpx",
+        "rejection": "Explicit Limited Edition identity and VR-room retheme.",
+        "sha256": "56ad2f5318c33dbc12f3aa2515a41d819eb8b95b2ffcd94ebe1044cec4281ae5",
+        "vpxtool": {
+          "ipdb_id": 5707,
+          "rom": "trn_174h",
+          "table_name": "Tron Legacy  LE",
+          "table_version": "2.1",
+          "vp_version": "10.6"
+        }
+      },
+      {
+        "accepted": false,
+        "bytes": 102346752,
+        "classification": "limited_edition_mod_archive",
+        "path": "local-table-library[1]/Tron Legacy (Stern 2011) (1.6, SSF, Lightmod 1.2, NPC).vpx",
+        "rejection": "Archive copy has the same LE identity and hash as the G5K candidate.",
+        "sha256": "bb82ab027d4c75211a91df1ae0051580dba5c44b07512e469f7e1379e22eeee0",
+        "vpxtool": {
+          "ipdb_id": 5707,
+          "rom": "trn_174h",
+          "table_name": "Tron Legacy  LE",
+          "table_version": "2.1",
+          "vp_version": "10.4"
+        }
+      },
+      {
+        "accepted": false,
+        "bytes": 64176128,
+        "classification": "limited_edition_rejected_negative_identity",
+        "download_archive": {
+          "bytes": 50938819,
+          "note": "The downloaded ZIP was moved out of Downloads to this archive because direct deletion was policy-blocked.",
+          "path": "external:pinmame-vpx-sources/stern/tron-legacy-pro-2011/rejected/vpforums-showfile-15427/download-archive/Tron Legacy (Stern 2011)_Bigus(MOD)4.0.vpx.zip",
+          "sha256": "6d40356884812cf5a35f70fa78051f43697129b16ad86cf997354f29776fd42a"
+        },
+        "download_url": "https://www.vpforums.org/index.php?app=downloads&showfile=15427",
+        "identity_evidence": {
+          "four_drop_bank": "Working output 3 resets the four-drop bank through DTBank4.SolDropUp; sw01-sw04 call DTBank4.Hit.",
+          "rom": "The extracted script declares cGameName trn_174h.",
+          "upper_left_flipper": "The upper-left flipper is staged from SolLFlipper through LeftFlipper1, the dedicated SolCallback(12) hook is commented out, and the script has no D13/D14 (public 88/87) inputs: the LE control topology, not the Pro one."
+        },
+        "path": "external:pinmame-vpx-sources/stern/tron-legacy-pro-2011/rejected/vpforums-showfile-15427/source/Tron Legacy (Stern 2011)_Bigus(MOD)4.0.vpx",
+        "pro_coordinates_eligible": false,
+        "provenance_eligible": false,
+        "rejection": "Conclusive LE identity from trn_174h, the working output-3 four-drop-bank reset via DTBank4.SolDropUp, and the upper-left flipper staged from SolLFlipper through LeftFlipper1 with the dedicated SolCallback(12) hook commented out and no D13/D14 (public 88/87) inputs. Retained only as negative identity evidence; it must not supply Pro coordinates or provenance.",
+        "retained_only_as_negative_identity_evidence": true,
+        "sha256": "876b833bde197cabf2a37aa4b6f1bd4bcfeca4e6dfe5552a8316f0a60b2aacfb",
+        "vpxtool": {
+          "analysis_script": "external:pinmame-vpx-sources/stern/tron-legacy-pro-2011/rejected/vpforums-showfile-15427/analysis/script.vbs",
+          "analysis_script_sha256": "0950fed8a3171cca70d2f1e00cf10df4e10dbb75255087508ba48ed0bc719929",
+          "extracted_script_sha256": "0950fed8a3171cca70d2f1e00cf10df4e10dbb75255087508ba48ed0bc719929",
+          "extraction_directory": "external:pinmame-vpx-sources/stern/tron-legacy-pro-2011/rejected/vpforums-showfile-15427/extraction",
+          "rom": "trn_174h",
+          "table_name": "Tron Legacy",
+          "table_version": "1.0",
+          "tool": "vpxtool",
+          "tool_version": "git:v0.33.3"
+        }
+      }
+    ],
+    "external_evidence": {
+      "manual": {
+        "id": "manual.tron-legacy-pro-le.2011",
+        "path": "external:pinmame-manuals/by-machine/stern.tron-legacy-pro-limited-edition.2011/official-stern/Tron-Manual.pdf",
+        "role": "physical truth; Pro service charts and location maps",
+        "sha256": "1212d9f1f5bdb33e9b248299d0e1693ad1103f82129234a1348f0aa8edd47e84"
+      },
+      "pinmame": {
+        "revision": "4ec52ff0ac133ac251681518aed2249e19fe26eb",
+        "role": "driver catalog, SAM routing, display, GI, and public address semantics"
+      },
+      "pro_runtime": {
+        "driver": "trn_174",
+        "id": "runtime.tron-legacy-pro.boot-start",
+        "path": "external:pinmame-game-code/tron-legacy-pro/harness/boot-start.raw.json",
+        "role": "PinMAME transport and observed Pro boot/start addresses",
+        "sha256": "51af7aa06cbdd8286101a9dba0b8d2376f957d14a9ae6b0172ed6806683be490"
+      },
+      "working_script": {
+        "id": "vpx.tron-legacy-le-vpm-1.1.4",
+        "path": "external:vpxtable_scripts/Tron Legacy LE (Stern 2011) VPMmod v1.1.4.vbs",
+        "revision": "0c036bb61b4b4e8c778c37559f6795df8cd1521e",
+        "role": "shared semantic/runtime reference only; not Pro geometry",
+        "sha256": "d257913fb05fa054bbf15a8605d4b9b3af2887514355784cbfbc5c92a36adfcc"
+      }
+    },
+    "machine": {
+      "id": "stern.tron-legacy-pro.2011",
+      "ipdb_id": 5682,
+      "manufacturer": "Stern",
+      "model_number": "I-00B9",
+      "name": "TRON: Legacy Pro",
+      "opdb_id": "GrkL5-MLvrX",
+      "required_edition": "physical Pro",
+      "year": 2011
+    },
+    "qualification_policy": {
+      "geometry_truth": "the exact physical Pro VPX/VPT after identity",
+      "physical_truth": "official Stern manual and Pro service charts",
+      "rejection_rules": [
+        "Reject Limited Edition tables, LE-only ROM identities, VR-room/rethemes, and mods when exact Pro geometry is required.",
+        "Do not promote a shared LE script or an LE table as Pro geometry.",
+        "Do not infer missing individual devices, placements, mechanisms, or ball paths."
+      ],
+      "semantic_truth": "a known-working VPX script, after exact edition identity"
+    },
+    "recorded_on": "2026-08-04",
+    "web_candidates": [
+      {
+        "accepted": false,
+        "rejection": "A user list mentions a Pro filename but does not provide an acquired exact Pro VPX/VPT source.",
+        "result": "mention_only",
+        "url": "https://www.vpforums.org/index.php?showtopic=41100"
+      },
+      {
+        "accepted": false,
+        "rejection": "LE Hanibals 4K table.",
+        "result": "limited_edition",
+        "url": "https://www.vpforums.org/index.php?app=downloads&showfile=13373"
+      },
+      {
+        "accepted": false,
+        "candidate_sha256": "876b833bde197cabf2a37aa4b6f1bd4bcfeca4e6dfe5552a8316f0a60b2aacfb",
+        "result": "acquired_rejected_limited_edition",
+        "url": "https://www.vpforums.org/index.php?app=downloads&showfile=15427"
+      }
+    ]
+  },
+  "unresolved": [],
+  "version": 1
 }

@@ -6,7 +6,8 @@ of two kinds:
 
 - ``"frame": "table"``: a flat scan of the bare playfield that the retained table uses as its own
   playfield picture, so a pixel divided by the image size is a table coordinate. Nothing is fitted, and
-  nothing on the page is extrapolated.
+  nothing on the page is extrapolated. Without a table, a flat scan of the whole bare board defines the
+  frame itself.
 - a photograph with ``controls``: crisp parts (a drilled hole, a lane slot, a corner of the artwork),
   each with the coordinate of the same part's table object or of the same part's read on a scan page. A
   flat playfield seen from any angle maps to the frame by a homography, which is fitted by least squares.

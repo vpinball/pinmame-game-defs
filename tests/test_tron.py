@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import json
 import os
 import re
@@ -9,11 +10,14 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from pinmame_game_defs.jsonio import canonical_bytes, file_sha256
-from pinmame_game_defs.spatial import fail_closed_spatial_partial
+from pinmame_game_defs.jsonio import canonical_bytes, content_sha256, file_sha256
 
 ROOT = Path(__file__).resolve().parents[1]
-PRO_PATH = ROOT / "machines" / "partial" / "stern" / "tron-legacy-pro-2011.json"
+sys.path.insert(0, str(ROOT / "tools"))
+import curate_tron  # noqa: E402
+import curate_tron_pro_spatial as pro_spatial  # noqa: E402
+
+PRO_PATH = ROOT / "machines" / "author-ready" / "stern" / "tron-legacy-pro-2011.json"
 LE_PATH = ROOT / "machines" / "author-ready" / "stern" / "tron-legacy-limited-edition-2011.json"
 PRO_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "tron-legacy-pro-boot-start.json"
 LE_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "tron-legacy-limited-edition-boot-start.json"
@@ -50,19 +54,18 @@ class TronDefinitionTests(unittest.TestCase):
 		cls.pro_knowledge = PRO_KNOWLEDGE_PATH.read_text(encoding="utf-8")
 		cls.tron_curator = TRON_CURATOR_PATH.read_text(encoding="utf-8")
 
-	def test_pro_remains_fail_closed_and_le_is_spatially_author_ready(self) -> None:
-		self.assertEqual(2, self.pro["schema_version"])
-		self.assertEqual("partial", self.pro["coverage"]["status"])
-		self.assertIn("spatial_placement", self.pro["coverage"]["missing"])
-		self.assertEqual(2, self.le["schema_version"])
-		self.assertEqual("author_ready", self.le["coverage"]["status"])
-		self.assertEqual([], self.le["coverage"]["missing"])
-		self.assertEqual("validated", self.le["coverage"]["dimensions"]["spatial_placement"])
+	def test_both_editions_are_spatially_author_ready(self) -> None:
+		for definition in (self.pro, self.le):
+			self.assertEqual(2, definition["schema_version"])
+			self.assertEqual("author_ready", definition["coverage"]["status"])
+			self.assertEqual([], definition["coverage"]["missing"])
+			self.assertEqual("validated", definition["coverage"]["dimensions"]["spatial_placement"])
 		for definition in (self.pro, self.le):
 			self.assertEqual("complete", definition["knowledge"]["status"])
 			self.assertEqual([], definition["conflicts"])
 		self.assertTrue((ROOT / "machines" / "author-ready" / "stern" / "tron-legacy-limited-edition-2011.json").exists())
-		self.assertFalse((ROOT / "machines" / "partial" / "stern" / "tron-legacy-limited-edition-2011.json").exists())
+		for name in ("limited-edition", "pro"):
+			self.assertFalse((ROOT / "machines" / "partial" / "stern" / f"tron-legacy-{name}-2011.json").exists())
 
 	def test_le_spatial_inventory_keeps_exact_geometry_and_manual_multiplicity(self) -> None:
 		inputs = bindings(self.le, "inputs", "pinmame.input.switch")
@@ -147,15 +150,12 @@ class TronDefinitionTests(unittest.TestCase):
 			self.assertEqual([coordinate_sets[0]] * 3, coordinate_sets)
 
 	def test_pro_extraction_gate_records_rejected_le_sources(self) -> None:
-		inventory = self.pro_extraction
-		self.assertEqual("blocked_partial", inventory["status"])
-		self.assertFalse(inventory["author_ready"])
+		inventory = self.pro_extraction["table_search"]
 		self.assertTrue(inventory["acquisition"]["exact_source_target_exists"])
 		self.assertFalse(inventory["acquisition"]["exact_source_copied"])
 		self.assertTrue(inventory["acquisition"]["rejected_candidate_retained"])
 		self.assertTrue(inventory["acquisition"]["rejected_candidate_extraction_performed"])
 		self.assertFalse(inventory["acquisition"]["exact_pro_extraction_performed"])
-		self.assertEqual("partial", inventory["fail_closed_gates"]["canonical_status"])
 		self.assertEqual(["local-table-library[0]", "local-table-library[1]", "authenticated-community-downloads"], inventory["acquisition"]["search_order"])
 		self.assertEqual(5, len(inventory["candidates"]))
 		self.assertTrue(all(not candidate["accepted"] for candidate in inventory["candidates"]))
@@ -182,24 +182,28 @@ class TronDefinitionTests(unittest.TestCase):
 		self.assertIn("must not supply Pro coordinates or provenance", self.tron_curator)
 		self.assertIn("staged from `SolLFlipper` through `LeftFlipper1`", self.pro_knowledge)
 		self.assertIn("dedicated `SolCallback(12)` hook commented out", self.pro_knowledge)
-		self.assertFalse(any(source["kind"] == "vpx_table" for source in self.pro["sources"]))
+		# The Limited Edition table is a second reading of the four ramp switches and flasher 29, and nothing else.
+		self.assertEqual(["vpx-table.tron-legacy-le-v11"], [source["id"] for source in self.pro["sources"] if source["kind"] == "vpx_table"])
+		cites = {item["binding"]["device"] for item in self.pro["inputs"] + self.pro["outputs"] if "vpx-table.tron-legacy-le-v11" in json.dumps(item)}
+		self.assertEqual({29, 34, 35, 37, 38}, cites)
 		pro_json = json.dumps(self.pro, sort_keys=True)
 		for forbidden in ("876b833bde197", "Bigus", "showfile=15427", "vpforums-showfile-15427"):
 			self.assertNotIn(forbidden, pro_json)
-		self.assertTrue(all("spatial" not in item for item in self.pro["inputs"] + self.pro["outputs"]))
 
 	def test_changed_tron_pro_files_contain_no_developer_absolute_paths(self) -> None:
 		for path in (
-			ROOT / "machines" / "partial" / "stern" / "tron-legacy-pro-2011.json",
+			PRO_PATH,
 			PRO_KNOWLEDGE_PATH,
 			PRO_EXTRACTION_PATH,
 			TRON_CURATOR_PATH,
+			ROOT / "tools" / "curate_tron_pro_spatial.py",
+			ROOT / pro_spatial.REGISTER,
 			ROOT / "tests" / "test_tron.py",
 		):
 			self.assertNotRegex(path.read_text(encoding="utf-8"), re.compile(r"(?i)\b[a-z]:[\\/]"), path)
 
 	def test_rejected_candidate_cache_is_byte_identical_and_proves_le_identity(self) -> None:
-		candidate = next(candidate for candidate in self.pro_extraction["candidates"] if candidate["sha256"] == "876b833bde197cabf2a37aa4b6f1bd4bcfeca4e6dfe5552a8316f0a60b2aacfb")
+		candidate = next(candidate for candidate in self.pro_extraction["table_search"]["candidates"] if candidate["sha256"] == "876b833bde197cabf2a37aa4b6f1bd4bcfeca4e6dfe5552a8316f0a60b2aacfb")
 		candidate_root = external_root("PINMAME_VPX_SOURCES_ROOT") / "stern" / "tron-legacy-pro-2011" / "rejected" / "vpforums-showfile-15427"
 		artifacts = (
 			(candidate_root / "source" / "Tron Legacy (Stern 2011)_Bigus(MOD)4.0.vpx", candidate["sha256"]),
@@ -215,19 +219,123 @@ class TronDefinitionTests(unittest.TestCase):
 		self.assertRegex(script, re.compile(r'SolCallback\(3\)\s*=\s*"DTBank4\.SolDropUp"', re.IGNORECASE))
 		self.assertIn("LeftFlipper1.RotateToEnd", script)
 
-	def test_pro_extraction_report_is_canonical_and_generated(self) -> None:
-		tools_path = str(ROOT / "tools")
-		if tools_path not in sys.path:
-			sys.path.insert(0, tools_path)
-		import curate_tron as curator
-
-		self.assertEqual(curator.pro_extraction_report(), self.pro_extraction)
-		self.assertEqual(canonical_bytes(self.pro_extraction), PRO_EXTRACTION_PATH.read_bytes())
-		self.assertEqual(canonical_bytes(fail_closed_spatial_partial(curator.build(False))), PRO_PATH.read_bytes())
+	def test_pro_artifacts_are_generated_and_agree(self) -> None:
+		artifacts = pro_spatial.artifacts()
+		self.assertEqual({pro_spatial.DEFINITION, pro_spatial.REPORT, pro_spatial.KNOWLEDGE}, set(artifacts))
+		for path, data in artifacts.items():
+			self.assertEqual(data, (ROOT / path).read_bytes(), path)
+		pro_spatial.check()
+		self.assertEqual(content_sha256(self.pro), self.pro_extraction["definition_sha256"])
 		runtime_source = next(source for source in self.pro["sources"] if source["id"] == "runtime.tron-legacy-pro.boot-start")
-		report_runtime = self.pro_extraction["external_evidence"]["pro_runtime"]
+		report_runtime = self.pro_extraction["table_search"]["external_evidence"]["pro_runtime"]
 		self.assertEqual(runtime_source["uri"], report_runtime["path"])
 		self.assertEqual(runtime_source["sha256"], report_runtime["sha256"])
+
+	@staticmethod
+	def points(device: dict[str, object]) -> list[tuple[float, float]]:
+		return [(placement["x"], placement["y"]) for placement in device["spatial"]["placements"]]
+
+	def test_pro_places_every_fitted_playfield_device(self) -> None:
+		switches, coils, lamps = (bindings(self.pro, kind, f"pinmame.{group}") for kind, group in (("inputs", "input.switch"), ("outputs", "output.solenoid"), ("outputs", "output.lamp")))
+		illumination = bindings(self.pro, "outputs", "pinmame.output.gi")[0]
+		located = lambda devices: {address for address, device in devices.items() if device["spatial"]["status"] == "validated"}
+		self.assertEqual({*range(1, 5), 7, 8, *range(11, 15), *range(18, 33), *range(34, 40), 41, 43, 44, 46, *range(48, 54), 81, 83, 87}, located(switches))
+		self.assertEqual({*range(1, 33)} - {8, 24}, located(coils))
+		self.assertEqual({*range(3, 36), *range(37, 46), *range(48, 54), *range(55, 65), 66}, located(lamps))
+		self.assertEqual({"cabinet_or_service"}, {lamps[address]["spatial"]["reason"] for address in (1, 2)} | {coils[address]["spatial"]["reason"] for address in (8, 24)})
+		self.assertEqual(("virtual", "virtual"), (coils[33]["spatial"]["reason"], coils[34]["spatial"]["reason"]))
+		self.assertEqual({26: 2, 27: 2}, {address: len(self.points(device)) for address, device in switches.items() if address in located(switches) and len(self.points(device)) > 1})
+		self.assertEqual({28: 2, 31: 2, 32: 2}, {address: device["physical"]["quantity"] for address, device in coils.items() if device["kind"] == "flasher" and device["physical"]["quantity"] > 1})
+		# Two bulbs of the circuit are in the coin door and have no placement.
+		self.assertEqual((35, 33), (illumination["physical"]["quantity"], len(self.points(illumination))))
+		self.assertEqual(8, sum(1 for _, y in [*self.points(illumination), *self.points(coils[28])] if y == 0))
+
+	def test_pro_placements_follow_the_playfield(self) -> None:
+		switches, coils = bindings(self.pro, "inputs", "pinmame.input.switch"), bindings(self.pro, "outputs", "pinmame.output.solenoid")
+		at = lambda devices, address: self.points(devices[address])[0]
+		# TRON reads from the rear, the trough from its left end to the up-kicker, the target bank from the left.
+		self.assertEqual([1, 2, 3, 4], sorted(range(1, 5), key=lambda address: at(switches, address)[1]))
+		self.assertEqual([18, 19, 20, 21], sorted(range(18, 22), key=lambda address: at(switches, address)[0]))
+		self.assertEqual([49, 50, 51], sorted(range(49, 52), key=lambda address: at(switches, address)[0]))
+		for switch, coil in ((30, 9), (31, 10), (32, 11), (81, 16), (83, 15), (87, 12), (21, 1)):
+			self.assertEqual(at(switches, switch), at(coils, coil), (switch, coil))
+		self.assertLess(at(switches, 30)[0], at(switches, 32)[0])
+		self.assertLess(at(switches, 32)[0], at(switches, 31)[0])
+		# The disc's opto looks across its front edge. Flasher 29 lights the insert in front of the target bank, with lamp 44.
+		order = [at(coils, 5)[1], at(switches, 41)[1], at(switches, 50)[1], at(coils, 29)[1]]
+		self.assertEqual(order, sorted(set(order)))
+		self.assertEqual(at(bindings(self.pro, "outputs", "pinmame.output.lamp"), 44), at(coils, 29))
+		# The three relays stand at their own boards, not at the disc and bank they control.
+		for relay, driven in ((3, at(coils, 5)), (30, at(coils, 5)), (6, at(switches, 52))):
+			self.assertEqual("validated", coils[relay]["spatial"]["status"])
+			self.assertNotEqual(driven, at(coils, relay))
+
+	def test_pro_register_checks_can_fail(self) -> None:
+		seed = pro_spatial.read_seed(ROOT)
+		measured = pro_spatial.positions(ROOT)
+		self.assertTrue(all(item["enclosed"] for item in measured["register"]["positions"].values()))
+		self.assertTrue(all(item["checks"] for item in measured["positions"].values()))
+
+		def rejected(change) -> None:
+			mutated = copy.deepcopy(seed)
+			change(mutated)
+			with patch.object(pro_spatial, "read_seed", return_value=mutated), self.assertRaises(ValueError):
+				pro_spatial.positions(ROOT)
+
+		def shift(page: str, read: str, pixels: float):
+			def change(mutated) -> None:
+				mutated["pages"][page]["reads"][read]["pixel"][0] += pixels
+			return change
+
+		rejected(shift("board", "lamp-20", 60))
+		rejected(shift("page-50", "callout-35", 60))
+		rejected(shift("page-52", "callout-21", 120))
+		rejected(shift("page-50", "callout-18-22", 120))
+		rejected(shift("page-50", "callout-41", 60))
+		# Three sockets stand under flasher domes. Only the drawing without domes confirms them.
+		for name in ("gi-01", "gi-08", "gi-13"):
+			self.assertEqual(["page-41"], [check["page"] for check in measured["register"]["positions"][name]["checks"]])
+			rejected(shift("page-41", name, 20))
+		# The larger shape that covers part of gi-08 is dome 19, too far from the hole to stand in for the socket.
+		shapes = seed["parts_page_shapes"]
+		rejected(lambda mutated: mutated["pages"]["page-41"]["reads"][shapes["other_shape"]["beside"]].update(pixel=shapes["other_shape"]["pixel"]))
+		rejected(shift("page-41", "bank-fixings", 20))
+		# The bulb under the FLYNN'S plastic cannot move into the flasher's hole, nor the flasher into the bulb's.
+		rejected(lambda mutated: mutated["pages"]["board"]["reads"]["gi-21"].update(mutated["pages"]["board"]["reads"]["zen-hole"]))
+		rejected(lambda mutated: mutated["socket_holes"]["holes"]["gi-21"].update(mutated["socket_holes"]["holes"]["zen-opening"]))
+		# Switch 38 stands outside the shared lamps; the shared lane switches enclose it.
+		rejected(lambda mutated: mutated["ramp_table_parts"].clear())
+		rejected(lambda mutated: mutated["apron_link"].__setitem__("pairs", mutated["apron_link"]["pairs"][5:]))
+		rejected(lambda mutated: mutated["back_panel"]["photograph"]["sockets"][2].__setitem__(0, 330))
+		rejected(lambda mutated: mutated["back_panel"]["photograph"]["sockets"].pop())
+		for picture in ("drawing", "photograph"):
+			rejected(lambda mutated: mutated["back_panel"][picture]["domes"].append([300, 200]))
+
+	def test_combined_curator_verifies_the_evidence_before_it_writes(self) -> None:
+		with patch.object(pro_spatial, "verify_external", side_effect=RuntimeError("retained pictures changed")), patch("curate_tron.write_json") as written:
+			with self.assertRaisesRegex(RuntimeError, "retained pictures changed"):
+				curate_tron.main()
+			written.assert_not_called()
+
+	def test_pro_curator_refuses_to_overwrite_a_changed_artifact(self) -> None:
+		with tempfile.TemporaryDirectory() as folder:
+			target = Path(folder)
+			(target / "note.md").write_bytes(b"edited by hand\n")
+			with patch.object(pro_spatial, "artifacts", return_value={Path("new.json"): b"{}\n", Path("note.md"): b"generated\n"}):
+				with self.assertRaisesRegex(RuntimeError, "refusing to overwrite"):
+					pro_spatial.promote(target)
+			self.assertEqual(["note.md"], [path.name for path in target.iterdir()])
+
+	def test_pro_lamp_notes_follow_the_bulbs_on_its_chart(self) -> None:
+		lamps = bindings(self.pro, "outputs", "pinmame.output.lamp")
+		self.assertEqual({35, 44}, {address for address, lamp in lamps.items() if "#44 bulb" in lamp.get("physical", {}).get("notes", "")})
+		self.assertEqual({60, 61, 62}, {address for address, lamp in lamps.items() if "Factory LED" in lamp.get("physical", {}).get("notes", "")})
+
+	def test_pro_pictures_and_reads_are_the_retained_ones(self) -> None:
+		roots = {name: os.environ.get(name) for name in ("PINMAME_MANUALS_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT")}
+		if not any(roots.values()):
+			raise unittest.SkipTest("no evidence root is configured")
+		pro_spatial.verify_external(ROOT, lambda name: Path(roots[name]) if roots[name] else None)
 
 	def test_supported_driver_family_is_exhaustively_split_by_physical_model(self) -> None:
 		pro = {driver["id"] for driver in self.pro["drivers"]}
