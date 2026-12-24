@@ -1,6 +1,6 @@
 # X-Men Limited Edition (Stern, 2012)
 
-Coverage: **partial. Everything is identified, placed and checked but one question: which two of the four flashers at the Magneto disc belong to output 19 and which to output 20.**
+Coverage: **partial. Two questions are open: which two of the four flashers at the Magneto disc belong to output 19 and which to output 20, and where exactly the twelve bulbs of the back panel are.**
 
 ## Identity and evidence
 
@@ -47,3 +47,7 @@ The machine has four balls, three flippers with the upper right one on output 12
 Lamps 17-80 are used but for 44, 61, 62 and 64; 1-16 are blank. Lamp 39 is the Start button and 40 the tournament button.
 
 GI 0 switches all strings. Outputs 54, 55 and 56 each work a relay whose normally closed contact carries the white, red or blue string: a string is lit while GI is on and its output is off, which is why the proven table draws each colour as `255 - output`. The three G.I. maps of the manual lead from each colour to its sockets. Three sockets whose line is not clear, at (.186, .022), (.776, .122) and (.875, .465), and the two spotlights behind the slingshots have no colour in this record.
+
+Six G.I. bulbs sit at the slot in the back panel, and three flash bulbs of output 28 and three of output 29 hang behind it. They lie on the rear edge, and their places along it are observed: the manual draws this edition's panel, but the scale of that drawing on the board was measured on photographs of a Pro. The row at the slot runs from .20 to .81, the hanging row from .24 to .78. A ruler laid along the panel of a Limited Edition, or two or three photographs of a lit one from clearly different heights, would settle them.
+
+Eight outputs and two switches have places that rest on one drawing alone: the launcher (2), the slingshot coils (13 and 14), the right one of each pair of disc flashers (19 and 20), the diverter (26), the ramp's motor (27) with its limit switches (34 and 35), and the two bulbs in the bottom arch (31).

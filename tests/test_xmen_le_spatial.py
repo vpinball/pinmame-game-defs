@@ -57,7 +57,7 @@ class XMenLimitedEditionSpatialTests(unittest.TestCase):
 
 	def test_every_fitted_playfield_device_is_placed(self) -> None:
 		self.assertEqual({1, 2, 4, 7, 8, *range(11, 15), *range(18, 37), 38, 39, 40, 41, 42, *range(47, 57), 81, 83} - {37}, self.located("switch"))
-		self.assertEqual(({*range(1, 33)} - {8, 19, 20, 24}) | set(range(51, 59)), self.located("solenoid"))
+		self.assertEqual(({*range(1, 33)} - {8, 19, 20, 24, 28, 29}) | set(range(51, 59)), self.located("solenoid"))
 		self.assertEqual({*range(17, 81)} - {39, 40, 44, 61, 62, 64}, self.located("lamp"))
 		self.assertEqual({8: "cabinet_or_service", 24: "cabinet_or_service", 33: "virtual"}, {address: d["spatial"]["reason"] for address, d in self.groups["solenoid"].items() if "reason" in d["spatial"]})
 		self.assertEqual({39: "cabinet_or_service", 40: "cabinet_or_service"}, {n: self.groups["lamp"][n]["spatial"]["reason"] for n in (39, 40)})
@@ -101,10 +101,29 @@ class XMenLimitedEditionSpatialTests(unittest.TestCase):
 		self.assertEqual(["arch-left", "arch-right", "disc-front-right", "disc-rear-right", "diverter", "iceman-left-limit", "iceman-motor", "iceman-right-limit", "launch", "sling-coil-left", "sling-coil-right"], single["measured_inside_the_controls"])
 		self.assertEqual([], single["measured_beyond_the_controls"])
 		self.assertEqual(["trough-2", "trough-3", "trough-4"], single["projected"])
+		# Every device with such a place says so, and no other device does.
+		names = {position: key for key, places in curator.plan().items() for position in places.values()}
+		expected = {names[position] for position in single["measured_inside_the_controls"]}
+		self.assertEqual(expected, {(group, address) for group, devices in self.groups.items() for address, device in devices.items() if "on one drawing alone" in device.get("physical", {}).get("notes", "")})
 		# Another page of the same drawing is no confirmation, a hole of the board is.
 		page = {"basis": "drawing, PDF page 42", "checks": [{"page": "page-061", "offset": 0.0}]}
 		hole = {"basis": "drawing, PDF page 42", "checks": [{"page": "board", "offset": 0.0}]}
 		self.assertEqual(["launch"], curator.single_drawing({"launch": page, "diverter": hole})["measured_inside_the_controls"])
+
+	def test_the_back_panel_is_observed(self) -> None:
+		observed = {(group, address): [p for p in device["spatial"].get("placements", []) if p["provenance"]["status"] == "observed"] for group, devices in self.groups.items() for address, device in devices.items()}
+		self.assertEqual({("gi", 0): 6, ("solenoid", 28): 3, ("solenoid", 29): 3}, {key: len(places) for key, places in observed.items() if places})
+		self.assertEqual(["observed"] * 3, [self.groups[group][address]["spatial"]["status"] for group, address in (("gi", 0), ("solenoid", 28), ("solenoid", 29))])
+		self.assertEqual({0.0}, {place["y"] for places in observed.values() for place in places})
+		# The places are those of the Pro's record, whose photographs give the scale, and each placement cites them.
+		known, places = curator.positions(ROOT)["positions"], curator.pro.positions(ROOT)["positions"]
+		self.assertEqual({name: places[name]["x"] for name in (*curator.PANEL_GI, *curator.PANEL_FLASHERS)}, {name: known[name]["x"] for name in known if name.startswith("panel-")})
+		scale = set(curator.scale_photographs(ROOT))
+		self.assertEqual(4, len(scale))
+		for place in (place for places in observed.values() for place in places):
+			self.assertLess(scale, set(place["provenance"]["source_refs"]))
+		self.assertLessEqual(scale, {source["id"] for source in self.definition["sources"]})
+		self.assertEqual({self.groups["gi"][0]["id"], self.groups["solenoid"][28]["id"], self.groups["solenoid"][29]["id"]}, set(self.report["unresolved"][1]["devices"]))
 
 	def test_places_that_the_drawings_misled(self) -> None:
 		seed = curator.read_seed(ROOT, curator.REGISTER)
