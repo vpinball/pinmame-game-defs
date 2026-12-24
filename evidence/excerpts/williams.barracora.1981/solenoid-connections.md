@@ -87,7 +87,7 @@ The table has no row for 23, 24 or 25.
 | 21 | Left Kicker |
 | 22 | Right Kicker |
 
-Figure 2's playfield photograph carries callout labels 1-14 and 17-22; there is none for 15 or 16. Labels 13 and 17 are printed at the top left corner, 14 and 18 below them on the left, 1-3 and 9 at the left drop target bank, 4-8 and 10 at the right drop target bank, 21 and 22 at the kickers, 12 at the right above the outlane and 11 at the lower right. The leaders were not traced or measured, and no coordinate in this record comes from this figure.
+Figure 2's playfield photograph carries callout labels 1-14 and 17-22; there is none for 15 or 16. Labels 13 and 17 are printed at the top left corner, 14 and 18 below them on the left, 1-3 and 9 at the left drop target bank, 4-8 and 10 at the right drop target bank, 21 and 22 at the kickers, 12 at the right above the outlane and 11 at the lower right. No coordinate comes from this figure and no leader checks one; leader 11 ends on the coil that stands above the board under the apron. The inserts and bumpers that the figure shows check positions measured elsewhere (`spatial-method.md`).
 
 ## Playfield Solenoid Wiring Diagram (drawing set printed page 25)
 

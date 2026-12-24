@@ -67,6 +67,8 @@ class Game:
 	picture_folders: tuple[tuple[str, Path, str], ...]
 	# Every placed device -> its position name.
 	plan: dict[Key, str]
+	# What the table's playfield picture is.
+	frame_picture: str = "a scan of a real board that the table draws edge to edge"
 	# What a position means where the device itself is not the measured part.
 	projections: dict[Key, str] = field(default_factory=dict)
 	# Sources beyond the pictures that a placement rests on.
@@ -216,7 +218,7 @@ def report_markdown(game: Game, data: dict[str, Any]) -> str:
 	lines = [f"# {game.title} spatial audit", "",
 		f"{counts['switch']} switches, {counts['lamp']} lamps and {counts['solenoid']} coils have one placement each, {data['placement_count']} in all, and every one is `validated`. "
 		"The JSON report lists every position with its checks.", "", "## Method", "",
-		"The frame is the retained table's own playfield picture, a scan of a real board that the table draws edge to edge, so a pixel divided by the picture's size is a table coordinate. "
+		"The frame is the retained table's own playfield picture, " + game.frame_picture + ", so a pixel divided by the picture's size is a table coordinate. "
 		"Every photograph and factory drawing is fitted to it by a homography through parts visible in both. A position is measured on one page and checked on others; "
 		f"generation fails when a check lies more than {data['register']['limit']} away. A table object supplies a coordinate only when the register confirms it. "
 		"A placement is `validated` only when a page whose controls surround it confirms it, with every control nearer than "

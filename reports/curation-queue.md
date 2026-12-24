@@ -576,7 +576,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 570 | 1981 | Fire Action | Taito | partial | 6% |
 | 571 | 1981 | Lady Luck (Taito) | Taito | partial | 6% |
 | 572 | 1981 | Sure Shot | Taito | partial | 6% |
-| 573 | 1981 | Barracora | Williams | partial | 94% |
+| 573 | 1981 | Barracora | Williams | author_ready | 100% |
 | 574 | 1981 | HyperBall (L-4) | Williams | partial | 6% |
 | 575 | 1981 | Jungle Lord | Williams | partial | 88% |
 | 576 | 1981 | Pharaoh | Williams | partial | 94% |

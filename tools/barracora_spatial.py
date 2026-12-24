@@ -1,207 +1,107 @@
-"""Barracora (1981) placements from the retained Dids666 table; physical facts stay in the curator.
-
-Every placement is an `observed` reading of one pinned table object (or the mean of a pinned bank of
-targets for a bank-release coil). No drawing callout check backs any of them, and no lamp is placed
-because no public lamp in the retained table sits on a bulb.
-"""
+"""Barracora (1981) placements: the photo register over the 3.0.5 table's playfield picture."""
 from __future__ import annotations
 
-import hashlib
-from collections import Counter
 from pathlib import Path
 from typing import Any, Callable
 
-from build_external_evidence_manifest import check_manifest
-from pinmame_game_defs.jsonio import load_json
-from pinmame_game_defs.spatial import _round_point
+import photo_register_placements as placements
 
-SEED = Path("tools/seeds/williams/barracora-1981-spatial.json")
-SEED_SHA = "9004a0ccc2d7b66c517c2b7a57578e26e0f2e3981e44db04de04ffb2d9451af5"
-EXCERPT = Path("evidence/excerpts/williams.barracora.1981/spatial-method.md")
-EXCERPT_SHA = "4ca15c9dbf8d9c2ce2e8ffd7dfed1952bb19fde57133997534f9ee1b6f169b11"
-RETENTION_SHA = "e59802499ddad50f35f0b59acf753e43ced542a7b0daf0e4422488d262daa44a"
 MACHINE_ID = "williams.barracora.1981"
-GAME = "barra_l1"
-TABLE = "geometry.barracora-dids666"
-EMBEDDED = "script.barracora-embedded"
-GROUPS = {"switch": "pinmame.input.switch", "lamp": "pinmame.output.lamp", "solenoid": "pinmame.output.solenoid"}
-ROLES = {"switch": "sensor", "lamp": "emitter", "solenoid": "effect"}
+EXCERPT = Path("evidence/excerpts/williams.barracora.1981/spatial-method.md")
+EXCERPT_SHA = "28c3c401970592f06eaf113233a0db8b7b39528ee41cda3f4d982a4cbd96cf6d"
+TABLE = "geometry.barracora-3-0-5"
+EMBEDDED = "script.barracora-3-0-5-embedded"
+MANUAL = "manual.barracora-booklet"
+PINSIDE = "photos.barracora-pinside"
+IPDB_IMAGES = "photos.barracora-ipdb"
+PHOTOS = Path("by-machine/williams.barracora.1981/photos")
+FOLDERS = {
+	"gallery": ("PINMAME_MANUALS_ROOT", PHOTOS / "pinside-gallery", "f7d9f0fba09e2eeabe520608293153f7e3fe86986f81f610173597f98e62692f"),
+	"threads": ("PINMAME_MANUALS_ROOT", PHOTOS / "pinside-threads", "bf1906b9e6fa86296a60b121a47d41d5a2c407564ac3c99a7b2030e32109fe72"),
+	"undersides": ("PINMAME_MANUALS_ROOT", PHOTOS / "pinside-undersides", "664c29c3468e4c88ec0a5ca9283c3f9907aa49d4af7a9ab6f8ce8c38cce5eb41"),
+	"ipdb": ("PINMAME_MANUALS_ROOT", PHOTOS / "ipdb-177", "43ec327f937b8155155d63e2d8273d236b060de50bd9dfe125c7073c30cb83af"),
+	"handbook": ("PINMAME_MANUALS_ROOT", Path("by-machine/williams.barracora.1981/register-pages"), "1feb5c83efce7e28984fbb7f1db7ef27f02da859664c814a00d406a000b3f263"),
+}
 
 
-def sha(path: Path) -> str:
-	return hashlib.sha256(path.read_bytes()).hexdigest()
+INSERT_LAMPS = tuple(range(7, 65))
 
 
-def read_seed(root: Path) -> dict[str, Any]:
-	for path, digest in [(SEED, SEED_SHA), (EXCERPT, EXCERPT_SHA)]:
-		if not (root / path).is_file() or sha(root / path) != digest:
-			raise RuntimeError(f"spatial evidence absent or changed: {path}")
-	return load_json(root / SEED)
+def _plan() -> dict[placements.Key, str]:
+	plan: dict[placements.Key, str] = {}
+	plan.update({("switch", n): f"sw{n}" for n in (9, 10, 11, 16, 17, 18, 19, 23, 24, 27, 28, 31, 32, 33)})
+	plan.update({("switch", n): f"sw{n}p" for n in range(41, 49)})
+	plan.update({("switch", n): f"standup-{n}" for n in (37, 38, 39, 40)})
+	plan.update({("switch", 20): "Bumper1", ("switch", 21): "Bumper2", ("switch", 22): "Bumper3", ("switch", 25): "spinner-25", ("switch", 26): "turnaround-gate"})
+	plan.update({("switch", 12): "outhole", ("switch", 13): "ball-ramp-left", ("switch", 14): "ball-ramp-center", ("switch", 15): "ball-ramp-right", ("switch", 36): "playfield-tilt"})
+	plan.update({("switch", 29): "left-kicker", ("switch", 30): "right-kicker"})
+	plan.update({("lamp", n): f"insert-{n}" for n in INSERT_LAMPS})
+	plan.update({("solenoid", n): f"sw{40 + n}p" for n in range(1, 9)})
+	plan.update({("solenoid", 9): "three-bank", ("solenoid", 10): "five-bank", ("solenoid", 11): "outhole", ("solenoid", 12): "ball-ramp-thrower", ("solenoid", 13): "sw10", ("solenoid", 14): "sw11",
+		("solenoid", 17): "upper-eject-gate", ("solenoid", 18): "Bumper1", ("solenoid", 19): "Bumper2", ("solenoid", 20): "Bumper3", ("solenoid", 21): "left-kicker", ("solenoid", 22): "right-kicker"})
+	return plan
 
 
-def normalized(seed: dict[str, Any], raw: tuple[float, float]) -> tuple[float, float]:
-	b = seed["table"]["bounds"]
-	point = ((raw[0] - b["left"]) / (b["right"] - b["left"]), (raw[1] - b["top"]) / (b["bottom"] - b["top"]))
-	if not all(0 <= v <= 1 for v in point):
-		raise ValueError(f"out-of-range source point: {raw}")
-	return tuple(_round_point(v) for v in point)
+_BUMPER = "the jet bumper's centre"
+_KICKER = "the slot of the kicker arm in the board"
+_STANDUP = "the hole in the board behind the rubber, where the leaf switch stands"
+_RAMP = "the wire of the ramp switch where a resting ball presses it, in the long opening below the apron"
+PROJECTIONS: dict[placements.Key, str] = {
+	**{("lamp", n): "the opening in the board under the insert; the bulb stands in a socket below it" for n in INSERT_LAMPS},
+	("switch", 9): "the slanted slot of the lane rollover",
+	("switch", 12): "the drain end of the long opening below the apron, where a drained ball rests; the blade of the outhole switch ends 0.03 to 0.04 to its right on two views of one underside and at it on another",
+	**{("switch", n): _RAMP for n in (13, 14, 15)},
+	**{("switch", n): _BUMPER for n in (20, 21, 22)},
+	**{("solenoid", n): _BUMPER for n in (18, 19, 20)},
+	("switch", 25): "the hole through which the spinner's crank reaches the leaf switch below the board, not the blade above it",
+	("switch", 26): "the hole through which the turnaround's wire gate reaches the long leaf switch below the board",
+	**{("switch", n): "the slot of the bull's-eye target" for n in (27, 28, 33)},
+	**{("switch", n): _KICKER + "; its leaf contacts stand in the two holes beside the slot" for n in (29, 30)},
+	**{("solenoid", n): _KICKER for n in (21, 22)},
+	**{("switch", n): _STANDUP for n in (37, 38, 40)},
+	("switch", 39): "the end of the side arm of the five-target slot, where the standup behind the bank stands",
+	**{("switch", n): "the drop target in its slot; the contact that reads it is on the target bank below the board" for n in range(41, 49)},
+	**{("solenoid", n): "the target that it raises; the coil hangs below the board" for n in range(1, 9)},
+	**{("solenoid", n): "the middle of the slot of the bank that it drops; the coil itself hangs below the board near the player's end of the bank" for n in (9, 10)},
+	("solenoid", 11): "the outhole, where the coil's arm strikes the ball; Figure 2 shows the coil itself above the board under the apron, to the right of the outhole",
+	("solenoid", 12): "the thrower's arm where it enters the shooter end of the long opening; the coil hangs below the board beside it",
+	**{("switch", n): "the eject hole; the contact that senses the ball is on the kicker assembly below it" for n in (10, 11)},
+	**{("solenoid", n): "the eject hole that the coil below it empties" for n in (13, 14)},
+	("solenoid", 17): "the middle of the bare wood on the lane side of the upper eject hole, where the gate that the coil works hangs; the table's gate is 0.01 away. Photographs of two assembled machines show a flap ending above that wood; they lie outside their own controls there and do not show which of the two covered assemblies beside the hole holds the coil",
+}
+
+GAME = placements.Game(
+	machine_id=MACHINE_ID, title="Barracora (Williams 1981)", driver="barra_l1", definition=Path("machines/author-ready/williams/barracora-1981.json"),
+	geometry=Path("tools/seeds/williams/barracora-1981-spatial.json"), geometry_sha256="d080f5cc20b6b376ab0224ddffcb865d7d52cdfd9f7f2acdc4f677b3d0e5c106",
+	register=Path("tools/seeds/williams/barracora-1981-photo-register.json"), register_sha256="57cdf2e106269f0cd1d671af25f985942a60a4879f042a818374d253fb733541",
+	table=placements.Table(source=TABLE, folder=Path("williams/barracora-1981/uncle-paulie-3.0.5"), filename="Barracora (Williams 1981) v3.0.5.vpx",
+		sha256="b7f6151adf43fdc7d4bc131cee32a13795f826c4a624ffdb32e2d4306ba18059", size=247255040, manifest_sha256="5a7b57cf2443740f94ae2508c9742dfcdc2b1962f5e4da2e7fccfc18c527af04",
+		file_count=3124, byte_count=323991790, script_sha256="4b0e394d238170a1b0e74f871c24ca3c1862a15fdff6dfd82f3b095b630b0af9"),
+	frame_picture="a drawing that its script says was made from a scan of a reproduction board; the table draws it edge to edge, and three photographed boards confirm it",
+	page_sources={"photos/pinside-": PINSIDE, "photos/ipdb-177/": IPDB_IMAGES, "register-pages/handbook-": MANUAL, "uncle-paulie-3.0.5/": TABLE},
+	picture_folders=tuple(FOLDERS.values()), plan=_plan(), projections=PROJECTIONS,
+	extra_sources={**{key: (EMBEDDED,) for key in _plan() if key != ("switch", 36)}, ("solenoid", 11): (MANUAL,)})
+SEEDS = {GAME.geometry: GAME.geometry_sha256, GAME.register: GAME.register_sha256}
 
 
-def object_point(seed: dict[str, Any], name: str, method: str) -> tuple[float, float]:
-	fields = seed["objects"][name]["fields"]
-	if method == "drag_point_centroid":
-		pts = fields["drag_points"]
-		return tuple(sum(p[a] for p in pts) / len(pts) for a in ("x", "y"))
-	if method == "slingshot_edge_midpoint":
-		pts = fields["drag_points"]
-		edges = [(p, pts[(i + 1) % len(pts)]) for i, p in enumerate(pts) if p["is_slingshot"]]
-		if len(edges) != 1:
-			raise ValueError(f"expected one active sling edge: {name}")
-		return tuple((edges[0][0][a] + edges[0][1][a]) / 2 for a in ("x", "y"))
-	if method not in {"center", "position"} or method not in fields:
-		raise ValueError(f"object {name} has no {method}")
-	return (fields[method]["x"], fields[method]["y"])
-
-
-def spec_point(seed: dict[str, Any], spec: dict[str, Any]) -> tuple[float, float]:
-	if spec["method"] == "object_centroid":
-		points = [object_point(seed, name, "position") for name in spec["objects"]]
-		return tuple(sum(p[i] for p in points) / len(points) for i in (0, 1))
-	if len(spec["objects"]) != 1:
-		raise ValueError(f"one object expected for {spec['group']} {spec['address']}")
-	return object_point(seed, spec["objects"][0], spec["method"])
-
-
-def rows(seed: dict[str, Any]) -> list[dict[str, Any]]:
-	out = []
-	for spec in seed["specs"]:
-		x, y = normalized(seed, spec_point(seed, spec))
-		out.append({**spec, "placement_id": f"placement.{spec['group']}-{spec['address']}", "x": x, "y": y, "status": "observed"})
-	keys = [(r["group"], r["address"]) for r in out]
-	if len(keys) != len(set(keys)):
-		raise RuntimeError("a device has two placement specs")
-	return out
-
-
-def devices_by_key(definition: dict[str, Any]) -> dict[str, dict[str, Any]]:
-	inverse = {v: k for k, v in GROUPS.items()}
-	return {f"{inverse[d['binding']['group']]}-{d['binding']['device']}": d
-			for kind in ("inputs", "outputs") for d in definition[kind] if d["binding"]["group"] in inverse}
+def read_seeds(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
+	if not (root / EXCERPT).is_file() or placements.sha(root / EXCERPT) != EXCERPT_SHA:
+		raise RuntimeError(f"spatial evidence absent or changed: {EXCERPT}")
+	return placements.read_seeds(GAME, root)
 
 
 def apply(definition: dict[str, Any], root: Path) -> dict[str, Any]:
-	seed = read_seed(root)
-	devices = devices_by_key(definition)
-	for row in rows(seed):
-		d = devices[f"{row['group']}-{row['address']}"]
-		if "spatial" in d:
-			raise RuntimeError(f"{d['id']} already carries a spatial disposition")
-		placement = {"id": row["placement_id"], "role": ROLES[row["group"]], "space": "playfield", "x": row["x"], "y": row["y"],
-			"provenance": {"status": "observed", "source_refs": [TABLE, EMBEDDED]}}
-		d["spatial"] = {"status": "observed", "placements": [placement]}
-		objects = ", ".join(row["objects"])
-		d.setdefault("physical", {})
-		d["physical"]["notes"] = (d["physical"].get("notes", "") + f" Spatial: {row['classification'].replace('_', ' ')} from retained-table object {objects} "
-			f"({row['method'].replace('_', ' ')}); observed only, no drawing check.").strip()
-	for key, reason in seed["unplaced"].items():
-		d = devices[key]
-		if "spatial" in d:
-			raise RuntimeError(f"unplaced device {d['id']} carries a spatial disposition")
-		d.setdefault("physical", {})
-		d["physical"]["notes"] = (d["physical"].get("notes", "") + " Spatial unresolved: " + reason).strip()
-	b = seed["table"]["bounds"]
-	definition["machine"]["playfield"] = {"width": int(b["right"] - b["left"]), "height": int(b["bottom"] - b["top"]), "units": "vpx",
-		"provenance": {"status": "observed", "source_refs": [TABLE]}}
-	return definition
+	return placements.apply(GAME, definition, root)
 
 
 def report(definition: dict[str, Any], root: Path) -> dict[str, Any]:
-	seed = read_seed(root)
-	devices = devices_by_key(definition)
-	placed = rows(seed)
-	for row in placed:
-		row["device_id"] = devices[f"{row['group']}-{row['address']}"]["id"]
-		row["raw_point"] = [round(v, 5) for v in spec_point(seed, row)]
-	missing = sorted(d["id"] for kind in ("inputs", "outputs") for d in definition[kind] if "spatial" not in d)
-	if missing != sorted(devices[k]["id"] for k in seed["unplaced"]):
-		raise RuntimeError("spatial unresolved-device accounting differs from the definition")
-	candidates = [{"object": name, "drag_points": seed["objects"][name]["fields"]["drag_points"],
-		"normalized_drag_point_centroid": list(normalized(seed, object_point(seed, name, "drag_point_centroid"))),
-		"role": "rubber hit strip; not a leaf-switch position"} for name in seed["standup_candidates"]]
-	bulbs = [{"object": name, "raw_center": [seed["objects"][name]["fields"]["center"][a] for a in ("x", "y")],
-		"normalized_center": list(normalized(seed, object_point(seed, name, "center"))),
-		"timer_interval": seed["objects"][name]["fields"]["timer_interval"], "show_bulb_mesh": seed["objects"][name]["fields"]["show_bulb_mesh"],
-		"role": "unbound bulb geometry; no public lamp drives it"} for name in seed["unbound_bulb_lights"]["lights"]]
-	return {
-		"format": "pinmame-spatial-blockers", "version": 2, "machine_id": MACHINE_ID, "decision": "partial",
-		"coordinate_convention": "x 0 left / 1 right; y 0 rear / 1 apron, player view; VPX normalized by the table's own bounds with the shared six-decimal rounding",
-		"table_geometry": {**seed["table"], "retention_sha256": RETENTION_SHA},
-		"extraction_manifest": {"algorithm": "tools/build_external_evidence_manifest.py canonical sorted POSIX path/size/SHA256 entries, compact sorted-key JSON plus LF; exclude only manifest.json/manifest.sha256",
-			"sha256": seed["table"]["manifest_sha256"], "file_count": seed["table"]["file_count"], "byte_count": seed["table"]["byte_count"]},
-		"seed": {"path": SEED.as_posix(), "sha256": SEED_SHA}, "method_excerpt": {"path": EXCERPT.as_posix(), "sha256": EXCERPT_SHA},
-		"counts": dict(sorted(Counter(r["group"] for r in placed).items())),
-		"placements": placed,
-		"unplaced_devices": missing,
-		"unplaced_reasons": {devices[k]["id"]: v for k, v in sorted(seed["unplaced"].items(), key=lambda kv: devices[kv[0]]["id"])},
-		"not_applicable": {d["id"]: d["spatial"]["reason"] for kind in ("inputs", "outputs", "displays") for d in definition[kind]
-			if d.get("spatial", {}).get("status") == "not_applicable"},
-		"standup_candidate_geometry": candidates,
-		"unbound_bulb_geometry": {"authority": seed["unbound_bulb_lights"]["authority"], "lights": bulbs},
-		"blockers": [
-			"Lamps 7-64 have no placement: the retained table draws every matrix lamp as an insert light with no bulb, and no lamp-location drawing was measured. A table that models the bulbs, or a measured factory drawing, would supply them.",
-			"Switches 12-15 and 36-40 and solenoids 11 and 12 have no defensible contact or coil geometry in the retained table; the reasons are listed per device.",
-			"Every placement is observed from one community table that is not known to have been played; none is checked against a factory drawing.",
-		],
-	}
+	return placements.report(GAME, definition, root)
 
 
-def report_markdown(report: dict[str, Any]) -> str:
-	counts = report["counts"]
-	return ("# Barracora (1981) spatial blockers\n\nCoverage remains **partial**. "
-		f"The retained Dids666 table supplies {counts.get('switch', 0)} switch placements and {counts.get('solenoid', 0)} coil placements, all `observed`; "
-		"no lamp is placed. The JSON report lists each object, method, raw and normalized point, every unplaced device with its reason, "
-		"the four standup trigger strips and the three unbound bumper bulbs.\n\n"
-		+ "\n".join("- " + s for s in report["blockers"]) + "\n")
+def report_markdown(data: dict[str, Any]) -> str:
+	return placements.report_markdown(GAME, data)
 
 
 def verify_external(root: Path, configured_root: Callable[[str], Path | None]) -> None:
-	seed = read_seed(root)
-	t = seed["table"]
-	vpx = configured_root("PINMAME_VPX_SOURCES_ROOT")
-	if vpx is None:
-		return
-	directory = vpx / t["path"]
-	source = directory / t["filename"]
-	if not source.is_file() or sha(source) != t["sha256"] or source.stat().st_size != t["size"]:
-		raise RuntimeError("retained spatial VPX absent or changed")
-	if not (directory / "retention.json").is_file() or sha(directory / "retention.json") != RETENTION_SHA:
-		raise RuntimeError("spatial retention metadata absent or changed")
-	extracted = directory / t["extraction"]
-	if check_manifest(extracted, GAME) != t["manifest_sha256"]:
-		raise RuntimeError("spatial extraction manifest changed")
-	manifest = load_json(extracted / "manifest.json")
-	if len(manifest["files"]) != t["file_count"] or sum(f["size"] for f in manifest["files"]) != t["byte_count"]:
-		raise RuntimeError("spatial extraction totals changed")
-	for rel, digest in t["inputs"].items():
-		if sha(extracted / rel) != digest:
-			raise RuntimeError(f"spatial source changed: {rel}")
-	if sha(extracted / "script.vbs") != t["script_sha256"]:
-		raise RuntimeError("embedded script changed")
-	data = load_json(extracted / "gamedata.json")
-	if {k: data[k] for k in t["bounds"]} != t["bounds"]:
-		raise RuntimeError("spatial normalization bounds changed")
-	for name, o in seed["objects"].items():
-		if sha(extracted / o["path"]) != o["sha256"]:
-			raise RuntimeError(f"spatial object changed: {name}")
-		typ, value = next(iter(load_json(extracted / o["path"]).items()))
-		fields = {k: value[k] for k in o["fields"] if k != "drag_points"}
-		for k in ("center", "position"):
-			if k in fields:
-				fields[k] = {"x": fields[k]["x"], "y": fields[k]["y"]}
-		if "drag_points" in o["fields"]:
-			fields["drag_points"] = [{k: p[k] for k in ("x", "y", "is_slingshot")} for p in value["drag_points"]]
-		if typ != o["type"] or fields != o["fields"]:
-			raise RuntimeError(f"spatial derived fields differ: {name}")
-	collections = {c["name"]: c["items"] for c in load_json(extracted / "collections.json")}
-	if collections.get("GI") != [] or any(name in collections.get("AllLights", []) for name in seed["unbound_bulb_lights"]["lights"]):
-		raise RuntimeError("table light grouping changed")
+	read_seeds(root)
+	placements.verify_external(GAME, root, configured_root)

@@ -1,9 +1,9 @@
-"""Deterministic, deliberately partial Barracora (Williams, 1981) curation.
+"""Deterministic Barracora (Williams, 1981) curation.
 
 Authority: the instruction booklet, drawing set and parts supplement for physical construction and
 wiring; the pinned PinMAME source for transport; the retained barra_l1 harness runs for observed ROM
-behavior; the pinned VR Room script for runtime bindings. Placements come from one retained community
-table and stay `observed`; no lamp is placed because no public lamp in that table sits on a bulb.
+behavior; the pinned VR Room script for runtime bindings. Placements come from the photo register over
+the 3.0.5 table's playfield picture; the build refuses to finish while any of them is not validated.
 """
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ from zipfile import ZipFile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import build_external_evidence_manifest as manifests  # noqa: E402
 from build_external_evidence_manifest import check_manifest, write_manifest  # noqa: E402
 from pinmame_game_defs.jsonio import canonical_bytes, load_json  # noqa: E402
 import barracora_runtime_evidence as runtime_evidence  # noqa: E402
@@ -44,7 +45,7 @@ NVRAM_SHA = "9bdd907251c4ef7b765bbf9f02fddeb38fd21ba9ee7bd03e7d76ed1bbb1afd79"
 HARNESS = runtime_evidence.HARNESS
 HARNESS_MANIFEST_SHA = "28f8a624635a8830cabeaebf0f9f7bbcdbd72ae49a9e609f314edea8c140623e"
 OPDB_SHA = "690f784a7968987e39ef20e1aff7bd15ea0d67385bafb5556a027802d2032c93"
-DEFINITION = Path("machines/partial/williams/barracora-1981.json")
+DEFINITION = Path("machines/author-ready/williams/barracora-1981.json")
 SEED = Path("tools/seeds/williams/barracora-1981.json")
 KNOWLEDGE = Path("knowledge/williams/barracora-1981.md")
 REPORT = Path("reports/spatial/williams/barracora-1981.json")
@@ -57,10 +58,13 @@ MANUAL_DIRECTORY = Path("by-machine") / MACHINE_ID
 WAYBACK = "https://web.archive.org/web/{stamp}id_/https://www.ipdb.org/files/177/{name}"
 ACQUIRED = "2026-10-31T06:54:31Z"
 # Generation times: the committer dates of the pinned PinMAME and script-corpus revisions, and the creation time of the
-# retained table's extracted-vpxtool/script.vbs.
+# Dids666 table's extracted-vpxtool/script.vbs.
 REVISION_COMMITTED = "2026-10-25T20:16:49Z"
 SCRIPT_REVISION_COMMITTED = "2026-07-07T06:37:05Z"
 EXTRACTED = "2026-10-31T07:01:54Z"
+TABLE_ACQUIRED = "2026-12-24T12:52:00Z"
+PHOTOS_ACQUIRED = "2026-12-24T13:25:00Z"
+IPDB_IMAGES_ACQUIRED = "2026-12-24T13:26:00Z"
 MANUAL_RIGHTS = "NOASSERTION; retained for local research; original copyright retained; full document not redistributed"
 MANUAL_ATTRIBUTION = "Williams Electronics, Inc.; hosted by the Internet Pinball Database, retrieved from the Internet Archive's Wayback Machine"
 
@@ -74,7 +78,14 @@ CORE = "pinmame.system-7-current"
 SCRIPT = "vpx.barracora-vr-room-2-1-3"
 OLD_SCRIPT = "vpx.barracora-mod-1-3"
 TABLE = spatial.TABLE
-EMBEDDED = spatial.EMBEDDED
+TABLE_SCRIPT = spatial.EMBEDDED
+EMBEDDED = "script.barracora-embedded"
+PINSIDE = spatial.PINSIDE
+IPDB_IMAGES = spatial.IPDB_IMAGES
+# The older Dids666 table, retained for its embedded script only.
+DIDS = {"folder": Path("williams/barracora-1981"), "filename": "Barracora (1981).vpx", "size": 51494912,
+	"sha256": "e40287ad8a3d02feeae7b2ff56a902cb34e5f5b7ae8706e1097ddcba9fc54157", "script_sha256": "fb33726ee06aab0a5d4edde731e569c3178f558d95fa65c151b78da445d538bf",
+	"manifest_sha256": "73f08b62e2034ef2a37bd5f059ead966a8aa77f9449a7832c8335018cde061b3"}
 RUN = "runtime.barracora"
 
 # (source id, filename, SHA-256, bytes, PDF pages, Wayback capture, revision, document type)
@@ -108,9 +119,9 @@ EXCERPTS = {
 	"lamp-wiring.md": "05109718a24a13ede887f3463525c794009e8585f5a0d17557e52bd8bb127abd",
 	"parts-supplement.md": "52d77aeb507baaa90bbee4cf515e38aa91ea1fe3f94c4e319027807cde2fbe3b",
 	"script-bindings.md": "b77f335b7f5dcbf3e3f0ffc05b77990d51864ec3aad94b3cb5724dec268a1b44",
-	"solenoid-connections.md": "aaacf50125709c74b923a537941835c6b473d32961eef37e17dbd687d5802cf3",
+	"solenoid-connections.md": "fa8e93b299047fc1411ef24c72feafdd84b559642cad685faf6dbd52ba51ea89",
 	"spatial-method.md": spatial.EXCERPT_SHA,
-	"switch-matrix.md": "39536dbdaf016acdb521f0757d490539a890ef4194858364000babeceaa54811",
+	"switch-matrix.md": "90ff7a5a8df50dc9926b09c8c2142bff41fcff7bec5a47594cc0bf85f0eacb23",
 }
 LOCATORS = {
 	"board-switches.md": "Drawing set PDF page 12 / printed 16, sound board bill of material switch rows; PDF page 5 / printed 8, CPU board bill of material switch rows and the assembly view checked for DS1/DS2",
@@ -122,9 +133,9 @@ LOCATORS = {
 	"lamp-matrix.md": "Booklet PDF page 9 / printed 9, Figure 1 Lamp Matrix: all 64 cells and the column and row headers",
 	"lamp-wiring.md": "Drawing set PDF page 19 / printed 24, Playfield Lamp Wiring Diagram: column and row wiring, all 64 location cells, bulb list and general illumination",
 	"parts-supplement.md": "Parts supplement 16P-510-110 PDF pages 2, 5 and 6: ROM summary, 3-bank drop target and Ball Gate Lock Assembly parts lists",
-	"script-bindings.md": "VR Room v2.1.3 lines 107-850, mod v1.3 lines 48-355 and the retained table's embedded script: solenoid callbacks, switch handlers, ball stacks and the gate handler",
+	"script-bindings.md": "VR Room v2.1.3 lines 107-850, mod v1.3 lines 48-355 and the Dids666 table's embedded script: solenoid callbacks, switch handlers, ball stacks and the gate handler",
 	"solenoid-connections.md": "Booklet PDF pages 10-11 / printed 10-11: Table 4 (every row, column and note), Solenoid Test and Figure 2 chart; drawing set PDF page 20 / printed 25, Playfield Solenoid Wiring Diagram",
-	"spatial-method.md": "Retained table identity and extraction, every object and point method, the unplaced devices and the not-applicable devices",
+	"spatial-method.md": "Retained 3.0.5 table identity, extraction and bounds, the photo register, the part that marks each device, and the not-applicable devices",
 	"switch-matrix.md": "Booklet PDF pages 11-13 / printed 11-13: Figure 5 Switch Matrix (all 64 cells and headers), Figure 3 switch chart and the Switch Test; drawing set PDF page 21 / printed 26 location row",
 }
 UNREVIEWED = {"identity.md", "script-bindings.md", "spatial-method.md"}
@@ -179,7 +190,8 @@ SPECIAL_SWITCHES = {18: 20, 19: 21, 20: 22, 21: 29, 22: 30}
 SPECIAL_WIRING = {18: ("ORN-RED", "2P13-3, 8P3-25", "8SW66"), 19: ("ORN-BLK", "2P13-2, 8P3-26", "8SW67"), 20: ("ORN-YEL", "2P13-4, 8P3-27", "8SW68"),
 	21: ("ORN-GRN", "2P13-8, 8P3-28", "8SW69"), 22: ("ORN-BLU", "2P13-9, 8P3-29", "8SW70")}
 CABINET_SOLENOIDS = {15, 16}
-MISSING = ["spatial_placement"]
+SERVICE_ROLES = {-7: "service.advance", -6: "service.auto-manual", -5: "service.cpu-diagnostic", -4: "service.sound-diagnostic"}
+CABINET_ROLES = {1: "cabinet.tilt", 2: "cabinet.tilt", 3: "cabinet.start", 4: "cabinet.coin", 5: "cabinet.coin", 6: "cabinet.coin", 7: "cabinet.slam-tilt", 8: "service.high-score-reset"}
 POLARITY = ("Normally open: the drawing set's switch wiring sheet draws its TYPICAL matrix cell as an open contact in series with a diode, s7.c reads the switch "
 	"columns without inversion and barra_l1 declares no inversion mask, and the Test 03 run shows each held public 1 as a closure.")
 
@@ -260,7 +272,7 @@ SWITCH_NOTES = {
 	10: "Ball-presence contact of the upper eject hole: closed while a ball rests in the hole. Solenoid 13 kicks the ball out.",
 	11: "Figure 5 prints this cell `LOWER / HOLE`; the chart, the wiring sheet and the solenoid chart call it the Lower Eject Hole. Ball-presence contact: closed while a ball rests in the hole. Solenoid 14 kicks the ball out.",
 	12: "Ball-presence contact: closed while a drained ball rests in the outhole; the gameplay run's closure fires ball release 11.",
-	13: "Ball-ramp storage position (the chart's left position), closed while a ball rests there. The VR Room script's ball-ramp objects put 15 at the thrower, 14 in the centre and 13 on the left.",
+	13: "Ball-ramp storage position (the chart's left position), closed while a ball rests there. The VR Room script's ball-ramp objects put 15 at the thrower, 14 in the centre and 13 on the left, as Figure 3 does.",
 	14: "Ball-ramp storage position, closed while a ball rests there.",
 	15: "Ball-ramp position at the thrower: closed while a ball waits for ball ramp thrower 12.",
 	16: "Shooter-lane contact: closed while a served ball rests in the shooter lane. The booklet allows at most one ball here when a game starts.",
@@ -271,8 +283,10 @@ SWITCH_NOTES = {
 	30: "Scoring contact of the right kicker (slingshot); special-switch slot for solenoid 22 (factory special contact 8SW70).",
 	33: "Score doubled and tripled in 2- and 3-ball Multi-Ball (chart footnote).",
 	36: "Playfield tilt contact; the third closure tilts (booklet Tilt paragraph). The Switch Test's 'rectangle' example names it.",
-	37: "The chart calls 37-40 standups scoring 10. The retained table and both corpus scripts model them as rubber hit contacts; no assembly drawing was read.",
-	38: "The chart calls it `LOWER STANDUP`; the retained table's contact strip for 38 is on the left side beside the upper half of the playfield, where Figure 3 also prints 38 (its leader was not measured).",
+	37: "The chart calls 37-40 standups scoring 10. Each is a leaf switch behind a rubber; Figure 3's leader for 37 ends at its hole at the rear, right of the top lanes.",
+	38: "The chart calls it `LOWER STANDUP`; its leader on Figure 3 ends at the hole beside the left wall, behind the upper half of the playfield.",
+	39: "The standup behind the 5-bank; Figure 3's leader ends at the side arm of the bank's slot.",
+	40: "Figure 3's leader ends at the hole beside the left wall in front of the 3-bank.",
 	41: "Closed while the target is down (Switch Test item 5). Solenoid 1 raises this target; bank release 9 drops the bank.",
 	42: "Closed while the target is down. Solenoid 2 raises this target; bank release 9 drops the bank.",
 	43: "Closed while the target is down. Solenoid 3 raises this target; bank release 9 drops the bank.",
@@ -299,7 +313,7 @@ def inputs() -> list[dict[str, Any]]:
 	for address, (identifier, label, switch_type, location, notes) in services.items():
 		d = base(identifier, label, "switch", "pinmame.input.switch", address, CORE, MANUAL, DRAWINGS)
 		d["normally_closed"] = False
-		d.update(roles=["service"], spatial=na("cabinet_or_service", CORE, DRAWINGS),
+		d.update(roles=[SERVICE_ROLES[address]], spatial=na("cabinet_or_service", CORE, DRAWINGS),
 			physical={"location": location, "switch_type": switch_type, "notes": notes})
 		if address in {-7, -6}:
 			d["provenance"] = provenance(CORE, MANUAL, DRAWINGS, RUN)
@@ -339,7 +353,7 @@ def inputs() -> list[dict[str, Any]]:
 			elif address == 3:
 				d["physical"]["switch_type"] = "button"
 			if cabinet:
-				d.update(roles=["cabinet"], spatial=na("cabinet_or_service", MANUAL, DRAWINGS))
+				d.update(roles=[CABINET_ROLES[address]], spatial=na("cabinet_or_service", MANUAL, DRAWINGS))
 		devices.append(d)
 	for address in range(81, 89):
 		used = address in {82, 84}
@@ -364,7 +378,7 @@ def inputs() -> list[dict[str, Any]]:
 		bank, position = ("F", address - 8) if address <= 16 else ("D", address - 16)
 		label = f"Master Command {bank}{position}"
 		d = base(f"virtual.{slug(label)}", label, "virtual", "pinmame.input.dip", address, CORE, DRAWINGS, availability="optional")
-		d.update(spatial=na("dip_switch", CORE, DRAWINGS), physical={"location": "emulator configuration only", "notes": (
+		d.update(spatial=na("virtual", CORE, DRAWINGS), physical={"location": "emulator configuration only", "notes": (
 			"s7.c's s7_dips_r returns the inverted F (public 9-16) and D (public 17-24) nibbles only while Master Command Enter (-3) is held. The CPU bill of material lists "
 			"DS1,DS2 8 STD DIP SWITCHES, quantity 2, but the assembly view of the same drawing shows no DS1 or DS2 and no DIP-switch bank, and the booklet never uses CPU DIP "
 			"switches. Whether any production board carried them is not settled here; they are optional emulator configuration either way.")})
@@ -398,7 +412,7 @@ def outputs() -> list[dict[str, Any]]:
 		d["wiring"] = matrix_wiring(address, True)
 		d["aliases"].append({"namespace": "manual.address", "value": str(address)})
 		if address <= 6:
-			d.update(roles=["backbox"], spatial=na("cabinet_or_service", MANUAL, DRAWINGS))
+			d.update(roles=["cabinet.backglass"], spatial=na("cabinet_or_service", MANUAL, DRAWINGS))
 			d["physical"] = {"location": "backbox insert board", "quantity": 2 if address == 1 else 1, "notes": (
 				"The playfield lamp sheet marks cells 01-06 BACKBOX and refers to the insert board sheet, which wires column 1 rows 1-6 to these bulbs. " + LAMP_NOTES[address])}
 		else:
@@ -417,7 +431,7 @@ def outputs() -> list[dict[str, Any]]:
 			notes = "Table 4 wiring and part number as printed; the Test 02 run pulses this public address at step " + f"{address:02d}."
 			d["physical"] = {"part_number": part, "location": "cabinet" if address in CABINET_SOLENOIDS else "playfield"}
 			if address in CABINET_SOLENOIDS:
-				d.update(roles=["cabinet"], spatial=na("cabinet_or_service", MANUAL, DRAWINGS))
+				d.update(roles=["cabinet.bell" if address == 15 else "cabinet.coin-lockout"], spatial=na("cabinet_or_service", MANUAL, DRAWINGS))
 			if address <= 8:
 				notes += f" Raises drop target {40 + address} (VR Room script SolCallback({address}) raises {40 + address}); the gameplay run raises a completed bank one target at a time in descending order."
 				d["provenance"] = provenance(MANUAL, DRAWINGS, PARTS, SCRIPT, RUN)
@@ -448,7 +462,7 @@ def outputs() -> list[dict[str, Any]]:
 			if address == 17:
 				notes += (" Ball Gate Lock Assembly (parts supplement: armature A-8874, coil SM-35-4000-DC, return spring 10-96). The solenoid sheet labels coil 8L17 TOP EJECT HOLE GATE; "
 					"its special-switch wire ORN-BRN ends at 8P3-24 printed NC, so 17 has no special switch. The gameplay run holds it on during play and drops it while a ball is "
-					"locked in the upper eject hole; the VR Room script opens the table's gate while 17 is on. Which way the physical gate moves is not drawn in the retained pages.")
+					"locked in the upper eject hole; the VR Room script opens the table's gate while 17 is on. Photographs of two assembled machines show a flap at the lane side of the hole, between the hole's shield and a second covered assembly over the lane of switch 9; which cover holds the coil cannot be seen. Which way the gate moves is not drawn in the retained pages.")
 				d["provenance"] = provenance(MANUAL, DRAWINGS, PARTS, SOURCE, SCRIPT, RUN)
 			if address in SPECIAL_SWITCHES:
 				wire, pins, contact = SPECIAL_WIRING[address]
@@ -457,7 +471,7 @@ def outputs() -> list[dict[str, Any]]:
 			d["physical"]["notes"] = notes
 		elif address == 25:
 			d = base(solenoid_id(address), "Game On / Flipper Relay", "relay", "pinmame.output.solenoid", address, CORE, MANUAL, DRAWINGS, RUN)
-			d.update(roles=["internal"], spatial=na("internal_nonvisual", CORE, MANUAL), physical={"location": "driver board in backbox", "notes": (
+			d.update(roles=["cabinet.flipper-enable-relay"], spatial=na("cabinet_or_service", CORE, MANUAL), physical={"location": "driver board in backbox", "notes": (
 				"S7_GAMEONSOL: PinMAME publishes the PIA game-on line at 25. It drives the driver board's flipper relay Z1, whose contacts carry the flipper button returns "
 				"(2P12-1 ORN-VIO, 2P12-2 ORN-GRY), and enables the special solenoids. Table 4 has no row for it. The booklet's Solenoid Test says the flipper relay is de-energized "
 				"with subtest 25, and the Test 02 run pulses 25 off from its energized rest; the ball roll tilt drops it. It is not the power board's K1, whose coil pins this game leaves N.C.")})
@@ -473,7 +487,7 @@ def outputs() -> list[dict[str, Any]]:
 			slot = address in {23, 24}
 			d = base(solenoid_id(address), f"Unfitted special slot {address}" if slot else f"Unavailable solenoid {address}", "virtual", "pinmame.output.solenoid",
 				address, *( (SOURCE, CORE, MANUAL, DRAWINGS, RUN) if slot else (SOURCE, CORE)), availability="unused")
-			d["spatial"] = na("unused", *((CORE, MANUAL, DRAWINGS) if slot else (SOURCE, CORE)))
+			d["spatial"] = na("virtual", *((CORE, MANUAL, DRAWINGS) if slot else (SOURCE, CORE)))
 			d["physical"] = {"notes": (
 				"setSSSol publishes special slots 23 and 24, but Table 4 has no row for them and the solenoid sheet draws special drivers only for 17-22; the booklet's Solenoid Test "
 				"pulses 01-24 and the Test 02 run sees 23 and 24 pulse there, while the gameplay run never sets them. That sweep explains the published state; no load is fitted."
@@ -508,7 +522,7 @@ def mechanisms() -> list[dict[str, Any]]:
 			"Ball Gate Lock Assembly (coil, armature and return spring) at the mouth of the upper eject hole. The gameplay run energizes 17 5.13 s after the shooter switch 16 opens "
 			"and keeps it on in play, drops it 0.03 s after the thrower serves the next ball for an upper-hole lock, and energizes it again just before 13 releases the locked ball. "
 			"The VR Room script opens the table's gate while 17 is on and closes it when 17 drops. The retained pages do not draw the gate's swing, so whether energized means open "
-			"on the machine is the script's reading, not a drawn fact.", refs + (PARTS, SCRIPT)),
+			"on the machine is the script's reading, not a drawn fact. The flap hangs at the lane side of the hole.", refs + (PARTS, SCRIPT)),
 		("lower-eject-hole", "Lower eject hole", "kicker", [c(14)], [s(11)],
 			"Kick-out hole on the left below the upper hole. Ball-presence switch 11 is closed while a ball rests in it; kicker 14 ejects it. With its lock arrow lit, a ball entering "
 			"starts 2-ball Multi-Ball, or 3-ball when a ball is already locked above: the gameplay run serves a new ball with 12 3.09 s after 11 closes, and kicks 14 when the upper "
@@ -551,7 +565,7 @@ def document(identifier: str, names: list[str]) -> dict[str, Any]:
 
 def sources(root: Path) -> list[dict[str, Any]]:
 	common = {"license": "BSD-3-Clause", "attribution": "PinMAME contributors", "revision": REVISION, "acquired_at": REVISION_COMMITTED}
-	table = spatial.read_seed(root)["table"]
+	table = spatial.GAME.table
 	records = [
 		document(MANUAL, ["lamp-matrix.md", "switch-matrix.md", "solenoid-connections.md", "game-operation.md", "diagnostics.md"]),
 		document(DRAWINGS, ["lamp-wiring.md", "insert-board.md", "cabinet-and-power.md", "board-switches.md", "switch-matrix.md", "solenoid-connections.md", "game-operation.md"]),
@@ -585,20 +599,40 @@ def sources(root: Path) -> list[dict[str, Any]]:
 			"excerpts": [excerpt("script-bindings.md")]},
 		{"id": OLD_SCRIPT, "kind": "vpx_script", "uri": f"https://github.com/sverrewl/vpxtable_scripts/blob/{SCRIPT_REVISION}/{quote(old_name, safe='/')}", "revision": SCRIPT_REVISION, "sha256": old_digest,
 			"acquired_at": SCRIPT_REVISION_COMMITTED,
-			"locator": (f"{old_name} in the same corpus, header 'Barracora - Williams 1981 by Dids666', 'Ver 1.1', 'Thalamus 2018-07-19'; the lineage of the retained table's embedded script. "
+			"locator": (f"{old_name} in the same corpus, header 'Barracora - Williams 1981 by Dids666', 'Ver 1.1', 'Thalamus 2018-07-19'; the lineage of the Dids666 table's embedded script. "
 				"A lead only: its gate handler opens Gate1 on every call and never closes it, and it defines Sub sw18_Hit three times and Sub sw16_Hit twice."),
 			"license": "NOASSERTION", "attribution": "Dids666, Thalamus and earlier authors credited in the script", "known_working": False, "excerpts": [excerpt("script-bindings.md")]},
-		{"id": TABLE, "kind": "vpx_table", "uri": f"external:pinmame-vpx-sources/{table['path']}/{table['filename']}", "original_filename": table["filename"], "sha256": table["sha256"],
-			"acquired_at": table["acquired_at"],
-			"locator": (f"Community table by {table['author']} (embedded info: January 2018, VPX 10.5) from the operator's read-only table archive, {table['size']} bytes; no download URL is asserted "
-				f"and it is not known to have been played. {table['extractor']} extraction {table['extraction']}: {table['file_count']} files, {table['byte_count']} bytes, manifest SHA-256 "
-				f"{table['manifest_sha256']} (tools/build_external_evidence_manifest.py). Bounds left 0, top 0, right 952, bottom 1974. The geometry source of every observed placement."),
-			"license": "NOASSERTION", "attribution": "Dids666; redistribution rights not granted", "rights": "NOASSERTION", "excerpts": [excerpt("spatial-method.md")]},
-		{"id": EMBEDDED, "kind": "vpx_script", "uri": f"external:pinmame-vpx-sources/{table['path']}/{table['extraction']}/script.vbs", "original_filename": "script.vbs", "sha256": table["script_sha256"],
-			"acquired_at": EXTRACTED,
-			"locator": ("The retained table's embedded script (Dids666 v1.1, ASCII, CRLF). It has the mod v1.3 bindings at nearby lines: vpmMapLights AllLights, the bsTrough ball stack on 15, 14, 13, "
-				"both eject saucers, both drop banks and the gate handler that cannot close the gate. It names each placed object."),
-			"license": "NOASSERTION", "attribution": "Dids666 and Thalamus", "known_working": False, "excerpts": [excerpt("script-bindings.md"), excerpt("spatial-method.md")]},
+		{"id": TABLE, "kind": "vpx_table", "uri": f"external:pinmame-vpx-sources/{(table.folder / table.filename).as_posix()}", "original_filename": table.filename, "sha256": table.sha256,
+			"acquired_at": TABLE_ACQUIRED,
+			"locator": (f"Community table downloaded from https://vpuniverse.com/files/file/12694-barracora-williams-1981/, {table.size} bytes. Its script says that redbone drew the playfield picture "
+				f"from a scan of a Classic Playfields board and from online images. vpxtool git:v0.33.3 extraction {table.extraction.as_posix()}: {table.file_count} files, {table.byte_count} bytes, "
+				f"manifest SHA-256 {table.manifest_sha256} (tools/build_external_evidence_manifest.py). Bounds left 0, top 0, right 952, bottom 1974. Its playfield picture is the frame of the "
+				"photo register; three photographed boards confirm it."),
+			"license": "NOASSERTION", "attribution": "UnclePaulie; playfield picture by redbone (download page credits); redistribution rights not granted", "rights": "NOASSERTION",
+			"excerpts": [excerpt("spatial-method.md")]},
+		{"id": TABLE_SCRIPT, "kind": "vpx_script", "uri": f"external:pinmame-vpx-sources/{(table.extraction / 'script.vbs').as_posix()}", "original_filename": "script.vbs",
+			"sha256": table.script_sha256, "acquired_at": TABLE_ACQUIRED,
+			"locator": ("Embedded script of the 3.0.5 table, 6789 lines, a later version of the pinned VR Room script by the same author. It names the objects that the register checks: "
+				"SlotLeft, SlotCenter and BallRelease on 13-15 (lines 1203-1206), the LeafSwitch primitives of 37-40 (1537-1667), SpinnerRod (1916) and Gate4Rod, which follows the "
+				"turnaround gate of 26 (677)."),
+			"license": "NOASSERTION", "attribution": "UnclePaulie and earlier authors credited in the script", "known_working": False, "excerpts": [excerpt("spatial-method.md")]},
+		{"id": PINSIDE, "kind": "human_review", "uri": "https://pinside.com/pinball/machine/barracora/gallery", "sha256": spatial.FOLDERS["threads"][2], "acquired_at": PHOTOS_ACQUIRED,
+			"locator": ("Owners' photographs of bare boards, wired undersides and an assembled playfield from Pinside forum posts and the Barracora gallery, retained at external:pinmame-manuals/: "
+				+ ", ".join(f"{spatial.FOLDERS[k][1].as_posix()} (manifest SHA-256 {spatial.FOLDERS[k][2]})" for k in ("threads", "undersides", "gallery"))
+				+ ". sources.json in each folder gives every picture's address and digest. The photo register names the pictures it measures."),
+			"license": "NOASSERTION", "attribution": "Pinside members; each post id is in its file name", "rights": "NOASSERTION; retained for local research, not redistributed",
+			"excerpts": [excerpt("spatial-method.md")]},
+		{"id": IPDB_IMAGES, "kind": "human_review", "uri": "https://www.ipdb.org/showpic.pl?id=177", "sha256": spatial.FOLDERS["ipdb"][2], "source_id": "ipdb:177", "acquired_at": IPDB_IMAGES_ACQUIRED,
+			"locator": (f"Four pictures of assembled playfields from IPDB machine 177 retained at external:pinmame-manuals/{spatial.FOLDERS['ipdb'][1].as_posix()}, manifest SHA-256 "
+				f"{spatial.FOLDERS['ipdb'][2]}."),
+			"license": "NOASSERTION", "attribution": "The Internet Pinball Database and its contributors", "rights": "NOASSERTION; retained for local research, not redistributed",
+			"excerpts": [excerpt("spatial-method.md")]},
+		{"id": EMBEDDED, "kind": "vpx_script", "uri": f"external:pinmame-vpx-sources/{DIDS['folder'].as_posix()}/extracted-vpxtool/script.vbs", "original_filename": "script.vbs",
+			"sha256": DIDS["script_sha256"], "acquired_at": EXTRACTED,
+			"locator": (f"Embedded script of the older community table {DIDS['filename']} (SHA-256 {DIDS['sha256']}, extraction manifest SHA-256 {DIDS['manifest_sha256']}), Dids666 v1.1, ASCII, CRLF. "
+				"It has the mod v1.3 bindings at nearby lines: vpmMapLights AllLights, the bsTrough ball stack on 15, 14, 13, both eject saucers, both drop banks and the gate handler that cannot "
+				"close the gate. No coordinate comes from that table."),
+			"license": "NOASSERTION", "attribution": "Dids666 and Thalamus", "known_working": False, "excerpts": [excerpt("script-bindings.md")]},
 	]
 	runtime = load_json(root / RUNTIME)
 	records.append({"id": RUN, "kind": "runtime_scenario", "uri": "repo:" + RUNTIME.as_posix(), "sha256": sha(root / RUNTIME), "revision": REVISION,
@@ -629,20 +663,20 @@ def build(root: Path = ROOT) -> dict[str, Any]:
 			"variant_notes": ("The only PinMAME driver for game 510; its five ROM members match the pinned s7games.c SHA-1 values and the parts supplement's ROM summary (Sound ROM 4). "
 				"Source comments name a tournament ROM mod and a 2x/3x playfield multiplier mod; neither is a driver and neither is covered here.")}],
 		"inputs": inputs(), "outputs": outputs(), "displays": displays, "mechanisms": mechanisms(), "relationships": relationships,
-		"coverage": {"status": "partial", "missing": MISSING, "dimensions": {
+		"coverage": {"status": "author_ready", "missing": [], "dimensions": {
 			"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
-			"mechanisms": "observed", "variant_coverage": "validated", "recreation_knowledge": "observed", "spatial_placement": "observed"}},
-		"conflicts": [], "sources": sources(root), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "partial"}}
+			"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "validated"}},
+		"conflicts": [], "sources": sources(root), "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "complete"}}
 	return spatial.apply(definition, root)
 
 
 KNOWLEDGE_TEXT = """# Barracora (Williams, 1981)
 
-Coverage remains **partial**: every requirement except spatial placement is met. Addresses,
-names, wiring, polarity, displays and mechanisms come from the instruction booklet, the drawing
-set and the parts supplement, the pinned PinMAME source, four retained runs of the `barra_l1` ROM
-and the pinned VR Room script. Placements are `observed` readings of one community table, and no
-lamp has a placement.
+Coverage is **author-ready**. Addresses, names, wiring, polarity, displays and mechanisms come from
+the instruction booklet, the drawing set and the parts supplement, the pinned PinMAME source, four
+retained runs of the `barra_l1` ROM and the pinned VR Room script. Placements are measured on a
+playfield picture that three photographed boards confirm, or on photographs fitted to it, and each
+is confirmed on another picture.
 
 ## Identity
 
@@ -716,7 +750,8 @@ kicker 14. A ball locked in a lit hole is replaced by a new ball from the throwe
 Multi-Ball, lower first only 2-ball. The upper hole's gate 17 is a Ball Gate Lock Assembly (coil,
 armature and return spring). The ROM holds 17 on in play, drops it while a ball is locked in the
 upper hole, and turns it back on just before 13 releases the ball; the VR Room script opens the
-table's gate while 17 is on. The retained pages do not draw the gate's swing.
+table's gate while 17 is on. The flap hangs at the
+lane side of the hole. The retained pages do not draw the gate's swing.
 
 Three jet bumpers (18 left, 19 right, 20 bottom) and two kickers (21 left, 22 right) are special
 solenoids. Each has a scoring matrix switch (20, 21, 22, 29, 30) that PinMAME uses for the slot,
@@ -730,8 +765,8 @@ its own flipper contact (8SW45 left, 8SW46 right). PinMAME publishes 45/46 (righ
 The top lanes 17, 18 and 19 light lamps "1"-"3", or "4"-"6" beneath an already lit one, and the
 flipper buttons rotate them. The booklet says the right button rotates 1-3 "from right to left"
 and the left button 4-6 "from left to right". In the gameplay run the right button moved a lit
-"1" to "2"; in the retained table lane 1 is the leftmost, which would make that move left to
-right. The lanes' order is not measured on a factory drawing, so the record follows the ROM and
+"1" to "2"; lane 1 is the leftmost, which would make that move left to
+right. Figure 3 numbers the lanes 17, 18, 19 from left to right too, so the record follows the ROM and
 leaves the prose's direction as a note.
 
 ## Sources that disagree, and what the record follows
@@ -750,8 +785,8 @@ None of these is a conflict: each is a wiring detail, a misprint or a defect in 
 - The lamp sheet's bulb list skips 57; its own matrix and Figure 1 fill the cell (Bonus 4). It
   also prints the column-1 asterisk beside cell 07, which reads PLAYFIELD. The insert board prints
   row 5's wire `REN-GRN`.
-- Figure 5 prints 11 as `LOWER / HOLE`. The chart calls 38 `LOWER STANDUP`, but its contact is on
-  the left side beside the upper playfield in the retained table and on Figure 3.
+- Figure 5 prints 11 as `LOWER / HOLE`. The chart calls 38 `LOWER STANDUP`, but on Figure 3
+  and in the table its contact is on the left side, in the upper half of the playfield.
 - The Dids666-lineage scripts open the gate from 17 and never close it, define `sw18_Hit` three
   times, and both corpus scripts write the lane-change switches 34 and 35 directly; none of this
   changes the machine.
@@ -769,23 +804,30 @@ Multi-Ball, the outhole and the ball roll tilt. The compact evidence lives in
 `tools/seeds/williams/barracora-1981-display-readings.json`. A run shows what a public address
 does under those conditions; it does not prove bulb counts or locations.
 
-## What would complete this record
+## Placements
 
-Spatial placement is the one open requirement:
+The frame is the playfield picture of UnclePaulie's 3.0.5 table, which redbone redrew from a scan of a
+Classic Playfields board and from online images. `reports/spatial/williams/barracora-1981.md` lists the
+images measured against it. A builder should know:
 
-- Lamps 7-64 have no placement. The retained table draws every insert as a light with no bulb,
-  which marks no socket, and no lamp-location drawing was measured. A table that models the bulbs,
-  or a measured factory playfield drawing, would supply them, together with the socket count of
-  each insert.
-- Switches 12-15 (outhole and ball ramp) and 36-40, and solenoids 11 and 12, have no defensible
-  position in the retained table; the spatial report gives the reason for each.
-- Every placement is `observed` from one community table that is not known to have been played.
-  Measuring the callouts of Figure 2 and Figure 3 against the table would validate them.
+- Each lamp is placed at its insert's opening in the board. The bulb stands in a socket below it.
+- The ball ramp is a long slanted opening below the apron. Switches 13, 14 and 15 are placed where a
+  resting ball presses each switch wire, and thrower 12 where its arm enters the opening.
+- Ball release 11 is placed on the outhole, where its arm strikes the ball. The coil itself stands above
+  the board under the apron, to the right of the outhole.
+- The spinner's sensor is placed at the hole through which its crank reaches the leaf switch below the
+  board, and the right turnaround 26 at the hole of its wire gate's rod.
+- The four standups 37-40 are leaf switches behind rubbers. They are placed at their holes in the board.
+- Gate 17 is placed on the bare wood at the lane side of the upper eject hole, where its flap hangs. Two covered assemblies stand
+  beside the hole, and the photographs do not show which one holds the coil.
+- The playfield tilt 36 hangs below the board near the left front.
+- The bulbs of the playfield's general illumination are not placed. The strings have no controller
+  address, and no source prints their count.
 """
 
 
 def verify_files(root: Path = ROOT) -> None:
-	spatial.read_seed(root)
+	spatial.read_seeds(root)
 	for name, digest in EXCERPTS.items():
 		path = root / "evidence/excerpts" / MACHINE_ID / name
 		if not path.is_file() or sha(path) != digest:
@@ -808,25 +850,21 @@ def expected_artifacts(root: Path = ROOT) -> dict[Path, bytes]:
 
 
 def guard_destination(root: Path) -> None:
-	tail = DEFINITION.relative_to("machines/partial")
-	for directory in ["author-ready", "stubs"]:
+	tail = DEFINITION.relative_to("machines/author-ready")
+	for directory in ["partial", "stubs"]:
 		path = root / "machines" / directory / tail
 		if path.exists():
-			raise RuntimeError(f"refusing stale or author-ready destination: {path}")
-	path = root / DEFINITION
-	if path.exists():
-		try:
-			status = load_json(path)["coverage"]["status"]
-		except (ValueError, KeyError, TypeError) as exc:
-			raise RuntimeError(f"curator drift: invalid destination {DEFINITION}") from exc
-		if status == "author_ready":
-			raise RuntimeError("refusing to overwrite an existing author-ready artifact")
+			raise RuntimeError(f"a stale {directory} copy of the author-ready record exists: {path}")
 
 
 def regenerate(root: Path = ROOT) -> None:
+	"""Write every artifact. A changed author-ready definition is never overwritten: move it away first."""
 	guard_destination(root)
 	verify_external(root)
-	for relative, content in expected_artifacts(root).items():
+	artifacts = expected_artifacts(root)
+	if (root / DEFINITION).exists() and (root / DEFINITION).read_bytes() != artifacts[DEFINITION]:
+		raise RuntimeError(f"refusing to overwrite a changed author-ready definition: {DEFINITION}")
+	for relative, content in artifacts.items():
 		path = root / relative
 		path.parent.mkdir(parents=True, exist_ok=True)
 		path.write_bytes(content)
@@ -852,20 +890,23 @@ def configured_root(variable: str) -> Path | None:
 
 def manifest_targets() -> list[tuple[str, Path, str]]:
 	"""(root variable, directory under that root, pinned manifest SHA-256) for each retained directory."""
-	table = load_json(ROOT / spatial.SEED)["table"]
-	return [("PINMAME_VPX_SOURCES_ROOT", Path(table["path"]) / table["extraction"], table["manifest_sha256"]),
-		("PINMAME_REVIEW_ARTIFACTS_ROOT", HARNESS, HARNESS_MANIFEST_SHA)]
+	table, reads = spatial.GAME.table, spatial.read_seeds(ROOT)[1]["retained_artifacts"]
+	return [("PINMAME_VPX_SOURCES_ROOT", table.extraction, table.manifest_sha256),
+		("PINMAME_VPX_SOURCES_ROOT", DIDS["folder"] / "extracted-vpxtool", DIDS["manifest_sha256"]),
+		("PINMAME_REVIEW_ARTIFACTS_ROOT", HARNESS, HARNESS_MANIFEST_SHA),
+		("PINMAME_REVIEW_ARTIFACTS_ROOT", Path(reads["directory"]), reads["manifest_sha256"]), *spatial.FOLDERS.values()]
 
 
 def write_manifests() -> None:
-	"""Write the canonical manifests of the retained extraction and harness directories; refuse a result that differs from the pin."""
+	"""Write the canonical manifest of every retained directory; refuse a result that differs from the pin."""
 	for variable, relative, pinned in manifest_targets():
 		root = configured_root(variable)
 		if root is None:
 			raise RuntimeError(f"{variable} must be set to write its manifest")
-		digest = write_manifest(root / relative, GAME)
+		digest = hashlib.sha256(manifests.canonical_bytes(manifests.build_manifest(root / relative, GAME)) + b"\n").hexdigest()
 		if digest != pinned:
-			raise RuntimeError(f"rewritten manifest {relative} is {digest}, not the pinned {pinned}")
+			raise RuntimeError(f"the manifest of {relative} would be {digest}, not the pinned {pinned}; nothing was written")
+		write_manifest(root / relative, GAME)
 
 
 def verify_external(root: Path = ROOT) -> None:
@@ -914,6 +955,14 @@ def verify_external(root: Path = ROOT) -> None:
 			members = {m.filename: (m.file_size, hashlib.sha1(z.read(m)).hexdigest()) for m in z.infolist()}
 		if members != ROM_MEMBERS:
 			raise RuntimeError("ROM members differ from the pinned s7games.c declarations")
+	vpx = configured_root("PINMAME_VPX_SOURCES_ROOT")
+	if vpx is not None:
+		source = vpx / DIDS["folder"] / DIDS["filename"]
+		if not source.is_file() or source.stat().st_size != DIDS["size"] or sha(source) != DIDS["sha256"]:
+			raise RuntimeError("retained Dids666 table absent or changed")
+		extracted = vpx / DIDS["folder"] / "extracted-vpxtool"
+		if check_manifest(extracted, GAME) != DIDS["manifest_sha256"] or sha(extracted / "script.vbs") != DIDS["script_sha256"]:
+			raise RuntimeError("retained Dids666 extraction or script changed")
 	spatial.verify_external(root, configured_root)
 
 
@@ -922,18 +971,18 @@ def main() -> None:
 	mode = parser.add_mutually_exclusive_group(required=True)
 	mode.add_argument("--check", action="store_true")
 	mode.add_argument("--regenerate", action="store_true")
-	mode.add_argument("--write-manifests", action="store_true", help="rewrite the retained extraction and harness manifests and require the pinned digests")
+	mode.add_argument("--write-manifests", action="store_true", help="rewrite the manifests of the retained evidence and require the pinned digests")
 	args = parser.parse_args()
 	if args.check:
 		check()
 		verify_external()
-		print("Barracora definition, seed, knowledge, excerpts, runtime evidence and spatial blockers match.")
+		print("Barracora definition, seed, knowledge, excerpts, runtime evidence and spatial audit match.")
 	elif args.write_manifests:
 		write_manifests()
-		print("Barracora extraction and harness manifests rewritten and match their pins.")
+		print("Barracora evidence manifests rewritten and match their pins.")
 	else:
 		regenerate()
-		print("Regenerated Barracora partial artifacts.")
+		print("Regenerated Barracora artifacts.")
 
 
 if __name__ == "__main__":

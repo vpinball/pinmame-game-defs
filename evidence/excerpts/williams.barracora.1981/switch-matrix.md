@@ -170,7 +170,7 @@ In cells 34 and 35 the words `LANE CHANGE` are printed in bold italic.
 
 Footnote: `*Scores for switches 09, 11, and 33 doubled and tripled during 2- and 3-ball Multi-Ball(TM) play. With full bonus (29,000) 1,000 points is scored in lieu of each bonus advance.` The chart lists no entry for 49-64.
 
-Figure 3's playfield photograph carries one callout label for each of switches 9-48. Labels 13, 14, 15 and 16 are printed at the lower right beside the shooter lane, 12 and 36 at the lower left, and 34 and 35 beside the left and right flippers. The callout leaders were not traced or measured, and no coordinate in this record comes from this figure.
+Figure 3's playfield photograph carries one callout label for each of switches 9-48. Labels 13, 14, 15 and 16 are printed at the lower right beside the shooter lane, 12 and 36 at the lower left, and 34 and 35 beside the left and right flippers. No coordinate comes from this figure. The ends of leaders 13-15, 26, 36-40 and 44-48 check positions that were measured on photographs or on the playfield picture (`spatial-method.md`); the other leaders were not used.
 
 ## Switch Test (printed pages 11-12)
 
