@@ -24,7 +24,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 35 | Ghostbusters | `stern.ghostbusters-limited-edition.2016` | 81% |
 | 36 | AC/DC | `stern.ac-dc-premium-limited-edition-luci.2012` | 100% |
 | 36 | AC/DC | `stern.ac-dc-pro.2012` | 100% |
-| 38 | Tales of the Arabian Nights | `williams.tales-of-the-arabian-nights.1996` | 94% |
+| 38 | Tales of the Arabian Nights | `williams.tales-of-the-arabian-nights.1996` | 100% |
 | 39 | Theatre of Magic | `bally.theatre-of-magic.1995` | 94% |
 | 40 | Scared Stiff | `bally.scared-stiff.1996` | 100% |
 | 42 | The Simpsons Pinball Party | `stern.the-simpsons-pinball-party.2003` | 100% |

@@ -16,6 +16,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+import playfield_register
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
 
@@ -26,13 +27,14 @@ EXCERPT_IMAGE_HASHES = {
 }
 # The printed 2-40 GI block enters its connectors under the wrong location columns; the manual's own
 # power-driver connector list (printed 3-26) and the same rows' bulb columns put strings 1-3 (public
-# GI 0-2) on the playfield and strings 4-5 (public GI 3-4) in the backbox. No retained source proves
-# which playfield bulb belongs to which of the three dimmable strings, so the playfield GI has no
-# placement and the record lives under machines/partial with spatial_placement missing.
+# GI 0-2) on the playfield and strings 4-5 (public GI 3-4) in the backbox. Restoration photographs show
+# every playfield bulb with its string, and the photo register measures where each one sits.
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/williams/tales-of-the-arabian-nights-1996.json"
 PARTIAL_PATH = ROOT / "machines/partial/williams/tales-of-the-arabian-nights-1996.json"
-DEFINITION_PATH = PARTIAL_PATH
+DEFINITION_PATH = AUTHOR_READY_PATH
 SEED_PATH = ROOT / "tools/seeds/williams/tales-of-the-arabian-nights-1996.json"
+REGISTER_SEED_RELATIVE = "tools/seeds/williams/tales-of-the-arabian-nights-1996-photo-register.json"
+REGISTER_SEED_PATH = ROOT / REGISTER_SEED_RELATIVE
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/williams/tales-of-the-arabian-nights-1996.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/williams/tales-of-the-arabian-nights-1996.md"
 
@@ -45,6 +47,18 @@ MANUAL_SUPPORT_SOURCE = "manual-support.williams.tales-of-the-arabian-nights.199
 VPX_TABLE_SOURCE = "vpx-table.totan-jpsalas-flupper-1-0"
 VPX_SCRIPT_SOURCE = "vpx-script.totan-jpsalas-flupper-1-0"
 VPX_EXTRACTION_SOURCE = "vpx-extraction.totan-jpsalas-flupper-1-0"
+REBUILD_PHOTO_SOURCE = "photo.pinside.hep-totan-build"
+LIT_PHOTO_SOURCE = "photo.pinside.totan-playfield-swap-with-new-cpr-gold"
+OWNER_POST_SOURCE = "pinside.totan-gi-strings-and-skill-shot-lamp"
+REGISTER_SOURCE = "human-review.totan.photo-register"
+FLIPPER_PROBE_SOURCE = "runtime.totan.flipper-button-polarity"
+FLIPPER_PROBE_SCENARIO_PATH = "tools/harness-scenarios/wpc-95/totan-flipper-button-polarity.json"
+FLIPPER_PROBE_SCENARIO_SHA256 = "aa0f75ddfb5a3f32129ee233f6b9751f745b75de4ef06bd7cf5ea6e1a60b3de3"
+FLIPPER_PROBE_DIRECTORY = "tales-of-the-arabian-nights-1996/totan_14-flipper-button-polarity"
+FLIPPER_PROBE_RUN_SHA256 = "e28cb9c5101d4e94fddc4ff9afa19e259e9381ca27f9704fd0861763d0949b1c"
+FLIPPER_PROBE_MANIFEST_SHA256 = "ccd1e45de7a9b47a39ee71c6afb97820cf2c9e94f579983e0c9277ee3b603753"
+FLIPPER_PROBE_LIBRARY_SHA256 = "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+FLIPPER_PROBE_PINMAME_REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
 RUNTIME_GI_SOURCE = "runtime.totan.attract-gi-dimming"
 RUNTIME_GI_SCENARIO_PATH = "tools/harness-scenarios/wpc-95/totan-attract-gi-observe.json"
 RUNTIME_GI_SCENARIO_SHA256 = "a83c1e82f1cb7f329a27b07d7bdbd52e763e6fed5e98100507c191d4f939d4db"
@@ -207,6 +221,14 @@ DEDICATED_SWITCH_LABELS = {
 	8: ("Begin Test / Enter", "service.enter", "Enters the menu system in normal play and acts as Enter inside the menu system."),
 }
 # Fliptronic F1-F8 wiring, printed 2-38.
+# Each cabinet button's board carries two optos (printed 3-14): the right one's come out as F2 and F6, the
+# left one's as F4 and F8. The recorded totan_14 run fires the same flipper from both.
+BUTTON_OPTOS = {
+	112: ("right", "OPTO2", "J1-2", "the lower right flipper (45/46)"),
+	114: ("left", "OPTO2", "J1-2", "the lower left flipper (47/48)"),
+	116: ("right", "OPTO1", "J1-1", "the lower right flipper (45/46) as 112 did"),
+	118: ("left", "OPTO1", "J1-1", "the lower left flipper (47/48) as 114 did"),
+}
 FLIPPER_SWITCH_WIRING = {
 	111: ("Black-Green", "J208-13"), 112: ("Blue-Violet", "J212-12"),
 	113: ("Black-Blue", "J208-12"), 114: ("Blue-Gray", "J212-11"),
@@ -320,8 +342,8 @@ FLASHER_BULBS = {
 	22: ("#906 (1) on the playfield", 1, 1),
 	23: ("#906 (1) on the playfield", 1, 1),
 	24: ("#906 (1) on the playfield", 1, 1),
-	25: ("#906 (1) on the playfield and #906 (1) on the insert panel", 2, 1),
-	26: ("#906 (1) on the playfield and #906 (1) on the insert panel", 2, 1),
+	25: ("#906 (1) on the playfield and #906 (1) on the insert panel", 3, 2),
+	26: ("#906 (1) on the playfield and #906 (1) on the insert panel", 3, 2),
 	27: ("#906 (1) on the playfield and #906 (1) on the insert panel", 2, 1),
 	28: ("#906 (1) on the playfield", 1, 1),
 }
@@ -336,7 +358,7 @@ LAMP_LABELS = {
 	35: "Smoke 1 (Bottom)", 36: "Smoke 2", 37: "Smoke 3", 38: "Amulet",
 	41: "Smoke 6", 42: "Smoke 7", 43: "Smoke 8", 44: "Smoke 9", 45: "Smoke 10",
 	46: "Smoke 11", 47: "Smoke 12", 48: "Smoke 13",
-	51: "Smoke 14 (Top)", 52: "Lamp-15", 53: "Lamp-30", 54: "Lamp-60", 55: "Smoke 4",
+	51: "Smoke 14 (Top)", 52: "Magic Lamp 15", 53: "Magic Lamp 30", 54: "Magic Lamp 60", 55: "Smoke 4",
 	56: "Smoke 5", 57: "Shoot Star Right", 58: "Shoot Star Left",
 	61: "Make A Wish", 62: "(B)azaar", 63: "B(A)zaar", 64: "Ba(Z)aar", 65: "Baz(A)ar",
 	66: "Baza(A)r", 67: "Bazaa(R)", 68: "Center Lock",
@@ -375,10 +397,15 @@ GI_STRINGS = {
 	3: ("Illumination String 4", "J105-5", "Q2", "J105-10", "#555"),
 	4: ("Illumination String 5", "J105-6 and J104-3", "Q1", "J105-11 and J104-1", "#555"),
 }
-GI_UNRESOLVED_REASON = (
-	"dimmable playfield G.I. string with no per-string socket list in any retained source; the retained "
-	"table renders all playfield G.I. from address 2 without per-socket bulb objects"
-)
+# The bulb under each jet bumper's cap shares the coil's centre; the skill shot's bulb stands in its hood.
+JET_BUMPER_BULBS = {"gi.string-2.emitter.1": 12, "gi.string-2.emitter.3": 14, "gi.string-2.emitter.4": 13}
+SKILL_SHOT_BULB = "gi.string-2.emitter.8"
+# How many bulbs each dimmable string has on the playfield and its back panel, and where they are.
+GI_BULBS = {
+	0: (14, "two in the right half of the back panel, one in the rear right corner, two behind the magic lamp and one beside the inner loop, two beside the shooter lane, the right inlane guide, the right slingshot (2), the right flipper lane (2) and one under the apron at the front right", "Brown and White-Brown"),
+	1: (14, "the three jet bumpers, the one at the middle of the rear, two behind the lock, seven beside the bazaar and the right loop, and the one in the hood of the skill shot", "Orange and White-Orange"),
+	2: (16, "two in the left half of the back panel, one in the rear left corner, three behind and beside the left ramp, three at the left edge and the one beside them, the one under the left eject's violet plate, the left inlane guide, the left slingshot (2) and the left flipper lane (2)", "Yellow and White-Yellow"),
+}
 # The connector pins printed 2-40 enters under the wrong location column (string 5's cabinet J104 pins
 # sit correctly under Cabinet and are not part of the misprint).
 GI_PRINTED_LOCATION_PINS = {
@@ -408,9 +435,12 @@ SWITCH_POSITIONS = {
 	58: [(0.172875, 0.351134)],
 	61: [(0.08913, 0.571883), (0.092627, 0.537649), (0.096708, 0.503799)],
 	62: [(0.619937, 0.30869), (0.581568, 0.280972), (0.553296, 0.249612)],
-	63: [(0.982929, 0.28124)], 64: [(0.982099, 0.351708)], 65: [(0.982929, 0.420169)],
 	66: [(0.637408, 0.269564)], 67: [(0.607223, 0.244843)], 68: [(0.606996, 0.217458)],
 }
+# The retained table's collision ramps under the three skill-shot pockets (Ramp.sw63/sw64/sw65, mean of
+# the drag points). The factory drawings measure the target discs; these only check them.
+SKILL_POCKETS = {63: (0.926993, 0.313215), 64: (0.926993, 0.382068), 65: (0.926993, 0.451306)}
+SKILL_READS = {63: "top-skill", 64: "middle-skill", 65: "bottom-skill"}
 SWITCH_PROJECTIONS = {
 	31: "Projected onto the trough Ball 1 kicker position (sw32): the retained script's ball-release "
 	"handler (SolRelease) kicks the ball resting on switch 32 and pulses trough-eject opto 31 in the "
@@ -433,18 +463,29 @@ SOLENOID_POSITIONS = {
 	8: [(0.147861, 0.124768)], 9: [(0.824045, 0.877819)], 10: [(0.219179, 0.738381)],
 	11: [(0.697164, 0.733766)], 12: [(0.614988, 0.070183)], 13: [(0.81877, 0.182475)],
 	14: [(0.825335, 0.075843)], 15: [(0.215861, 0.437962)],
-	16: [(0.073732, 0.525976)], 17: [(0.177926, 0.793129)], 18: [(0.455134, 0.886146)],
-	19: [(0.107609, 0.245069)], 20: [(0.774349, 0.486703)], 21: [(0.563399, 0.113176)],
+	18: [(0.455134, 0.886146)],
+	19: [(0.107609, 0.245069)], 21: [(0.563399, 0.113176)],
 	22: [(0.517595, 0.465573)], 23: [(0.535756, 0.387972)], 24: [(0.811427, 0.314526)],
-	25: [(0.257076, 0.218886)], 26: [(0.913816, 0.144904)], 27: [(0.420897, 0.074442)],
-	28: [(0.248776, 0.407198)],
+	26: [(0.913816, 0.144904)], 27: [(0.420897, 0.074442)],
 	33: [(0.099942, 0.135705)], 34: [(0.099942, 0.135705)], 35: [(0.404904, 0.227162)],
 	36: [(0.846989, 0.025026)],
 	45: [(0.621639, 0.843993)], 46: [(0.621639, 0.843993)],
 	47: [(0.290126, 0.843993)], 48: [(0.290126, 0.843993)],
 }
 
-GI_POSITIONS: dict[int, list[tuple[float, float]]] = {}
+# Two circuits also light a dome in the back panel, which the manual's table does not count.
+PANEL_FLASHERS = {25: ("flasher opening, left", "yellow", "brown"), 26: ("flasher opening, right", "green", "red")}
+# Flashers the photo register measures. The table's Light objects for them lie on no hole or insert.
+MEASURED_FLASHERS = {
+	16: ("The round hole at the left edge beside the left eject's guide and the round end of the keyhole cut-out in front of it, where the "
+		"location drawing's two leaders end. The restorer's photographs show a socket in the rear hole and the front hole "
+		"still empty; the second bulb there rests on the printed quantity and the drawing."),
+	17: "The round holes between the slingshot and the inlane, one on each side; clear domes stand in both in the photographs.",
+	20: ("The round hole beside the bazaar eject, a bold circle on the location drawing. The leader of 20 ends 0.05 in front of it, "
+		"at the round insert of lamp 82."),
+	25: "The large starburst insert under the genie's bottle, on which the location drawing's leader ends.",
+	28: "The lightning insert between the left ramp and the genie, on which the location drawing's leader ends.",
+}
 
 
 def _file_sha256(path: Path) -> str:
@@ -540,6 +581,102 @@ def located(identifier: str, role: str, positions: list[tuple[float, float]], *s
 
 def not_applicable(reason: str, *source_refs: str) -> dict[str, Any]:
 	return {"status": "not_applicable", "reason": reason, "provenance": provenance(*source_refs)}
+
+
+def register_objects() -> dict[str, tuple[float, float]]:
+	"""The normalized table objects the photo register uses as controls and checks."""
+	objects = {f"lamp.{address}": positions[0] for address, positions in LAMP_POSITIONS.items()}
+	objects.update({f"coil.{address}": SOLENOID_POSITIONS[address][0] for address in (12, 13, 14, 36)})
+	objects.update({f"pocket.{address}": position for address, position in SKILL_POCKETS.items()})
+	return objects
+
+
+def photo_register(seed: dict[str, Any] | None = None) -> dict[str, Any]:
+	"""Evaluate the photo register and refuse a position its photographs do not enclose."""
+	result = playfield_register.evaluate(load_json(REGISTER_SEED_PATH) if seed is None else seed, register_objects())
+	loose = [name for name, item in result["positions"].items() if not item["enclosed"]]
+	if loose:
+		raise RuntimeError(f"Tales of the Arabian Nights photo-register positions outside their controls: {loose}")
+	return result
+
+
+def _fit(pairs: dict[str, tuple[tuple[float, float], tuple[float, float]]], limit: float, name: str) -> tuple[list[list[float]], float]:
+	"""Fit one view of the back panel and refuse it when a control, left out, misses by more than the limit."""
+	worst = 0.0
+	for key, (pixel, target) in pairs.items():
+		others = playfield_register.homography([pair for other, pair in pairs.items() if other != key])
+		worst = max(worst, playfield_register.distance(playfield_register.project(others, pixel), target))
+	if worst > limit:
+		raise RuntimeError(f"Back panel {name}: a control misses by {worst:.4f}")
+	return playfield_register.homography(list(pairs.values())), round(worst, 4)
+
+
+def back_panel(seed: dict[str, Any] | None = None) -> dict[str, Any]:
+	"""Measure the four lamp holes and two flasher openings of the upright back panel on two photographs.
+
+	The front view is fitted to the flattened picture of the table's panel by its printed art, the bare
+	panel to the front view by screw holes and corners. x is the table's x. The outer holes lie outside
+	the art controls, so the panel's side corners must land on the two sides of the playfield.
+	"""
+	seed = load_json(REGISTER_SEED_PATH) if seed is None else seed
+	panel, limit = seed["back_panel"], seed["limit"]
+	front, bare, width = panel["front"], panel["bare"], panel["picture"]["width"]
+	art = {item["feature"]: (tuple(item["pixel"]), (item["picture"][0] / width, item["picture"][1] / width)) for item in front["controls"]}
+	to_picture, front_worst = _fit(art, limit, "front view")
+	links = {item["feature"]: (tuple(item["pixel"]), playfield_register.project(to_picture, item["front"])) for item in bare["controls"]}
+	bare_to_picture, bare_worst = _fit(links, limit, "bare view")
+	hull = playfield_register.hull([pixel for pixel, _ in links.values()])
+	sides = {}
+	for side, end in (("left", 0.0), ("right", 1.0)):
+		sides[side] = round(playfield_register.project(to_picture, front["side_edges"][side])[0], 4)
+		if abs(sides[side] - end) > limit:
+			raise RuntimeError(f"Back panel: the {side} side lands at {sides[side]}")
+	holes = {}
+	for name, pixel in front["holes"].items():
+		first = playfield_register.project(to_picture, pixel)
+		second = playfield_register.project(bare_to_picture, bare["holes"][name])
+		offset = playfield_register.distance(first, second)
+		if offset > limit:
+			raise RuntimeError(f"Back panel: the two views place {name} {offset:.4f} apart")
+		if not sides["left"] < first[0] < sides["right"] or not playfield_register.inside(tuple(bare["holes"][name]), hull):
+			raise RuntimeError(f"Back panel: {name} is outside its controls")
+		holes[name] = {"x": round(first[0], 3), "offset": round(offset, 4)}
+	return {
+		"controls": {"front": len(art), "bare": len(links)}, "leave_one_out_max": {"front": front_worst, "bare": bare_worst},
+		"sides": sides, "holes": holes, "placements": panel["placements"],
+	}
+
+
+def placed(identifier: str, role: str, x: float, y: float, *source_refs: str) -> dict[str, Any]:
+	return {"id": identifier, "role": role, "space": "playfield", "x": x, "y": y, "provenance": provenance(*source_refs)}
+
+
+def measured(identifiers: list[str], role: str, *source_refs: str) -> dict[str, Any]:
+	"""Placements read from the photo register, in the given order."""
+	positions = photo_register()["positions"]
+	return {"status": "validated", "placements": [placed(name, role, positions[name]["x"], positions[name]["y"], *source_refs, REGISTER_SOURCE) for name in identifiers]}
+
+
+def gi_spatial(address: int) -> dict[str, Any]:
+	"""Every bulb of one playfield string: measured holes, panel lamps, and the bulbs in the jet bumpers."""
+	prefix = f"gi.string-{address + 1}.emitter."
+	photos = (REBUILD_PHOTO_SOURCE, LIT_PHOTO_SOURCE, REGISTER_SOURCE)
+	items: dict[str, dict[str, Any]] = {}
+	for name, item in photo_register()["positions"].items():
+		if name.startswith(prefix):
+			refs = (MANUAL_SOURCE, REBUILD_PHOTO_SOURCE, OWNER_POST_SOURCE, REGISTER_SOURCE) if name == SKILL_SHOT_BULB else photos
+			items[name] = placed(name, "emitter", item["x"], item["y"], *refs)
+	panel = back_panel()
+	for name, hole in panel["placements"].items():
+		if name.startswith(prefix):
+			items[name] = placed(name, "emitter", panel["holes"][hole]["x"], 0.0, REBUILD_PHOTO_SOURCE, REGISTER_SOURCE)
+	for name, coil in JET_BUMPER_BULBS.items():
+		if name.startswith(prefix):
+			items[name] = placed(name, "emitter", *SOLENOID_POSITIONS[coil][0], VPX_TABLE_SOURCE, *photos)
+	quantity = GI_BULBS[address][0]
+	if sorted(items) != sorted(f"{prefix}{index}" for index in range(1, quantity + 1)):
+		raise RuntimeError(f"G.I. string {address + 1} does not have its {quantity} bulbs")
+	return {"status": "validated", "placements": [items[f"{prefix}{index}"] for index in range(1, quantity + 1)]}
 
 
 def source_records() -> list[dict[str, Any]]:
@@ -699,6 +836,24 @@ def source_records() -> list[dict[str, Any]]:
 					"reviewed": True,
 				},
 				{
+					"id": "excerpt.totan.flipper-opto-wiring",
+					"locator": "PDF pages 141, 144 and 154, printed 3-11, 3-14 and 3-24: Flipper Circuit Diagram, Flipper Opto Board Assembly and the flipper pins of the CPU board's connector list",
+					"path": "evidence/excerpts/williams.tales-of-the-arabian-nights.1996/flipper-opto-wiring.md",
+					"sha256": "985dec8c68965778ba13075b0ee4a17f233b41c0354be84b3eb373b33d485053",
+					"method": "mixed",
+					"transcribed_by": "curator, OCR text corrected line by line against the rendered pages",
+					"reviewed": True,
+				},
+				{
+					"id": "excerpt.totan.upper-playfield-parts",
+					"locator": "PDF page 114, printed 2-32, Upper Playfield Parts, with the location drawing on PDF page 115 (printed 2-33)",
+					"path": "evidence/excerpts/williams.tales-of-the-arabian-nights.1996/upper-playfield-parts.md",
+					"sha256": "9c946b203bd3cfd975db4f3f40d20f6bfdd16c2c2835abe225c0a665e6783c7b",
+					"method": "mixed",
+					"transcribed_by": "curator, OCR text corrected line by line against the rendered page",
+					"reviewed": True,
+				},
+				{
 					"id": "excerpt.totan.ramps",
 					"locator": "PDF page 124, printed 2-42, Ramps assembly parts list",
 					"path": "evidence/excerpts/williams.tales-of-the-arabian-nights.1996/ramps.md",
@@ -742,8 +897,9 @@ def source_records() -> list[dict[str, Any]]:
 				f"{TABLE_BOUNDS}; normalized coordinates are x/952 and y/2164 -- note the y divisor is "
 				"2164, not the 2162 several other curated WPC games use. Geometry authority only for "
 				"named table objects; this is a smaller, older table than the VPW mods used for recently "
-				"curated games, and its object set does not support a validated placement for every "
-				"device (see GI addresses 0-2)."
+				"curated games, and it has no bulb objects for the G.I. strings. Its Light objects "
+				"for flashers 16, 17, 20, 25 and 28 and its skill-shot target origins lie on no real part; "
+				"those placements are measured instead."
 			),
 			"license": "NOASSERTION",
 			"attribution": "JPSalas, flupper, rothbauerw",
@@ -781,6 +937,131 @@ def source_records() -> list[dict[str, Any]]:
 			),
 			"license": "NOASSERTION",
 			"attribution": "vpxtool extraction",
+		},
+		{
+			"id": REBUILD_PHOTO_SOURCE,
+			"kind": "human_review",
+			"uri": "https://pinside.com/pinball/forum/topic/hep-totan-build",
+			"acquired_at": "2026-12-24T13:20:23Z",
+			"locator": (
+				"Photographs of the Pinside topic \"HEP TOTAN build\" (2018): a restorer strips the factory playfield and its back "
+				"panel and rebuilds the game on a new playfield. They show the sockets with and without wires, the wire colours, "
+				"pencilled wire notes, the bare back panel and all general illumination lit. "
+				"The photographs, their direct addresses and the pixel reads are retained as "
+				"external:pinmame-review-artifacts/tales-of-the-arabian-nights-1996/gi-photographs, manifest SHA-256 "
+				f"{load_json(REGISTER_SEED_PATH)['retained_artifacts']['manifest_sha256']}."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Pinside contributor High_End_Pins",
+			"rights": "Rights not asserted; retained locally for curation and not redistributed",
+			"excerpts": [
+				{
+					"id": "excerpt.totan.gi-sockets-rebuild-photographs",
+					"locator": "Posts 83, 86, 96, 111, 167, 168, 171, 189, 217 and 218",
+					"path": "evidence/excerpts/williams.tales-of-the-arabian-nights.1996/gi-sockets-rebuild-photographs.md",
+					"sha256": "e8ac78b5cee1875403ea9bc6c79cde97c4697a2b041f4f85b4b1f09b4e7f11ff",
+					"method": "manual",
+					"transcribed_by": "curator, described from the photographs",
+					"reviewed": True,
+				},
+			],
+		},
+		{
+			"id": LIT_PHOTO_SOURCE,
+			"kind": "human_review",
+			"uri": "https://pinside.com/pinball/forum/topic/totan-playfield-swap-with-new-cpr-gold/page/2#post-3335887",
+			"acquired_at": "2026-12-24T13:20:23Z",
+			"locator": (
+				"Photographs of post 68 of the Pinside topic \"TOTAN playfield swap with new CPR gold\" (2016): a rebuilt playfield "
+				"from above, once with only the left string of the general illumination lit and once with only the right one. "
+				"The photographs, their direct addresses and the pixel reads are retained as "
+				"external:pinmame-review-artifacts/tales-of-the-arabian-nights-1996/gi-photographs, manifest SHA-256 "
+				f"{load_json(REGISTER_SEED_PATH)['retained_artifacts']['manifest_sha256']}."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Pinside contributor dmacy",
+			"rights": "Rights not asserted; retained locally for curation and not redistributed",
+			"excerpts": [
+				{
+					"id": "excerpt.totan.gi-lit-string-photographs",
+					"locator": "Post 68, compared with post 189 of the topic HEP TOTAN build",
+					"path": "evidence/excerpts/williams.tales-of-the-arabian-nights.1996/gi-lit-string-photographs.md",
+					"sha256": "eda0bab5af05a0e7d6dfa9b79fc6ad2f064cc07eb5849315811852e8681d56f7",
+					"method": "manual",
+					"transcribed_by": "curator, described from the photographs",
+					"reviewed": True,
+				},
+			],
+		},
+		{
+			"id": OWNER_POST_SOURCE,
+			"kind": "human_review",
+			"uri": "https://pinside.com/pinball/forum/topic/totan-weird-gi-problem-help-required#post-1173676",
+			"acquired_at": "2026-12-24T13:20:23Z",
+			"locator": (
+				"Six Pinside posts by owners: four say which part of the playfield a dead or stuck string darkens, naming the yellow "
+				"wires, fuse F112 and 14 bulbs for the left side; two show the lamp in the hood of the skill shot. The excerpt gives "
+				"each address. "
+				"The photographs, their direct addresses and the pixel reads are retained as "
+				"external:pinmame-review-artifacts/tales-of-the-arabian-nights-1996/gi-photographs, manifest SHA-256 "
+				f"{load_json(REGISTER_SEED_PATH)['retained_artifacts']['manifest_sha256']}."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Pinside contributors wizard91, Seatmandan, BentleyBear, meeotch, bstyles and TopMoose",
+			"rights": "Rights not asserted; retained locally for curation and not redistributed",
+			"excerpts": [
+				{
+					"id": "excerpt.totan.gi-string-owner-posts",
+					"locator": "Posts 1173676, 5531533, 6121741, 4218462, 2180795 and 1738662",
+					"path": "evidence/excerpts/williams.tales-of-the-arabian-nights.1996/gi-string-owner-posts.md",
+					"sha256": "a0f9f40a70ea850a5a24e3448eb16a01dcdb94a70608dbc77f42b7b3c1346a38",
+					"method": "manual",
+					"transcribed_by": "curator, copied from the rendered forum pages",
+					"reviewed": True,
+				},
+			],
+		},
+		{
+			"id": REGISTER_SOURCE,
+			"kind": "human_review",
+			"uri": f"internal:{REGISTER_SEED_RELATIVE}",
+			"sha256": hashlib.sha256(REGISTER_SEED_PATH.read_bytes()).hexdigest(),
+			"locator": (
+				"Pixel reads of the retained table's flat playfield picture, seven restoration photographs and the manual's "
+				"drawings on printed 2-33 and 2-41, each fitted to the table by tools/playfield_register.py, and of the back "
+				"panel on two photographs. Every position is checked on at least one other picture whose controls enclose it."
+			),
+			"license": "NOASSERTION",
+			"attribution": "pinmame-game-defs curation",
+		},
+		{
+			"id": FLIPPER_PROBE_SOURCE,
+			"kind": "runtime_scenario",
+			"uri": f"external:pinmame-runtime-evidence/{FLIPPER_PROBE_DIRECTORY}/run.json",
+			"revision": FLIPPER_PROBE_PINMAME_REVISION,
+			"sha256": FLIPPER_PROBE_RUN_SHA256,
+			"locator": (
+				"LibPinMAME harness run of totan_14 from a new, empty state directory with the committed scenario "
+				f"{FLIPPER_PROBE_SCENARIO_PATH} (SHA-256 {FLIPPER_PROBE_SCENARIO_SHA256}) and --handle-mechanics 1: one service "
+				"Escape, coin door closed, two coins, Start until the trough eject (solenoid 9) fires, then public 112, 114, 118, "
+				"116 and 115 each written 1 and back to 0 by direct switch writes. pinmame64.dll SHA-256 "
+				f"{FLIPPER_PROBE_LIBRARY_SHA256} built from the pinned revision; totan_14.zip SHA-256 {RUNTIME_ROM_SHA256}. The run "
+				f"directory is pinned by its manifest, SHA-256 {FLIPPER_PROBE_MANIFEST_SHA256}. It proves emulator-facing polarity "
+				"and causality only."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+			"excerpts": [
+				{
+					"id": "excerpt.totan.flipper-button-polarity",
+					"locator": "run.json events for switches 112-118 and solenoids 9 and 45-48",
+					"path": "evidence/excerpts/williams.tales-of-the-arabian-nights.1996/flipper-button-polarity.md",
+					"sha256": "3dac81ad2f00e5266b1f58980422b9ad4b5b125a9083830ec4bfc08dbb7f36e6",
+					"method": "manual",
+					"transcribed_by": "curator, event rows read from the retained run.json",
+					"reviewed": True,
+				},
+			],
 		},
 		{
 			"id": RUNTIME_GI_SOURCE,
@@ -907,9 +1188,15 @@ def input_devices() -> list[dict[str, Any]]:
 				notes += " Double target assembly (SW-1A-207 left, SW-1A-208 right) read as one address."
 			if address == 46:
 				notes += (
-					" The manual prints \"Mini Standups (3)\" but the retained table models only two target "
-					"objects (sw46, sw46b) sharing this address; the third physical target has no distinct "
-					"evidenced coordinate."
+					" Two targets in parallel. The switch list on printed 2-39 says \"Mini Standups (3)\", but the "
+					"drawing beside it has two leaders of 46, the parts list on printed 2-32 gives part A-18017-6 to two "
+					"items (15 and 33) with one leader each on 2-33, and the retained table has two targets (sw46, sw46b) "
+					"at those places. The \"(3)\" is taken as a misprint."
+				)
+			if address in SKILL_READS:
+				notes += (
+					" Placed at the target disc of its pocket, measured on the drawings on printed 2-33 and 2-41 and "
+					"checked against the table's collision ramp there."
 				)
 			if address in SWITCH_PROJECTIONS:
 				notes += " " + SWITCH_PROJECTIONS[address]
@@ -951,19 +1238,24 @@ def input_devices() -> list[dict[str, Any]]:
 					if address == 22:
 						extra["initial_active"] = True
 				else:
+					if address in SKILL_READS:
+						item = photo_register()["positions"][SKILL_READS[address]]
+						extra["spatial"] = located(identifier, "sensor", [(item["x"], item["y"])], MANUAL_SOURCE, VPX_TABLE_SOURCE, REGISTER_SOURCE)
+						items.append(_device(identifier, label, kind, "pinmame.input.switch", address, availability, refs, **extra))
+						continue
 					coordinate_refs = (VPX_TABLE_SOURCE, MANUAL_SOURCE, VPX_SCRIPT_SOURCE) if address in SWITCH_PROJECTIONS else (VPX_TABLE_SOURCE,)
 					extra["spatial"] = located(identifier, "sensor", SWITCH_POSITIONS[address], *coordinate_refs)
 			items.append(_device(identifier, label, kind, "pinmame.input.switch", address, availability, refs, **extra))
 
 	flipper_inputs = {
 		111: ("Lower Right Flipper EOS", "internal.flipper.lower.right.eos", "used", False, "leaf", "SW-1A-194", None, True),
-		112: ("Lower Right Flipper Button", "flipper.lower.right.button", "used", True, "opto", None, "A-17316", True),
+		112: ("Lower Right Flipper Button", "flipper.lower.right.button", "used", False, "opto", None, "A-17316", True),
 		113: ("Lower Left Flipper EOS", "internal.flipper.lower.left.eos", "used", False, "leaf", "SW-1A-194", None, True),
-		114: ("Lower Left Flipper Button", "flipper.lower.left.button", "used", True, "opto", None, "A-17316", True),
+		114: ("Lower Left Flipper Button", "flipper.lower.left.button", "used", False, "opto", None, "A-17316", True),
 		115: ("Not Used Upper Right Flipper EOS", "internal.unused.flipper", "unused", None, None, None, None, True),
-		116: ("Not Used Upper Right Flipper Button", "internal.unused.flipper", "unused", True, "opto", None, "A-17316", True),
+		116: ("Right Flipper Button Second Opto", "flipper.lower.right.button", "used", False, "opto", None, "A-17316", True),
 		117: ("Not Used Upper Left Flipper EOS", "internal.unused.flipper", "unused", None, None, None, None, True),
-		118: ("Not Used Upper Left Flipper Button", "internal.unused.flipper", "unused", True, "opto", None, "A-17316", True),
+		118: ("Left Flipper Button Second Opto", "flipper.lower.left.button", "used", False, "opto", None, "A-17316", True),
 	}
 	for address, (label, role, availability, normally_closed, switch_type, part_number, assembly, keep_wiring) in flipper_inputs.items():
 		wire, connection = FLIPPER_SWITCH_WIRING[address]
@@ -975,6 +1267,7 @@ def input_devices() -> list[dict[str, Any]]:
 		if assembly:
 			physical["assembly_part_number"] = assembly
 		notes = f"Printed Fliptronic grounded switch F{address - 110}."
+		device_refs: tuple[str, ...] = (MANUAL_SOURCE, CONTROLLER_SOURCE, CORE_SOURCE)
 		if availability == "unused":
 			notes += (
 				" Tales of the Arabian Nights has no upper flippers and the switch-locations parts list "
@@ -982,16 +1275,27 @@ def input_devices() -> list[dict[str, Any]]:
 			)
 			physical["location"] = "not installed"
 			notes += (
-				" The switch-matrix wiring page (2-38) nonetheless draws this position's template wire "
-				"colors and connector pins, so its printed construction is recorded even though no "
-				"physical switch is installed."
+				" The switch-matrix page (2-38) and the flipper circuit diagram (3-11) still print its wire and pin, "
+				"but the CPU board's connector list (3-24) marks the pin N/C."
 			)
-		elif switch_type == "opto":
+			if address == 115:
+				notes += " A write of 1 here moved no flipper in the recorded totan_14 run."
+				device_refs += (FLIPPER_PROBE_SOURCE,)
+		elif address in BUTTON_OPTOS:
+			side, opto, board_pin, fired = BUTTON_OPTOS[address]
 			notes += (
-				" Printed as an opto that is typically closed. WPC-95 reads the flipper column through "
-				"WPC_FLIPPERSW95 with a blanket hardware inversion applied to the whole eight-position "
-				"column regardless of fitment, so the public switch state is already normalized."
+				f" {opto} of the {side} cabinet button's Flipper Opto Board (printed 3-14), on its {board_pin}. The shading "
+				"\"OPTO, TYPICALLY CLOSED\" on 2-38 marks its construction. WPC-95 reads the flipper column complemented "
+				"(WPC_FLIPPERSW95 returns ~swMatrix) and totanGameData's mask byte for it is 0x00, so public 1 is the pressed "
+				"button and the contact the matrix sees rests open: normally_closed is false. In the recorded totan_14 run a "
+				f"write of 1 here fired {fired}, and the write of 0 released the hold winding."
 			)
+			if address in (116, 118):
+				notes += (
+					f" The switch list on 2-39 marks F{address - 110} Not Used, as an upper flipper's button, but the wiring pages "
+					"3-11, 3-14 and 3-24 bring it to this button's board and the ROM reads it. The game has no upper flippers."
+				)
+			device_refs += (FLIPPER_PROBE_SOURCE,)
 		else:
 			notes += (
 				" Printed as a plain end-of-stroke leaf switch (not opto); the same blanket "
@@ -1026,7 +1330,7 @@ def input_devices() -> list[dict[str, Any]]:
 				"pinmame.input.switch",
 				address,
 				availability,
-				(MANUAL_SOURCE, CONTROLLER_SOURCE, CORE_SOURCE),
+				device_refs,
 				**extra,
 			)
 		)
@@ -1095,12 +1399,16 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 						"backbox hardware behind the translite and is deliberately not given a playfield "
 						"coordinate."
 					)
-				if address in (16, 17) and playfield_emitters == 2:
+				if address in PANEL_FLASHERS:
+					_, colour, stripe = PANEL_FLASHERS[address]
 					notes += (
-						" The manual prints two playfield bulbs for this circuit but the retained table "
-						"models only one Light object at this address; the second playfield bulb has no "
-						"distinct evidenced coordinate, so only one placement is recorded."
+						f" A third bulb stands behind the {colour} dome of the back panel (parts list item 28): restoration "
+						f"photographs show the blue wire with the {stripe} stripe of this circuit's {wiring_data['control_connection'].split('/')[0]} "
+						"on it. The printed table does not count it. The panel is upright, a little behind the rear edge of the "
+						"playfield, so its y is the edge."
 					)
+				if address in MEASURED_FLASHERS:
+					notes += " " + MEASURED_FLASHERS[address]
 			if address in SOLENOID_CALLBACKS:
 				notes += f" Retained script callback/driver: {SOLENOID_CALLBACKS[address]}."
 			if address == 21:
@@ -1141,8 +1449,15 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			if address == 7:
 				extra["roles"] = ["cabinet.knocker"]
 				extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
+			elif address in MEASURED_FLASHERS:
+				count = 1 if address in PANEL_FLASHERS else FLASHER_BULBS[address][2]
+				names = [f"{identifier}.emitter"] + [f"{identifier}.emitter.{index}" for index in range(2, count + 1)]
+				extra["spatial"] = measured(names, "emitter", MANUAL_SOURCE, REBUILD_PHOTO_SOURCE)
 			else:
 				extra["spatial"] = located(identifier, role, SOLENOID_POSITIONS[address], VPX_TABLE_SOURCE)
+			if address in PANEL_FLASHERS:
+				hole = back_panel()["holes"][PANEL_FLASHERS[address][0]]
+				extra["spatial"]["placements"].append(placed(f"{identifier}.emitter.2", "emitter", hole["x"], 0.0, REBUILD_PHOTO_SOURCE, REGISTER_SOURCE))
 			refs = (MANUAL_SOURCE, CORE_SOURCE)
 			if address in SOLENOID_CALLBACKS or address == 7:
 				refs = (MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE)
@@ -1202,6 +1517,8 @@ def lamp_outputs() -> list[dict[str, Any]]:
 			bulb = LAMP_BULBS.get(address, "#555")
 			physical: dict[str, Any] = {"quantity": LAMP_QUANTITIES.get(address, 1)}
 			notes = f"Printed lamp-matrix drive column {column}, return row {row}. Printed bulb type {bulb}."
+			if address in (52, 53, 54):
+				notes += f" Printed \"Lamp-{label.rsplit(' ', 1)[1]}\"; it means the magic lamp, not a lamp number."
 			if address in LAMP_QUANTITIES:
 				notes += (
 					f" The printed lamp-locations parts list marks this insert \"({LAMP_QUANTITIES[address]})\" "
@@ -1332,11 +1649,32 @@ def gi_outputs() -> list[dict[str, Any]]:
 				" Dimmable playfield general illumination: one of the three triac-switched strings of the "
 				"General Illumination Circuit page (printed 3-10). In the one recorded attract-mode harness "
 				"run the ROM dimmed it together with the other two playfield strings; gameplay and mode "
-				"lighting were not traced, so a recreation drives it from its own public address. No manual "
-				"page lists which playfield sockets this "
-				"string feeds (the Solenoid/Flashlamp Locations page marks every G.I. string *NOT SHOWN*), "
-				"so the spatial field is omitted rather than filled by proximity."
+				"lighting were not traced, so a recreation drives it from its own public address. The manual shows "
+				"none of its sockets (the Solenoid/Flashlamp Locations page marks every G.I. string *NOT SHOWN*); "
+				f"restoration photographs do. Its wires are {GI_BULBS[address][2]}, and it feeds {GI_BULBS[address][0]} bulbs: "
+				f"{GI_BULBS[address][1]}. The manual allows up to 18 bulbs on a string (printed 3-10)."
 			)
+			physical["quantity"] = GI_BULBS[address][0]
+			refs += (REBUILD_PHOTO_SOURCE, LIT_PHOTO_SOURCE, OWNER_POST_SOURCE, REGISTER_SOURCE)
+			extra["spatial"] = gi_spatial(address)
+			if address in (0, 2):
+				notes += (
+					" The two bulbs of the back panel stand upright a little behind the rear edge of the playfield; "
+					"their y is the edge."
+				)
+			if address == 0:
+				notes += (
+					" The bulb under the apron stands on a small bracket screwed to the wood; its position is the "
+					"bracket's screw hole, and the glass leans about 0.012 to the rear of it."
+				)
+			if address == 1:
+				notes += (
+					" The jet bumper bulbs are at the bumpers' centres: they are dark while either other string is lit alone "
+					"and lit with all three, and the wires pencilled or seen beside them are orange. The skill shot's bulb is a "
+					"wedge bulb on a two-pin plug (parts list item 19: Socket & Bulb A-17826, Green Bulb Sleeve). The harness "
+					"has a plug with this string's two colours level with the skill shot; no photograph shows the two plugs "
+					"joined. Its position is the middle of the hood on the drawings on printed 2-33 and 2-41."
+				)
 			if address == 2:
 				notes += (
 					" The retained script's Sub UpdateGI implements only this address (Case 2) and drives the "
@@ -1677,19 +2015,19 @@ def mechanisms() -> list[dict[str, Any]]:
 				output_id("Lower Right Flipper Power"), output_id("Lower Right Flipper Hold"),
 				output_id("Lower Left Flipper Power"), output_id("Lower Left Flipper Hold"),
 			],
-			["switch.generic-111", "switch.generic-112", "switch.generic-113", "switch.generic-114"],
+			["switch.generic-111", "switch.generic-112", "switch.generic-116", "switch.generic-113", "switch.generic-114", "switch.generic-118"],
 			"Two FL-11629 flippers on Fliptronic circuits. Each flipper has a separate power and hold "
-			"winding: the ROM energizes the power winding on the cabinet button opto (112 right, 114 "
-			"left), then drops to the hold winding once the end-of-stroke leaf switch (111 right, 113 "
+			"winding: the ROM energizes the power winding on either opto of the cabinet button (112 or 116 "
+			"right, 114 or 118 left), then drops to the hold winding once the end-of-stroke leaf switch (111 right, 113 "
 			"left) closes. Tales of the Arabian Nights runs Const UseSolenoids = 2 fast flips, so the ROM "
-			"drives the coils directly. There are no upper flippers; the upper-flipper Fliptronic circuits "
-			"(115, 116, 117, 118) are unfitted and the printed upper-flipper solenoid circuits (33-36) "
+			"drives the coils directly. There are no upper flippers; the upper end-of-stroke positions "
+			"(115, 117) are unfitted and the printed upper-flipper solenoid circuits (33-36) "
 			"drive unrelated non-flipper devices.",
 			[
-				("right", "Lower right flipper", ["switch.generic-111", "switch.generic-112"], "Button opto 112 and end-of-stroke switch 111."),
-				("left", "Lower left flipper", ["switch.generic-113", "switch.generic-114"], "Button opto 114 and end-of-stroke switch 113."),
+				("right", "Lower right flipper", ["switch.generic-111", "switch.generic-112", "switch.generic-116"], "Button optos 112 and 116 and end-of-stroke switch 111."),
+				("left", "Lower left flipper", ["switch.generic-113", "switch.generic-114", "switch.generic-118"], "Button optos 114 and 118 and end-of-stroke switch 113."),
 			],
-			MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE,
+			MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE, FLIPPER_PROBE_SOURCE,
 			assembly_part_number="A-14876-R-3 right with A-15849-L-2 left",
 		),
 		mechanism(
@@ -1757,8 +2095,8 @@ def build() -> dict[str, Any]:
 			"opdb_id": "G4llj-MQYb2",
 		},
 		"coverage": {
-			"status": "partial",
-			"missing": ["spatial_placement"],
+			"status": "author_ready",
+			"missing": [],
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
@@ -1767,7 +2105,7 @@ def build() -> dict[str, Any]:
 				"mechanisms": "validated",
 				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
-				"spatial_placement": "unknown",
+				"spatial_placement": "validated",
 			},
 		},
 		"controller": {
@@ -1805,14 +2143,11 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			located_inputs.append(address)
 	located_outputs: list[dict[str, Any]] = []
 	not_applicable_outputs: dict[str, list[dict[str, Any]]] = {}
-	unresolved_outputs: list[dict[str, Any]] = []
 	placement_count = 0
 	for device in definition["outputs"]:
 		binding = {"group": device["binding"]["group"], "address": int(device["binding"]["device"])}
-		spatial = device.get("spatial")
-		if spatial is None:
-			unresolved_outputs.append(binding)
-		elif spatial["status"] == "not_applicable":
+		spatial = device["spatial"]
+		if spatial["status"] == "not_applicable":
 			not_applicable_outputs.setdefault(spatial["reason"], []).append(binding)
 		else:
 			placement_count += len(spatial["placements"])
@@ -1820,21 +2155,12 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 	for device in definition["inputs"]:
 		if device["spatial"]["status"] != "not_applicable":
 			placement_count += len(device["spatial"]["placements"])
+	register_seed = load_json(REGISTER_SEED_PATH)
 	return {
-		"format": "pinmame-spatial-blockers",
+		"format": "pinmame-spatial-audit",
 		"version": 1,
 		"machine_id": definition["machine"]["id"],
-		"status": "partial",
-		"blockers": [
-			"GI addresses 0, 1 and 2 (printed Illumination Strings 1-3) are the three dimmable playfield "
-			"strings, but no retained source says which playfield socket sits on which string: the "
-			"manual's Solenoid/Flashlamp Locations page marks every G.I. string *NOT SHOWN* and no page "
-			"lists G.I. sockets, and the retained table renders all playfield G.I. from address 2 through "
-			"texture swaps and 18 ambience lights rather than per-socket bulb objects. Their `spatial` key "
-			"is omitted rather than filled by proximity. Resolution needs a per-string socket list: a "
-			"G.I. wiring drawing, a photograph or continuity survey of the playfield harness, or a "
-			"retained table whose script dispatches separate bulb collections per string.",
-		],
+		"status": "author_ready",
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": PLAYFIELD_WIDTH, "bottom": PLAYFIELD_HEIGHT},
@@ -1854,6 +2180,8 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"source_hashes": {
 			"embedded_script_sha256": SCRIPT_SHA256,
 			"manual_sha256": MANUAL_SHA256,
+			"photo_register_seed_sha256": hashlib.sha256(REGISTER_SEED_PATH.read_bytes()).hexdigest(),
+			"runtime_flipper_button_run_sha256": FLIPPER_PROBE_RUN_SHA256,
 			"runtime_gi_manifest_sha256": RUNTIME_GI_MANIFEST_SHA256,
 			"runtime_gi_run_sha256": RUNTIME_GI_RUN_SHA256,
 			"runtime_gi_scenario_sha256": RUNTIME_GI_SCENARIO_SHA256,
@@ -1867,7 +2195,6 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			reason: sorted(bindings, key=lambda item: (item["group"], item["address"]))
 			for reason, bindings in sorted(not_applicable_outputs.items())
 		},
-		"unresolved_outputs": sorted(unresolved_outputs, key=lambda item: (item["group"], item["address"])),
 		"projections": [
 			{"group": "pinmame.input.switch", "address": address, "reason": reason}
 			for address, reason in sorted(SWITCH_PROJECTIONS.items())
@@ -1891,21 +2218,32 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"timer_interval (100) and is not a member of the InsertLights collection the runtime lamp "
 			"update binds, corroborating rather than contradicting lamp 88's cabinet classification",
 		],
-		"unresolved": [
-			{"group": "pinmame.output.gi", "address": address, "reason": GI_UNRESOLVED_REASON}
-			for address in (0, 1, 2)
-		],
+		"general_illumination": {
+			"strings": [
+				{"address": address, "bulbs": GI_BULBS[address][0], "wires": GI_BULBS[address][2], "where": GI_BULBS[address][1]}
+				for address in sorted(GI_BULBS)
+			],
+			"back_panel": back_panel(),
+			"not_a_bulb": [
+				"The round red insert at the front left, under the apron: the underside photographs show no socket at it.",
+				"The table's 18 FadingGIlights: ambience lights with no bulb mesh.",
+			],
+		},
+		"photo_register": {
+			"seed": REGISTER_SEED_RELATIVE, "hold_out": playfield_register.HOLD_OUT, "read_by": register_seed["read_by"],
+			"retained_artifacts": register_seed["retained_artifacts"], **photo_register(),
+		},
 	}
 
 
 def render_spatial_report(report: dict[str, Any]) -> str:
+	register, illumination = report["photo_register"], report["general_illumination"]
+	panel = illumination["back_panel"]
 	lines = [
 		"# Tales of the Arabian Nights (Williams, 1996) spatial review",
 		"",
-		f"Status: {report['status']}. Every switch, solenoid, and lamp address that the retained table "
-		"can support is located and validated, but the three dimmable playfield G.I. strings have no "
-		"per-string socket evidence, so the physical machine record stays `partial` at "
-		"`machines/partial/williams/tales-of-the-arabian-nights-1996.json`.",
+		f"Status: {report['status']}. Every switch, solenoid, lamp and general illumination bulb on the playfield is located and "
+		"validated.",
 		"",
 		"The matching source is the retained known-working `Tales of the Arabian Nights (Williams 1996)."
 		f"vpx` at SHA-256 `{TABLE_SHA256}`. The retained `vpxtool git:v0.33.3` extraction produced the "
@@ -1941,11 +2279,16 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"lit/unlit texture swaps and 18 ambience lights (no bulb mesh, falloff radii of 100-200 units), "
 		"not per-socket bulb objects, so the script's single binding proves no bulb's string (in the "
 		"one recorded attract-mode harness run the ROM moved GI 0-2 together, which is why a single "
-		"stand-in looks right there; gameplay lighting was not traced). GI addresses 0-2 are left "
-		"spatially unresolved rather than assigned by proximity.",
-		"- Solenoids 16 and 17 (Left Eject Flasher, Inlane Flashers) print two playfield bulbs each, but "
-		"the retained table models only one Light object per address; one placement is recorded and the "
-		"quantity gap is disclosed in `physical.notes` rather than fabricating a second coordinate.",
+		"stand-in looks right there; gameplay lighting was not traced). Photographs settle the strings: one "
+		"shows the playfield with only the left string lit and one with only the right, the wires of the third "
+		"are orange, and an underside carries the wire colours in pencil.",
+		"- Flashers 16, 17, 20, 25 and 28 and the skill-shot switches 63-65 are measured from the photographs "
+		"and the manual's drawings. The table's Light objects and primitive origins for them, 0.04 to 0.21 "
+		"away, lie on no hole, insert or target. Every other placement was compared with the flattened playfield "
+		"picture and with the drawings on printed 2-39 and 2-41.",
+		"- Flashers 25 and 26 each light a dome of the back panel besides their playfield insert. The wire colours on the "
+		"photographed domes are those of the two circuits (Blue-Brown and Blue-Red); the manual's table counts only the insert "
+		"and the backbox bulb. The drawing on printed 2-41 has no leader for 26.",
 		"- The 128x32 DMD is backbox hardware, so its spatial record is a controlled `not_applicable` with "
 		"both PinMAME core and manual provenance.",
 		"",
@@ -1954,13 +2297,37 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	]
 	for entry in report["projections"]:
 		lines.append(f"- Switch {entry['address']}: {entry['reason']}")
+	lines += ["", "## General illumination", "", "| Public address | Wires | Bulbs | Where |", "| ---: | --- | ---: | --- |"]
+	lines += [f"| {item['address']} | {item['wires']} | {item['bulbs']} | {item['where'][0].upper() + item['where'][1:]}. |" for item in illumination["strings"]]
+	lines += [""] + [f"- {text}" for text in illumination["not_a_bulb"]]
 	lines += [
 		"",
-		"## Unresolved (no fabricated placement)",
+		"### Back panel",
 		"",
+		f"The front view of the panel has {panel['controls']['front']} details of the printed art as controls (largest miss of one left out "
+		f"{panel['leave_one_out_max']['front']}), the bare panel {panel['controls']['bare']} holes and corners ({panel['leave_one_out_max']['bare']}). "
+		f"The panel's sides land at x {panel['sides']['left']} and {panel['sides']['right']}, the two sides of the playfield.",
+		"",
+		"| Hole | x | Offset between the two views |",
+		"| --- | ---: | ---: |",
 	]
-	for entry in report["unresolved"]:
-		lines.append(f"- {entry['group']} address {entry['address']}: {entry['reason']}")
+	lines += [f"| {name} | {hole['x']} | {hole['offset']} |" for name, hole in panel["holes"].items()]
+	lines += [
+		"",
+		"## Photo register",
+		"",
+		f"`{register['seed']}` holds the pixel reads and `tools/playfield_register.py` fits them. {register['read_by']['method']} {register['read_by']['verification']} "
+		f"Every check must land within {register['limit']} of the playfield, controls within {register['hold_out']} of a position take no part in measuring or checking it, "
+		"and all positions are inside their controls both where they are measured and on a picture that checks them.",
+		"",
+		"| Picture | Controls | Largest residual | Largest miss of a control left out |",
+		"| --- | ---: | ---: | ---: |",
+	]
+	lines += [f"| {key} | {page['controls'] or 'the frame itself'} | {page.get('residual_max', '-')} | {page.get('leave_one_out_max', '-')} |" for key, page in register["pages"].items()]
+	lines += ["", "| Position | x | y | Checks |", "| --- | ---: | ---: | --- |"]
+	for key, item in register["positions"].items():
+		checks = "; ".join(f"{check.get('page') or check['object']} {check['offset']}" for check in item["checks"])
+		lines.append(f"| {key} | {item['x']} | {item['y']} | {checks} |")
 	lines += [
 		"",
 		"## Counts",
@@ -1968,7 +2335,6 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		f"- Placements: {report['placement_count']}",
 		f"- Located input addresses: {len(report['resolved_input_addresses'])}",
 		f"- Located output bindings: {len(report['resolved_output_bindings'])}",
-		f"- Unresolved output bindings: {len(report['unresolved_outputs'])}",
 	]
 	for reason, addresses in report["not_applicable_inputs"].items():
 		lines.append(f"- Inputs with a controlled `{reason}` record: {len(addresses)}")
@@ -1978,20 +2344,21 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"## Promotion decision",
 		"",
-		"No authoring-critical placement, quantity, or semantic question remains unresolved for switches, "
-		"solenoids, lamps, or the flipper pair, and the definition carries no conflicts. The three "
-		"dimmable playfield G.I. strings (GI addresses 0-2) have no socket-level evidence, so "
-		"`coverage.dimensions.spatial_placement = \"unknown\"` and the record stays `partial` with "
-		"`coverage.missing = [\"spatial_placement\"]` until a per-string socket list (a G.I. wiring "
-		"drawing, a playfield-harness survey, or a table that dispatches separate bulb collections per "
-		"string) is retained.",
+		"No authoring-critical placement, quantity or semantic question remains open, and the definition carries no "
+		"conflicts. Two points are weaker than the rest and are stated on their devices: the second bulb of flasher 16 "
+		"has a hole and a leader on the drawing but no photograph with its socket fitted, and the skill shot's lamp is "
+		"given to string 2 by the colours of a harness plug beside it. The record is `author_ready`.",
 		"",
 		"## Retained evidence",
 		"",
 		f"- Extraction manifest `{report['extraction']['manifest_uri']}`, SHA-256 "
 		f"`{EXTRACTION_MANIFEST_SHA256}`, {EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES} bytes.",
+		f"- Restoration photographs, drawing renders and pixel reads `external:pinmame-review-artifacts/{register['retained_artifacts']['directory']}`, "
+		f"manifest SHA-256 `{register['retained_artifacts']['manifest_sha256']}`.",
 		f"- Human transcription of every printed table read from the rendered manual pages, SHA-256 "
 		f"`{MANUAL_TRANSCRIPTION_SHA256}`.",
+		f"- Flipper button harness run `external:pinmame-runtime-evidence/{FLIPPER_PROBE_DIRECTORY}/run.json`, SHA-256 "
+		f"`{FLIPPER_PROBE_RUN_SHA256}`: the ROM fires each lower flipper from both optos of its cabinet button.",
 		f"- Attract-mode G.I. harness run `external:pinmame-review-artifacts/{RUNTIME_GI_RUN_RELATIVE_PATH}`, "
 		f"SHA-256 `{RUNTIME_GI_RUN_SHA256}`, from scenario `{RUNTIME_GI_SCENARIO_PATH}` (SHA-256 "
 		f"`{RUNTIME_GI_SCENARIO_SHA256}`), with the run directory pinned by "
@@ -2011,18 +2378,18 @@ def generate(root: Path = ROOT) -> Path:
 	report = build_spatial_report(definition)
 	write_json(root / SPATIAL_REPORT_PATH.relative_to(ROOT), report)
 	write_text(root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT), render_spatial_report(report))
-	stale_author_ready = root / AUTHOR_READY_PATH.relative_to(ROOT)
-	if stale_author_ready.exists():
-		stale_author_ready.unlink()
+	stale_partial = root / PARTIAL_PATH.relative_to(ROOT)
+	if stale_partial.exists():
+		stale_partial.unlink()
 	return root / DEFINITION_PATH.relative_to(ROOT)
 
 
 def check(root: Path = ROOT) -> None:
 	definition_path = root / DEFINITION_PATH.relative_to(ROOT)
 	seed_path = root / SEED_PATH.relative_to(ROOT)
-	stale_author_ready_path = root / AUTHOR_READY_PATH.relative_to(ROOT)
-	if stale_author_ready_path.exists():
-		raise RuntimeError(f"Stale Tales of the Arabian Nights author-ready definition is still present: {stale_author_ready_path}")
+	stale_partial_path = root / PARTIAL_PATH.relative_to(ROOT)
+	if stale_partial_path.exists():
+		raise RuntimeError(f"Stale Tales of the Arabian Nights partial definition is still present: {stale_partial_path}")
 	if not definition_path.is_file():
 		raise RuntimeError(f"Tales of the Arabian Nights definition is missing: {definition_path}")
 	if not seed_path.is_file():

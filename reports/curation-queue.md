@@ -127,7 +127,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 121 | 1996 | Verne's World | Spinball (Spain) | partial | 13% |
 | 122 | 1996 | Junk Yard | Williams | partial | 94% |
 | 123 | 1996 | Phantom Haus (0.4 Prototype) | Williams | partial | 13% |
-| 124 | 1996 | Tales of the Arabian Nights | Williams | partial | 94% |
+| 124 | 1996 | Tales of the Arabian Nights | Williams | author_ready | 100% |
 | 125 | 1996 | Ticket Tac Toe (1.0) | Williams | partial | 13% |
 | 126 | 1995 | Attack From Mars | Bally | author_ready | 100% |
 | 127 | 1995 | Indianapolis 500 | Bally | partial | 94% |

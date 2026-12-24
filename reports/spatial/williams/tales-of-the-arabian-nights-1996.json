@@ -1,7 +1,4 @@
 {
-  "blockers": [
-    "GI addresses 0, 1 and 2 (printed Illumination Strings 1-3) are the three dimmable playfield strings, but no retained source says which playfield socket sits on which string: the manual's Solenoid/Flashlamp Locations page marks every G.I. string *NOT SHOWN* and no page lists G.I. sockets, and the retained table renders all playfield G.I. from address 2 through texture swaps and 18 ambience lights rather than per-socket bulb objects. Their `spatial` key is omitted rather than filled by proximity. Resolution needs a per-string socket list: a G.I. wiring drawing, a photograph or continuity survey of the playfield harness, or a retained table whose script dispatches separate bulb collections per string."
-  ],
   "coordinate_convention": {
     "source_bounds": {
       "bottom": 2164.0,
@@ -29,7 +26,79 @@
     "total_bytes": 128702095,
     "vpxtool_version": "vpxtool git:v0.33.3"
   },
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
+  "general_illumination": {
+    "back_panel": {
+      "controls": {
+        "bare": 14,
+        "front": 20
+      },
+      "holes": {
+        "flasher opening, left": {
+          "offset": 0.0027,
+          "x": 0.155
+        },
+        "flasher opening, right": {
+          "offset": 0.0048,
+          "x": 0.889
+        },
+        "panel-left-inner": {
+          "offset": 0.0012,
+          "x": 0.141
+        },
+        "panel-left-outer": {
+          "offset": 0.0026,
+          "x": 0.035
+        },
+        "panel-right-inner": {
+          "offset": 0.002,
+          "x": 0.825
+        },
+        "panel-right-outer": {
+          "offset": 0.0021,
+          "x": 0.945
+        }
+      },
+      "leave_one_out_max": {
+        "bare": 0.0049,
+        "front": 0.0071
+      },
+      "placements": {
+        "gi.string-1.emitter.1": "panel-right-inner",
+        "gi.string-1.emitter.2": "panel-right-outer",
+        "gi.string-3.emitter.1": "panel-left-outer",
+        "gi.string-3.emitter.2": "panel-left-inner"
+      },
+      "sides": {
+        "left": -0.001,
+        "right": 1.0071
+      }
+    },
+    "not_a_bulb": [
+      "The round red insert at the front left, under the apron: the underside photographs show no socket at it.",
+      "The table's 18 FadingGIlights: ambience lights with no bulb mesh."
+    ],
+    "strings": [
+      {
+        "address": 0,
+        "bulbs": 14,
+        "where": "two in the right half of the back panel, one in the rear right corner, two behind the magic lamp and one beside the inner loop, two beside the shooter lane, the right inlane guide, the right slingshot (2), the right flipper lane (2) and one under the apron at the front right",
+        "wires": "Brown and White-Brown"
+      },
+      {
+        "address": 1,
+        "bulbs": 14,
+        "where": "the three jet bumpers, the one at the middle of the rear, two behind the lock, seven beside the bazaar and the right loop, and the one in the hood of the skill shot",
+        "wires": "Orange and White-Orange"
+      },
+      {
+        "address": 2,
+        "bulbs": 16,
+        "where": "two in the left half of the back panel, one in the rear left corner, three behind and beside the left ramp, three at the left edge and the one beside them, the one under the left eject's violet plate, the left inlane guide, the left slingshot (2) and the left flipper lane (2)",
+        "wires": "Yellow and White-Yellow"
+      }
+    ]
+  },
   "machine_id": "williams.tales-of-the-arabian-nights.1996",
   "not_applicable_inputs": {
     "cabinet_or_service": [
@@ -47,7 +116,9 @@
       21,
       22,
       112,
-      114
+      114,
+      116,
+      118
     ],
     "constant": [
       24
@@ -84,9 +155,7 @@
       87,
       88,
       115,
-      116,
-      117,
-      118
+      117
     ]
   },
   "not_applicable_outputs": {
@@ -223,7 +292,977 @@
       }
     ]
   },
-  "placement_count": 146,
+  "photo_register": {
+    "hold_out": 0.02,
+    "limit": 0.0125,
+    "pages": {
+      "drawing-2-33": {
+        "controls": 17,
+        "leave_one_out_max": 0.0095,
+        "residual_max": 0.0042
+      },
+      "drawing-2-41": {
+        "controls": 17,
+        "leave_one_out_max": 0.0056,
+        "residual_max": 0.0032
+      },
+      "table-picture": {
+        "controls": 0
+      },
+      "top-all-lit": {
+        "controls": 28,
+        "leave_one_out_max": 0.0071,
+        "residual_max": 0.0054
+      },
+      "top-left-string-lit": {
+        "controls": 48,
+        "leave_one_out_max": 0.0072,
+        "residual_max": 0.007
+      },
+      "top-right-string-lit": {
+        "controls": 32,
+        "leave_one_out_max": 0.0084,
+        "residual_max": 0.0044
+      },
+      "underside-assembly": {
+        "controls": 41,
+        "leave_one_out_max": 0.0084,
+        "residual_max": 0.0074
+      },
+      "underside-complete": {
+        "controls": 7,
+        "leave_one_out_max": 0.0102,
+        "residual_max": 0.0024
+      },
+      "underside-pencilled": {
+        "controls": 23,
+        "leave_one_out_max": 0.0065,
+        "residual_max": 0.0059
+      },
+      "underside-rear": {
+        "controls": 18,
+        "leave_one_out_max": 0.0061,
+        "residual_max": 0.0041
+      }
+    },
+    "positions": {
+      "bottom-skill": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "drawing-2-41"
+          },
+          {
+            "object": "pocket.65",
+            "offset": 0.0055
+          }
+        ],
+        "enclosed": true,
+        "page": "drawing-2-33",
+        "read": "bottom-skill",
+        "x": 0.922,
+        "y": 0.45
+      },
+      "device.bazaar-flasher.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "underside-pencilled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "top-left-string-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "top-right-string-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "drawing-2-41"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "device.bazaar-flasher.emitter",
+        "x": 0.77,
+        "y": 0.383
+      },
+      "device.inlane-flashers.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "underside-assembly"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "top-all-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0055,
+            "page": "top-left-string-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "device.inlane-flashers.emitter",
+        "x": 0.103,
+        "y": 0.776
+      },
+      "device.inlane-flashers.emitter.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "underside-assembly"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "top-all-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0063,
+            "page": "drawing-2-41"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "device.inlane-flashers.emitter.2",
+        "x": 0.809,
+        "y": 0.776
+      },
+      "device.left-eject-flasher.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "underside-assembly"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "drawing-2-41"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "device.left-eject-flasher.emitter",
+        "x": 0.045,
+        "y": 0.588
+      },
+      "device.left-eject-flasher.emitter.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "underside-assembly"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "drawing-2-41"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "device.left-eject-flasher.emitter.2",
+        "x": 0.045,
+        "y": 0.631
+      },
+      "device.ramp-flasher.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "underside-pencilled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "top-left-string-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "device.ramp-flasher.emitter",
+        "x": 0.228,
+        "y": 0.199
+      },
+      "device.start-tale-flashers.emitter": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "underside-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "drawing-2-41"
+          }
+        ],
+        "enclosed": true,
+        "page": "underside-pencilled",
+        "read": "device.start-tale-flashers.emitter",
+        "x": 0.381,
+        "y": 0.307
+      },
+      "gi.string-1.emitter.10": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "underside-assembly"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0089,
+            "page": "underside-pencilled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0103,
+            "page": "top-all-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-1.emitter.10",
+        "x": 0.731,
+        "y": 0.723
+      },
+      "gi.string-1.emitter.11": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "underside-assembly"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "top-all-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-1.emitter.11",
+        "x": 0.696,
+        "y": 0.766
+      },
+      "gi.string-1.emitter.12": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "underside-assembly"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "top-all-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-1.emitter.12",
+        "x": 0.758,
+        "y": 0.803
+      },
+      "gi.string-1.emitter.13": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "underside-assembly"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.01,
+            "page": "top-all-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-1.emitter.13",
+        "x": 0.692,
+        "y": 0.823
+      },
+      "gi.string-1.emitter.14": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0073,
+            "page": "top-all-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-1.emitter.14",
+        "x": 0.856,
+        "y": 0.915
+      },
+      "gi.string-1.emitter.3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0078,
+            "page": "underside-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-1.emitter.3",
+        "x": 0.938,
+        "y": 0.026
+      },
+      "gi.string-1.emitter.4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "underside-pencilled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0064,
+            "page": "underside-complete"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0084,
+            "page": "underside-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-1.emitter.4",
+        "x": 0.683,
+        "y": 0.134
+      },
+      "gi.string-1.emitter.5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0076,
+            "page": "underside-complete"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.006,
+            "page": "underside-pencilled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "underside-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-1.emitter.5",
+        "x": 0.72,
+        "y": 0.152
+      },
+      "gi.string-1.emitter.6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "underside-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0058,
+            "page": "top-right-string-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-1.emitter.6",
+        "x": 0.656,
+        "y": 0.243
+      },
+      "gi.string-1.emitter.7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "underside-pencilled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "underside-complete"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-1.emitter.7",
+        "x": 0.963,
+        "y": 0.561
+      },
+      "gi.string-1.emitter.8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "underside-assembly"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "underside-complete"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "underside-pencilled"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-1.emitter.8",
+        "x": 0.913,
+        "y": 0.57
+      },
+      "gi.string-1.emitter.9": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "top-all-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "underside-assembly"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0063,
+            "page": "underside-pencilled"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-1.emitter.9",
+        "x": 0.837,
+        "y": 0.616
+      },
+      "gi.string-2.emitter.10": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "underside-pencilled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0072,
+            "page": "top-left-string-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0078,
+            "page": "top-right-string-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-2.emitter.10",
+        "x": 0.761,
+        "y": 0.325
+      },
+      "gi.string-2.emitter.11": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "underside-pencilled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0053,
+            "page": "top-right-string-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0065,
+            "page": "top-left-string-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-2.emitter.11",
+        "x": 0.766,
+        "y": 0.356
+      },
+      "gi.string-2.emitter.12": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "underside-pencilled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "top-right-string-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0061,
+            "page": "top-all-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-2.emitter.12",
+        "x": 0.889,
+        "y": 0.371
+      },
+      "gi.string-2.emitter.13": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "underside-pencilled"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-2.emitter.13",
+        "x": 0.765,
+        "y": 0.417
+      },
+      "gi.string-2.emitter.14": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "underside-pencilled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.007,
+            "page": "top-all-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-2.emitter.14",
+        "x": 0.89,
+        "y": 0.433
+      },
+      "gi.string-2.emitter.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "underside-pencilled"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-2.emitter.2",
+        "x": 0.533,
+        "y": 0.073
+      },
+      "gi.string-2.emitter.5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "underside-pencilled"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-2.emitter.5",
+        "x": 0.559,
+        "y": 0.183
+      },
+      "gi.string-2.emitter.6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "underside-pencilled"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-2.emitter.6",
+        "x": 0.564,
+        "y": 0.215
+      },
+      "gi.string-2.emitter.7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0065,
+            "page": "underside-pencilled"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-2.emitter.7",
+        "x": 0.84,
+        "y": 0.244
+      },
+      "gi.string-2.emitter.8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "drawing-2-41"
+          }
+        ],
+        "enclosed": true,
+        "page": "drawing-2-33",
+        "read": "gi.string-2.emitter.8",
+        "x": 0.922,
+        "y": 0.292
+      },
+      "gi.string-2.emitter.9": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "underside-pencilled"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-2.emitter.9",
+        "x": 0.879,
+        "y": 0.306
+      },
+      "gi.string-3.emitter.10": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0111,
+            "page": "underside-pencilled"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-3.emitter.10",
+        "x": 0.044,
+        "y": 0.494
+      },
+      "gi.string-3.emitter.11": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0069,
+            "page": "top-all-lit"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0057,
+            "page": "top-left-string-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0118,
+            "page": "underside-pencilled"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-3.emitter.11",
+        "x": 0.041,
+        "y": 0.551
+      },
+      "gi.string-3.emitter.12": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "top-all-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-3.emitter.12",
+        "x": 0.077,
+        "y": 0.617
+      },
+      "gi.string-3.emitter.13": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "underside-assembly"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "top-left-string-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-3.emitter.13",
+        "x": 0.181,
+        "y": 0.722
+      },
+      "gi.string-3.emitter.14": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "underside-assembly"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.01,
+            "page": "top-all-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-3.emitter.14",
+        "x": 0.214,
+        "y": 0.766
+      },
+      "gi.string-3.emitter.15": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0058,
+            "page": "underside-assembly"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "top-all-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-3.emitter.15",
+        "x": 0.152,
+        "y": 0.803
+      },
+      "gi.string-3.emitter.16": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "top-all-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0054,
+            "page": "underside-assembly"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-3.emitter.16",
+        "x": 0.218,
+        "y": 0.823
+      },
+      "gi.string-3.emitter.3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0076,
+            "page": "top-left-string-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-3.emitter.3",
+        "x": 0.108,
+        "y": 0.056
+      },
+      "gi.string-3.emitter.4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "underside-assembly"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0089,
+            "page": "top-left-string-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-3.emitter.4",
+        "x": 0.206,
+        "y": 0.124
+      },
+      "gi.string-3.emitter.5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "underside-assembly"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0101,
+            "page": "underside-rear"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "top-left-string-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-3.emitter.5",
+        "x": 0.2,
+        "y": 0.14
+      },
+      "gi.string-3.emitter.6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "underside-pencilled"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0073,
+            "page": "underside-rear"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-3.emitter.6",
+        "x": 0.161,
+        "y": 0.336
+      },
+      "gi.string-3.emitter.7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "underside-assembly"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "underside-pencilled"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-3.emitter.7",
+        "x": 0.038,
+        "y": 0.38
+      },
+      "gi.string-3.emitter.8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0092,
+            "page": "top-all-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.008,
+            "page": "top-left-string-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.009,
+            "page": "underside-pencilled"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-3.emitter.8",
+        "x": 0.069,
+        "y": 0.439
+      },
+      "gi.string-3.emitter.9": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "top-left-string-lit"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0115,
+            "page": "top-all-lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "table-picture",
+        "read": "gi.string-3.emitter.9",
+        "x": 0.223,
+        "y": 0.44
+      },
+      "middle-skill": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "drawing-2-41"
+          },
+          {
+            "object": "pocket.64",
+            "offset": 0.0054
+          }
+        ],
+        "enclosed": true,
+        "page": "drawing-2-33",
+        "read": "middle-skill",
+        "x": 0.922,
+        "y": 0.383
+      },
+      "top-skill": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "drawing-2-41"
+          },
+          {
+            "object": "pocket.63",
+            "offset": 0.0051
+          }
+        ],
+        "enclosed": true,
+        "page": "drawing-2-33",
+        "read": "top-skill",
+        "x": 0.923,
+        "y": 0.316
+      }
+    },
+    "read_by": {
+      "method": "Pixel reads by separate readers who saw only gridded crops of the images, never table coordinates or definition data. Each reader worked on its own set of crops. The hole at the third right rail screw, the fastener and the small hole at the rear left corner and the rear corners of the wood on the left-string photograph were first read by the curator; a later reader repeated all but the wood corner to within two pixels.",
+      "verification": "The curator matched each read to its part and chose the checks. Where a socket stands off the wood, the hole under it is used when it can be seen, otherwise the barrel. Left out as controls: the rear left wood corner on the right-string and all-lit photographs and the rear right one on the left-string and all-lit photographs, which land 0.015 to 0.019 from the table corner; five inserts whose centre glare shifts by 0.011 to 0.013; and on both drawings the inserts of lamps 18, 22, 32 and 75, which the drawings show 0.011 to 0.024 from the printed playfield, and of lamp 71, which they do not show."
+    },
+    "retained_artifacts": {
+      "directory": "tales-of-the-arabian-nights-1996/gi-photographs",
+      "manifest_sha256": "d88defcd2dc0ef22cb7a43deb122dde5ab118e73b733106d9b308c5eda2d34b1"
+    },
+    "seed": "tools/seeds/williams/tales-of-the-arabian-nights-1996-photo-register.json"
+  },
+  "placement_count": 194,
   "projections": [
     {
       "address": 31,
@@ -291,6 +1330,18 @@
     68
   ],
   "resolved_output_bindings": [
+    {
+      "address": 0,
+      "group": "pinmame.output.gi"
+    },
+    {
+      "address": 1,
+      "group": "pinmame.output.gi"
+    },
+    {
+      "address": 2,
+      "group": "pinmame.output.gi"
+    },
     {
       "address": 11,
       "group": "pinmame.output.lamp"
@@ -687,43 +1738,14 @@
   "source_hashes": {
     "embedded_script_sha256": "c4a742f2188c9e3dcba70a7717d5b8985bbd1d913cc05c17df3b2f9d341b876b",
     "manual_sha256": "ac5120a92c71108baf77ec33b8687e1ae35e633d9d390b64149cca3ba0821357",
+    "photo_register_seed_sha256": "9843df70d940b2c41444b09c7151264de7fb6979f3386ee04de8606512097b39",
+    "runtime_flipper_button_run_sha256": "e28cb9c5101d4e94fddc4ff9afa19e259e9381ca27f9704fd0861763d0949b1c",
     "runtime_gi_manifest_sha256": "2e23f59ffaad461b238947971d76a3c10a9b331ada92b12d851c1e30ac2d80e9",
     "runtime_gi_run_sha256": "fea7675de0c9f542bbf3841a1bc4728bb1e13bcbcb98908dfc65ecf7186bf572",
     "runtime_gi_scenario_sha256": "a83c1e82f1cb7f329a27b07d7bdbd52e763e6fed5e98100507c191d4f939d4db",
     "table_sha256": "487375925e6f44998cd416b6d28983f08144d2bfe7a1432ac9ad16af7b23fec0"
   },
-  "status": "partial",
-  "unresolved": [
-    {
-      "address": 0,
-      "group": "pinmame.output.gi",
-      "reason": "dimmable playfield G.I. string with no per-string socket list in any retained source; the retained table renders all playfield G.I. from address 2 without per-socket bulb objects"
-    },
-    {
-      "address": 1,
-      "group": "pinmame.output.gi",
-      "reason": "dimmable playfield G.I. string with no per-string socket list in any retained source; the retained table renders all playfield G.I. from address 2 without per-socket bulb objects"
-    },
-    {
-      "address": 2,
-      "group": "pinmame.output.gi",
-      "reason": "dimmable playfield G.I. string with no per-string socket list in any retained source; the retained table renders all playfield G.I. from address 2 without per-socket bulb objects"
-    }
-  ],
-  "unresolved_outputs": [
-    {
-      "address": 0,
-      "group": "pinmame.output.gi"
-    },
-    {
-      "address": 1,
-      "group": "pinmame.output.gi"
-    },
-    {
-      "address": 2,
-      "group": "pinmame.output.gi"
-    }
-  ],
+  "status": "author_ready",
   "version": 1,
   "visual_review_cache": {
     "root": "external:pinmame-manuals/rendered/williams.tales-of-the-arabian-nights.1996/",

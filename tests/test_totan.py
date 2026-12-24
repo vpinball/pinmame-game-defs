@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import copy
+import hashlib
 import json
 import os
 import sys
@@ -10,9 +12,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-DEFINITION_PATH = ROOT / "machines" / "partial" / "williams" / "tales-of-the-arabian-nights-1996.json"
+DEFINITION_PATH = ROOT / "machines" / "author-ready" / "williams" / "tales-of-the-arabian-nights-1996.json"
 SEED_PATH = ROOT / "tools" / "seeds" / "williams" / "tales-of-the-arabian-nights-1996.json"
-AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "williams" / "tales-of-the-arabian-nights-1996.json"
+STALE_PARTIAL_PATH = ROOT / "machines" / "partial" / "williams" / "tales-of-the-arabian-nights-1996.json"
+REGISTER_SEED_PATH = ROOT / "tools" / "seeds" / "williams" / "tales-of-the-arabian-nights-1996-photo-register.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "williams" / "tales-of-the-arabian-nights-1996.md"
 CONTROLLER_PATH = ROOT / "controllers" / "pinmame" / "wpc-95.json"
 SPATIAL_REPORT_PATH = ROOT / "reports" / "spatial" / "williams" / "tales-of-the-arabian-nights-1996.json"
@@ -58,16 +61,12 @@ class TotanDefinitionTests(unittest.TestCase):
 		cls.lamps = bindings(cls.definition, "outputs", "pinmame.output.lamp")
 		cls.gi = bindings(cls.definition, "outputs", "pinmame.output.gi")
 
-	def test_partial_identity_and_coverage(self) -> None:
+	def test_author_ready_identity_and_coverage(self) -> None:
 		self.assertEqual(2, self.definition["schema_version"])
-		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
-		self.assertEqual("validated", self.definition["coverage"]["dimensions"]["physical_wiring"])
-		self.assertEqual("unknown", self.definition["coverage"]["dimensions"]["spatial_placement"])
-		for dimension, state in self.definition["coverage"]["dimensions"].items():
-			if dimension == "spatial_placement":
-				continue
-			self.assertIn(state, {"validated", "not_applicable"}, dimension)
+		self.assertEqual("author_ready", self.definition["coverage"]["status"])
+		self.assertEqual([], self.definition["coverage"]["missing"])
+		self.assertTrue(set(self.definition["coverage"]["dimensions"].values()) <= {"validated", "not_applicable"})
+		self.assertEqual("validated", self.definition["coverage"]["dimensions"]["spatial_placement"])
 		self.assertEqual("williams.tales-of-the-arabian-nights.1996", self.definition["machine"]["id"])
 		self.assertEqual("physical_pinball", self.definition["machine"]["kind"])
 		self.assertEqual(3824, self.definition["machine"]["ipdb_id"])
@@ -109,8 +108,8 @@ class TotanDefinitionTests(unittest.TestCase):
 		self.assertIn("runtime.totan.attract-gi-dimming", sources)
 		self.assertEqual("runtime_scenario", sources["runtime.totan.attract-gi-dimming"]["kind"])
 
-	def test_the_stale_author_ready_artifact_is_gone(self) -> None:
-		self.assertFalse(AUTHOR_READY_PATH.exists())
+	def test_the_stale_partial_artifact_is_gone(self) -> None:
+		self.assertFalse(STALE_PARTIAL_PATH.exists())
 		self.assertTrue(DEFINITION_PATH.is_file())
 		self.assertTrue(KNOWLEDGE_PATH.is_file())
 
@@ -155,22 +154,20 @@ class TotanDefinitionTests(unittest.TestCase):
 		self.assertTrue(self.switches[24]["initial_active"])
 		self.assertEqual("constant", self.switches[24]["spatial"]["reason"])
 
-	def test_flipper_positions_no_repurposed_fliptronic_switch(self) -> None:
-		for address in (111, 112, 113, 114):
+	def test_each_flipper_button_has_two_optos_that_rest_open(self) -> None:
+		for address in (111, 112, 113, 114, 116, 118):
 			self.assertEqual("used", self.switches[address]["availability"], address)
-		for address in (115, 116, 117, 118):
+			self.assertFalse(self.switches[address]["normally_closed"], address)
+		for address in (115, 117):
 			self.assertEqual("unused", self.switches[address]["availability"], address)
 			self.assertEqual("unused", self.switches[address]["spatial"]["reason"], address)
-		self.assertTrue(self.switches[112]["normally_closed"])
-		self.assertTrue(self.switches[114]["normally_closed"])
-		self.assertFalse(self.switches[111]["normally_closed"])
-		self.assertFalse(self.switches[113]["normally_closed"])
-		# 116/118 are unfitted but the wiring page still shades them as optos; the printed construction
-		# is preserved even though the position is unused. 115/117 are plain unfitted leaf templates.
-		self.assertTrue(self.switches[116]["normally_closed"])
-		self.assertTrue(self.switches[118]["normally_closed"])
-		self.assertNotIn("normally_closed", self.switches[115])
-		self.assertNotIn("normally_closed", self.switches[117])
+			self.assertNotIn("normally_closed", self.switches[address])
+		for side, first, second in (("right", 112, 116), ("left", 114, 118)):
+			for address in (first, second):
+				self.assertEqual([f"flipper.lower.{side}.button"], self.switches[address]["roles"], address)
+				self.assertEqual("opto", self.switches[address]["physical"]["switch_type"], address)
+				self.assertIn(f"of the {side} cabinet button's Flipper Opto Board", self.switches[address]["physical"]["notes"])
+				self.assertIn("runtime.totan.flipper-button-polarity", self.switches[address]["provenance"]["source_refs"])
 
 	def test_the_full_wpc95_output_space_is_enumerated_with_honest_kinds(self) -> None:
 		expected_solenoids = set(range(1, 65))
@@ -235,15 +232,25 @@ class TotanDefinitionTests(unittest.TestCase):
 		self.assertEqual("J116-1", self.solenoids[1]["wiring"]["control_connection"])
 		self.assertEqual("Q72", self.solenoids[1]["wiring"]["driver_transistor"])
 
-	def test_gi_playfield_strings_are_unplaced_and_backbox_strings_are_not_applicable(self) -> None:
-		# Strings 1-3 (public 0-2) are the dimmable playfield strings; no retained source assigns a
-		# socket to a string, so they carry no spatial record rather than a proximity guess.
-		for address in (0, 1, 2):
-			self.assertNotIn("spatial", self.gi[address], address)
-			self.assertNotIn("roles", self.gi[address], address)
-			self.assertEqual("used", self.gi[address]["availability"], address)
-			self.assertEqual("#44", self.gi[address]["physical"]["notes"].split("printed bulb type ")[1][:3], address)
-			self.assertIn("playfield", self.gi[address]["physical"]["notes"], address)
+	def test_gi_playfield_strings_place_every_bulb_and_backbox_strings_are_not_applicable(self) -> None:
+		# Strings 1-3 (public 0-2) are the dimmable playfield strings; photographs give each bulb its string.
+		for address, count, wires in ((0, 14, "Brown and White-Brown"), (1, 14, "Orange and White-Orange"), (2, 16, "Yellow and White-Yellow")):
+			device = self.gi[address]
+			self.assertEqual("used", device["availability"], address)
+			self.assertEqual(count, device["physical"]["quantity"], address)
+			placements = device["spatial"]["placements"]
+			self.assertEqual([f"gi.string-{address + 1}.emitter.{number}" for number in range(1, count + 1)], [item["id"] for item in placements])
+			self.assertEqual("#44", device["physical"]["notes"].split("printed bulb type ")[1][:3], address)
+			self.assertIn(f"Its wires are {wires}, and it feeds {count} bulbs", device["physical"]["notes"])
+		# Below the middle of the playfield each slingshot, inlane and flipper lane belongs to its own side's string.
+		self.assertTrue(all(item["x"] > 0.6 for item in self.gi[0]["spatial"]["placements"] if item["y"] > 0.3))
+		self.assertTrue(all(item["x"] < 0.3 for item in self.gi[2]["spatial"]["placements"]))
+		self.assertTrue(all(item["y"] < 0.45 for item in self.gi[1]["spatial"]["placements"]))
+		# The bulbs under the jet bumper caps share the coils' centres.
+		bulbs = {item["id"]: (item["x"], item["y"]) for item in self.gi[1]["spatial"]["placements"]}
+		for bulb, coil in (("gi.string-2.emitter.1", 12), ("gi.string-2.emitter.3", 14), ("gi.string-2.emitter.4", 13)):
+			(centre,) = self.solenoids[coil]["spatial"]["placements"]
+			self.assertEqual((centre["x"], centre["y"]), bulbs[bulb])
 		# Strings 4-5 (public 3-4) are the always-on backbox insert-panel strings; string 5 also feeds
 		# the coin door through J104.
 		for address in (3, 4):
@@ -289,16 +296,69 @@ class TotanDefinitionTests(unittest.TestCase):
 					self.assertLessEqual(len(str(placement[axis]).partition(".")[2]), 6)
 				self.assertEqual("validated", placement["provenance"]["status"])
 		report = load_json(SPATIAL_REPORT_PATH)
-		self.assertEqual("partial", report["status"])
-		self.assertEqual([0, 1, 2], [entry["address"] for entry in report["unresolved"]])
-		for entry in report["unresolved"]:
-			self.assertEqual("pinmame.output.gi", entry["group"])
-			self.assertIn("socket", entry["reason"])
-		self.assertEqual(
-			[{"group": "pinmame.output.gi", "address": address} for address in (0, 1, 2)],
-			report["unresolved_outputs"],
-		)
+		self.assertEqual("author_ready", report["status"])
+		self.assertNotIn("unresolved", report)
+		self.assertEqual(hashlib.sha256(REGISTER_SEED_PATH.read_bytes()).hexdigest(), report["source_hashes"]["photo_register_seed_sha256"])
 		self.assertEqual(located, report["placement_count"])
+
+	def test_flashers_and_skill_targets_are_measured(self) -> None:
+		import curate_totan as curator
+
+		positions = curator.photo_register()["positions"]
+		for address, count in ((16, 2), (17, 2), (20, 1), (25, 2), (26, 2), (28, 1)):
+			placements = self.solenoids[address]["spatial"]["placements"]
+			base = self.solenoids[address]["id"]
+			self.assertEqual([f"{base}.emitter", f"{base}.emitter.2"][:count], [item["id"] for item in placements], address)
+			for item in placements:
+				if item["id"] in positions:
+					self.assertEqual((positions[item["id"]]["x"], positions[item["id"]]["y"]), (item["x"], item["y"]))
+		# 25 and 26 also light the two domes of the back panel, and one bulb each in the backbox.
+		for address, x in ((25, 0.155), (26, 0.889)):
+			self.assertEqual(3, self.solenoids[address]["physical"]["quantity"])
+			self.assertEqual((x, 0.0), tuple(self.solenoids[address]["spatial"]["placements"][1][axis] for axis in ("x", "y")))
+		for address, name in curator.SKILL_READS.items():
+			(target,) = self.switches[address]["spatial"]["placements"]
+			self.assertEqual((positions[name]["x"], positions[name]["y"]), (target["x"], target["y"]))
+		self.assertEqual(2, len(self.switches[46]["spatial"]["placements"]))
+
+	def test_photo_register_refuses_moved_or_unchecked_reads(self) -> None:
+		import curate_totan as curator
+		import playfield_register
+
+		seed = load_json(REGISTER_SEED_PATH)
+		register = curator.photo_register()
+		self.assertTrue(all(item["enclosed"] for item in register["positions"].values()))
+		name = "gi.string-3.emitter.8"
+		position = seed["positions"][name]
+		moved = copy.deepcopy(seed)
+		moved["pages"][position["page"]]["reads"][position["read"]]["pixel"][0] += 60
+		with self.assertRaises(ValueError):
+			playfield_register.evaluate(moved, curator.register_objects())
+		unchecked = copy.deepcopy(seed)
+		unchecked["positions"][name]["checks"] = []
+		with self.assertRaises(ValueError):
+			playfield_register.evaluate(unchecked, curator.register_objects())
+
+	def test_back_panel_lamps_agree_from_both_photographs(self) -> None:
+		import curate_totan as curator
+
+		seed = load_json(REGISTER_SEED_PATH)
+		panel = curator.back_panel()
+		self.assertEqual(4, len(panel["placements"]))
+		for name, hole in panel["placements"].items():
+			address = int(name.split("-")[1][0]) - 1
+			(placement,) = [item for item in self.gi[address]["spatial"]["placements"] if item["id"] == name]
+			self.assertEqual((panel["holes"][hole]["x"], 0.0), (placement["x"], placement["y"]))
+		for view in ("front", "bare"):
+			moved = copy.deepcopy(seed)
+			moved["back_panel"][view]["holes"]["panel-left-inner"][1] += 60
+			moved["back_panel"][view]["holes"]["panel-left-inner"][0] += 60
+			with self.assertRaises(RuntimeError):
+				curator.back_panel(moved)
+		moved = copy.deepcopy(seed)
+		moved["back_panel"]["bare"]["controls"][0]["pixel"][0] += 60
+		with self.assertRaises(RuntimeError):
+			curator.back_panel(moved)
 
 	def test_geometric_ordering_regression_assertions(self) -> None:
 		switch_x = {addr: pos[0] for addr, pos in _switch_positions(self.switches).items()}
@@ -395,10 +455,9 @@ class TotanDefinitionTests(unittest.TestCase):
 		self.assertEqual("runtime_scenario", runtime["kind"])
 		self.assertEqual("fea7675de0c9f542bbf3841a1bc4728bb1e13bcbcb98908dfc65ecf7186bf572", runtime["sha256"])
 		# The run came from a committed, schema-validated scenario whose bytes the locator pins.
-		import hashlib
-
 		import curate_totan as curator
 
+		self.assertEqual(curator.FLIPPER_PROBE_SCENARIO_SHA256, hashlib.sha256((ROOT / curator.FLIPPER_PROBE_SCENARIO_PATH).read_bytes()).hexdigest())
 		scenario_path = ROOT / curator.RUNTIME_GI_SCENARIO_PATH
 		self.assertEqual(curator.RUNTIME_GI_SCENARIO_SHA256, hashlib.sha256(scenario_path.read_bytes()).hexdigest())
 		self.assertIn(curator.RUNTIME_GI_SCENARIO_SHA256, runtime["locator"])
@@ -411,7 +470,7 @@ class TotanDefinitionTests(unittest.TestCase):
 		Draft202012Validator(load_json(ROOT / "schemas" / "harness-scenario.schema.json")).validate(scenario)
 		self.assertTrue(runtime["uri"].startswith("external:pinmame-review-artifacts/"))
 		for source in self.definition["sources"]:
-			if source["id"] != "runtime.totan.attract-gi-dimming":
+			if source["id"] not in {"runtime.totan.attract-gi-dimming", "runtime.totan.flipper-button-polarity"}:
 				self.assertNotEqual("runtime_scenario", source["kind"])
 			self.assertNotEqual("rom_static_analysis", source["kind"])
 			if source["kind"] in {"vpx_script", "manual", "service_bulletin"}:
@@ -536,9 +595,43 @@ class TotanRetainedEvidenceTests(unittest.TestCase):
 		transcription = Path(root) / "tales-of-the-arabian-nights-1996" / "manual-transcription.md"
 		self.assertEqual(curator.MANUAL_TRANSCRIPTION_SHA256, curator._file_sha256(transcription))
 
-	def test_gi_harness_run_matches_its_pinned_hashes_and_moves_gi_0_2_together(self) -> None:
-		import hashlib
+	def test_retained_photographs_match_the_register(self) -> None:
+		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not root:
+			self.skipTest("review-artifacts root is not configured")
+		seed = load_json(REGISTER_SEED_PATH)
+		for name, page in seed["pages"].items():
+			self.assertEqual("review-artifacts", page["image"]["root"])
+			self.assertEqual(page["image"]["sha256"], hashlib.sha256((Path(root) / page["image"]["path"]).read_bytes()).hexdigest(), name)
+		folder = Path(root) / seed["retained_artifacts"]["directory"]
+		self.assertEqual(seed["retained_artifacts"]["manifest_sha256"], hashlib.sha256((folder / "manifest.json").read_bytes()).hexdigest())
+		for item in load_json(folder / "manifest.json")["files"]:
+			self.assertEqual(item["sha256"], hashlib.sha256((folder / item["path"]).read_bytes()).hexdigest(), item["path"])
 
+	def test_flipper_button_run_fires_each_flipper_from_both_optos(self) -> None:
+		import curate_totan as curator
+
+		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		folder = Path(root).parent / "runtime-evidence" / curator.FLIPPER_PROBE_DIRECTORY if root else None
+		if folder is None or not folder.is_dir():
+			self.skipTest("the retained runtime evidence is not configured")
+		self.assertEqual(curator.FLIPPER_PROBE_RUN_SHA256, curator._file_sha256(folder / "run.json"))
+		self.assertEqual(curator.FLIPPER_PROBE_MANIFEST_SHA256, curator._file_sha256(folder / "manifest.json"))
+		run = load_json(folder / "run.json")
+		self.assertIsNone(run["failure"])
+		self.assertEqual(curator.FLIPPER_PROBE_LIBRARY_SHA256, run["library_sha256"])
+		pressed, fired = None, {}
+		for event in run["events"]:
+			if event["event"] == "switch" and event["number"] in (112, 114, 115, 116, 118):
+				pressed = event["number"] if event["state"] else None
+				if pressed:
+					fired[pressed] = set()
+			elif event["event"] == "solenoid" and event["number"] in (45, 46, 47, 48) and event["state"]:
+				self.assertIsNotNone(pressed)
+				fired[pressed].add(event["number"])
+		self.assertEqual({112: {45, 46}, 116: {45, 46}, 114: {47, 48}, 118: {47, 48}, 115: set()}, fired)
+
+	def test_gi_harness_run_matches_its_pinned_hashes_and_moves_gi_0_2_together(self) -> None:
 		import curate_totan as curator
 		from pinmame_game_defs.jsonio import canonical_bytes
 

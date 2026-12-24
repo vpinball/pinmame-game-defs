@@ -13,13 +13,11 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "unknown",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -2159,7 +2157,7 @@
       "label": "Mini Standups",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 4, return row 6. The manual prints \"Mini Standups (3)\" but the retained table models only two target objects (sw46, sw46b) sharing this address; the third physical target has no distinct evidenced coordinate.",
+        "notes": "Printed switch-matrix drive column 4, return row 6. Two targets in parallel. The switch list on printed 2-39 says \"Mini Standups (3)\", but the drawing beside it has two leaders of 46, the parts list on printed 2-32 gives part A-18017-6 to two items (15 and 33) with one leader each on 2-33, and the retained table has two targets (sw46, sw46b) at those places. The \"(3)\" is taken as a misprint.",
         "part_number": "A-18017-6",
         "switch_type": "microswitch"
       },
@@ -2969,7 +2967,7 @@
       "label": "Top Skill Shot",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 6, return row 3.",
+        "notes": "Printed switch-matrix drive column 6, return row 3. Placed at the target disc of its pocket, measured on the drawings on printed 2-33 and 2-41 and checked against the table's collision ramp there.",
         "part_number": "SW-1A-202-15",
         "switch_type": "microswitch"
       },
@@ -2988,14 +2986,16 @@
             "id": "switch.matrix-63.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.totan-jpsalas-flupper-1-0"
+                "manual.williams.tales-of-the-arabian-nights.1996",
+                "vpx-table.totan-jpsalas-flupper-1-0",
+                "human-review.totan.photo-register"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.982929,
-            "y": 0.28124
+            "x": 0.923,
+            "y": 0.316
           }
         ],
         "status": "validated"
@@ -3026,7 +3026,7 @@
       "label": "Middle Skill Shot",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 6, return row 4.",
+        "notes": "Printed switch-matrix drive column 6, return row 4. Placed at the target disc of its pocket, measured on the drawings on printed 2-33 and 2-41 and checked against the table's collision ramp there.",
         "part_number": "SW-1A-202-15",
         "switch_type": "microswitch"
       },
@@ -3045,14 +3045,16 @@
             "id": "switch.matrix-64.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.totan-jpsalas-flupper-1-0"
+                "manual.williams.tales-of-the-arabian-nights.1996",
+                "vpx-table.totan-jpsalas-flupper-1-0",
+                "human-review.totan.photo-register"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.982099,
-            "y": 0.351708
+            "x": 0.922,
+            "y": 0.383
           }
         ],
         "status": "validated"
@@ -3083,7 +3085,7 @@
       "label": "Bottom Skill Shot",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 6, return row 5.",
+        "notes": "Printed switch-matrix drive column 6, return row 5. Placed at the target disc of its pocket, measured on the drawings on printed 2-33 and 2-41 and checked against the table's collision ramp there.",
         "part_number": "SW-1A-202-15",
         "switch_type": "microswitch"
       },
@@ -3102,14 +3104,16 @@
             "id": "switch.matrix-65.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.totan-jpsalas-flupper-1-0"
+                "manual.williams.tales-of-the-arabian-nights.1996",
+                "vpx-table.totan-jpsalas-flupper-1-0",
+                "human-review.totan.photo-register"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.982929,
-            "y": 0.420169
+            "x": 0.922,
+            "y": 0.45
           }
         ],
         "status": "validated"
@@ -4067,18 +4071,19 @@
       "id": "switch.generic-112",
       "kind": "switch",
       "label": "Lower Right Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "assembly_part_number": "A-17316",
         "location": "cabinet flipper button",
-        "notes": "Printed Fliptronic grounded switch F2. Printed as an opto that is typically closed. WPC-95 reads the flipper column through WPC_FLIPPERSW95 with a blanket hardware inversion applied to the whole eight-position column regardless of fitment, so the public switch state is already normalized.",
+        "notes": "Printed Fliptronic grounded switch F2. OPTO2 of the right cabinet button's Flipper Opto Board (printed 3-14), on its J1-2. The shading \"OPTO, TYPICALLY CLOSED\" on 2-38 marks its construction. WPC-95 reads the flipper column complemented (WPC_FLIPPERSW95 returns ~swMatrix) and totanGameData's mask byte for it is 0x00, so public 1 is the pressed button and the contact the matrix sees rests open: normally_closed is false. In the recorded totan_14 run a write of 1 here fired the lower right flipper (45/46), and the write of 0 released the hold winding.",
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.williams.tales-of-the-arabian-nights.1996",
           "controller-profile.pinmame-wpc-95",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "runtime.totan.flipper-button-polarity"
         ],
         "status": "validated"
       },
@@ -4173,18 +4178,19 @@
       "id": "switch.generic-114",
       "kind": "switch",
       "label": "Lower Left Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "assembly_part_number": "A-17316",
         "location": "cabinet flipper button",
-        "notes": "Printed Fliptronic grounded switch F4. Printed as an opto that is typically closed. WPC-95 reads the flipper column through WPC_FLIPPERSW95 with a blanket hardware inversion applied to the whole eight-position column regardless of fitment, so the public switch state is already normalized.",
+        "notes": "Printed Fliptronic grounded switch F4. OPTO2 of the left cabinet button's Flipper Opto Board (printed 3-14), on its J1-2. The shading \"OPTO, TYPICALLY CLOSED\" on 2-38 marks its construction. WPC-95 reads the flipper column complemented (WPC_FLIPPERSW95 returns ~swMatrix) and totanGameData's mask byte for it is 0x00, so public 1 is the pressed button and the contact the matrix sees rests open: normally_closed is false. In the recorded totan_14 run a write of 1 here fired the lower left flipper (47/48), and the write of 0 released the hold winding.",
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.williams.tales-of-the-arabian-nights.1996",
           "controller-profile.pinmame-wpc-95",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "runtime.totan.flipper-button-polarity"
         ],
         "status": "validated"
       },
@@ -4228,13 +4234,14 @@
       "label": "Not Used Upper Right Flipper EOS",
       "physical": {
         "location": "not installed",
-        "notes": "Printed Fliptronic grounded switch F5. Tales of the Arabian Nights has no upper flippers and the switch-locations parts list on manual page 2-39 marks this position Not Used. The switch-matrix wiring page (2-38) nonetheless draws this position's template wire colors and connector pins, so its printed construction is recorded even though no physical switch is installed."
+        "notes": "Printed Fliptronic grounded switch F5. Tales of the Arabian Nights has no upper flippers and the switch-locations parts list on manual page 2-39 marks this position Not Used. The switch-matrix page (2-38) and the flipper circuit diagram (3-11) still print its wire and pin, but the CPU board's connector list (3-24) marks the pin N/C. A write of 1 here moved no flipper in the recorded totan_14 run."
       },
       "provenance": {
         "source_refs": [
           "manual.williams.tales-of-the-arabian-nights.1996",
           "controller-profile.pinmame-wpc-95",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "runtime.totan.flipper-button-polarity"
         ],
         "status": "validated"
       },
@@ -4268,31 +4275,32 @@
           "value": "F6"
         }
       ],
-      "availability": "unused",
+      "availability": "used",
       "binding": {
         "device": 116,
         "group": "pinmame.input.switch"
       },
       "id": "switch.generic-116",
       "kind": "switch",
-      "label": "Not Used Upper Right Flipper Button",
-      "normally_closed": true,
+      "label": "Right Flipper Button Second Opto",
+      "normally_closed": false,
       "physical": {
         "assembly_part_number": "A-17316",
-        "location": "not installed",
-        "notes": "Printed Fliptronic grounded switch F6. Tales of the Arabian Nights has no upper flippers and the switch-locations parts list on manual page 2-39 marks this position Not Used. The switch-matrix wiring page (2-38) nonetheless draws this position's template wire colors and connector pins, so its printed construction is recorded even though no physical switch is installed.",
+        "location": "cabinet flipper button",
+        "notes": "Printed Fliptronic grounded switch F6. OPTO1 of the right cabinet button's Flipper Opto Board (printed 3-14), on its J1-1. The shading \"OPTO, TYPICALLY CLOSED\" on 2-38 marks its construction. WPC-95 reads the flipper column complemented (WPC_FLIPPERSW95 returns ~swMatrix) and totanGameData's mask byte for it is 0x00, so public 1 is the pressed button and the contact the matrix sees rests open: normally_closed is false. In the recorded totan_14 run a write of 1 here fired the lower right flipper (45/46) as 112 did, and the write of 0 released the hold winding. The switch list on 2-39 marks F6 Not Used, as an upper flipper's button, but the wiring pages 3-11, 3-14 and 3-24 bring it to this button's board and the ROM reads it. The game has no upper flippers.",
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.williams.tales-of-the-arabian-nights.1996",
           "controller-profile.pinmame-wpc-95",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "runtime.totan.flipper-button-polarity"
         ],
         "status": "validated"
       },
       "roles": [
-        "internal.unused.flipper"
+        "flipper.lower.right.button"
       ],
       "spatial": {
         "provenance": {
@@ -4301,7 +4309,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "cabinet_or_service",
         "status": "not_applicable"
       },
       "wiring": {
@@ -4331,7 +4339,7 @@
       "label": "Not Used Upper Left Flipper EOS",
       "physical": {
         "location": "not installed",
-        "notes": "Printed Fliptronic grounded switch F7. Tales of the Arabian Nights has no upper flippers and the switch-locations parts list on manual page 2-39 marks this position Not Used. The switch-matrix wiring page (2-38) nonetheless draws this position's template wire colors and connector pins, so its printed construction is recorded even though no physical switch is installed."
+        "notes": "Printed Fliptronic grounded switch F7. Tales of the Arabian Nights has no upper flippers and the switch-locations parts list on manual page 2-39 marks this position Not Used. The switch-matrix page (2-38) and the flipper circuit diagram (3-11) still print its wire and pin, but the CPU board's connector list (3-24) marks the pin N/C."
       },
       "provenance": {
         "source_refs": [
@@ -4371,31 +4379,32 @@
           "value": "F8"
         }
       ],
-      "availability": "unused",
+      "availability": "used",
       "binding": {
         "device": 118,
         "group": "pinmame.input.switch"
       },
       "id": "switch.generic-118",
       "kind": "switch",
-      "label": "Not Used Upper Left Flipper Button",
-      "normally_closed": true,
+      "label": "Left Flipper Button Second Opto",
+      "normally_closed": false,
       "physical": {
         "assembly_part_number": "A-17316",
-        "location": "not installed",
-        "notes": "Printed Fliptronic grounded switch F8. Tales of the Arabian Nights has no upper flippers and the switch-locations parts list on manual page 2-39 marks this position Not Used. The switch-matrix wiring page (2-38) nonetheless draws this position's template wire colors and connector pins, so its printed construction is recorded even though no physical switch is installed.",
+        "location": "cabinet flipper button",
+        "notes": "Printed Fliptronic grounded switch F8. OPTO1 of the left cabinet button's Flipper Opto Board (printed 3-14), on its J1-1. The shading \"OPTO, TYPICALLY CLOSED\" on 2-38 marks its construction. WPC-95 reads the flipper column complemented (WPC_FLIPPERSW95 returns ~swMatrix) and totanGameData's mask byte for it is 0x00, so public 1 is the pressed button and the contact the matrix sees rests open: normally_closed is false. In the recorded totan_14 run a write of 1 here fired the lower left flipper (47/48) as 114 did, and the write of 0 released the hold winding. The switch list on 2-39 marks F8 Not Used, as an upper flipper's button, but the wiring pages 3-11, 3-14 and 3-24 bring it to this button's board and the ROM reads it. The game has no upper flippers.",
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.williams.tales-of-the-arabian-nights.1996",
           "controller-profile.pinmame-wpc-95",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "runtime.totan.flipper-button-polarity"
         ],
         "status": "validated"
       },
       "roles": [
-        "internal.unused.flipper"
+        "flipper.lower.left.button"
       ],
       "spatial": {
         "provenance": {
@@ -4404,7 +4413,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "cabinet_or_service",
         "status": "not_applicable"
       },
       "wiring": {
@@ -5259,27 +5268,29 @@
         "device.lower-left-flipper-hold"
       ],
       "assembly_part_number": "A-14876-R-3 right with A-15849-L-2 left",
-      "behavior": "Two FL-11629 flippers on Fliptronic circuits. Each flipper has a separate power and hold winding: the ROM energizes the power winding on the cabinet button opto (112 right, 114 left), then drops to the hold winding once the end-of-stroke leaf switch (111 right, 113 left) closes. Tales of the Arabian Nights runs Const UseSolenoids = 2 fast flips, so the ROM drives the coils directly. There are no upper flippers; the upper-flipper Fliptronic circuits (115, 116, 117, 118) are unfitted and the printed upper-flipper solenoid circuits (33-36) drive unrelated non-flipper devices.",
+      "behavior": "Two FL-11629 flippers on Fliptronic circuits. Each flipper has a separate power and hold winding: the ROM energizes the power winding on either opto of the cabinet button (112 or 116 right, 114 or 118 left), then drops to the hold winding once the end-of-stroke leaf switch (111 right, 113 left) closes. Tales of the Arabian Nights runs Const UseSolenoids = 2 fast flips, so the ROM drives the coils directly. There are no upper flippers; the upper end-of-stroke positions (115, 117) are unfitted and the printed upper-flipper solenoid circuits (33-36) drive unrelated non-flipper devices.",
       "id": "mechanism.lower-flippers",
       "kind": "other",
       "label": "Lower flipper pair",
       "positions": [
         {
-          "description": "Button opto 112 and end-of-stroke switch 111.",
+          "description": "Button optos 112 and 116 and end-of-stroke switch 111.",
           "id": "right",
           "label": "Lower right flipper",
           "sensors": [
             "switch.generic-111",
-            "switch.generic-112"
+            "switch.generic-112",
+            "switch.generic-116"
           ]
         },
         {
-          "description": "Button opto 114 and end-of-stroke switch 113.",
+          "description": "Button optos 114 and 118 and end-of-stroke switch 113.",
           "id": "left",
           "label": "Lower left flipper",
           "sensors": [
             "switch.generic-113",
-            "switch.generic-114"
+            "switch.generic-114",
+            "switch.generic-118"
           ]
         }
       ],
@@ -5287,15 +5298,18 @@
         "source_refs": [
           "manual.williams.tales-of-the-arabian-nights.1996",
           "vpx-script.totan-jpsalas-flupper-1-0",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "runtime.totan.flipper-button-polarity"
         ],
         "status": "validated"
       },
       "sensors": [
         "switch.generic-111",
         "switch.generic-112",
+        "switch.generic-116",
         "switch.generic-113",
-        "switch.generic-114"
+        "switch.generic-114",
+        "switch.generic-118"
       ]
     },
     {
@@ -6195,7 +6209,7 @@
       "label": "Left Eject Flasher",
       "physical": {
         "assembly_part_number": "A-17983 (2)",
-        "notes": "Printed solenoid/flasher table entry 16 (Low Power). Printed flashlamp complement: #89 (2) on the playfield and #906 (1) on the insert panel. Only the playfield bulb(s) have a playfield placement; the insert-panel bulb is backbox hardware behind the translite and is deliberately not given a playfield coordinate. The manual prints two playfield bulbs for this circuit but the retained table models only one Light object at this address; the second playfield bulb has no distinct evidenced coordinate, so only one placement is recorded. Retained script callback/driver: SolModCallback(16) = SetModLamp 116.",
+        "notes": "Printed solenoid/flasher table entry 16 (Low Power). Printed flashlamp complement: #89 (2) on the playfield and #906 (1) on the insert panel. Only the playfield bulb(s) have a playfield placement; the insert-panel bulb is backbox hardware behind the translite and is deliberately not given a playfield coordinate. The round hole at the left edge beside the left eject's guide and the round end of the keyhole cut-out in front of it, where the location drawing's two leaders end. The restorer's photographs show a socket in the rear hole and the front hole still empty; the second bulb there rests on the printed quantity and the drawing. Retained script callback/driver: SolModCallback(16) = SetModLamp 116.",
         "quantity": 3
       },
       "provenance": {
@@ -6212,14 +6226,31 @@
             "id": "device.left-eject-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.totan-jpsalas-flupper-1-0"
+                "manual.williams.tales-of-the-arabian-nights.1996",
+                "photo.pinside.hep-totan-build",
+                "human-review.totan.photo-register"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.073732,
-            "y": 0.525976
+            "x": 0.045,
+            "y": 0.588
+          },
+          {
+            "id": "device.left-eject-flasher.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.tales-of-the-arabian-nights.1996",
+                "photo.pinside.hep-totan-build",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.045,
+            "y": 0.631
           }
         ],
         "status": "validated"
@@ -6252,7 +6283,7 @@
       "label": "Inlane Flashers",
       "physical": {
         "assembly_part_number": "A-17983 (2)",
-        "notes": "Printed solenoid/flasher table entry 17 (Flasher). Printed flashlamp complement: #89 (2) on the playfield. The manual prints two playfield bulbs for this circuit but the retained table models only one Light object at this address; the second playfield bulb has no distinct evidenced coordinate, so only one placement is recorded. Retained script callback/driver: SolModCallback(17) = SetModLamp 117.",
+        "notes": "Printed solenoid/flasher table entry 17 (Flasher). Printed flashlamp complement: #89 (2) on the playfield. The round holes between the slingshot and the inlane, one on each side; clear domes stand in both in the photographs. Retained script callback/driver: SolModCallback(17) = SetModLamp 117.",
         "quantity": 2
       },
       "provenance": {
@@ -6269,14 +6300,31 @@
             "id": "device.inlane-flashers.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.totan-jpsalas-flupper-1-0"
+                "manual.williams.tales-of-the-arabian-nights.1996",
+                "photo.pinside.hep-totan-build",
+                "human-review.totan.photo-register"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.177926,
-            "y": 0.793129
+            "x": 0.103,
+            "y": 0.776
+          },
+          {
+            "id": "device.inlane-flashers.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.tales-of-the-arabian-nights.1996",
+                "photo.pinside.hep-totan-build",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.809,
+            "y": 0.776
           }
         ],
         "status": "validated"
@@ -6423,7 +6471,7 @@
       "label": "Bazaar Flasher",
       "physical": {
         "assembly_part_number": "A-17983",
-        "notes": "Printed solenoid/flasher table entry 20 (Flasher). Printed flashlamp complement: #89 (1) on the playfield. Retained script callback/driver: SolModCallback(20) = SetModLamp 120.",
+        "notes": "Printed solenoid/flasher table entry 20 (Flasher). Printed flashlamp complement: #89 (1) on the playfield. The round hole beside the bazaar eject, a bold circle on the location drawing. The leader of 20 ends 0.05 in front of it, at the round insert of lamp 82. Retained script callback/driver: SolModCallback(20) = SetModLamp 120.",
         "quantity": 1
       },
       "provenance": {
@@ -6440,14 +6488,16 @@
             "id": "device.bazaar-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.totan-jpsalas-flupper-1-0"
+                "manual.williams.tales-of-the-arabian-nights.1996",
+                "photo.pinside.hep-totan-build",
+                "human-review.totan.photo-register"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.774349,
-            "y": 0.486703
+            "x": 0.77,
+            "y": 0.383
           }
         ],
         "status": "validated"
@@ -6708,8 +6758,8 @@
       "label": "Start Tale Flashers",
       "physical": {
         "assembly_part_number": "A-17802",
-        "notes": "Printed solenoid/flasher table entry 25 (Gen. Purpose). Printed flashlamp complement: #906 (1) on the playfield and #906 (1) on the insert panel. Only the playfield bulb(s) have a playfield placement; the insert-panel bulb is backbox hardware behind the translite and is deliberately not given a playfield coordinate. Retained script callback/driver: SolModCallback(25) = SetModLamp 125.",
-        "quantity": 2
+        "notes": "Printed solenoid/flasher table entry 25 (Gen. Purpose). Printed flashlamp complement: #906 (1) on the playfield and #906 (1) on the insert panel. Only the playfield bulb(s) have a playfield placement; the insert-panel bulb is backbox hardware behind the translite and is deliberately not given a playfield coordinate. A third bulb stands behind the yellow dome of the back panel (parts list item 28): restoration photographs show the blue wire with the brown stripe of this circuit's J109-1 on it. The printed table does not count it. The panel is upright, a little behind the rear edge of the playfield, so its y is the edge. The large starburst insert under the genie's bottle, on which the location drawing's leader ends. Retained script callback/driver: SolModCallback(25) = SetModLamp 125.",
+        "quantity": 3
       },
       "provenance": {
         "source_refs": [
@@ -6725,14 +6775,30 @@
             "id": "device.start-tale-flashers.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.totan-jpsalas-flupper-1-0"
+                "manual.williams.tales-of-the-arabian-nights.1996",
+                "photo.pinside.hep-totan-build",
+                "human-review.totan.photo-register"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.257076,
-            "y": 0.218886
+            "x": 0.381,
+            "y": 0.307
+          },
+          {
+            "id": "device.start-tale-flashers.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.155,
+            "y": 0.0
           }
         ],
         "status": "validated"
@@ -6765,8 +6831,8 @@
       "label": "Jet Flashers",
       "physical": {
         "assembly_part_number": "A-17802",
-        "notes": "Printed solenoid/flasher table entry 26 (Gen. Purpose). Printed flashlamp complement: #906 (1) on the playfield and #906 (1) on the insert panel. Only the playfield bulb(s) have a playfield placement; the insert-panel bulb is backbox hardware behind the translite and is deliberately not given a playfield coordinate. Retained script callback/driver: SolModCallback(26) = SetModLamp 126.",
-        "quantity": 2
+        "notes": "Printed solenoid/flasher table entry 26 (Gen. Purpose). Printed flashlamp complement: #906 (1) on the playfield and #906 (1) on the insert panel. Only the playfield bulb(s) have a playfield placement; the insert-panel bulb is backbox hardware behind the translite and is deliberately not given a playfield coordinate. A third bulb stands behind the green dome of the back panel (parts list item 28): restoration photographs show the blue wire with the red stripe of this circuit's J109-2 on it. The printed table does not count it. The panel is upright, a little behind the rear edge of the playfield, so its y is the edge. Retained script callback/driver: SolModCallback(26) = SetModLamp 126.",
+        "quantity": 3
       },
       "provenance": {
         "source_refs": [
@@ -6790,6 +6856,20 @@
             "space": "playfield",
             "x": 0.913816,
             "y": 0.144904
+          },
+          {
+            "id": "device.jet-flashers.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.889,
+            "y": 0.0
           }
         ],
         "status": "validated"
@@ -6879,7 +6959,7 @@
       "label": "Ramp Flasher",
       "physical": {
         "assembly_part_number": "A-17802",
-        "notes": "Printed solenoid/flasher table entry 28 (Gen. Purpose). Printed flashlamp complement: #906 (1) on the playfield. Retained script callback/driver: SolModCallback(28) = SetModLamp 128.",
+        "notes": "Printed solenoid/flasher table entry 28 (Gen. Purpose). Printed flashlamp complement: #906 (1) on the playfield. The lightning insert between the left ramp and the genie, on which the location drawing's leader ends. Retained script callback/driver: SolModCallback(28) = SetModLamp 128.",
         "quantity": 1
       },
       "provenance": {
@@ -6896,14 +6976,16 @@
             "id": "device.ramp-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.totan-jpsalas-flupper-1-0"
+                "manual.williams.tales-of-the-arabian-nights.1996",
+                "photo.pinside.hep-totan-build",
+                "human-review.totan.photo-register"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.248776,
-            "y": 0.407198
+            "x": 0.228,
+            "y": 0.199
           }
         ],
         "status": "validated"
@@ -10412,9 +10494,9 @@
       },
       "id": "lamp.matrix-52",
       "kind": "lamp",
-      "label": "Lamp-15",
+      "label": "Magic Lamp 15",
       "physical": {
-        "notes": "Printed lamp-matrix drive column 5, return row 2. Printed bulb type #555. The retained table stacks a second co-located Light object purely for brightness (within 38 raw units, well under 4% of playfield width); the primary lNN object is used and the duplicate is documented render doubling, matching the manual's single-bulb parts entry.",
+        "notes": "Printed lamp-matrix drive column 5, return row 2. Printed bulb type #555. Printed \"Lamp-15\"; it means the magic lamp, not a lamp number. The retained table stacks a second co-located Light object purely for brightness (within 38 raw units, well under 4% of playfield width); the primary lNN object is used and the duplicate is documented render doubling, matching the manual's single-bulb parts entry.",
         "quantity": 1
       },
       "provenance": {
@@ -10470,9 +10552,9 @@
       },
       "id": "lamp.matrix-53",
       "kind": "lamp",
-      "label": "Lamp-30",
+      "label": "Magic Lamp 30",
       "physical": {
-        "notes": "Printed lamp-matrix drive column 5, return row 3. Printed bulb type #555. The retained table stacks a second co-located Light object purely for brightness (within 38 raw units, well under 4% of playfield width); the primary lNN object is used and the duplicate is documented render doubling, matching the manual's single-bulb parts entry.",
+        "notes": "Printed lamp-matrix drive column 5, return row 3. Printed bulb type #555. Printed \"Lamp-30\"; it means the magic lamp, not a lamp number. The retained table stacks a second co-located Light object purely for brightness (within 38 raw units, well under 4% of playfield width); the primary lNN object is used and the duplicate is documented render doubling, matching the manual's single-bulb parts entry.",
         "quantity": 1
       },
       "provenance": {
@@ -10528,9 +10610,9 @@
       },
       "id": "lamp.matrix-54",
       "kind": "lamp",
-      "label": "Lamp-60",
+      "label": "Magic Lamp 60",
       "physical": {
-        "notes": "Printed lamp-matrix drive column 5, return row 4. Printed bulb type #555. The retained table stacks a second co-located Light object purely for brightness (within 38 raw units, well under 4% of playfield width); the primary lNN object is used and the duplicate is documented render doubling, matching the manual's single-bulb parts entry.",
+        "notes": "Printed lamp-matrix drive column 5, return row 4. Printed bulb type #555. Printed \"Lamp-60\"; it means the magic lamp, not a lamp number. The retained table stacks a second co-located Light object purely for brightness (within 38 raw units, well under 4% of playfield width); the primary lNN object is used and the duplicate is documented render doubling, matching the manual's single-bulb parts entry.",
         "quantity": 1
       },
       "provenance": {
@@ -12207,14 +12289,232 @@
       "kind": "gi",
       "label": "Illumination String 1",
       "physical": {
-        "notes": "Printed general-illumination string 01 (Illumination String 1); printed bulb type #44. Printed page 2-40 enters this row's connectors under the wrong location column: it prints J106-1/J106-7 under Backbox while printing the #44 bulb under the Playfield flashlamp column of the same row. The manual's own Power Driver Board A-20028 connector list (printed 3-26) names these pins \"G.I. to playfield\", agreeing with the bulb column, so the connector numbers are right and only their column is misprinted. The same table is reprinted identically on PDF page 2 (front matter) and PDF page 135 (printed 3-5) with the same column placement; the reprints are copies, not independent sources. Dimmable playfield general illumination: one of the three triac-switched strings of the General Illumination Circuit page (printed 3-10). In the one recorded attract-mode harness run the ROM dimmed it together with the other two playfield strings; gameplay and mode lighting were not traced, so a recreation drives it from its own public address. No manual page lists which playfield sockets this string feeds (the Solenoid/Flashlamp Locations page marks every G.I. string *NOT SHOWN*), so the spatial field is omitted rather than filled by proximity. The retained script's Sub UpdateGI has no case for this address; the table renders all playfield G.I. from address 2."
+        "notes": "Printed general-illumination string 01 (Illumination String 1); printed bulb type #44. Printed page 2-40 enters this row's connectors under the wrong location column: it prints J106-1/J106-7 under Backbox while printing the #44 bulb under the Playfield flashlamp column of the same row. The manual's own Power Driver Board A-20028 connector list (printed 3-26) names these pins \"G.I. to playfield\", agreeing with the bulb column, so the connector numbers are right and only their column is misprinted. The same table is reprinted identically on PDF page 2 (front matter) and PDF page 135 (printed 3-5) with the same column placement; the reprints are copies, not independent sources. Dimmable playfield general illumination: one of the three triac-switched strings of the General Illumination Circuit page (printed 3-10). In the one recorded attract-mode harness run the ROM dimmed it together with the other two playfield strings; gameplay and mode lighting were not traced, so a recreation drives it from its own public address. The manual shows none of its sockets (the Solenoid/Flashlamp Locations page marks every G.I. string *NOT SHOWN*); restoration photographs do. Its wires are Brown and White-Brown, and it feeds 14 bulbs: two in the right half of the back panel, one in the rear right corner, two behind the magic lamp and one beside the inner loop, two beside the shooter lane, the right inlane guide, the right slingshot (2), the right flipper lane (2) and one under the apron at the front right. The manual allows up to 18 bulbs on a string (printed 3-10). The two bulbs of the back panel stand upright a little behind the rear edge of the playfield; their y is the edge. The bulb under the apron stands on a small bracket screwed to the wood; its position is the bracket's screw hole, and the glass leans about 0.012 to the rear of it. The retained script's Sub UpdateGI has no case for this address; the table renders all playfield G.I. from address 2.",
+        "quantity": 14
       },
       "provenance": {
         "source_refs": [
           "manual.williams.tales-of-the-arabian-nights.1996",
           "vpx-script.totan-jpsalas-flupper-1-0",
           "pinmame.core.4ec52ff0ac13",
-          "runtime.totan.attract-gi-dimming"
+          "runtime.totan.attract-gi-dimming",
+          "photo.pinside.hep-totan-build",
+          "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+          "pinside.totan-gi-strings-and-skill-shot-lamp",
+          "human-review.totan.photo-register"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.string-1.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.825,
+            "y": 0.0
+          },
+          {
+            "id": "gi.string-1.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.945,
+            "y": 0.0
+          },
+          {
+            "id": "gi.string-1.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.938,
+            "y": 0.026
+          },
+          {
+            "id": "gi.string-1.emitter.4",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.683,
+            "y": 0.134
+          },
+          {
+            "id": "gi.string-1.emitter.5",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.72,
+            "y": 0.152
+          },
+          {
+            "id": "gi.string-1.emitter.6",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.656,
+            "y": 0.243
+          },
+          {
+            "id": "gi.string-1.emitter.7",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.963,
+            "y": 0.561
+          },
+          {
+            "id": "gi.string-1.emitter.8",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.913,
+            "y": 0.57
+          },
+          {
+            "id": "gi.string-1.emitter.9",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.837,
+            "y": 0.616
+          },
+          {
+            "id": "gi.string-1.emitter.10",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.731,
+            "y": 0.723
+          },
+          {
+            "id": "gi.string-1.emitter.11",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.696,
+            "y": 0.766
+          },
+          {
+            "id": "gi.string-1.emitter.12",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.758,
+            "y": 0.803
+          },
+          {
+            "id": "gi.string-1.emitter.13",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.692,
+            "y": 0.823
+          },
+          {
+            "id": "gi.string-1.emitter.14",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.856,
+            "y": 0.915
+          }
         ],
         "status": "validated"
       },
@@ -12245,14 +12545,238 @@
       "kind": "gi",
       "label": "Illumination String 2",
       "physical": {
-        "notes": "Printed general-illumination string 02 (Illumination String 2); printed bulb type #44. Printed page 2-40 enters this row's connectors under the wrong location column: it prints J106-2/J106-8 under Backbox while printing the #44 bulb under the Playfield flashlamp column of the same row. The manual's own Power Driver Board A-20028 connector list (printed 3-26) names these pins \"G.I. to playfield\", agreeing with the bulb column, so the connector numbers are right and only their column is misprinted. The same table is reprinted identically on PDF page 2 (front matter) and PDF page 135 (printed 3-5) with the same column placement; the reprints are copies, not independent sources. Dimmable playfield general illumination: one of the three triac-switched strings of the General Illumination Circuit page (printed 3-10). In the one recorded attract-mode harness run the ROM dimmed it together with the other two playfield strings; gameplay and mode lighting were not traced, so a recreation drives it from its own public address. No manual page lists which playfield sockets this string feeds (the Solenoid/Flashlamp Locations page marks every G.I. string *NOT SHOWN*), so the spatial field is omitted rather than filled by proximity. The retained script's Sub UpdateGI has no case for this address; the table renders all playfield G.I. from address 2."
+        "notes": "Printed general-illumination string 02 (Illumination String 2); printed bulb type #44. Printed page 2-40 enters this row's connectors under the wrong location column: it prints J106-2/J106-8 under Backbox while printing the #44 bulb under the Playfield flashlamp column of the same row. The manual's own Power Driver Board A-20028 connector list (printed 3-26) names these pins \"G.I. to playfield\", agreeing with the bulb column, so the connector numbers are right and only their column is misprinted. The same table is reprinted identically on PDF page 2 (front matter) and PDF page 135 (printed 3-5) with the same column placement; the reprints are copies, not independent sources. Dimmable playfield general illumination: one of the three triac-switched strings of the General Illumination Circuit page (printed 3-10). In the one recorded attract-mode harness run the ROM dimmed it together with the other two playfield strings; gameplay and mode lighting were not traced, so a recreation drives it from its own public address. The manual shows none of its sockets (the Solenoid/Flashlamp Locations page marks every G.I. string *NOT SHOWN*); restoration photographs do. Its wires are Orange and White-Orange, and it feeds 14 bulbs: the three jet bumpers, the one at the middle of the rear, two behind the lock, seven beside the bazaar and the right loop, and the one in the hood of the skill shot. The manual allows up to 18 bulbs on a string (printed 3-10). The jet bumper bulbs are at the bumpers' centres: they are dark while either other string is lit alone and lit with all three, and the wires pencilled or seen beside them are orange. The skill shot's bulb is a wedge bulb on a two-pin plug (parts list item 19: Socket & Bulb A-17826, Green Bulb Sleeve). The harness has a plug with this string's two colours level with the skill shot; no photograph shows the two plugs joined. Its position is the middle of the hood on the drawings on printed 2-33 and 2-41. The retained script's Sub UpdateGI has no case for this address; the table renders all playfield G.I. from address 2.",
+        "quantity": 14
       },
       "provenance": {
         "source_refs": [
           "manual.williams.tales-of-the-arabian-nights.1996",
           "vpx-script.totan-jpsalas-flupper-1-0",
           "pinmame.core.4ec52ff0ac13",
-          "runtime.totan.attract-gi-dimming"
+          "runtime.totan.attract-gi-dimming",
+          "photo.pinside.hep-totan-build",
+          "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+          "pinside.totan-gi-strings-and-skill-shot-lamp",
+          "human-review.totan.photo-register"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.string-2.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.totan-jpsalas-flupper-1-0",
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.614988,
+            "y": 0.070183
+          },
+          {
+            "id": "gi.string-2.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.533,
+            "y": 0.073
+          },
+          {
+            "id": "gi.string-2.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.totan-jpsalas-flupper-1-0",
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.825335,
+            "y": 0.075843
+          },
+          {
+            "id": "gi.string-2.emitter.4",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.totan-jpsalas-flupper-1-0",
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.81877,
+            "y": 0.182475
+          },
+          {
+            "id": "gi.string-2.emitter.5",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.559,
+            "y": 0.183
+          },
+          {
+            "id": "gi.string-2.emitter.6",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.564,
+            "y": 0.215
+          },
+          {
+            "id": "gi.string-2.emitter.7",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.84,
+            "y": 0.244
+          },
+          {
+            "id": "gi.string-2.emitter.8",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.tales-of-the-arabian-nights.1996",
+                "photo.pinside.hep-totan-build",
+                "pinside.totan-gi-strings-and-skill-shot-lamp",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.922,
+            "y": 0.292
+          },
+          {
+            "id": "gi.string-2.emitter.9",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.879,
+            "y": 0.306
+          },
+          {
+            "id": "gi.string-2.emitter.10",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.761,
+            "y": 0.325
+          },
+          {
+            "id": "gi.string-2.emitter.11",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.766,
+            "y": 0.356
+          },
+          {
+            "id": "gi.string-2.emitter.12",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.889,
+            "y": 0.371
+          },
+          {
+            "id": "gi.string-2.emitter.13",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.765,
+            "y": 0.417
+          },
+          {
+            "id": "gi.string-2.emitter.14",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.89,
+            "y": 0.433
+          }
         ],
         "status": "validated"
       },
@@ -12283,14 +12807,262 @@
       "kind": "gi",
       "label": "Illumination String 3",
       "physical": {
-        "notes": "Printed general-illumination string 03 (Illumination String 3); printed bulb type #44. Printed page 2-40 enters this row's connectors under the wrong location column: it prints J106-3/J106-9 under Backbox while printing the #44 bulb under the Playfield flashlamp column of the same row. The manual's own Power Driver Board A-20028 connector list (printed 3-26) names these pins \"G.I. to playfield\", agreeing with the bulb column, so the connector numbers are right and only their column is misprinted. The same table is reprinted identically on PDF page 2 (front matter) and PDF page 135 (printed 3-5) with the same column placement; the reprints are copies, not independent sources. Dimmable playfield general illumination: one of the three triac-switched strings of the General Illumination Circuit page (printed 3-10). In the one recorded attract-mode harness run the ROM dimmed it together with the other two playfield strings; gameplay and mode lighting were not traced, so a recreation drives it from its own public address. No manual page lists which playfield sockets this string feeds (the Solenoid/Flashlamp Locations page marks every G.I. string *NOT SHOWN*), so the spatial field is omitted rather than filled by proximity. The retained script's Sub UpdateGI implements only this address (Case 2) and drives the whole table's lighting from it: the FadingGIlights collection, the lit/unlit texture swaps on the playfield, ramp and sidewall primitives, and the ball tint. That is the table's own simplification standing in for all three dimmable strings; it has not been shown to be ROM behaviour beyond the recorded attract-mode run, in which the ROM moved GI 0-2 together, and it binds no individual bulb to this string. Its 18 FadingGIlights are ambience lights (no bulb mesh, falloff radii of 100-200 units, several tinted), not socket objects, so none of them is placed."
+        "notes": "Printed general-illumination string 03 (Illumination String 3); printed bulb type #44. Printed page 2-40 enters this row's connectors under the wrong location column: it prints J106-3/J106-9 under Backbox while printing the #44 bulb under the Playfield flashlamp column of the same row. The manual's own Power Driver Board A-20028 connector list (printed 3-26) names these pins \"G.I. to playfield\", agreeing with the bulb column, so the connector numbers are right and only their column is misprinted. The same table is reprinted identically on PDF page 2 (front matter) and PDF page 135 (printed 3-5) with the same column placement; the reprints are copies, not independent sources. Dimmable playfield general illumination: one of the three triac-switched strings of the General Illumination Circuit page (printed 3-10). In the one recorded attract-mode harness run the ROM dimmed it together with the other two playfield strings; gameplay and mode lighting were not traced, so a recreation drives it from its own public address. The manual shows none of its sockets (the Solenoid/Flashlamp Locations page marks every G.I. string *NOT SHOWN*); restoration photographs do. Its wires are Yellow and White-Yellow, and it feeds 16 bulbs: two in the left half of the back panel, one in the rear left corner, three behind and beside the left ramp, three at the left edge and the one beside them, the one under the left eject's violet plate, the left inlane guide, the left slingshot (2) and the left flipper lane (2). The manual allows up to 18 bulbs on a string (printed 3-10). The two bulbs of the back panel stand upright a little behind the rear edge of the playfield; their y is the edge. The retained script's Sub UpdateGI implements only this address (Case 2) and drives the whole table's lighting from it: the FadingGIlights collection, the lit/unlit texture swaps on the playfield, ramp and sidewall primitives, and the ball tint. That is the table's own simplification standing in for all three dimmable strings; it has not been shown to be ROM behaviour beyond the recorded attract-mode run, in which the ROM moved GI 0-2 together, and it binds no individual bulb to this string. Its 18 FadingGIlights are ambience lights (no bulb mesh, falloff radii of 100-200 units, several tinted), not socket objects, so none of them is placed.",
+        "quantity": 16
       },
       "provenance": {
         "source_refs": [
           "manual.williams.tales-of-the-arabian-nights.1996",
           "vpx-script.totan-jpsalas-flupper-1-0",
           "pinmame.core.4ec52ff0ac13",
-          "runtime.totan.attract-gi-dimming"
+          "runtime.totan.attract-gi-dimming",
+          "photo.pinside.hep-totan-build",
+          "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+          "pinside.totan-gi-strings-and-skill-shot-lamp",
+          "human-review.totan.photo-register"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.string-3.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.035,
+            "y": 0.0
+          },
+          {
+            "id": "gi.string-3.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.141,
+            "y": 0.0
+          },
+          {
+            "id": "gi.string-3.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.108,
+            "y": 0.056
+          },
+          {
+            "id": "gi.string-3.emitter.4",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.206,
+            "y": 0.124
+          },
+          {
+            "id": "gi.string-3.emitter.5",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.2,
+            "y": 0.14
+          },
+          {
+            "id": "gi.string-3.emitter.6",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.161,
+            "y": 0.336
+          },
+          {
+            "id": "gi.string-3.emitter.7",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.038,
+            "y": 0.38
+          },
+          {
+            "id": "gi.string-3.emitter.8",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.069,
+            "y": 0.439
+          },
+          {
+            "id": "gi.string-3.emitter.9",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.223,
+            "y": 0.44
+          },
+          {
+            "id": "gi.string-3.emitter.10",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.044,
+            "y": 0.494
+          },
+          {
+            "id": "gi.string-3.emitter.11",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.041,
+            "y": 0.551
+          },
+          {
+            "id": "gi.string-3.emitter.12",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.077,
+            "y": 0.617
+          },
+          {
+            "id": "gi.string-3.emitter.13",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.181,
+            "y": 0.722
+          },
+          {
+            "id": "gi.string-3.emitter.14",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.214,
+            "y": 0.766
+          },
+          {
+            "id": "gi.string-3.emitter.15",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.152,
+            "y": 0.803
+          },
+          {
+            "id": "gi.string-3.emitter.16",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.hep-totan-build",
+                "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+                "human-review.totan.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.218,
+            "y": 0.823
+          }
         ],
         "status": "validated"
       },
@@ -12549,6 +13321,24 @@
           "transcribed_by": "curator, OCR text located the page then re-verified against the rendered page"
         },
         {
+          "id": "excerpt.totan.flipper-opto-wiring",
+          "locator": "PDF pages 141, 144 and 154, printed 3-11, 3-14 and 3-24: Flipper Circuit Diagram, Flipper Opto Board Assembly and the flipper pins of the CPU board's connector list",
+          "method": "mixed",
+          "path": "evidence/excerpts/williams.tales-of-the-arabian-nights.1996/flipper-opto-wiring.md",
+          "reviewed": true,
+          "sha256": "985dec8c68965778ba13075b0ee4a17f233b41c0354be84b3eb373b33d485053",
+          "transcribed_by": "curator, OCR text corrected line by line against the rendered pages"
+        },
+        {
+          "id": "excerpt.totan.upper-playfield-parts",
+          "locator": "PDF page 114, printed 2-32, Upper Playfield Parts, with the location drawing on PDF page 115 (printed 2-33)",
+          "method": "mixed",
+          "path": "evidence/excerpts/williams.tales-of-the-arabian-nights.1996/upper-playfield-parts.md",
+          "reviewed": true,
+          "sha256": "9c946b203bd3cfd975db4f3f40d20f6bfdd16c2c2835abe225c0a665e6783c7b",
+          "transcribed_by": "curator, OCR text corrected line by line against the rendered page"
+        },
+        {
           "id": "excerpt.totan.ramps",
           "image": "evidence/excerpts/williams.tales-of-the-arabian-nights.1996/ramps.webp",
           "image_derivation": "Williams_1996_Tales_of_the_Arabian_Nights_Manual.pdf page 124, crop box 0.1062,0.0694,0.4739,0.2715, scanned page rendered at its native resolution (embedded image xref 512, 2582px across 8.61in), rendered at 300 dpi, 939x667 WebP quality 80",
@@ -12585,7 +13375,7 @@
       "id": "vpx-table.totan-jpsalas-flupper-1-0",
       "kind": "vpx_table",
       "license": "NOASSERTION",
-      "locator": "Retained known-working recreation of the physical machine by JPSalas (2015) with later work by flupper and rothbauerw (2019), released August 2019, based on 944 extracted files (no VPW authorship). Exact playfield bounds are left=0 top=0 right=952 bottom=2164; normalized coordinates are x/952 and y/2164 -- note the y divisor is 2164, not the 2162 several other curated WPC games use. Geometry authority only for named table objects; this is a smaller, older table than the VPW mods used for recently curated games, and its object set does not support a validated placement for every device (see GI addresses 0-2).",
+      "locator": "Retained known-working recreation of the physical machine by JPSalas (2015) with later work by flupper and rothbauerw (2019), released August 2019, based on 944 extracted files (no VPW authorship). Exact playfield bounds are left=0 top=0 right=952 bottom=2164; normalized coordinates are x/952 and y/2164 -- note the y divisor is 2164, not the 2162 several other curated WPC games use. Geometry authority only for named table objects; this is a smaller, older table than the VPW mods used for recently curated games, and it has no bulb objects for the G.I. strings. Its Light objects for flashers 16, 17, 20, 25 and 28 and its skill-shot target origins lie on no real part; those placements are measured instead.",
       "original_filename": "Tales of the Arabian Nights (Williams 1996).vpx",
       "rights": "NOASSERTION",
       "sha256": "487375925e6f44998cd416b6d28983f08144d2bfe7a1432ac9ad16af7b23fec0",
@@ -12610,6 +13400,99 @@
       "license": "NOASSERTION",
       "locator": "Canonical manifest covering every sorted relative POSIX path, byte size, and SHA-256 under extracted-vpxtool; manifest SHA-256 761846f3369203502a9083c19e46a0da046893a46df43abc734a53c61b19a04d; 944 files, 128702095 bytes, produced with vpxtool git:v0.33.3 from the retained table. Bounds are left=0 top=0 right=952 bottom=2164.",
       "uri": "external:pinmame-vpx-sources/williams/tales-of-the-arabian-nights-1996/extracted-vpxtool.manifest.json"
+    },
+    {
+      "acquired_at": "2026-12-24T13:20:23Z",
+      "attribution": "Pinside contributor High_End_Pins",
+      "excerpts": [
+        {
+          "id": "excerpt.totan.gi-sockets-rebuild-photographs",
+          "locator": "Posts 83, 86, 96, 111, 167, 168, 171, 189, 217 and 218",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.tales-of-the-arabian-nights.1996/gi-sockets-rebuild-photographs.md",
+          "reviewed": true,
+          "sha256": "e8ac78b5cee1875403ea9bc6c79cde97c4697a2b041f4f85b4b1f09b4e7f11ff",
+          "transcribed_by": "curator, described from the photographs"
+        }
+      ],
+      "id": "photo.pinside.hep-totan-build",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of the Pinside topic \"HEP TOTAN build\" (2018): a restorer strips the factory playfield and its back panel and rebuilds the game on a new playfield. They show the sockets with and without wires, the wire colours, pencilled wire notes, the bare back panel and all general illumination lit. The photographs, their direct addresses and the pixel reads are retained as external:pinmame-review-artifacts/tales-of-the-arabian-nights-1996/gi-photographs, manifest SHA-256 d88defcd2dc0ef22cb7a43deb122dde5ab118e73b733106d9b308c5eda2d34b1.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/hep-totan-build"
+    },
+    {
+      "acquired_at": "2026-12-24T13:20:23Z",
+      "attribution": "Pinside contributor dmacy",
+      "excerpts": [
+        {
+          "id": "excerpt.totan.gi-lit-string-photographs",
+          "locator": "Post 68, compared with post 189 of the topic HEP TOTAN build",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.tales-of-the-arabian-nights.1996/gi-lit-string-photographs.md",
+          "reviewed": true,
+          "sha256": "eda0bab5af05a0e7d6dfa9b79fc6ad2f064cc07eb5849315811852e8681d56f7",
+          "transcribed_by": "curator, described from the photographs"
+        }
+      ],
+      "id": "photo.pinside.totan-playfield-swap-with-new-cpr-gold",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of post 68 of the Pinside topic \"TOTAN playfield swap with new CPR gold\" (2016): a rebuilt playfield from above, once with only the left string of the general illumination lit and once with only the right one. The photographs, their direct addresses and the pixel reads are retained as external:pinmame-review-artifacts/tales-of-the-arabian-nights-1996/gi-photographs, manifest SHA-256 d88defcd2dc0ef22cb7a43deb122dde5ab118e73b733106d9b308c5eda2d34b1.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/totan-playfield-swap-with-new-cpr-gold/page/2#post-3335887"
+    },
+    {
+      "acquired_at": "2026-12-24T13:20:23Z",
+      "attribution": "Pinside contributors wizard91, Seatmandan, BentleyBear, meeotch, bstyles and TopMoose",
+      "excerpts": [
+        {
+          "id": "excerpt.totan.gi-string-owner-posts",
+          "locator": "Posts 1173676, 5531533, 6121741, 4218462, 2180795 and 1738662",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.tales-of-the-arabian-nights.1996/gi-string-owner-posts.md",
+          "reviewed": true,
+          "sha256": "a0f9f40a70ea850a5a24e3448eb16a01dcdb94a70608dbc77f42b7b3c1346a38",
+          "transcribed_by": "curator, copied from the rendered forum pages"
+        }
+      ],
+      "id": "pinside.totan-gi-strings-and-skill-shot-lamp",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Six Pinside posts by owners: four say which part of the playfield a dead or stuck string darkens, naming the yellow wires, fuse F112 and 14 bulbs for the left side; two show the lamp in the hood of the skill shot. The excerpt gives each address. The photographs, their direct addresses and the pixel reads are retained as external:pinmame-review-artifacts/tales-of-the-arabian-nights-1996/gi-photographs, manifest SHA-256 d88defcd2dc0ef22cb7a43deb122dde5ab118e73b733106d9b308c5eda2d34b1.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/totan-weird-gi-problem-help-required#post-1173676"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "id": "human-review.totan.photo-register",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pixel reads of the retained table's flat playfield picture, seven restoration photographs and the manual's drawings on printed 2-33 and 2-41, each fitted to the table by tools/playfield_register.py, and of the back panel on two photographs. Every position is checked on at least one other picture whose controls enclose it.",
+      "sha256": "9843df70d940b2c41444b09c7151264de7fb6979f3386ee04de8606512097b39",
+      "uri": "internal:tools/seeds/williams/tales-of-the-arabian-nights-1996-photo-register.json"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "excerpts": [
+        {
+          "id": "excerpt.totan.flipper-button-polarity",
+          "locator": "run.json events for switches 112-118 and solenoids 9 and 45-48",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.tales-of-the-arabian-nights.1996/flipper-button-polarity.md",
+          "reviewed": true,
+          "sha256": "3dac81ad2f00e5266b1f58980422b9ad4b5b125a9083830ec4bfc08dbb7f36e6",
+          "transcribed_by": "curator, event rows read from the retained run.json"
+        }
+      ],
+      "id": "runtime.totan.flipper-button-polarity",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "LibPinMAME harness run of totan_14 from a new, empty state directory with the committed scenario tools/harness-scenarios/wpc-95/totan-flipper-button-polarity.json (SHA-256 aa0f75ddfb5a3f32129ee233f6b9751f745b75de4ef06bd7cf5ea6e1a60b3de3) and --handle-mechanics 1: one service Escape, coin door closed, two coins, Start until the trough eject (solenoid 9) fires, then public 112, 114, 118, 116 and 115 each written 1 and back to 0 by direct switch writes. pinmame64.dll SHA-256 8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5 built from the pinned revision; totan_14.zip SHA-256 3ec0c9147f0a91cab94aa40ca931dfed3fa7e999f450daac0b2c43bbd092dab6. The run directory is pinned by its manifest, SHA-256 ccd1e45de7a9b47a39ee71c6afb97820cf2c9e94f579983e0c9277ee3b603753. It proves emulator-facing polarity and causality only.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "e28cb9c5101d4e94fddc4ff9afa19e259e9381ca27f9704fd0861763d0949b1c",
+      "uri": "external:pinmame-runtime-evidence/tales-of-the-arabian-nights-1996/totan_14-flipper-button-polarity/run.json"
     },
     {
       "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
