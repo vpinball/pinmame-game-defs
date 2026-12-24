@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -7,6 +8,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +20,7 @@ SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "indianapolis-500-1995.json"
 AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "bally" / "indianapolis-500-1995.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "bally" / "indianapolis-500-1995.md"
 SPATIAL_REPORT_PATH = ROOT / "reports" / "spatial" / "bally" / "indianapolis-500-1995.json"
+REGISTER_SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "indianapolis-500-1995-photo-register.json"
 CATALOG_PATH = ROOT / "catalog" / "pinmame.json"
 
 DRIVER_IDS = {"i500_11r", "i500_11b", "i500_10r"}
@@ -40,6 +43,15 @@ def by_address(definition: dict, collection: str, group: str) -> dict[int, dict]
 def first_xy(device: dict) -> tuple[float, float]:
 	placement = device["spatial"]["placements"][0]
 	return placement["x"], placement["y"]
+
+
+def jpeg_size(path: Path) -> tuple[int, int]:
+	"""Width and height from a JPEG's frame header."""
+	data = path.read_bytes()
+	offset = 2
+	while data[offset + 1] not in {0xC0, 0xC1, 0xC2}:
+		offset += 2 + int.from_bytes(data[offset + 2:offset + 4], "big")
+	return int.from_bytes(data[offset + 7:offset + 9], "big"), int.from_bytes(data[offset + 5:offset + 7], "big")
 
 
 def mask_addresses(mask: tuple[int, ...]) -> set[int]:
@@ -183,17 +195,25 @@ class IndianapolisFiveHundredTests(unittest.TestCase):
 		upper, lower = (placement["y"] for placement in self.solenoids[27]["spatial"]["placements"])
 		self.assertLess(upper, lower)
 
-	def test_race_track_reflectors_belong_to_gi_string_2_without_a_bulb_count(self) -> None:
+	def test_race_track_bulbs_are_named_on_gi_string_2_but_not_placed(self) -> None:
 		gi = self.gis[1]
-		self.assertEqual(len(gi["spatial"]["placements"]), gi["physical"]["quantity"])
+		self.assertEqual(13, len(gi["spatial"]["placements"]))
 		self.assertIn("ORG and ORG/WHT", gi["physical"]["notes"])
-		self.assertIn("prints no bulb count", gi["physical"]["notes"])
+		self.assertIn("Those 4 bulbs come on top of the 13 sockets and are not placed", gi["physical"]["notes"])
+		# The split between the strings is provisional, so no string claims a bulb total.
+		for address in (0, 1, 2):
+			self.assertNotIn("quantity", self.gis[address]["physical"])
+		# The track lies level above the playfield: the assembly page's round end is its front, not a top.
+		track = next(mechanism for mechanism in self.definition["mechanisms"] if mechanism["id"] == "mechanism.race-track")
+		for prose in (track["behavior"], self.solenoids[18]["physical"]["notes"], KNOWLEDGE_PATH.read_text(encoding="utf-8")):
+			self.assertIn("flat, level", prose)
+			self.assertNotIn("upright arched", prose)
 		for address in (3, 4):
 			self.assertIn("only an inference", self.gis[address]["physical"]["notes"])
 			self.assertEqual(["cabinet.insert-panel"], self.gis[address]["roles"])
 		self.assertEqual("B-9362-R-3", self.solenoids[12]["physical"]["assembly_part_number"])
 
-	def test_only_general_illumination_and_the_drawing_disputed_switches_are_observed(self) -> None:
+	def test_only_general_illumination_and_the_drawing_disputed_switch_are_observed(self) -> None:
 		statuses = {}
 		ids = []
 		for device in self.definition["inputs"] + self.definition["outputs"]:
@@ -208,10 +228,140 @@ class IndianapolisFiveHundredTests(unittest.TestCase):
 		self.assertEqual(len(ids), len(set(ids)))
 		observed = {key for key, status in statuses.items() if status == "observed"}
 		expected = {("pinmame.output.gi", 0), ("pinmame.output.gi", 1), ("pinmame.output.gi", 2)}
-		expected |= {("pinmame.input.switch", 54), ("pinmame.input.switch", 75)}
+		expected |= {("pinmame.input.switch", 75)}
 		self.assertEqual(expected, observed)
 		self.assertEqual({"cabinet_or_service"}, {self.gis[3]["spatial"]["reason"], self.gis[4]["spatial"]["reason"]})
-		self.assertEqual((6, 12, 25), tuple(len(self.gis[address]["spatial"]["placements"]) for address in (0, 1, 2)))
+		self.assertEqual((10, 13, 14), tuple(len(self.gis[address]["spatial"]["placements"]) for address in (0, 1, 2)))
+
+	def test_photo_register_measures_every_socket_and_explains_every_hole(self) -> None:
+		import curate_indianapolis_500 as curator
+		import playfield_register
+
+		seed = load_json(REGISTER_SEED_PATH)
+		register = curator.photo_register()
+		self.assertEqual(38, len(register["positions"]))
+		self.assertTrue(all(item["enclosed"] for item in register["positions"].values()))
+		placements = {placement["id"]: placement for address in (0, 1, 2) for placement in self.gis[address]["spatial"]["placements"]}
+		self.assertEqual(set(register["positions"]) - {"switch.matrix-54.sensor"}, set(placements))
+		for name, placement in placements.items():
+			self.assertEqual((register["positions"][name]["x"], register["positions"][name]["y"]), (placement["x"], placement["y"]), name)
+		# Every socket stands in a hole of its own, and the census leaves no hole without a name.
+		self.assertEqual(37, len({(placement["x"], placement["y"]) for placement in placements.values()}))
+		self.assertEqual(53, len(register["open_holes"]))
+		self.assertEqual(15, sum("part" in hole for hole in register["open_holes"]))
+		# The Ten Point leaf switch stands in the hole under the table's wall, seen on two photographs.
+		sensor = register["positions"]["switch.matrix-54.sensor"]
+		self.assertEqual({"bare", "rear-right", None}, {check.get("page") for check in sensor["checks"]})
+		self.assertTrue(all(check["enclosed"] for check in sensor["checks"] if "page" in check))
+		self.assertLess(playfield_register.distance(first_xy(self.switches[54]), (sensor["x"], sensor["y"])), 0.005)
+		self.assertEqual("validated", self.switches[54]["spatial"]["status"])
+		# Every socket has a photographed bulb: a pixel read, or a description tied to one photograph.
+		described = {name for name, item in register["positions"].items() if name.startswith("gi.") and not {"lit", "rear-right"} & {check.get("page") for check in item["checks"]}}
+		self.assertEqual(described, set(seed["bulbs_without_read"]))
+		self.assertEqual(6, len(described))
+		dark = copy.deepcopy(seed)
+		for name, item in dark["positions"].items():
+			if name.startswith("gi."):
+				item["checks"] = [check for check in item["checks"] if check["page"] == "bare"]
+		with self.assertRaisesRegex(RuntimeError, "without a photographed bulb"):
+			curator.photo_register(dark)
+		# A description needs its own photograph, its digest and what it shows.
+		other = seed["bulbs_without_read"]["gi.string-1.emitter.8"]
+		for change in (None, {"seen": " "}, {"path": other["path"], "sha256": other["sha256"]}, {"sha256": other["sha256"]}):
+			dark = copy.deepcopy(seed)
+			if change is None:
+				del dark["bulbs_without_read"]["gi.string-3.emitter.26"]
+			else:
+				dark["bulbs_without_read"]["gi.string-3.emitter.26"].update(change)
+			with self.assertRaisesRegex(RuntimeError, "gi.string-3.emitter.26"):
+				curator.photo_register(dark)
+		# A socket measured beside its hole is refused, however near.
+		beside = copy.deepcopy(seed)
+		beside["pages"]["scan"]["reads"]["h45"]["pixel"][1] += 4
+		with self.assertRaisesRegex(RuntimeError, "beside the hole"):
+			curator.photo_register(beside)
+		# The flat picture spans the whole table, so its size is the coordinate frame.
+		self.assertEqual((1024, 2048), tuple(seed["pages"]["scan"]["image"][key] for key in ("width", "height")))
+		# A moved bulb or hole read, a socket without a photograph and a census that hides or doubles a socket are refused.
+		for page, read, shift in (("bare", "W08", 40), ("lit", "L28", 40), ("rear-right", "leaf", 80)):
+			moved = copy.deepcopy(seed)
+			moved["pages"][page]["reads"][read]["pixel"][0] += shift
+			with self.assertRaises(ValueError, msg=read):
+				curator.photo_register(moved)
+		moved = copy.deepcopy(seed)
+		moved["pages"]["rear-right"]["reads"]["leaf"]["pixel"][0] += 45
+		with self.assertRaisesRegex(RuntimeError, "outside its hole"):
+			curator.photo_register(moved)
+		unchecked = copy.deepcopy(seed)
+		unchecked["positions"]["switch.matrix-54.sensor"]["checks"] = [{"object": "sw54"}]
+		with self.assertRaises(ValueError):
+			curator.photo_register(unchecked)
+		(index,) = [index for index, hole in enumerate(seed["open_holes"]) if hole.get("position") == "gi.string-2.emitter.17"]
+		for change in ({"part": "no socket"}, {"position": "gi.string-2.emitter.18"}):
+			contradicted = copy.deepcopy(seed)
+			contradicted["open_holes"][index] = {key: contradicted["open_holes"][index][key] for key in ("page", "pixel")} | change
+			with self.assertRaises((RuntimeError, ValueError)):
+				curator.photo_register(contradicted)
+
+	def test_photo_register_is_the_one_checked_against_the_photographs(self) -> None:
+		import curate_indianapolis_500 as curator
+
+		self.assertEqual(load_json(REGISTER_SEED_PATH), curator.register_seed())
+		other = "indianapolis-500/gi-photos/4ea99fff0b19.jpg"
+		changes = (
+			lambda seed: seed["pages"]["lit"]["image"].update(path=other),
+			lambda seed: seed["pages"]["rear-right"]["reads"]["leaf"]["pixel"].__setitem__(0, 1405),
+			lambda seed: seed["bulbs_without_read"]["gi.string-3.emitter.26"].update(seen="no bulb and no glow"),
+		)
+		for change in changes:
+			seed = load_json(REGISTER_SEED_PATH)
+			change(seed)
+			with mock.patch.object(curator, "load_json", return_value=seed), self.assertRaisesRegex(RuntimeError, "checked against the photographs"):
+				curator.photo_register()
+
+	def test_gi_strings_follow_the_feeds_seen_at_the_right_edge(self) -> None:
+		import curate_indianapolis_500 as curator
+
+		points = {(placement["x"], placement["y"]): address for address in (0, 1, 2) for placement in self.gis[address]["spatial"]["placements"]}
+		# The front end of the right wood island and both holes in the right wood edge, by place.
+		self.assertEqual([1, 1, 1], [points[place] for place in ((0.859, 0.41), (0.958, 0.458), (0.929, 0.501))])
+		self.assertLessEqual(curator.GI_ORANGE_FED, set(curator.GI_HOLES[1].values()))
+		# Swapping one of them with a socket of the lower string, or with its neighbour on the same string, is refused.
+		for first, second in (("gi.string-2.emitter.17", "gi.string-3.emitter.11"), ("gi.string-2.emitter.17", "gi.string-2.emitter.18")):
+			swapped = load_json(REGISTER_SEED_PATH)
+			positions = swapped["positions"]
+			positions[first], positions[second] = positions[second], positions[first]
+			for hole in swapped["open_holes"]:
+				if "position" in hole:
+					hole["position"] = {first: second, second: first}.get(hole["position"], hole["position"])
+			with self.assertRaisesRegex(RuntimeError, "stands in hole"):
+				curator.photo_register(swapped)
+		self.assertIn("(10, 17, 18)", self.gis[1]["physical"]["notes"])
+		self.assertIn("lights 17 with Light38 and 18 with Light37, from its GIB collection", self.gis[1]["physical"]["notes"])
+		for address in (0, 1, 2):
+			self.assertIn("no source proves it", self.gis[address]["physical"]["notes"])
+
+	def test_socket_numbers_follow_the_table_lights(self) -> None:
+		import curate_indianapolis_500 as curator
+
+		seed = load_json(REGISTER_SEED_PATH)
+		sockets = curator.gi_light_sockets(seed)
+		reads = {name: item["read"] for name, item in seed["positions"].items()}
+		kept = set()
+		for address, lights in curator.GI_LIGHTS.items():
+			for number, (light, _, _) in enumerate(lights, start=1):
+				name = f"gi.string-{address + 1}.emitter.{number}"
+				# Two sockets on string 2's feed have their light in the lower string's collection.
+				if light in sockets and sockets[light] not in curator.GI_ORANGE_FED - {"h28"}:
+					self.assertEqual(sockets[light], reads[name], light)
+					kept.add(name)
+				else:
+					self.assertNotIn(name, reads, light)
+		self.assertEqual({"Light37": "h30", "Light38": "h29"}, {light: hole for light, hole in sockets.items() if hole in {"h29", "h30"}})
+		# Every other socket has a number after the table's.
+		for name in set(reads) - kept - {"switch.matrix-54.sensor"}:
+			address, number = int(name.split("-")[1][0]) - 1, int(name.rsplit(".", 1)[1])
+			self.assertGreater(number, len(curator.GI_LIGHTS[address]), name)
 
 	def test_every_used_actuator_belongs_to_a_mechanism(self) -> None:
 		actuators = {actuator for mechanism in self.definition["mechanisms"] for actuator in mechanism["actuators"]}
@@ -325,6 +475,63 @@ class IndianapolisFiveHundredRetainedEvidenceTests(unittest.TestCase):
 		for uri, digest in report["overlay_images"].items():
 			name = uri.rsplit("/", 1)[1]
 			self.assertEqual(digest, hashlib.sha256((root / name).read_bytes()).hexdigest(), name)
+
+	def test_retained_table_lights_are_all_listed(self) -> None:
+		import curate_indianapolis_500 as curator
+		import playfield_register
+
+		extraction = self._root("PINMAME_VPX_SOURCES_ROOT") / "bally" / "indianapolis-500-1995" / "extracted-vpxtool"
+		collections = {item["name"]: set(item["items"]) for item in load_json(extraction / "collections.json")}
+		lights = {path.stem.removeprefix("Light."): load_json(path)["Light"] for path in sorted((extraction / "gameitems").glob("Light.*.json"))}
+		for address, listed in curator.GI_LIGHTS.items():
+			members = {
+				item: (light["center"]["x"] / 952, light["center"]["y"] / 2162)
+				for item, light in lights.items() if light["name"] in collections[curator.GI_COLLECTIONS[address]] and light["show_bulb_mesh"]
+			}
+			for item, x, y in listed:
+				self.assertAlmostEqual(0, playfield_register.distance(members[item], (x, y)), places=5, msg=item)
+			# Every light that is not listed stands beside one that is.
+			for item, point in members.items():
+				self.assertLess(min(playfield_register.distance(point, (x, y)) for _, x, y in listed), 0.02, item)
+
+	def test_retained_photographs_match_the_register(self) -> None:
+		seed = load_json(REGISTER_SEED_PATH)
+		roots = {"review-artifacts": self._root("PINMAME_REVIEW_ARTIFACTS_ROOT"), "vpx-sources": self._root("PINMAME_VPX_SOURCES_ROOT")}
+		for name, page in seed["pages"].items():
+			path = roots[page["image"]["root"]] / page["image"]["path"]
+			self.assertEqual(page["image"]["sha256"], hashlib.sha256(path.read_bytes()).hexdigest(), name)
+			self.assertEqual((page["image"]["width"], page["image"]["height"]), jpeg_size(path), name)
+		for name, bulb in seed["bulbs_without_read"].items():
+			self.assertEqual(bulb["sha256"], hashlib.sha256((roots["review-artifacts"] / bulb["path"]).read_bytes()).hexdigest(), name)
+		folder = roots["review-artifacts"] / seed["retained_artifacts"]["directory"]
+		self.assertEqual(seed["retained_artifacts"]["manifest_sha256"], hashlib.sha256((folder / "manifest.json").read_bytes()).hexdigest())
+		for item in load_json(folder / "manifest.json")["files"]:
+			self.assertEqual(item["sha256"], hashlib.sha256((folder / item["path"]).read_bytes()).hexdigest(), item["path"])
+
+	def test_retained_scan_has_a_drilled_hole_centred_on_every_read(self) -> None:
+		import pymupdf
+
+		seed = load_json(REGISTER_SEED_PATH)
+		page = seed["pages"]["scan"]
+		scan = pymupdf.Pixmap(str(self._root("PINMAME_VPX_SOURCES_ROOT") / page["image"]["path"]))
+		samples, width, size = scan.samples, scan.width, scan.n
+
+		def dark(x: int, y: int) -> bool:
+			return max(samples[(y * width + x) * size:(y * width + x) * size + 3]) < 25
+
+		for name, item in seed["positions"].items():
+			x, y = page["reads"][item["read"]]["pixel"]
+			hole: set[tuple[int, int]] = set()
+			queue = [(int(x), int(y))]
+			while queue and len(hole) < 1000:
+				point = queue.pop()
+				if point not in hole and dark(*point):
+					hole.add(point)
+					queue += [(point[0] + dx, point[1] + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+			self.assertTrue(300 < len(hole) < 500, f"{name}: {len(hole)} dark pixels")
+			columns, rows = zip(*hole)
+			self.assertLessEqual(abs((min(columns) + max(columns) + 1) / 2 - x), 1, name)
+			self.assertLessEqual(abs((min(rows) + max(rows) + 1) / 2 - y), 1, name)
 
 	def test_retained_manual_hashes(self) -> None:
 		import curate_indianapolis_500 as curator

@@ -2,11 +2,11 @@
 
 Coverage: **partial**. Every address is enumerated and named, and construction, polarity, mechanism
 and variant facts are validated from the factory manuals, pinned PinMAME and the retained
-known-working table, and no conflict is open. It stays partial on spatial placement alone: the
-playfield general-illumination sockets are known only from one community table's light collections,
-the race track's G.I. reflector bulbs are neither counted nor placed, and the factory switch drawing
-puts the Ten Point (54) and Right Ramp Enter (75) callouts just over the check's 0.07 limit from the
-table objects, so those two placements stay observed.
+known-working table, and no conflict is open. It stays partial on spatial placement alone. All 37
+playfield general-illumination sockets are measured on photographs, but no source traces each one to
+its string. The race track's four G.I. bulbs are known but not placed. The factory switch drawing
+puts the Right Ramp Enter (75) callout just over the check's 0.07 limit from the table's trigger, so
+that placement stays observed.
 
 ## Identity and drivers
 
@@ -28,8 +28,11 @@ table objects, so those two placements stay observed.
   A-18159), the turbo multiball rules, the flasher wiring drawing and the power driver board
   connector lists.
 - **Known-working table** `Indianapolis_500_VPX_1.1_RTM.vpx` (JPSalas VP9, Dozer VPX, Flupper ramps,
-  2017) and its embedded script: runtime bindings and all geometry. Its two 4K MOD derivatives are
-  the same geometry lineage.
+  2017) and its embedded script: runtime bindings and all geometry except the G.I. sockets. Its two 4K
+  MOD derivatives are the same geometry lineage.
+- **Owners' photographs** (Pinside topic and machine gallery): the bare playfield, the G.I. lit
+  without ramps and plastics, the wired underside and the race track. They place the G.I. sockets and
+  confirm the Ten Point switch; see `playfield-photographs.md` among the excerpts.
 - **VPW 1.36 script** (TastyWasps, 2023) from the pinned `vpxtable_scripts` corpus: same bindings,
   plus a separately driven upper right flipper.
 - **Pinned PinMAME** `8371478a`: address routing, inverted-switch mask and the turbo model.
@@ -88,15 +91,29 @@ quadrant, and the exact duty cycle is not established by any source retained her
 
 ### Race track
 
-An upright arched track at the rear right of the playfield. Solenoid 18 runs its gear motor, which
-carries a small car and driver around the arch. No switch reports its position.
+A flat, level track above the rear right of the playfield, rounded towards the player and closed by a
+clear cover. Solenoid 18 runs the gear motor under it, which turns an arm with a small car and driver
+around the hub. No switch reports its position.
 
-A reflector fixture sits at each top corner of the arch, each drawn with two reflector cones. The
-factory drawing labels every lead ORG and ORG/WHT, read as the Orange return and White-Orange 6.8 VAC
-of G.I. string 02 (the only string printing #555 playfield bulbs), so they are general illumination,
-dimmed with the string and not strobed; the drawing prints no bulb count. The 2017
+A reflector fixture stands at the front left and the front right of the cover. Each has two sockets
+with a reflector each, so the track has four bulbs. The factory drawing labels their leads ORG and
+ORG/WHT and photographs show the orange and white-orange wires. That is G.I. string 02 (the only string
+printing #555 playfield bulbs), so they are general illumination, dimmed with the string and not
+strobed. The sockets swivel and point differently from machine to machine. The 2017
 table lights that corner from its string-2 collection and adds a strobe effect (IU1-IU5 and car
 shadows) while the car spins; that is a table effect, not a second circuit.
+
+### General illumination
+
+The playfield has 37 G.I. sockets, each in a drilled hole of its own: a row right of and between the
+P-I-T lanes, three on the island beside the brick strip, the rear corners, the wood strips on both
+sides, one beside the front jet bumper, both edges down to the target banks, two in each slingshot
+and two in each flipper lane. The retained table lights other places too, such as the jet bumpers and
+the flipper shafts, and misses sockets; use the measured positions.
+
+They are divided here into 10 upper left, 13 upper right and 14 lower sockets by region. The division
+is certain only at the right edge, where photographs show string 02's orange feed. The table puts the
+two sockets on that edge on the lower string instead.
 
 ### Pit ramp diverter
 
@@ -141,7 +158,7 @@ upper flipper with the lower right callback; the 2023 VPW script drives it from 
 
 ## What would complete the record
 
-- A socket-level survey of the playfield general illumination on a real machine, or a factory drawing
-  assigning each G.I. socket to strings 1-3.
-- The race-track reflector bulb count and positions (a photo of a real machine).
-- A second geometry source for the Ten Point (54) and Right Ramp Enter (75) switches.
+- The feed of each playfield G.I. socket traced on a real machine, or photographs of the playfield with
+  one of strings 1-3 lit at a time (test T.6 lights them one by one).
+- Photographs that show the race track's two reflector fixtures among enough known parts to place them.
+- A second geometry source for the Right Ramp Enter (75) switch.

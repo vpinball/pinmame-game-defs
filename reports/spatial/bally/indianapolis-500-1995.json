@@ -1,10 +1,11 @@
 {
   "blockers": [
-    "Playfield general illumination (G.I. strings 1-3, public 0-2) has no factory socket list: the manuals print only the string names, connectors and bulb types. Every playfield G.I. coordinate therefore comes from the retained table's GITL/GITR/GIB collections that its UpdateGI dispatches per string, reduced to distinct bulb-mesh lights, and stays observed. Promotion needs a socket-level G.I. survey of a real machine, or a factory drawing that assigns each playfield G.I. socket to its string.",
-    "The race track's two reflector fixtures belong to G.I. string 2 by their factory wire colours, but the drawing prints no bulb count and the retained table models no bulb there, so they are neither counted nor placed.",
-    "Switches 54 (Ten Point) and 75 (Right Ramp Enter) stay observed: through the refitted handbook switch drawing, callout 54 ends 0.075 from its wall and callout 75 0.064-0.078 from its trigger, above the 0.07 limit."
+    "No source traces each playfield G.I. socket to its string. The manuals print only the string names, connectors and bulb types; the table groups its lights by region and contradicts the wires seen at the right edge; and in the underside photographs most sockets show only the thin yellow jumpers every string uses. All 37 sockets are measured but stay observed. Promotion needs the feeds of each socket traced on a real machine, or photographs of the playfield with one string lit at a time.",
+    "The four bulbs of the race track's two reflector fixtures belong to G.I. string 2 and are known, but not placed: they stand above the playfield, their sockets swivel, and no photograph found shows them inside enough controls.",
+    "Switch 75 (Right Ramp Enter) stays observed: through the refitted handbook switch drawing its callout ends 0.064-0.078 from its trigger, above the 0.07 limit on one of three reads, and no photograph found shows the switch."
   ],
   "coordinate_convention": {
+    "gi_sockets": "pixel x/1024 and y/2048 on the table's playfield picture, which spans the same frame, rounded to three places",
     "source_bounds": {
       "bottom": 2162.0,
       "left": 0.0,
@@ -24,12 +25,14 @@
       "Wall sw57",
       "Wall sw58"
     ],
-    "object_centers": "every other placement uses its retained object's own center"
+    "object_centers": "every other placement uses its retained object's own center",
+    "photo_register": "the G.I. sockets of public 0-2, each at the centre of its drilled hole"
   },
   "excluded_object_classes": [
     "Second render lights bound to lamps 14, 16, 17, 21, 22 and 23 (L14a, L16a, L17a, L21a, L22a, L23a); the manual prints one bulb per lamp.",
     "Both glow lights per Lightup LED address (L71-L74 with L71x-L74x, L75x-L84x with L75x1-L84x1); the LEDs are projected onto their target face.",
     "G.I. collection members without a bulb mesh, including F16_Lamp3/4/5 in GITR (named after flasher 16 but driven only as G.I.).",
+    "G.I. collection lights with no socket of their own, because no hole lies within 0.05 or a nearer light has it: GITL Light49, Light50; GITR Light31, Light32, Light33, Light43, Light45; GIB Light27, Light36, Light39, Light40, Light46, Light52, Light53, Light55, Light56, light10.",
     "Race-track lights IU1-IU5, a strobe effect the retained script runs with the spinning car (solenoid 18).",
     "The ToyMod duplicates Track1, Track3, Indy_Shaft1, Indy_Shaft3 and TopCar_Base2 (invisible option objects at the upper left).",
     "Plunger1 (normalized y 1.009131, below the playfield bounds)."
@@ -56,8 +59,8 @@
       "external:pinmame-review-artifacts/indianapolis-500/switch-drawing-overlay-2.png": "ab5797393c2c3b2c92c97aa2dc146f3b5cf7d6c8979b65f38e5c9c25422cdd05",
       "external:pinmame-review-artifacts/indianapolis-500/switch-drawing-overlay.png": "ae8fca87f22222326ca7e52182036c74ef0737e901dd4f8ccbf2f00523208685"
     },
-    "rule": "A measured placement agrees when the drawing callout reaches the same physical feature within 0.07 normalized units, inclusive; a placement with any read above the limit is kept observed, and so is anything projected onto an observed placement.",
-    "switch_callouts": "Every placed switch was overlaid on the handbook's switch-location drawing (printed 5) through a seven-point fit and ends on or within about a marker width of its marker; the four closest calls (25, 35, 54, 75) were re-measured through a ten-point least-squares refit, which keeps 54 (0.075) and 75 (0.064-0.078) observed. The other switches were not re-measured through the refit. The documented projections (trough optos 41-45, turbo optos 63/66) are exempt from the distance rule; their callouts reach the trough and the turbo.",
+    "rule": "A measured placement agrees when the drawing callout reaches the same physical feature within 0.07 normalized units, inclusive; a placement with any read above the limit is kept observed unless independent evidence settles it, as the photo register does for switch 54, and so is anything projected onto an observed placement.",
+    "switch_callouts": "Every placed switch was overlaid on the handbook's switch-location drawing (printed 5) through a seven-point fit and ends on or within about a marker width of its marker; the four closest calls (25, 35, 54, 75) were re-measured through a ten-point least-squares refit, which leaves 54 (0.075) and 75 (0.064-0.078) over the limit. The photo register settles 54; 75 stays observed. The other switches were not re-measured through the refit. The documented projections (trough optos 41-45, turbo optos 63/66) are exempt from the distance rule; their callouts reach the trough and the turbo.",
     "transforms": "Both drawings are normalized through least-squares refits recorded in the artifact: page 9 through its 19 originally measured callouts, page 7 through ten leader endpoints including three in the lower third."
   },
   "not_applicable_inputs": {
@@ -223,7 +226,6 @@
     ]
   },
   "observed_input_addresses": [
-    54,
     75
   ],
   "observed_output_bindings": [
@@ -240,7 +242,1126 @@
       "group": "pinmame.output.gi"
     }
   ],
-  "placement_count": 178,
+  "photo_register": {
+    "hold_out": 0.02,
+    "limit": 0.0125,
+    "open_holes": [
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-1.emitter.1",
+        "x": 0.219,
+        "y": 0.064
+      },
+      {
+        "page": "scan",
+        "part": "rear left corner, large hole; no G.I. socket",
+        "x": 0.078,
+        "y": 0.086
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-1.emitter.7",
+        "x": 0.124,
+        "y": 0.087
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-1.emitter.2",
+        "x": 0.076,
+        "y": 0.113
+      },
+      {
+        "page": "scan",
+        "part": "rear island, large hole; no G.I. socket",
+        "x": 0.343,
+        "y": 0.13
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-1.emitter.3",
+        "x": 0.393,
+        "y": 0.108
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-1.emitter.8",
+        "x": 0.406,
+        "y": 0.153
+      },
+      {
+        "page": "scan",
+        "part": "small fitted ring by the laptop artwork; no socket",
+        "x": 0.398,
+        "y": 0.201
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.13",
+        "x": 0.522,
+        "y": 0.134
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.14",
+        "x": 0.568,
+        "y": 0.151
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.4",
+        "x": 0.59,
+        "y": 0.126
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.7",
+        "x": 0.682,
+        "y": 0.126
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.6",
+        "x": 0.774,
+        "y": 0.126
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.5",
+        "x": 0.866,
+        "y": 0.126
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.12",
+        "x": 0.929,
+        "y": 0.027
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.15",
+        "x": 0.663,
+        "y": 0.264
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-1.emitter.4",
+        "x": 0.114,
+        "y": 0.271
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-1.emitter.9",
+        "x": 0.196,
+        "y": 0.303
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-1.emitter.10",
+        "x": 0.128,
+        "y": 0.356
+      },
+      {
+        "page": "scan",
+        "part": "left strip, large hole; no G.I. socket",
+        "x": 0.17,
+        "y": 0.393
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-1.emitter.11",
+        "x": 0.291,
+        "y": 0.375
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-1.emitter.12",
+        "x": 0.166,
+        "y": 0.422
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-3.emitter.12",
+        "x": 0.045,
+        "y": 0.459
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-3.emitter.1",
+        "x": 0.051,
+        "y": 0.562
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.8",
+        "x": 0.723,
+        "y": 0.347
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.16",
+        "x": 0.815,
+        "y": 0.352
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "switch.matrix-54.sensor",
+        "x": 0.838,
+        "y": 0.334
+      },
+      {
+        "page": "scan",
+        "part": "right wood island, large hole; no G.I. socket",
+        "x": 0.851,
+        "y": 0.387
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.10",
+        "x": 0.859,
+        "y": 0.41
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.17",
+        "x": 0.958,
+        "y": 0.458
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-2.emitter.18",
+        "x": 0.929,
+        "y": 0.501
+      },
+      {
+        "page": "scan",
+        "part": "bushing of the upper right flipper",
+        "x": 0.911,
+        "y": 0.547
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-3.emitter.20",
+        "x": 0.087,
+        "y": 0.614
+      },
+      {
+        "page": "scan",
+        "part": "left edge, large hole; the lower bulb of flasher 27",
+        "x": 0.054,
+        "y": 0.633
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-3.emitter.3",
+        "x": 0.071,
+        "y": 0.656
+      },
+      {
+        "page": "scan",
+        "part": "small fitted ring at the left edge; no socket",
+        "x": 0.074,
+        "y": 0.683
+      },
+      {
+        "page": "scan",
+        "part": "left slingshot, rear switch hole",
+        "x": 0.215,
+        "y": 0.763
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-3.emitter.7",
+        "x": 0.189,
+        "y": 0.775
+      },
+      {
+        "page": "scan",
+        "part": "left slingshot, front switch hole",
+        "x": 0.251,
+        "y": 0.806
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-3.emitter.4",
+        "x": 0.224,
+        "y": 0.816
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-3.emitter.5",
+        "x": 0.148,
+        "y": 0.856
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-3.emitter.6",
+        "x": 0.216,
+        "y": 0.878
+      },
+      {
+        "page": "scan",
+        "part": "bushing of the lower left flipper",
+        "x": 0.286,
+        "y": 0.901
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-3.emitter.22",
+        "x": 0.865,
+        "y": 0.618
+      },
+      {
+        "page": "scan",
+        "part": "right edge, large hole; the bulb of flasher 26",
+        "x": 0.912,
+        "y": 0.644
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-3.emitter.26",
+        "x": 0.852,
+        "y": 0.666
+      },
+      {
+        "page": "scan",
+        "part": "right slingshot, rear switch hole",
+        "x": 0.701,
+        "y": 0.762
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-3.emitter.8",
+        "x": 0.725,
+        "y": 0.775
+      },
+      {
+        "page": "scan",
+        "part": "right slingshot, front switch hole",
+        "x": 0.663,
+        "y": 0.807
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-3.emitter.10",
+        "x": 0.689,
+        "y": 0.816
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-3.emitter.9",
+        "x": 0.764,
+        "y": 0.856
+      },
+      {
+        "offset": 0.0,
+        "page": "scan",
+        "position": "gi.string-3.emitter.11",
+        "x": 0.697,
+        "y": 0.878
+      },
+      {
+        "page": "scan",
+        "part": "bushing of the lower right flipper",
+        "x": 0.627,
+        "y": 0.901
+      }
+    ],
+    "pages": {
+      "bare": {
+        "controls": 59,
+        "leave_one_out_max": 0.0133,
+        "residual_max": 0.0123
+      },
+      "lit": {
+        "controls": 34,
+        "leave_one_out_max": 0.0095,
+        "residual_max": 0.0082
+      },
+      "rear-right": {
+        "controls": 15,
+        "leave_one_out_max": 0.01,
+        "residual_max": 0.0056
+      },
+      "scan": {
+        "controls": 0
+      }
+    },
+    "positions": {
+      "gi.string-1.emitter.1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0036,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h0",
+        "x": 0.219,
+        "y": 0.064
+      },
+      "gi.string-1.emitter.10": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0092,
+            "page": "bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h18",
+        "x": 0.128,
+        "y": 0.356
+      },
+      "gi.string-1.emitter.11": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0068,
+            "page": "bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h20",
+        "x": 0.291,
+        "y": 0.375
+      },
+      "gi.string-1.emitter.12": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0091,
+            "page": "bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0074,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h21",
+        "x": 0.166,
+        "y": 0.422
+      },
+      "gi.string-1.emitter.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0081,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h3",
+        "x": 0.076,
+        "y": 0.113
+      },
+      "gi.string-1.emitter.3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0063,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h5",
+        "x": 0.393,
+        "y": 0.108
+      },
+      "gi.string-1.emitter.4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0082,
+            "page": "bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0054,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h16",
+        "x": 0.114,
+        "y": 0.271
+      },
+      "gi.string-1.emitter.7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0049,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h2",
+        "x": 0.124,
+        "y": 0.087
+      },
+      "gi.string-1.emitter.8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h6",
+        "x": 0.406,
+        "y": 0.153
+      },
+      "gi.string-1.emitter.9": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0084,
+            "page": "bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h17",
+        "x": 0.196,
+        "y": 0.303
+      },
+      "gi.string-2.emitter.10": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.012,
+            "page": "bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0093,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h28",
+        "x": 0.859,
+        "y": 0.41
+      },
+      "gi.string-2.emitter.12": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0045,
+            "page": "bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h14",
+        "x": 0.929,
+        "y": 0.027
+      },
+      "gi.string-2.emitter.13": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0048,
+            "page": "bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h8",
+        "x": 0.522,
+        "y": 0.134
+      },
+      "gi.string-2.emitter.14": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h9",
+        "x": 0.568,
+        "y": 0.151
+      },
+      "gi.string-2.emitter.15": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0077,
+            "page": "bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "rear-right"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0101,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h15",
+        "x": 0.663,
+        "y": 0.264
+      },
+      "gi.string-2.emitter.16": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0115,
+            "page": "bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0039,
+            "page": "rear-right"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h25",
+        "x": 0.815,
+        "y": 0.352
+      },
+      "gi.string-2.emitter.17": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0122,
+            "page": "bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.003,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h29",
+        "x": 0.958,
+        "y": 0.458
+      },
+      "gi.string-2.emitter.18": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0112,
+            "page": "bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0012,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h30",
+        "x": 0.929,
+        "y": 0.501
+      },
+      "gi.string-2.emitter.4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h10",
+        "x": 0.59,
+        "y": 0.126
+      },
+      "gi.string-2.emitter.5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0041,
+            "page": "rear-right"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0049,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h13",
+        "x": 0.866,
+        "y": 0.126
+      },
+      "gi.string-2.emitter.6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "rear-right"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0076,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h12",
+        "x": 0.774,
+        "y": 0.126
+      },
+      "gi.string-2.emitter.7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0053,
+            "page": "bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "rear-right"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h11",
+        "x": 0.682,
+        "y": 0.126
+      },
+      "gi.string-2.emitter.8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.009,
+            "page": "bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0039,
+            "page": "rear-right"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0095,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h24",
+        "x": 0.723,
+        "y": 0.347
+      },
+      "gi.string-3.emitter.1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0074,
+            "page": "bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h23",
+        "x": 0.051,
+        "y": 0.562
+      },
+      "gi.string-3.emitter.10": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.003,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h49",
+        "x": 0.689,
+        "y": 0.816
+      },
+      "gi.string-3.emitter.11": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0005,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h51",
+        "x": 0.697,
+        "y": 0.878
+      },
+      "gi.string-3.emitter.12": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.009,
+            "page": "bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0079,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h22",
+        "x": 0.045,
+        "y": 0.459
+      },
+      "gi.string-3.emitter.20": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0067,
+            "page": "bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h32",
+        "x": 0.087,
+        "y": 0.614
+      },
+      "gi.string-3.emitter.22": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0088,
+            "page": "bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h43",
+        "x": 0.865,
+        "y": 0.618
+      },
+      "gi.string-3.emitter.26": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0074,
+            "page": "bare"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h45",
+        "x": 0.852,
+        "y": 0.666
+      },
+      "gi.string-3.emitter.3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h34",
+        "x": 0.071,
+        "y": 0.656
+      },
+      "gi.string-3.emitter.4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0009,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h39",
+        "x": 0.224,
+        "y": 0.816
+      },
+      "gi.string-3.emitter.5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0061,
+            "page": "bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0025,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h40",
+        "x": 0.148,
+        "y": 0.856
+      },
+      "gi.string-3.emitter.6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0047,
+            "page": "bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.003,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h41",
+        "x": 0.216,
+        "y": 0.878
+      },
+      "gi.string-3.emitter.7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0051,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h37",
+        "x": 0.189,
+        "y": 0.775
+      },
+      "gi.string-3.emitter.8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0067,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h47",
+        "x": 0.725,
+        "y": 0.775
+      },
+      "gi.string-3.emitter.9": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0041,
+            "page": "bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h50",
+        "x": 0.764,
+        "y": 0.856
+      },
+      "switch.matrix-54.sensor": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0102,
+            "page": "bare"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "rear-right"
+          },
+          {
+            "object": "sw54",
+            "offset": 0.0024
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h26",
+        "x": 0.838,
+        "y": 0.334
+      }
+    },
+    "read_by": {
+      "method": "A separate reader, who saw only gridded crops and no table coordinates, read the points on the three photographs, except seven controls. The curator read the flat picture: each hole is the centre of its dark area, each control part is read by eye. The seven controls the curator read lie around the Ten Point switch on the rear-right photograph: the corners of the yellow arrow, the corner of the right wood island and the outline of the lane switch slot.",
+      "verification": "The curator matched each photographed hole and bulb to a hole of the flat picture. The bulbs in holes h10 and h45 show only as glow behind a post; their reads L07 and L31 lie 0.014 and 0.016 from the holes, beyond the limit, so the bare playfield alone checks those two holes. The bulbs in h5, h15 and h21 are also read from their glow and are marked low. The bulbs in h6, h8, h9 and h14 are seen lit in Pinside forum image 606c00f2e2b4 but have no pixel read. The front left corner of the blue field, whose photographed edge is unclear, is not used as a control."
+    },
+    "retained_artifacts": {
+      "directory": "indianapolis-500/gi-photos",
+      "manifest_sha256": "7e42bf2c8412612e65d3da01f81d1013d714aa35d021a2ecc6b0a2d95923af50"
+    },
+    "seed": "tools/seeds/bally/indianapolis-500-1995-photo-register.json"
+  },
+  "placement_count": 172,
   "projections": [
     {
       "address": 41,
@@ -370,6 +1491,7 @@
     51,
     52,
     53,
+    54,
     55,
     56,
     57,
@@ -759,6 +1881,7 @@
     "embedded_script_sha256": "bbb957330598291fbd8be3d89e6de2c6f4c541f417f66d443809ff2fe8302f72",
     "handbook_sha256": "537bf77824588e57e34b58a995611b850b25a0445ea2d8b9401a2fd9c50ffdda",
     "manual_sha256": "89d0cb19701e21b6136d073a270d774c2304775655fe29e70e6b802f657df808",
+    "photo_register_seed_sha256": "a3357a904d3fa7d8281b5b9260609047cfb70135d37fa537f373ed44c53ab372",
     "table_sha256": "a009c201fa4956ee086243486465e08917540c9a5044f5f14b88e24e704e2aeb"
   },
   "status": "observed",

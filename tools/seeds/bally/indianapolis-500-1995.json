@@ -2441,7 +2441,7 @@
       "label": "Ten Point",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 5, return row 4. Rubber-mounted scoring switch; the retained script pulses it from the sw54 wall's Slingshot event. Placement: retained table object Wall sw54 (bounding-box center of its four drag points). The handbook switch-location drawing's callout 54 ends 0.075 normalized from this wall's centre through the refitted drawing transform (external:pinmame-review-artifacts/indianapolis-500/manual-reconciliation.md), above the 0.07 limit, although it points at the same rubber switch beside the lower kicker. The placement stays observed.",
+        "notes": "Printed switch-matrix drive column 5, return row 4. Leaf switch behind a rubber; the retained script pulses it from the sw54 wall's Slingshot event. Photographs of the rear right show its blade standing in a hole of its own, 0.002 normalized from this wall's centre. The handbook's callout 54 ends 0.075 away, over that drawing's 0.07 limit, but it points at the same rubber. Placement: retained table object Wall sw54 (bounding-box center of its four drag points).",
         "part_number": "SW-1A-120",
         "switch_type": "leaf"
       },
@@ -2460,9 +2460,11 @@
             "id": "switch.matrix-54.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "vpx-table.indianapolis-500-dozer-1-1-rtm",
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2470,7 +2472,7 @@
             "y": 0.334314
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-Security CPU board",
@@ -4783,7 +4785,7 @@
         "device.race-track-motor"
       ],
       "assembly_part_number": "A-20169",
-      "behavior": "The A-20169 Race Track Assembly is an upright arched weldment at the rear of the playfield. Solenoid 18 drives its 14-8022 gear motor, which turns a hub carrying a small car and driver around the face of the arch; a 04-10094 reflector fixture sits at each top corner, wired ORG and ORG/WHT, the colours of G.I. string 02 (Upper Right Playfield); each assembly is drawn with two reflector cones and the drawing prints no bulb count. No switch reports the car's position. The retained script rotates the Indy_Top car while the output is on and strobes its IU1-IU5 lights and car shadows with it as an effect.",
+      "behavior": "The A-20169 Race Track Assembly is a flat, level platform above the rear of the playfield, rounded towards the player and closed by a clear cover. Solenoid 18 drives the 14-8022 gear motor under it, which turns a hub whose arm carries a small car and driver around the track. A 04-10094 reflector fixture stands at the front left and the front right of the cover, each with two sockets in reflectors, wired orange and white-orange, the colours of G.I. string 02 (Upper Right Playfield). No switch reports the car's position. The retained script rotates the Indy_Top car while the output is on and strobes its IU1-IU5 lights and car shadows with it as an effect.",
       "id": "mechanism.race-track",
       "kind": "motorized",
       "label": "Race track car",
@@ -4791,7 +4793,8 @@
         "source_refs": [
           "manual.bally.indianapolis-500.1995.operators-handbook",
           "manual.bally.indianapolis-500.1995.operations-manual",
-          "vpx-script.indianapolis-500-dozer-1-1-rtm"
+          "vpx-script.indianapolis-500-dozer-1-1-rtm",
+          "photo.pinside.indianapolis-500.playfield"
         ],
         "status": "validated"
       },
@@ -6112,7 +6115,7 @@
       "label": "Race Track Motor",
       "physical": {
         "assembly_part_number": "A-20169",
-        "notes": "Printed solenoid/flasher table entry 18 (Flasher). Retained script callback: SolTopCar (spins the race-track car). Printed in the Flasher category but its part is 14-8022 Race Track Gear Motor (A-20169 Race Track Assembly): an upright arched track at the rear of the playfield on which the motor turns a small car around a hub. The retained script spins the Indy_Top car while this output is on; its Indy_up_Flash timer also strobes the IU1-IU5 lights and car shadows as a visual effect of the spinning car. The track's reflector fixtures are wired to G.I. string 02 (see that output). Placement: retained table object Primitive Indy_Top.",
+        "notes": "Printed solenoid/flasher table entry 18 (Flasher). Retained script callback: SolTopCar (spins the race-track car). Printed in the Flasher category but its part is 14-8022 Race Track Gear Motor (A-20169 Race Track Assembly): a flat, level track above the rear of the playfield, under a clear cover, on which the motor turns a small car around a hub. The retained script spins the Indy_Top car while this output is on; its Indy_up_Flash timer also strobes the IU1-IU5 lights and car shadows as a visual effect of the spinning car. The track's reflector fixtures are wired to G.I. string 02 (see that output). Placement: retained table object Primitive Indy_Top.",
         "part_number": "14-8022"
       },
       "provenance": {
@@ -11529,15 +11532,15 @@
       "kind": "gi",
       "label": "Upper Left Playfield",
       "physical": {
-        "notes": "Printed general-illumination string 01 'Upper Left Playfield' (G.I. String 1); printed lamps #44 playfield, #555 backbox. The power driver board connector list (manual printed 3-25) labels J120 'to playfield' and J121 'to insert', the reverse of the handbook table's Playfield/Backbox columns; the handbook's per-string names, the retained script's per-string playfield dispatch and the race-track reflector wiring (G.I. string 02 colours on the playfield) all follow the handbook table, which is recorded. The manual prints no per-string bulb list or count, so the quantity counts playfield sockets only and every coordinate comes from the retained table's GITL collection, which the retained script's UpdateGI dispatches for this string. Distinct bulb-mesh lights are placed once each; excluded: t2 (no bulb mesh). These placements are observed, not validated: no factory source lists the sockets. The printed string also feeds #555 backbox bulbs (backbox connections), which are not placed.",
-        "quantity": 6
+        "notes": "Printed general-illumination string 01 'Upper Left Playfield' (G.I. String 1); printed lamps #44 playfield, #555 backbox. The power driver board connector list (manual printed 3-25) labels J120 'to playfield' and J121 'to insert', the reverse of the handbook table's Playfield/Backbox columns; the handbook's per-string names, the retained script's per-string playfield dispatch and the race-track reflector wiring (G.I. string 02 colours on the playfield) all follow the handbook table, which is recorded. The manual prints no bulb list or count. The bare playfield has 37 lamp-socket holes, and photographs with the general illumination lit show light at every one. Each of the 10 placed here is measured on a flat picture of the bare playfield and checked on photographs. Which string feeds a socket is taken from the string's printed name and the socket's region, and where the retained table has a light near the socket also from its GITL collection. The thin yellow wires between sockets look the same on every string, so no source proves it: the placements stay observed, the count is provisional and no quantity is recorded. The printed string also feeds #555 backbox bulbs (backbox connections), which are not placed."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.indianapolis-500.1995.operators-handbook",
           "manual.bally.indianapolis-500.1995.operations-manual",
           "vpx-script.indianapolis-500-dozer-1-1-rtm",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "photo.pinside.indianapolis-500.playfield"
         ],
         "status": "validated"
       },
@@ -11547,79 +11550,151 @@
             "id": "gi.string-1.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.224097,
-            "y": 0.030382
+            "x": 0.219,
+            "y": 0.064
           },
           {
             "id": "gi.string-1.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.063178,
-            "y": 0.102178
+            "x": 0.076,
+            "y": 0.113
           },
           {
             "id": "gi.string-1.emitter.3",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.366436,
-            "y": 0.139181
+            "x": 0.393,
+            "y": 0.108
           },
           {
             "id": "gi.string-1.emitter.4",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.125718,
-            "y": 0.288231
+            "x": 0.114,
+            "y": 0.271
           },
           {
-            "id": "gi.string-1.emitter.5",
+            "id": "gi.string-1.emitter.7",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.229397,
-            "y": 0.402596
+            "x": 0.124,
+            "y": 0.087
           },
           {
-            "id": "gi.string-1.emitter.6",
+            "id": "gi.string-1.emitter.8",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.07367,
-            "y": 0.036469
+            "x": 0.406,
+            "y": 0.153
+          },
+          {
+            "id": "gi.string-1.emitter.9",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.196,
+            "y": 0.303
+          },
+          {
+            "id": "gi.string-1.emitter.10",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.128,
+            "y": 0.356
+          },
+          {
+            "id": "gi.string-1.emitter.11",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.291,
+            "y": 0.375
+          },
+          {
+            "id": "gi.string-1.emitter.12",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.166,
+            "y": 0.422
           }
         ],
         "status": "observed"
@@ -11652,175 +11727,214 @@
       "kind": "gi",
       "label": "Upper Right Playfield",
       "physical": {
-        "notes": "Printed general-illumination string 02 'Upper Right Playfield' (G.I. String 2); printed lamps #44, #555 playfield. The power driver board connector list (manual printed 3-25) labels J120 'to playfield' and J121 'to insert', the reverse of the handbook table's Playfield/Backbox columns; the handbook's per-string names, the retained script's per-string playfield dispatch and the race-track reflector wiring (G.I. string 02 colours on the playfield) all follow the handbook table, which is recorded. The manual prints no per-string bulb list or count, so the quantity counts playfield sockets only and every coordinate comes from the retained table's GITR collection, which the retained script's UpdateGI dispatches for this string. Distinct bulb-mesh lights are placed once each; excluded: Light14-Light20 and Light22-Light25 duplicates and F16_Lamp3/F16_Lamp4/F16_Lamp5, none of which has a bulb mesh (the F16_Lamp3/4/5 lights are named after flasher 16 but only this string's UpdateGI case drives them). These placements are observed, not validated: no factory source lists the sockets. This string also lights the race track: the A-20169 Race Track Assembly drawing (manual printed 2-29) shows two 04-10094 reflector socket assemblies at the top corners of the arch, each drawn with two reflector cones, with every socket lead labelled ORG and ORG/WHT. ORG is read as this string's Orange return (J121-2) and ORG/WHT as its White-Orange 6.8VAC feed (J121-8); that is an inference, since the connector list prints White-Orange and this manual elsewhere distinguishes reversed colour orders, but it is supported by string 02 being the only string that prints #555 bulbs on the playfield. The drawing prints no bulb count, so the quantity counts the placed sockets only and the race-track bulbs are neither counted nor placed. The retained table lights the track's left corner from this string's collection (F16_Lamp4, no bulb mesh) and strobes separate IU1-IU5 lights with the spinning car (solenoid 18) as an effect.",
-        "quantity": 12
+        "notes": "Printed general-illumination string 02 'Upper Right Playfield' (G.I. String 2); printed lamps #44, #555 playfield. The power driver board connector list (manual printed 3-25) labels J120 'to playfield' and J121 'to insert', the reverse of the handbook table's Playfield/Backbox columns; the handbook's per-string names, the retained script's per-string playfield dispatch and the race-track reflector wiring (G.I. string 02 colours on the playfield) all follow the handbook table, which is recorded. The manual prints no bulb list or count. The bare playfield has 37 lamp-socket holes, and photographs with the general illumination lit show light at every one. Each of the 13 placed here is measured on a flat picture of the bare playfield and checked on photographs. Which string feeds a socket is taken from the string's printed name and the socket's region, and where the retained table has a light near the socket also from its GITR collection. The thin yellow wires between sockets look the same on every string, so no source proves it: the placements stay observed, the count is provisional and no quantity is recorded. The sockets at the front of the right wood island and the right edge (10, 17, 18) are fed by an orange and a whitish wire in an underside photograph, or jumpered to one that is. The table lights 17 with Light38 and 18 with Light37, from its GIB collection instead. This string also lights the race track: the A-20169 Race Track Assembly drawing (manual printed 2-29) labels the leads of both 04-10094 reflector fixtures ORG and ORG/WHT, and photographs show the orange and white-orange wires, with a yellow jumper, on two sockets with a reflector each at each fixture. Those 4 bulbs come on top of the 13 sockets and are not placed: the fixtures stand in front of the track, above the playfield, and their sockets swivel."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.indianapolis-500.1995.operators-handbook",
           "manual.bally.indianapolis-500.1995.operations-manual",
           "vpx-script.indianapolis-500-dozer-1-1-rtm",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "photo.pinside.indianapolis-500.playfield"
         ],
         "status": "validated"
       },
       "spatial": {
         "placements": [
           {
-            "id": "gi.string-2.emitter.1",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.734118,
-            "y": 0.298988
-          },
-          {
-            "id": "gi.string-2.emitter.2",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.840864,
-            "y": 0.21139
-          },
-          {
-            "id": "gi.string-2.emitter.3",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.624281,
-            "y": 0.210535
-          },
-          {
             "id": "gi.string-2.emitter.4",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.590822,
-            "y": 0.123598
+            "x": 0.59,
+            "y": 0.126
           },
           {
             "id": "gi.string-2.emitter.5",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.865267,
-            "y": 0.124358
+            "x": 0.866,
+            "y": 0.126
           },
           {
             "id": "gi.string-2.emitter.6",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.776838,
-            "y": 0.124358
+            "x": 0.774,
+            "y": 0.126
           },
           {
             "id": "gi.string-2.emitter.7",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.683497,
-            "y": 0.124358
+            "x": 0.682,
+            "y": 0.126
           },
           {
             "id": "gi.string-2.emitter.8",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.745509,
-            "y": 0.345287
-          },
-          {
-            "id": "gi.string-2.emitter.9",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.581801,
-            "y": 0.327265
+            "x": 0.723,
+            "y": 0.347
           },
           {
             "id": "gi.string-2.emitter.10",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.857525,
-            "y": 0.414901
-          },
-          {
-            "id": "gi.string-2.emitter.11",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.884735,
-            "y": 0.259732
+            "x": 0.859,
+            "y": 0.41
           },
           {
             "id": "gi.string-2.emitter.12",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.927048,
-            "y": 0.027571
+            "x": 0.929,
+            "y": 0.027
+          },
+          {
+            "id": "gi.string-2.emitter.13",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.522,
+            "y": 0.134
+          },
+          {
+            "id": "gi.string-2.emitter.14",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.568,
+            "y": 0.151
+          },
+          {
+            "id": "gi.string-2.emitter.15",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.663,
+            "y": 0.264
+          },
+          {
+            "id": "gi.string-2.emitter.16",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.815,
+            "y": 0.352
+          },
+          {
+            "id": "gi.string-2.emitter.17",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.958,
+            "y": 0.458
+          },
+          {
+            "id": "gi.string-2.emitter.18",
+            "provenance": {
+              "source_refs": [
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.929,
+            "y": 0.501
           }
         ],
         "status": "observed"
@@ -11853,15 +11967,15 @@
       "kind": "gi",
       "label": "Lower Playfield",
       "physical": {
-        "notes": "Printed general-illumination string 03 'Lower Playfield' (G.I. String 3); printed lamps #44 playfield, #555 backbox. The power driver board connector list (manual printed 3-25) labels J120 'to playfield' and J121 'to insert', the reverse of the handbook table's Playfield/Backbox columns; the handbook's per-string names, the retained script's per-string playfield dispatch and the race-track reflector wiring (G.I. string 02 colours on the playfield) all follow the handbook table, which is recorded. The manual prints no per-string bulb list or count, so the quantity counts playfield sockets only and every coordinate comes from the retained table's GIB collection, which the retained script's UpdateGI dispatches for this string. Distinct bulb-mesh lights are placed once each; excluded: Light2, Light4, Light5, Light41, Light59 (no bulb mesh) and the 500-unit ambient fills Light11 and Light64. These placements are observed, not validated: no factory source lists the sockets. The printed string also feeds #555 backbox bulbs (backbox connections), which are not placed.",
-        "quantity": 25
+        "notes": "Printed general-illumination string 03 'Lower Playfield' (G.I. String 3); printed lamps #44 playfield, #555 backbox. The power driver board connector list (manual printed 3-25) labels J120 'to playfield' and J121 'to insert', the reverse of the handbook table's Playfield/Backbox columns; the handbook's per-string names, the retained script's per-string playfield dispatch and the race-track reflector wiring (G.I. string 02 colours on the playfield) all follow the handbook table, which is recorded. The manual prints no bulb list or count. The bare playfield has 37 lamp-socket holes, and photographs with the general illumination lit show light at every one. Each of the 14 placed here is measured on a flat picture of the bare playfield and checked on photographs. Which string feeds a socket is taken from the string's printed name and the socket's region, and where the retained table has a light near the socket also from its GIB collection. The thin yellow wires between sockets look the same on every string, so no source proves it: the placements stay observed, the count is provisional and no quantity is recorded. The sockets counted here are those of the front, of the left edge up to LIGHT LOCK and beside the right light-up target. The printed string also feeds #555 backbox bulbs (backbox connections), which are not placed."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.indianapolis-500.1995.operators-handbook",
           "manual.bally.indianapolis-500.1995.operations-manual",
           "vpx-script.indianapolis-500-dozer-1-1-rtm",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "photo.pinside.indianapolis-500.playfield"
         ],
         "status": "validated"
       },
@@ -11871,326 +11985,211 @@
             "id": "gi.string-3.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.061671,
-            "y": 0.514521
-          },
-          {
-            "id": "gi.string-3.emitter.2",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.064472,
-            "y": 0.605562
+            "x": 0.051,
+            "y": 0.562
           },
           {
             "id": "gi.string-3.emitter.3",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.079878,
-            "y": 0.689435
+            "x": 0.071,
+            "y": 0.656
           },
           {
             "id": "gi.string-3.emitter.4",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.218645,
-            "y": 0.813879
+            "x": 0.224,
+            "y": 0.816
           },
           {
             "id": "gi.string-3.emitter.5",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.150194,
-            "y": 0.855929
+            "x": 0.148,
+            "y": 0.856
           },
           {
             "id": "gi.string-3.emitter.6",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.216061,
-            "y": 0.87676
+            "x": 0.216,
+            "y": 0.878
           },
           {
             "id": "gi.string-3.emitter.7",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.189089,
-            "y": 0.780714
+            "x": 0.189,
+            "y": 0.775
           },
           {
             "id": "gi.string-3.emitter.8",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.72602,
-            "y": 0.771979
+            "x": 0.725,
+            "y": 0.775
           },
           {
             "id": "gi.string-3.emitter.9",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.767077,
-            "y": 0.857253
+            "x": 0.764,
+            "y": 0.856
           },
           {
             "id": "gi.string-3.emitter.10",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.69867,
-            "y": 0.814955
+            "x": 0.689,
+            "y": 0.816
           },
           {
             "id": "gi.string-3.emitter.11",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.710485,
-            "y": 0.876011
+            "x": 0.697,
+            "y": 0.878
           },
           {
             "id": "gi.string-3.emitter.12",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.039262,
-            "y": 0.43535
-          },
-          {
-            "id": "gi.string-3.emitter.13",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.986155,
-            "y": 0.37801
-          },
-          {
-            "id": "gi.string-3.emitter.14",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.971728,
-            "y": 0.449045
-          },
-          {
-            "id": "gi.string-3.emitter.15",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.929758,
-            "y": 0.537982
-          },
-          {
-            "id": "gi.string-3.emitter.16",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.931507,
-            "y": 0.602085
-          },
-          {
-            "id": "gi.string-3.emitter.17",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.929758,
-            "y": 0.672928
-          },
-          {
-            "id": "gi.string-3.emitter.18",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.214237,
-            "y": 0.786372
-          },
-          {
-            "id": "gi.string-3.emitter.19",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.702383,
-            "y": 0.787964
+            "x": 0.045,
+            "y": 0.459
           },
           {
             "id": "gi.string-3.emitter.20",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.082496,
-            "y": 0.61564
-          },
-          {
-            "id": "gi.string-3.emitter.21",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.139834,
-            "y": 0.571961
+            "x": 0.087,
+            "y": 0.614
           },
           {
             "id": "gi.string-3.emitter.22",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.856922,
-            "y": 0.628973
+            "x": 0.865,
+            "y": 0.618
           },
           {
-            "id": "gi.string-3.emitter.23",
+            "id": "gi.string-3.emitter.26",
             "provenance": {
               "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
+                "photo.pinside.indianapolis-500.playfield",
+                "human-review.indianapolis-500.photo-register",
+                "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.290275,
-            "y": 0.900529
-          },
-          {
-            "id": "gi.string-3.emitter.24",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.627343,
-            "y": 0.900529
-          },
-          {
-            "id": "gi.string-3.emitter.25",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.indianapolis-500-dozer-1-1-rtm"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.947078,
-            "y": 0.669593
+            "x": 0.852,
+            "y": 0.666
           }
         ],
         "status": "observed"
@@ -12579,7 +12578,7 @@
           "method": "manual",
           "path": "evidence/excerpts/bally.indianapolis-500.1995/race-track-assembly.md",
           "reviewed": true,
-          "sha256": "9280efcff79e917728242625486dcb26e674caa38b246cc9025b64c70de04674",
+          "sha256": "561741c967c02dde3c32a2ec23a796bc9b79a39e3f78082686213bed721111bd",
           "transcribed_by": "curator, read from the native-resolution render"
         },
         {
@@ -12599,11 +12598,11 @@
           "image": "evidence/excerpts/bally.indianapolis-500.1995/race-track-wiring-drawing.webp",
           "image_derivation": "indy500manualfull.original-scan.pdf page 103, crop box 0.55,0.22,0.99,0.53, scanned page rendered at its native resolution (embedded image xref 612, 2544px across 8.47in), rendered at 300 dpi, grayscale, 1120x1023 WebP quality 80",
           "image_sha256": "e676b9c521917f55f9994f7934138c13c47a60570bdea3b9fef3634f4c730068",
-          "locator": "PDF page 103, printed page 2-29, A-20169 Race Track Assembly front view with the reflector socket leads",
+          "locator": "PDF page 103, printed page 2-29, A-20169 Race Track Assembly view from above with the reflector socket leads",
           "method": "manual",
           "path": "evidence/excerpts/bally.indianapolis-500.1995/race-track-wiring-drawing.md",
           "reviewed": true,
-          "sha256": "c7fd914cd35dc890f9285570f974242ada218e917e446459139ed19d7cce636e",
+          "sha256": "062ef6ead4d3f751890c0bb97090b687e75e914446408aa0b69cc540799b6642",
           "transcribed_by": "curator, read from the native-resolution render"
         },
         {
@@ -12717,6 +12716,36 @@
       "rights": "NOASSERTION",
       "sha256": "3398dc8c812b952bfb0ce6ed31fad6ff81657652e7adb062bef2d03b6253ed7e",
       "uri": "https://github.com/sverrewl/vpxtable_scripts/blob/0c036bb61b4b4e8c778c37559f6795df8cd1521e/Indianapolis%20500%20%28Bally%201995%29%20v1.36.vbs"
+    },
+    {
+      "acquired_at": "2026-12-24T13:15:53Z",
+      "attribution": "Contributors to the Pinside Indianapolis 500 topic and machine gallery",
+      "excerpts": [
+        {
+          "id": "excerpt.indianapolis-500.playfield-photographs",
+          "locator": "Twelve photographs, by the image key in their address",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.indianapolis-500.1995/playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "048acaf7d64e6d3c774a6acc4e78c128d099fd0678adfd1fce6bd6a1bd2da1d1",
+          "transcribed_by": "curator, described from the photographs"
+        }
+      ],
+      "id": "photo.pinside.indianapolis-500.playfield",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of several owners' machines in the Pinside topic \"Indianapolis 500 Owners thread\", and one from Pinside's machine gallery (https://pinside.com/pinball/machine/indianapolis-500/gallery): a bare factory playfield, playfields without ramps and plastics with the general illumination lit and unlit, wired undersides and the race track. The twelve used and their direct addresses are retained as external:pinmame-review-artifacts/indianapolis-500/gi-photos, external evidence manifest SHA-256 7e42bf2c8412612e65d3da01f81d1013d714aa35d021a2ecc6b0a2d95923af50.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/indianapolis-500-owners-thread-everyone-welcome/gallery"
+    },
+    {
+      "attribution": "PinMAME game definitions contributors",
+      "id": "human-review.indianapolis-500.photo-register",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pixel reads of the lamp-socket holes, the bulbs and the control parts on the flat playfield picture and three of those photographs, fitted by tools/playfield_register.py: every position is measured on the flat picture and confirmed on at least one photograph within 0.0125 of the playfield, inside its controls.",
+      "sha256": "a3357a904d3fa7d8281b5b9260609047cfb70135d37fa537f373ed44c53ab372",
+      "uri": "internal:tools/seeds/bally/indianapolis-500-1995-photo-register.json"
     }
   ]
 }

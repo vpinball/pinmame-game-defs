@@ -1,16 +1,16 @@
-# Bally Indianapolis 500 (1995) — A-20169 Race Track Assembly, front view with reflector wiring
+# Bally Indianapolis 500 (1995) — A-20169 Race Track Assembly, view from above with reflector wiring
 
 Source: Midway Manufacturing Company *Indianapolis 500* operations manual (152-page image-only scan,
 IPDB machine 2853 file `indy500manualfull.pdf`; the untouched download is retained as
-`indy500manualfull.original-scan.pdf`), PDF page 103, printed page 2-29, the right-hand (front) view
-of the race-track drawing. Read from the native 300 dpi render. This is a drawing, so the crop is the
+`indy500manualfull.original-scan.pdf`), PDF page 103, printed page 2-29, the right-hand view
+of the race-track drawing, which shows the track from above. Read from the native 300 dpi render. This is a drawing, so the crop is the
 evidence; the transcription lists what it labels.
 
 Labels visible in the crop:
 
-- The arched race track weldment, with callout `18` (Decal - Racetrack) on its face and the small car
-  on its hub near the top of the arch.
-- Two reflector fixtures at the top corners of the arch. Callout `3` (04-10094 Reflector Socket
+- The race track weldment, its rounded end (the player's side) at the top of the page, with callout `18` (Decal - Racetrack) on its face and the small car
+  on its hub near the rounded end.
+- Two reflector fixtures at the corners of the rounded end. Callout `3` (04-10094 Reflector Socket
   Assembly) points at the left fixture; callout `8` (8-32 x 1/2" machine screw) points at the right
   fixture's mounting screw. Each fixture is drawn with two reflector cones on one socket bracket.
 - At **each** fixture, two leads are labelled `ORG` and `ORG/WHT`, and callout `16`

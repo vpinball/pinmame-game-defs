@@ -15,17 +15,20 @@ import os
 from pathlib import Path
 from typing import Any
 
+import playfield_register
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
 
 ROOT = Path(__file__).resolve().parents[1]
-# Kept partial: the manual prints no general-illumination bulb list, so the playfield G.I. emitters
-# come only from the retained table's G.I. collections and stay `observed`; the race-track reflector
-# bulbs have no printed count; and switches 54 and 75 fail the factory switch-drawing check.
+# Kept partial: photographs place every playfield G.I. socket, but nothing traces each one to its string,
+# so the sockets stay `observed`; the four race-track reflector bulbs are counted but not placed; and
+# switch 75 fails the factory switch-drawing check.
 PARTIAL_PATH = ROOT / "machines/partial/bally/indianapolis-500-1995.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/bally/indianapolis-500-1995.json"
 DEFINITION_PATH = PARTIAL_PATH
 SEED_PATH = ROOT / "tools/seeds/bally/indianapolis-500-1995.json"
+REGISTER_SEED_RELATIVE = "tools/seeds/bally/indianapolis-500-1995-photo-register.json"
+REGISTER_SEED_PATH = ROOT / REGISTER_SEED_RELATIVE
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/bally/indianapolis-500-1995.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/bally/indianapolis-500-1995.md"
 EXCERPT_DIRECTORY = ROOT / "evidence/excerpts/bally.indianapolis-500.1995"
@@ -41,6 +44,8 @@ VPX_TABLE_SOURCE = "vpx-table.indianapolis-500-dozer-1-1-rtm"
 VPX_SCRIPT_SOURCE = "vpx-script.indianapolis-500-dozer-1-1-rtm"
 VPX_EXTRACTION_SOURCE = "vpx-extraction.indianapolis-500-dozer-1-1-rtm"
 VPW_SCRIPT_SOURCE = "vpx-script.indianapolis-500-vpw-1-36"
+PHOTO_SOURCE = "photo.pinside.indianapolis-500.playfield"
+REGISTER_SOURCE = "human-review.indianapolis-500.photo-register"
 
 HANDBOOK_SHA256 = "537bf77824588e57e34b58a995611b850b25a0445ea2d8b9401a2fd9c50ffdda"
 MANUAL_SHA256 = "89d0cb19701e21b6136d073a270d774c2304775655fe29e70e6b802f657df808"
@@ -193,7 +198,6 @@ SWITCH_OBJECTS = {
 # least squares and applies one rule: a measured placement agrees when its callout reaches the same
 # physical feature within 0.07 normalized units, inclusive; any read above the limit keeps it observed.
 OBSERVED_SWITCHES = {
-	54: "The handbook switch-location drawing's callout 54 ends 0.075 normalized from this wall's centre through the refitted drawing transform (external:pinmame-review-artifacts/indianapolis-500/manual-reconciliation.md), above the 0.07 limit, although it points at the same rubber switch beside the lower kicker.",
 	75: "The handbook switch-location drawing's callout 75 ends at the right ramp's entrance posts, 0.064-0.078 normalized from this trigger on three reads through the refitted transform (external:pinmame-review-artifacts/indianapolis-500/manual-reconciliation.md), above the 0.07 limit on one of them.",
 }
 SWITCH_PROJECTIONS = {
@@ -392,33 +396,144 @@ GI_STRINGS = {
 	4: ("Backbox Title", "J120-6 (Backbox)", "Q12", "J120-11 (Backbox)", "Wht-Vio", "#555 backbox"),
 }
 GI_COLLECTIONS = {0: "GITL", 1: "GITR", 2: "GIB"}
-# Distinct bulb-mesh Light members of each G.I. collection; co-located duplicates share one entry
-# (review-artifacts/indianapolis-500/gi-emitters.txt).
-GI_POSITIONS = {
-	0: [
-		(0.224097, 0.030382), (0.063178, 0.102178), (0.366436, 0.139181), (0.125718, 0.288231),
-		(0.229397, 0.402596), (0.07367, 0.036469),
-	],
-	1: [
-		(0.734118, 0.298988), (0.840864, 0.21139), (0.624281, 0.210535), (0.590822, 0.123598),
-		(0.865267, 0.124358), (0.776838, 0.124358), (0.683497, 0.124358), (0.745509, 0.345287),
-		(0.581801, 0.327265), (0.857525, 0.414901), (0.884735, 0.259732), (0.927048, 0.027571),
-	],
-	2: [
-		(0.061671, 0.514521), (0.064472, 0.605562), (0.079878, 0.689435), (0.218645, 0.813879),
-		(0.150194, 0.855929), (0.216061, 0.87676), (0.189089, 0.780714), (0.72602, 0.771979),
-		(0.767077, 0.857253), (0.69867, 0.814955), (0.710485, 0.876011), (0.039262, 0.43535),
-		(0.986155, 0.37801), (0.971728, 0.449045), (0.929758, 0.537982), (0.931507, 0.602085),
-		(0.929758, 0.672928), (0.214237, 0.786372), (0.702383, 0.787964), (0.082496, 0.61564),
-		(0.139834, 0.571961), (0.856922, 0.628973), (0.290275, 0.900529), (0.627343, 0.900529),
-		(0.947078, 0.669593),
-	],
+# The placement numbers of each string's sockets and the hole each stands in. A number up to 7, 12 and 25 is that of the retained table's light that
+# stands for the socket (gi_light_sockets). The gaps are lights with no socket of their own. Higher numbers are sockets without such a
+# light, and the two right-edge sockets that the table's GIB collection lights although their feed is string 2's.
+GI_HOLES = {
+	0: {1: "h0", 2: "h3", 3: "h5", 4: "h16", 7: "h2", 8: "h6", 9: "h17", 10: "h18", 11: "h20", 12: "h21"},
+	1: {
+		4: "h10", 5: "h13", 6: "h12", 7: "h11", 8: "h24", 10: "h28", 12: "h14", 13: "h8", 14: "h9", 15: "h15", 16: "h25",
+		17: "h29", 18: "h30",
+	},
+	2: {
+		1: "h23", 3: "h34", 4: "h39", 5: "h40", 6: "h41", 7: "h37", 8: "h47", 9: "h50", 10: "h49", 11: "h51", 12: "h22",
+		20: "h32", 22: "h43", 26: "h45",
+	},
 }
-GI_EXCLUDED = {
-	0: "t2 (no bulb mesh)",
-	1: "Light14-Light20 and Light22-Light25 duplicates and F16_Lamp3/F16_Lamp4/F16_Lamp5, none of which has a bulb mesh (the F16_Lamp3/4/5 lights are named after flasher 16 but only this string's UpdateGI case drives them)",
-	2: "Light2, Light4, Light5, Light41, Light59 (no bulb mesh) and the 500-unit ambient fills Light11 and Light64",
+# Sockets whose bulb a photograph shows, but too indistinctly for a pixel read within the limit: photograph, its digest, holes.
+GI_BULBS_WITHOUT_READ = (
+	("606c00f2e2b4", "34966074db2ec9e83cfbcaced4a0bd1468d3b2a4f984f9bf08235ee95c31757a", {"h6", "h8", "h9", "h10", "h14"}),
+	("f587fc9dfcef", "6a0a79ece882776975341882cd6f5d4df3811137508c282e255803c3bafb5ae5", {"h45"}),
+)
+# The two reflector fixtures of the race track, with two sockets each.
+RACE_TRACK_BULBS = 4
+# The bulb-mesh lights of the table's G.I. collections in placement-number order; co-located duplicates share one entry
+# (review-artifacts/indianapolis-500/gi-emitters.txt). GITL names Light47 and Light48 twice each: the second Light48 stands beside
+# the first, and the second Light47, at the rear left corner, comes last because it was not published with the first six.
+GI_LIGHTS = {
+	0: (
+		("Light48", 0.224097, 0.030382), ("Light47", 0.063178, 0.102178), ("Light61", 0.366436, 0.139181), ("Light62", 0.125718, 0.288231),
+		("Light49", 0.229397, 0.402596), ("Light50", 0.07367, 0.036469), ("Light47__1", 0.087921, 0.063496),
+	),
+	1: (
+		("Light33", 0.734118, 0.298988), ("Light32", 0.840864, 0.21139), ("Light31", 0.624281, 0.210535), ("Light22", 0.590822, 0.123598),
+		("Light16", 0.865267, 0.124358), ("Light15", 0.776838, 0.124358), ("Light14", 0.683497, 0.124358), ("Light42", 0.745509, 0.345287),
+		("Light43", 0.581801, 0.327265), ("Light44", 0.857525, 0.414901), ("Light45", 0.884735, 0.259732), ("Light51", 0.927048, 0.027571),
+	),
+	2: (
+		("Light28", 0.061671, 0.514521), ("Light27", 0.064472, 0.605562), ("Light34", 0.079878, 0.689435), ("light13", 0.218645, 0.813879),
+		("light12", 0.150194, 0.855929), ("light8", 0.216061, 0.87676), ("light21", 0.189089, 0.780714), ("light63", 0.72602, 0.771979),
+		("Light3", 0.767077, 0.857253), ("light60", 0.69867, 0.814955), ("light71", 0.710485, 0.876011), ("Light35", 0.039262, 0.43535),
+		("Light39", 0.986155, 0.37801), ("Light38", 0.971728, 0.449045), ("Light37", 0.929758, 0.537982), ("Light36", 0.931507, 0.602085),
+		("Light40", 0.929758, 0.672928), ("Light52", 0.214237, 0.786372), ("Light53", 0.702383, 0.787964), ("light26", 0.082496, 0.61564),
+		("light10", 0.139834, 0.571961), ("light54", 0.856922, 0.628973), ("Light55", 0.290275, 0.900529), ("Light56", 0.627343, 0.900529),
+		("Light46", 0.947078, 0.669593),
+	),
 }
+# The sockets an underside photograph shows on an orange feed, or jumpered to one that is: string 2's colour.
+GI_ORANGE_FED = {"h28", "h29", "h30"}
+
+
+# The register as it was checked against the photographs: their digests, every pixel read, the matches and the descriptions.
+REGISTER_SEED_SHA256 = "a3357a904d3fa7d8281b5b9260609047cfb70135d37fa537f373ed44c53ab372"
+
+
+def register_seed() -> dict[str, Any]:
+	"""The photo register; a changed read or photograph needs a new look at the photographs, and then a new digest."""
+	seed = load_json(REGISTER_SEED_PATH)
+	if hashlib.sha256(canonical_bytes(seed)).hexdigest() != REGISTER_SEED_SHA256:
+		raise RuntimeError("Indianapolis 500 photo register differs from the one checked against the photographs")
+	return seed
+
+
+def gi_light_sockets(seed: dict[str, Any]) -> dict[str, str]:
+	"""The hole each table light stands for: a light belongs to its nearest socket hole within 0.05, and a hole keeps the nearest of its lights."""
+	page = seed["pages"]["scan"]
+	holes = {
+		item["read"]: tuple(value / size for value, size in zip(page["reads"][item["read"]]["pixel"], (page["image"]["width"], page["image"]["height"])))
+		for name, item in seed["positions"].items() if name.startswith("gi.")
+	}
+	claims: dict[str, list[tuple[float, str]]] = {}
+	for lights in GI_LIGHTS.values():
+		for light, x, y in lights:
+			offset, hole = min((playfield_register.distance((x, y), point), hole) for hole, point in holes.items())
+			if offset <= 0.05:
+				claims.setdefault(hole, []).append((offset, light))
+	return {min(found)[1]: hole for hole, found in claims.items()}
+
+
+def photo_register(seed: dict[str, Any] | None = None) -> dict[str, Any]:
+	"""Evaluate the photo register; refuse a position its photographs do not enclose and a hole census that differs from the sockets."""
+	seed = register_seed() if seed is None else seed
+	result = playfield_register.evaluate(seed, {"sw54": SWITCH_POSITIONS[54]})
+	loose = sorted(name for name, item in result["positions"].items() if not item["enclosed"])
+	if loose:
+		raise RuntimeError(f"Indianapolis 500 photo-register positions outside their controls: {loose}")
+	expected = sorted([f"gi.string-{address + 1}.emitter.{number}" for address, numbers in GI_HOLES.items() for number in numbers] + ["switch.matrix-54.sensor"])
+	filled = sorted(hole["position"] for hole in result["open_holes"] if "position" in hole)
+	if filled != expected or sorted(result["positions"]) != expected:
+		raise RuntimeError(f"Indianapolis 500 hole census and sockets differ: {sorted(set(filled) ^ set(expected)) or 'a socket is listed twice'}")
+	holes = {f"gi.string-{address + 1}.emitter.{number}": hole for address, numbers in GI_HOLES.items() for number, hole in numbers.items()}
+	holes["switch.matrix-54.sensor"] = "h26"
+	census = {hole["position"]: (hole["page"], hole["pixel"]) for hole in seed["open_holes"] if "position" in hole}
+	for name, hole in holes.items():
+		item = seed["positions"][name]
+		if item["read"] != hole:
+			raise RuntimeError(f"Indianapolis 500 {name} stands in hole {hole}, not {item['read']}")
+		if census[name] != (item["page"], seed["pages"][item["page"]]["reads"][hole]["pixel"]):
+			raise RuntimeError(f"Indianapolis 500 {name} is measured beside the hole the census gives it")
+	leaf = {check["page"]: check for check in result["positions"]["switch.matrix-54.sensor"]["checks"] if "page" in check}
+	if not all(check["enclosed"] for check in leaf.values()):
+		raise RuntimeError("Indianapolis 500 switch 54 has a photograph whose controls do not enclose its leaf")
+	# The hole is 25 x 23 pixels on the scan, so a read further than half its shorter side from the centre may stand on wood.
+	if leaf["rear-right"]["offset"] > 0.0056:
+		raise RuntimeError("Indianapolis 500 switch 54 has its leaf read outside its hole")
+	# A drilled hole is no socket by itself: a photograph must show its bulb, by a pixel read or as the seed describes.
+	described = {
+		name: (f"indianapolis-500/gi-photos/{photo}.jpg", sha256)
+		for photo, sha256, seen in GI_BULBS_WITHOUT_READ for name, hole in holes.items() if hole in seen
+	}
+	recorded = {name: (bulb["path"], bulb["sha256"]) for name, bulb in seed["bulbs_without_read"].items() if bulb.get("seen", "").strip()}
+	if recorded != described:
+		raise RuntimeError(f"Indianapolis 500 bulbs described from the wrong photograph or not at all: {sorted(name for name in {*recorded, *described} if recorded.get(name) != described.get(name))}")
+	bulbless = sorted(
+		name for name, item in seed["positions"].items()
+		if name.startswith("gi.") and name not in seed["bulbs_without_read"] and not any(check.get("page") in {"lit", "rear-right"} for check in item["checks"])
+	)
+	if bulbless:
+		raise RuntimeError(f"Indianapolis 500 sockets without a photographed bulb: {bulbless}")
+	return result
+
+
+def sensor_offset() -> float:
+	"""How far the hole of the Ten Point leaf switch lies from the table's wall."""
+	checks = photo_register()["positions"]["switch.matrix-54.sensor"]["checks"]
+	return next(check["offset"] for check in checks if check.get("object") == "sw54")
+
+
+def gi_placements(address: int) -> dict[str, Any]:
+	"""The measured sockets of one playfield string. Their places are measured; their string is not proven, so they stay observed."""
+	positions = photo_register()["positions"]
+	placements = []
+	for number in GI_HOLES[address]:
+		name = f"gi.string-{address + 1}.emitter.{number}"
+		placements.append(
+			{
+				"id": name, "role": "emitter", "space": "playfield", "x": positions[name]["x"], "y": positions[name]["y"],
+				"provenance": provenance(PHOTO_SOURCE, REGISTER_SOURCE, VPX_EXTRACTION_SOURCE, status="observed"),
+			}
+		)
+	return {"status": "observed", "placements": placements}
 
 
 def _file_sha256(path: Path) -> str:
@@ -530,7 +645,7 @@ MANUAL_EXCERPTS = (
 	("turbo-motor-assembly", "PDF page 97, printed page 2-23, A-20038 Turbo Motor Assembly parts table", "indy500manualfull.original-scan.pdf page 97, crop box 0.49,0.1,0.98,0.52, scanned page rendered at its native resolution (embedded image xref 576, 2544px across 8.47in), rendered at 241 dpi, capped to 1000px wide, grayscale, 1000x1111 WebP quality 80"),
 	("race-track-assembly", "PDF page 103, printed page 2-29, A-20169 Race Track Assembly parts table", "indy500manualfull.original-scan.pdf page 103, crop box 0.08,0.63,0.97,0.84, scanned page rendered at its native resolution (embedded image xref 612, 2544px across 8.47in), rendered at 186 dpi, capped to 1400px wide, grayscale, 1401x429 WebP quality 80"),
 	("turbo-multiball-rules", "PDF page 17, game rules, TURBO MULTI-BALL paragraph", "indy500manualfull.original-scan.pdf page 17, crop box 0.08,0.1,0.95,0.27, scanned page rendered at its native resolution (embedded image xref 96, 2544px across 8.47in), rendered at 217 dpi, capped to 1600px wide, grayscale, 1601x406 WebP quality 80"),
-	("race-track-wiring-drawing", "PDF page 103, printed page 2-29, A-20169 Race Track Assembly front view with the reflector socket leads", "indy500manualfull.original-scan.pdf page 103, crop box 0.55,0.22,0.99,0.53, scanned page rendered at its native resolution (embedded image xref 612, 2544px across 8.47in), rendered at 300 dpi, grayscale, 1120x1023 WebP quality 80"),
+	("race-track-wiring-drawing", "PDF page 103, printed page 2-29, A-20169 Race Track Assembly view from above with the reflector socket leads", "indy500manualfull.original-scan.pdf page 103, crop box 0.55,0.22,0.99,0.53, scanned page rendered at its native resolution (embedded image xref 612, 2544px across 8.47in), rendered at 300 dpi, grayscale, 1120x1023 WebP quality 80"),
 	("flasher-wiring", "PDF page 125, printed page 3-7, FLASHER WIRING", "indy500manualfull.original-scan.pdf page 125, crop box 0.1,0.08,0.95,0.86, scanned page rendered at its native resolution (embedded image xref 744, 2544px across 8.47in), rendered at 194 dpi, capped to 1400px wide, grayscale, 1401x1665 WebP quality 80"),
 	("power-driver-connectors-3-25-left", "PDF page 143, printed page 3-25, power driver board connectors J113-J120", "indy500manualfull.original-scan.pdf page 143, crop box 0.09,0.07,0.53,0.82, scanned page rendered at its native resolution (embedded image xref 852, 2544px across 8.47in), rendered at 134 dpi, capped to 500px wide, grayscale, 501x1104 WebP quality 80"),
 	("power-driver-connectors-3-25-right", "PDF page 143, printed page 3-25, power driver board connectors J121-J129", "indy500manualfull.original-scan.pdf page 143, crop box 0.52,0.07,0.9,0.85, scanned page rendered at its native resolution (embedded image xref 852, 2544px across 8.47in), rendered at 155 dpi, capped to 500px wide, grayscale, 501x1330 WebP quality 80"),
@@ -719,6 +834,46 @@ def source_records() -> list[dict[str, Any]]:
 			"attribution": "JPSalas, Dorsola, Dozer and TastyWasps (VPW); corpus by sverrewl",
 			"rights": "NOASSERTION",
 		},
+		{
+			"id": PHOTO_SOURCE,
+			"kind": "human_review",
+			"uri": "https://pinside.com/pinball/forum/topic/indianapolis-500-owners-thread-everyone-welcome/gallery",
+			"acquired_at": "2026-12-24T13:15:53Z",
+			"locator": (
+				"Photographs of several owners' machines in the Pinside topic \"Indianapolis 500 Owners thread\", and one from Pinside's "
+				"machine gallery (https://pinside.com/pinball/machine/indianapolis-500/gallery): a bare factory playfield, playfields without "
+				"ramps and plastics with the general illumination lit and unlit, wired undersides and the race track. The twelve used "
+				"and their direct addresses are retained as external:pinmame-review-artifacts/indianapolis-500/gi-photos, external "
+				f"evidence manifest SHA-256 {register_seed()['retained_artifacts']['manifest_sha256']}."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Contributors to the Pinside Indianapolis 500 topic and machine gallery",
+			"rights": "Rights not asserted; retained locally for curation and not redistributed",
+			"excerpts": [
+				{
+					"id": "excerpt.indianapolis-500.playfield-photographs",
+					"locator": "Twelve photographs, by the image key in their address",
+					"path": f"{EXCERPT_PREFIX}/playfield-photographs.md",
+					"sha256": _text_sha256(EXCERPT_DIRECTORY / "playfield-photographs.md"),
+					"method": "manual",
+					"transcribed_by": "curator, described from the photographs",
+					"reviewed": True,
+				}
+			],
+		},
+		{
+			"id": REGISTER_SOURCE,
+			"kind": "human_review",
+			"uri": f"internal:{REGISTER_SEED_RELATIVE}",
+			"sha256": _file_sha256(REGISTER_SEED_PATH),
+			"locator": (
+				"Pixel reads of the lamp-socket holes, the bulbs and the control parts on the flat playfield picture and three of those "
+				"photographs, fitted by tools/playfield_register.py: every position is measured on the flat picture and confirmed on "
+				"at least one photograph within 0.0125 of the playfield, inside its controls."
+			),
+			"license": "NOASSERTION",
+			"attribution": "PinMAME game definitions contributors",
+		},
 	]
 
 
@@ -786,7 +941,11 @@ def _switch_notes(address: int, column: int, row: int) -> str:
 	if address in {26, 27}:
 		notes += " The slingshot kicker switch (SW-1A-114) and the separate score switch (SW-1A-120) share this address."
 	if address == 54:
-		notes += " Rubber-mounted scoring switch; the retained script pulses it from the sw54 wall's Slingshot event."
+		notes += (
+			" Leaf switch behind a rubber; the retained script pulses it from the sw54 wall's Slingshot event. Photographs of the "
+			f"rear right show its blade standing in a hole of its own, {sensor_offset():.3f} normalized from this wall's centre. The "
+			"handbook's callout 54 ends 0.075 away, over that drawing's 0.07 limit, but it points at the same rubber."
+		)
 	if address == 24:
 		notes += (
 			" Physical part 5643-09112-00 is a permanently closed link that proves the matrix is connected; pinned "
@@ -868,6 +1027,8 @@ def input_devices() -> list[dict[str, Any]]:
 					extra["initial_active"] = True
 			else:
 				coordinate_refs = (VPX_TABLE_SOURCE, HANDBOOK_SOURCE) if address in SWITCH_PROJECTIONS else (VPX_TABLE_SOURCE,)
+				if address == 54:
+					coordinate_refs += (PHOTO_SOURCE, REGISTER_SOURCE)
 				status = "observed" if address in OBSERVED_SWITCHES else "validated"
 				if address in OBSERVED_SWITCHES:
 					physical["notes"] += " " + OBSERVED_SWITCHES[address] + " The placement stays observed."
@@ -971,8 +1132,8 @@ def _solenoid_notes(address: int, printed_type: str) -> str:
 	if address == 18:
 		notes += (
 			" Printed in the Flasher category but its part is 14-8022 Race Track Gear Motor (A-20169 Race Track "
-			"Assembly): an upright arched track at the rear of the playfield on which the motor turns a small car "
-			"around a hub. The retained script spins the Indy_Top car while this output is on; its Indy_up_Flash timer also strobes the IU1-IU5 lights and car shadows as a visual effect of the spinning car. The track's reflector fixtures are wired to G.I. string 02 (see that output)."
+			"Assembly): a flat, level track above the rear of the playfield, under a clear cover, on which the motor turns a "
+			"small car around a hub. The retained script spins the Indy_Top car while this output is on; its Indy_up_Flash timer also strobes the IU1-IU5 lights and car shadows as a visual effect of the spinning car. The track's reflector fixtures are wired to G.I. string 02 (see that output)."
 		)
 	if address == 12:
 		notes += " The solenoid/flasher locations list prints this assembly as A-9362-R-3; both playfield parts lists print B-9362-R-3, which is recorded."
@@ -1176,33 +1337,35 @@ def gi_outputs() -> list[dict[str, Any]]:
 			"the retained script's per-string playfield dispatch and the race-track reflector wiring (G.I. string 02 "
 			"colours on the playfield) all follow the handbook table, which is recorded."
 		)
-		if address in GI_POSITIONS:
-			positions = GI_POSITIONS[address]
-			physical["quantity"] = len(positions)
+		if address in GI_HOLES:
+			sockets = len(GI_HOLES[address])
 			notes += (
-				f" The manual prints no per-string bulb list or count, so the quantity counts playfield sockets "
-				f"only and every coordinate comes from the retained table's {GI_COLLECTIONS[address]} collection, "
-				f"which the retained script's UpdateGI dispatches for this string. Distinct bulb-mesh lights are placed "
-				f"once each; excluded: {GI_EXCLUDED[address]}. These placements are observed, not validated: no "
-				"factory source lists the sockets."
+				f" The manual prints no bulb list or count. The bare playfield has 37 lamp-socket holes, and photographs with the "
+				f"general illumination lit show light at every one. Each of the {sockets} placed here is measured on a flat picture of the bare "
+				"playfield and checked on photographs. Which string feeds a socket is taken from the string's printed name and the "
+				f"socket's region, and where the retained table has a light near the socket also from its {GI_COLLECTIONS[address]} collection. The "
+				"thin yellow wires between sockets look the same on every string, so no source proves it: the "
+				"placements stay observed, the count is provisional and no quantity is recorded."
 			)
 			if address == 1:
+				lights = {hole: light for light, hole in gi_light_sockets(register_seed()).items()}
+				lower = {light for light, _, _ in GI_LIGHTS[2]}
+				orange = {number: hole for number, hole in GI_HOLES[1].items() if hole in GI_ORANGE_FED}
+				crossed = " and ".join(f"{number} with {lights[hole]}" for number, hole in orange.items() if lights[hole] in lower)
 				notes += (
-					" This string also lights the race track: the A-20169 Race Track Assembly drawing (manual printed "
-					"2-29) shows two 04-10094 reflector socket assemblies at the top corners of the arch, each drawn with "
-					"two reflector cones, with every socket lead labelled ORG and ORG/WHT. ORG is read as this string's "
-					"Orange return (J121-2) and ORG/WHT as its White-Orange 6.8VAC feed (J121-8); that is an inference, "
-					"since the connector list prints White-Orange and this manual elsewhere distinguishes reversed colour "
-					"orders, but it is supported by string 02 being the only string that prints #555 bulbs on the "
-					"playfield. The drawing prints no bulb count, so the quantity counts "
-					"the placed sockets only and the race-track bulbs are neither counted nor placed. The retained table "
-					"lights the track's left corner from this string's collection (F16_Lamp4, no bulb mesh) and strobes "
-					"separate IU1-IU5 lights with the spinning car (solenoid 18) as an effect."
+					f" The sockets at the front of the right wood island and the right edge ({', '.join(map(str, orange))}) are fed by an orange and a "
+					f"whitish wire in an underside photograph, or jumpered to one that is. The table lights {crossed}, from its GIB "
+					"collection instead. This string also lights the race track: the A-20169 Race Track Assembly drawing (manual printed "
+					"2-29) labels the leads of both 04-10094 reflector fixtures ORG and ORG/WHT, and photographs show the orange and "
+					"white-orange wires, with a yellow jumper, on two sockets with a reflector each at each fixture. " f"Those {RACE_TRACK_BULBS} "
+					"bulbs come on top of the 13 sockets and are not placed: the fixtures stand in front of the track, above the playfield, and their sockets swivel."
 				)
+			if address == 2:
+				notes += " The sockets counted here are those of the front, of the left edge up to LIGHT LOCK and beside the right light-up target."
 			if address in {0, 2}:
 				notes += " The printed string also feeds #555 backbox bulbs (backbox connections), which are not placed."
-			extra["spatial"] = located(identifier, "emitter", positions, VPX_TABLE_SOURCE, status="observed")
-			refs = (HANDBOOK_SOURCE, MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE)
+			extra["spatial"] = gi_placements(address)
+			refs = (HANDBOOK_SOURCE, MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE, PHOTO_SOURCE)
 		else:
 			notes += " Backbox string (printed backbox connections only); the retained script's UpdateGI implements no case for it."
 			if address in {3, 4}:
@@ -1302,14 +1465,14 @@ def mechanisms() -> list[dict[str, Any]]:
 		),
 		mechanism(
 			"mechanism.race-track", "Race track car", "motorized", [output_id("Race Track Motor")], [],
-			"The A-20169 Race Track Assembly is an upright arched weldment at the rear of the playfield. Solenoid 18 "
-			"drives its 14-8022 gear motor, which turns a hub carrying a small car and driver around the face of the "
-			"arch; a 04-10094 reflector fixture sits at each top corner, wired ORG and ORG/WHT, the colours of G.I. string 02 "
-			"(Upper Right Playfield); each assembly is drawn with two reflector cones and the drawing prints no bulb "
-			"count. No switch reports the car's position. The retained script rotates the Indy_Top car while the "
+			"The A-20169 Race Track Assembly is a flat, level platform above the rear of the playfield, rounded towards the player and "
+			"closed by a clear cover. Solenoid 18 drives the 14-8022 gear motor under it, which turns a hub whose arm carries a small "
+			"car and driver around the track. A 04-10094 reflector fixture stands at the front left and the front right of the cover, "
+			"each with two sockets in reflectors, wired orange and white-orange, the colours of G.I. string 02 (Upper Right Playfield). "
+			"No switch reports the car's position. The retained script rotates the Indy_Top car while the "
 			"output is on and strobes its IU1-IU5 lights and car shadows with it as an effect.",
 			[],
-			HANDBOOK_SOURCE, MANUAL_SOURCE, VPX_SCRIPT_SOURCE, assembly_part_number="A-20169",
+			HANDBOOK_SOURCE, MANUAL_SOURCE, VPX_SCRIPT_SOURCE, PHOTO_SOURCE, assembly_part_number="A-20169",
 		),
 		mechanism(
 			"mechanism.pit-ramp-diverter", "Pit ramp diverter", "gate",
@@ -1506,23 +1669,22 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"machine_id": definition["machine"]["id"],
 		"status": "observed",
 		"blockers": [
-			"Playfield general illumination (G.I. strings 1-3, public 0-2) has no factory socket list: the manuals "
-			"print only the string names, connectors and bulb types. Every playfield G.I. coordinate therefore comes "
-			"from the retained table's GITL/GITR/GIB collections that its UpdateGI dispatches per string, reduced to "
-			"distinct bulb-mesh lights, and stays observed. Promotion needs a socket-level G.I. survey of a real "
-			"machine, or a factory drawing that assigns each playfield G.I. socket to its string.",
-			"The race track's two reflector fixtures belong to G.I. string 2 by their factory wire colours, but the "
-			"drawing prints no bulb count and the retained table models no bulb there, so they are neither counted "
-			"nor placed.",
-			"Switches 54 (Ten Point) and 75 (Right Ramp Enter) stay observed: through the refitted handbook switch "
-			"drawing, callout 54 ends 0.075 from its wall and callout 75 0.064-0.078 from its trigger, above the "
-			"0.07 limit.",
+			"No source traces each playfield G.I. socket to its string. The manuals print only the string names, connectors and "
+			"bulb types; the table groups its lights by region and contradicts the wires seen at the right edge; and in the underside "
+			"photographs most sockets show only the thin yellow jumpers every string uses. All 37 sockets are measured but stay "
+			"observed. Promotion needs the feeds of each socket traced on a real machine, or photographs of the playfield with one "
+			"string lit at a time.",
+			"The four bulbs of the race track's two reflector fixtures belong to G.I. string 2 and are known, but not placed: they "
+			"stand above the playfield, their sockets swivel, and no photograph found shows them inside enough controls.",
+			"Switch 75 (Right Ramp Enter) stays observed: through the refitted handbook switch drawing its callout ends 0.064-0.078 "
+			"from its trigger, above the 0.07 limit on one of three reads, and no photograph found shows the switch.",
 		],
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": 952.0, "bottom": 2162.0},
 			"x": "x/952; 0=left, 1=right",
 			"y": "y/2162; 0=rear/backglass, 1=apron/player",
+			"gi_sockets": "pixel x/1024 and y/2048 on the table's playfield picture, which spans the same frame, rounded to three places",
 		},
 		"extraction": {
 			"fail_closed": True,
@@ -1538,6 +1700,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"embedded_script_sha256": SCRIPT_SHA256,
 			"handbook_sha256": HANDBOOK_SHA256,
 			"manual_sha256": MANUAL_SHA256,
+			"photo_register_seed_sha256": _file_sha256(REGISTER_SEED_PATH),
 			"table_sha256": TABLE_SHA256,
 		},
 		"manual_reconciliation": {
@@ -1550,9 +1713,13 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 				"external:pinmame-review-artifacts/indianapolis-500/switch-drawing-overlay-2.png": "ab5797393c2c3b2c92c97aa2dc146f3b5cf7d6c8979b65f38e5c9c25422cdd05",
 			},
 			"coil_and_flasher_callouts": "All 28 callouts on the handbook's solenoid/flasher location drawing (printed 7) were measured through a least-squares refit; every one reaches its table object within 0.07 normalized (largest 18 at 0.064 and the lower 27 socket at 0.065) except 01, the documented auto-plunger projection.",
-			"switch_callouts": "Every placed switch was overlaid on the handbook's switch-location drawing (printed 5) through a seven-point fit and ends on or within about a marker width of its marker; the four closest calls (25, 35, 54, 75) were re-measured through a ten-point least-squares refit, which keeps 54 (0.075) and 75 (0.064-0.078) observed. The other switches were not re-measured through the refit. The documented projections (trough optos 41-45, turbo optos 63/66) are exempt from the distance rule; their callouts reach the trough and the turbo.",
+			"switch_callouts": "Every placed switch was overlaid on the handbook's switch-location drawing (printed 5) through a seven-point fit and ends on or within about a marker width of its marker; the four closest calls (25, 35, 54, 75) were re-measured through a ten-point least-squares refit, which leaves 54 (0.075) and 75 (0.064-0.078) over the limit. The photo register settles 54; 75 stays observed. The other switches were not re-measured through the refit. The documented projections (trough optos 41-45, turbo optos 63/66) are exempt from the distance rule; their callouts reach the trough and the turbo.",
 			"transforms": "Both drawings are normalized through least-squares refits recorded in the artifact: page 9 through its 19 originally measured callouts, page 7 through ten leader endpoints including three in the lower third.",
-			"rule": "A measured placement agrees when the drawing callout reaches the same physical feature within 0.07 normalized units, inclusive; a placement with any read above the limit is kept observed, and so is anything projected onto an observed placement.",
+			"rule": "A measured placement agrees when the drawing callout reaches the same physical feature within 0.07 normalized units, inclusive; a placement with any read above the limit is kept observed unless independent evidence settles it, as the photo register does for switch 54, and so is anything projected onto an observed placement.",
+		},
+		"photo_register": {
+			"seed": REGISTER_SEED_RELATIVE, "hold_out": playfield_register.HOLD_OUT, "read_by": register_seed()["read_by"],
+			"retained_artifacts": register_seed()["retained_artifacts"], **photo_register(),
 		},
 		"placement_count": placement_count,
 		"resolved_input_addresses": sorted(located_inputs),
@@ -1571,12 +1738,14 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		+ [{"group": "pinmame.output.solenoid", "address": 1, "reason": "Auto plunger projected onto shooter-lane switch SW25; the Plunger1 object lies below the playfield bounds."}],
 		"coordinate_origins": {
 			"bounding_box_centers": ["Wall LeftSlingShot (switch 26, solenoid 11)", "Wall RightSlingShot (switch 27, solenoid 12)", "Wall sw54", "Wall sw56", "Wall sw57", "Wall sw58"],
+			"photo_register": "the G.I. sockets of public 0-2, each at the centre of its drilled hole",
 			"object_centers": "every other placement uses its retained object's own center",
 		},
 		"excluded_object_classes": [
 			"Second render lights bound to lamps 14, 16, 17, 21, 22 and 23 (L14a, L16a, L17a, L21a, L22a, L23a); the manual prints one bulb per lamp.",
 			"Both glow lights per Lightup LED address (L71-L74 with L71x-L74x, L75x-L84x with L75x1-L84x1); the LEDs are projected onto their target face.",
 			"G.I. collection members without a bulb mesh, including F16_Lamp3/4/5 in GITR (named after flasher 16 but driven only as G.I.).",
+			"G.I. collection lights with no socket of their own, because no hole lies within 0.05 or a nearer light has it: " + "; ".join(f"{GI_COLLECTIONS[address]} {', '.join(sorted(light for light, _, _ in lights if light not in gi_light_sockets(register_seed())))}" for address, lights in GI_LIGHTS.items()) + ".",
 			"Race-track lights IU1-IU5, a strobe effect the retained script runs with the spinning car (solenoid 18).",
 			"The ToyMod duplicates Track1, Track3, Indy_Shaft1, Indy_Shaft3 and TopCar_Base2 (invisible option objects at the upper left).",
 			"Plunger1 (normalized y 1.009131, below the playfield bounds).",
@@ -1589,20 +1758,21 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"# Indianapolis 500 (Bally, 1995) spatial review",
 		"",
 		f"Status: {report['status']}. Every switch, coil, flasher, motor and lamp is placed from the retained table "
-		"or carries a controlled `not_applicable` record. The playfield general-illumination strings are placed but "
-		"only `observed`, switches 54 and 75 are `observed`, and the race track's G.I. reflector bulbs are not placed, which "
-		"keeps the record at "
+		"or carries a controlled `not_applicable` record. The playfield general-illumination sockets are measured on photographs but "
+		"`observed`, because their strings are not proven, switch 75 is `observed`, and the race track's four G.I. bulbs are not placed, "
+		"which keeps the record at "
 		"`machines/partial/bally/indianapolis-500-1995.json`.",
 		"",
 		f"The geometry source is the retained known-working `Indianapolis_500_VPX_1.1_RTM.vpx` (SHA-256 "
 		f"`{TABLE_SHA256}`); its embedded script (SHA-256 `{SCRIPT_SHA256}`) is the runtime binding authority. Exact "
-		f"playfield bounds are `{TABLE_BOUNDS}`; every coordinate is x/952 and y/2162 rounded to six places.",
+		f"playfield bounds are `{TABLE_BOUNDS}`; every table coordinate is x/952 and y/2162 rounded to six places. The G.I. sockets are read on "
+		"the table's 1024 x 2048 playfield picture, which spans the same frame: x/1024 and y/2048, rounded to three places.",
 		"",
 		"## Evidence decisions",
 		"",
 		"- The embedded script is the runtime authority; the July 1995 Operators Handbook and the 152-page operations "
 		"manual are the physical inventory, construction and wiring authority; pinned PinMAME owns controller topology; "
-		"the retained table supplies geometry.",
+		"the retained table supplies geometry, and photographs of real playfields supply the G.I. sockets.",
 		f"- Manual reconciliation (`{report['manual_reconciliation']['artifact']}`): "
 		f"{report['manual_reconciliation']['coil_and_flasher_callouts']} {report['manual_reconciliation']['switch_callouts']}",
 		"- Sensors inside a mechanism (the trough optos, the turbo's ball-sense and index optos) and the Lightup LEDs "
@@ -1614,6 +1784,26 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 	]
 	lines += [f"- {blocker}" for blocker in report["blockers"]]
+	register = report["photo_register"]
+	lines += [
+		"",
+		"## Photo register",
+		"",
+		f"`{register['seed']}` holds the pixel reads and `tools/playfield_register.py` fits them. {register['read_by']['method']} {register['read_by']['verification']} "
+		f"Every check must land within {register['limit']} of the playfield, controls within {register['hold_out']} of a position take no part in checking it, "
+		"and every position lies inside its controls on a photograph that checks it.",
+		"",
+		"| Image | Controls | Largest residual | Largest leave-one-out |",
+		"| --- | ---: | ---: | ---: |",
+	]
+	lines += [f"| {key} | {page['controls'] or 'the frame itself'} | {page.get('residual_max', '-')} | {page.get('leave_one_out_max', '-')} |" for key, page in register["pages"].items()]
+	lines += ["", "| Position | x | y | Checks |", "| --- | ---: | ---: | --- |"]
+	lines += [
+		f"| `{key}` | {item['x']} | {item['y']} | {', '.join(str(check.get('page') or check['object']) + ' ' + str(check['offset']) for check in item['checks'])} |"
+		for key, item in register["positions"].items()
+	]
+	lines += ["", "Every other large hole on the flat picture:", ""]
+	lines += [f"- ({hole['x']}, {hole['y']}): {hole['part']}." for hole in register["open_holes"] if "part" in hole]
 	lines += ["", "## Explicit projections", ""]
 	lines += [f"- {entry['group']} {entry['address']}: {entry['reason']}" for entry in report["projections"]]
 	lines += [
@@ -1632,9 +1822,8 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"## Promotion decision",
 		"",
-		"Refused. `coverage.missing` is `[\"spatial_placement\"]`: the playfield G.I. sockets are known only from one "
-		"community table's light collections, the race-track reflector bulbs are neither counted nor placed, and "
-		"switches 54 and 75 fail the factory switch-drawing check.",
+		"Refused. `coverage.missing` is `[\"spatial_placement\"]`: no source traces the 37 playfield G.I. sockets to their strings, "
+		"the four race-track bulbs are not placed, and switch 75 fails the factory switch-drawing check.",
 		"",
 		"## Retained evidence",
 		"",
