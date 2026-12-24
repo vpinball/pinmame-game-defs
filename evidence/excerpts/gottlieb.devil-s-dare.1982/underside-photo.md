@@ -4,7 +4,7 @@ Source: IPDB machine 673, image 47423 "Devil's Dare Under Playfield" (1200x1600)
 
 ## Method
 
-The underside photo shows the apron edge at the top and the left side at the left. It is fitted to the table by least squares on twelve parts: three flipper pivots, three pop bumper plungers and six rollover slots (pixels in the callout seed, page `playfield-underside`). The largest leave-one-out error is 0.028. The curator read the pixels with the insert positions known, so the table below supports the placements but does not validate them.
+The underside photo shows the apron edge at the top and the left side at the left. The table below is the first reading of 2026-12-23. It was fitted to the table by least squares on twelve parts: three flipper pivots, three pop bumper plungers and six rollover slots, with a largest leave-one-out error of 0.028, because the pivots and plungers stand off the board. The curator read the pixels with the insert positions known. The photo has since been fitted on flat features only, which brings the sockets closer to their inserts; see `playfield-photos.md` and the photograph seed.
 
 ## Lamp sockets
 
@@ -54,7 +54,7 @@ Two leaf switches with ball slots sit side by side under the apron, at the place
 
 ## Illumination
 
-A bare braided supply wire links brackets and contact points all over the board, apart from the wired lamps. Bulbs mounted from above do not show, so the photo gives no bulb count.
+A bare braided supply wire links brackets and contact points all over the board, apart from the wired lamps. The lamp holes are listed in `playfield-photos.md`.
 
 ## Backglass
 

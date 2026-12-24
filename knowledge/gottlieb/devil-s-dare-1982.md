@@ -1,6 +1,6 @@
 # Devil's Dare (Gottlieb, 1982)
 
-Coverage: **partial**. Identity, the three drivers, every controller address with its wiring, the displays, the mechanisms and the ROM's behaviour are settled. Only spatial placement is open: the lamp sockets are projected onto their inserts and the playfield illumination has no published bulb count or socket positions.
+Coverage: **author-ready**. Identity, the three drivers, every controller address with its wiring, the displays, the mechanisms, the ROM's behaviour and the position of every playfield device are settled.
 
 The physical authority is the game's own instruction manual, "FINAL EDITION", game #670. The harness runs on `dvlsdre` and `dvlsdre2` supply the ROM's behaviour. A retained VPX table supplies the bindings and the geometry; it was not run. The transcriptions are in [the evidence directory](../../evidence/excerpts/gottlieb.devil-s-dare.1982/).
 
@@ -35,7 +35,7 @@ Use the [System 80 profile](../../controllers/pinmame/gts80.json). Switch number
 
 ## Mechanisms and rules
 
-**Trough.** A drained ball closes 55 and solenoid 9 lifts it into the trough. Switch 50 senses the first position and 51 the third, so 51 is closed only when all three balls are home. Lamp output 12 lets one ball into the shooter lane, and the player plunges it by hand.
+**Trough.** A drained ball rests in the corner under the apron, where it closes 55, and solenoid 9 lifts it into the trough. Switch 50 senses the first position and 51 the third, so 51 is closed only when all three balls are home. Lamp output 12 lets one ball into the shooter lane, and the player plunges it by hand.
 
 **Drop targets.** Each bank has one reset coil: solenoid 1 for the top three (04, 14, 24), 5 for the left five (00 to 40) and 6 for the right five (01 to 41). The manual's rules call the right bank "center" or "middle". A target keeps its switch closed until the bank rises. Its lamp flashes while the target is still to be hit and stays on after the hit; the four right bottom targets work the same way. Completing any bank also arms the ball saver with solenoid 4.
 
@@ -70,7 +70,8 @@ Four seven-digit scores (index 0 to 3), credits (4, 5), ball and match (6, 7), t
 
 - Lamps 3 to 7 and 15 to 47 are #44 bulbs on +6 V DC in the playfield. A tilt cuts that supply for all of them except lamp 3. PinMAME does not model the cut, so darken them when lamp 1 comes on. The lightbox lamps (3, 10, 11, 13, 14) have their own unswitched supply: leave them to the ROM.
 - Lamp 3 lights the insert between the flippers and the Shoot Again light in the backbox.
-- The playfield illumination is on whenever relay T is released, also between games. Each pop bumper has one bulb on this supply and one on lamp 16. The manual leaves the bulb count blank.
+- The playfield illumination is on whenever relay T is released, also between games. It has 27 bulbs: 24 under the plastics and at the edges, and one in each pop bumper, which has a second bulb on lamp 16. The manual leaves the bulb count blank; the holes of the bare board give it.
+- Two more lamps sit under the red arrows of the left outlane, about (0.04, 0.65) and (0.04, 0.76). Relay B lights them while the ball saver is armed.
 - The lightbox's Match, Ball in Play and Tilt lights follow relays Q and T.
 
 ## Sound
@@ -81,4 +82,4 @@ The sound/speech board's switch SB1-6 is printed NOT USED, but the game's sound 
 
 A check against the manual's two location drawings validates 46 of the 47 table placements it covers. Every callout was read independently of the table, each page was fitted on its own control points, and a placement validates only when its callout lands within 0.07 normalized twice: under that control fit, and under a fit of the page's other callouts (`tools/seeds/gottlieb/devil-s-dare-1982-callouts.json`).
 
-Every lamp sits on the table's overlay of its insert and stays observed, because the table shows no bulb. An IPDB photo of the underside shows a socket at 35 of the 41 controlled bulbs' positions; the other six are hidden. The outhole kicker and the ball release are measured on the assembly drawing, and the two trough switches and the playfield tilt contact on the photo. The illumination sockets have no position. Details are in [the spatial report](../../reports/spatial/gottlieb/devil-s-dare-1982.md).
+Three photographs check the rest. Two show boards without parts and one a complete playfield from below; each was fitted to the table on its lamp inserts and checked point by point. They confirm the place of every insert and supply what the table lacks or puts elsewhere: the illumination bulbs, the two outlane lamps, the outhole and ball release coils, the two trough switches, the rollunder switch, a ten point contact and the playfield tilt. The table's own illumination bulbs are up to 0.04 off, and `GI_8` stands where the board has no hole, so do not copy them. Details are in [the spatial report](../../reports/spatial/gottlieb/devil-s-dare-1982.md).

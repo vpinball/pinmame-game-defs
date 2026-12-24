@@ -1,13 +1,6 @@
 {
-  "blockers": [
-    "The controlled lamps are projected onto their inserts. The underside photo shows 35 of the 41 sockets, none more than 0.035 from its insert; the sockets of lamps 18, 19 and 25 are hidden behind reset assemblies and the three of lamp 16 sit inside the pop bumpers. The photo was read by the curator with the insert positions known, so it supports the placements without validating them.",
-    "The playfield illumination has no bulb count in the manual. The underside photo shows its bare supply wire and some sockets, but bulbs mounted from above cannot be counted there, so its sockets are unplaced.",
-    "The two trough switches and the playfield tilt contact are measured on one underside photo, outside or at the edge of its control points, and no independent source confirms the exact spots.",
-    "The top drop bank reset lies 0.005 from its assembly callout under the page's control fit, but the four other callouts on that page sit too close together to confirm it independently, so it stays observed.",
-    "The rollunder, the two ten point switches, the upper left kicking rubber contact, the outhole switch, the outhole kicker and the ball release have positions that no independent source confirms."
-  ],
   "coordinate_convention": "Player view: x runs from 0 at the left to 1 at the right, y from 0 at the rear to 1 at the apron.",
-  "coverage_status": "partial",
+  "coverage_status": "author_ready",
   "drawing_callout_check": {
     "checked": 47,
     "limit": 0.07,
@@ -55,22 +48,6 @@
           "sha256": "cb579906aa0565f1d63b452d44c3047e76747711b11178ecc6e76ea4ade2b14e"
         },
         "locator": "Devil's Dare manual viewer page 54, printed page 51: playboard switch and lamp location drawing"
-      },
-      "playfield-underside": {
-        "callout_pairs": 0,
-        "control_loo_max": 0.0275,
-        "control_rms": 0.0093,
-        "controls": 12,
-        "image": {
-          "path": "gottlieb.devil-s-dare.1982/ipdb-673-photos/ipdb-673-image-12.jpg",
-          "pixels": [
-            1200,
-            1600
-          ],
-          "root": "review_artifacts",
-          "sha256": "ad454207d3bf13b7945210f452870a0bb551e1a78e58eeeaecadf8629f3fcdc1"
-        },
-        "locator": "IPDB machine 673, image 47423 (image-12.jpg): the whole playfield underside, apron edge at the top, left side at the left"
       }
     },
     "read_by": {
@@ -84,32 +61,693 @@
     },
     "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
     "seed": "tools/seeds/gottlieb/devil-s-dare-1982-callouts.json",
-    "seed_sha256": "66e522c68262812feedf0550f0227ba31566e1d8d4a4515e37fbfe3ce0525fa1",
+    "seed_sha256": "91d148287fd29969aba268f044de25f53b8bfe2da9d5af830852971fc0783e99",
     "validated": 46
   },
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
   "machine_id": "gottlieb.devil-s-dare.1982",
   "normalization": {
     "bottom": 2186,
-    "formula": "round(x/1116,6), round(y/2186,6)",
+    "formula": "table objects: round(x/1116,6), round(y/2186,6); measured parts: a plane homography from photograph pixels, rounded to 3 places",
     "left": 0,
     "right": 1116,
     "top": 0
   },
   "not_socket_evidence": [
-    "GI_1 to GI_18: the table shows 18 illumination bulbs, but the manual leaves the count blank and no source confirms their sockets",
-    "BallSaveA, BallSaveB and xLBallSaver: script-driven lights for lamps without a public address",
+    "GI_1 to GI_18: the table's illumination bulbs, up to 0.04 from the holes, six fewer than there are holes, and one without a hole (GI_8)",
+    "BallSaveA, BallSaveB and xLBallSaver: script-driven lights; the two arrows are placed at their inserts instead",
     "xL50, xL51 and xL55: trough status lights on the table's apron"
   ],
-  "placement_count": 98,
-  "projections": {
-    "coils": "Drop bank resets use the middle target of their bank and the two hole kickers use their hole. They mark where the mechanism acts, not a coil centre.",
-    "drawing": "The outhole kicker and the ball release have no real part in the table, so their positions are measured on the factory assembly drawing (callouts 11 and 10), accurate to about 0.03.",
-    "lamps": "Each controlled playfield lamp sits on the table's textured overlay of its insert, or on the bumper centre for lamp 16. The table renders no bulb there, so the socket under the insert is a projection and stays observed. The underside photo supports 35 of them (see the photo excerpt).",
-    "outhole": "Switch 55 uses the table's drain as a stand-in and stays observed.",
-    "photo": "Both trough switches and the playfield tilt contact are measured on the retained underside photo, fitted on three pop bumper coils, three flipper pivots and six rollover slots."
+  "photo_check": {
+    "board_corners": {
+      "front left": 0.0192,
+      "front right": 0.0026,
+      "rear left": 0.0052,
+      "rear right": 0.0036,
+      "right edge, front end": 0.0064
+    },
+    "board_edges": {
+      "oblique": {
+        "left": 0.0063
+      },
+      "underside": {
+        "left": 0.0083,
+        "rear": 0.0085
+      }
+    },
+    "confirmed": {
+      "coil.top-drop-bank-reset.sw14": {
+        "board": 0.0073,
+        "oblique": 0.0051,
+        "part": "slot of the top bank"
+      },
+      "lamp.extra-ball.lamp43": {
+        "board": 0.0013,
+        "oblique": 0.002,
+        "part": "insert",
+        "underside": 0.0011
+      },
+      "lamp.hole-capture.lamp34": {
+        "board": 0.0051,
+        "oblique": 0.0056,
+        "part": "insert"
+      },
+      "lamp.hole-two-ball-multiball.lamp33": {
+        "board": 0.0044,
+        "oblique": 0.0048,
+        "part": "insert"
+      },
+      "lamp.inside-return-rollover.lamp40a": {
+        "board": 0.002,
+        "oblique": 0.0011,
+        "part": "insert",
+        "underside": 0.0021
+      },
+      "lamp.inside-return-rollover.lamp40b": {
+        "board": 0.0011,
+        "oblique": 0.0027,
+        "part": "insert",
+        "underside": 0.0043
+      },
+      "lamp.left-bottom-target-lower.lamp37": {
+        "board": 0.0024,
+        "oblique": 0.0008,
+        "part": "insert",
+        "underside": 0.0031
+      },
+      "lamp.left-bottom-target-upper.lamp36": {
+        "board": 0.002,
+        "oblique": 0.0014,
+        "part": "insert",
+        "underside": 0.0013
+      },
+      "lamp.left-drop-target-1.lamp18": {
+        "board": 0.0042,
+        "oblique": 0.0057,
+        "part": "insert"
+      },
+      "lamp.left-drop-target-2.lamp19": {
+        "board": 0.0068,
+        "oblique": 0.0094,
+        "part": "insert"
+      },
+      "lamp.left-drop-target-3.lamp20": {
+        "board": 0.0086,
+        "oblique": 0.0104,
+        "part": "insert"
+      },
+      "lamp.left-drop-target-4.lamp21": {
+        "board": 0.0075,
+        "oblique": 0.0088,
+        "part": "insert"
+      },
+      "lamp.left-drop-target-5.lamp22": {
+        "board": 0.0113,
+        "oblique": 0.0124,
+        "part": "insert"
+      },
+      "lamp.left-outside-return-rollover.lamp41": {
+        "board": 0.0024,
+        "oblique": 0.0017,
+        "part": "insert",
+        "underside": 0.0017
+      },
+      "lamp.left-spin-target.lamp31": {
+        "board": 0.0061,
+        "oblique": 0.0048,
+        "part": "insert"
+      },
+      "lamp.left-top-target-1.lamp44": {
+        "board": 0.0056,
+        "oblique": 0.0072,
+        "part": "insert",
+        "underside": 0.0015
+      },
+      "lamp.left-top-target-2.lamp45": {
+        "board": 0.0052,
+        "oblique": 0.0074,
+        "part": "insert",
+        "underside": 0.0014
+      },
+      "lamp.left-top-target-3.lamp46": {
+        "board": 0.0066,
+        "oblique": 0.0094,
+        "part": "insert",
+        "underside": 0.0039
+      },
+      "lamp.left-top-target-4.lamp47": {
+        "board": 0.0057,
+        "oblique": 0.0074,
+        "part": "insert",
+        "underside": 0.0013
+      },
+      "lamp.multiplier-2x.lamp38": {
+        "board": 0.0031,
+        "oblique": 0.0007,
+        "part": "insert",
+        "underside": 0.0029
+      },
+      "lamp.multiplier-3x.lamp39": {
+        "board": 0.0036,
+        "oblique": 0.001,
+        "part": "insert",
+        "underside": 0.0028
+      },
+      "lamp.pop-bumper.l16a": {
+        "board": 0.0025,
+        "oblique": 0.002,
+        "part": "pop bumper opening"
+      },
+      "lamp.pop-bumper.l16b": {
+        "board": 0.0036,
+        "oblique": 0.0051,
+        "part": "pop bumper opening"
+      },
+      "lamp.pop-bumper.l16c": {
+        "board": 0.0046,
+        "oblique": 0.0039,
+        "part": "pop bumper opening"
+      },
+      "lamp.right-bottom-target-1.lamp4": {
+        "board": 0.001,
+        "oblique": 0.0006,
+        "part": "insert",
+        "underside": 0.0034
+      },
+      "lamp.right-bottom-target-2.lamp5": {
+        "board": 0.0014,
+        "oblique": 0.0009,
+        "part": "insert",
+        "underside": 0.0036
+      },
+      "lamp.right-bottom-target-3.lamp7": {
+        "board": 0.0023,
+        "oblique": 0.0009,
+        "part": "insert",
+        "underside": 0.0043
+      },
+      "lamp.right-bottom-target-4.lamp6": {
+        "board": 0.0012,
+        "oblique": 0.0021,
+        "part": "insert",
+        "underside": 0.0039
+      },
+      "lamp.right-drop-target-1.lamp26": {
+        "board": 0.0053,
+        "oblique": 0.0042,
+        "part": "insert"
+      },
+      "lamp.right-drop-target-2.lamp27": {
+        "board": 0.003,
+        "oblique": 0.0047,
+        "part": "insert"
+      },
+      "lamp.right-drop-target-3.lamp28": {
+        "board": 0.0075,
+        "oblique": 0.008,
+        "part": "insert"
+      },
+      "lamp.right-drop-target-4.lamp29": {
+        "board": 0.0061,
+        "oblique": 0.0075,
+        "part": "insert"
+      },
+      "lamp.right-drop-target-5.lamp30": {
+        "board": 0.0021,
+        "oblique": 0.0039,
+        "part": "insert"
+      },
+      "lamp.right-outside-return-rollover.lamp17": {
+        "board": 0.0023,
+        "oblique": 0.0021,
+        "part": "insert",
+        "underside": 0.0054
+      },
+      "lamp.right-outside-rollover-special.lamp15": {
+        "board": 0.0005,
+        "oblique": 0.0009,
+        "part": "insert",
+        "underside": 0.0024
+      },
+      "lamp.right-spin-target.lamp32": {
+        "board": 0.0041,
+        "oblique": 0.0026,
+        "part": "insert"
+      },
+      "lamp.rollunder.lamp42": {
+        "board": 0.0059,
+        "oblique": 0.0043,
+        "part": "insert"
+      },
+      "lamp.shoot-again.lamp3": {
+        "board": 0.0106,
+        "oblique": 0.0098,
+        "part": "insert",
+        "underside": 0.01
+      },
+      "lamp.top-drop-target-1.lamp23": {
+        "board": 0.0034,
+        "oblique": 0.0019,
+        "part": "insert"
+      },
+      "lamp.top-drop-target-2.lamp24": {
+        "board": 0.0026,
+        "oblique": 0.0036,
+        "part": "insert"
+      },
+      "lamp.top-drop-target-3.lamp25": {
+        "board": 0.0031,
+        "oblique": 0.0035,
+        "part": "insert"
+      },
+      "lamp.top-kicker-capture.lamp35": {
+        "board": 0.005,
+        "oblique": 0.0052,
+        "part": "insert",
+        "underside": 0.0039
+      },
+      "switch.kicking-rubber.sw52a": {
+        "board": 0.0062,
+        "oblique": 0.0076,
+        "part": "slot of the upper left kicking rubber"
+      },
+      "switch.outhole.drain": {
+        "board": 0.0045,
+        "fitted": 0.0125,
+        "part": "left half of the left leg of the outhole cut-out, where the ball rests; from below, the blade of its switch"
+      },
+      "switch.ten-point.sw35b": {
+        "board": 0.0028,
+        "fitted": 0.0032,
+        "oblique": 0.0017,
+        "part": "hole of the ten point contact right of the right pop bumper"
+      }
+    },
+    "controls": {
+      "board": {
+        "lamp.extra-ball.lamp43": 0.0013,
+        "lamp.hole-capture.lamp34": 0.0051,
+        "lamp.hole-two-ball-multiball.lamp33": 0.0044,
+        "lamp.inside-return-rollover.lamp40a": 0.002,
+        "lamp.inside-return-rollover.lamp40b": 0.0011,
+        "lamp.left-bottom-target-lower.lamp37": 0.0024,
+        "lamp.left-bottom-target-upper.lamp36": 0.002,
+        "lamp.left-drop-target-1.lamp18": 0.0042,
+        "lamp.left-drop-target-2.lamp19": 0.0068,
+        "lamp.left-drop-target-3.lamp20": 0.0086,
+        "lamp.left-drop-target-4.lamp21": 0.0075,
+        "lamp.left-drop-target-5.lamp22": 0.0113,
+        "lamp.left-outside-return-rollover.lamp41": 0.0024,
+        "lamp.left-spin-target.lamp31": 0.0061,
+        "lamp.left-top-target-1.lamp44": 0.0056,
+        "lamp.left-top-target-2.lamp45": 0.0052,
+        "lamp.left-top-target-3.lamp46": 0.0066,
+        "lamp.left-top-target-4.lamp47": 0.0057,
+        "lamp.multiplier-2x.lamp38": 0.0031,
+        "lamp.multiplier-3x.lamp39": 0.0036,
+        "lamp.pop-bumper.l16a": 0.0025,
+        "lamp.pop-bumper.l16b": 0.0036,
+        "lamp.pop-bumper.l16c": 0.0046,
+        "lamp.right-bottom-target-1.lamp4": 0.001,
+        "lamp.right-bottom-target-2.lamp5": 0.0014,
+        "lamp.right-bottom-target-3.lamp7": 0.0023,
+        "lamp.right-bottom-target-4.lamp6": 0.0012,
+        "lamp.right-drop-target-1.lamp26": 0.0053,
+        "lamp.right-drop-target-2.lamp27": 0.003,
+        "lamp.right-drop-target-3.lamp28": 0.0075,
+        "lamp.right-drop-target-4.lamp29": 0.0061,
+        "lamp.right-drop-target-5.lamp30": 0.0021,
+        "lamp.right-outside-return-rollover.lamp17": 0.0023,
+        "lamp.right-outside-rollover-special.lamp15": 0.0005,
+        "lamp.right-spin-target.lamp32": 0.0041,
+        "lamp.rollunder.lamp42": 0.0059,
+        "lamp.shoot-again.lamp3": 0.0106,
+        "lamp.top-drop-target-1.lamp23": 0.0034,
+        "lamp.top-drop-target-2.lamp24": 0.0026,
+        "lamp.top-drop-target-3.lamp25": 0.0031,
+        "lamp.top-kicker-capture.lamp35": 0.005
+      },
+      "oblique": {
+        "Captive Cave hole": 0.0013,
+        "ball release cut-out, rear left corner": 0.0018,
+        "ball release cut-out, rear right corner": 0.001,
+        "ball saver cut-out, rear right corner": 0.0012,
+        "centre kicking rubber slot": 0.0008,
+        "first slot right of the top bank": 0.0025,
+        "lamp.extra-ball.lamp43": 0.002,
+        "lamp.hole-capture.lamp34": 0.0056,
+        "lamp.hole-two-ball-multiball.lamp33": 0.0048,
+        "lamp.inside-return-rollover.lamp40a": 0.0011,
+        "lamp.inside-return-rollover.lamp40b": 0.0027,
+        "lamp.left-bottom-target-lower.lamp37": 0.0008,
+        "lamp.left-bottom-target-upper.lamp36": 0.0014,
+        "lamp.left-drop-target-1.lamp18": 0.0057,
+        "lamp.left-drop-target-2.lamp19": 0.0094,
+        "lamp.left-drop-target-3.lamp20": 0.0104,
+        "lamp.left-drop-target-4.lamp21": 0.0088,
+        "lamp.left-drop-target-5.lamp22": 0.0124,
+        "lamp.left-outside-return-rollover.lamp41": 0.0017,
+        "lamp.left-spin-target.lamp31": 0.0048,
+        "lamp.left-top-target-1.lamp44": 0.0072,
+        "lamp.left-top-target-2.lamp45": 0.0074,
+        "lamp.left-top-target-3.lamp46": 0.0094,
+        "lamp.left-top-target-4.lamp47": 0.0074,
+        "lamp.multiplier-2x.lamp38": 0.0007,
+        "lamp.multiplier-3x.lamp39": 0.001,
+        "lamp.pop-bumper.l16a": 0.002,
+        "lamp.pop-bumper.l16b": 0.0051,
+        "lamp.pop-bumper.l16c": 0.0039,
+        "lamp.right-bottom-target-1.lamp4": 0.0006,
+        "lamp.right-bottom-target-2.lamp5": 0.0009,
+        "lamp.right-bottom-target-3.lamp7": 0.0009,
+        "lamp.right-bottom-target-4.lamp6": 0.0021,
+        "lamp.right-drop-target-1.lamp26": 0.0042,
+        "lamp.right-drop-target-2.lamp27": 0.0047,
+        "lamp.right-drop-target-3.lamp28": 0.008,
+        "lamp.right-drop-target-4.lamp29": 0.0075,
+        "lamp.right-drop-target-5.lamp30": 0.0039,
+        "lamp.right-outside-return-rollover.lamp17": 0.0021,
+        "lamp.right-outside-rollover-special.lamp15": 0.0009,
+        "lamp.right-spin-target.lamp32": 0.0026,
+        "lamp.rollunder.lamp42": 0.0043,
+        "lamp.shoot-again.lamp3": 0.0098,
+        "lamp.top-drop-target-1.lamp23": 0.0019,
+        "lamp.top-drop-target-2.lamp24": 0.0036,
+        "lamp.top-drop-target-3.lamp25": 0.0035,
+        "lamp.top-kicker-capture.lamp35": 0.0052,
+        "large round hole, rear right": 0.0013,
+        "left bottom target slot, lower": 0.0007,
+        "left bottom target slot, upper": 0.001,
+        "left flipper bushing hole": 0.0006,
+        "left inside return rollover slot": 0.0018,
+        "left outlane rollover slot": 0.0023,
+        "left outside return rollover slot": 0.0037,
+        "left slingshot slot": 0.0012,
+        "long cut-out, front left corner": 0.0024,
+        "long cut-out, front right corner": 0.0013,
+        "long cut-out, rear left corner": 0.0019,
+        "long cut-out, rear right corner": 0.0005,
+        "outhole cut-out, left corner": 0.001,
+        "outhole cut-out, rear corner": 0.0012,
+        "outhole cut-out, right corner": 0.0042,
+        "rear left": 0.0077,
+        "rear right": 0.0022,
+        "right flipper bushing hole": 0.0003,
+        "right inside return rollover slot": 0.0016,
+        "right kicking rubber slot": 0.0013,
+        "right outlane rollover slot": 0.0014,
+        "right outside return rollover slot": 0.0028,
+        "right slingshot slot": 0.0006,
+        "round cut-out, front left": 0.0011,
+        "second slot right of the top bank": 0.001,
+        "step in the right edge": 0.0006,
+        "upper left kicking rubber slot": 0.0015
+      },
+      "underside": {
+        "lamp.extra-ball.lamp43": 0.0011,
+        "lamp.inside-return-rollover.lamp40a": 0.0021,
+        "lamp.inside-return-rollover.lamp40b": 0.0043,
+        "lamp.left-bottom-target-lower.lamp37": 0.0031,
+        "lamp.left-bottom-target-upper.lamp36": 0.0013,
+        "lamp.left-outside-return-rollover.lamp41": 0.0017,
+        "lamp.left-top-target-1.lamp44": 0.0015,
+        "lamp.left-top-target-2.lamp45": 0.0014,
+        "lamp.left-top-target-3.lamp46": 0.0039,
+        "lamp.left-top-target-4.lamp47": 0.0013,
+        "lamp.multiplier-2x.lamp38": 0.0029,
+        "lamp.multiplier-3x.lamp39": 0.0028,
+        "lamp.right-bottom-target-1.lamp4": 0.0034,
+        "lamp.right-bottom-target-2.lamp5": 0.0036,
+        "lamp.right-bottom-target-3.lamp7": 0.0043,
+        "lamp.right-bottom-target-4.lamp6": 0.0039,
+        "lamp.right-outside-return-rollover.lamp17": 0.0054,
+        "lamp.right-outside-rollover-special.lamp15": 0.0024,
+        "lamp.shoot-again.lamp3": 0.01,
+        "lamp.top-kicker-capture.lamp35": 0.0039,
+        "large round hole, rear right": 0.007,
+        "left inside return rollover slot": 0.0006,
+        "left outlane rollover slot": 0.0039,
+        "left outside return rollover slot": 0.0019,
+        "left top target slot, left end": 0.0083,
+        "long cut-out, front left corner": 0.0017,
+        "long cut-out, front right corner": 0.0035,
+        "notch at the front right corner": 0.0124,
+        "outhole cut-out, front left corner": 0.0019,
+        "outhole cut-out, front right corner": 0.0125,
+        "outhole cut-out, left corner": 0.0028,
+        "outhole cut-out, rear corner": 0.0063,
+        "outhole cut-out, right corner": 0.005,
+        "right inside return rollover slot": 0.0046,
+        "right outlane rollover slot": 0.0049,
+        "right outside return rollover slot": 0.0042,
+        "round cut-out, front left": 0.0052,
+        "second slot right of the top bank, right end": 0.0073,
+        "step in the right edge": 0.0051
+      }
+    },
+    "limits": {
+      "control": 0.014,
+      "drawing": 0.07,
+      "fitted": 0.015,
+      "frame": 0.02,
+      "neighbours": 0.015,
+      "oblique": 0.01,
+      "outline": 0.012,
+      "place": 0.01,
+      "table": 0.015
+    },
+    "measured": {
+      "coil.ball-release.effect": {
+        "drawing": 0.0189,
+        "fitted": 0.0079,
+        "part": "cut-out over which the ball release coil lies",
+        "photograph": "board"
+      },
+      "coil.outhole-kicker.effect": {
+        "drawing": 0.0483,
+        "fitted": 0.0047,
+        "oblique": 0.0019,
+        "part": "right leg of the outhole cut-out, over which the coil lies",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.bumper-left": {
+        "oblique": 0.0014,
+        "part": "opening of the left pop bumper",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.bumper-right": {
+        "oblique": 0.0012,
+        "part": "opening of the right pop bumper",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.bumper-top": {
+        "oblique": 0.0016,
+        "part": "opening of the top pop bumper",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-1": {
+        "oblique": 0.0039,
+        "part": "lamp hole: rear left corner, behind the Captive Pit",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-10": {
+        "fitted": 0.0018,
+        "oblique": 0.0019,
+        "part": "lamp hole: behind the upper left kicking rubber, left",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-11": {
+        "fitted": 0.0015,
+        "oblique": 0.0022,
+        "part": "lamp hole: behind the upper left kicking rubber, right",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-12": {
+        "fitted": 0.0035,
+        "oblique": 0.0012,
+        "part": "lamp hole: right edge, below the top flipper",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-13": {
+        "fitted": 0.0022,
+        "oblique": 0.002,
+        "part": "lamp hole: rear end of the left bank",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-14": {
+        "fitted": 0.0018,
+        "oblique": 0.0011,
+        "part": "lamp hole: rear left of the centre plastic",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-15": {
+        "fitted": 0.003,
+        "oblique": 0.0019,
+        "part": "lamp hole: rear right of the centre plastic",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-16": {
+        "fitted": 0.0018,
+        "oblique": 0.0011,
+        "part": "lamp hole: front left of the centre plastic",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-17": {
+        "fitted": 0.0018,
+        "oblique": 0.0006,
+        "part": "lamp hole: front right of the centre plastic",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-18": {
+        "fitted": 0.0008,
+        "oblique": 0.0001,
+        "part": "lamp hole: left edge, behind the left bottom targets",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-19": {
+        "fitted": 0.002,
+        "oblique": 0.0016,
+        "part": "lamp hole: left edge, between the left bottom targets",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-2": {
+        "fitted": 0.0084,
+        "oblique": 0.002,
+        "part": "lamp hole: rear left corner, beside the Captive Pit",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-20": {
+        "fitted": 0.0048,
+        "oblique": 0.0016,
+        "part": "lamp hole: left edge, in front of the left bottom targets",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-21": {
+        "fitted": 0.0078,
+        "oblique": 0.0014,
+        "part": "lamp hole: left slingshot, rear",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-22": {
+        "fitted": 0.0064,
+        "oblique": 0.001,
+        "part": "lamp hole: right slingshot, rear",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-23": {
+        "fitted": 0.0054,
+        "oblique": 0.0007,
+        "part": "lamp hole: left slingshot, front",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-24": {
+        "fitted": 0.0099,
+        "oblique": 0.0003,
+        "part": "lamp hole: right slingshot, front",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-3": {
+        "oblique": 0.0022,
+        "part": "lamp hole: behind the Captive Pit, right",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-4": {
+        "fitted": 0.0035,
+        "oblique": 0.0025,
+        "part": "lamp hole: left of the left top targets",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-5": {
+        "fitted": 0.0034,
+        "oblique": 0.0021,
+        "part": "lamp hole: behind the left top targets",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-6": {
+        "fitted": 0.0033,
+        "oblique": 0.0025,
+        "part": "lamp hole: rear edge, between the left top targets and the top bank",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-7": {
+        "fitted": 0.0024,
+        "oblique": 0.0021,
+        "part": "lamp hole: right top targets, left",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-8": {
+        "fitted": 0.004,
+        "oblique": 0.0013,
+        "part": "lamp hole: right top targets, right",
+        "photograph": "board"
+      },
+      "gi.playboard-illumination.socket-9": {
+        "fitted": 0.0044,
+        "oblique": 0.0007,
+        "part": "lamp hole: rear right corner, beside the top flipper",
+        "photograph": "board"
+      },
+      "relay.ball-save.lamp-front": {
+        "drawing": 0.0134,
+        "fitted": 0.0023,
+        "oblique": 0.0008,
+        "part": "front red arrow in the left outlane",
+        "photograph": "board"
+      },
+      "relay.ball-save.lamp-rear": {
+        "drawing": 0.0125,
+        "fitted": 0.0051,
+        "oblique": 0.0009,
+        "part": "rear red arrow in the left outlane",
+        "photograph": "board"
+      },
+      "switch.first-position-trough.photo": {
+        "fitted": 0.0023,
+        "oblique": 0.0012,
+        "part": "right slot under the trough",
+        "photograph": "board"
+      },
+      "switch.rollunder.sw16": {
+        "fitted": 0.0011,
+        "oblique": 0.0015,
+        "part": "hole through which the gate moves the rollunder switch",
+        "photograph": "board"
+      },
+      "switch.ten-point.sw35a": {
+        "oblique": 0.0065,
+        "part": "notch in the rear edge of the right bank slot, in which the contact stands",
+        "photograph": "board"
+      },
+      "switch.third-position-trough.photo": {
+        "fitted": 0.0,
+        "oblique": 0.0004,
+        "part": "left slot under the trough",
+        "photograph": "board"
+      },
+      "switch.tilt.photo": {
+        "neighbours": 0.005,
+        "part": "base of the leaf switch with a weighted blade",
+        "photograph": "underside"
+      }
+    },
+    "photograph_sha256": {
+      "board": "298a2c382102f870295dc034a2aa907b36372721035d97ee5ef5e0264819ebe9",
+      "oblique": "55d69478bec3a89cb8fa27000999b266ae2ebe9fc95b3afec4ca910a5d99592e",
+      "underside": "ad454207d3bf13b7945210f452870a0bb551e1a78e58eeeaecadf8629f3fcdc1"
+    },
+    "seed": "tools/seeds/gottlieb/devil-s-dare-1982-photos.json",
+    "seed_sha256": "70bed1c51a458e6a450e4dda5fde40b2ca75780c63ce2da0256a0a4bf5bdec66"
   },
-  "promotion_decision": "Stay partial. Addresses, wiring, displays, mechanisms and rules are settled; the open requirement is the validated position of every fitted socket and switch.",
+  "placed_device_count": 89,
+  "placement_count": 127,
+  "projections": {
+    "ball_saver": "The two red arrows of the left outlane have no address of their own. A contact of relay B lights them, so they are placed on the relay.",
+    "coils": "Drop bank resets use the middle target of their bank and the two hole kickers use their hole. They mark where the mechanism acts, not a coil centre. The outhole kicker and the ball release are placed at the cut-outs their coils lie over.",
+    "contacts": "The two trough switches are placed at the middle of their slots, the rollunder and the right ten point contact at their holes, the left ten point contact at its notch behind the right bank, and the playfield tilt at the base of its leaf switch. Of the retained photographs only the underside one shows the tilt. It is the only weighted blade there, and the factory drawing prints SW57, without a leader, in the same area. Its place is read twice: with the fit of the whole photograph, and from three parts around it alone, the inserts of lamps 3 and 39 and a corner of the outhole cut-out, which the photographs of bare boards place. The outhole switch keeps the table's drain, which lies in the cut-out over the switch blade.",
+    "illumination": "The table's 18 illumination bulbs are not used. The bulbs are placed at the lamp holes of the bare board: 24 small holes, each with a socket or a bulb in another photograph, and the three pop bumper openings.",
+    "lamps": "Each controlled playfield lamp sits at its insert, as the table's textured overlay places it, or at the bumper centre for lamp 16. Both photographs of a bare board show the insert there, and the underside photograph shows 35 of the sockets behind the inserts."
+  },
+  "promotion_decision": "Every used playfield device is placed and every placement has a comparison that could have failed. All but the tilt contact, which only the underside photograph shows, were compared with a second source that shows the part, its opening or its callout.",
   "sources": [
     {
       "environment_root": "PINMAME_MANUALS_ROOT",
@@ -139,6 +777,12 @@
       "environment_root": "PINMAME_REVIEW_ARTIFACTS_ROOT",
       "relative_path": "gottlieb.devil-s-dare.1982/ipdb-673-photos",
       "sha256": "612c589484115c8c4e6633bf3ca6d01b710ceb0484ecee7ff6218a81668e732b"
+    },
+    {
+      "directory_manifest": true,
+      "environment_root": "PINMAME_REVIEW_ARTIFACTS_ROOT",
+      "relative_path": "gottlieb.devil-s-dare.1982/playfield-photos",
+      "sha256": "54dc45e3954f425d1cf19c94bddab85d9014bb411e9baf6a9695a425d86f1740"
     },
     {
       "environment_root": "PINMAME_REVIEW_ARTIFACTS_ROOT",
@@ -676,9 +1320,6 @@
       "y": 1467.014
     }
   },
-  "unplaced": [
-    "gi.playboard-illumination"
-  ],
-  "validated_placements": 46,
+  "validated_placements": 127,
   "version": 1
 }

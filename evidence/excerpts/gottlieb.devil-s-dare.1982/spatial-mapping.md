@@ -99,4 +99,4 @@ Lamp3 to Lamp47 are VPX Lights with `is_bulb_light` and `show_bulb_mesh` off and
 
 Exchanged numbers: the table calls the outer right return lane sw54 and the inner one sw53, and binds the third right bottom insert to lamp 7 and the fourth to lamp 6. The table above already follows the manual's drawing and the ROM.
 
-Not used: GI_1 to GI_18, bulbs with a rendered mesh, because the manual leaves the illumination count blank; BallSaveA, BallSaveB and xLBallSaver, script-driven lights of a circuit without a public address; BallRelease (977.3, 1906.7) and Drain as coil positions, because the assembly drawing puts both coils elsewhere under the apron.
+Not used: GI_1 to GI_18, bulbs with a rendered mesh, because the bare board has other holes and more of them; BallSaveA, BallSaveB and xLBallSaver, script-driven lights of a circuit without a public address; BallRelease (977.3, 1906.7) and Drain as coil positions, because the assembly drawing and the photographs put both coils elsewhere under the apron; sw16 and sw35a, because the switches' own holes in the board are 0.02 and 0.03 away.
