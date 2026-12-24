@@ -78,14 +78,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Frontier's too.
 		# The Transformers Limited Edition's follow.
 		# Johnny Mnemonic's too.
+		# Batman: The Dark Knight Pro's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 76,
+				"author_ready_count": 77,
 				"driver_count": 2981,
 				"game_count": 819,
 				"machine_count": 842,
 				"non_game_count": 23,
-				"partial_count": 740,
+				"partial_count": 739,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

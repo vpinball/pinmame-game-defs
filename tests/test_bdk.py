@@ -1,12 +1,24 @@
 from __future__ import annotations
 
+import contextlib
 import json
+import os
+import sys
 import unittest
 from pathlib import Path
+from unittest import mock
+
+from pinmame_game_defs.spatial import SPATIAL_RETROFIT_PENDING_MACHINE_IDS
+from pinmame_game_defs.validation import validate_machine
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PRO_PATH = ROOT / "machines" / "partial" / "stern" / "batman-the-dark-knight-pro-2008.json"
+sys.path.insert(0, str(ROOT / "tools"))
+
+import curate_bdk_pro_spatial as pro_spatial  # noqa: E402
+import drawing_callouts  # noqa: E402
+
+PRO_PATH = ROOT / "machines" / "author-ready" / "stern" / "batman-the-dark-knight-pro-2008.json"
 HOME_PATH = ROOT / "machines" / "partial" / "stern" / "batman-the-dark-knight-standard-home-edition-2010.json"
 PRO_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "batman-the-dark-knight-pro-boot-start.json"
 HOME_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "batman-the-dark-knight-home-boot-start-and-diagnostics.json"
@@ -31,13 +43,13 @@ class BatmanDarkKnightDefinitionTests(unittest.TestCase):
 		cls.home_evidence = load_json(HOME_EVIDENCE_PATH)
 		cls.home_knowledge = HOME_KNOWLEDGE_PATH.read_text(encoding="utf-8")
 
-	def test_two_physical_products_are_fail_closed_for_spatial_retrofit(self) -> None:
+	def test_two_physical_products_keep_their_own_identity_and_status(self) -> None:
 		self.assertEqual(("stern.batman-the-dark-knight-pro.2008", 5307, 2008), (self.pro["machine"]["id"], self.pro["machine"]["ipdb_id"], self.pro["machine"]["year"]))
 		self.assertEqual(("stern.batman-the-dark-knight-standard-home-edition.2010", 5583, 2010), (self.home["machine"]["id"], self.home["machine"]["ipdb_id"], self.home["machine"]["year"]))
+		self.assertEqual(("author_ready", []), (self.pro["coverage"]["status"], self.pro["coverage"]["missing"]))
+		self.assertEqual(("partial", ["spatial_placement"]), (self.home["coverage"]["status"], self.home["coverage"]["missing"]))
 		for definition in (self.pro, self.home):
 			self.assertEqual(2, definition["schema_version"])
-			self.assertEqual("partial", definition["coverage"]["status"])
-			self.assertIn("spatial_placement", definition["coverage"]["missing"])
 			self.assertEqual("complete", definition["knowledge"]["status"])
 			self.assertEqual([], definition["conflicts"])
 		self.assertFalse((ROOT / "machines" / "stubs" / "bdk_294.json").exists())
@@ -189,6 +201,145 @@ class BatmanDarkKnightDefinitionTests(unittest.TestCase):
 				self.assertEqual(len(controller_bindings), len(set(controller_bindings)))
 			actuators = [actuator for mechanism in definition["mechanisms"] for actuator in mechanism["actuators"]]
 			self.assertEqual(len(actuators), len(set(actuators)))
+
+
+class BatmanDarkKnightProSpatialTests(unittest.TestCase):
+	@classmethod
+	def setUpClass(cls) -> None:
+		cls.pro = load_json(PRO_PATH)
+		cls.places = {
+			placement["id"]: placement
+			for collection in ("inputs", "outputs", "displays") for device in cls.pro[collection] for placement in device["spatial"].get("placements", [])
+		}
+
+	def seed(self, name: str) -> dict[str, object]:
+		return load_json(ROOT / f"tools/seeds/stern/batman-the-dark-knight-pro-2008-{name}.json")
+
+	def at(self, identifier: str) -> tuple[float, float]:
+		return self.places[identifier]["x"], self.places[identifier]["y"]
+
+	def refuse(self, path: Path, seed: dict, message: str, reviewed: bool = True) -> None:
+		load = pro_spatial._load
+		with mock.patch.object(pro_spatial, "_load", side_effect=lambda wanted: seed if wanted == path else load(wanted)):
+			with mock.patch.object(pro_spatial, "check_seeds") if reviewed else contextlib.nullcontext():
+				with self.assertRaisesRegex((ValueError, RuntimeError), message):
+					pro_spatial.build_definition()
+
+	def test_pro_is_author_ready_and_reproduces(self) -> None:
+		self.assertEqual([], validate_machine(self.pro, ROOT))
+		self.assertNotIn(pro_spatial.MACHINE_ID, SPATIAL_RETROFIT_PENDING_MACHINE_IDS)
+		self.assertFalse(pro_spatial.STALE_PARTIAL_PATH.exists())
+		note = (ROOT / self.pro["knowledge"]["path"]).read_text(encoding="utf-8")
+		self.assertNotIn("Coverage: **partial", note)
+		pro_spatial.check()
+
+	def test_every_device_has_a_validated_position_or_a_reason(self) -> None:
+		for device in self.pro["inputs"] + self.pro["outputs"] + self.pro["displays"]:
+			spatial = device["spatial"]
+			with self.subTest(device=device["id"]):
+				if spatial["status"] == "not_applicable":
+					if device.get("availability") == "used":
+						self.assertIn(spatial["reason"], {"cabinet_or_service", "dip_switch", "virtual"})
+				else:
+					self.assertEqual("validated", spatial["status"])
+					self.assertIn(device["availability"], {"used", "optional"})
+					self.assertTrue(all(placement["provenance"]["status"] == "validated" for placement in spatial["placements"]))
+
+	def test_positions(self) -> None:
+		self.assertEqual((0.841, 0.538), self.at("switch.d16-scarecrow-crane-hit.sensor"))
+		self.assertEqual((0.909, 0.349), self.at("lamp.80-scarecrow-illumination.emitter"))
+		self.assertEqual((0.165, 0.59), self.at("switch.1-batman-b-target.sensor"))
+		targets = [self.at(f"switch.{address}-batman-{letter}-target.sensor")[1] for address, letter in ((1, "b"), (2, "a"), (3, "t"), (4, "m"), (5, "a2"), (6, "n"))]
+		self.assertEqual(sorted(targets, reverse=True), targets)
+		self.assertEqual({0.0}, {self.at(f"lamp.{name}.emitter")[1] for name in ("59-mini-playfield-bottom-left", "62-mini-playfield-top-left", "68-mini-playfield-bottom-right", "75-mini-playfield-top-right")})
+
+	def test_the_crane_optos_follow_its_board_from_away_to_home(self) -> None:
+		names = ("56-crane-position-6-away", "57-crane-position-5", "58-crane-position-4", "59-crane-position-3", "60-crane-position-2", "61-crane-position-1-home")
+		places = [self.at(f"switch.{name}.sensor") for name in names]
+		self.assertEqual(sorted(places), places)
+		seed = self.seed("callouts")
+		leds = seed["crane_board"]["leds"]
+		leds["L86"], leds["L87"] = leds["L87"], leds["L86"]
+		self.refuse(pro_spatial.CALLOUT_SEED_PATH, seed, "crane's board")
+
+	def test_general_illumination_inventory(self) -> None:
+		gi = next(device for device in self.pro["outputs"] if device["id"] == "gi.master")
+		names = [placement["id"].rsplit(".", 1)[1] for placement in gi["spatial"]["placements"]]
+		self.assertEqual({"b": 15, "y": 10, "v": 12, "g": 14}, {letter: sum(name.startswith(letter) for name in names) for letter in "byvg"})
+		self.assertEqual(len(names) + 2, gi["physical"]["quantity"])
+		self.assertEqual({0.0}, {placement["y"] for placement in gi["spatial"]["placements"] if ".g" in placement["id"].removeprefix("gi.")})
+
+	def test_every_placement_is_checked_or_explained(self) -> None:
+		seed = self.seed("callouts")
+		self.assertEqual(set(seed["excluded_checks"]), set(pro_spatial.OTHER_CHECKS))
+		self.assertFalse(set(seed["checks"]) & set(seed["excluded_checks"]))
+		unlisted = set(self.places) - set(seed["checks"]) - set(seed["excluded_checks"])
+		self.assertTrue(all(identifier.startswith("gi.master.") for identifier in unlisted), unlisted)
+		decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(self.pro), seed["limit"])
+		self.assertTrue(all(decision["agrees"] for decision in decisions["placements"].values()))
+		self.assertEqual([], [identifier for identifier, decision in decisions["placements"].items() if decision["point"] == "label_beside"])
+
+	def test_a_projection_without_a_note_is_refused(self) -> None:
+		with mock.patch.dict(pro_spatial.SWITCH_NOTES, {52: "Beside the Joker."}):
+			with self.assertRaisesRegex(ValueError, "joker-position-3-away.*projection"):
+				pro_spatial.build_definition()
+
+	def test_a_changed_seed_is_refused(self) -> None:
+		for name, path in (("spatial", pro_spatial.SPATIAL_SEED_PATH), ("callouts", pro_spatial.CALLOUT_SEED_PATH), ("cameras", pro_spatial.CAMERA_SEED_PATH), ("sockets", pro_spatial.SOCKET_SEED_PATH)):
+			seed = self.seed(name)
+			seed["note"] = "changed"
+			with self.subTest(name):
+				self.refuse(path, seed, "reviewed", reviewed=False)
+
+	def test_an_object_of_another_address_is_refused(self) -> None:
+		for objects, first, second in (("SWITCH_OBJECTS", 36, 37), ("INSERT_OBJECTS", 20, 21)):
+			table = getattr(pro_spatial, objects)
+			with self.subTest(objects), mock.patch.dict(table, {first: table[second], second: table[first]}):
+				with self.assertRaisesRegex(ValueError, "the table ties it to"):
+					pro_spatial.build_definition()
+
+	def test_swapped_devices_are_refused(self) -> None:
+		cases = (
+			(("switch", 1), ("switch", 2)),
+			(("switch", 7), ("switch", 8)),
+			(("switch", 50), ("switch", 51)),
+			(("switch", 53), ("switch", 55)),
+			(("lamp", 12), ("lamp", 16)),
+			(("lamp", 62), ("lamp", 59)),
+			(("lamp", 72), ("lamp", 73)),
+			(("solenoid", 12), ("solenoid", 14)),
+			(("solenoid", 27), ("solenoid", 29)),
+		)
+		for first, second in cases:
+			places = {**pro_spatial.PLACES, first: pro_spatial.PLACES[second], second: pro_spatial.PLACES[first]}
+			with self.subTest(first=first, second=second), mock.patch.object(pro_spatial, "PLACES", places):
+				with self.assertRaises((ValueError, RuntimeError)):
+					pro_spatial.build_definition()
+
+	def test_a_moved_insert_is_refused(self) -> None:
+		seed = self.seed("sockets")
+		seed["pages"]["board"]["reads"]["insert-52"][0] += 60
+		self.refuse(pro_spatial.SOCKET_SEED_PATH, seed, "insert of the scan")
+
+	def test_another_row_on_the_back_panel_is_refused(self) -> None:
+		seed = self.seed("callouts")
+		seed["back_panel"]["lower"].pop()
+		self.refuse(pro_spatial.CALLOUT_SEED_PATH, seed, "eight and six bulbs")
+		seed = self.seed("callouts")
+		seed["back_panel"]["upper"][3][0] += 12
+		self.refuse(pro_spatial.CALLOUT_SEED_PATH, seed, "rows of the back panel")
+
+	def test_a_reflector_seen_elsewhere_is_refused(self) -> None:
+		seed = self.seed("cameras")
+		read = seed["parts"]["right-drum-reflector"]["reads"]["P2"]
+		seed["photos"]["P2"]["reads"][read][0] += 80
+		self.refuse(pro_spatial.CAMERA_SEED_PATH, seed, "right-drum-reflector")
+
+	def test_retained_evidence(self) -> None:
+		roots = [os.environ.get(name) for name in ("PINMAME_REVIEW_ARTIFACTS_ROOT", "PINMAME_VPX_SOURCES_ROOT")]
+		if not all(roots):
+			raise unittest.SkipTest("external evidence roots are not configured")
+		self.assertGreater(pro_spatial.verify_retained(*map(Path, roots)), 100)
 
 
 if __name__ == "__main__":

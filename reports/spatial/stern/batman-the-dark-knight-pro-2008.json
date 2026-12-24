@@ -1,0 +1,1890 @@
+{
+  "back_panel": {
+    "left_out_max": 0.0039,
+    "x": {
+      "1": 0.082,
+      "2": 0.173,
+      "3": 0.266,
+      "4": 0.354,
+      "5": 0.444,
+      "6": 0.535,
+      "7": 0.625,
+      "8": 0.719,
+      "9": 0.097,
+      "10": 0.196,
+      "11": 0.296,
+      "12": 0.401,
+      "13": 0.499,
+      "14": 0.6
+    }
+  },
+  "binding_overrides": {
+    "lamp 24": {
+      "object": "L24",
+      "reason": "the script ties lamps 24 and 25 to the object of lamp 20; the lamp drawing prints 24 at this insert"
+    },
+    "lamp 25": {
+      "object": "L25",
+      "reason": "the script ties lamps 24 and 25 to the object of lamp 20; the lamp drawing prints 25 at this insert"
+    },
+    "lamp 77": {
+      "object": "L77",
+      "reason": "the script assigns no object to lamp 77; the lamp drawing prints 77 inside this lens"
+    }
+  },
+  "coordinate_convention": {
+    "source_bounds": {
+      "bottom": 2115.0,
+      "left": 0.0,
+      "right": 952.0,
+      "top": 0.0
+    },
+    "space": "playfield",
+    "x": "0=left, 1=right",
+    "y": "0=rear, 1=apron/player"
+  },
+  "crane_board": {
+    "distance_from_pivot": [
+      0.0954,
+      0.1009
+    ],
+    "led_residual": 0.0046,
+    "optos": {
+      "56": [
+        0.589,
+        0.308
+      ],
+      "57": [
+        0.607,
+        0.332
+      ],
+      "58": [
+        0.625,
+        0.341
+      ],
+      "59": [
+        0.644,
+        0.346
+      ],
+      "60": [
+        0.664,
+        0.35
+      ],
+      "61": [
+        0.692,
+        0.352
+      ]
+    }
+  },
+  "drawing_callout_check": {
+    "checked": 39,
+    "limit": 0.07,
+    "not_validated": {},
+    "pages": {
+      "p11-bottom": {
+        "callout_fit_pairs": 12,
+        "callout_loo_max": 0.0543,
+        "callout_pairs": 12,
+        "control_loo_max": 0.0091,
+        "control_rms": 0.0017,
+        "controls": 16,
+        "image": {
+          "path": "stern.batman-the-dark-knight-pro.2008/callout-check/renders/p11.png",
+          "pixels": [
+            1700,
+            2200
+          ],
+          "root": "review_artifacts",
+          "sha256": "0592ae3c535349828fcdb9654c1c7d54966d95f72351e9ae1b07410583b15478"
+        },
+        "locator": "PDF page 11, COIL LOCATIONS, view of the bottom"
+      },
+      "p11-top": {
+        "callout_pairs": 0,
+        "control_loo_max": 0.0042,
+        "control_rms": 0.0017,
+        "controls": 12,
+        "image": {
+          "path": "stern.batman-the-dark-knight-pro.2008/callout-check/renders/p11.png",
+          "pixels": [
+            1700,
+            2200
+          ],
+          "root": "review_artifacts",
+          "sha256": "0592ae3c535349828fcdb9654c1c7d54966d95f72351e9ae1b07410583b15478"
+        },
+        "locator": "PDF page 11, COIL LOCATIONS, view of the top"
+      },
+      "p7": {
+        "callout_fit_pairs": 9,
+        "callout_loo_max": 0.0147,
+        "callout_pairs": 9,
+        "control_loo_max": 0.0042,
+        "control_rms": 0.0017,
+        "controls": 15,
+        "image": {
+          "path": "stern.batman-the-dark-knight-pro.2008/callout-check/renders/p7.png",
+          "pixels": [
+            1700,
+            2200
+          ],
+          "root": "review_artifacts",
+          "sha256": "d3539a85f5491ef42e3c3d6a90f1f7a3f5680ab5e0bbddf1f738381f79e91e32"
+        },
+        "locator": "PDF page 7, SWITCH LOCATIONS"
+      },
+      "p9": {
+        "callout_fit_pairs": 18,
+        "callout_loo_max": 0.0101,
+        "callout_pairs": 18,
+        "control_loo_max": 0.0095,
+        "control_rms": 0.0028,
+        "controls": 7,
+        "image": {
+          "path": "stern.batman-the-dark-knight-pro.2008/callout-check/renders/p9.png",
+          "pixels": [
+            1700,
+            2200
+          ],
+          "root": "review_artifacts",
+          "sha256": "cb6b495ceeaed897be8478359ca2ba5943a35f80c9d6e38905735cb64891d9ce"
+        },
+        "locator": "PDF page 9, LAMP LOCATIONS"
+      }
+    },
+    "read_by": {
+      "date": "2026-12-24",
+      "transcription": "Independent readers read every callout and the drawn features on gridded enlargements of the pages, without coordinates; a further one read the gates, spinner and slots on the view of the top at 600 dpi.",
+      "verification": "The curator compared the reads with the pages at full size."
+    },
+    "retained_artifacts": {
+      "directory": "stern.batman-the-dark-knight-pro.2008/callout-check",
+      "manifest_sha256": "5e0d03df037bad85ece47b877486488a78f1d915b7ebf0dd80f773dea372b647"
+    },
+    "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
+    "seed": "tools/seeds/stern/batman-the-dark-knight-pro-2008-callouts.json",
+    "seed_sha256": "4d6319e0e9d6264a7a0498d239ee1b6cf3b3d1dbdb6bc786ce842b2030760716",
+    "validated": 39
+  },
+  "format": "pinmame-spatial-audit",
+  "inserts": {
+    "count": 70,
+    "largest_offset": 0.0074,
+    "limit": 0.012
+  },
+  "lamp_sockets": {
+    "limit": 0.04,
+    "pages": {
+      "board": {
+        "controls": 26,
+        "leave_one_out_max": 0.0057
+      },
+      "bottom": {
+        "controls": 21,
+        "leave_one_out_max": 0.0248
+      },
+      "underside": {
+        "controls": 27,
+        "leave_one_out_max": 0.0166
+      }
+    },
+    "points": {
+      "bat-symbol-left": {
+        "page": "underside",
+        "x": 0.421,
+        "y": 0.693
+      },
+      "bat-symbol-right": {
+        "page": "underside",
+        "x": 0.483,
+        "y": 0.625
+      },
+      "crane-motor": {
+        "page": "underside",
+        "x": 0.55,
+        "y": 0.32
+      },
+      "drawn.auto-launch": {
+        "page": "bottom",
+        "x": 0.953,
+        "y": 0.837
+      },
+      "drawn.left-slingshot-coil": {
+        "page": "bottom",
+        "x": 0.343,
+        "y": 0.708
+      },
+      "drawn.right-slingshot-coil": {
+        "page": "bottom",
+        "x": 0.564,
+        "y": 0.712
+      },
+      "joker-motor": {
+        "page": "underside",
+        "x": 0.377,
+        "y": 0.069
+      },
+      "joker-opto-50": {
+        "page": "underside",
+        "x": 0.42,
+        "y": 0.1
+      },
+      "joker-opto-51": {
+        "page": "underside",
+        "x": 0.33,
+        "y": 0.099
+      },
+      "joker-shaft": {
+        "page": "underside",
+        "x": 0.376,
+        "y": 0.1
+      }
+    },
+    "sockets": {
+      "b1": {
+        "beyond_controls": {},
+        "bottom_offset": 0.007,
+        "placed_by": "board hole",
+        "table_offset": 0.005,
+        "unseen": true,
+        "x": 0.51,
+        "y": 0.21
+      },
+      "b10": {
+        "beyond_controls": {
+          "board": 0.013,
+          "underside": 0.014
+        },
+        "bottom_offset": 0.009,
+        "placed_by": "board hole",
+        "underside_offset": 0.008,
+        "x": 0.073,
+        "y": 0.057
+      },
+      "b11": {
+        "beyond_controls": {},
+        "bottom_offset": 0.006,
+        "placed_by": "board hole",
+        "table_offset": 0.001,
+        "unseen": true,
+        "x": 0.133,
+        "y": 0.054
+      },
+      "b12": {
+        "beyond_controls": {},
+        "bottom_offset": 0.007,
+        "placed_by": "board hole",
+        "unseen": true,
+        "x": 0.093,
+        "y": 0.013
+      },
+      "b13": {
+        "beyond_controls": {},
+        "bottom_offset": 0.007,
+        "placed_by": "board hole",
+        "unseen": true,
+        "x": 0.926,
+        "y": 0.034
+      },
+      "b2": {
+        "beyond_controls": {},
+        "bottom_offset": 0.008,
+        "placed_by": "board hole",
+        "table_offset": 0.004,
+        "underside_offset": 0.011,
+        "x": 0.51,
+        "y": 0.183
+      },
+      "b3": {
+        "beyond_controls": {},
+        "bottom_offset": 0.009,
+        "placed_by": "board hole",
+        "table_offset": 0.005,
+        "unseen": true,
+        "x": 0.51,
+        "y": 0.156
+      },
+      "b4": {
+        "beyond_controls": {},
+        "bottom_offset": 0.008,
+        "placed_by": "board hole",
+        "unseen": true,
+        "x": 0.54,
+        "y": 0.135
+      },
+      "b5": {
+        "beyond_controls": {},
+        "bottom_offset": 0.006,
+        "placed_by": "board hole",
+        "table_offset": 0.003,
+        "unseen": true,
+        "x": 0.569,
+        "y": 0.083
+      },
+      "b6": {
+        "beyond_controls": {},
+        "bottom_offset": 0.006,
+        "placed_by": "board hole",
+        "table_offset": 0.003,
+        "unseen": true,
+        "x": 0.658,
+        "y": 0.093
+      },
+      "b7": {
+        "beyond_controls": {},
+        "bottom_offset": 0.006,
+        "placed_by": "board hole",
+        "table_offset": 0.0,
+        "unseen": true,
+        "x": 0.745,
+        "y": 0.103
+      },
+      "b8": {
+        "beyond_controls": {
+          "underside": 0.031
+        },
+        "bottom_offset": 0.006,
+        "placed_by": "board hole",
+        "table_offset": 0.002,
+        "underside_offset": 0.025,
+        "x": 0.834,
+        "y": 0.113
+      },
+      "b9": {
+        "beyond_controls": {},
+        "bottom_offset": 0.007,
+        "placed_by": "board hole",
+        "table_offset": 0.005,
+        "unseen": true,
+        "x": 0.24,
+        "y": 0.1
+      },
+      "v1": {
+        "beyond_controls": {
+          "board": 0.019
+        },
+        "bottom_offset": 0.016,
+        "placed_by": "board hole",
+        "table_offset": 0.001,
+        "unseen": true,
+        "x": 0.756,
+        "y": 0.798
+      },
+      "v10": {
+        "beyond_controls": {},
+        "bottom_offset": 0.007,
+        "placed_by": "board hole",
+        "table_offset": 0.004,
+        "unseen": true,
+        "x": 0.889,
+        "y": 0.474
+      },
+      "v11": {
+        "beyond_controls": {},
+        "bottom_offset": 0.007,
+        "placed_by": "board hole",
+        "table_offset": 0.002,
+        "unseen": true,
+        "x": 0.886,
+        "y": 0.433
+      },
+      "v2": {
+        "beyond_controls": {
+          "board": 0.037,
+          "underside": 0.174
+        },
+        "bottom_offset": 0.012,
+        "placed_by": "board hole",
+        "table_offset": 0.002,
+        "underside_offset": 0.011,
+        "x": 0.893,
+        "y": 0.757
+      },
+      "v3": {
+        "beyond_controls": {},
+        "bottom_offset": 0.01,
+        "placed_by": "table object Light7",
+        "unseen": true,
+        "x": 0.698,
+        "y": 0.756
+      },
+      "v4": {
+        "beyond_controls": {},
+        "bottom_offset": 0.007,
+        "placed_by": "table object Light8",
+        "unseen": true,
+        "x": 0.72,
+        "y": 0.719
+      },
+      "v5": {
+        "beyond_controls": {
+          "board": 0.015,
+          "underside": 0.135
+        },
+        "bottom_offset": 0.003,
+        "placed_by": "board hole",
+        "table_offset": 0.001,
+        "underside_offset": 0.011,
+        "x": 0.892,
+        "y": 0.711
+      },
+      "v6": {
+        "beyond_controls": {},
+        "bottom_offset": 0.003,
+        "placed_by": "board hole",
+        "table_offset": 0.0,
+        "unseen": true,
+        "x": 0.892,
+        "y": 0.663
+      },
+      "v7": {
+        "beyond_controls": {},
+        "bottom_offset": 0.005,
+        "placed_by": "board hole",
+        "table_offset": 0.002,
+        "unseen": true,
+        "x": 0.891,
+        "y": 0.616
+      },
+      "v8": {
+        "beyond_controls": {},
+        "bottom_offset": 0.007,
+        "placed_by": "board hole",
+        "table_offset": 0.003,
+        "unseen": true,
+        "x": 0.89,
+        "y": 0.582
+      },
+      "v9": {
+        "beyond_controls": {},
+        "bottom_offset": 0.006,
+        "placed_by": "board hole",
+        "table_offset": 0.001,
+        "unseen": true,
+        "x": 0.889,
+        "y": 0.529
+      },
+      "y1": {
+        "beyond_controls": {
+          "board": 0.018
+        },
+        "bottom_offset": 0.002,
+        "placed_by": "board hole",
+        "table_offset": 0.003,
+        "unseen": true,
+        "x": 0.154,
+        "y": 0.799
+      },
+      "y2": {
+        "beyond_controls": {},
+        "bottom_offset": 0.023,
+        "placed_by": "table object Light10",
+        "unseen": true,
+        "x": 0.208,
+        "y": 0.756
+      },
+      "y3": {
+        "beyond_controls": {},
+        "bottom_offset": 0.013,
+        "placed_by": "table object Light9",
+        "unseen": true,
+        "x": 0.186,
+        "y": 0.718
+      },
+      "y4": {
+        "beyond_controls": {},
+        "bottom_offset": 0.004,
+        "placed_by": "board hole",
+        "table_offset": 0.004,
+        "unseen": true,
+        "x": 0.068,
+        "y": 0.479
+      },
+      "y5": {
+        "beyond_controls": {},
+        "bottom_offset": 0.003,
+        "placed_by": "board hole",
+        "table_offset": 0.004,
+        "unseen": true,
+        "x": 0.068,
+        "y": 0.431
+      },
+      "y6": {
+        "beyond_controls": {},
+        "bottom_offset": 0.011,
+        "placed_by": "board hole",
+        "table_offset": 0.003,
+        "unseen": true,
+        "x": 0.127,
+        "y": 0.34
+      },
+      "y7": {
+        "beyond_controls": {
+          "board": 0.002
+        },
+        "bottom_offset": 0.006,
+        "placed_by": "board hole",
+        "unseen": true,
+        "x": 0.069,
+        "y": 0.244
+      },
+      "y8": {
+        "beyond_controls": {
+          "board": 0.005
+        },
+        "bottom_offset": 0.006,
+        "placed_by": "board hole",
+        "table_offset": 0.004,
+        "unseen": true,
+        "x": 0.069,
+        "y": 0.197
+      }
+    }
+  },
+  "machine_id": "stern.batman-the-dark-knight-pro.2008",
+  "not_applicable_device_count": 66,
+  "other_checks": {
+    "device.12-left-control-gate.effect": {
+      "against": "p11-top label 12",
+      "check": "callout",
+      "offset": 0.022,
+      "reason": "Its callout stands on the part, but the view of the top has only three of those, too few for a fit of their own; its distance is taken by the view's controls."
+    },
+    "device.14-batmobile-ramp-control-gate.effect": {
+      "against": "p11-top label 14",
+      "check": "callout",
+      "offset": 0.016,
+      "reason": "Its callout stands on the part, but the view of the top has only three of those, too few for a fit of their own; its distance is taken by the view's controls."
+    },
+    "device.15-left-flipper.effect": {
+      "check": "projection",
+      "reason": "No source gives the exact place of the part; the note of its device discloses the projection."
+    },
+    "device.16-right-flipper.effect": {
+      "check": "projection",
+      "reason": "No source gives the exact place of the part; the note of its device discloses the projection."
+    },
+    "device.17-left-slingshot.effect": {
+      "against": "point drawn.left-slingshot-coil",
+      "check": "place",
+      "offset": 0.032,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "device.18-right-slingshot.effect": {
+      "against": "point drawn.right-slingshot-coil",
+      "check": "place",
+      "offset": 0.033,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "device.19-scarecrow-home-flasher.emitter": {
+      "against": "table F19a",
+      "check": "place",
+      "offset": 0.006,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "device.2-auto-launch.effect": {
+      "against": "point drawn.auto-launch",
+      "check": "place",
+      "offset": 0.011,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "device.21-back-panel-flasher.emitter": {
+      "check": "photographs",
+      "largest_pixels": 4.7,
+      "offset": 0.0,
+      "photographs": 2,
+      "reason": "Its label is a box in free space or beside another part."
+    },
+    "device.22-joker-flasher-x3.emitter.front": {
+      "against": "table F22a",
+      "check": "place",
+      "offset": 0.008,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "device.22-joker-flasher-x3.emitter.left": {
+      "against": "table F22c",
+      "check": "place",
+      "offset": 0.003,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "device.22-joker-flasher-x3.emitter.right": {
+      "against": "table F22b",
+      "check": "place",
+      "offset": 0.002,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "device.23-scarecrow-flasher.emitter": {
+      "against": "p11-top label 23",
+      "check": "callout",
+      "offset": 0.004,
+      "reason": "Its callout stands on the part, but the view of the top has only three of those, too few for a fit of their own; its distance is taken by the view's controls."
+    },
+    "device.25-pop-bumpers-flasher-x3.emitter.left": {
+      "against": "p11-top label 25",
+      "check": "label",
+      "offset": 0.013,
+      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+    },
+    "device.25-pop-bumpers-flasher-x3.emitter.rear": {
+      "against": "p11-top label 25",
+      "check": "label",
+      "offset": 0.025,
+      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+    },
+    "device.25-pop-bumpers-flasher-x3.emitter.right": {
+      "against": "p11-top label 25",
+      "check": "label",
+      "offset": 0.016,
+      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+    },
+    "device.27-left-slingshot-flasher.emitter": {
+      "against": "Flasherbase1",
+      "check": "photographs",
+      "largest_pixels": 9.8,
+      "offset": 0.005,
+      "photographs": 4,
+      "reason": "Its label is a box in free space or beside another part."
+    },
+    "device.29-right-slingshot-flasher.emitter": {
+      "against": "Flasherbase2",
+      "check": "photographs",
+      "largest_pixels": 8.2,
+      "offset": 0.009,
+      "photographs": 5,
+      "reason": "Its label is a box in free space or beside another part."
+    },
+    "device.3-top-right-eject.effect": {
+      "against": "board opening.rear-right-opening",
+      "check": "place",
+      "offset": 0.022,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "device.32-batmobile-crash-flasher-x2.emitter.front": {
+      "against": "p11-bottom label 32",
+      "check": "label",
+      "offset": 0.012,
+      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+    },
+    "device.32-batmobile-crash-flasher-x2.emitter.rear": {
+      "against": "p11-bottom label 32",
+      "check": "label",
+      "offset": 0.004,
+      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+    },
+    "device.9-left-pop-bumper.effect": {
+      "against": "table sw30",
+      "check": "place",
+      "offset": 0.004,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "lamp.10-right-return-lane.emitter": {
+      "against": "p9 label 10, light l10",
+      "check": "insert",
+      "offset": 0.006,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.11-right-outlane.emitter": {
+      "against": "p9 label 11, light l11",
+      "check": "insert",
+      "offset": 0.001,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.12-bruce-wayne.emitter": {
+      "against": "p9 label 12, light l12",
+      "check": "insert",
+      "offset": 0.004,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.13-commissioner-gordon.emitter": {
+      "against": "p9 label 13, light l13",
+      "check": "insert",
+      "offset": 0.005,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.14-rachel-dawes.emitter": {
+      "against": "p9 label 14, light l14",
+      "check": "insert",
+      "offset": 0.003,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.15-the-scarecrow.emitter": {
+      "against": "p9 label 15, light l15",
+      "check": "insert",
+      "offset": 0.003,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.16-the-joker.emitter": {
+      "against": "p9 label 16, light l16",
+      "check": "insert",
+      "offset": 0.003,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.17-harvey-dent.emitter": {
+      "against": "p9 label 17, light l17",
+      "check": "insert",
+      "offset": 0.004,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.18-lucius-fox.emitter": {
+      "against": "p9 label 18, light l18",
+      "check": "insert",
+      "offset": 0.005,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.19-alfred-pennyworth.emitter": {
+      "against": "p9 label 19, light l19",
+      "check": "insert",
+      "offset": 0.003,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.20-batman-b.emitter": {
+      "against": "p9 label 20, light L20",
+      "check": "insert",
+      "offset": 0.004,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.21-batman-a.emitter": {
+      "against": "p9 label 21, light L21",
+      "check": "insert",
+      "offset": 0.002,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.22-batman-t.emitter": {
+      "against": "p9 label 22, light L22",
+      "check": "insert",
+      "offset": 0.005,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.23-batman-m.emitter": {
+      "against": "p9 label 23, light L23",
+      "check": "insert",
+      "offset": 0.003,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.24-batman-a2.emitter": {
+      "against": "p9 label 24, light L24",
+      "check": "insert",
+      "offset": 0.003,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.25-batman-n.emitter": {
+      "against": "p9 label 25, light L25",
+      "check": "insert",
+      "offset": 0.002,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.26-impostors.emitter": {
+      "against": "p9 label 26, light l26",
+      "check": "insert",
+      "offset": 0.005,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.27-extricate-lau.emitter": {
+      "against": "p9 label 27, light l27",
+      "check": "insert",
+      "offset": 0.004,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.28-rescue-rachel.emitter": {
+      "against": "p9 label 28, light l28",
+      "check": "insert",
+      "offset": 0.004,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.29-locate-the-joker.emitter": {
+      "against": "p9 label 29, light l29",
+      "check": "insert",
+      "offset": 0.007,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.3-shoot-again.emitter": {
+      "against": "p9 label 3, light l3",
+      "check": "insert",
+      "offset": 0.002,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.31-left-loop-multiplier.emitter": {
+      "against": "p9 label 31, light l31",
+      "check": "insert",
+      "offset": 0.004,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.32-crane-position-6-away.emitter": {
+      "against": "p9 label 32, light l32",
+      "check": "insert",
+      "offset": 0.004,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.33-bat-missions.emitter": {
+      "against": "p9 label 33, light L33",
+      "check": "insert",
+      "offset": 0.005,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.34-mystery.emitter": {
+      "against": "p9 label 34, light L34",
+      "check": "insert",
+      "offset": 0.007,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.39-left-gordon-target.emitter": {
+      "against": "p9 label 39, light L39",
+      "check": "insert",
+      "offset": 0.002,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.4-left-outlane.emitter": {
+      "against": "p9 label 4, light l4",
+      "check": "insert",
+      "offset": 0.002,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.40-left-multiplier-target.emitter": {
+      "against": "p9 label 40, light l40",
+      "check": "insert",
+      "offset": 0.006,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.42-crane-position-5.emitter": {
+      "against": "p9 label 42, light l42",
+      "check": "insert",
+      "offset": 0.002,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.43-crane-position-4.emitter": {
+      "against": "p9 label 43, light l43",
+      "check": "insert",
+      "offset": 0.002,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.44-crane-position-3.emitter": {
+      "against": "p9 label 44, light l44",
+      "check": "insert",
+      "offset": 0.002,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.45-crane-position-2.emitter": {
+      "against": "p9 label 45, light l45",
+      "check": "insert",
+      "offset": 0.007,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.5-left-return-lane.emitter": {
+      "against": "p9 label 5, light l5",
+      "check": "insert",
+      "offset": 0.004,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.50-center-ramp-multiplier.emitter": {
+      "against": "p9 label 50, light l50",
+      "check": "insert",
+      "offset": 0.003,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.51-scarecrow-vuk-multiplier.emitter": {
+      "against": "p9 label 51, light l51",
+      "check": "insert",
+      "offset": 0.004,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.52-right-loop-multiplier.emitter": {
+      "against": "p9 label 52, light l52",
+      "check": "insert",
+      "offset": 0.006,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.53-right-multiplier-target.emitter": {
+      "against": "p9 label 53, light l53",
+      "check": "insert",
+      "offset": 0.003,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.55-super-jackpot.emitter": {
+      "against": "p9 label 55, light L55",
+      "check": "insert",
+      "offset": 0.001,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.56-scarecrow.emitter": {
+      "against": "p9 label 56, light L56",
+      "check": "insert",
+      "offset": 0.002,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.57-extra-ball.emitter": {
+      "against": "p9 label 57, light l57",
+      "check": "insert",
+      "offset": 0.002,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.59-mini-playfield-bottom-left.emitter": {
+      "check": "photographs",
+      "largest_pixels": 6.5,
+      "offset": 0.0,
+      "photographs": 2,
+      "reason": "Its label is a box in free space or beside another part."
+    },
+    "lamp.62-mini-playfield-top-left.emitter": {
+      "check": "photographs",
+      "largest_pixels": 6.1,
+      "offset": 0.0,
+      "photographs": 2,
+      "reason": "Its label is a box in free space or beside another part."
+    },
+    "lamp.63-right-loop-arrow.emitter": {
+      "against": "p9 label 63, light L63",
+      "check": "insert",
+      "offset": 0.005,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.64-bat-pod.emitter": {
+      "against": "p9 label 64, light L64",
+      "check": "insert",
+      "offset": 0.004,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.65-grappling-hook.emitter": {
+      "against": "p9 label 65, light L65",
+      "check": "insert",
+      "offset": 0.002,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.66-machine-gun.emitter": {
+      "against": "p9 label 66, light L66",
+      "check": "insert",
+      "offset": 0.005,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.67-cannon.emitter": {
+      "against": "p9 label 67, light L67",
+      "check": "insert",
+      "offset": 0.001,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.68-mini-playfield-bottom-right.emitter": {
+      "check": "photographs",
+      "largest_pixels": 1.9,
+      "offset": 0.0,
+      "photographs": 2,
+      "reason": "Its label is a box in free space or beside another part."
+    },
+    "lamp.69-scarecrow-skill-shot.emitter": {
+      "against": "p9 label 69, light L69",
+      "check": "insert",
+      "offset": 0.003,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.70-batmobile-skill-shot.emitter": {
+      "against": "p9 label 70, light L70",
+      "check": "insert",
+      "offset": 0.002,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.71-joker-skill-shot.emitter": {
+      "against": "p9 label 71, light L71",
+      "check": "insert",
+      "offset": 0.002,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.72-left-top-lane.emitter": {
+      "against": "p9 label 72, light L72",
+      "check": "insert",
+      "offset": 0.008,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.73-middle-top-lane.emitter": {
+      "against": "p9 label 73, light L73",
+      "check": "insert",
+      "offset": 0.005,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.74-right-top-lane.emitter": {
+      "against": "p9 label 74, light L74",
+      "check": "insert",
+      "offset": 0.005,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.75-mini-playfield-top-right.emitter": {
+      "check": "photographs",
+      "largest_pixels": 5.1,
+      "offset": 0.0,
+      "photographs": 2,
+      "reason": "Its label is a box in free space or beside another part."
+    },
+    "lamp.76-bat-symbol.emitter.left": {
+      "against": "table L76",
+      "check": "place",
+      "offset": 0.045,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "lamp.76-bat-symbol.emitter.right": {
+      "against": "table L76",
+      "check": "place",
+      "offset": 0.047,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "lamp.78-batmobile-illumination.emitter": {
+      "against": "L78a",
+      "check": "photographs",
+      "largest_pixels": 11.7,
+      "offset": 0.027,
+      "photographs": 3,
+      "reason": "Its label is a box in free space or beside another part."
+    },
+    "lamp.79-joker-illumination.emitter": {
+      "against": "L79a",
+      "check": "photographs",
+      "largest_pixels": 4.4,
+      "offset": 0.025,
+      "photographs": 3,
+      "reason": "Its label is a box in free space or beside another part."
+    },
+    "lamp.80-scarecrow-illumination.emitter": {
+      "against": "L80a",
+      "check": "photographs",
+      "largest_pixels": 1.8,
+      "offset": 0.044,
+      "photographs": 2,
+      "reason": "Its label is a box in free space or beside another part."
+    },
+    "lamp.87-scarecrow-crane-board-white-led-1.emitter": {
+      "against": "p9 label 87, light L87",
+      "check": "insert",
+      "offset": 0.009,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "lamp.9-joker-multiplier.emitter": {
+      "against": "p9 label 9, light l9",
+      "check": "insert",
+      "offset": 0.005,
+      "reason": "Its label covers the insert and hides its outline; the label and the table's light for the lamp both lie on the insert that the scan shows."
+    },
+    "switch.1-batman-b-target.sensor": {
+      "against": "p7 label 1",
+      "check": "label",
+      "offset": 0.015,
+      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+    },
+    "switch.11-alfred-target.sensor": {
+      "against": "board opening.right-small-opening",
+      "check": "place",
+      "offset": 0.012,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "switch.12-scarecrow-vuk.sensor": {
+      "against": "drawn scarecrow-kicker",
+      "check": "place",
+      "offset": 0.006,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "switch.13-center-ramp-entrance.sensor": {
+      "against": "drawn centre-ramp-gate",
+      "check": "place",
+      "offset": 0.003,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "switch.14-right-standup-target.sensor": {
+      "against": "sw14",
+      "check": "photographs",
+      "largest_pixels": 8.2,
+      "offset": 0.014,
+      "photographs": 7,
+      "reason": "Its label is a box in free space or beside another part."
+    },
+    "switch.18-trough-4-left.sensor": {
+      "check": "projection",
+      "reason": "No source gives the exact place of the part; the note of its device discloses the projection."
+    },
+    "switch.19-trough-3.sensor": {
+      "check": "projection",
+      "reason": "No source gives the exact place of the part; the note of its device discloses the projection."
+    },
+    "switch.2-batman-a-target.sensor": {
+      "against": "p7 label 2",
+      "check": "label",
+      "offset": 0.015,
+      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+    },
+    "switch.20-trough-2.sensor": {
+      "check": "projection",
+      "reason": "No source gives the exact place of the part; the note of its device discloses the projection."
+    },
+    "switch.21-trough-1-right.sensor": {
+      "check": "projection",
+      "reason": "No source gives the exact place of the part; the note of its device discloses the projection."
+    },
+    "switch.22-trough-jam.sensor": {
+      "check": "projection",
+      "reason": "No source gives the exact place of the part; the note of its device discloses the projection."
+    },
+    "switch.26-left-slingshot.sensor.lower": {
+      "against": "board opening.sling-left-lower",
+      "check": "place",
+      "offset": 0.017,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "switch.26-left-slingshot.sensor.upper": {
+      "against": "board opening.sling-left-upper",
+      "check": "place",
+      "offset": 0.032,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "switch.27-right-slingshot.sensor.lower": {
+      "against": "board opening.sling-right-lower",
+      "check": "place",
+      "offset": 0.018,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "switch.27-right-slingshot.sensor.upper": {
+      "against": "board opening.sling-right-upper",
+      "check": "place",
+      "offset": 0.009,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "switch.3-batman-t-target.sensor": {
+      "against": "p7 label 3",
+      "check": "label",
+      "offset": 0.014,
+      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+    },
+    "switch.34-left-loop-spinner.sensor": {
+      "against": "sw34",
+      "check": "photographs",
+      "largest_pixels": 6.1,
+      "offset": 0.007,
+      "photographs": 6,
+      "reason": "Its label is a box in free space or beside another part."
+    },
+    "switch.35-left-loop.sensor": {
+      "against": "drawn left-loop-gate",
+      "check": "place",
+      "offset": 0.003,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "switch.36-left-joker-target.sensor": {
+      "against": "table sw36",
+      "check": "place",
+      "offset": 0.004,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "switch.37-center-joker-target.sensor": {
+      "against": "table sw37",
+      "check": "place",
+      "offset": 0.007,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "switch.38-pop-bumper-target.sensor": {
+      "against": "board opening.bumper-opening-a",
+      "check": "place",
+      "offset": 0.005,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "switch.39-pop-bumper-spinner.sensor": {
+      "against": "sw39",
+      "check": "photographs",
+      "largest_pixels": 3.4,
+      "offset": 0.006,
+      "photographs": 6,
+      "reason": "Its label is a box in free space or beside another part."
+    },
+    "switch.4-batman-m-target.sensor": {
+      "against": "p7 label 4",
+      "check": "label",
+      "offset": 0.015,
+      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+    },
+    "switch.41-right-loop.sensor": {
+      "against": "drawn right-loop-gate",
+      "check": "place",
+      "offset": 0.001,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "switch.42-scarecrow-vuk-exit.sensor": {
+      "against": "drawn vuk-exit-gate",
+      "check": "place",
+      "offset": 0.005,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "switch.44-top-right-eject.sensor": {
+      "against": "board opening.rear-right-opening",
+      "check": "place",
+      "offset": 0.022,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "switch.45-joker-drop-target.sensor": {
+      "against": "psw45",
+      "check": "photographs",
+      "largest_pixels": 6.7,
+      "offset": 0.009,
+      "photographs": 5,
+      "reason": "Its label is a box in free space or beside another part."
+    },
+    "switch.46-joker-lockup.sensor": {
+      "against": "board opening.lock-opening",
+      "check": "place",
+      "offset": 0.013,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "switch.47-batmobile-crash-target.sensor": {
+      "against": "board opening.left-opening-3",
+      "check": "place",
+      "offset": 0.006,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "switch.48-right-joker-target.sensor": {
+      "against": "table sw48",
+      "check": "place",
+      "offset": 0.006,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "switch.49-left-standup-target.sensor": {
+      "against": "tsw49",
+      "check": "photographs",
+      "largest_pixels": 9.5,
+      "offset": 0.01,
+      "photographs": 6,
+      "reason": "Its label is a box in free space or beside another part."
+    },
+    "switch.5-batman-a2-target.sensor": {
+      "against": "p7 label 5",
+      "check": "label",
+      "offset": 0.016,
+      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+    },
+    "switch.50-joker-position-1-home.sensor": {
+      "against": "p7 label 50",
+      "check": "label",
+      "offset": 0.034,
+      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+    },
+    "switch.51-joker-position-2-middle.sensor": {
+      "against": "p7 label 51",
+      "check": "label",
+      "offset": 0.031,
+      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+    },
+    "switch.52-joker-position-3-away.sensor": {
+      "check": "projection",
+      "reason": "No source gives the exact place of the part; the note of its device discloses the projection."
+    },
+    "switch.53-mini-playfield-top-left.sensor": {
+      "against": "drawn mini-slot-rear-left",
+      "check": "place",
+      "offset": 0.001,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "switch.54-mini-playfield-top-right.sensor": {
+      "against": "drawn mini-slot-rear-right",
+      "check": "place",
+      "offset": 0.002,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "switch.55-mini-playfield-bottom-left.sensor": {
+      "against": "drawn mini-slot-front-left",
+      "check": "place",
+      "offset": 0.001,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "switch.56-crane-position-6-away.sensor": {
+      "against": "board 520-5290-00 under the inserts of lamps 86 to 88",
+      "check": "crane",
+      "offset": 0.005,
+      "reason": "One box serves the six optos of the crane's board; the board's own layout places them."
+    },
+    "switch.57-crane-position-5.sensor": {
+      "against": "board 520-5290-00 under the inserts of lamps 86 to 88",
+      "check": "crane",
+      "offset": 0.005,
+      "reason": "One box serves the six optos of the crane's board; the board's own layout places them."
+    },
+    "switch.58-crane-position-4.sensor": {
+      "against": "board 520-5290-00 under the inserts of lamps 86 to 88",
+      "check": "crane",
+      "offset": 0.005,
+      "reason": "One box serves the six optos of the crane's board; the board's own layout places them."
+    },
+    "switch.59-crane-position-3.sensor": {
+      "against": "board 520-5290-00 under the inserts of lamps 86 to 88",
+      "check": "crane",
+      "offset": 0.005,
+      "reason": "One box serves the six optos of the crane's board; the board's own layout places them."
+    },
+    "switch.6-batman-n-target.sensor": {
+      "against": "p7 label 6",
+      "check": "label",
+      "offset": 0.018,
+      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+    },
+    "switch.60-crane-position-2.sensor": {
+      "against": "board 520-5290-00 under the inserts of lamps 86 to 88",
+      "check": "crane",
+      "offset": 0.005,
+      "reason": "One box serves the six optos of the crane's board; the board's own layout places them."
+    },
+    "switch.61-crane-position-1-home.sensor": {
+      "against": "board 520-5290-00 under the inserts of lamps 86 to 88",
+      "check": "crane",
+      "offset": 0.005,
+      "reason": "One box serves the six optos of the crane's board; the board's own layout places them."
+    },
+    "switch.63-mini-playfield-bottom-right.sensor": {
+      "against": "drawn mini-slot-front-right",
+      "check": "place",
+      "offset": 0.002,
+      "reason": "Its label marks no part; a second source shows the part itself."
+    },
+    "switch.64-batmobile-ramp-eject.sensor": {
+      "against": "p7 label 64",
+      "check": "label",
+      "offset": 0.007,
+      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+    },
+    "switch.7-left-top-lane.sensor": {
+      "against": "p7 label 7",
+      "check": "label",
+      "offset": 0.001,
+      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+    },
+    "switch.8-middle-top-lane.sensor": {
+      "against": "p7 label 8",
+      "check": "label",
+      "offset": 0.001,
+      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+    },
+    "switch.9-right-top-lane.sensor": {
+      "against": "p7 label 9",
+      "check": "label",
+      "offset": 0.001,
+      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+    },
+    "switch.d10-left-flipper-end-of-stroke.sensor": {
+      "check": "projection",
+      "reason": "No source gives the exact place of the part; the note of its device discloses the projection."
+    },
+    "switch.d12-right-flipper-end-of-stroke.sensor": {
+      "check": "projection",
+      "reason": "No source gives the exact place of the part; the note of its device discloses the projection."
+    },
+    "switch.d16-scarecrow-crane-hit.sensor": {
+      "against": "wallcrane1",
+      "check": "photographs",
+      "largest_pixels": 8.2,
+      "offset": 0.032,
+      "photographs": 3,
+      "reason": "Its label is a box in free space or beside another part."
+    }
+  },
+  "photo_cameras": {
+    "limit": 0.05,
+    "parts": {
+      "back-panel-bulb-1": {
+        "height": 361,
+        "largest_pixels": 5.9,
+        "located_y": 0.005,
+        "photos": 2,
+        "x": 0.082,
+        "y": 0.0
+      },
+      "back-panel-bulb-2": {
+        "height": 359,
+        "largest_pixels": 4.7,
+        "located_y": 0.003,
+        "photos": 2,
+        "x": 0.173,
+        "y": 0.0
+      },
+      "back-panel-bulb-3": {
+        "height": 362,
+        "largest_pixels": 5.7,
+        "located_y": 0.011,
+        "photos": 2,
+        "x": 0.266,
+        "y": 0.0
+      },
+      "back-panel-bulb-4": {
+        "height": 360,
+        "largest_pixels": 3.1,
+        "located_y": 0.006,
+        "photos": 2,
+        "x": 0.354,
+        "y": 0.0
+      },
+      "back-panel-bulb-5": {
+        "height": 363,
+        "largest_pixels": 3.5,
+        "located_y": 0.008,
+        "photos": 2,
+        "x": 0.444,
+        "y": 0.0
+      },
+      "back-panel-bulb-6": {
+        "height": 359,
+        "largest_pixels": 3.4,
+        "located_y": 0.002,
+        "photos": 2,
+        "x": 0.535,
+        "y": 0.0
+      },
+      "back-panel-bulb-7": {
+        "height": 362,
+        "largest_pixels": 0.8,
+        "located_y": 0.01,
+        "photos": 2,
+        "x": 0.625,
+        "y": 0.0
+      },
+      "back-panel-bulb-8": {
+        "height": 361,
+        "largest_pixels": 1.7,
+        "located_y": 0.006,
+        "photos": 2,
+        "x": 0.719,
+        "y": 0.0
+      },
+      "back-panel-lamp-59": {
+        "height": 278,
+        "largest_pixels": 6.5,
+        "located_y": -0.017,
+        "photos": 2,
+        "x": 0.802,
+        "y": 0.0
+      },
+      "back-panel-lamp-62": {
+        "height": 327,
+        "largest_pixels": 6.1,
+        "located_y": -0.006,
+        "photos": 2,
+        "x": 0.797,
+        "y": 0.0
+      },
+      "back-panel-lamp-68": {
+        "height": 284,
+        "largest_pixels": 1.9,
+        "located_y": -0.007,
+        "photos": 2,
+        "x": 0.879,
+        "y": 0.0
+      },
+      "back-panel-lamp-75": {
+        "height": 326,
+        "largest_pixels": 5.1,
+        "located_y": -0.01,
+        "photos": 2,
+        "x": 0.881,
+        "y": 0.0
+      },
+      "back-panel-window": {
+        "height": 297,
+        "largest_pixels": 4.7,
+        "located_y": -0.007,
+        "photos": 2,
+        "x": 0.696,
+        "y": 0.0
+      },
+      "bumper-reflector": {
+        "height": 121,
+        "largest_pixels": 0.2,
+        "object": "L80a4",
+        "offset": 0.014,
+        "photos": 2,
+        "x": 0.822,
+        "y": 0.21
+      },
+      "bumper-spinner": {
+        "height": 61,
+        "largest_pixels": 3.4,
+        "object": "sw39",
+        "offset": 0.006,
+        "photos": 6,
+        "x": 0.618,
+        "y": 0.295
+      },
+      "corner-post-reflector-lower": {
+        "height": 273,
+        "largest_pixels": 7.3,
+        "object": "L80a",
+        "offset": 0.019,
+        "photos": 2,
+        "x": 0.858,
+        "y": 0.362
+      },
+      "corner-post-reflector-upper": {
+        "height": 304,
+        "largest_pixels": 1.8,
+        "object": "L80a",
+        "offset": 0.044,
+        "photos": 2,
+        "x": 0.909,
+        "y": 0.349
+      },
+      "crane-front": {
+        "height": 208,
+        "largest_pixels": 8.2,
+        "object": "wallcrane1",
+        "offset": 0.032,
+        "photos": 3,
+        "x": 0.841,
+        "y": 0.538
+      },
+      "joker-drop-target": {
+        "height": 37,
+        "largest_pixels": 6.7,
+        "object": "psw45",
+        "offset": 0.009,
+        "photos": 5,
+        "x": 0.4,
+        "y": 0.251
+      },
+      "left-dome": {
+        "height": 149,
+        "largest_pixels": 9.8,
+        "object": "Flasherbase1",
+        "offset": 0.005,
+        "photos": 4,
+        "x": 0.212,
+        "y": 0.749
+      },
+      "left-drum-reflector": {
+        "height": 147,
+        "largest_pixels": 11.7,
+        "object": "L78a",
+        "offset": 0.027,
+        "photos": 3,
+        "x": 0.207,
+        "y": 0.159
+      },
+      "left-loop-spinner": {
+        "height": 70,
+        "largest_pixels": 6.1,
+        "object": "sw34",
+        "offset": 0.007,
+        "photos": 6,
+        "x": 0.18,
+        "y": 0.28
+      },
+      "left-slingshot-reflector-inner": {
+        "height": 106,
+        "largest_pixels": 4.5,
+        "object": "L80a2",
+        "offset": 0.013,
+        "photos": 2,
+        "x": 0.236,
+        "y": 0.665
+      },
+      "left-slingshot-reflector-outer": {
+        "height": 167,
+        "largest_pixels": 0.2,
+        "object": "L80a3",
+        "offset": 0.022,
+        "photos": 2,
+        "x": 0.152,
+        "y": 0.666
+      },
+      "left-standup-target": {
+        "height": 31,
+        "largest_pixels": 9.5,
+        "object": "tsw49",
+        "offset": 0.01,
+        "photos": 6,
+        "x": 0.319,
+        "y": 0.364
+      },
+      "right-dome": {
+        "height": 135,
+        "largest_pixels": 8.2,
+        "object": "Flasherbase2",
+        "offset": 0.009,
+        "photos": 5,
+        "x": 0.7,
+        "y": 0.746
+      },
+      "right-drum-reflector": {
+        "height": 142,
+        "largest_pixels": 4.4,
+        "object": "L79a",
+        "offset": 0.025,
+        "photos": 3,
+        "x": 0.421,
+        "y": 0.208
+      },
+      "right-slingshot-reflector": {
+        "height": 123,
+        "largest_pixels": 13.5,
+        "object": "L80a1",
+        "offset": 0.03,
+        "photos": 5,
+        "x": 0.694,
+        "y": 0.665
+      },
+      "right-standup-target": {
+        "height": 34,
+        "largest_pixels": 8.2,
+        "object": "sw14",
+        "offset": 0.014,
+        "photos": 7,
+        "x": 0.675,
+        "y": 0.338
+      }
+    },
+    "photos": {
+      "I3": {
+        "controls": 34,
+        "largest_pixels": 2.4,
+        "rms_pixels": 1.0
+      },
+      "I7": {
+        "controls": 34,
+        "largest_pixels": 2.7,
+        "rms_pixels": 0.8
+      },
+      "I8": {
+        "controls": 34,
+        "largest_pixels": 3.1,
+        "rms_pixels": 1.3
+      },
+      "I9": {
+        "controls": 34,
+        "largest_pixels": 2.1,
+        "rms_pixels": 0.9
+      },
+      "P1": {
+        "controls": 34,
+        "largest_pixels": 4.9,
+        "rms_pixels": 2.6
+      },
+      "P2": {
+        "controls": 34,
+        "largest_pixels": 3.7,
+        "rms_pixels": 1.8
+      },
+      "P3": {
+        "controls": 34,
+        "largest_pixels": 5.9,
+        "rms_pixels": 2.2
+      },
+      "P5": {
+        "controls": 34,
+        "largest_pixels": 5.4,
+        "rms_pixels": 2.3
+      },
+      "P6": {
+        "controls": 34,
+        "largest_pixels": 4.0,
+        "rms_pixels": 1.8
+      }
+    }
+  },
+  "placed_by": {
+    "device.1-trough-up-kicker.effect": "table sw21",
+    "device.10-right-pop-bumper.effect": "board opening.pop-right",
+    "device.11-bottom-pop-bumper.effect": "board opening.pop-front",
+    "device.12-left-control-gate.effect": "table LGate",
+    "device.13-batmobile-ramp-down.effect": "board opening.left-opening-2",
+    "device.14-batmobile-ramp-control-gate.effect": "table RGate",
+    "device.15-left-flipper.effect": "board opening.flipper-hole-left",
+    "device.16-right-flipper.effect": "board opening.flipper-hole-right",
+    "device.17-left-slingshot.effect": "measured device.17-left-slingshot.effect",
+    "device.18-right-slingshot.effect": "measured device.18-right-slingshot.effect",
+    "device.19-scarecrow-home-flasher.emitter": "board arc-end",
+    "device.2-auto-launch.effect": "measured device.2-auto-launch.effect",
+    "device.21-back-panel-flasher.emitter": "photo back-panel-window",
+    "device.22-joker-flasher-x3.emitter.front": "board joker-round",
+    "device.22-joker-flasher-x3.emitter.left": "board hole-11",
+    "device.22-joker-flasher-x3.emitter.right": "board hole-12",
+    "device.23-scarecrow-flasher.emitter": "table F23",
+    "device.25-pop-bumpers-flasher-x3.emitter.left": "measured device.25-pop-bumpers-flasher-x3.emitter.left",
+    "device.25-pop-bumpers-flasher-x3.emitter.rear": "measured device.25-pop-bumpers-flasher-x3.emitter.rear",
+    "device.25-pop-bumpers-flasher-x3.emitter.right": "measured device.25-pop-bumpers-flasher-x3.emitter.right",
+    "device.26-joker-motor.effect": "point joker-motor",
+    "device.27-left-slingshot-flasher.emitter": "photo left-dome",
+    "device.28-scarecrow-motor-relay.effect": "point crane-motor",
+    "device.29-right-slingshot-flasher.emitter": "photo right-dome",
+    "device.3-top-right-eject.effect": "table sw44",
+    "device.30-joker-motor-relay.effect": "point joker-motor",
+    "device.31-scarecrow-motor.effect": "point crane-motor",
+    "device.32-batmobile-crash-flasher-x2.emitter.front": "board hole-32",
+    "device.32-batmobile-crash-flasher-x2.emitter.rear": "board hole-31",
+    "device.4-joker-lockup.effect": "board opening.lock-opening",
+    "device.5-joker-drop-target-up.effect": "board opening.joker-opening-front",
+    "device.6-scarecrow-vuk.effect": "board opening.scarecrow-opening",
+    "device.7-joker-drop-target-down.effect": "board opening.joker-opening-front",
+    "device.9-left-pop-bumper.effect": "board opening.pop-left",
+    "lamp.10-right-return-lane.emitter": "board insert-10",
+    "lamp.11-right-outlane.emitter": "board insert-11",
+    "lamp.12-bruce-wayne.emitter": "board insert-12",
+    "lamp.13-commissioner-gordon.emitter": "board insert-13",
+    "lamp.14-rachel-dawes.emitter": "board insert-14",
+    "lamp.15-the-scarecrow.emitter": "board insert-15",
+    "lamp.16-the-joker.emitter": "board insert-16",
+    "lamp.17-harvey-dent.emitter": "board insert-17",
+    "lamp.18-lucius-fox.emitter": "board insert-18",
+    "lamp.19-alfred-pennyworth.emitter": "board insert-19",
+    "lamp.20-batman-b.emitter": "board insert-20",
+    "lamp.21-batman-a.emitter": "board insert-21",
+    "lamp.22-batman-t.emitter": "board insert-22",
+    "lamp.23-batman-m.emitter": "board insert-23",
+    "lamp.24-batman-a2.emitter": "board insert-24",
+    "lamp.25-batman-n.emitter": "board insert-25",
+    "lamp.26-impostors.emitter": "board insert-26",
+    "lamp.27-extricate-lau.emitter": "board insert-27",
+    "lamp.28-rescue-rachel.emitter": "board insert-28",
+    "lamp.29-locate-the-joker.emitter": "board insert-29",
+    "lamp.3-shoot-again.emitter": "board insert-3",
+    "lamp.31-left-loop-multiplier.emitter": "board insert-31",
+    "lamp.32-crane-position-6-away.emitter": "board insert-32",
+    "lamp.33-bat-missions.emitter": "board insert-33",
+    "lamp.34-mystery.emitter": "board insert-34",
+    "lamp.35-left-loop-arrow.emitter": "board insert-35",
+    "lamp.36-joker-arrow.emitter": "board insert-36",
+    "lamp.37-joker-lock-3.emitter": "board insert-37",
+    "lamp.38-joker-lock-2.emitter": "board insert-38",
+    "lamp.39-left-gordon-target.emitter": "board insert-39",
+    "lamp.4-left-outlane.emitter": "board insert-4",
+    "lamp.40-left-multiplier-target.emitter": "board insert-40",
+    "lamp.41-joker-lock-1.emitter": "board insert-41",
+    "lamp.42-crane-position-5.emitter": "board insert-42",
+    "lamp.43-crane-position-4.emitter": "board insert-43",
+    "lamp.44-crane-position-3.emitter": "board insert-44",
+    "lamp.45-crane-position-2.emitter": "board insert-45",
+    "lamp.47-batmobile-3.emitter": "board insert-47",
+    "lamp.48-batmobile-2.emitter": "board insert-48",
+    "lamp.49-batmobile-1.emitter": "board insert-49",
+    "lamp.5-left-return-lane.emitter": "board insert-5",
+    "lamp.50-center-ramp-multiplier.emitter": "board insert-50",
+    "lamp.51-scarecrow-vuk-multiplier.emitter": "board insert-51",
+    "lamp.52-right-loop-multiplier.emitter": "board insert-52",
+    "lamp.53-right-multiplier-target.emitter": "board insert-53",
+    "lamp.54-scarecrow-vuk-arrow.emitter": "board insert-54",
+    "lamp.55-super-jackpot.emitter": "board insert-55",
+    "lamp.56-scarecrow.emitter": "board insert-56",
+    "lamp.57-extra-ball.emitter": "board insert-57",
+    "lamp.58-alfred-target.emitter": "board insert-58",
+    "lamp.59-mini-playfield-bottom-left.emitter": "photo back-panel-lamp-59",
+    "lamp.6-joker-played.emitter": "board insert-6",
+    "lamp.60-left-pop-bumper.emitter": "board opening.pop-left",
+    "lamp.61-right-pop-bumper.emitter": "board opening.pop-right",
+    "lamp.62-mini-playfield-top-left.emitter": "photo back-panel-lamp-62",
+    "lamp.63-right-loop-arrow.emitter": "board insert-63",
+    "lamp.64-bat-pod.emitter": "board insert-64",
+    "lamp.65-grappling-hook.emitter": "board insert-65",
+    "lamp.66-machine-gun.emitter": "board insert-66",
+    "lamp.67-cannon.emitter": "board insert-67",
+    "lamp.68-mini-playfield-bottom-right.emitter": "photo back-panel-lamp-68",
+    "lamp.69-scarecrow-skill-shot.emitter": "board insert-69",
+    "lamp.7-batmobile-played.emitter": "board insert-7",
+    "lamp.70-batmobile-skill-shot.emitter": "board insert-70",
+    "lamp.71-joker-skill-shot.emitter": "board insert-71",
+    "lamp.72-left-top-lane.emitter": "board insert-72",
+    "lamp.73-middle-top-lane.emitter": "board insert-73",
+    "lamp.74-right-top-lane.emitter": "board insert-74",
+    "lamp.75-mini-playfield-top-right.emitter": "photo back-panel-lamp-75",
+    "lamp.76-bat-symbol.emitter.left": "point bat-symbol-left",
+    "lamp.76-bat-symbol.emitter.right": "point bat-symbol-right",
+    "lamp.77-pop-bumpers-illumination.emitter": "board insert-77",
+    "lamp.78-batmobile-illumination.emitter": "photo left-drum-reflector",
+    "lamp.79-joker-illumination.emitter": "photo right-drum-reflector",
+    "lamp.8-scarecrow-played.emitter": "board insert-8",
+    "lamp.80-scarecrow-illumination.emitter": "photo corner-post-reflector-upper",
+    "lamp.86-scarecrow-crane-board-red-led.emitter": "board insert-86",
+    "lamp.87-scarecrow-crane-board-white-led-1.emitter": "board insert-87",
+    "lamp.88-scarecrow-crane-board-white-led-2.emitter": "board insert-88",
+    "lamp.9-joker-multiplier.emitter": "board insert-9",
+    "switch.1-batman-b-target.sensor": "table tsw1",
+    "switch.11-alfred-target.sensor": "table tsw11",
+    "switch.12-scarecrow-vuk.sensor": "table sw12",
+    "switch.13-center-ramp-entrance.sensor": "table sw13",
+    "switch.14-right-standup-target.sensor": "photo right-standup-target",
+    "switch.18-trough-4-left.sensor": "measured switch.18-trough-4-left.sensor",
+    "switch.19-trough-3.sensor": "measured switch.19-trough-3.sensor",
+    "switch.2-batman-a-target.sensor": "table tsw2",
+    "switch.20-trough-2.sensor": "measured switch.20-trough-2.sensor",
+    "switch.21-trough-1-right.sensor": "measured switch.21-trough-1-right.sensor",
+    "switch.22-trough-jam.sensor": "measured switch.22-trough-jam.sensor",
+    "switch.23-shooter-lane.sensor": "table sw23",
+    "switch.24-left-outlane.sensor": "board slot-24",
+    "switch.25-left-return-lane.sensor": "board slot-25",
+    "switch.26-left-slingshot.sensor.lower": "measured switch.26-left-slingshot.sensor.lower",
+    "switch.26-left-slingshot.sensor.upper": "measured switch.26-left-slingshot.sensor.upper",
+    "switch.27-right-slingshot.sensor.lower": "measured switch.27-right-slingshot.sensor.lower",
+    "switch.27-right-slingshot.sensor.upper": "measured switch.27-right-slingshot.sensor.upper",
+    "switch.28-right-return-lane.sensor": "board slot-28",
+    "switch.29-right-outlane.sensor": "board slot-29",
+    "switch.3-batman-t-target.sensor": "table tsw3",
+    "switch.30-left-pop-bumper.sensor": "board opening.pop-left",
+    "switch.31-right-pop-bumper.sensor": "board opening.pop-right",
+    "switch.32-bottom-pop-bumper.sensor": "board opening.pop-front",
+    "switch.33-skill-shot.sensor": "board slot-33",
+    "switch.34-left-loop-spinner.sensor": "photo left-loop-spinner",
+    "switch.35-left-loop.sensor": "table sw35",
+    "switch.36-left-joker-target.sensor": "board opening.joker-opening-left",
+    "switch.37-center-joker-target.sensor": "board opening.joker-opening-rear",
+    "switch.38-pop-bumper-target.sensor": "table tsw38",
+    "switch.39-pop-bumper-spinner.sensor": "photo bumper-spinner",
+    "switch.4-batman-m-target.sensor": "table tsw4",
+    "switch.41-right-loop.sensor": "table sw41",
+    "switch.42-scarecrow-vuk-exit.sensor": "table sw42",
+    "switch.44-top-right-eject.sensor": "table sw44",
+    "switch.45-joker-drop-target.sensor": "photo joker-drop-target",
+    "switch.46-joker-lockup.sensor": "table sw46",
+    "switch.47-batmobile-crash-target.sensor": "table BallDestroy",
+    "switch.48-right-joker-target.sensor": "board opening.joker-opening-right",
+    "switch.49-left-standup-target.sensor": "photo left-standup-target",
+    "switch.5-batman-a2-target.sensor": "table tsw5",
+    "switch.50-joker-position-1-home.sensor": "point joker-opto-50",
+    "switch.51-joker-position-2-middle.sensor": "point joker-opto-51",
+    "switch.52-joker-position-3-away.sensor": "measured switch.52-joker-position-3-away.sensor",
+    "switch.53-mini-playfield-top-left.sensor": "table Sw53",
+    "switch.54-mini-playfield-top-right.sensor": "table Sw54",
+    "switch.55-mini-playfield-bottom-left.sensor": "table Sw55",
+    "switch.56-crane-position-6-away.sensor": "crane 56",
+    "switch.57-crane-position-5.sensor": "crane 57",
+    "switch.58-crane-position-4.sensor": "crane 58",
+    "switch.59-crane-position-3.sensor": "crane 59",
+    "switch.6-batman-n-target.sensor": "table tsw6",
+    "switch.60-crane-position-2.sensor": "crane 60",
+    "switch.61-crane-position-1-home.sensor": "crane 61",
+    "switch.63-mini-playfield-bottom-right.sensor": "table Sw63",
+    "switch.64-batmobile-ramp-eject.sensor": "table sw64",
+    "switch.7-left-top-lane.sensor": "board slot-7",
+    "switch.8-middle-top-lane.sensor": "board slot-8",
+    "switch.9-right-top-lane.sensor": "board slot-9",
+    "switch.d10-left-flipper-end-of-stroke.sensor": "board opening.flipper-hole-left",
+    "switch.d12-right-flipper-end-of-stroke.sensor": "board opening.flipper-hole-right",
+    "switch.d16-scarecrow-crane-hit.sensor": "photo crane-front"
+  },
+  "placed_device_count": 169,
+  "placement_count": 227,
+  "projections": {
+    "device.15-left-flipper": "The position is a projection onto the bat's pivot, where the coil acts. The coil drawing shows the coil assembly under the playfield beside it, at about 0.15, 0.84.",
+    "device.16-right-flipper": "The position is a projection onto the bat's pivot, where the coil acts. The coil drawing shows the coil assembly under the playfield beside it, at about 0.71, 0.81.",
+    "device.25-pop-bumpers-flasher-x3": "Three flashers under the round lens between the pop bumpers share the output. Both views of the coil drawing print the number three times around the lens, within 0.02 of each other, and no source shows the bulbs. The positions are the labels of the bottom view: a projection, with an uncertainty of about 0.03.",
+    "device.28-scarecrow-motor-relay": "The coil drawing prints one box for the crane's motor and its relay. The position is a projection onto the motor, on a photograph of the underside.",
+    "device.30-joker-motor-relay": "The coil drawing prints one box for the Joker's motor and its relay. The position is a projection onto the motor, on a photograph of the underside.",
+    "switch.18-trough-4-left": "The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The position is the switch drawing's own box beside the trough: a projection, since the trough hangs under the apron and no drawing or photograph shows its contacts; uncertainty about 0.03.",
+    "switch.19-trough-3": "The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The position is the switch drawing's own box beside the trough: a projection, since the trough hangs under the apron and no drawing or photograph shows its contacts; uncertainty about 0.03.",
+    "switch.20-trough-2": "The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The position is the switch drawing's own box beside the trough: a projection, since the trough hangs under the apron and no drawing or photograph shows its contacts; uncertainty about 0.03.",
+    "switch.21-trough-1-right": "The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The switch drawing prints this number twice, once on each side of the trough, for the transmitter and the receiver of the beam. The position is the middle between the two: a projection, with an uncertainty of about 0.03.",
+    "switch.22-trough-jam": "The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The switch drawing prints this number twice, once on each side of the trough, for the transmitter and the receiver of the beam. The position is the middle between the two: a projection, with an uncertainty of about 0.03.",
+    "switch.52-joker-position-3-away": "The official service-manual grid supplies the physical switch assembly and location; the proven table supplies controller-facing pulse or sustained behavior. The opto sits on the idler-disc board 520-5292-00 (PDF page 160), beside the Joker's other disc. The position is the switch drawing's own label: a projection, with an uncertainty of about 0.04.",
+    "switch.d10-left-flipper-end-of-stroke": "The contact sits on the flipper mechanism; the position is a projection onto the bat's pivot.",
+    "switch.d12-right-flipper-end-of-stroke": "The contact sits on the flipper mechanism; the position is a projection onto the bat's pivot."
+  },
+  "promotion_decision": "author_ready: every used or optional playfield device has a position from the Pro's own table, board, drawings or photographs that a second source checks, or a disclosed projection onto its own assembly; every other device has a controlled not-applicable record.",
+  "retained_manifests": {
+    "review-artifacts/stern.batman-the-dark-knight-pro.2008/callout-check": "5e0d03df037bad85ece47b877486488a78f1d915b7ebf0dd80f773dea372b647",
+    "review-artifacts/stern.batman-the-dark-knight-pro.2008/photo-reads": "b0bd37db78e1143b46c3b9c9ed60c3c0ed918ce0669ac855f7bf7966adbbd596",
+    "review-artifacts/stern.batman-the-dark-knight-pro.2008/photos": "ff5f91da9fabc1aa46a2e00b9fb179145e0922ba76ff9019ecf50a1ad75118f5",
+    "review-artifacts/stern.batman-the-dark-knight-pro.2008/scan": "18507132c41af6b5fa4f6cc85a6e7ba22e5fe05897f947ec8d71eef47cd5e5cf"
+  },
+  "source_hashes": {
+    "callouts_seed_sha256": "4d6319e0e9d6264a7a0498d239ee1b6cf3b3d1dbdb6bc786ce842b2030760716",
+    "cameras_seed_sha256": "eb8be24793f8b3a29df0422da31e9e3888dc32ad803a7016a6d90f8eb98d4ebe",
+    "embedded_script_sha256": "b3b24e70ffcb3c96d4eebeaec39c1efe3517a019a66c70c5fff4319f891806ad",
+    "extraction_manifest_sha256": "c6678baa84ea15da6436d7d00d44fdf7f32f8946a79f6e8e087c8444dcd03eb7",
+    "sockets_seed_sha256": "2ecb8971461407ab190efae696c4909a795ce5f904d4951ab40fd25088cb3a2c",
+    "spatial_seed_sha256": "6471d14fc3097b60c20bf2714cf9cb8e905578395e9b5660ca40f39ee11fe897",
+    "table_sha256": "7bcb72629dea94436275bcd9f9de2a882e39fb9aae62d9f3c0f29c51a16513de"
+  },
+  "unresolved_geometry": [],
+  "version": 1
+}

@@ -1,7 +1,6 @@
 # Batman: The Dark Knight Pro (Stern, 2008)
 
-Coverage: **partial — normalized spatial placements pending.**
-Previously validated non-spatial scope: **complete public I/O inventory, factory wiring and lamp parts, custom mechanisms, firmware family, and recreation behavior validated**
+Coverage: **author-ready - complete public I/O inventory, factory wiring and lamp parts, custom mechanisms, firmware family, recreation behavior, and spatial placements validated**
 
 ## Identity and evidence precedence
 
@@ -27,6 +26,25 @@ Q13 pivots the Batmobile bridge between an approximately 10-degree raised return
 
 Flippers are Q15/Q16 with public button/EOS pairs 84/83 and 82/81; both EOS contacts are normally closed. Pops are Q9/SW30, Q10/SW31, Q11/SW32 and slings are Q17/SW26, Q18/SW27. Q12 controls the left gate and Q8 is an optional shaker. Every lane, standup, spinner, loop, ramp, and target is enumerated in JSON with the manual's assembly part and the working script's pulse/sustained behavior. Lamps 1-80 follow the official grid exactly; only 30 and 46 are unused. Original #555, #44, green, and white-LED parts are preserved, ordinary GI is aggregate 0, crane-board LEDs are 86-88, and the display is native 128x32 four-bit DMD. Public solenoid 33 is synthetic fast-flip/game-on, while 51-66 are unused compatibility capacity.
 
+## Spatial coordinate model
+
+Positions are normalized: x 0 is left and 1 right, y 0 the rear and 1 the apron. Four kinds of evidence of this edition place the devices and check each other: a table of the Pro, a scan of its bare playfield, its factory drawings and photographs of five machines.
+
+- Inserts, slots, openings, bumpers and drilled sockets: the scan of the board. Every insert lies within 0.008 of the table's light for it, and the callouts of the three location drawings check them.
+- Targets, spinners, flasher domes, reflectors, the crane's arm and the back panel: nine photographs, with cameras fitted to artwork that each photograph shares with the scan. The table's objects check every part that it models.
+- Gates, saucers and the contacts of the mini-playfield: the table, checked by the openings of the board or by the parts on the coil drawing.
+- Motors and the Joker's optos: a photograph of the underside. The crane's six position optos follow from the layout of its board, whose three light-emitting diodes stand under the inserts of lamps 86 to 88.
+
+Several positions are projections, and each device's note says so: the trough contacts, the Joker's third opto, the three flashers between the pop bumpers, the two motor relays, the flipper coils and the end-of-stroke contacts.
+
+`reports/spatial/stern/batman-the-dark-knight-pro-2008.md` lists every offset and every reason.
+
+## Lighting notes
+
+One relay switches the whole general illumination (public GI 0) with its four fused circuits B, Y, V and G. The definition places 32 sockets in the board, five chrome reflectors above it and 14 bulbs on the back panel; two more light the coin door. Lamps 78, 79 and 80 use the same kind of reflector for the Batmobile, the Joker and the Scarecrow. On the post at the front right corner of the mini-playfield the upper reflector is lamp 80 and the lower one belongs to the general illumination.
+
+The four lamps that the matrix chart calls Mini-playfield (59, 62, 68, 75) stand on the back panel behind the mini-playfield. Flasher 21 lights the round bat window beside them.
+
 ## Author construction checklist
 
 - Build the four-ball path, manual/auto shooter, both ejects, Joker lock/drop/reveal, six-position crane, moving Batmobile bridge/gate/crash transaction, upper mini-playfield, flippers, pops, slings, left gate, shaker option, routes, targets, complete lamps/GI, and DMD.
@@ -37,5 +55,8 @@ Flippers are Q15/Q16 with public button/EOS pairs 84/83 and 82/81; both EOS cont
 
 - `manual.stern-batman-the-dark-knight.2008`: official 207-page manual SHA-256 `c09621893c439a966d2c48436b482fdf6326bc99ed5acd45a5634d5ae39c3219`, organized under the external manual cache with native-text extraction and rendered grid review.
 - `vpx.batman-the-dark-knight-pro-1.16`: exact working script SHA-256 `1c6bc48c74e7bb8e48293152ee226318a9a8dce230bd6b63554f9c92075dbff0`.
+- `vpx-table.batman-the-dark-knight-pro-1.0.5`: table 1.0.5 of the Pro, SHA-256 `7bcb72629dea94436275bcd9f9de2a882e39fb9aae62d9f3c0f29c51a16513de`, retained outside the repository.
+- `scan.batman-the-dark-knight.playfield` and `photo.batman-the-dark-knight-pro.owners`: a scan of the bare playfield and photographs of the machine, retained outside the repository with their addresses and hashes.
+- `evidence.batman-the-dark-knight-pro-drawing-callouts`, `evidence.batman-the-dark-knight-pro-photo-cameras` and `evidence.batman-the-dark-knight-pro-lamp-sockets`: the reads and checks behind the positions, under `tools/seeds/stern/`.
 - `rom.stern-batman-the-dark-knight.bdk-294`: exact archive SHA-256 `b82a4b996c6561b273a7eda6bcf2a540cb67b3b8947bf439b8e9a8928ace3f49`; ROM bytes remain external.
 - `runtime.batman-the-dark-knight-pro.boot-start`: exact boot/start trace SHA-256 `e54ff7c90c52a3305e10961f5e5833a20506e04f373b58d955f47a40b8780bb4`.
