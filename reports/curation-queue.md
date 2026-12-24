@@ -619,7 +619,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 613 | 1980 | Ali | Stern | partial | 94% |
 | 614 | 1980 | Big Game | Stern | partial | 88% |
 | 615 | 1980 | Cheetah | Stern | partial | 19% |
-| 616 | 1980 | Flight 2000 | Stern | partial | 94% |
+| 616 | 1980 | Flight 2000 | Stern | author_ready | 100% |
 | 617 | 1980 | Galaxy | Stern | partial | 94% |
 | 618 | 1980 | Nine Ball | Stern | partial | 88% |
 | 619 | 1980 | Quicksilver | Stern | partial | 88% |

@@ -4,7 +4,7 @@ The complete factory lamp list prints the named function and harness connection.
 
 | Public address and SCR | Function | Evidence and wiring limit |
 | --- | --- | --- |
-| 29, Q15 | Special at Spot BLAST | The board routes Q15 to the branch labeled J2-23. The load list's Special Lane Top uses J2-30. The playfield artwork and `Lights(29)` place the effect next to Spot BLAST. Exact harness wire and pin remain open. |
+| 29, Q15 | Special at Spot BLAST | The board routes Q15 to the branch labeled J2-23. The load list's Special Lane Top uses J2-30. The playfield artwork and `Lights(29)` place the effect next to Spot BLAST. J2 has 23 positions, so the listed J2-30 cannot be right. |
 | 37, Q48 | O outer return insert | VPX `Lights(37)` is in the right outer lane and the ROM extinguishes 37 on O switch 22. The load list labels it a top rollover at J3-16. The board prints a second J3-16. |
 | 44, Q39 and 46, Q30 | Upper and center Second Stage Go | VPX `Lights(44)` and `Lights(46)` drive the two separate inserts. In the stock probe, 46 lights on the second capture at step 16 and 44 lights on countdown qualification at step 40. The list repeats J2-5 on both rows. |
 | 53, Q55 and 55, Q59 | Upper T rollover and corner T | VPX `Lights(53)` and `Lights(55)` are separate. Step 28 hits upper T switch 21 and turns 53 off and 55 on. The chart repeats J3-4. |
@@ -22,4 +22,4 @@ The wire-side specimen photos corroborate the general J2 harness population. Lis
 
 The retained `flight2k` trace shows repeated rising edges on public 47 during service edges 1 and 2, the burn-in and lamp test. These tests explain the observed pulses at the unfitted output, whose canonical availability is `unused`. [Service trace summary](../../runtime/stern/flight-2000-service.json)
 
-The wiring uncertainties above do not make the listed lamp effects unknown. The remaining positions are tracked separately. A rendered `Light` center is an insert aperture candidate unless a suitable photograph, drawing or modeled bulb establishes the actual socket center. [Factory lamp list](lamp-wiring.md) · [Decoder and board routes](decoder-routing.md) · [Exact VPX contract](vpx-contract.md)
+The wiring uncertainties above do not make the listed lamp effects unknown. The [photo register](photo-register.md) finds a socket on every playfield insert. [Factory lamp list](lamp-wiring.md) · [Decoder and board routes](decoder-routing.md) · [Exact VPX contract](vpx-contract.md)

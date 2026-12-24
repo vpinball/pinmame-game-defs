@@ -3,15 +3,22 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import os
+import sys
+from collections import Counter
 from pathlib import Path
 
 from pinmame_game_defs.identifiers import slug
 from pinmame_game_defs.jsonio import canonical_bytes, file_sha256, load_json, write_bytes
 from pinmame_game_defs.spatial import extract_spatial_candidates
 
-from build_external_evidence_manifest import build_manifest, check_manifest
-import flight_2000_data as data
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from build_external_evidence_manifest import build_manifest, check_manifest  # noqa: E402
+import flight_2000_data as data  # noqa: E402
+import playfield_register  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,7 +27,8 @@ SLUG = "flight-2000-1980"
 CONVERSION_ID = "pinstar.gamatron.1985"
 SEEDS = ROOT / "tools/seeds/stern"
 EXCERPTS = ROOT / "evidence/excerpts" / ID
-DEFINITION = Path(f"machines/partial/stern/{SLUG}.json")
+DEFINITION = Path(f"machines/author-ready/stern/{SLUG}.json")
+PARTIAL = Path(f"machines/partial/stern/{SLUG}.json")
 CONVERSION = Path("machines/partial/pinstar/gamatron-1985.json")
 KNOWLEDGE = Path(f"knowledge/stern/{SLUG}.md")
 CONVERSION_NOTE = Path("knowledge/pinstar/gamatron-1985.md")
@@ -51,6 +59,24 @@ GI_ORIGINAL_PHOTO = "photo.flight-2000.mathazar-old-playfield"
 GI_TEST_PHOTO = "photo.flight-2000.mathazar-rebuilt-gi"
 GI_REGISTRATION = "followup-mechanism-primary/followup-spatial/spatial-candidates.json"
 LAMP_TECH_CHART = "reference.flight-2000.inkochnito-tech-chart"
+PROFILE = "controller-profile.pinmame-stern-mpu200"
+STRIPPED_UNDERSIDE = "photo.flight-2000.mathazar-stripped-underside"
+SECOND_UNDERSIDE = "photo.flight-2000.second-machine-underside"
+SECOND_FRONT = "photo.flight-2000.second-machine-underside-front"
+REBUILT_UNDERSIDE = "photo.flight-2000.mathazar-rebuilt-underside"
+REBUILT_FRONT = "photo.flight-2000.mathazar-rebuilt-front"
+BUMPER_PHOTO = "photo.flight-2000.mathazar-bumpers"
+LANE_PHOTO = "photo.flight-2000.mathazar-apollo-lane"
+BACK_BOX_PHOTOS = tuple(f"photo.flight-2000.mathazar-back-box-{name}" for name in ("bare", "lit", "chain"))
+# photo-register page -> source record. The bare-board scan is the table's own playfield picture.
+PAGE_SOURCES = {
+    "board-scan": TABLE, "stripped-underside": STRIPPED_UNDERSIDE, "wired-underside": SECOND_UNDERSIDE,
+    "rebuilt-front-underside": REBUILT_UNDERSIDE, "assembled": GI_TEST_PHOTO, "assembled-front": REBUILT_FRONT,
+    "stripped-upper": UPPER_PHOTO,
+}
+REGISTER_SEED = SEEDS / f"{SLUG}-photo-register.json"
+# Digest of the reviewed pixel reads. A changed read needs a new review.
+REGISTER_SEED_SHA256 = "1c2ad2693b1893d601bd700d793960578ed9e7b3cafc563c1d338dcc955b65db"
 RUNTIME_EVIDENCE = ROOT / "evidence/runtime/stern/flight-2000-service.json"
 FOLLOWUP_SUMMARIES = tuple(
     RUNTIME_EVIDENCE.with_name(f"flight-2000-{name}.json")
@@ -85,18 +111,52 @@ def device(prefix: str, label: str, kind: str, group: str, address: int,
     }
 
 
-def locate(item: dict, role: str, objects: tuple[str, ...], geometry: dict, *refs: str) -> None:
-    item["spatial"] = {"status": "observed", "placements": [
-        {
-            "id": f"{item['id']}.{role}.{slug(name)}", "space": "playfield", "role": role,
-            "x": geometry[name]["x"], "y": geometry[name]["y"],
-            "provenance": provenance(TABLE, *refs, status="observed"),
-        }
-        for name in objects
-    ]}
+def load_register(geometry: dict) -> dict:
+    seed = load_json(REGISTER_SEED)
+    if hashlib.sha256(canonical_bytes(seed)).hexdigest() != REGISTER_SEED_SHA256:
+        raise ValueError("The photo-register reads differ from the reviewed seed")
+    return evaluate_register(seed, geometry)
 
 
-def build_inputs(geometry: dict) -> list[dict]:
+def evaluate_register(seed: dict, geometry: dict) -> dict:
+    register = playfield_register.evaluate(seed, {name: (item["x"], item["y"]) for name, item in geometry.items()})
+    # Every socket seen on the stripped underside must be a feature lamp or belong to the uncontrolled string.
+    sockets = sorted(hole.get("position", "") for hole in register["open_holes"] if hole["page"] == "stripped-underside")
+    lamps = [f"lamp.{n}" for n in data.LAMP_ROWS if n not in data.BACKBOX_LAMPS]
+    strings = [name for name in register["positions"] if name.startswith("gi.")]
+    if sockets != sorted(lamps + strings):
+        raise ValueError("The socket census does not account for every playfield socket")
+    return register
+
+
+def register_point(register: dict, geometry: dict, name: str) -> tuple[dict, list[str]]:
+    """Coordinate and sources of a register position. A table object keeps its own coordinate, which the photographs confirm."""
+    position = register["positions"][name]
+    pages = [position["page"], *(check["page"] for check in position["checks"] if "page" in check)]
+    refs = [TABLE, *(PAGE_SOURCES[page] for page in pages if PAGE_SOURCES[page] != TABLE)]
+    anchor = f"Light.L{name.removeprefix('lamp.')}" if name.startswith("lamp.") else data.OBJECTS.get(name)
+    if anchor is None:
+        return {"x": position["x"], "y": position["y"]}, refs
+    if not any(check.get("object") == anchor for check in position["checks"]):
+        raise ValueError(f"The photo register no longer checks {name} against {anchor}")
+    return {"x": geometry[anchor]["x"], "y": geometry[anchor]["y"]}, refs
+
+
+def placement(identifier: str, role: str, register: dict, geometry: dict, name: str, *refs: str) -> dict:
+    """A placement from the photo register, validated only when controls enclose the measurement and a check of it."""
+    point, photos = register_point(register, geometry, name)
+    enclosed = register["positions"][name]["enclosed"]
+    return {"id": identifier, "space": "playfield", "role": role, **point,
+            "provenance": provenance(*photos, *refs, status="validated" if enclosed else "observed")}
+
+
+def locate(item: dict, role: str, points: tuple, register: dict, geometry: dict, *refs: str) -> None:
+    placements = [placement(f"{item['id']}.{role}.{suffix}", role, register, geometry, name, *refs) for suffix, name in points]
+    states = {entry["provenance"]["status"] for entry in placements}
+    item["spatial"] = {"status": "validated" if states == {"validated"} else "observed", "placements": placements}
+
+
+def build_inputs(register: dict, geometry: dict) -> list[dict]:
     switches = "pinmame.input.switch"
     result = []
     for address, label, notes in (
@@ -137,18 +197,23 @@ def build_inputs(geometry: dict) -> list[dict]:
             item["physical"] = {"switch_type": "leaf"}
             item["provenance"] = provenance(MANUAL, SCHEMATIC, CORE, SCRIPT, ENTRY_PHOTO, STOCK_GAME)
             notes.append("The wireform closes on entry and clears the ball when it parks at the first finger.")
+        if 9 <= address <= 12:
+            item["provenance"] = provenance(MANUAL, SCHEMATIC, CORE, SECOND_UNDERSIDE, SECOND_FRONT)
         if address == 40:
             notes.append("The factory rules use this separate rollover to release the next ball after qualification.")
         if notes:
             item.setdefault("physical", {})["notes"] = " ".join(notes)
+        if address in data.SWITCH_NOTES:
+            physical = item.setdefault("physical", {})
+            physical["notes"] = " ".join(filter(None, (physical.get("notes"), data.SWITCH_NOTES[address])))
         if address in data.CABINET_SWITCHES:
             item["spatial"] = not_applicable("cabinet_or_service", MANUAL)
+            item["roles"] = [data.CABINET_ROLES[address]]
             item.setdefault("physical", {})["location"] = "Cabinet / coin door"
-        if address in data.SWITCH_OBJECTS:
-            objects = data.SWITCH_OBJECTS[address]
-            refs = (SCRIPT, MANUAL, UPPER_PHOTO) if address == 17 else (SCRIPT, MANUAL)
-            locate(item, "sensor", objects, geometry, *refs)
-            item.setdefault("physical", {})["quantity"] = len(objects)
+        else:
+            points = data.SWITCH_PLACEMENTS[address]
+            locate(item, "sensor", points, register, geometry, SCRIPT, MANUAL)
+            item.setdefault("physical", {})["quantity"] = len(points)
         if address == 17:
             item["physical"]["notes"] += " The lower rollover and both rear stand-ups share this matrix address."
         result.append(item)
@@ -162,7 +227,7 @@ def build_inputs(geometry: dict) -> list[dict]:
                       "used" if used else "unused")
         item["spatial"] = not_applicable("cabinet_or_service" if used else "unused", CORE, MANUAL)
         if used:
-            item.update(normally_closed=False, pulse=False)
+            item.update(normally_closed=False, pulse=False, roles=[data.CABINET_ROLES[address]])
             item["physical"] = {"switch_type": "button", "location": "Cabinet side"}
         result.append(item)
 
@@ -174,11 +239,11 @@ def build_inputs(geometry: dict) -> list[dict]:
             "switch_type": "leaf", "quantity": 1, "location": f"{side} under-playfield flipper assembly",
             "notes": "The series bypass contact opens at end of stroke and transfers current through the hold winding.",
         }
-        locate(item, "sensor", (f"Flipper.{side}Flipper",), geometry, SCHEMATIC)
+        locate(item, "sensor", ((f"flipper-{side.lower()}flipper", f"flipper.{side.lower()}"),), register, geometry, SCHEMATIC)
         result.append(item)
 
     item = device("switch", "Door memory clear", "switch", "physical.input.direct", 3, provenance(SCHEMATIC, MANUAL))
-    item.update(normally_closed=False, spatial=not_applicable("cabinet_or_service", SCHEMATIC),
+    item.update(normally_closed=False, roles=["service.reset"], spatial=not_applicable("cabinet_or_service", SCHEMATIC),
                 physical={"switch_type": "button", "notes": "Remote bookkeeping reset at A4J3-5."})
     result.append(item)
 
@@ -200,7 +265,7 @@ def build_inputs(geometry: dict) -> list[dict]:
     return result
 
 
-def build_coils(geometry: dict) -> list[dict]:
+def build_coils(register: dict, geometry: dict) -> list[dict]:
     coils = "pinmame.output.solenoid"
     rows = excerpt_rows("solenoid-identification.md")
     result = []
@@ -216,18 +281,26 @@ def build_coils(geometry: dict) -> list[dict]:
         if address in data.COIL_PARTS:
             item["physical"] = {"part_number": data.COIL_PARTS[address]}
         if address == 4:
-            item["physical"]["notes"] = "The coil circuit and SDU drawing both print G-R at this connection. The game-specific load chart gives G-P pending a physical wire check."
+            item["physical"]["notes"] = "The coil circuit and SDU drawing both print G-R at this connection. The recorded wire is the game's own load chart, which gives G-P."
+        if address in (5, 6):
+            item["physical"]["notes"] = "The factory specifies J-26-1500. The coils on two photographed machines are marked J-26-1200."
+            item["provenance"] = provenance(CORE, MANUAL, SCHEMATIC, BUMPER_PHOTO, SECOND_UNDERSIDE)
         if address == 9:
             item["physical"]["assembly_part_number"] = "B-758"
-            item["physical"]["notes"] = "The factory specifies J-26-1500. The dismantled restoration example has a J-28-2300, with installation history unverified."
-            item["provenance"] = provenance(CORE, MANUAL, SCHEMATIC, WALKER_PHOTO)
+            item["physical"]["notes"] = "The factory specifies J-26-1500. The dismantled restoration example has a J-28-2300, with installation history unverified. The point is the second slot of the lane, where the walker bar's first finger comes through and holds the ball."
+            item["provenance"] = provenance(CORE, MANUAL, SCHEMATIC, WALKER_PHOTO, LANE_PHOTO)
         if address == 10:
-            item["physical"]["notes"] = "The two factory mounting versions share the shooter-lane serve point projected here."
+            item["physical"]["notes"] = "The point is the kicker opening at the right end of the trough slot. A machine with the solenoid above the wood, such as serial 598, has a separate opening for the kicker arm and its trough slot lies further left."
         if address in (18, 19):
             item["spatial"] = not_applicable("cabinet_or_service", MANUAL)
+            item["roles"] = ["cabinet.coin-door" if address == 18 else "cabinet.relay"]
+        if address in (7, 15):
+            item["physical"]["notes"] = "The reset bar lifts the whole bank. The point is the bank's middle target."
+        if address in (17, 20):
+            item["physical"]["notes"] = "The point is the wide front end of the lane slot, where the kicker arm works."
         if anchor:
             refs = (SCRIPT, SCHEMATIC, *SERVE_PHOTOS) if address == 10 else (SCRIPT, SCHEMATIC)
-            locate(item, "effect", (anchor,), geometry, *refs)
+            locate(item, "effect", (anchor,), register, geometry, *refs)
         result.append(item)
 
     for address, side, winding in ((45, "Right", "power"), (46, "Right", "hold"),
@@ -237,19 +310,22 @@ def build_coils(geometry: dict) -> list[dict]:
             "part_number": "J-25-475/34-4500",
             "notes": "One winding of a dual-winding flipper assembly. PinMAME asserts both synthetic outputs together. Physical EOS timing is independent.",
         }
-        locate(item, "effect", (f"Flipper.{side}Flipper",), geometry, SCHEMATIC)
+        locate(item, "effect", ((f"flipper-{side.lower()}flipper", f"flipper.{side.lower()}"),), register, geometry, SCHEMATIC)
         result.append(item)
     return result
 
 
-def build_lamps(rear_gi: list[dict]) -> list[dict]:
+def check_lamp_rows() -> None:
+    assigned = sorted(number for numbers in data.LAMP_ROWS.values() for number in numbers)
+    if assigned != list(range(1, len(excerpt_rows("lamp-wiring.md")) + 1)):
+        raise ValueError("Each factory lamp load row must be assigned exactly once")
+
+
+def build_lamps(register: dict, geometry: dict) -> list[dict]:
     rows = excerpt_rows("lamp-wiring.md")
     decoder_rows = excerpt_rows("decoder-routing.md")[1:5]
     if len(rows) != 60 or len(decoder_rows) != 4:
         raise ValueError("Incomplete factory lamp transcription")
-    assigned_rows = sorted(number for numbers in data.LAMP_ROWS.values() for number in numbers)
-    if assigned_rows != list(range(1, len(rows) + 1)):
-        raise ValueError("Each factory lamp load row must be assigned exactly once")
     result = []
     for bank, (decoder, scrs) in enumerate(decoder_rows):
         if decoder != f"Lamp U{bank + 1}" or len(scrs.split(", ")) != 15:
@@ -257,7 +333,7 @@ def build_lamps(rear_gi: list[dict]) -> list[dict]:
         for offset, scr in enumerate(scrs.split(", "), 1):
             address = bank * 16 + offset
             selected = [rows[n - 1] for n in data.LAMP_ROWS.get(address, ())]
-            discrepant = data.UNVERIFIED_LAMP_WIRING.get(address)
+            discrepant = data.DISPUTED_LAMP_WIRING.get(address)
             if address == 47:
                 if scr != "Q31" or selected:
                     raise ValueError("Q31 must have an empty factory load assignment")
@@ -278,27 +354,46 @@ def build_lamps(rear_gi: list[dict]) -> list[dict]:
             item["physical"] = {"quantity": len(selected)}
             if discrepant:
                 item["physical"]["notes"] = discrepant
-            if not discrepant or address in data.LAMP_CONFIRMED_BRANCHES:
-                _, wire, jack, pin = selected[-1]
-                item["wiring"].update(drive_connection=f"{jack}-{int(pin)}", drive_wire=wire)
+            _, wire, jack, pin = selected[-1]
+            item["wiring"].update(drive_connection=f"{jack}-{int(pin)}", drive_wire=wire)
             if address == 11:
-                item["physical"]["notes"] = "The factory roster puts Q3's playfield Shoot Again at J1-26 and its backbox Shoot Again at J2-21. The board drawing appears to print J2-2 on both the Q3 and Q31 lines."
+                item["physical"]["notes"] = "The factory roster puts Q3's playfield Shoot Again at J1-26 and its backbox Shoot Again at J2-21. The board drawing appears to print J2-2 on both the Q3 and Q31 lines. The placement is the playfield socket; the second bulb is in the back box."
             if address in data.BACKBOX_LAMPS:
                 item["spatial"] = not_applicable("cabinet_or_service", MANUAL)
+                item["roles"] = ["cabinet.backglass"]
+            else:
+                locate(item, "emitter", ((f"light-l{address}", f"lamp.{address}"),), register, geometry, SCRIPT, MANUAL)
             result.append(item)
+    return result + build_general_illumination(register, geometry)
 
-    item = device("gi", "Transformer-fed general illumination", "gi", "physical.output.gi",
-                  1, provenance(SCHEMATIC))
+
+def build_general_illumination(register: dict, geometry: dict) -> list[dict]:
+    names = [name for name in register["positions"] if name.startswith("gi.")]
+    names.sort(key=lambda name: (name.removeprefix("gi.") not in data.GI_PUBLISHED, name))
+    item = device("gi", "Transformer-fed general illumination", "gi", "physical.output.gi", 1,
+                  provenance(SCHEMATIC, STRIPPED_UNDERSIDE, SECOND_UNDERSIDE, GI_TEST_PHOTO, BUMPER_PHOTO, PROFILE))
     item["wiring"] = {"board": "A2 rectifier", "power_wire": "W", "power_connection": "A2J1-8",
-                      "return_wire": "R", "return_connection": "A2J1-2", "nominal_voltage_v": 6, "voltage_type": "ac"}
-    item["physical"] = {"notes": "The schematic shows the 6 VAC feed. Three rear socket locations are observed. The full socket count, locations and branch membership remain open."}
-    item["spatial"] = {"status": "observed", "placements": [
-        {"id": point["position_id"], "space": "playfield", "role": "emitter",
-         "x": point["normalized_x"], "y": point["normalized_y"],
-         "provenance": provenance(GI_ORIGINAL_PHOTO, GI_TEST_PHOTO, UPPER_PHOTO, SCHEMATIC, status="observed")}
-        for point in rear_gi
-    ]}
-    result.append(item)
+                      "return_wire": "R", "return_connection": "A2J1-1", "nominal_voltage_v": 7.3, "voltage_type": "ac"}
+    points = [placement(f"gi.{data.GI_PUBLISHED.get(name.removeprefix('gi.'), name.removeprefix('gi.'))}", "emitter",
+                        register, geometry, name, SCHEMATIC) for name in names]
+    points += [placement(f"gi.{name}-bumper-cap", "emitter", register, geometry, f"bumper.{name}", BUMPER_PHOTO, SCHEMATIC)
+               for name in ("upper", "lower")]
+    item["physical"] = {"quantity": len(points), "location": "Playfield", "notes": (
+        f"{len(names)} bulbs stand in drilled holes and one in the body of each thumper bumper. The stripped underside shows "
+        f"{len(names) + sum(1 for name in register['positions'] if name.startswith('lamp.'))} sockets; the factory load list has a "
+        f"row for each of the others and none for these or for the bumpers. The transformer sheet gives a 7.3 VAC winding behind F5 (20 A); "
+        f"the playfield sheet prints 6 VAC. " + data.GI_ALWAYS_ON)}
+    states = {point["provenance"]["status"] for point in points}
+    item["spatial"] = {"status": "validated" if states == {"validated"} else "observed", "placements": points}
+    result = [item]
+    for address, identifier, label, feed, feed_wire, back, back_wire, role, location, notes in data.GI_STRINGS:
+        photos = BACK_BOX_PHOTOS if role == "cabinet.backglass" else ()
+        item = device("gi", identifier, "gi", "physical.output.gi", address, provenance(SCHEMATIC, *photos, PROFILE))
+        item.update(label=label, roles=[role], physical={"location": location, "notes": notes},
+                    spatial=not_applicable("cabinet_or_service", SCHEMATIC),
+                    wiring={"board": "A2 rectifier", "power_wire": feed_wire, "power_connection": feed, "return_wire": back_wire,
+                            "return_connection": back, "nominal_voltage_v": 7.3, "voltage_type": "ac"})
+        result.append(item)
     return result
 
 
@@ -335,9 +430,11 @@ def build_mechanisms(inputs: list[dict], coils: list[dict]) -> list[dict]:
     return result
 
 
-def build_flight(seed: dict, geometry: dict) -> dict:
-    inputs = build_inputs(geometry)
-    coils = build_coils(geometry)
+def build_flight(seed: dict, geometry: dict, register: dict) -> dict:
+    inputs = build_inputs(register, geometry)
+    coils = build_coils(register, geometry)
+    outputs = coils + build_lamps(register, geometry)
+    ready = not open_devices(inputs + outputs)
     drivers = []
     for driver in seed["drivers"]:
         identifier = driver["id"]
@@ -362,77 +459,95 @@ def build_flight(seed: dict, geometry: dict) -> dict:
         "controller": {"platform": "pinmame.stern-mpu200", "hardware_generation": "0x1000000",
                        "inversion_applied_by_emulator": True},
         "drivers": drivers,
-        "inputs": inputs, "outputs": coils + build_lamps(seed["rear_gi"]), "displays": build_displays(),
+        "inputs": inputs, "outputs": outputs, "displays": build_displays(),
         "mechanisms": build_mechanisms(inputs, coils), "relationships": [], "conflicts": [],
         "sources": seed["sources"],
         "knowledge": {"path": KNOWLEDGE.as_posix(), "status": "complete"},
-        "coverage": {"status": "partial",
-                     "missing": ["spatial_placement"],
+        "coverage": {"status": "author_ready" if ready else "partial",
+                     "missing": [] if ready else ["spatial_placement"],
                      "dimensions": {
                          "catalog_identity": "validated", "address_enumeration": "validated",
-                         "semantic_naming": "validated", "physical_wiring": "observed",
-                         "emulator_normalization": "validated", "runtime_observation": "observed",
-                         "mechanisms": "validated", "variant_coverage": "validated",
-                         "recreation_knowledge": "validated", "spatial_placement": "observed",
+                         "semantic_naming": "validated", "physical_wiring": "validated",
+                         "display_inventory": "validated", "mechanisms": "validated", "variant_coverage": "validated",
+                         "recreation_knowledge": "validated", "spatial_placement": "validated" if ready else "observed",
                      }},
     }
 
 
-def build_report(definition: dict, seed: dict, geometry: dict) -> tuple[dict, bytes]:
+def open_devices(devices: list[dict]) -> list[str]:
+    """Devices without a place, or with a place no enclosed photograph confirms."""
+    return [item["id"] for item in devices if item.get("spatial", {}).get("status") not in ("validated", "not_applicable")]
+
+
+PROJECTIONS = {
+    "drop_bank_resets": "Outputs 7 and 15 lift a whole bank; each is placed on the bank's middle target.",
+    "drop_trips": "Outputs 8 and 11 to 14 pull one target each and are placed on that target.",
+    "flippers": "The pivot stands for both windings and for the end-of-stroke contact below it.",
+    "walker": "Output 9 pulls the bar below the lane; it is placed on the second slot, where the first finger holds the ball.",
+    "trough": "Contacts 34 and 35 are the points where the two microswitch wires cross the trough slot. Contact 33 is the kicker opening its blade crosses.",
+    "bumper_caps": "The two bumper bulbs stand in the bumper bodies and are placed on the bumper centres.",
+}
+
+
+def build_report(definition: dict, definition_bytes: bytes, seed: dict, register: dict) -> tuple[dict, bytes]:
     all_devices = definition["inputs"] + definition["outputs"] + definition["displays"]
-    placements = [placement for item in all_devices for placement in item.get("spatial", {}).get("placements", [])]
-    anchors = {slug(name): name for name in geometry}
-    resolved = {placement["id"]: anchors[next(key for key in anchors if placement["id"].endswith("." + key))]
-                for placement in placements if TABLE in placement["provenance"]["source_refs"]}
-    inserts = {
-        item["id"]: geometry[f"Light.L{address}"]
-        for item in definition["outputs"]
-        if item["binding"]["group"] == "pinmame.output.lamp"
-        and (address := item["binding"]["device"]) in data.LAMP_ROWS.keys() - data.BACKBOX_LAMPS
-    }
+    placements = [placement for item in all_devices for placement in item["spatial"].get("placements", [])]
+    offsets = [check["offset"] for position in register["positions"].values() for check in position["checks"] if "object" in check]
+    sockets = [hole for hole in register["open_holes"] if hole["page"] == "stripped-underside"]
+    census = [hole for hole in register["open_holes"] if hole["page"] == "board-scan"]
+    open_ids = open_devices(all_devices)
+    ready = definition["coverage"]["status"] == "author_ready"
     report = {
-        "format": "pinmame-spatial-blockers", "version": 1, "machine_id": ID,
-        "status": definition["coverage"]["status"], "evidence": seed["vpx"],
-        "bounds": seed["geometry"]["bounds"],
-        "normalization": "x = (x_vpu - 0) / 1122; y = (y_vpu - 0) / 2115; six decimal places",
-        "placements": resolved,
-        "candidate_insert_apertures": inserts,
-        "observed_rear_gi": {"review_artifact": GI_REGISTRATION, "points": seed["rear_gi"]},
-        "missing_device_positions": [item["id"] for item in all_devices if "spatial" not in item],
-        "projection_classes": {
-            "slings": "Centroid of the scripted slingshot wall is the switch and coil effect projection.",
-            "drop_banks": "Individual effects use target centers. A bank reset uses its middle target.",
-            "flippers": "The pivot projects both windings and the hidden EOS contact.",
-            "kickers": "Stage kickers project onto their respective switch triggers. Outhole serve projects onto the VPX release point.",
+        "format": "pinmame-spatial-audit" if ready else "pinmame-spatial-blockers", "version": 1, "machine_id": ID,
+        "coverage": {key: definition["coverage"][key] for key in ("status", "missing")},
+        "definition_sha256": hashlib.sha256(definition_bytes).hexdigest(),
+        "coordinate_convention": {"space": "playfield", "x": "0=left, 1=right in player view", "y": "0=rear/backglass end, 1=apron end in player view"},
+        "transformation": f"x = x_vpu / {seed['geometry']['bounds']['right']}, y = y_vpu / {seed['geometry']['bounds']['bottom']}, six decimal places, for table objects. Register positions are pixel / image size on the table's own scan of the bare board, three decimal places.",
+        "evidence": seed["vpx"],
+        "source_hashes": {"photo_register_seed_sha256": file_sha256(REGISTER_SEED), "vpx_table_sha256": seed["vpx"]["sha256"],
+                          "extraction_manifest_sha256": seed["vpx"]["manifest_sha256"]},
+        "placement_status_counts": dict(sorted(Counter(entry["provenance"]["status"] for entry in placements).items())),
+        "not_applicable_counts": dict(sorted(Counter(item["spatial"]["reason"] for item in all_devices if item["spatial"]["status"] == "not_applicable").items())),
+        "unvalidated_placements": [entry["id"] for entry in placements if entry["provenance"]["status"] != "validated"],
+        "unplaced_physical_devices": [item["id"] for item in all_devices if item.get("availability") == "used"
+                                      and item["spatial"].get("reason") == "unused"],
+        "photo_register": {
+            "method": f"Points read by a reader without the table data. Each photograph is fitted to the scan by a homography over slots, holes, cut-outs or inserts. Every check must lie within {register['limit']}, and the fit leaves out the controls within {playfield_register.HOLD_OUT} of the position it measures or checks.",
+            "sources": PAGE_SOURCES, "pages": register["pages"], "positions": register["positions"], "open_holes": register["open_holes"],
         },
-        "unverified_lamp_public_addresses": sorted(data.UNVERIFIED_LAMP_WIRING),
+        "general_illumination": {"playfield_sockets_seen": len(sockets),
+                                 "feature_lamp_sockets": sum(1 for hole in sockets if hole["position"].startswith("lamp.")),
+                                 "uncontrolled_sockets": sum(1 for hole in sockets if hole["position"].startswith("gi.")),
+                                 "bumper_bulbs": 2, "back_box_bulbs": 39},
+        "projection_disclosures": PROJECTIONS,
         "unfitted_lamp_public_addresses": [item["binding"]["device"] for item in definition["outputs"]
                                            if item["binding"]["group"] == "pinmame.output.lamp"
                                            and item["kind"] == "lamp" and item["availability"] == "unused"],
+        "disputed_lamp_wiring": sorted(data.DISPUTED_LAMP_WIRING),
+        "promotion_decision": "Promoted: a photograph confirms every placement inside its controls, and no used playfield device is unplaced." if ready
+                              else "Not promotable: the listed placements have no enclosed confirmation.",
     }
     note = [
-        "# Flight 2000 spatial blockers", "",
-        "Coverage remains **partial**.", "",
-        f"The retained bord 2.0 table gives {len(resolved)} observed placements in a 1122 × 2115 VPX frame.",
-        f"A registered photograph of the original playfield adds {len(seed['rear_gi'])} observed rear GI positions.",
-        f"The extracted tree has {seed['vpx']['file_count']} files and {seed['vpx']['file_bytes']} bytes.",
-        f"VPX SHA-256: `{seed['vpx']['sha256']}`.",
-        f"Extraction manifest SHA-256: `{seed['vpx']['manifest_sha256']}`.",
-        "The origin is the rear left. The normalization and object backing each placement are in the JSON report.",
-        "", "## Projections", "",
+        "# Flight 2000 spatial audit" if ready else "# Flight 2000 spatial blockers", "",
+        f"Coverage is **{definition['coverage']['status'].replace('_', ' ')}**. {report['promotion_decision']}", "",
+        "## Frame and method", "",
+        "The frame is the retained bord 2.0 table, 1122 × 2115 units, whose playfield picture is a scan of a bare board. Six photographs of four boards are fitted to that scan and check it.",
+        "A placement with a table object keeps the object's coordinate. The table lacks or misplaces the slingshot contacts and arms, the spinner contacts, the walker, the trough contacts and most of the general illumination; those points are read on the scan or on a photograph.",
+        "[Method and reads](../../../evidence/excerpts/stern.flight-2000.1980/photo-register.md)", "",
+        "| Photograph | Controls | Largest residual | Largest leave-one-out miss |", "| --- | ---: | ---: | ---: |",
     ]
-    note += [f"- {description}" for description in report["projection_classes"].values()]
+    note += [f"| `{PAGE_SOURCES[page]}` | {row['controls']} | {row['residual_max']} | {row['leave_one_out_max']} |"
+             for page, row in register["pages"].items() if row["controls"]]
     note += [
-        "", "## Missing physical evidence", "",
-        "- The under-apron switch diagram gives relative contact order only. The VPX trough uses three virtual switch slots and one serve kicker.",
-        "- The factory views and restoration photos establish the walker linkage and entry wireform. Precise installed coordinates for the contact and coil still require a measured registration. The VPX substitutes three kickers.",
-        f"- The JSON report retains {len(inserts)} script-bound insert aperture centers. Physical socket centers remain open for these lamps.",
-        "- Three rear GI positions are registered from original holes and checked against the rebuilt GI test. The full count, remaining positions and supply membership are unresolved. See the [measurement excerpt](../../../evidence/excerpts/stern.flight-2000.1980/rear-gi.md).",
-        "- The paired stage and T inserts have separate runtime bindings. The JSON report lists remaining pin and wire uncertainties.",
-        "- The two serve photographs establish mounting alternatives. The shared placement is the shooter feed effect.",
-        "", "### Devices without a coordinate candidate", "",
+        "", f"The {len(offsets)} table objects lie at most {max(offsets)} from the scanned parts. Every check on a photograph stays within {register['limit']}.",
+        "", "## Census", "",
+        f"The stripped underside shows {len(sockets)} lamp sockets: {report['general_illumination']['feature_lamp_sockets']} belong to feature lamps and {report['general_illumination']['uncontrolled_sockets']} to the uncontrolled string. The scan shows {len(census)} dark holes, of which {sum(1 for hole in census if 'part' in hole)} are not devices:",
+        "",
     ]
-    note += [f"- `{identifier}`" for identifier in report["missing_device_positions"] if identifier not in inserts]
+    note += [f"- ({hole['x']}, {hole['y']}): {hole['part']}." for hole in census if "part" in hole]
+    note += ["", "## Projections", ""] + [f"- {text}" for text in PROJECTIONS.values()]
+    if open_ids:
+        note += ["", "## Open devices", ""] + [f"- `{identifier}`" for identifier in open_ids]
     note += [
         "", "## Unfitted lamp output", "",
         "Public 47 drives the physical Q31 SCR during stock service tests. The factory load roster and named-function crosswalk support no fitted lamp. The A5J2-2 reading remains uncertain because the board drawing appears to repeat it on Q3. [Lamp evidence](../../../evidence/excerpts/stern.flight-2000.1980/lamp-followup.md)",
@@ -508,6 +623,12 @@ def verify_external(seed: dict, require: bool = False) -> None:
             raise ValueError("Retained Flight 2000 service manifest changed")
         verify_followup_runtime(Path(roots["review"]) / ID)
         registration = load_json(Path(roots["review"]) / ID / GI_REGISTRATION)
+        register_seed = load_json(REGISTER_SEED)
+        for page in register_seed["pages"].values():
+            kind, relative = page["path"].split(":", 1)
+            root = {"review-artifacts": roots["review"], "vpx-sources": roots["vpx"]}[kind]
+            if root and file_sha256(Path(root) / relative) != page["image"]["sha256"]:
+                raise ValueError(f"Photo-register image changed: {relative}")
         for point, retained in zip(seed["rear_gi"], registration["placements"], strict=True):
             if point != {key: retained[key] for key in point} or not retained["inside_control_convex_hull"]:
                 raise ValueError(f"Retained rear GI measurement changed: {point['position_id']}")
@@ -543,10 +664,22 @@ def products() -> dict[Path, bytes]:
             if file_sha256(ROOT / run["scenario_path"]) != run["scenario_sha256"]:
                 raise ValueError(f"Portable Flight 2000 scenario changed: {run['scenario_path']}")
     geometry = seed["geometry"]["objects"]
-    definition = build_flight(seed, geometry)
-    report, report_md = build_report(definition, seed, geometry)
+    check_lamp_rows()
+    register = load_register(geometry)
+    for source_id, page in ((PAGE_SOURCES[key], page) for key, page in load_json(REGISTER_SEED)["pages"].items() if key != "board-scan"):
+        if next(source["sha256"] for source in seed["sources"] if source["id"] == source_id) != page["image"]["sha256"]:
+            raise ValueError(f"The photo register and the source record name different files: {source_id}")
+    # An earlier, separate reading of three sockets on the old playfield must still agree.
+    for point in seed["rear_gi"]:
+        name = next(key for key, value in data.GI_PUBLISHED.items() if point["position_id"] == f"gi.{value}")
+        here = register["positions"][f"gi.{name}"]
+        if playfield_register.distance((here["x"], here["y"]), (point["normalized_x"], point["normalized_y"])) > register["limit"]:
+            raise ValueError(f"The two readings of {point['position_id']} differ")
+    definition = build_flight(seed, geometry, register)
+    definition_bytes = canonical_bytes(definition)
+    report, report_md = build_report(definition, definition_bytes, seed, register)
     return {
-        DEFINITION: canonical_bytes(definition),
+        DEFINITION: definition_bytes,
         KNOWLEDGE: (SEEDS / f"{SLUG}-knowledge.md").read_bytes(),
         REPORT.with_suffix(".json"): canonical_bytes(report),
         REPORT.with_suffix(".md"): report_md,
@@ -560,12 +693,18 @@ def main() -> int:
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--verify-evidence", action="store_true")
     args = parser.parse_args()
-    for path in (DEFINITION, CONVERSION):
-        if (ROOT / Path(path.as_posix().replace("/partial/", "/author-ready/"))).exists():
-            raise SystemExit(f"Refusing to overwrite an author-ready definition: {path}")
+    if (ROOT / Path(CONVERSION.as_posix().replace("/partial/", "/author-ready/"))).exists():
+        raise SystemExit(f"Refusing to overwrite an author-ready definition: {CONVERSION}")
+    if (ROOT / PARTIAL).exists():
+        raise SystemExit(f"Remove the retired partial definition: {PARTIAL}")
     if args.verify_evidence:
         verify_external(load_json(SEEDS / f"{SLUG}-evidence.json"), require=True)
-    for relative, payload in products().items():
+    built = products()
+    if json.loads(built[DEFINITION])["coverage"]["status"] != "author_ready":
+        raise SystemExit("Refusing to demote the author-ready definition: a placement has lost its confirmation")
+    if not args.check and (ROOT / DEFINITION).exists() and (ROOT / DEFINITION).read_bytes() != built[DEFINITION]:
+        raise SystemExit(f"Refusing to overwrite a changed author-ready definition: {DEFINITION}")
+    for relative, payload in built.items():
         path = ROOT / relative
         if args.check:
             if not path.is_file() or path.read_bytes() != payload:

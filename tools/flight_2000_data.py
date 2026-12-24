@@ -15,38 +15,59 @@ SWITCH_LABELS = (
 )
 CABINET_SWITCHES = {1, 2, 3, 6, 7, 8}
 SCHEMATIC_SWITCH_RETURNS = {12: "W-B", 13: "W-G", 14: "W-BRN", 15: "BRN-Y"}
-SWITCH_OBJECTS = {
-    4: ("Spinner.sw4",), 5: ("Spinner.sw5",),
-    9: ("Wall.LeftSlingShot2",), 10: ("Wall.RightSlingShot2",),
-    11: ("Wall.LeftSlingShot1",), 12: ("Wall.RightSlingShot1",),
-    13: ("Bumper.sw13",), 14: ("Bumper.sw14",),
-    17: ("Trigger.sw17", "HitTarget.sw17a", "HitTarget.sw17a1"),
-    38: ("HitTarget.sw38",), 40: ("Trigger.sw40",),
+# address -> (suffix of the placement ID, position of the photo register) for each contact on the playfield.
+# A placement that has a table object in OBJECTS keeps that object's coordinate, which the register confirms.
+SWITCH_PLACEMENTS = {
+    4: (("spinner-sw4", "spinner.left"),), 5: (("spinner-sw5", "spinner.right"),),
+    9: (("wall-leftslingshot2", "slingshot.upper-left.rear"), ("front-contact", "slingshot.upper-left.front")),
+    10: (("wall-rightslingshot2", "slingshot.upper-right.rear"), ("front-contact", "slingshot.upper-right.front")),
+    11: (("wall-leftslingshot1", "slingshot.lower-left.rear"), ("front-contact", "slingshot.lower-left.front")),
+    12: (("wall-rightslingshot1", "slingshot.lower-right.rear"), ("front-contact", "slingshot.lower-right.front")),
+    13: (("bumper-sw13", "bumper.upper"),), 14: (("bumper-sw14", "bumper.lower"),),
+    15: (("trigger-sw15", "kicker.first-stage.slot"),), 16: (("trigger-sw16", "kicker.second-stage.slot"),),
+    17: (("trigger-sw17", "rollover.17"), ("hittarget-sw17a", "rollover.17a"), ("hittarget-sw17a1", "rollover.17b")),
+    33: (("kicker-hole", "outhole.kicker"),), 34: (("trough-slot", "trough.center"),), 35: (("trough-slot", "trough.left"),),
+    38: (("hittarget-sw38", "rollover.38"),), 39: (("entry-slot", "walker.entry"),), 40: (("trigger-sw40", "rollover.40"),),
 }
-SWITCH_OBJECTS.update({n: (f"Trigger.sw{n}",) for n in (*range(15, 17), *range(18, 25), 36, 37)})
-SWITCH_OBJECTS.update({n: (f"HitTarget.sw{n}",) for n in range(25, 33)})
+SWITCH_PLACEMENTS.update({n: ((f"trigger-sw{n}", f"rollover.{n}"),) for n in (*range(18, 25), 36, 37)})
+SWITCH_PLACEMENTS.update({n: ((f"hittarget-sw{n}", f"target.{n}"),) for n in range(25, 33)})
+# register position -> table object that places it
+OBJECTS = {
+    "bumper.upper": "Bumper.sw13", "bumper.lower": "Bumper.sw14",
+    "flipper.left": "Flipper.LeftFlipper", "flipper.right": "Flipper.RightFlipper",
+    "kicker.first-stage.slot": "Trigger.sw15", "kicker.second-stage.slot": "Trigger.sw16",
+    "rollover.17a": "HitTarget.sw17a", "rollover.17b": "HitTarget.sw17a1", "rollover.38": "HitTarget.sw38",
+}
+OBJECTS.update({f"rollover.{n}": f"Trigger.sw{n}" for n in (*range(17, 25), 36, 37, 40)})
+OBJECTS.update({f"target.{n}": f"HitTarget.sw{n}" for n in range(25, 33)})
+SWITCH_NOTES = {
+    **dict.fromkeys((4, 5), "The point is the hole that carries the spinner's actuating wire to the leaf contact below the board. The blade hangs beside it over the lane."),
+    **dict.fromkeys((9, 10, 11, 12), "Two leaf contacts, one behind each end of the kicking rubber, share this address. The two points are their holes."),
+    33: "The leaf blade crosses the kicker opening, where the ball that will be served next rests.",
+    34: "The first of the two microswitches on the common bracket beside the trough slot, next to the kicker opening. Its wire crosses the slot at this point.",
+    35: "The second of the two microswitches on the common bracket beside the trough slot, away from the kicker opening. Its wire crosses the slot at this point.",
+}
 
-# Public ordinal -> transcribed Q, physical label, projected playfield object.
 COILS = {
-    1: (2, "Upper left slingshot", "Wall.LeftSlingShot2"),
-    2: (1, "Upper right slingshot", "Wall.RightSlingShot2"),
-    3: (5, "Lower left slingshot", "Wall.LeftSlingShot1"),
-    4: (6, "Lower right slingshot", "Wall.RightSlingShot1"),
-    5: (7, "Upper thumper bumper", "Bumper.sw13"),
-    6: (3, "Lower thumper bumper", "Bumper.sw14"),
-    7: (4, "Left drop-target bank reset", "HitTarget.sw30"),
-    8: (8, "Left bank individual drop 5", "HitTarget.sw32"),
-    9: (13, "Ball launcher / walker release", None),
-    10: (14, "Outhole serve kicker", "Kicker.BallRelease"),
-    11: (9, "Left bank individual drop 4", "HitTarget.sw31"),
-    12: (10, "Left bank individual drop 3", "HitTarget.sw30"),
-    13: (12, "Left bank individual drop 1", "HitTarget.sw28"),
-    14: (11, "Left bank individual drop 2", "HitTarget.sw29"),
-    15: (16, "Right drop-target bank reset", "HitTarget.sw26"),
-    17: (17, "Second-stage right kicker", "Trigger.sw16"),
+    1: (2, "Upper left slingshot", ("wall-leftslingshot2", "slingshot.upper-left.arm")),
+    2: (1, "Upper right slingshot", ("wall-rightslingshot2", "slingshot.upper-right.arm")),
+    3: (5, "Lower left slingshot", ("wall-leftslingshot1", "slingshot.lower-left.arm")),
+    4: (6, "Lower right slingshot", ("wall-rightslingshot1", "slingshot.lower-right.arm")),
+    5: (7, "Upper thumper bumper", ("bumper-sw13", "bumper.upper")),
+    6: (3, "Lower thumper bumper", ("bumper-sw14", "bumper.lower")),
+    7: (4, "Left drop-target bank reset", ("hittarget-sw30", "target.30")),
+    8: (8, "Left bank individual drop 5", ("hittarget-sw32", "target.32")),
+    9: (13, "Ball launcher / walker release", ("finger-slot", "walker.finger")),
+    10: (14, "Outhole serve kicker", ("kicker-ballrelease", "outhole.kicker")),
+    11: (9, "Left bank individual drop 4", ("hittarget-sw31", "target.31")),
+    12: (10, "Left bank individual drop 3", ("hittarget-sw30", "target.30")),
+    13: (12, "Left bank individual drop 1", ("hittarget-sw28", "target.28")),
+    14: (11, "Left bank individual drop 2", ("hittarget-sw29", "target.29")),
+    15: (16, "Right drop-target bank reset", ("hittarget-sw26", "target.26")),
+    17: (17, "Second-stage right kicker", ("trigger-sw16", "kicker.second-stage.arm")),
     18: (19, "Coin lockout", None),
     19: (15, "Flipper enable relay", None),
-    20: (18, "First-stage left kicker", "Trigger.sw15"),
+    20: (18, "First-stage left kicker", ("trigger-sw15", "kicker.first-stage.arm")),
 }
 COIL_PARTS = {
     **dict.fromkeys((1, 2, 3, 4, 5, 6, 9, 17, 20), "J-26-1500"),
@@ -84,20 +105,21 @@ LAMP_ROWS = {
 # Explicit review overrides for duplicated pin assignments and ink that does not
 # settle the harness. Entries retain the factory rows as evidence, without
 # attaching their pin/wire to the candidate public address.
-UNVERIFIED_LAMP_WIRING = {
-    29: "The listed J2-30 pin cannot be traced on the drawing. The Special insert beside Spot BLAST and the VPX binding both identify the effect.",
-    37: "The chart calls O a top rollover, but the artwork places it at the right outer return. Closing 22 in stock play extinguishes 37. The printed pin is duplicated on the board drawing.",
-    44: "The upper stage insert lights after countdown qualification. The load chart repeats J2-5 for both Second Stage Go lamps, while that net also reaches the spinner 1,500 branch.",
-    46: "The central stage insert lights on the second walker capture. The load chart repeats J2-5 for both Second Stage Go lamps, while that net also reaches the spinner 1,500 branch.",
-    53: "Hitting the upper T in stock play extinguishes 53 and lights the corner T at 55. The load chart repeats J3-4 for both T lamps.",
-    55: "The corner T lights on a hit to the upper T rollover. The load chart repeats J3-4 for both T lamps.",
-    59: "The factory list and schematic agree on the black J3-13 spinner 1,500 branch. The same SCR has a J2-5 branch whose fitted load remains unverified.",
-    60: "The upper stage insert lights after countdown qualification. The load chart repeats J2-7 for both First Stage Go lamps.",
-    62: "The central stage insert lights on the first walker capture. The load chart repeats J2-7 for both First Stage Go lamps.",
-    63: "The factory load chart gives Match as grey-yellow at J2-1 and the VPX identifies it as Match. The board drawing labels a second J2 endpoint 1 on Q39.",
+# Lamps whose printed connector disagrees with the board drawing or is printed on two rows. The record follows
+# the game's own load list; the note gives the disagreement, which concerns wiring only.
+DISPUTED_LAMP_WIRING = {
+    29: "The load list prints J2-30, but the drawing routes this SCR to J2-23 and J2 has 23 positions. The Special insert beside Spot BLAST and the VPX binding both identify the effect.",
+    37: "The load list calls O a top rollover, but the artwork places it at the right outer return. Closing 22 in stock play extinguishes 37. The board drawing prints J3-16 a second time, on Q53.",
+    44: "The load list prints J2-5 for both Second Stage Go lamps, which have separate SCRs. The drawing brings this SCR out at J3-24 and at a second J2-1. The upper stage insert lights after countdown qualification.",
+    46: "The load list prints J2-5 for both Second Stage Go lamps, which have separate SCRs. The drawing brings this SCR out at J2-6. The central stage insert lights on the second walker capture.",
+    53: "The load list prints J3-4 for both T lamps, which have separate SCRs. The drawing brings this SCR out at J3-9. Hitting the upper T in stock play extinguishes 53 and lights the corner T at 55.",
+    55: "The load list prints J3-4 for both T lamps, and the drawing gives J3-4 to this one. The corner T lights on a hit to the upper T rollover.",
+    59: "The load list and the drawing agree on the black J3-13 spinner 1,500 branch. The drawing also ties this SCR to J2-5, where the load list puts no spinner lamp.",
+    60: "The load list prints J2-7 for both First Stage Go lamps, which have separate SCRs. The drawing brings this SCR out at J2-8 and J3-16. The upper stage insert lights after countdown qualification.",
+    62: "The load list prints J2-7 for both First Stage Go lamps, and the drawing gives J2-7 to this one. The central stage insert lights on the first walker capture.",
+    63: "The load list gives Match as grey-yellow at J2-1, the VPX identifies it as Match and the drawing agrees. The drawing prints a second J2-1 on Q39.",
 }
 LAMP_RULE_TRACE = {37, 44, 46, 53, 55, 60, 62}
-LAMP_CONFIRMED_BRANCHES = {59}
 LAMP_LABELS = {
     5: "Left inner return F insert", 6: "Upper S rollover insert",
     7: "Left corner BLASTOFF final F", 8: "Left corner BLASTOFF S",
@@ -112,6 +134,28 @@ LAMP_LABELS = {
     56: "Left corner BLASTOFF B", 60: "First Stage Go upper insert", 62: "First Stage Go center insert",
 }
 BACKBOX_LAMPS = {13, 45, 61, 63}
+CABINET_ROLES = {
+    **dict.fromkeys((1, 2, 3), "cabinet.coin-door"), 6: "cabinet.credit-button", 7: "cabinet.tilt", 8: "cabinet.slam-tilt",
+    82: "flipper.lower.right.button", 84: "flipper.lower.left.button",
+}
+# The uncontrolled playfield string: placement ID suffix -> register position. The first three IDs were published before the full count.
+GI_PUBLISHED = {"rear-l-a": "rear-l-a-socket", "rear-a-s": "rear-a-s-socket", "rear-s-t": "rear-s-t-socket"}
+GI_ALWAYS_ON = (
+    "It is on whenever the machine is on. No driver and no PinMAME output switches it, so its binding is the controller "
+    "profile's own identity for the string and not an output address."
+)
+GI_BACK_BOX = (
+    "The two back box strings together have 39 bulbs, counted on photographs of the bare light board and of the same board lit. "
+    "The board's five other holes hold the switched caption lamps. The restorer's wiring has a chain of 20 and one of 19; which factory feed serves "
+    "which chain is not recorded. Both are on together, so the division changes nothing a player sees. " + GI_ALWAYS_ON
+)
+GI_STRINGS = (
+    # device, ID, label, feed, feed wire, return, return wire, role, location, notes
+    (2, "back-box-first", "Back box general illumination, first string", "A2J3-11", "R", "A2J3-2", "W", "cabinet.backglass", "Back box light board", GI_BACK_BOX),
+    (3, "back-box-second", "Back box general illumination, second string", "A2J3-10", "O", "A2J3-1", "G", "cabinet.backglass", "Back box light board", GI_BACK_BOX),
+    (4, "coin-door", "Coin door general illumination", "A2J2-1", "Y-B", "A2J2-5", "G-R", "cabinet.coin-door", "Coin door",
+     "The cabinet sheet draws one lamp symbol for the front door lights and prints no count. " + GI_ALWAYS_ON),
+)
 MOMENTARY_SWITCHES = {4, 5, 9, 10, 11, 12, 13, 14, 38}
 
 DRIVER_NOTES = {

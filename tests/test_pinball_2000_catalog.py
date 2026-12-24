@@ -92,12 +92,12 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Space Shuttle's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 93,
+				"author_ready_count": 94,
 				"driver_count": 2981,
 				"game_count": 820,
 				"machine_count": 843,
 				"non_game_count": 23,
-				"partial_count": 724,
+				"partial_count": 723,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},
