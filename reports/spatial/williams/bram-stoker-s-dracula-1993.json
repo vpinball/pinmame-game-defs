@@ -1,7 +1,5 @@
 {
-  "blockers": [
-    "conflict.flasher-19-playfield-bulb-count: the solenoid drawing prints two callouts 19 on the playfield, one at each 3-bank, and the known-working table lights both, while the 3-8 table and the Williams tech chart count one #89 for flasher 19's playfield function. Every placement is validated; the record stays partial until a production machine's flasher test or wiring settles the count."
-  ],
+  "blockers": [],
   "coordinate_convention": {
     "source_bounds": {
       "bottom": 2117.647,
@@ -20,7 +18,7 @@
     "pages": {
       "2-44": {
         "callout_fit_pairs": 47,
-        "callout_loo_max": 0.0452,
+        "callout_loo_max": 0.045,
         "callout_pairs": 47,
         "control_loo_max": 0.01,
         "control_rms": 0.0034,
@@ -84,7 +82,7 @@
     },
     "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
     "seed": "tools/seeds/williams/bram-stoker-s-dracula-1993-callouts.json",
-    "seed_sha256": "7161dc6ad16e105266bbf68c9e99e77b1859d8467c8129c630f09b70899bb9b6",
+    "seed_sha256": "6af4b40c90868078fee3f7a7c31bd16f9cb8186b4760a8a9b8d9b0085683ea09",
     "validated": 120
   },
   "drawing_measurements": [
@@ -128,6 +126,7 @@
     "device.magnet.effect": "the coil magnet rides on the Mist Magnet carrier; the solenoid drawing prints balloon 27 mid-path on a double-headed arrow along the track, not at a part, and the placement is a projection onto the track",
     "device.shooter-ramp-entry.effect": "the solenoid drawing prints balloon 8 with no leader on the shooter lane at about 0.666 normalized, over the upper end of the table's sramp2 incline (the shooter-lane ramp the script's SolShooterRamp makes collidable, spanning 0.650-0.825 of the playfield height along the lane); the drawing is consistent with that object, but a balloon centre is not a part and the placement, the incline's centre, is 0.077 from it",
     "lamp.matrix-16.emitter": "the lamp drawing prints no callout 16 and draws no insert for the right ramp lock lamp; the placement keeps the table's script-bound Light l16",
+    "lamp.matrix-17.emitter.2": "the lamp drawing prints one callout 17 for the insert's two bulbs, checked on the left one; this one is measured on three machines' photographs",
     "lamp.matrix-37.emitter": "the lamp drawing draws the left outlane insert as an unnumbered clear diamond and prints no callout 37 anywhere; the table's script-bound Light l37 lies on that drawn insert, so the placement keeps its table status",
     "lamp.matrix-38.emitter": "the lamp drawing draws the left inlane insert as an unnumbered clear diamond and prints no callout 38 anywhere; the table's script-bound Light l38 lies on that drawn insert, so the placement keeps its table status",
     "lamp.matrix-41.emitter": "the lamp drawing draws the right inlane insert as an unnumbered dashed oval under the right inlane wireform and prints no callout 41 anywhere; the table's script-bound Light l41 lies on that drawn insert, so the placement keeps its table status",
@@ -154,7 +153,249 @@
     "total_bytes": 597253321,
     "vpxtool_version": "vpxtool git:v0.33.3"
   },
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
+  "general_illumination": {
+    "playfield_openings": {
+      "jet_bumper_bulbs": {
+        "gi.string-2.emitter.25": 11,
+        "gi.string-2.emitter.26": 12,
+        "gi.string-2.emitter.27": 13
+      },
+      "limit": 0.0075,
+      "not_drilled": {
+        "gi.string-2.emitter.23": "The left bulb behind the middle 3-bank shines through the round lobe on the rear edge of the 3-bank's long slot, which is no closed hole.",
+        "gi.string-3.emitter.10": "The bulb hangs on a bracket behind the round yellow moon insert at the DRACULA logo, which is no open hole."
+      },
+      "offsets": {
+        "device.3-bank-house-flasher.emitter.1": 0.002,
+        "device.3-bank-house-flasher.emitter.2": 0.0034,
+        "device.asylum-renfield-flasher.emitter": 0.0017,
+        "device.castle-helsing-flasher.emitter.1": 0.0058,
+        "device.castle-helsing-flasher.emitter.2": 0.0049,
+        "device.t-l-corner-mina-flasher.emitter.1": 0.0031,
+        "gi.string-1.emitter.10": 0.0027,
+        "gi.string-1.emitter.11": 0.0028,
+        "gi.string-1.emitter.12": 0.0036,
+        "gi.string-1.emitter.13": 0.0033,
+        "gi.string-1.emitter.14": 0.003,
+        "gi.string-1.emitter.15": 0.0035,
+        "gi.string-1.emitter.16": 0.0025,
+        "gi.string-1.emitter.17": 0.0031,
+        "gi.string-1.emitter.18": 0.0031,
+        "gi.string-1.emitter.19": 0.0027,
+        "gi.string-1.emitter.21": 0.0032,
+        "gi.string-1.emitter.22": 0.0026,
+        "gi.string-1.emitter.23": 0.0031,
+        "gi.string-1.emitter.24": 0.0032,
+        "gi.string-1.emitter.25": 0.0043,
+        "gi.string-1.emitter.9": 0.0023,
+        "gi.string-2.emitter.1": 0.0026,
+        "gi.string-2.emitter.18": 0.0027,
+        "gi.string-2.emitter.2": 0.0028,
+        "gi.string-2.emitter.21": 0.0021,
+        "gi.string-2.emitter.22": 0.002,
+        "gi.string-2.emitter.24": 0.0027,
+        "gi.string-3.emitter.1": 0.0023,
+        "gi.string-3.emitter.11": 0.0035,
+        "gi.string-3.emitter.12": 0.0029,
+        "gi.string-3.emitter.13": 0.004,
+        "gi.string-3.emitter.14": 0.0038,
+        "gi.string-3.emitter.15": 0.0053,
+        "gi.string-3.emitter.16": 0.0064,
+        "gi.string-3.emitter.17": 0.0058,
+        "gi.string-3.emitter.18": 0.0036,
+        "gi.string-3.emitter.6": 0.0038,
+        "gi.string-3.emitter.7": 0.0033,
+        "gi.string-3.emitter.8": 0.0038,
+        "gi.string-3.emitter.9": 0.0046
+      },
+      "other_socket_size_holes": [
+        {
+          "part": "opening at the rear right, behind emitters 18 and 19 of string 1; the retained table draws a light over it, but it stands empty at posts 38 and 39 beside its two fitted neighbours",
+          "pixel": [
+            1958.5,
+            464.5
+          ],
+          "size": [
+            62,
+            64
+          ]
+        },
+        {
+          "part": "right slingshot, upper ringed hole beside the bulb hole; empty in the lamp-harness photograph",
+          "pixel": [
+            1906.0,
+            4237.0
+          ],
+          "size": [
+            61,
+            65
+          ]
+        },
+        {
+          "part": "left slingshot, upper ringed hole beside the bulb hole; empty in the lamp-harness photograph",
+          "pixel": [
+            571.0,
+            4239.0
+          ],
+          "size": [
+            61,
+            65
+          ]
+        },
+        {
+          "part": "right slingshot, lower ringed hole beside the bulb hole; empty in the lamp-harness photograph",
+          "pixel": [
+            1823.5,
+            4490.5
+          ],
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "part": "left slingshot, lower ringed hole beside the bulb hole; empty in the lamp-harness photograph",
+          "pixel": [
+            650.5,
+            4493.0
+          ],
+          "size": [
+            64,
+            65
+          ]
+        },
+        {
+          "part": "left flipper shaft",
+          "pixel": [
+            790.0,
+            5050.5
+          ],
+          "size": [
+            61,
+            64
+          ]
+        },
+        {
+          "part": "right flipper shaft",
+          "pixel": [
+            1689.0,
+            5051.0
+          ],
+          "size": [
+            63,
+            63
+          ]
+        }
+      ],
+      "seed": "tools/seeds/williams/bram-stoker-s-dracula-1993-playfield-holes.json"
+    },
+    "strings": {
+      "0": [
+        "gi.string-1.emitter.9",
+        "gi.string-1.emitter.10",
+        "gi.string-1.emitter.11",
+        "gi.string-1.emitter.12",
+        "gi.string-1.emitter.13",
+        "gi.string-1.emitter.14",
+        "gi.string-1.emitter.15",
+        "gi.string-1.emitter.16",
+        "gi.string-1.emitter.17",
+        "gi.string-1.emitter.18",
+        "gi.string-1.emitter.19",
+        "gi.string-1.emitter.21",
+        "gi.string-1.emitter.22",
+        "gi.string-1.emitter.23",
+        "gi.string-1.emitter.24",
+        "gi.string-1.emitter.25"
+      ],
+      "1": [
+        "gi.string-2.emitter.1",
+        "gi.string-2.emitter.2",
+        "gi.string-2.emitter.18",
+        "gi.string-2.emitter.21",
+        "gi.string-2.emitter.22",
+        "gi.string-2.emitter.23",
+        "gi.string-2.emitter.24",
+        "gi.string-2.emitter.25",
+        "gi.string-2.emitter.26",
+        "gi.string-2.emitter.27"
+      ],
+      "2": [
+        "gi.string-3.emitter.1",
+        "gi.string-3.emitter.6",
+        "gi.string-3.emitter.7",
+        "gi.string-3.emitter.8",
+        "gi.string-3.emitter.9",
+        "gi.string-3.emitter.10",
+        "gi.string-3.emitter.11",
+        "gi.string-3.emitter.12",
+        "gi.string-3.emitter.13",
+        "gi.string-3.emitter.14",
+        "gi.string-3.emitter.15",
+        "gi.string-3.emitter.16",
+        "gi.string-3.emitter.17",
+        "gi.string-3.emitter.18"
+      ]
+    },
+    "wiring_traces": {
+      "bases": {
+        "gi.string-1.emitter.10": "hidden join",
+        "gi.string-1.emitter.11": "jumper",
+        "gi.string-1.emitter.12": "hidden join",
+        "gi.string-1.emitter.13": "hidden join",
+        "gi.string-1.emitter.14": "hidden join",
+        "gi.string-1.emitter.15": "hidden join",
+        "gi.string-1.emitter.16": "jumper",
+        "gi.string-1.emitter.17": "hidden join",
+        "gi.string-1.emitter.18": "hidden join",
+        "gi.string-1.emitter.19": "hidden join",
+        "gi.string-1.emitter.21": "jumper",
+        "gi.string-1.emitter.22": "hidden join",
+        "gi.string-1.emitter.23": "feed",
+        "gi.string-1.emitter.24": "jumper",
+        "gi.string-1.emitter.25": "jumper",
+        "gi.string-1.emitter.9": "feed, joint hidden",
+        "gi.string-2.emitter.1": "jumper",
+        "gi.string-2.emitter.18": "feed",
+        "gi.string-2.emitter.2": "feed",
+        "gi.string-2.emitter.21": "jumper",
+        "gi.string-2.emitter.22": "hidden join",
+        "gi.string-2.emitter.23": "jumper",
+        "gi.string-2.emitter.24": "feed",
+        "gi.string-2.emitter.25": "circuit",
+        "gi.string-2.emitter.26": "circuit",
+        "gi.string-2.emitter.27": "circuit",
+        "gi.string-3.emitter.1": "feed",
+        "gi.string-3.emitter.10": "feed, joint hidden",
+        "gi.string-3.emitter.11": "jumper",
+        "gi.string-3.emitter.12": "jumper",
+        "gi.string-3.emitter.13": "feed, joint hidden",
+        "gi.string-3.emitter.14": "hidden join",
+        "gi.string-3.emitter.15": "jumper",
+        "gi.string-3.emitter.16": "jumper",
+        "gi.string-3.emitter.17": "feed",
+        "gi.string-3.emitter.18": "jumper",
+        "gi.string-3.emitter.6": "jumper",
+        "gi.string-3.emitter.7": "jumper",
+        "gi.string-3.emitter.8": "jumper",
+        "gi.string-3.emitter.9": "feed"
+      },
+      "identified_otherwise": {
+        "gi.string-1.emitter.9": "the socket's place in the close-up: beyond emitter 10 from flasher 20's opening and the 130 px opening, where the scan has one G.I. opening",
+        "gi.string-2.emitter.25": "the jet bumper it stands in",
+        "gi.string-2.emitter.26": "the jet bumper it stands in",
+        "gi.string-2.emitter.27": "the jet bumper it stands in",
+        "gi.string-3.emitter.10": "the moon insert, over which its bracket holds it"
+      },
+      "largest_offset": 0.0326,
+      "readings": 57,
+      "seed": "tools/seeds/williams/bram-stoker-s-dracula-1993-gi-traces.json",
+      "vacant_opening_offsets": {
+        "post-38-underside-rear": 0.0116
+      }
+    }
+  },
   "machine_id": "williams.bram-stoker-s-dracula.1993",
   "mist_magnet_switches": [
     {
@@ -337,7 +578,7 @@
       }
     ]
   },
-  "placement_count": 179,
+  "placement_count": 182,
   "projections": [
     {
       "address": 61,
@@ -811,23 +1052,18 @@
     }
   ],
   "source_hashes": {
-    "callout_seed_sha256": "7161dc6ad16e105266bbf68c9e99e77b1859d8467c8129c630f09b70899bb9b6",
+    "callout_seed_sha256": "6af4b40c90868078fee3f7a7c31bd16f9cb8186b4760a8a9b8d9b0085683ea09",
     "embedded_script_sha256": "32f4f0ed85702cc015563eb262ea6c5b7cb7c90f6d30fa6b73c36f3c37c42c5f",
+    "gi_traces_seed_sha256": "4db1301494589f0b1ac9c6229f674592bdbccb04df5668b90155f44991772fd0",
     "manual_sha256": "de6840bb83a98333ef96a2781e3170103e5856380e9c46aad237974fc028498a",
     "physical_photo_manifest_sha256": "7a262bfa8950e235574621c58d2cd725ee52a608644a31c5cd533aab60e6ed7a",
+    "playfield_holes_seed_sha256": "1786cc0572321c5286b59e4f1b39642e69426858a0d6ef78fc7dbf3915d91274",
+    "playfield_photo_manifest_sha256": "15a5fec16cfb9c289918b5b4071eadad0c1dcad306022ce6a7c607adac026111",
+    "runtime_gi_test_sha256": "2492d84c75e0a7eccbac319f92b4d974778f61b5e50ba18cb86225af60897112",
     "table_sha256": "e291eb0ab61eb8940aba6f54d16efd512d4565cbb6af29fcae5530035de7575e"
   },
   "status": "validated",
-  "unresolved": [
-    {
-      "conflict": "conflict.flasher-19-playfield-bulb-count",
-      "placements": [
-        "device.3-bank-house-flasher.emitter.1",
-        "device.3-bank-house-flasher.emitter.2"
-      ],
-      "reason": "Both sockets are placed where the solenoid drawing's two callouts 19 put them, and each agrees with its callout; the 3-8 table and the tech chart count one playfield bulb, so one of them may not be fitted or driven by solenoid 19."
-    }
-  ],
+  "unresolved": [],
   "version": 1,
   "visual_review_cache": {
     "root": "external:pinmame-manuals/rendered/williams.bram-stoker-s-dracula.1993/",

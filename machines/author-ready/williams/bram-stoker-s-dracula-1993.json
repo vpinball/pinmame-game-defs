@@ -12,18 +12,6 @@
         "human-review.fliptronic-ii-upper-circuits"
       ],
       "status": "ignored"
-    },
-    {
-      "description": "How many playfield bulbs solenoid 19 (3-Bank / House flasher) drives. The 3-8 Solenoid/Flasher Table prints '(1) #89' for the playfield function and '(1) #906' for the backbox one, and the Williams tech chart prints the same row ('19 3-BANK / HOUSE FLASHER ... #89(1) #906(1)'); the two may share ancestry. The 2-45 Solenoid/Flasher Location drawing prints two callouts 19 on the playfield, one beside the middle 3-bank below jet bumper 13 and one at the playfield's left edge behind the left 3-bank, both legible, and the retained known-working script drives a light at each (Flasher19 sets F19 and F19a). Every other flasher's playfield count on the 3-8 table matches its callouts on the drawing. The 3-9 Flashlamp Wiring page names the playfield function '3-Bank's' (J126-3) and the backbox one 'House' (J125-3) without a count, and the production-machine photographs examined while curating (IPDB and Pinside galleries) cannot tell a flasher socket behind either bank from a lamp socket or show what drives it. The record keeps both drawn sockets, each validated against its callout, and counts three bulbs (two playfield, one backbox); if the tables are right the quantity is two and one of the two playfield placements is not fitted. Resolution path: run the flasher test (T.5) on a production machine and observe whether the bulb behind the left 3-bank fires together with the one at the middle 3-bank when solenoid 19 is selected, or photograph the wiring from J126-3 on an unrestored machine; any Dracula owner can obtain either.",
-      "id": "conflict.flasher-19-playfield-bulb-count",
-      "path": "binding:pinmame.output.solenoid/19",
-      "source_refs": [
-        "manual.williams.bram-stoker-s-dracula.1993",
-        "vpx-table.drac-vpw-1-0",
-        "vpx-script.drac-vpw-1-0",
-        "drawing-callouts.dracula.2026-10-23",
-        "human-review.dracula-physical-corroboration-2026-10-23"
-      ]
     }
   ],
   "controller": {
@@ -36,16 +24,14 @@
       "address_enumeration": "validated",
       "catalog_identity": "validated",
       "mechanisms": "validated",
-      "physical_wiring": "conflicted",
+      "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
       "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "unresolved_conflicts"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -6046,15 +6032,17 @@
       "label": "3-bank / House Flasher",
       "physical": {
         "assembly_part_number": "A-8798",
-        "notes": "Printed solenoid/flasher table entry 19 (Flasher). The 3-8 table prints (1) #89 on the playfield and (1) #906 in the backbox, and the 3-9 Flashlamp Wiring page names the playfield flashlamp '3-Bank's' and lists 'House' among the backbox flashlamps. The 2-45 drawing prints two callouts 19 on the playfield, one beside the middle 3-bank and one at the playfield's left edge behind the left 3-bank, and the retained known-working script drives a playfield light at each (F19a and F19); both placements agree with their callouts under the drawing check. The drawing's two callouts and the script's two lights give two playfield bulbs, one at each 3-bank, against the one the 3-8 table and the Williams tech chart count; the 3-9 name '3-Bank's' (apostrophe as printed) names no single bank. conflict.flasher-19-playfield-bulb-count holds the disagreement unresolved. The quantity follows the drawing: those two and the House bulb in the backbox. The quantity counts the playfield and backbox bulbs; only playfield bulbs are placed.",
+        "notes": "Printed solenoid/flasher table entry 19 (Flasher). One #89 at each 3-bank on the playfield ('3-Bank's' on the 3-9 page, apostrophe as printed) and (1) #906 in the backbox ('House'). The 2-45 drawing prints two callouts 19 on the playfield, one beside the middle 3-bank and one at the playfield's left edge behind the left 3-bank, and the retained known-working script drives a playfield light at each (F19a and F19). Photographs of a production machine's playfield swap settle the count: the bare playfield has a flasher-sized opening at each place, both stay empty while only the lamp and general-illumination harness is fitted, on the old playfield the left one carries a flasher socket like the Asylum flasher's with a Blk-Org lead running towards it (the joint itself is behind a clip), and the middle one holds a large replacement LED behind the 3-bank, whose base is hidden. The #89 bulb type is the 3-8 table's. The '(1) #89' of the 3-8 table, which the Williams tech chart repeats, counts one playfield bulb too few. The quantity counts the playfield and backbox bulbs; only playfield bulbs are placed.",
         "quantity": 3
       },
       "provenance": {
         "source_refs": [
           "manual.williams.bram-stoker-s-dracula.1993",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "human-review.dracula-production-playfields-2026-12-24",
+          "human-review.dracula-playfield-scan-holes-2026-12-24"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "spatial": {
         "placements": [
@@ -7987,13 +7975,15 @@
       "label": "Dracula Face",
       "physical": {
         "assembly_part_number": "A-11754",
-        "notes": "Printed lamp-matrix drive column 1, return row 7. Printed bulb type #44."
+        "notes": "Printed lamp-matrix drive column 1, return row 7. Printed bulb type #44. Two bulbs light this one large starburst insert: photographs of three production undersides show two bracketed sockets over it, joined in parallel on the lamp's own wires. Each placement is one bulb's centre, the mean of its position on the three machines; the brackets are bent by hand, so the bulbs differ by up to 0.026 in x and 0.007 in y between machines. The lamp drawing's one callout 17 checks where the shared insert is, not either bulb.",
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
           "manual.williams.bram-stoker-s-dracula.1993",
           "vpx-script.drac-vpw-1-0",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "human-review.dracula-production-playfields-2026-12-24"
         ],
         "status": "validated"
       },
@@ -8003,15 +7993,28 @@
             "id": "lamp.matrix-17.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-production-playfields-2026-12-24",
                 "drawing-callouts.dracula.2026-10-23"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.657766,
-            "y": 0.542287
+            "x": 0.634,
+            "y": 0.545
+          },
+          {
+            "id": "lamp.matrix-17.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.dracula-production-playfields-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.681,
+            "y": 0.542
           }
         ],
         "status": "validated"
@@ -11395,133 +11398,289 @@
       },
       "id": "gi.string-1",
       "kind": "gi",
-      "label": "Lower Playfield / Insert",
+      "label": "Playfield A / Insert A",
       "physical": {
-        "notes": "Printed general-illumination string 01 (Lower Playfield / Insert); printed bulb type #555. The manual prints no per-string bulb count, so the physical quantity and every emitter coordinate come from the retained table's GI emitter collection for this string (GIUpdate2 in the retained script). GI address 0 drives collection GIBOT; GI address 1 drives GITOP; GI address 2 drives GIMID.",
-        "quantity": 8
+        "location": "rear of the playfield and right wall down to the middle",
+        "notes": "Printed general-illumination string 01 (Lower Playfield / Insert); printed bulb type #555. The 3-8 table prints the return pins under Voltage Connections and the 6.8 VAC pins under Drive Connections; the power driver board's connector list (3-36) names them, and the triac switches the return. Playfield bulbs: 16, at the rear of the playfield and right wall down to the middle. The ROM's own G.I. test (T.6) names the circuit '1,Plyfld.A/Insert.A'. Photographs show the brown and white-brown feed at two sockets, a double pair at the rear left (the brown wires end on the lugs, the striped ones are hidden there) and a single one on the right wall beside lamp 16's insert, with thin yellow jumpers to the neighbours; owners' posts describe the same two feeds, and the top lane guides and the coffin's bulbs going dark with the brown string while the lower playfield stayed lit. The retained table draws one more light at the rear right, over an opening that stands empty beside its fitted neighbours in the photographs, so it is no bulb here. The manual's name 'Lower Playfield' does not fit this area, and the retained script assigns its light collections to strings by those names (GI 0 to GIBOT, 1 to GITOP, 2 to GIMID), so that table dims some of the wrong bulbs; the wire colours the ROM's test names, found on the photographed harness, decide which bulbs this string has. The quantity counts the playfield bulbs; the string also feeds backbox bulbs whose number no source prints.",
+        "quantity": 16
       },
       "provenance": {
         "source_refs": [
           "manual.williams.bram-stoker-s-dracula.1993",
           "vpx-script.drac-vpw-1-0",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "runtime.dracula.drac-l1.gi-test",
+          "human-review.dracula-production-playfields-2026-12-24",
+          "human-review.dracula-gi-wiring-traces-2026-12-24"
         ],
         "status": "validated"
       },
       "spatial": {
         "placements": [
           {
-            "id": "gi.string-1.emitter.1",
+            "id": "gi.string-1.emitter.9",
             "provenance": {
               "source_refs": [
-                "vpx-table.drac-vpw-1-0"
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.181349,
-            "y": 0.697785
+            "x": 0.180203,
+            "y": 0.170039
           },
           {
-            "id": "gi.string-1.emitter.2",
+            "id": "gi.string-1.emitter.10",
             "provenance": {
               "source_refs": [
-                "vpx-table.drac-vpw-1-0"
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.209961,
-            "y": 0.758311
+            "x": 0.199053,
+            "y": 0.134944
           },
           {
-            "id": "gi.string-1.emitter.3",
+            "id": "gi.string-1.emitter.11",
             "provenance": {
               "source_refs": [
-                "vpx-table.drac-vpw-1-0"
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.15271,
-            "y": 0.799887
+            "x": 0.156562,
+            "y": 0.042262
           },
           {
-            "id": "gi.string-1.emitter.4",
+            "id": "gi.string-1.emitter.12",
             "provenance": {
               "source_refs": [
-                "vpx-table.drac-vpw-1-0"
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.218758,
-            "y": 0.820662
+            "x": 0.231922,
+            "y": 0.08368
           },
           {
-            "id": "gi.string-1.emitter.5",
+            "id": "gi.string-1.emitter.13",
             "provenance": {
               "source_refs": [
-                "vpx-table.drac-vpw-1-0"
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.727456,
-            "y": 0.69727
+            "x": 0.277033,
+            "y": 0.104577
           },
           {
-            "id": "gi.string-1.emitter.6",
+            "id": "gi.string-1.emitter.14",
             "provenance": {
               "source_refs": [
-                "vpx-table.drac-vpw-1-0"
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.698084,
-            "y": 0.757507
+            "x": 0.329195,
+            "y": 0.144606
           },
           {
-            "id": "gi.string-1.emitter.7",
+            "id": "gi.string-1.emitter.15",
             "provenance": {
               "source_refs": [
-                "vpx-table.drac-vpw-1-0"
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.751802,
-            "y": 0.799142
+            "x": 0.423693,
+            "y": 0.14406
           },
           {
-            "id": "gi.string-1.emitter.8",
+            "id": "gi.string-1.emitter.16",
             "provenance": {
               "source_refs": [
-                "vpx-table.drac-vpw-1-0"
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.689026,
-            "y": 0.819948
+            "x": 0.520742,
+            "y": 0.145104
+          },
+          {
+            "id": "gi.string-1.emitter.17",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.615678,
+            "y": 0.144714
+          },
+          {
+            "id": "gi.string-1.emitter.18",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.661355,
+            "y": 0.116748
+          },
+          {
+            "id": "gi.string-1.emitter.19",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.682169,
+            "y": 0.097181
+          },
+          {
+            "id": "gi.string-1.emitter.21",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.925264,
+            "y": 0.058214
+          },
+          {
+            "id": "gi.string-1.emitter.22",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.932671,
+            "y": 0.093777
+          },
+          {
+            "id": "gi.string-1.emitter.23",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.858865,
+            "y": 0.180843
+          },
+          {
+            "id": "gi.string-1.emitter.24",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.929464,
+            "y": 0.319585
+          },
+          {
+            "id": "gi.string-1.emitter.25",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.915525,
+            "y": 0.337482
           }
         ],
         "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J121-7 (pf), J120-7 (bb)",
+        "control_connection": "J121-1 (pf), J120-1 (bb)",
         "driver_transistor": "Q18",
-        "power_connection": "J121-1 (pf), J120-1 (bb)"
+        "power_connection": "J121-7 (pf), J120-7 (bb)"
       }
     },
     {
@@ -11542,16 +11701,20 @@
       },
       "id": "gi.string-2",
       "kind": "gi",
-      "label": "Upper Playfield / Insert",
+      "label": "Playfield B / Insert B",
       "physical": {
-        "notes": "Printed general-illumination string 02 (Upper Playfield / Insert); printed bulb type #555. The manual prints no per-string bulb count, so the physical quantity and every emitter coordinate come from the retained table's GI emitter collection for this string (GIUpdate2 in the retained script). GI address 0 drives collection GIBOT; GI address 1 drives GITOP; GI address 2 drives GIMID.",
-        "quantity": 20
+        "location": "left wall down to the left 3-bank, middle 3-bank and jet bumpers",
+        "notes": "Printed general-illumination string 02 (Upper Playfield / Insert); printed bulb type #555. The 3-8 table prints the return pins under Voltage Connections and the 6.8 VAC pins under Drive Connections; the power driver board's connector list (3-36) names them, and the triac switches the return. Playfield bulbs: 10, at the left wall down to the left 3-bank, middle 3-bank and jet bumpers. The ROM's own G.I. test (T.6) names the circuit '2,Plyfld.B/Insert.B'. Photographs show the orange and white-orange feed soldered beside the right jet bumper, on the left wall and behind the middle 3-bank, with thin yellow jumpers to the neighbours; owners report the jet bumpers on the same wires, and the left 3-bank, jet bumpers and middle 3-bank going dark together. The retained table has no light for the three jet-bumper bulbs, so each takes its bumper's centre. The manual's name 'Upper Playfield' fits this area, and the retained script assigns its light collections to strings by those names (GI 0 to GIBOT, 1 to GITOP, 2 to GIMID), so that table dims some of the wrong bulbs; the wire colours the ROM's test names, found on the photographed harness, decide which bulbs this string has. The quantity counts the playfield bulbs; the string also feeds backbox bulbs whose number no source prints.",
+        "quantity": 10
       },
       "provenance": {
         "source_refs": [
           "manual.williams.bram-stoker-s-dracula.1993",
           "vpx-script.drac-vpw-1-0",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "runtime.dracula.drac-l1.gi-test",
+          "human-review.dracula-production-playfields-2026-12-24",
+          "human-review.dracula-gi-wiring-traces-2026-12-24"
         ],
         "status": "validated"
       },
@@ -11561,7 +11724,10 @@
             "id": "gi.string-2.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.drac-vpw-1-0"
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
               ],
               "status": "validated"
             },
@@ -11574,7 +11740,10 @@
             "id": "gi.string-2.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.drac-vpw-1-0"
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
               ],
               "status": "validated"
             },
@@ -11584,205 +11753,13 @@
             "y": 0.284643
           },
           {
-            "id": "gi.string-2.emitter.3",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.drac-vpw-1-0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.180203,
-            "y": 0.170039
-          },
-          {
-            "id": "gi.string-2.emitter.4",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.drac-vpw-1-0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.199053,
-            "y": 0.134944
-          },
-          {
-            "id": "gi.string-2.emitter.5",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.drac-vpw-1-0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.156562,
-            "y": 0.042262
-          },
-          {
-            "id": "gi.string-2.emitter.6",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.drac-vpw-1-0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.231922,
-            "y": 0.08368
-          },
-          {
-            "id": "gi.string-2.emitter.7",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.drac-vpw-1-0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.277033,
-            "y": 0.104577
-          },
-          {
-            "id": "gi.string-2.emitter.8",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.drac-vpw-1-0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.329195,
-            "y": 0.144606
-          },
-          {
-            "id": "gi.string-2.emitter.9",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.drac-vpw-1-0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.423693,
-            "y": 0.14406
-          },
-          {
-            "id": "gi.string-2.emitter.10",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.drac-vpw-1-0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.520742,
-            "y": 0.145104
-          },
-          {
-            "id": "gi.string-2.emitter.11",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.drac-vpw-1-0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.615678,
-            "y": 0.144714
-          },
-          {
-            "id": "gi.string-2.emitter.12",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.drac-vpw-1-0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.661355,
-            "y": 0.116748
-          },
-          {
-            "id": "gi.string-2.emitter.13",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.drac-vpw-1-0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.682169,
-            "y": 0.097181
-          },
-          {
-            "id": "gi.string-2.emitter.14",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.drac-vpw-1-0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.726476,
-            "y": 0.074712
-          },
-          {
-            "id": "gi.string-2.emitter.15",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.drac-vpw-1-0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.925264,
-            "y": 0.058214
-          },
-          {
-            "id": "gi.string-2.emitter.16",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.drac-vpw-1-0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.932671,
-            "y": 0.093777
-          },
-          {
-            "id": "gi.string-2.emitter.17",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.drac-vpw-1-0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.858865,
-            "y": 0.180843
-          },
-          {
             "id": "gi.string-2.emitter.18",
             "provenance": {
               "source_refs": [
-                "vpx-table.drac-vpw-1-0"
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
               ],
               "status": "validated"
             },
@@ -11792,39 +11769,121 @@
             "y": 0.221754
           },
           {
-            "id": "gi.string-2.emitter.19",
+            "id": "gi.string-2.emitter.21",
             "provenance": {
               "source_refs": [
-                "vpx-table.drac-vpw-1-0"
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.929464,
-            "y": 0.319585
+            "x": 0.112906,
+            "y": 0.465945
           },
           {
-            "id": "gi.string-2.emitter.20",
+            "id": "gi.string-2.emitter.22",
             "provenance": {
               "source_refs": [
-                "vpx-table.drac-vpw-1-0"
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.915525,
-            "y": 0.337482
+            "x": 0.113991,
+            "y": 0.446151
+          },
+          {
+            "id": "gi.string-2.emitter.23",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.4915,
+            "y": 0.36742
+          },
+          {
+            "id": "gi.string-2.emitter.24",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.567701,
+            "y": 0.348021
+          },
+          {
+            "id": "gi.string-2.emitter.25",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.419036,
+            "y": 0.232456
+          },
+          {
+            "id": "gi.string-2.emitter.26",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.628895,
+            "y": 0.233128
+          },
+          {
+            "id": "gi.string-2.emitter.27",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.522324,
+            "y": 0.314927
           }
         ],
         "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J121-8 (pf), J120-8 (bb)",
+        "control_connection": "J121-2 (pf), J120-2 (bb)",
         "driver_transistor": "Q10",
-        "power_connection": "J121-2 (pf), J120-2 (bb)"
+        "power_connection": "J121-8 (pf), J120-8 (bb)"
       }
     },
     {
@@ -11845,16 +11904,20 @@
       },
       "id": "gi.string-3",
       "kind": "gi",
-      "label": "Center Playfield / Insert",
+      "label": "Playfield C / Insert C",
       "physical": {
-        "notes": "Printed general-illumination string 03 (Center Playfield / Insert); printed bulb type #555. The manual prints no per-string bulb count, so the physical quantity and every emitter coordinate come from the retained table's GI emitter collection for this string (GIUpdate2 in the retained script). GI address 0 drives collection GIBOT; GI address 1 drives GITOP; GI address 2 drives GIMID.",
-        "quantity": 10
+        "location": "slingshots, lower lanes, lower side walls and the moon insert at the 'Dracula' logo",
+        "notes": "Printed general-illumination string 03 (Center Playfield / Insert); printed bulb type #555. The 3-8 table prints the return pins under Voltage Connections and the 6.8 VAC pins under Drive Connections; the power driver board's connector list (3-36) names them, and the triac switches the return. Playfield bulbs: 14, at the slingshots, lower lanes, lower side walls and the moon insert at the 'Dracula' logo. The ROM's own G.I. test (T.6) names the circuit '3,Plyfld.C/Insert.C'. Photographs show the yellow and white-yellow feed soldered at the right inlane, at the lowest right-wall socket and at the left-wall socket below the left 3-bank, running into the left inlane's group of three (which of them takes it is hidden) and running to the moon insert's socket (which wire takes which lug is unclear), with thin yellow jumpers to the neighbours. The manual's name 'Center Playfield' does not fit this area, and the retained script assigns its light collections to strings by those names (GI 0 to GIBOT, 1 to GITOP, 2 to GIMID), so that table dims some of the wrong bulbs; the wire colours the ROM's test names, found on the photographed harness, decide which bulbs this string has. The quantity counts the playfield bulbs; the string also feeds backbox bulbs whose number no source prints.",
+        "quantity": 14
       },
       "provenance": {
         "source_refs": [
           "manual.williams.bram-stoker-s-dracula.1993",
           "vpx-script.drac-vpw-1-0",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "runtime.dracula.drac-l1.gi-test",
+          "human-review.dracula-production-playfields-2026-12-24",
+          "human-review.dracula-gi-wiring-traces-2026-12-24"
         ],
         "status": "validated"
       },
@@ -11864,7 +11927,10 @@
             "id": "gi.string-3.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.drac-vpw-1-0"
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
               ],
               "status": "validated"
             },
@@ -11874,62 +11940,13 @@
             "y": 0.55664
           },
           {
-            "id": "gi.string-3.emitter.2",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.drac-vpw-1-0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.112906,
-            "y": 0.465945
-          },
-          {
-            "id": "gi.string-3.emitter.3",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.drac-vpw-1-0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.113991,
-            "y": 0.446151
-          },
-          {
-            "id": "gi.string-3.emitter.4",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.drac-vpw-1-0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.4915,
-            "y": 0.36742
-          },
-          {
-            "id": "gi.string-3.emitter.5",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.drac-vpw-1-0"
-              ],
-              "status": "validated"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.567701,
-            "y": 0.348021
-          },
-          {
             "id": "gi.string-3.emitter.6",
             "provenance": {
               "source_refs": [
-                "vpx-table.drac-vpw-1-0"
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
               ],
               "status": "validated"
             },
@@ -11942,7 +11959,10 @@
             "id": "gi.string-3.emitter.7",
             "provenance": {
               "source_refs": [
-                "vpx-table.drac-vpw-1-0"
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
               ],
               "status": "validated"
             },
@@ -11955,7 +11975,10 @@
             "id": "gi.string-3.emitter.8",
             "provenance": {
               "source_refs": [
-                "vpx-table.drac-vpw-1-0"
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
               ],
               "status": "validated"
             },
@@ -11968,7 +11991,10 @@
             "id": "gi.string-3.emitter.9",
             "provenance": {
               "source_refs": [
-                "vpx-table.drac-vpw-1-0"
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
               ],
               "status": "validated"
             },
@@ -11981,7 +12007,9 @@
             "id": "gi.string-3.emitter.10",
             "provenance": {
               "source_refs": [
-                "vpx-table.drac-vpw-1-0"
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
               ],
               "status": "validated"
             },
@@ -11989,15 +12017,143 @@
             "space": "playfield",
             "x": 0.528729,
             "y": 0.56174
+          },
+          {
+            "id": "gi.string-3.emitter.11",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.181349,
+            "y": 0.697785
+          },
+          {
+            "id": "gi.string-3.emitter.12",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.209961,
+            "y": 0.758311
+          },
+          {
+            "id": "gi.string-3.emitter.13",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.15271,
+            "y": 0.799887
+          },
+          {
+            "id": "gi.string-3.emitter.14",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.218758,
+            "y": 0.820662
+          },
+          {
+            "id": "gi.string-3.emitter.15",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.727456,
+            "y": 0.69727
+          },
+          {
+            "id": "gi.string-3.emitter.16",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.698084,
+            "y": 0.757507
+          },
+          {
+            "id": "gi.string-3.emitter.17",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.751802,
+            "y": 0.799142
+          },
+          {
+            "id": "gi.string-3.emitter.18",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.drac-vpw-1-0",
+                "human-review.dracula-playfield-scan-holes-2026-12-24",
+                "human-review.dracula-production-playfields-2026-12-24",
+                "human-review.dracula-gi-wiring-traces-2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.689026,
+            "y": 0.819948
           }
         ],
         "status": "validated"
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J121-9 (pf), J120-9 (bb)",
+        "control_connection": "J121-3 (pf), J120-3 (bb)",
         "driver_transistor": "Q14",
-        "power_connection": "J121-3 (pf), J120-3 (bb)"
+        "power_connection": "J121-9 (pf), J120-9 (bb)"
       }
     },
     {
@@ -12020,13 +12176,14 @@
       "kind": "gi",
       "label": "Insert",
       "physical": {
-        "notes": "Printed general-illumination string 04 (Insert); printed bulb type #555. Backbox-only circuit with no playfield voltage or drive connection printed; the retained script's GIUpdate2 drives a single non-playfield bulb (gibg4 for address 3, gibg5 for address 4) rather than a playfield collection."
+        "notes": "Printed general-illumination string 04 (Insert); printed bulb type #555. The 3-8 table prints the return pins under Voltage Connections and the 6.8 VAC pins under Drive Connections; the power driver board's connector list (3-36) names them, and the triac switches the return. No playfield voltage or drive connection is printed for this circuit; the ROM's own G.I. test (T.6) names it '4,Insert', and the retained script's GIUpdate2 drives a single non-playfield bulb (gibg4 for address 3, gibg5 for address 4) rather than a playfield collection."
       },
       "provenance": {
         "source_refs": [
           "manual.williams.bram-stoker-s-dracula.1993",
           "vpx-script.drac-vpw-1-0",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "runtime.dracula.drac-l1.gi-test"
         ],
         "status": "validated"
       },
@@ -12045,9 +12202,9 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J120-10 (bb)",
+        "control_connection": "J120-5 (bb)",
         "driver_transistor": "Q16",
-        "power_connection": "J120-5 (bb)"
+        "power_connection": "J120-10 (bb)"
       }
     },
     {
@@ -12070,13 +12227,14 @@
       "kind": "gi",
       "label": "Insert",
       "physical": {
-        "notes": "Printed general-illumination string 05 (Insert); printed bulb type #555. Backbox-only circuit with no playfield voltage or drive connection printed; the retained script's GIUpdate2 drives a single non-playfield bulb (gibg4 for address 3, gibg5 for address 4) rather than a playfield collection. This string additionally feeds a cabinet bulb through J119, the only cabinet connection on the printed general-illumination wiring."
+        "notes": "Printed general-illumination string 05 (Insert); printed bulb type #555. The 3-8 table prints the return pins under Voltage Connections and the 6.8 VAC pins under Drive Connections; the power driver board's connector list (3-36) names them, and the triac switches the return. No playfield voltage or drive connection is printed for this circuit; the ROM's own G.I. test (T.6) names it '5,Insert', and the retained script's GIUpdate2 drives a single non-playfield bulb (gibg4 for address 3, gibg5 for address 4) rather than a playfield collection. It also lights the coin door through J119 (J119-1 white-violet 6.8 VAC, J119-3 violet return), the only cabinet connection on the printed general-illumination wiring. The coin door assembly (2-40, item 36) has two or three lamps, with the two- or three-chute door; the table's one light for this string only agrees that it is not on the playfield."
       },
       "provenance": {
         "source_refs": [
           "manual.williams.bram-stoker-s-dracula.1993",
           "vpx-script.drac-vpw-1-0",
-          "pinmame.core.4ec52ff0ac13"
+          "pinmame.core.4ec52ff0ac13",
+          "runtime.dracula.drac-l1.gi-test"
         ],
         "status": "validated"
       },
@@ -12095,9 +12253,9 @@
       },
       "wiring": {
         "board": "WPC power driver board",
-        "control_connection": "J120-11 (bb)",
+        "control_connection": "J120-6 (bb), J119-3 (cab)",
         "driver_transistor": "Q12",
-        "power_connection": "J120-6 (bb)"
+        "power_connection": "J120-11 (bb), J119-1 (cab)"
       }
     }
   ],
@@ -12217,7 +12375,7 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.bram-stoker-s-dracula.1993/general-illumination.md",
           "reviewed": true,
-          "sha256": "35c8c78bc4dcbf77b6b97539cad8bf6080794ae7891172a98884be07dba13dcb",
+          "sha256": "10331c1f0797db7eda3c3c60dde630d410fe5efaaa1af1fff0c46f5eabcf0131",
           "transcribed_by": "curator, read from the rendered page"
         },
         {
@@ -12277,7 +12435,7 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.bram-stoker-s-dracula.1993/flashlamp-wiring.md",
           "reviewed": true,
-          "sha256": "460a80157b133f83d23370c5229eaff8a0182047d99de9cebaa2b922c7f2a33d",
+          "sha256": "bc3c72e04309b03ce69a95a7fda01a051416d1a3a757a0f610ad98e91363a287",
           "transcribed_by": "curator, read from the rendered page"
         }
       ],
@@ -12317,7 +12475,7 @@
       "kind": "vpx_script",
       "known_working": true,
       "license": "NOASSERTION",
-      "locator": "Retained embedded VPW script (236,233 bytes). Runtime and mechanism-causality authority: cGameName = \"drac_l1\", the SolCallback/SolModCallback table for solenoids 1-8, 14, 16, 25, 27, 33-36, and core.vbs sLRFlipper/sLLFlipper, the Controller.Switch semantics for the trough/castle-lock/mist-magnet state machines, GIUpdate2 mapping GI 0/1/2 to the GIBOT/GITOP/GIMID playfield emitter collections and GI 3/4 to single backbox bulbs gibg4/gibg5, and the Flasher17-Flasher26 callbacks naming their driven Light objects directly.",
+      "locator": "Retained embedded VPW script (236,233 bytes). Runtime and mechanism-causality authority: cGameName = \"drac_l1\", the SolCallback/SolModCallback table for solenoids 1-8, 14, 16, 25, 27, 33-36, and core.vbs sLRFlipper/sLLFlipper, the Controller.Switch semantics for the trough/castle-lock/mist-magnet state machines, GIUpdate2 mapping GI 0/1/2 to the GIBOT/GITOP/GIMID playfield emitter collections (after the manual's string names, which the harness contradicts) and GI 3/4 to single backbox bulbs gibg4/gibg5, and the Flasher17-Flasher26 callbacks naming their driven Light objects directly.",
       "original_filename": "script.vbs",
       "rights": "NOASSERTION",
       "sha256": "32f4f0ed85702cc015563eb262ea6c5b7cb7c90f6d30fa6b73c36f3c37c42c5f",
@@ -12346,7 +12504,7 @@
       "kind": "human_review",
       "license": "NOASSERTION",
       "locator": "2026-10-23 factory location-drawing callout check of the manual's lamp drawing 2-44, solenoid/flasher drawing 2-45 and switch drawing 2-46 (the committed excerpt crops): every callout transcribed by an independent reader working only from the page, per-page control fits from the drawn playfield frame's top-left and top-right corners, which match the table bounds, and the jet bumper caps and flipper pivots (the lamp drawing, which draws neither flippers nor the bottom jet, from its two jet-bumper rings and the four drain and return lane rollover slots), and the callout fit; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). Its measurements section pins the drawing pixels, and the coordinates the page's control fit gives them, for the two coffin flasher sockets the table does not model; both lie inside the convex hull of their page's controls. Reads, controls, corrections, overlays and generators are retained under the working root's review-artifacts/dracula/callout-check with a pinned manifest.",
-      "sha256": "7161dc6ad16e105266bbf68c9e99e77b1859d8467c8129c630f09b70899bb9b6",
+      "sha256": "6af4b40c90868078fee3f7a7c31bd16f9cb8186b4760a8a9b8d9b0085683ea09",
       "uri": "internal:tools/seeds/williams/bram-stoker-s-dracula-1993-callouts.json"
     },
     {
@@ -12358,7 +12516,7 @@
           "method": "manual",
           "path": "evidence/excerpts/williams.bram-stoker-s-dracula.1993/physical-photo-corroboration.md",
           "reviewed": true,
-          "sha256": "6fef9850fd003527a0cc0e036f481b6db846ba1eb4a64b2ee2c554790fa5bb4b",
+          "sha256": "a6fa10872002c9bcb992e28da03290da55d8127ca2335d0ea29dfef4269a898b",
           "transcribed_by": "curator, from the retained photographs"
         }
       ],
@@ -12370,6 +12528,58 @@
       "rights": "NOASSERTION",
       "sha256": "7a262bfa8950e235574621c58d2cd725ee52a608644a31c5cd533aab60e6ed7a",
       "uri": "external:pinmame-review-artifacts/dracula/physical-photos/manifest.json"
+    },
+    {
+      "attribution": "Pinside users dmacy, marksf123, Bryan_Kelly and others (photographs and posts); pinmame-game-defs curation",
+      "excerpts": [
+        {
+          "id": "excerpt.dracula.production-playfield-photographs",
+          "locator": "What the photographs, the bare-playfield scan and the owners' reports show of flasher 19, lamp 17 and the G.I. strings",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.bram-stoker-s-dracula.1993/production-playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "1a63e9b997b77721da2aa35ef7365af9c10ca8280920f47b0cdf889b4bb862a8",
+          "transcribed_by": "curator, from the retained photographs and posts"
+        }
+      ],
+      "id": "human-review.dracula-production-playfields-2026-12-24",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of production machines from Pinside topics (a complete playfield swap in stages, two other wired undersides, two owners' jet-bumper lamp wiring) and owners' posts naming the bulbs that went dark together, pinned by the folder's canonical manifest; its README lists every post and image URL. They settle flasher 19's two playfield bulbs and which playfield bulbs each general-illumination string feeds, and measure lamp 17's two bulbs (measure_lamp17.py there). They supply no other coordinate.",
+      "revision": "2026-12-24",
+      "rights": "NOASSERTION",
+      "sha256": "15a5fec16cfb9c289918b5b4071eadad0c1dcad306022ce6a7c607adac026111",
+      "uri": "external:pinmame-review-artifacts/dracula/production-playfields-2026-12-24/manifest.json"
+    },
+    {
+      "attribution": "Scan owner not recorded; Williams Electronics Games (playfield artwork); pinmame-game-defs curation",
+      "id": "human-review.dracula-playfield-scan-holes-2026-12-24",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Openings of a stripped production playfield, listed by a script from a flat 2700x6000 px scan (external:pinmame-review-artifacts/dracula/playfield-scan) without any table or machine data; a pixel divided by the scan's size is a playfield coordinate. The seed ties a G.I. bulb or flasher to its opening and accounts for every other opening of a G.I. socket's size; the curator refuses a G.I. bulb further than the seed's limit from its own opening.",
+      "revision": "2026-12-24",
+      "rights": "NOASSERTION",
+      "sha256": "1786cc0572321c5286b59e4f1b39642e69426858a0d6ef78fc7dbf3915d91274",
+      "uri": "internal:tools/seeds/williams/bram-stoker-s-dracula-1993-playfield-holes.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "id": "human-review.dracula-gi-wiring-traces-2026-12-24",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "One row per playfield G.I. bulb: the heavy feed pair seen on its socket, or the jumper followed to the next one, the photographs that show it, every joint that is hidden and what stands beside it, with the photographs' socket readings and controls. The curator refuses a bulb whose jumpers do not lead to a feed of its own string or whose socket is not where the photograph shows it.",
+      "revision": "2026-12-24",
+      "sha256": "4db1301494589f0b1ac9c6229f674592bdbccb04df5668b90155f44991772fd0",
+      "uri": "internal:tools/seeds/williams/bram-stoker-s-dracula-1993-gi-traces.json"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.dracula.drac-l1.gi-test",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "One hash-pinned LibPinMAME harness run of drac_l1 from empty NVRAM (scenario tools/harness-scenarios/wpc-fliptronic/drac-gi-test.json) that steps T.6 through all illumination and then each circuit; while a circuit is selected its brightness steps change that one public G.I. output alone, and the ROM prints its name and wires: public 0 '1,Plyfld.A/Insert.A' (WHT-BRN BRN), 1 '2,Plyfld.B/Insert.B' (WHT-ORN ORN), 2 '3,Plyfld.C/Insert.C' (WHT-YEL YEL), 3 '4,Insert' (WHT-GRN GRN), 4 '5,Insert' (WHT-VIO VIO).",
+      "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+      "uri": "internal:evidence/runtime/wpc-fliptronic/dracula-drac_l1-gi-test.json"
     },
     {
       "attribution": "pinmame-game-defs curation",

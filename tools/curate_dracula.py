@@ -11,21 +11,23 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import math
 import os
+import re
 from pathlib import Path
 from typing import Any
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
 import drawing_callouts
+import photo_fit
 
 
 ROOT = Path(__file__).resolve().parents[1]
 PARTIAL_PATH = ROOT / "machines/partial/williams/bram-stoker-s-dracula-1993.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/williams/bram-stoker-s-dracula-1993.json"
-# Partial while conflict.flasher-19-playfield-bulb-count stays unresolved; no author-ready copy may exist.
-DEFINITION_PATH = PARTIAL_PATH
-STALE_PATH = AUTHOR_READY_PATH
+DEFINITION_PATH = AUTHOR_READY_PATH
+STALE_PATH = PARTIAL_PATH
 SEED_PATH = ROOT / "tools/seeds/williams/bram-stoker-s-dracula-1993.json"
 CALLOUT_SEED_RELATIVE = "tools/seeds/williams/bram-stoker-s-dracula-1993-callouts.json"
 CALLOUT_SEED_PATH = ROOT / CALLOUT_SEED_RELATIVE
@@ -33,6 +35,18 @@ CALLOUT_SOURCE = "drawing-callouts.dracula.2026-10-23"
 PHYSICAL_SOURCE = "human-review.dracula-physical-corroboration-2026-10-23"
 PHYSICAL_EVIDENCE_DIRECTORY = "dracula/physical-photos"
 PHYSICAL_EVIDENCE_MANIFEST_SHA256 = "7a262bfa8950e235574621c58d2cd725ee52a608644a31c5cd533aab60e6ed7a"
+PLAYFIELD_SOURCE = "human-review.dracula-production-playfields-2026-12-24"
+PLAYFIELD_EVIDENCE_DIRECTORY = "dracula/production-playfields-2026-12-24"
+PLAYFIELD_EVIDENCE_MANIFEST_SHA256 = "15a5fec16cfb9c289918b5b4071eadad0c1dcad306022ce6a7c607adac026111"
+HOLES_SOURCE = "human-review.dracula-playfield-scan-holes-2026-12-24"
+HOLES_SEED_RELATIVE = "tools/seeds/williams/bram-stoker-s-dracula-1993-playfield-holes.json"
+HOLES_SEED_PATH = ROOT / HOLES_SEED_RELATIVE
+TRACES_SOURCE = "human-review.dracula-gi-wiring-traces-2026-12-24"
+TRACES_SEED_RELATIVE = "tools/seeds/williams/bram-stoker-s-dracula-1993-gi-traces.json"
+TRACES_SEED_PATH = ROOT / TRACES_SEED_RELATIVE
+RUNTIME_GI_SOURCE = "runtime.dracula.drac-l1.gi-test"
+RUNTIME_GI_PATH = "evidence/runtime/wpc-fliptronic/dracula-drac_l1-gi-test.json"
+RUNTIME_GI_REVISION = "97aa922bf8e4b6970126192ec1ac1fb0305a4f62"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/williams/bram-stoker-s-dracula-1993.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/williams/bram-stoker-s-dracula-1993.md"
 
@@ -343,7 +357,7 @@ SOLENOID_CALLBACKS = {
 FLASHER_OBJECTS = {
 	17: (4, "(3) #906 on the playfield and (1) #906 in the backbox; the 3-9 Flashlamp Wiring page names the playfield flashlamps 'T.R. Corner' and the backbox one 'Dracula'. The retained script's Flasher17 sub drives one light object, F17_Dome in the top right corner. The 2-45 solenoid drawing prints three callouts 17 on the playfield: one in the top right corner, at F17_Dome, and two arrows ending on the two sockets on either side of the coffin, which IPDB picture 12459 shows as two blue domes flanking a cross on the coffin's head piece. No table object marks those two, so they are measured on the drawing."),
 	18: (2, "(1) #906 on the playfield ('Jackpot' on the 3-9 page) and (1) #906 in the backbox ('Stoker'); the retained script drives one playfield light object (F18), where the 2-45 drawing prints the one callout 18."),
-	19: (3, "The 3-8 table prints (1) #89 on the playfield and (1) #906 in the backbox, and the 3-9 Flashlamp Wiring page names the playfield flashlamp '3-Bank's' and lists 'House' among the backbox flashlamps. The 2-45 drawing prints two callouts 19 on the playfield, one beside the middle 3-bank and one at the playfield's left edge behind the left 3-bank, and the retained known-working script drives a playfield light at each (F19a and F19); both placements agree with their callouts under the drawing check. The drawing's two callouts and the script's two lights give two playfield bulbs, one at each 3-bank, against the one the 3-8 table and the Williams tech chart count; the 3-9 name '3-Bank's' (apostrophe as printed) names no single bank. conflict.flasher-19-playfield-bulb-count holds the disagreement unresolved. The quantity follows the drawing: those two and the House bulb in the backbox."),
+	19: (3, "One #89 at each 3-bank on the playfield ('3-Bank's' on the 3-9 page, apostrophe as printed) and (1) #906 in the backbox ('House'). The 2-45 drawing prints two callouts 19 on the playfield, one beside the middle 3-bank and one at the playfield's left edge behind the left 3-bank, and the retained known-working script drives a playfield light at each (F19a and F19). Photographs of a production machine's playfield swap settle the count: the bare playfield has a flasher-sized opening at each place, both stay empty while only the lamp and general-illumination harness is fitted, on the old playfield the left one carries a flasher socket like the Asylum flasher's with a Blk-Org lead running towards it (the joint itself is behind a clip), and the middle one holds a large replacement LED behind the 3-bank, whose base is hidden. The #89 bulb type is the 3-8 table's. The '(1) #89' of the 3-8 table, which the Williams tech chart repeats, counts one playfield bulb too few."),
 	20: (3, "(1) #89 and (1) #906 on the playfield ('T.L. Corner' on the 3-9 page) plus (1) #906 in the backbox ('Mina'); the retained script drives two playfield light objects (F20, F20_Dome), at the two callouts 20 of the 2-45 drawing."),
 	21: (3, "(2) #89 on the playfield ('Castle' on the 3-9 page) and (1) #906 in the backbox ('Helsing'); the retained script drives two playfield light objects (F21, F21a) near the castle lock lane, at the two callouts 21 of the 2-45 drawing."),
 	22: (2, "(1) #906 on the playfield ('L. Ramp' on the 3-9 page) and (1) #906 in the backbox ('L. Logo'); the retained script drives one playfield light object (F22)."),
@@ -427,13 +441,19 @@ LAMP_ROW_WIRING = {
 	7: ("Red-Violet", "J133-8", "Q84"), 8: ("Red-Gray", "J133-9", "Q83"),
 }
 
+# public address -> (label after the ROM's G.I. test, the manual's printed name, and the 3-8 table's columns as printed:
+# playfield and backbox "voltage" pins, triac, playfield and backbox "drive" pins, bulb). The power driver board's
+# connector list (3-36) shows the "voltage" pins are the solid-coloured returns the triac switches and the "drive" pins the
+# white-striped 6.8 VAC supply, so the structured wiring takes them that way round.
 GI_STRINGS = {
-	0: ("Lower Playfield / Insert", "J121-1", "J120-1", "Q18", "J121-7", "J120-7", "#555"),
-	1: ("Upper Playfield / Insert", "J121-2", "J120-2", "Q10", "J121-8", "J120-8", "#555"),
-	2: ("Center Playfield / Insert", "J121-3", "J120-3", "Q14", "J121-9", "J120-9", "#555"),
-	3: ("Insert", None, "J120-5", "Q16", None, "J120-10", "#555"),
-	4: ("Insert", None, "J120-6", "Q12", None, "J120-11", "#555"),
+	0: ("Playfield A / Insert A", "Lower Playfield / Insert", "J121-1", "J120-1", "Q18", "J121-7", "J120-7", "#555"),
+	1: ("Playfield B / Insert B", "Upper Playfield / Insert", "J121-2", "J120-2", "Q10", "J121-8", "J120-8", "#555"),
+	2: ("Playfield C / Insert C", "Center Playfield / Insert", "J121-3", "J120-3", "Q14", "J121-9", "J120-9", "#555"),
+	3: ("Insert", "Insert", None, "J120-5", "Q16", None, "J120-10", "#555"),
+	4: ("Insert", "Insert", None, "J120-6", "Q12", None, "J120-11", "#555"),
 }
+# public address -> the coin-door branch, printed the same way round: return, 6.8 VAC supply
+GI_CABINET_CONNECTIONS = {4: ("J119-3", "J119-1")}
 
 # --- Normalized playfield coordinates derived from the retained VPWmod v1.0 extraction
 # (x/952.941, y/2117.647; see review-artifacts/dracula/vpx-geometry.txt).
@@ -613,15 +633,14 @@ def _within_control_hull(seed: dict[str, Any], placement_id: str, x: float, y: f
 	return all(_cross(a, b, (x, y)) > 0 for a, b in zip(hull, hull[1:] + hull[:1]))
 
 
-def located(identifier: str, role: str, positions: list[Any], *source_refs: str, drawn: bool = True) -> dict[str, Any]:
+def located(identifier: str, role: str, positions: list[Any], *source_refs: str) -> dict[str, Any]:
 	"""Placements for one device, each with the status its evidence gives it before the callout check.
 
 	A placement the callout seed checks starts ``observed`` and only ``drawing_callouts.apply_to_definition``
 	can validate it. A placement the seed excludes (a projection, a part the drawing does not number, or
 	one marked "Not Shown") keeps the validated table status its own reasoning gives it, and a ``DRAWING``
-	socket takes the seed's reproducible measurement, corroborated by physical photographs. A device whose
-	drawing has no callouts at all (``drawn=False``: the GI strings) keeps its table status; any other
-	placement the seed does not account for is refused.
+	socket takes the seed's reproducible measurement, corroborated by physical photographs. Any
+	other placement the seed does not account for is refused.
 	"""
 	seed = _callout_seed()
 	placements = []
@@ -636,7 +655,7 @@ def located(identifier: str, role: str, positions: list[Any], *source_refs: str,
 		else:
 			x, y = position
 			placement_provenance = provenance(*source_refs)
-			if not drawn or placement_id in seed["excluded_checks"]:
+			if placement_id in seed["excluded_checks"]:
 				pass
 			elif placement_id in seed["checks"]:
 				placement_provenance["status"] = "observed"
@@ -778,7 +797,7 @@ def source_records() -> list[dict[str, Any]]:
 					"id": "excerpt.dracula.general-illumination",
 					"locator": "PDF page 120 (printed 3-8, GI rows) and PDF page 128 (printed 3-16, GI circuit theory)",
 					"path": "evidence/excerpts/williams.bram-stoker-s-dracula.1993/general-illumination.md",
-					"sha256": "35c8c78bc4dcbf77b6b97539cad8bf6080794ae7891172a98884be07dba13dcb",
+					"sha256": "10331c1f0797db7eda3c3c60dde630d410fe5efaaa1af1fff0c46f5eabcf0131",
 					"method": "manual",
 					"transcribed_by": "curator, read from the rendered page",
 					"reviewed": True,
@@ -838,7 +857,7 @@ def source_records() -> list[dict[str, Any]]:
 					"id": "excerpt.dracula.flashlamp-wiring",
 					"locator": "PDF page 121, printed page 3-9, Flashlamp Wiring",
 					"path": f"{EXCERPT_BASE}/flashlamp-wiring.md",
-					"sha256": "460a80157b133f83d23370c5229eaff8a0182047d99de9cebaa2b922c7f2a33d",
+					"sha256": "bc3c72e04309b03ce69a95a7fda01a051416d1a3a757a0f610ad98e91363a287",
 					"method": "manual",
 					"transcribed_by": "curator, read from the rendered page",
 					"reviewed": True,
@@ -889,7 +908,7 @@ def source_records() -> list[dict[str, Any]]:
 				'cGameName = "drac_l1", the SolCallback/SolModCallback table for solenoids 1-8, 14, 16, 25, 27, '
 				"33-36, and core.vbs sLRFlipper/sLLFlipper, the Controller.Switch semantics for the trough/castle-"
 				"lock/mist-magnet state machines, GIUpdate2 mapping GI 0/1/2 to the GIBOT/GITOP/GIMID playfield "
-				"emitter collections and GI 3/4 to single backbox bulbs gibg4/gibg5, and the Flasher17-Flasher26 "
+				"emitter collections (after the manual's string names, which the harness contradicts) and GI 3/4 to single backbox bulbs gibg4/gibg5, and the Flasher17-Flasher26 "
 				"callbacks naming their driven Light objects directly."
 			),
 			"license": "NOASSERTION",
@@ -970,12 +989,89 @@ def source_records() -> list[dict[str, Any]]:
 					"id": "excerpt.dracula.physical-photo-corroboration",
 					"locator": "What each retained photograph shows of the coffin flasher domes and the mist art",
 					"path": f"{EXCERPT_BASE}/physical-photo-corroboration.md",
-					"sha256": "6fef9850fd003527a0cc0e036f481b6db846ba1eb4a64b2ee2c554790fa5bb4b",
+					"sha256": "a6fa10872002c9bcb992e28da03290da55d8127ca2335d0ea29dfef4269a898b",
 					"method": "manual",
 					"transcribed_by": "curator, from the retained photographs",
 					"reviewed": True,
 				},
 			],
+		},
+		{
+			"id": PLAYFIELD_SOURCE,
+			"kind": "human_review",
+			"uri": f"external:pinmame-review-artifacts/{PLAYFIELD_EVIDENCE_DIRECTORY}/manifest.json",
+			"revision": "2026-12-24",
+			"sha256": PLAYFIELD_EVIDENCE_MANIFEST_SHA256,
+			"locator": (
+				"Photographs of production machines from Pinside topics (a complete playfield swap in stages, two "
+				"other wired undersides, two owners' jet-bumper lamp wiring) and owners' posts naming the bulbs that "
+				"went dark together, pinned by the folder's canonical manifest; its README lists every post and "
+				"image URL. They settle flasher 19's two playfield bulbs and which playfield bulbs each "
+				"general-illumination string feeds, and measure lamp 17's two bulbs (measure_lamp17.py there). They supply no "
+				"other coordinate."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Pinside users dmacy, marksf123, Bryan_Kelly and others (photographs and posts); pinmame-game-defs curation",
+			"rights": "NOASSERTION",
+			"excerpts": [
+				{
+					"id": "excerpt.dracula.production-playfield-photographs",
+					"locator": "What the photographs, the bare-playfield scan and the owners' reports show of flasher 19, lamp 17 and the G.I. strings",
+					"path": f"{EXCERPT_BASE}/production-playfield-photographs.md",
+					"sha256": "1a63e9b997b77721da2aa35ef7365af9c10ca8280920f47b0cdf889b4bb862a8",
+					"method": "manual",
+					"transcribed_by": "curator, from the retained photographs and posts",
+					"reviewed": True,
+				},
+			],
+		},
+		{
+			"id": HOLES_SOURCE,
+			"kind": "human_review",
+			"uri": f"internal:{HOLES_SEED_RELATIVE}",
+			"revision": "2026-12-24",
+			"sha256": _file_sha256(HOLES_SEED_PATH),
+			"locator": (
+				"Openings of a stripped production playfield, listed by a script from a flat 2700x6000 px scan "
+				"(external:pinmame-review-artifacts/dracula/playfield-scan) without any table or machine data; a pixel "
+				"divided by the scan's size is a playfield coordinate. The seed ties a G.I. bulb or flasher to its "
+				"opening and accounts for every other opening of a G.I. socket's size; the curator refuses a G.I. bulb "
+				"further than the seed's limit from its own opening."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Scan owner not recorded; Williams Electronics Games (playfield artwork); pinmame-game-defs curation",
+			"rights": "NOASSERTION",
+		},
+		{
+			"id": TRACES_SOURCE,
+			"kind": "human_review",
+			"uri": f"internal:{TRACES_SEED_RELATIVE}",
+			"revision": "2026-12-24",
+			"sha256": _file_sha256(TRACES_SEED_PATH),
+			"locator": (
+				"One row per playfield G.I. bulb: the heavy feed pair seen on its socket, or the jumper followed to the next "
+				"one, the photographs that show it, every joint that is hidden and what stands beside it, with the "
+				"photographs' socket readings and controls. The curator refuses a bulb whose jumpers do not lead to a "
+				"feed of its own string or whose socket is not where the photograph shows it."
+			),
+			"license": "NOASSERTION",
+			"attribution": "pinmame-game-defs curation",
+		},
+		{
+			"id": RUNTIME_GI_SOURCE,
+			"kind": "runtime_scenario",
+			"uri": f"internal:{RUNTIME_GI_PATH}",
+			"revision": RUNTIME_GI_REVISION,
+			"locator": (
+				"One hash-pinned LibPinMAME harness run of drac_l1 from empty NVRAM (scenario "
+				"tools/harness-scenarios/wpc-fliptronic/drac-gi-test.json) that steps T.6 through all illumination and then "
+				"each circuit; while a circuit is selected its brightness steps change that one public G.I. output alone, and "
+				"the ROM prints its name and wires: "
+				"public 0 '1,Plyfld.A/Insert.A' (WHT-BRN BRN), 1 '2,Plyfld.B/Insert.B' (WHT-ORN ORN), 2 "
+				"'3,Plyfld.C/Insert.C' (WHT-YEL YEL), 3 '4,Insert' (WHT-GRN GRN), 4 '5,Insert' (WHT-VIO VIO)."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
 		},
 		{
 			"id": FLIPTRONIC_CIRCUITS_SOURCE,
@@ -1360,6 +1456,8 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				refs = (MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE)
 			if address in UPPER_FLIPPER_CIRCUITS:
 				refs = (*refs, CONTROLLER_SOURCE, FLIPTRONIC_CIRCUITS_SOURCE)
+			if address == 19:
+				refs = (*refs, PLAYFIELD_SOURCE, HOLES_SOURCE)
 			items.append(_device(identifier, label, kind, "pinmame.output.solenoid", address, availability, refs, **extra))
 			continue
 
@@ -1434,6 +1532,14 @@ def lamp_outputs() -> list[dict[str, Any]]:
 					'the same address "R Skill 500K". Both are transcribed; neither is preferred, since this is a '
 					"back-panel scoring-legend value with no bearing on wiring, polarity, or placement."
 				)
+			if address == 17:
+				notes += (
+					" Two bulbs light this one large starburst insert: photographs of three production undersides "
+					"show two bracketed sockets over it, joined in parallel on the lamp's own wires. Each placement is "
+					"one bulb's centre, the mean of its position on the three machines; the brackets are bent by hand, "
+					"so the bulbs differ by up to 0.026 in x and 0.007 in y between machines. The lamp drawing's one callout "
+					"17 checks where the shared insert is, not either bulb."
+				)
 			physical["notes"] = notes
 
 			drive_wire, drive_connection, column_driver = LAMP_COLUMN_WIRING[column]
@@ -1499,7 +1605,15 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				extra["spatial"] = located(identifier, "emitter", [MAGNET_LAMP_PROJECTION], VPX_TABLE_SOURCE, MANUAL_SOURCE)
 			else:
 				availability = "used"
-				extra["spatial"] = located(identifier, "emitter", LAMP_POSITIONS[address], VPX_TABLE_SOURCE)
+				if address == 17:
+					# Two bulbs; the first keeps the lamp's published placement id.
+					first, second = LAMP_POSITIONS[address]
+					extra["spatial"] = located(identifier, "emitter", [first], PLAYFIELD_SOURCE)
+					other = located(f"{identifier}.emitter", "2", [second], PLAYFIELD_SOURCE)
+					extra["spatial"]["placements"] += [{**placement, "role": "emitter"} for placement in other["placements"]]
+					physical["quantity"] = 2
+				else:
+					extra["spatial"] = located(identifier, "emitter", LAMP_POSITIONS[address], VPX_TABLE_SOURCE)
 			items.append(
 				_device(
 					identifier,
@@ -1508,15 +1622,17 @@ def lamp_outputs() -> list[dict[str, Any]]:
 					"pinmame.output.lamp",
 					address,
 					availability,
-					(MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE),
+					(MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE, *((PLAYFIELD_SOURCE,) if address == 17 else ())),
 					**extra,
 				)
 			)
 	return items
 
 
+# Lamp 17's two bulbs, measured on three finished machines (measure_lamp17.py in the retained photographs' folder).
+LAMP_17_BULBS = [(0.634, 0.545), (0.681, 0.542)]
 LAMP_POSITIONS = {
-	16: [(0.806771, 0.182557)], 17: [(0.657766, 0.542287)], 18: [(0.783927, 0.384343)],
+	16: [(0.806771, 0.182557)], 17: LAMP_17_BULBS, 18: [(0.783927, 0.384343)],
 	21: [(0.644187, 0.179645)], 22: [(0.708200, 0.179645)], 23: [(0.597604, 0.658152)],
 	24: [(0.718173, 0.403631)], 25: [(0.674973, 0.373897)], 26: [(0.728976, 0.378636)],
 	27: [(0.773223, 0.316364)], 28: [(0.740043, 0.353911)],
@@ -1539,13 +1655,285 @@ LAMP_POSITIONS = {
 }
 
 
+# public address -> (area, ROM name in T.6, what the manual calls it, how the photographs show its feed)
+GI_AREAS = {
+	0: (
+		"rear of the playfield and right wall down to the middle", "1,Plyfld.A/Insert.A", "Lower Playfield",
+		"Photographs show the brown and white-brown feed at two sockets, a double pair at the rear left (the brown wires "
+		"end on the lugs, the striped ones are hidden there) and a single one on the right wall beside lamp 16's insert, "
+		"with thin yellow jumpers to the neighbours; owners' posts "
+		"describe the same two feeds, and the top lane guides and the coffin's bulbs going dark with the brown string "
+		"while the lower playfield stayed lit. The retained table draws one more light at the rear right, over an opening "
+		"that stands empty beside its fitted neighbours in the photographs, so it is no bulb here.",
+	),
+	1: (
+		"left wall down to the left 3-bank, middle 3-bank and jet bumpers", "2,Plyfld.B/Insert.B", "Upper Playfield",
+		"Photographs show the orange and white-orange feed soldered beside the right jet bumper, on the left wall and "
+		"behind the middle 3-bank, with thin yellow jumpers to the neighbours; owners report the jet bumpers on the same "
+		"wires, and the left 3-bank, jet bumpers and middle 3-bank going dark together. The retained table has no light "
+		"for the three jet-bumper bulbs, so each takes its bumper's centre.",
+	),
+	2: (
+		"slingshots, lower lanes, lower side walls and the moon insert at the 'Dracula' logo", "3,Plyfld.C/Insert.C", "Center Playfield",
+		"Photographs show the yellow and white-yellow feed soldered at the right inlane, at the lowest right-wall socket and at "
+		"the left-wall socket below the left 3-bank, running into the left inlane's group of three (which of them takes it "
+		"is hidden) and running to the moon insert's socket (which wire takes which lug is unclear), with thin yellow "
+		"jumpers to the neighbours.",
+	),
+}
+# Placement number on the string -> normalized centre. Numbers are published identifiers: a bulb that moved to
+# another string was given a new number there, and its old one is retired (string 1's 1-8, string 2's 3-17, 19
+# and 20, string 3's 2-5). String 1 has no 20: the retained table draws a light there, over an opening that holds no bulb.
+GI_POSITIONS = {
+	0: {
+		9: (0.180203, 0.170039), 10: (0.199053, 0.134944), 11: (0.156562, 0.042262), 12: (0.231922, 0.083680),
+		13: (0.277033, 0.104577), 14: (0.329195, 0.144606), 15: (0.423693, 0.144060), 16: (0.520742, 0.145104),
+		17: (0.615678, 0.144714), 18: (0.661355, 0.116748), 19: (0.682169, 0.097181),
+		21: (0.925264, 0.058214), 22: (0.932671, 0.093777), 23: (0.858865, 0.180843), 24: (0.929464, 0.319585),
+		25: (0.915525, 0.337482),
+	},
+	1: {
+		1: (0.091266, 0.345141), 2: (0.071111, 0.284643), 18: (0.713580, 0.221754),
+		21: (0.112906, 0.465945), 22: (0.113991, 0.446151), 23: (0.491500, 0.367420), 24: (0.567701, 0.348021),
+		25: SOLENOID_POSITIONS[11][0], 26: SOLENOID_POSITIONS[12][0], 27: SOLENOID_POSITIONS[13][0],
+	},
+	2: {
+		1: (0.039222, 0.556640), 6: (0.838075, 0.481935), 7: (0.863311, 0.534023), 8: (0.824171, 0.586837),
+		9: (0.861532, 0.625491), 10: (0.528729, 0.561740), 11: (0.181349, 0.697785), 12: (0.209961, 0.758311),
+		13: (0.152710, 0.799887), 14: (0.218758, 0.820662), 15: (0.727456, 0.697270), 16: (0.698084, 0.757507),
+		17: (0.751802, 0.799142), 18: (0.689026, 0.819948),
+	},
+}
+# The jet bumpers' bulbs, inside the bumpers rather than over a socket opening: placement -> bumper solenoid.
+GI_BUMPER_BULBS = {"gi.string-2.emitter.25": 11, "gi.string-2.emitter.26": 12, "gi.string-2.emitter.27": 13}
+
+
+def _holes_seed() -> dict[str, Any]:
+	return load_json(HOLES_SEED_PATH)
+
+
+def gi_hole_offsets(positions: dict[int, dict[int, tuple[float, float]]] | None = None, seed: dict[str, Any] | None = None) -> dict[str, float]:
+	"""Distance of each G.I. bulb and checked flasher from its opening in the bare-playfield scan.
+
+	Refuses a bulb without its own opening or a stated reason for having none, a flasher missing from the seed or
+	one too many, an opening that is not of its part's size, two parts on one opening, and any offset beyond the
+	seed's limit. That the seed names every round opening of a socket's size in the detector's list is tested
+	against the retained scan.
+	"""
+	positions = GI_POSITIONS if positions is None else positions
+	seed = _holes_seed() if seed is None else seed
+	width, height = seed["image"]["width"], seed["image"]["height"]
+	placed = {f"gi.string-{address + 1}.emitter.{number}": xy for address, bulbs in positions.items() for number, xy in bulbs.items()}
+	drilled = [hole["placement"] for hole in seed["gi_holes"]]
+	if sorted([*drilled, *seed["not_drilled"], *GI_BUMPER_BULBS]) != sorted(placed):
+		raise RuntimeError("Dracula G.I. bulbs and the playfield's openings do not match one to one")
+	placed.update(FLASHER_HOLE_PLACEMENTS)
+	if sorted(hole["placement"] for hole in seed["flasher_holes"]) != sorted(FLASHER_HOLE_PLACEMENTS):
+		raise RuntimeError("Dracula flashers and their openings do not match one to one")
+	for kind, bounds in (("gi_holes", "socket_size"), ("other_socket_size_holes", "socket_size"), ("flasher_holes", "flasher_size")):
+		low, high = seed[bounds]
+		wrong = [hole["pixel"] for hole in seed[kind] if len(hole["size"]) != 2 or not all(low <= side <= high for side in hole["size"])]
+		if wrong:
+			raise RuntimeError(f"Dracula openings outside the {bounds} bounds: {wrong}")
+	holes = seed["gi_holes"] + seed["flasher_holes"]
+	pixels = [tuple(hole["pixel"]) for hole in holes + seed["other_socket_size_holes"]]
+	if len(set(pixels)) != len(pixels):
+		raise RuntimeError("Dracula playfield openings are tied to two parts")
+	offsets = {}
+	for hole in holes:
+		x, y = placed[hole["placement"]]
+		offsets[hole["placement"]] = round(math.hypot(hole["pixel"][0] / width - x, hole["pixel"][1] / height - y), 4)
+	beyond = {key: value for key, value in offsets.items() if value > seed["limit"]}
+	if beyond:
+		raise RuntimeError(f"Dracula bulbs away from their openings: {beyond}")
+	return offsets
+
+
+def _traces_seed() -> dict[str, Any]:
+	return load_json(TRACES_SEED_PATH)
+
+
+def rom_gi_wires() -> dict[str, list[str]]:
+	"""Each string's heavy pair, solid then striped, as the ROM's own G.I. test names it while it steps that string."""
+	names = {"BRN": "brown", "ORN": "orange", "YEL": "yellow", "GRN": "green", "VIO": "violet"}
+	wires = {}
+	for item in load_json(ROOT / RUNTIME_GI_PATH)["runtime"]["observations"]["named_action_observations"]:
+		match = re.search(r"\(WHT-(\w+) (\w+)\): Up steps the brightness of public GI (\d) alone$", item["label"])
+		if match:
+			striped, solid, address = match.groups()
+			wires[f"gi.string-{int(address) + 1}"] = [names[solid], f"white-{names[striped]}"]
+	return wires
+
+
+def _check_crossing(crossing: dict[str, Any], trace: dict[str, Any] | None, hidden: dict[str, tuple[float, float]], ends: list[float]) -> None:
+	"""A bulb's two jumpers passing behind a narrow part: both come out again and one ends on the next socket's lug.
+
+	``hidden`` holds the pixel of every other bulb in that picture; none may stand behind the part, or a jumper could
+	end there instead. ``ends`` holds the pixel heights of the two sockets, which bound the jumpers' path.
+	"""
+	left, right = crossing["edges"]
+	entering, leaving = crossing["in"], crossing["out"]
+	if trace is None or trace.get("from") != crossing["reaches"]:
+		raise RuntimeError("Dracula G.I. crossing is not on its bulb's trace")
+	if not 0 < right - left <= crossing["widest"]:
+		raise RuntimeError("Dracula G.I. crossing hides too much of the jumpers")
+	if len(entering) != 2 or len(leaving) != 2 or len({wire["from_lug"] for wire in entering}) != 2:
+		raise RuntimeError("Dracula G.I. crossing does not carry one jumper from each lug across")
+	if not any(wire["ends"] == f"lug of {crossing['reaches']}" for wire in leaving):
+		raise RuntimeError("Dracula G.I. crossing does not reach the next socket")
+	if any(abs(wire["edge"][0] - edge) > 3 for wires, edge in ((entering, left), (leaving, right)) for wire in wires):
+		raise RuntimeError("Dracula G.I. crossing has a jumper read away from the part's edge")
+	heights = [sorted(wire["edge"][1] for wire in wires) for wires in (entering, leaving)]
+	if max(abs(before - after) for before, after in zip(*heights)) > crossing["height_change"]:
+		raise RuntimeError("Dracula G.I. crossing has jumpers that do not leave where they entered")
+	if min(map(min, heights)) < min(ends) - crossing["bow"] or max(map(max, heights)) > max(ends) + crossing["bow"]:
+		raise RuntimeError("Dracula G.I. crossing is not on the way between its two sockets")
+	low, high = min(map(min, heights)) - crossing["height_change"], max(map(max, heights)) + crossing["height_change"]
+	behind = [placement for placement, (x, y) in hidden.items() if left <= x <= right and low <= y <= high]
+	if behind:
+		raise RuntimeError(f"Dracula G.I. crossing hides a socket: {behind}")
+
+
+def gi_traces(positions: dict[int, dict[int, tuple[float, float]]] | None = None, seed: dict[str, Any] | None = None) -> dict[str, Any]:
+	"""How each G.I. bulb reaches its string's heavy feed, checked against the photographs' socket readings.
+
+	Every bulb needs one trace: a ``feed`` (its string's own two wires, the ones the ROM's G.I. test names, end on
+	it), a ``jumper`` followed to another bulb, a ``hidden join``, a jumper whose joint cannot be seen, or a ``circuit``,
+	where owners name the string's wires on the bulb but not the socket they come from. Following the jumpers from any
+	bulb must reach a feed of the same string. A trace with a hidden part needs circuit evidence of its own beside it:
+	an owner's post, a stated observation or a measured crossing. An opening read as empty before the string's wires
+	went in may stand beside that, never in its place, and has to be a reading the named view holds.
+
+	A reading ties a bulb to a socket (or an empty opening) in a photograph: the picture is fitted by a homography
+	through its other readings and controls, and the reading must land within the seed's limit of that bulb and nearer
+	to it than to any other. Every bulb needs a socket seen at its place, or a statement of what else identifies it; an
+	empty opening shows no fitment. An opening read as vacant beside fitted neighbours must be no bulb's place.
+	"""
+	positions = GI_POSITIONS if positions is None else positions
+	seed = _traces_seed() if seed is None else seed
+	placed = {f"gi.string-{address + 1}.emitter.{number}": xy for address, bulbs in positions.items() for number, xy in bulbs.items()}
+	string_of = lambda placement: placement.split(".emitter.")[0]
+	rom_wires = rom_gi_wires()
+	if set(seed["strings"]) != {string_of(key) for key in placed} or any(rom_wires.get(name) != wires for name, wires in seed["strings"].items()):
+		raise RuntimeError("Dracula G.I. feed colours are not the ones the ROM's G.I. test names")
+	traces = {trace["placement"]: trace for trace in seed["traces"]}
+	if len(traces) != len(seed["traces"]) or set(traces) != set(placed):
+		raise RuntimeError("Dracula G.I. bulbs and their wiring traces do not match one to one")
+	shown = {(name, item["placement"]): item["shows"] for name, view in seed["views"].items() for item in view["reads"]}
+	crossings = {crossing["placement"]: crossing["view"] for crossing in seed["crossings"]}
+	for placement, trace in traces.items():
+		if trace["basis"] in ("feed", "circuit"):
+			if trace["wires"] != seed["strings"][string_of(placement)]:
+				raise RuntimeError(f"Dracula G.I. bulb {placement} is fed by another string's wires")
+		elif trace["basis"] not in ("jumper", "hidden join"):
+			raise RuntimeError(f"Dracula G.I. trace {placement} has no known basis")
+		beside = trace.get("corroborated_by", [])
+		if any(not item.get(key, True) for item in beside for key in ("posts", "says", "observation")) or any("posts" in item and "says" not in item for item in beside):
+			raise RuntimeError(f"Dracula G.I. trace {placement} has empty corroboration")
+		for item in beside:
+			if "view" in item and shown.get((item["view"], placement)) != item["shows"]:
+				raise RuntimeError(f"Dracula G.I. trace {placement} leans on a reading its view does not hold")
+			if "crossing" in item and crossings.get(placement) != item["crossing"]:
+				raise RuntimeError(f"Dracula G.I. trace {placement} leans on a crossing that is not its own")
+		circuit = [item for item in beside if {"posts", "observation", "crossing"} & set(item)]
+		if (trace["basis"] == "hidden join" or trace.get("joint_hidden")) and not circuit:
+			raise RuntimeError(f"Dracula G.I. trace {placement} has a hidden join and no circuit evidence beside it")
+		if trace["basis"] == "circuit" and not any("posts" in item for item in beside):
+			raise RuntimeError(f"Dracula G.I. trace {placement} names no post for its circuit")
+		seen, at = {placement}, placement
+		while traces[at]["basis"] not in ("feed", "circuit"):
+			at = traces[at]["from"]
+			if at in seen or at not in traces or string_of(at) != string_of(placement):
+				raise RuntimeError(f"Dracula G.I. trace {placement} does not reach a feed of its own string")
+			seen.add(at)
+	fitted: set[str] = set()
+	offsets: dict[str, float] = {}
+	vacant: dict[str, float] = {}
+	width, height = seed["scan"]["width"], seed["scan"]["height"]
+	for name, view in seed["views"].items():
+		pairs = [(item["pixel"], placed[item["placement"]]) for item in view["reads"]]
+		pairs += [(item["pixel"], (item["scan"][0] / width, item["scan"][1] / height)) for item in view["controls"]]
+		for index, item in enumerate(view["reads"]):
+			placement = item["placement"]
+			point = photo_fit.apply(photo_fit.fit(pairs[:index] + pairs[index + 1:]), item["pixel"])
+			offset = photo_fit.distance(point, placed[placement])
+			if offset > seed["limit"] or min(placed, key=lambda other: photo_fit.distance(point, placed[other])) != placement:
+				raise RuntimeError(f"Dracula G.I. reading of {placement} in {name} is not at that bulb")
+			if item["shows"] == "empty":
+				if seed["strings"][string_of(placement)][0] != view.get("lacks"):
+					raise RuntimeError(f"Dracula G.I. opening of {placement} is empty in {name} though its string is fitted")
+			elif item["shows"] == "socket":
+				fitted.add(placement)
+			else:
+				raise RuntimeError(f"Dracula G.I. reading of {placement} in {name} shows nothing known")
+			offsets[f"{name}: {placement}"] = round(offset, 4)
+		for item in view.get("vacant", []):
+			opening = (item["scan"][0] / width, item["scan"][1] / height)
+			point = photo_fit.apply(photo_fit.fit(pairs), item["pixel"])
+			offset = photo_fit.distance(point, opening)
+			if offset > seed["limit"] or min(photo_fit.distance(point, xy) for xy in placed.values()) <= offset:
+				raise RuntimeError(f"Dracula G.I. opening read as vacant in {name} is not at its place")
+			if min(photo_fit.distance(opening, xy) for xy in placed.values()) < 0.01:
+				raise RuntimeError(f"Dracula G.I. bulb placed over an opening read as vacant in {name}")
+			vacant[name] = round(offset, 4)
+	for crossing in seed["crossings"]:
+		view = seed["views"][crossing["view"]]
+		pairs = [(placed[item["placement"]], item["pixel"]) for item in view["reads"]]
+		pairs += [((item["scan"][0] / width, item["scan"][1] / height), item["pixel"]) for item in view["controls"]]
+		to_pixel = photo_fit.fit(pairs)
+		pixels = {placement: photo_fit.apply(to_pixel, xy) for placement, xy in placed.items()}
+		ends = [pixels[key][1] for key in (crossing["placement"], crossing["reaches"]) if key in pixels]
+		_check_crossing(crossing, traces.get(crossing["placement"]), pixels, ends)
+	unread = sorted(placement for placement, trace in traces.items() if placement not in fitted and not trace.get("identified_by"))
+	if unread:
+		raise RuntimeError(f"Dracula G.I. traces tied to no socket in a photograph: {unread}")
+	return {
+		"seed": TRACES_SEED_RELATIVE,
+		"bases": {placement: trace["basis"] + (", joint hidden" if trace.get("joint_hidden") else "") for placement, trace in traces.items()},
+		"largest_offset": max(offsets.values()),
+		"readings": len(offsets),
+		"identified_otherwise": {placement: trace["identified_by"] for placement, trace in traces.items() if trace.get("identified_by")},
+		"vacant_opening_offsets": vacant,
+	}
+
+
+# The flashers whose playfield bulb shines through a round opening of its own.
+FLASHER_HOLE_PLACEMENTS = {
+	"device.3-bank-house-flasher.emitter.1": SOLENOID_POSITIONS[19][0],
+	"device.3-bank-house-flasher.emitter.2": SOLENOID_POSITIONS[19][1],
+	"device.t-l-corner-mina-flasher.emitter.1": SOLENOID_POSITIONS[20][0],
+	"device.castle-helsing-flasher.emitter.1": SOLENOID_POSITIONS[21][0],
+	"device.castle-helsing-flasher.emitter.2": SOLENOID_POSITIONS[21][1],
+	"device.asylum-renfield-flasher.emitter": SOLENOID_POSITIONS[24][0],
+}
+
+
+def _gi_placements(address: int) -> dict[str, Any]:
+	"""One placement per bulb: the retained table's light, checked against the bare playfield's openings."""
+	drilled = {hole["placement"] for hole in _holes_seed()["gi_holes"]}
+	placements = []
+	for number, (x, y) in GI_POSITIONS[address].items():
+		placement_id = f"gi.string-{address + 1}.emitter.{number}"
+		refs = (VPX_TABLE_SOURCE, *((HOLES_SOURCE,) if placement_id in drilled else ()), PLAYFIELD_SOURCE, TRACES_SOURCE)
+		placements.append({"id": placement_id, "role": "emitter", "space": "playfield", "x": x, "y": y, "provenance": provenance(*refs)})
+	return {"status": "validated", "placements": placements}
+
+
 def gi_outputs() -> list[dict[str, Any]]:
 	items: list[dict[str, Any]] = []
-	for address, (label, pf_conn, bb_conn, transistor, pf_drive, bb_drive, bulb) in GI_STRINGS.items():
+	for address, (label, printed, pf_conn, bb_conn, transistor, pf_drive, bb_drive, bulb) in GI_STRINGS.items():
 		identifier = f"gi.string-{address + 1}"
-		notes = f"Printed general-illumination string {address + 1:02d} ({label}); printed bulb type {bulb}."
-		power_connection = f"{pf_conn} (pf), {bb_conn} (bb)" if pf_conn else f"{bb_conn} (bb)"
-		control_connection = f"{pf_drive} (pf), {bb_drive} (bb)" if pf_drive else f"{bb_drive} (bb)"
+		notes = (
+			f"Printed general-illumination string {address + 1:02d} ({printed}); printed bulb type {bulb}. The 3-8 table prints the "
+			"return pins under Voltage Connections and the 6.8 VAC pins under Drive Connections; the power driver board's "
+			"connector list (3-36) names them, and the triac switches the return."
+		)
+		control_connection = f"{pf_conn} (pf), {bb_conn} (bb)" if pf_conn else f"{bb_conn} (bb)"
+		power_connection = f"{pf_drive} (pf), {bb_drive} (bb)" if pf_drive else f"{bb_drive} (bb)"
+		if address in GI_CABINET_CONNECTIONS:
+			cabinet_control, cabinet_power = GI_CABINET_CONNECTIONS[address]
+			power_connection += f", {cabinet_power} (cab)"
+			control_connection += f", {cabinet_control} (cab)"
 		wiring: dict[str, Any] = {
 			"board": "WPC power driver board",
 			"driver_transistor": transistor,
@@ -1560,60 +1948,42 @@ def gi_outputs() -> list[dict[str, Any]]:
 			"wiring": wiring,
 		}
 		physical: dict[str, Any] = {}
-		if address in GI_POSITIONS:
-			positions = GI_POSITIONS[address]
-			physical["quantity"] = len(positions)
+		refs: tuple[str, ...] = (MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE, RUNTIME_GI_SOURCE)
+		if address in GI_AREAS:
+			area, rom_name, manual_name, feed = GI_AREAS[address]
+			physical["quantity"] = len(GI_POSITIONS[address])
+			physical["location"] = area
 			notes += (
-				" The manual prints no per-string bulb count, so the physical quantity and every emitter coordinate "
-				"come from the retained table's GI emitter collection for this string (GIUpdate2 in the retained "
-				"script). GI address 0 drives collection GIBOT; GI address 1 drives GITOP; GI address 2 drives GIMID."
+				f" Playfield bulbs: {len(GI_POSITIONS[address])}, at the {area}. The ROM's own G.I. test (T.6) names the "
+				f"circuit '{rom_name}'. {feed} The manual's name '{manual_name}' "
+				+ ("fits this area" if address == 1 else "does not fit this area")
+				+ ", and the retained script assigns its light collections to strings by those names (GI 0 to GIBOT, 1 to "
+				"GITOP, 2 to GIMID), so that table dims some of the wrong bulbs; the wire colours the "
+				"ROM's test names, found on the photographed harness, decide which bulbs this string has. The quantity "
+				"counts the playfield bulbs; the string also feeds backbox bulbs whose number no source prints."
 			)
-			extra["spatial"] = located(identifier, "emitter", positions, VPX_TABLE_SOURCE, drawn=False)
+			extra["spatial"] = _gi_placements(address)
+			refs += (PLAYFIELD_SOURCE, TRACES_SOURCE)
 		else:
 			notes += (
-				" Backbox-only circuit with no playfield voltage or drive connection printed; the retained script's "
+				" No playfield voltage or drive connection is printed for this circuit; the ROM's own G.I. test (T.6) "
+				f"names it '{address + 1},Insert', and the retained script's "
 				"GIUpdate2 drives a single non-playfield bulb (gibg4 for address 3, gibg5 for address 4) rather than "
 				"a playfield collection."
 			)
 			if address == 4:
-				notes += " This string additionally feeds a cabinet bulb through J119, the only cabinet connection on the printed general-illumination wiring."
+				notes += (
+					" It also lights the coin door through J119 (J119-1 white-violet 6.8 VAC, J119-3 violet return), the only "
+					"cabinet connection on the printed general-illumination wiring. The coin door assembly (2-40, item 36) has two "
+					"or three lamps, with the two- or three-chute door; the table's one light for this string only agrees that "
+					"it is not on the playfield."
+				)
 			extra["roles"] = ["cabinet.insert-panel"]
 			extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 		physical["notes"] = notes
 		extra["physical"] = physical
-		items.append(
-			_device(
-				identifier,
-				label,
-				"gi",
-				"pinmame.output.gi",
-				address,
-				"used",
-				(MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE),
-				**extra,
-			)
-		)
+		items.append(_device(identifier, label, "gi", "pinmame.output.gi", address, "used", refs, **extra))
 	return items
-
-
-GI_POSITIONS = {
-	0: [
-		(0.181349, 0.697785), (0.209961, 0.758311), (0.152710, 0.799887), (0.218758, 0.820662),
-		(0.727456, 0.697270), (0.698084, 0.757507), (0.751802, 0.799142), (0.689026, 0.819948),
-	],
-	1: [
-		(0.091266, 0.345141), (0.071111, 0.284643), (0.180203, 0.170039), (0.199053, 0.134944),
-		(0.156562, 0.042262), (0.231922, 0.083680), (0.277033, 0.104577), (0.329195, 0.144606),
-		(0.423693, 0.144060), (0.520742, 0.145104), (0.615678, 0.144714), (0.661355, 0.116748),
-		(0.682169, 0.097181), (0.726476, 0.074712), (0.925264, 0.058214), (0.932671, 0.093777),
-		(0.858865, 0.180843), (0.713580, 0.221754), (0.929464, 0.319585), (0.915525, 0.337482),
-	],
-	2: [
-		(0.039222, 0.556640), (0.112906, 0.465945), (0.113991, 0.446151), (0.491500, 0.367420),
-		(0.567701, 0.348021), (0.838075, 0.481935), (0.863311, 0.534023), (0.824171, 0.586837),
-		(0.861532, 0.625491), (0.528729, 0.561740),
-	],
-}
 
 
 def displays() -> list[dict[str, Any]]:
@@ -1832,30 +2202,6 @@ def conflicts() -> list[dict[str, Any]]:
 			),
 			"source_refs": [MANUAL_SOURCE, CORE_SOURCE, CONTROLLER_SOURCE, FLIPTRONIC_CIRCUITS_SOURCE],
 		},
-		{
-			"id": "conflict.flasher-19-playfield-bulb-count",
-			"path": "binding:pinmame.output.solenoid/19",
-			"description": (
-				"How many playfield bulbs solenoid 19 (3-Bank / House flasher) drives. The 3-8 Solenoid/Flasher "
-				"Table prints '(1) #89' for the playfield function and '(1) #906' for the backbox one, and the "
-				"Williams tech chart prints the same row ('19 3-BANK / HOUSE FLASHER ... #89(1) #906(1)'); the two "
-				"may share ancestry. The 2-45 Solenoid/Flasher Location drawing prints two callouts 19 on the "
-				"playfield, one beside the middle 3-bank below jet bumper 13 and one at the playfield's left edge "
-				"behind the left 3-bank, both legible, and the retained known-working script drives a light at "
-				"each (Flasher19 sets F19 and F19a). Every other flasher's playfield count on the 3-8 table matches "
-				"its callouts on the drawing. The 3-9 Flashlamp Wiring page names the playfield function "
-				"'3-Bank's' (J126-3) and the backbox one 'House' (J125-3) without a count, and the production-machine "
-				"photographs examined while curating (IPDB and Pinside galleries) cannot tell a flasher socket "
-				"behind either bank from a lamp socket or show what drives it. The record keeps both drawn "
-				"sockets, each validated against its callout, and counts three bulbs (two playfield, one "
-				"backbox); if the tables are right the quantity is two and one of the two playfield placements "
-				"is not fitted. Resolution path: run the flasher test (T.5) on a production machine and observe "
-				"whether the bulb behind the left 3-bank fires together with the one at the middle 3-bank when "
-				"solenoid 19 is selected, or photograph the wiring from J126-3 on an unrestored machine; any "
-				"Dracula owner can obtain either."
-			),
-			"source_refs": [MANUAL_SOURCE, VPX_TABLE_SOURCE, VPX_SCRIPT_SOURCE, CALLOUT_SOURCE, PHYSICAL_SOURCE],
-		},
 	]
 
 
@@ -1889,13 +2235,13 @@ def build() -> dict[str, Any]:
 			"opdb_id": "G41do-MP3Py",
 		},
 		"coverage": {
-			"status": "partial",
-			"missing": ["unresolved_conflicts"],
+			"status": "author_ready",
+			"missing": [],
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
 				"semantic_naming": "validated",
-				"physical_wiring": "conflicted",
+				"physical_wiring": "validated",
 				"mechanisms": "validated",
 				"variant_coverage": "validated",
 				"recreation_knowledge": "validated",
@@ -1931,13 +2277,8 @@ def build() -> dict[str, Any]:
 	)
 	if unvalidated:
 		raise RuntimeError(f"Dracula placements the factory drawings do not confirm: {unvalidated}")
-	# Both drawn sockets are where the drawing puts them; what is in doubt is how many bulbs solenoid 19 has.
-	(flasher_19,) = [
-		device
-		for device in definition["outputs"]
-		if device["binding"] == {"group": "pinmame.output.solenoid", "device": 19}
-	]
-	flasher_19["provenance"]["status"] = "conflicted"
+	gi_hole_offsets()
+	gi_traces()
 	return definition
 
 
@@ -1970,19 +2311,15 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		if device["spatial"]["status"] != "not_applicable":
 			placement_count += len(device["spatial"]["placements"])
 	seed = _callout_seed()
+	holes = _holes_seed()
 	placements = drawing_callouts.placements_of(definition)
 	decisions = drawing_callouts.evaluate(seed, placements, seed.get("limit", drawing_callouts.LIMIT))
 	return {
-		"format": "pinmame-spatial-blockers",
+		"format": "pinmame-spatial-audit",
 		"version": 1,
 		"machine_id": definition["machine"]["id"],
 		"status": "validated",
-		"blockers": [
-			"conflict.flasher-19-playfield-bulb-count: the solenoid drawing prints two callouts 19 on the playfield, "
-			"one at each 3-bank, and the known-working table lights both, while the 3-8 table and the Williams tech "
-			"chart count one #89 for flasher 19's playfield function. Every placement is validated; the record stays "
-			"partial until a production machine's flasher test or wiring settles the count."
-		],
+		"blockers": [],
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": 952.941, "bottom": 2117.647},
@@ -2004,6 +2341,10 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"embedded_script_sha256": SCRIPT_SHA256,
 			"manual_sha256": MANUAL_SHA256,
 			"physical_photo_manifest_sha256": PHYSICAL_EVIDENCE_MANIFEST_SHA256,
+			"gi_traces_seed_sha256": _file_sha256(TRACES_SEED_PATH),
+			"playfield_holes_seed_sha256": _file_sha256(HOLES_SEED_PATH),
+			"playfield_photo_manifest_sha256": PLAYFIELD_EVIDENCE_MANIFEST_SHA256,
+			"runtime_gi_test_sha256": _file_sha256(ROOT / RUNTIME_GI_PATH),
 			"table_sha256": TABLE_SHA256,
 		},
 		"placement_count": placement_count,
@@ -2030,6 +2371,18 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		],
 		"drawing_callout_check": drawing_callouts.summary(seed, decisions, CALLOUT_SEED_RELATIVE, _file_sha256(CALLOUT_SEED_PATH)),
 		"excluded_checks": seed["excluded_checks"],
+		"general_illumination": {
+			"strings": {str(address): [f"gi.string-{address + 1}.emitter.{number}" for number in bulbs] for address, bulbs in GI_POSITIONS.items()},
+			"wiring_traces": gi_traces(),
+			"playfield_openings": {
+				"seed": HOLES_SEED_RELATIVE,
+				"limit": holes["limit"],
+				"offsets": gi_hole_offsets(),
+				"other_socket_size_holes": holes["other_socket_size_holes"],
+				"not_drilled": holes["not_drilled"],
+				"jet_bumper_bulbs": GI_BUMPER_BULBS,
+			},
+		},
 		"drawing_measurements": [
 			{
 				"placement": placement_id,
@@ -2055,29 +2408,22 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"Lights ml1-ml13, the table's stand-ins for the carrier's bulb, which the script steps from the carriage "
 			"position and never binds to lamp 53; ml7 gives lamp 53's projection only",
 		],
-		"unresolved": [
-			{
-				"conflict": "conflict.flasher-19-playfield-bulb-count",
-				"placements": ["device.3-bank-house-flasher.emitter.1", "device.3-bank-house-flasher.emitter.2"],
-				"reason": (
-					"Both sockets are placed where the solenoid drawing's two callouts 19 put them, and each agrees with "
-					"its callout; the 3-8 table and the tech chart count one playfield bulb, so one of them may not be "
-					"fitted or driven by solenoid 19."
-				),
-			}
-		],
+		"unresolved": [],
 	}
 
 
 def render_spatial_report(report: dict[str, Any]) -> str:
 	check = report["drawing_callout_check"]
+	gi_offsets = [value for key, value in report["general_illumination"]["playfield_openings"]["offsets"].items() if key.startswith("gi.")]
+	drilled, largest = len(gi_offsets), max(gi_offsets)
+	traces = report["general_illumination"]["wiring_traces"]
+	bases = list(traces["bases"].values())
 	lines = [
 		"# Bram Stoker's Dracula (Williams, 1993) spatial review",
 		"",
 		f"Status: {report['status']}. Every playfield switch, coil, flasher, lamp and GI address is placed, and "
 		"every placement is validated; every other address carries a controlled `not_applicable` record. The "
-		"machine record stays `partial` at `machines/partial/williams/bram-stoker-s-dracula-1993.json` on one "
-		"unresolved conflict, flasher 19's playfield bulb count.",
+		"machine record is `author_ready` at `machines/author-ready/williams/bram-stoker-s-dracula-1993.json`.",
 		"",
 		"The matching source is the retained known-working `Bram Stokers Dracula (Williams 1993) VPW 1.0.vpx` at "
 		f"SHA-256 `{TABLE_SHA256}`. The retained `vpxtool git:v0.33.3` extraction produced the embedded script at "
@@ -2122,18 +2468,48 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"callout seed and normalized through that page's control fit, rounded to three places; each lies inside the "
 		"convex hull of the page's controls, and IPDB picture 12459 shows the two blue domes flanking a cross on "
 		"the coffin. Each flasher's quantity counts its playfield and backbox bulbs, and only the playfield "
-		"bulbs are placed. Flasher 19's playfield function is `3-Bank's` on the Flashlamp Wiring page (printed "
-		"3-9), the solenoid drawing prints two callouts 19, one at each 3-bank, and the retained script drives a "
-		"light at each; the 3-8 table and the Williams tech chart count one #89 for that function. Both drawn "
-		"sockets are placed and the quantity follows the drawing (two playfield bulbs and House in the backbox), "
-		"but `conflict.flasher-19-playfield-bulb-count` holds the count unresolved.",
+		"bulbs are placed.",
+		"- Flasher 19 has a playfield bulb at each 3-bank. The solenoid drawing prints two callouts 19 there and the "
+		"retained script drives a light at each, while the 3-8 table and the Williams tech chart count one #89. "
+		"Photographs of a production playfield swap settle it: the bare playfield has a flasher-sized opening at both "
+		"places, both are empty while only the lamp and G.I. harness is fitted, on the old playfield the left one carries "
+		"a flasher socket with a Blk-Org lead running towards it (its joint is behind a clip), and the middle one holds a "
+		"large replacement LED whose base is hidden. The bulb type is the factory table's. The quantity counts those two "
+		"and House in the backbox.",
+		"- Lamp 17 (Dracula Face) has two bulbs under one starburst insert. Three finished machines' undersides show both "
+		"sockets; each picture is registered to the insert's outline, the moon insert's and the row of small inserts "
+		"above, whose places come from the stripped underside through 25 G.I. openings, and each placement is the "
+		"mean of the three. The bulbs lie inside the outline on every machine. The lamp drawing prints one callout 17, "
+		"which checks where the shared insert is; both bulbs' centres are measured from the photographs.",
 		"- Switches 61-65 (jets and slingshots) and 77 (Right Ramp Up) have no dedicated playfield trigger object; "
 		"the retained script pulses their public state directly from the Bumper/Wall objects' Hit events or from "
 		"solenoid commands, so they are documented projections onto the real mechanism object, and the switch "
 		"drawing confirms each.",
-		"- GI strings 0-2 use the retained table's GIBOT/GITOP/GIMID emitter collections, matching the retained "
-		"script's GIUpdate2 dispatch exactly with zero script-vs-manual disagreement; the drawings print no GI "
-		"callouts. GI strings 3 and 4 are backbox-only circuits and take a controlled `cabinet_or_service` record.",
+		"- GI strings 0-2: which bulbs a string has comes from the machine's harness, not from a name. The ROM's G.I. "
+		"test (T.6) pairs public 0, 1 and 2 with the brown, orange and yellow wires and their white-striped returns; the "
+		"manual's 3-8 table prints the striped colour of each. The trace seed follows every playfield bulb back to a socket "
+		f"where its string's heavy pair ends: {bases.count('feed') + bases.count('feed, joint hidden')} bulbs carry a "
+		f"feed, {bases.count('jumper')} hang on a jumper that can be followed, {bases.count('hidden join')} on one "
+		f"whose joint is hidden, each with what else puts it on that string, and {bases.count('circuit')}, the jet bumpers', "
+		"on wires their owners name without the socket they come from. "
+		f"{traces['readings']} socket and opening readings tie the traces to the bulbs' places (largest offset "
+		f"{traces['largest_offset']}), and the curator refuses a bulb whose trace ends on another string. Brown feeds the "
+		"rear and the right wall down to the middle, orange the left wall, both 3-banks and the jet bumpers, yellow the "
+		"slingshots, lower lanes, lower side walls and the moon insert. Owners' reports of strings going dark agree. "
+		"The manual's names (Lower, Upper, Center Playfield) do not fit that, and the retained table's GIUpdate2 "
+		"follows the names, so its GIBOT, GITOP and GIMID collections are regrouped here. A bulb that changed string has "
+		"a new placement number there; the old numbers are retired.",
+		f"- GI bulb positions are the retained table's lights. {drilled} of its 38 are bulbs that stand within "
+		f"{report['general_illumination']['playfield_openings']['limit']} normalized (largest offset {largest}) of a "
+		"drilled opening that a script found on a flat scan of a bare factory playfield, each on its own opening. "
+		"Two more shine through the middle 3-bank's slot and the moon insert, where the photographs show their "
+		"sockets. The last one, at the rear right (0.726476, 0.074712), stands over an opening that is empty in "
+		"photographs from below and above while the two sockets beside it are fitted and wired, so it is no bulb and has no "
+		"placement. Every other round opening of that size the script found on the scan, which is cut off below the "
+		"flippers, is a flipper shaft or one of four slingshot holes, empty with the harness fitted. The three jet-bumper bulbs, which the table does not "
+		"light, take their bumpers' centres, checked on the solenoid and switch drawings. GI string 3 feeds "
+		"the backbox alone and string 4 the backbox and the coin door's two or three lamps through J119, so both take a controlled "
+		"`cabinet_or_service` record.",
 		"- Lamps 58 and 61-63 are on the playfield's back panel, the upright panel at the playfield's rear edge: "
 		"the A-16399 Back Panel & Decal Assembly (printed 2-39) carries the 3-lamp PCB A-16337-1 (61-63) and the "
 		"B-12224 single lamp assembly (58), and the lamp drawing draws all four only in that assembly's inset box "
@@ -2211,11 +2587,10 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"Every placement is validated and the deterministic curator reproduces the canonical artifact and its "
 		"pinned seed byte-for-byte. The former blocker, lamp 53, is settled by the manual's magnet assembly page and "
 		"game story, which put the bulb on the moving Mist Magnet carrier, and it takes a documented projection onto "
-		"the row of inserts it lights. `conflict.upper-flipper-circuit-side-naming` stays recorded as ignored: it is "
-		"a wiring detail that cannot change a recreation. One authoring-relevant quantity is not settled: flasher "
-		"19's playfield bulb count, two on the solenoid drawing and in the known-working table, one on the 3-8 "
-		"table and the tech chart. `conflict.flasher-19-playfield-bulb-count` records it with its resolution path, "
-		"and the record stays `partial` until a production machine settles it.",
+		"the row of inserts it lights. The last one, flasher 19's playfield bulb count, is settled at two by the "
+		"photographs of a production playfield swap. `conflict.upper-flipper-circuit-side-naming` stays recorded as "
+		"ignored: it is a wiring detail that cannot change a recreation. Nothing authoring-relevant is open, so the "
+		"record is `author_ready`.",
 		"",
 		"## Retained evidence",
 		"",
@@ -2228,6 +2603,10 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		f"`{check['retained_artifacts']['manifest_sha256']}`.",
 		f"- Physical photographs and an owner's page: `external:pinmame-review-artifacts/{PHYSICAL_EVIDENCE_DIRECTORY}`, manifest SHA-256 "
 		f"`{PHYSICAL_EVIDENCE_MANIFEST_SHA256}`.",
+		f"- Production playfield photographs and owners' posts: `external:pinmame-review-artifacts/{PLAYFIELD_EVIDENCE_DIRECTORY}`, "
+		f"manifest SHA-256 `{PLAYFIELD_EVIDENCE_MANIFEST_SHA256}`.",
+		f"- Bare-playfield scan and its opening list: `external:pinmame-review-artifacts/dracula/playfield-scan`, manifest SHA-256 "
+		f"`{_holes_seed()['manifest_sha256']}`.",
 		"",
 	]
 	return "\n".join(lines)
@@ -2251,7 +2630,7 @@ def check(root: Path = ROOT) -> None:
 	seed_path = root / SEED_PATH.relative_to(ROOT)
 	stale_path = root / STALE_PATH.relative_to(ROOT)
 	if stale_path.exists():
-		raise RuntimeError(f"Stale Dracula author-ready definition is still present: {stale_path}")
+		raise RuntimeError(f"Stale Dracula partial definition is still present: {stale_path}")
 	if not definition_path.is_file():
 		raise RuntimeError(f"Dracula definition is missing: {definition_path}")
 	if not seed_path.is_file():

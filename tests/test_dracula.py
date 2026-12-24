@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+import copy
+import hashlib
 import json
 import os
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -10,8 +13,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-DEFINITION_PATH = ROOT / "machines" / "partial" / "williams" / "bram-stoker-s-dracula-1993.json"
-AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "williams" / "bram-stoker-s-dracula-1993.json"
+DEFINITION_PATH = ROOT / "machines" / "author-ready" / "williams" / "bram-stoker-s-dracula-1993.json"
+STALE_PARTIAL_PATH = ROOT / "machines" / "partial" / "williams" / "bram-stoker-s-dracula-1993.json"
+HOLES_SEED_PATH = ROOT / "tools" / "seeds" / "williams" / "bram-stoker-s-dracula-1993-playfield-holes.json"
+TRACES_SEED_PATH = ROOT / "tools" / "seeds" / "williams" / "bram-stoker-s-dracula-1993-gi-traces.json"
+RUNTIME_PATH = ROOT / "evidence" / "runtime" / "wpc-fliptronic" / "dracula-drac_l1-gi-test.json"
+SCENARIO_PATH = ROOT / "tools" / "harness-scenarios" / "wpc-fliptronic" / "drac-gi-test.json"
 CALLOUT_SEED_PATH = ROOT / "tools" / "seeds" / "williams" / "bram-stoker-s-dracula-1993-callouts.json"
 SEED_PATH = ROOT / "tools" / "seeds" / "williams" / "bram-stoker-s-dracula-1993.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "williams" / "dracula.md"
@@ -59,13 +66,12 @@ class DraculaDefinitionTests(unittest.TestCase):
 		cls.lamps = bindings(cls.definition, "outputs", "pinmame.output.lamp")
 		cls.gi = bindings(cls.definition, "outputs", "pinmame.output.gi")
 
-	def test_partial_on_the_flasher_19_count_alone(self) -> None:
+	def test_the_record_is_author_ready(self) -> None:
 		self.assertEqual(2, self.definition["schema_version"])
-		self.assertEqual("partial", self.definition["coverage"]["status"])
-		# Flasher 19's playfield bulb count is the one unresolved question; everything else is validated.
-		self.assertEqual(["unresolved_conflicts"], self.definition["coverage"]["missing"])
+		self.assertEqual("author_ready", self.definition["coverage"]["status"])
+		self.assertEqual([], self.definition["coverage"]["missing"])
 		for dimension, state in self.definition["coverage"]["dimensions"].items():
-			self.assertEqual("conflicted" if dimension == "physical_wiring" else "validated", state, dimension)
+			self.assertEqual("validated", state, dimension)
 		self.assertEqual("williams.bram-stoker-s-dracula.1993", self.definition["machine"]["id"])
 		self.assertEqual("physical_pinball", self.definition["machine"]["kind"])
 		self.assertEqual(3072, self.definition["machine"]["ipdb_id"])
@@ -132,26 +138,19 @@ class DraculaDefinitionTests(unittest.TestCase):
 		mechanism = next(m for m in self.definition["mechanisms"] if m["id"] == "mechanism.drop-target")
 		self.assertEqual(["switch.matrix-15", "switch.matrix-16"], sorted(mechanism["sensors"]))
 
-	def test_the_flasher_19_bulb_count_conflict_is_unresolved(self) -> None:
-		conflicts = {conflict["id"]: conflict for conflict in self.definition["conflicts"]}
-		conflict = conflicts["conflict.flasher-19-playfield-bulb-count"]
-		self.assertEqual("unresolved", conflict.get("status", "unresolved"))
-		self.assertEqual("binding:pinmame.output.solenoid/19", conflict["path"])
-		for text in ("(1) #89", "#89(1)", "two callouts 19", "F19 and F19a", "Resolution path:"):
-			self.assertIn(text, conflict["description"])
+	def test_flasher_19_has_a_playfield_bulb_at_each_three_bank(self) -> None:
 		solenoid = self.solenoids[19]
-		self.assertEqual("conflicted", solenoid["provenance"]["status"])
+		self.assertEqual("validated", solenoid["provenance"]["status"])
 		self.assertEqual(3, solenoid["physical"]["quantity"])
-		self.assertIn("conflict.flasher-19-playfield-bulb-count", solenoid["physical"]["notes"])
-		# Both drawn sockets stay placed and checked against their callouts.
-		self.assertEqual(
-			["validated", "validated"],
-			[placement["provenance"]["status"] for placement in solenoid["spatial"]["placements"]],
-		)
+		self.assertIn("human-review.dracula-production-playfields-2026-12-24", solenoid["provenance"]["source_refs"])
+		for text in ("two callouts 19", "F19a and F19", "Blk-Org", "one playfield bulb too few"):
+			self.assertIn(text, solenoid["physical"]["notes"])
+		self.assertEqual("Blk-Org", solenoid["wiring"]["control_wire"])
+		self.assertEqual(["validated", "validated"], [placement["provenance"]["status"] for placement in solenoid["spatial"]["placements"]])
 
 	def test_the_upper_flipper_circuit_side_naming_conflict_is_recorded_and_ignored(self) -> None:
 		conflicts = {conflict["id"]: conflict for conflict in self.definition["conflicts"]}
-		self.assertEqual({"conflict.upper-flipper-circuit-side-naming", "conflict.flasher-19-playfield-bulb-count"}, set(conflicts))
+		self.assertEqual({"conflict.upper-flipper-circuit-side-naming"}, set(conflicts))
 		conflict = conflicts["conflict.upper-flipper-circuit-side-naming"]
 		self.assertGreaterEqual(len(conflict["source_refs"]), 2)
 		# Both readings stay on the record; the device and its address agree, so it does not block.
@@ -165,8 +164,8 @@ class DraculaDefinitionTests(unittest.TestCase):
 			self.assertEqual("validated", solenoid["provenance"]["status"])
 			self.assertIn("conflict.upper-flipper-circuit-side-naming is ignored", solenoid["physical"]["notes"])
 
-	def test_no_author_ready_copy_exists(self) -> None:
-		self.assertFalse(AUTHOR_READY_PATH.exists())
+	def test_no_stale_partial_copy_exists(self) -> None:
+		self.assertFalse(STALE_PARTIAL_PATH.exists())
 
 	def test_lamp_53_rides_the_magnet_carrier_and_projects_onto_the_insert_row(self) -> None:
 		lamp = self.lamps[53]
@@ -261,10 +260,49 @@ class DraculaDefinitionTests(unittest.TestCase):
 			self.assertEqual("not_applicable", self.gi[address]["spatial"]["status"], address)
 			self.assertEqual("cabinet_or_service", self.gi[address]["spatial"]["reason"], address)
 
-	def test_gi_playfield_placement_counts_match_retained_light_collections(self) -> None:
-		self.assertEqual(8, len(self.gi[0]["spatial"]["placements"]))
-		self.assertEqual(20, len(self.gi[1]["spatial"]["placements"]))
-		self.assertEqual(10, len(self.gi[2]["spatial"]["placements"]))
+	def test_gi_strings_have_the_bulbs_their_harness_feeds(self) -> None:
+		numbers = {0: [*range(9, 20), *range(21, 26)], 1: [1, 2, 18, *range(21, 28)], 2: [1, *range(6, 19)]}
+		for address, expected in numbers.items():
+			item = self.gi[address]
+			placements = item["spatial"]["placements"]
+			self.assertEqual([f"gi.string-{address + 1}.emitter.{number}" for number in expected], [p["id"] for p in placements])
+			self.assertEqual(len(expected), item["physical"]["quantity"])
+			for ref in ("runtime.dracula.drac-l1.gi-test", "human-review.dracula-production-playfields-2026-12-24"):
+				self.assertIn(ref, item["provenance"]["source_refs"])
+		points = {address: [(p["x"], p["y"]) for p in self.gi[address]["spatial"]["placements"]] for address in numbers}
+		self.assertEqual(40, len({point for group in points.values() for point in group}))
+		# Brown lights the rear and, from its second feed, the right wall; yellow nothing above the middle; orange the rest.
+		self.assertLess(max(y for x, y in points[0] if x < 0.8), 0.18)
+		self.assertEqual([21, 22, 23, 24, 25], [n for n, (x, _) in zip(numbers[0], points[0]) if x > 0.8])
+		self.assertEqual([], [point for point in points[1] if point[0] > 0.8])
+		self.assertGreater(min(y for _, y in points[2]), 0.48)
+
+	def test_gi_numbers_of_bulbs_that_moved_are_not_reused(self) -> None:
+		present = {p["id"] for address in (0, 1, 2) for p in self.gi[address]["spatial"]["placements"]}
+		retired = {f"gi.string-1.emitter.{n}" for n in (*range(1, 9), 20)} | {f"gi.string-2.emitter.{n}" for n in (*range(3, 18), 19, 20)} | {f"gi.string-3.emitter.{n}" for n in range(2, 6)}
+		self.assertEqual(set(), present & retired)
+
+	def test_the_jet_bumper_bulbs_are_on_the_orange_string_at_the_bumper_centres(self) -> None:
+		placements = {p["id"]: (p["x"], p["y"]) for p in self.gi[1]["spatial"]["placements"]}
+		for number, bumper in ((25, 61), (26, 62), (27, 63)):
+			(switch,) = self.switches[bumper]["spatial"]["placements"]
+			self.assertEqual((switch["x"], switch["y"]), placements[f"gi.string-2.emitter.{number}"])
+
+	def test_the_cabinet_branch_of_string_5_is_in_its_wiring(self) -> None:
+		wiring = self.gi[4]["wiring"]
+		self.assertEqual("J120-6 (bb), J119-3 (cab)", wiring["control_connection"])
+		self.assertEqual("J120-11 (bb), J119-1 (cab)", wiring["power_connection"])
+		self.assertNotIn("(cab)", self.gi[3]["wiring"]["power_connection"])
+		self.assertIn("two or three lamps", self.gi[4]["physical"]["notes"])
+
+	def test_the_triac_side_is_the_return_pin(self) -> None:
+		self.assertEqual("J121-1 (pf), J120-1 (bb)", self.gi[0]["wiring"]["control_connection"])
+		self.assertEqual("J121-7 (pf), J120-7 (bb)", self.gi[0]["wiring"]["power_connection"])
+
+	def test_gi_notes_state_the_name_disagreement(self) -> None:
+		for address, (rom, manual) in {0: ("1,Plyfld.A/Insert.A", "Lower Playfield"), 1: ("2,Plyfld.B/Insert.B", "Upper Playfield"), 2: ("3,Plyfld.C/Insert.C", "Center Playfield")}.items():
+			self.assertIn(rom, self.gi[address]["physical"]["notes"])
+			self.assertIn(manual, self.gi[address]["physical"]["notes"])
 
 	def test_dracula_name_chase_addresses_spell_dracula_in_documented_order(self) -> None:
 		chase_order = [48, 36, 23, 71, 67, 72, 82]
@@ -309,10 +347,10 @@ class DraculaDefinitionTests(unittest.TestCase):
 		self.assertTrue(SPATIAL_REPORT_MARKDOWN_PATH.is_file())
 		report = load_json(SPATIAL_REPORT_PATH)
 		self.assertEqual("williams.bram-stoker-s-dracula.1993", report["machine_id"])
-		self.assertEqual("pinmame-spatial-blockers", report["format"])
-		self.assertEqual(1, len(report["blockers"]))
-		self.assertTrue(report["blockers"][0].startswith("conflict.flasher-19-playfield-bulb-count:"))
-		self.assertEqual(["conflict.flasher-19-playfield-bulb-count"], [entry["conflict"] for entry in report["unresolved"]])
+		self.assertEqual("pinmame-spatial-audit", report["format"])
+		self.assertEqual([], report["blockers"])
+		self.assertEqual([], report["unresolved"])
+		self.assertEqual(41, len(report["general_illumination"]["playfield_openings"]["offsets"]))
 		self.assertEqual([], report["no_spatial_key_outputs"])
 
 	def test_curator_check_mode_is_idempotent(self) -> None:
@@ -393,6 +431,261 @@ class DraculaDrawingCalloutTests(unittest.TestCase):
 		self.assertEqual(3, self.dc.verify_retained(self.seed, ROOT, None, None))
 
 
+class DraculaPlayfieldOpeningTests(unittest.TestCase):
+	@classmethod
+	def setUpClass(cls) -> None:
+		import curate_dracula as curator
+
+		cls.curator = curator
+		cls.seed = load_json(HOLES_SEED_PATH)
+
+	def test_every_bulb_stands_on_its_own_opening(self) -> None:
+		offsets = self.curator.gi_hole_offsets()
+		self.assertEqual(35, sum(key.startswith("gi.") for key in offsets))
+		self.assertLessEqual(max(offsets.values()), 0.0075)
+		self.assertLessEqual(max(offsets[f"device.3-bank-house-flasher.emitter.{n}"] for n in (1, 2)), 0.004)
+
+	def test_a_displaced_missing_or_doubled_bulb_is_refused(self) -> None:
+		moved = copy.deepcopy(self.curator.GI_POSITIONS)
+		x, y = moved[0][9]
+		moved[0][9] = (x + 0.01, y)
+		with self.assertRaisesRegex(RuntimeError, "away from their openings"):
+			self.curator.gi_hole_offsets(moved)
+		missing = copy.deepcopy(self.curator.GI_POSITIONS)
+		del missing[1][18]
+		with self.assertRaisesRegex(RuntimeError, "one to one"):
+			self.curator.gi_hole_offsets(missing)
+		doubled = copy.deepcopy(self.seed)
+		doubled["gi_holes"][0]["pixel"] = doubled["gi_holes"][1]["pixel"]
+		with self.assertRaisesRegex(RuntimeError, "tied to two parts"):
+			self.curator.gi_hole_offsets(seed=doubled)
+
+	def test_a_flasher_opening_that_is_missing_extra_or_of_another_size_is_refused(self) -> None:
+		self.assertEqual(sorted(self.curator.FLASHER_HOLE_PLACEMENTS), sorted(hole["placement"] for hole in self.seed["flasher_holes"]))
+		missing = copy.deepcopy(self.seed)
+		missing["flasher_holes"].pop()
+		extra = copy.deepcopy(self.seed)
+		extra["flasher_holes"].append({**extra["flasher_holes"][0], "pixel": [1, 1]})
+		for seed in (missing, extra):
+			with self.assertRaisesRegex(RuntimeError, "flashers and their openings"):
+				self.curator.gi_hole_offsets(seed=seed)
+		small = copy.deepcopy(self.seed)
+		for size in ([62, 62], [1, 106], [104, 1], [104], []):
+			small["flasher_holes"][0]["size"] = size
+			with self.subTest(size), self.assertRaisesRegex(RuntimeError, "flasher_size"):
+				self.curator.gi_hole_offsets(seed=small)
+
+	def test_flasher_19_openings_have_a_flashers_size(self) -> None:
+		low, high = self.seed["flasher_size"]
+		self.assertGreater(low, self.seed["socket_size"][1])
+		for hole in self.seed["flasher_holes"]:
+			self.assertTrue(all(low <= side <= high for side in hole["size"]), hole)
+
+	def test_the_seed_covers_every_socket_size_opening_of_the_scan(self) -> None:
+		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not root:
+			self.skipTest("review-artifacts root is not configured")
+		from build_external_evidence_manifest import check_manifest
+
+		self.assertEqual(self.seed["manifest_sha256"], check_manifest(Path(root) / "dracula" / "playfield-scan", "drac_l1"))
+		for item in (self.seed["image"], self.seed["detector"]):
+			self.assertEqual(item["sha256"], hashlib.sha256((Path(root) / item["path"]).read_bytes()).hexdigest())
+		output = Path(root) / self.seed["detector"]["output"]
+		self.assertEqual(self.seed["detector"]["output_sha256"], hashlib.sha256(output.read_bytes()).hexdigest())
+		rule, (low, high) = self.seed["detector"]["round"], self.seed["socket_size"]
+		listed = load_json(output)
+		self.assertEqual([self.seed["image"]["width"], self.seed["image"]["height"]], listed["image_size"])
+		found = {
+			(tuple(hole["center"]), tuple(hole["size"]))
+			for hole in listed["holes"]
+			if abs(hole["size"][0] - hole["size"][1]) <= rule["aspect_tolerance"] * max(hole["size"])
+			and hole["fill"] >= rule["fill_min"] and low <= max(hole["size"]) <= high
+		}
+		seeded = {(tuple(hole["pixel"]), tuple(hole["size"])) for hole in self.seed["gi_holes"] + self.seed["other_socket_size_holes"]}
+		self.assertEqual(found, seeded)
+		everything = {(tuple(hole["center"]), tuple(hole["size"])) for hole in listed["holes"]}
+		self.assertLessEqual({(tuple(hole["pixel"]), tuple(hole["size"])) for hole in self.seed["flasher_holes"]}, everything)
+
+
+class DraculaWiringTraceTests(unittest.TestCase):
+	@classmethod
+	def setUpClass(cls) -> None:
+		import curate_dracula as curator
+
+		cls.curator = curator
+		cls.seed = load_json(TRACES_SEED_PATH)
+		cls.holes = load_json(HOLES_SEED_PATH)
+
+	def trace(self, seed: dict, placement: str) -> dict:
+		return next(trace for trace in seed["traces"] if trace["placement"] == placement)
+
+	def test_every_bulb_is_traced_to_a_feed_of_its_own_string(self) -> None:
+		result = self.curator.gi_traces()
+		self.assertEqual(40, len(result["bases"]))
+		feeds = [placement for placement, basis in result["bases"].items() if basis.startswith("feed")]
+		self.assertEqual(
+			["gi.string-1.emitter.9", "gi.string-1.emitter.23", "gi.string-2.emitter.2", "gi.string-2.emitter.18", "gi.string-2.emitter.24"]
+			+ [f"gi.string-3.emitter.{n}" for n in (1, 9, 17, 10, 13)],
+			feeds,
+		)
+		self.assertLessEqual(result["largest_offset"], self.seed["limit"])
+
+	def test_exchanging_two_bulbs_between_strings_is_refused(self) -> None:
+		# The opening check alone accepts such an exchange when the openings go with the bulbs.
+		for first, second in ((11, 18), (12, 2), (24, 24), (19, 18)):
+			positions = copy.deepcopy(self.curator.GI_POSITIONS)
+			positions[0][first], positions[1][second] = positions[1][second], positions[0][first]
+			names = {f"gi.string-1.emitter.{first}": f"gi.string-2.emitter.{second}", f"gi.string-2.emitter.{second}": f"gi.string-1.emitter.{first}"}
+			holes = copy.deepcopy(self.holes)
+			for hole in holes["gi_holes"]:
+				hole["placement"] = names.get(hole["placement"], hole["placement"])
+			if not set(names) & set(holes["not_drilled"]):
+				self.curator.gi_hole_offsets(positions, holes)
+			with self.assertRaisesRegex(RuntimeError, "is not at that bulb"):
+				self.curator.gi_traces(positions)
+
+	def test_moving_a_bulb_to_another_string_with_its_readings_is_refused(self) -> None:
+		# The right wall's brown group stands beside the orange feed; its trace still ends on the brown one.
+		positions = copy.deepcopy(self.curator.GI_POSITIONS)
+		positions[1][28] = positions[0].pop(22)
+		seed = json.loads(json.dumps(self.seed).replace('"gi.string-1.emitter.22"', '"gi.string-2.emitter.28"'))
+		with self.assertRaisesRegex(RuntimeError, "does not reach a feed of its own string"):
+			self.curator.gi_traces(positions, seed)
+
+	def test_broken_traces_are_refused(self) -> None:
+		def changed(change) -> dict:
+			seed = copy.deepcopy(self.seed)
+			change(seed)
+			return seed
+
+		cases = {
+			"one to one": lambda seed: seed["traces"].pop(),
+			"another string's wires": lambda seed: self.trace(seed, "gi.string-1.emitter.23").update(wires=["orange", "white-orange"]),
+			"does not reach a feed": lambda seed: self.trace(seed, "gi.string-1.emitter.10").update({"from": "gi.string-1.emitter.12"}),
+			"no circuit evidence beside it": lambda seed: self.trace(seed, "gi.string-1.emitter.19").update(corroborated_by=[{"view": "post-32-underside-rear", "shows": "empty"}]),
+			"names no post for its circuit": lambda seed: self.trace(seed, "gi.string-2.emitter.25").pop("corroborated_by"),
+			"1.emitter.19 has empty corroboration": lambda seed: self.trace(seed, "gi.string-1.emitter.19").update(corroborated_by=[{"view": "post-32-underside-rear", "shows": "empty"}, {"posts": []}]),
+			"2.emitter.25 has empty corroboration": lambda seed: self.trace(seed, "gi.string-2.emitter.25").update(corroborated_by=[{"posts": [], "says": "the bumpers are orange"}]),
+			"leans on a reading": lambda seed: [read.update(shows="socket") for read in seed["views"]["post-32-underside-rear"]["reads"]],
+			"though its string is fitted": lambda seed: seed["views"]["post-32-underside-rear"].pop("lacks"),
+			"tied to no socket": lambda seed: self.trace(seed, "gi.string-1.emitter.9").pop("identified_by"),
+		}
+		for message, change in cases.items():
+			with self.subTest(message), self.assertRaisesRegex(RuntimeError, message):
+				self.curator.gi_traces(seed=changed(change))
+
+	def test_the_feed_colours_are_the_ones_the_rom_names(self) -> None:
+		self.assertEqual({f"gi.string-{n}": [colour, f"white-{colour}"] for n, colour in enumerate(("brown", "orange", "yellow", "green", "violet"), 1)}, self.curator.rom_gi_wires())
+		recoloured = json.loads(json.dumps(self.seed).replace('"white-yellow"', '"white-brown"').replace('"yellow"', '"brown"'))
+		with self.assertRaisesRegex(RuntimeError, "ROM's G.I. test names"):
+			self.curator.gi_traces(seed=recoloured)
+
+	def test_the_jumpers_behind_the_strut_have_to_come_out_again(self) -> None:
+		def crossing(change) -> dict:
+			seed = copy.deepcopy(self.seed)
+			change(seed["crossings"][0])
+			return seed
+
+		cases = {
+			"does not carry one jumper from each lug": lambda item: item["out"].pop(),
+			"does not reach the next socket": lambda item: item["out"][0].update(ends="harness"),
+			"do not leave where they entered": lambda item: item["out"][0].update(edge=[793, 1010]),
+			"away from the part's edge": lambda item: item["out"][0].update(edge=[833, 1076]),
+			"hides too much": lambda item: item["edges"].__setitem__(1, 900),
+			"hides a socket": lambda item: item.update(edges=[965, 1020], **{"in": [{**wire, "edge": [965, wire["edge"][1] + 20]} for wire in item["in"]], "out": [{**wire, "edge": [1020, wire["edge"][1] + 20]} for wire in item["out"]]}),
+			"not on the way between its two sockets": lambda item: [wire["edge"].__setitem__(1, wire["edge"][1] + 300) for wire in item["in"] + item["out"]],
+			"not on its bulb's trace": lambda item: item.update(reaches="gi.string-1.emitter.24"),
+		}
+		for message, change in cases.items():
+			with self.subTest(message), self.assertRaisesRegex(RuntimeError, message):
+				self.curator.gi_traces(seed=crossing(change))
+		without = copy.deepcopy(self.seed)
+		without["crossings"] = []
+		with self.assertRaisesRegex(RuntimeError, "crossing that is not its own"):
+			self.curator.gi_traces(seed=without)
+
+	def test_the_crossing_is_the_one_the_second_reader_measured(self) -> None:
+		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not root:
+			self.skipTest("review-artifacts root is not configured")
+		reads = load_json(Path(root) / self.curator.PLAYFIELD_EVIDENCE_DIRECTORY / "strut-and-opening-reads.json")
+		(crossing,) = self.seed["crossings"]
+		read = reads[self.seed["views"][crossing["view"]]["file"]]
+		for name, entering, leaving in zip(("upper", "lower"), crossing["in"], crossing["out"]):
+			self.assertEqual(name, entering["from_lug"])
+			self.assertTrue(read[name]["from"].startswith(f"{name} lug"))
+			self.assertEqual(read[name]["left_edge"], entering["edge"])
+			self.assertEqual(read[name]["right_edge"], leaving["edge"])
+		self.assertTrue(read["upper"]["goes_to"].startswith("right lug"))
+		self.assertTrue(crossing["out"][0]["lug"].startswith("right"))
+
+	def test_the_empty_opening_at_the_rear_right_has_no_bulb(self) -> None:
+		(vacant,) = self.seed["views"]["post-38-underside-rear"]["vacant"]
+		self.assertIn(vacant["scan"], [hole["pixel"] for hole in self.holes["other_socket_size_holes"]])
+		positions = copy.deepcopy(self.curator.GI_POSITIONS)
+		positions[0][20] = (0.726476, 0.074712)
+		seed = copy.deepcopy(self.seed)
+		seed["traces"].append({**self.trace(seed, "gi.string-1.emitter.19"), "placement": "gi.string-1.emitter.20", "corroborated_by": [{"observation": "none"}]})
+		with self.assertRaisesRegex(RuntimeError, "vacant"):
+			self.curator.gi_traces(positions, seed)
+
+	def test_the_excerpt_lists_the_seeds_traces(self) -> None:
+		text = (ROOT / "evidence/excerpts/williams.bram-stoker-s-dracula.1993/production-playfield-photographs.md").read_text(encoding="utf-8")
+		short = lambda placement: placement.replace("gi.string-", "").replace(".emitter", "")
+		for trace in self.seed["traces"]:
+			basis = trace["basis"] + (", joint hidden" if trace.get("joint_hidden") else "")
+			self.assertIn(f"| {short(trace['placement'])} | {basis} | {short(trace.get('from', ''))} |", text)
+			self.assertIn(trace["shows"], text)
+
+	def test_the_trace_seed_names_retained_photographs_and_posts(self) -> None:
+		self.assertEqual(self.curator.PLAYFIELD_EVIDENCE_MANIFEST_SHA256, self.seed["manifest_sha256"])
+		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not root:
+			self.skipTest("review-artifacts root is not configured")
+		folder = Path(root) / self.curator.PLAYFIELD_EVIDENCE_DIRECTORY
+		names = {name for trace in self.seed["traces"] for name in trace["photographs"]} | {view["file"] for view in self.seed["views"].values()}
+		self.assertEqual(set(), {name for name in names if not (folder / name).is_file()})
+		posts = {post["post"] for post in load_json(folder / "owner-reports.json")["posts"]}
+		cited = {number for trace in self.seed["traces"] for item in trace.get("corroborated_by", []) for number in item.get("posts", [])}
+		self.assertTrue(cited)
+		self.assertEqual(set(), cited - posts)
+
+	def test_lamp_17_has_two_bulbs_at_the_photographs_mean(self) -> None:
+		lamp = next(item for item in load_json(DEFINITION_PATH)["outputs"] if item["id"] == "lamp.matrix-17")
+		placements = lamp["spatial"]["placements"]
+		self.assertEqual(2, lamp["physical"]["quantity"])
+		self.assertIn(self.curator.PLAYFIELD_SOURCE, lamp["provenance"]["source_refs"])
+		self.assertEqual(["lamp.matrix-17.emitter", "lamp.matrix-17.emitter.2"], [item["id"] for item in placements])
+		for item in placements:
+			self.assertIn(self.curator.PLAYFIELD_SOURCE, item["provenance"]["source_refs"])
+		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not root:
+			self.skipTest("review-artifacts root is not configured")
+		measured = load_json(Path(root) / self.curator.PLAYFIELD_EVIDENCE_DIRECTORY / "lamp17-bulbs.json")
+		self.assertEqual(measured["mean"], [[item["x"], item["y"]] for item in placements])
+
+
+class DraculaRuntimeEvidenceTests(unittest.TestCase):
+	def test_the_rom_pairs_each_public_string_with_its_wires(self) -> None:
+		runtime = load_json(RUNTIME_PATH)["runtime"]
+		self.assertEqual("drac_l1", runtime["game"])
+		labels = [item["label"] for item in runtime["observations"]["named_action_observations"]]
+		for address, wires in enumerate(("WHT-BRN BRN", "WHT-ORN ORN", "WHT-YEL YEL", "WHT-GRN GRN", "WHT-VIO VIO")):
+			(label,) = [text for text in labels if f"({wires})" in text]
+			self.assertTrue(label.endswith(f"public GI {address} alone"), label)
+		(run,) = runtime["raw_runs"]
+		self.assertEqual(hashlib.sha256(SCENARIO_PATH.read_bytes()).hexdigest(), run["scenario_sha256"])
+
+	def test_the_retained_run_reproduces_the_evidence(self) -> None:
+		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not root:
+			self.skipTest("review-artifacts root is not configured")
+		import dracula_runtime_evidence as builder
+		from pinmame_game_defs.jsonio import canonical_bytes
+
+		self.assertEqual(canonical_bytes(builder.build(Path(root))), RUNTIME_PATH.read_bytes())
+
+
 class DraculaRetainedEvidenceTests(unittest.TestCase):
 	def _review_artifacts(self) -> Path:
 		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
@@ -411,8 +704,11 @@ class DraculaRetainedEvidenceTests(unittest.TestCase):
 		import curate_dracula as curator
 		from build_external_evidence_manifest import check_manifest
 
-		directory = self._review_artifacts() / curator.PHYSICAL_EVIDENCE_DIRECTORY
-		self.assertEqual(curator.PHYSICAL_EVIDENCE_MANIFEST_SHA256, check_manifest(directory, "drac_l1"))
+		for relative, digest in (
+			(curator.PHYSICAL_EVIDENCE_DIRECTORY, curator.PHYSICAL_EVIDENCE_MANIFEST_SHA256),
+			(curator.PLAYFIELD_EVIDENCE_DIRECTORY, curator.PLAYFIELD_EVIDENCE_MANIFEST_SHA256),
+		):
+			self.assertEqual(digest, check_manifest(self._review_artifacts() / relative, "drac_l1"))
 
 
 class DraculaRetainedTableTests(unittest.TestCase):
@@ -496,6 +792,24 @@ class DraculaRetainedTableTests(unittest.TestCase):
 			(placement,) = self.lamps[address]["spatial"]["placements"]
 			self.assertEqual(position, (placement["x"], placement["y"]), address)
 			self.assertEqual("playfield back panel", self.lamps[address]["physical"]["location"], address)
+
+	def test_the_gi_bulbs_are_the_tables_three_collections_regrouped(self) -> None:
+		collections = {item["name"].lower(): item["items"] for item in load_json(self.extraction / "collections.json")}
+		lights = {}
+		for name in ("gibot", "gitop", "gimid"):
+			for item in collections[name]:
+				center = self._item(f"Light.{item}")["center"]
+				lights[self._normalized(center["x"], center["y"])] = name
+		self.assertEqual(38, len(lights))
+		gi = bindings(self.definition, "outputs", "pinmame.output.gi")
+		bumpers = {f"gi.string-2.emitter.{number}" for number in (25, 26, 27)}
+		placed = {(p["x"], p["y"]): address for address in (0, 1, 2) for p in gi[address]["spatial"]["placements"] if p["id"] not in bumpers}
+		# One light stands over an opening that holds no bulb.
+		self.assertEqual({(0.726476, 0.074712)}, set(lights) - set(placed))
+		self.assertEqual(set(), set(placed) - set(lights))
+		# The script follows the manual's names, so its lower collection hangs on public 0; the harness puts it on 2.
+		self.assertRegex(self.script, r"(?i)case 0\s*:?\s*\n?\s*for each bulb in gibot")
+		self.assertEqual({2}, {placed[point] for point, name in lights.items() if name == "gibot" and point in placed})
 
 	def test_flasher_19_drives_a_light_at_each_three_bank(self) -> None:
 		self.assertRegex(self.script, r'SolModCallback\(19\) = "Flasher19"')

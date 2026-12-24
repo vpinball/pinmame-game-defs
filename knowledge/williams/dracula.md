@@ -1,10 +1,8 @@
 # Bram Stoker's Dracula (Williams, 1993)
 
-Coverage: **partial** on one count, an unresolved conflict over flasher 19's playfield bulb
-count (`conflict.flasher-19-playfield-bulb-count`, see Flashers). Every other dimension is
-validated, and every placement the manual's factory location drawings can check is checked
-against them (see Spatial checks for the exclusions and measurements). One
-wiring disagreement about solenoids 33-36 is recorded as an ignored conflict
+Coverage: **author ready**. Every dimension is validated, and every placement the manual's factory
+location drawings can check is checked against them (see Spatial checks for the exclusions and
+measurements). One wiring disagreement about solenoids 33-36 is recorded as an ignored conflict
 (`conflict.upper-flipper-circuit-side-naming`), because it cannot change a recreation. See
 `reports/spatial/williams/bram-stoker-s-dracula-1993.md` for the full audit.
 
@@ -29,7 +27,7 @@ by Bally Kiss, Bally The Addams Family, and Williams Star Trek: The Next Generat
 ## Physical devices
 
 Switch, lamp/GI, and controlled-device records are in the adjacent machine definition
-(`machines/partial/williams/bram-stoker-s-dracula-1993.json`). The full manual
+(`machines/author-ready/williams/bram-stoker-s-dracula-1993.json`). The full manual
 transcription is retained at `external:pinmame-review-artifacts/dracula/manual-
 transcription.md`, and per-table excerpts are committed at
 `evidence/excerpts/williams.bram-stoker-s-dracula.1993/`.
@@ -250,16 +248,16 @@ and two arrows ending on either side of the coffin, where IPDB picture 12459 sho
 flanking a cross on the coffin's head piece. The table models only `F17_Dome` and drives it for
 every bulb, so the two coffin domes are measured on the drawing.
 
-Flasher 19 (3-Bank's / House) is the record's one open question. Its House bulb is in the
-backbox. The solenoid drawing prints two callouts 19 on the playfield, one beside the middle
-3-bank and one at the left edge behind the left 3-bank, and the retained known-working script
-drives a light at each (`F19a`, `F19`); every other flasher's callouts match its 3-8 count. But
-the 3-8 table prints `(1) #89` for the playfield function, and the Williams tech chart repeats it
-(`#89(1)`). The record places both drawn sockets and counts three bulbs, and
-`conflict.flasher-19-playfield-bulb-count` keeps the count unresolved. A table author should treat
-the left 3-bank flash as possibly absent on a production machine. Settling it needs a production
-machine: in the flasher test (T.5), watch whether the bulb behind the left 3-bank fires with the
-one at the middle 3-bank when solenoid 19 is selected.
+Flasher 19 (3-Bank's / House) lights three bulbs: one behind the left 3-bank, one behind the middle
+3-bank, and House in the backbox. The solenoid drawing prints two callouts 19 on the playfield and
+the retained known-working script drives a light at each (`F19a`, `F19`), but the 3-8 table prints
+`(1) #89` for the playfield function and the Williams tech chart repeats it. A production machine's
+playfield swap, photographed stage by stage, settles it. The bare playfield has an opening of a
+flasher's size at both places; both are still empty when only the lamp and general-illumination
+harness is fitted; on the old playfield the left one carries a flasher socket like the Asylum
+flasher's, with a black-orange lead (flasher 19's drive colour) running towards it, and the middle
+one holds a large replacement LED behind the targets. The manual's count is one short; the #89 bulb
+type is the manual's.
 
 ## Backbox and cabinet devices
 
@@ -268,6 +266,13 @@ A-15896-1 is the Launch Ball button assembly that also carries lamp 87, the swit
 prints it below the playfield outline at the cabinet's right front corner, and PinMAME's
 `drac.c` lists `swLaunch` among its cabinet switches. The retained script asserts it from the
 plunger key.
+
+## Dracula Face insert
+
+Lamp 17, the large starburst insert, is lit by two bulbs: photographs of three production undersides
+show two bracketed sockets over it, joined in parallel on the lamp's own wires. The definition places
+both, at the mean of their positions on the three machines; the hand-bent brackets put them up to
+half an inch apart from one machine to the next. Light the whole insert from both.
 
 ## Playfield back panel
 
@@ -292,14 +297,44 @@ verbatim from both pages.
 
 ## General illumination
 
-GI strings 3 and 4 are backbox-only circuits (string 4 additionally reaches a cabinet
-bulb through J119) with no playfield voltage or drive connection printed anywhere,
-matching the retained script's `GIUpdate2`, which drives a single non-playfield bulb
-(`gibg4`/`gibg5`) for each rather than a playfield light collection. GI strings 0-2 (Lower/
-Upper/Center Playfield) drive the retained table's `GIBOT`/`GITOP`/`GIMID` collections
-exactly, with zero script-vs-manual disagreement — unlike Williams Tales of the Arabian
-Nights or Bally Theatre of Magic, both of which found a genuine GI script-vs-manual
-conflict.
+The names the manual gives the strings are misleading, and a table that follows them lights the wrong
+bulbs. What the machine does:
+
+| Public G.I. | Heavy feed wires | ROM name (T.6) | Manual name | Playfield bulbs |
+| --- | --- | --- | --- | --- |
+| 0 | brown, white-brown | Plyfld.A/Insert.A | Lower Playfield / Insert | 16, the rear and upper right: top lane guides, left rear corner, coffin area, right wall down to the middle |
+| 1 | orange, white-orange | Plyfld.B/Insert.B | Upper Playfield / Insert | 10: left wall down to the left 3-bank, middle 3-bank, beside the right jet bumper, three jet bumpers |
+| 2 | yellow, white-yellow | Plyfld.C/Insert.C | Center Playfield / Insert | 14: slingshots, lower lanes, lower side walls, moon insert beside the "Dracula" logo |
+| 3 | green, white-green | Insert | Insert | none (backbox) |
+| 4 | violet, white-violet | Insert | Insert | none (backbox, and the coin door's two or three lamps through J119) |
+
+The ROM's G.I. test names each circuit's wires while it steps that public string's brightness, and the
+manual's own 3-8 table prints each circuit's striped colour. Photographs of production undersides show where each
+heavy pair is soldered; from there thin plain yellow jumpers run to the neighbouring sockets, whatever
+the string, so a yellow jumper is no sign of the yellow string. Owners' fault reports agree: with the
+brown string out, the lane guides, the coffin and the end of the shooter ramp go dark and the flipper
+area stays lit; with fuse F109 blown, the left 3-bank, the jet bumpers and the middle 3-bank go dark
+together.
+
+The retained table's `GIUpdate2` follows the manual's names: public 0 drives `GIBOT` (the lower
+playfield), public 1 `GITOP` (everything at the rear) and public 2 `GIMID` (the 3-banks, the lower
+right wall and the moon). Regroup those lights as in the table above. It also has no light for the
+three jet-bumper bulbs, which sit inside the bumpers and are placed at their centres. Of its other
+38 lights 37 stand on real sockets: 35 on an opening of the bare playfield, one behind the middle 3-bank's
+slot, one at the moon insert. The last, at the rear right (0.7265, 0.0747), stands over an opening that is
+empty in the photographs, beside two fitted neighbours: leave it out.
+
+GI strings 3 and 4 have no playfield voltage or drive connection printed anywhere (3 feeds the backbox,
+4 the backbox and the coin door, whose assembly list on page 2-40 has two or three lamps depending on the door), and the retained script drives a single non-playfield bulb (`gibg4`/`gibg5`) for each.
+
+Each playfield bulb's string is traced bulb by bulb, from the socket where its string's heavy pair ends
+along the jumpers, in `tools/seeds/williams/bram-stoker-s-dracula-1993-gi-traces.json`. The right wall is
+the place to watch: its four upper bulbs and the one beside lamp 16's insert look like orange bulbs, next
+to the orange feed at the right jet bumper, but hang on the brown string's second feed.
+
+Bulbs that changed string keep their position but have new placement numbers; the numbers they had
+under the old grouping (string 1's 1-8, string 2's 3-17, 19 and 20, string 3's
+2-5) are retired. String 1 has no number 20.
 
 ## Spatial checks
 
@@ -314,11 +349,8 @@ the moving carrier, and the back-panel lamps 58 and 61-63 are drawn only in the 
 inset elevation, not on the playfield plan. Two placements are drawing measurements: flasher 17's
 coffin domes.
 
-## Unresolved questions
+## Open detail
 
-- Flasher 19's playfield bulb count, one or two (`conflict.flasher-19-playfield-bulb-count`, see
-  Flashers). It keeps the record partial. The flasher test on a production machine, or a
-  photograph of the wiring from J126-3, settles it.
 - `conflict.upper-flipper-circuit-side-naming` stays recorded as ignored (see Repurposed
   upper-flipper circuits): the cross-machine evidence settles which circuit each address drives,
   and a photograph or continuity check of a production Dracula harness at J902 would confirm the
@@ -350,6 +382,15 @@ coffin domes.
   circuit drives each of solenoids 33-36, quoting each other machine's rows verbatim with the
   SHA-256 of the excerpt they come from in
   `evidence/excerpts/williams.bram-stoker-s-dracula.1993/fliptronic-ii-upper-circuits.md`.
+- `human-review.dracula-production-playfields-2026-12-24`: photographs of production undersides and
+  a playfield swap, and owners' posts, from Pinside, retained under `review-artifacts/dracula/`
+  (`production-playfields-2026-12-24/`); what they show is in
+  `evidence/excerpts/williams.bram-stoker-s-dracula.1993/production-playfield-photographs.md`.
+- `human-review.dracula-playfield-scan-holes-2026-12-24`: the openings of a bare factory playfield,
+  listed by script from a flat scan (`playfield-scan/` beside the photographs) and tied to the G.I.
+  and flasher bulbs in `tools/seeds/williams/bram-stoker-s-dracula-1993-playfield-holes.json`.
+- `runtime.dracula.drac-l1.gi-test`: the ROM's own G.I. test,
+  `evidence/runtime/wpc-fliptronic/dracula-drac_l1-gi-test.json`.
 - Manual excerpts added on 2026-10-23: the Lamp Locations drawing (2-44), the A-16266
   Coil Magnet & Screw Assembly page (2-27) with the game story, the A-16399 Back Panel & Decal
   Assembly (2-39), the Flashlamp Wiring page (3-9) and the Fliptronic II Flipper Circuits page

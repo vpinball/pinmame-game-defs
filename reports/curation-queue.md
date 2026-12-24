@@ -187,7 +187,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 181 | 1993 | Wipe Out | Gottlieb | partial | 13% |
 | 182 | 1993 | Bushido | Inder/Spinball (Spain) | partial | 13% |
 | 183 | 1993 | Addams Family Values (Coin Dropper) (L-4) | Williams | partial | 13% |
-| 184 | 1993 | Bram Stoker's Dracula | Williams | partial | 94% |
+| 184 | 1993 | Bram Stoker's Dracula | Williams | author_ready | 100% |
 | 185 | 1993 | Indiana Jones: The Pinball Adventure | Williams | author_ready | 100% |
 | 186 | 1993 | Star Trek: The Next Generation | Williams | author_ready | 100% |
 | 187 | 1993 | White Water | Williams | partial | 94% |

@@ -47,4 +47,5 @@ Supply `J107-6`, `Red-White`, common to every box. Drives:
   2-45) prints two callouts 19 on the playfield, one beside the middle 3-bank and one behind the left
   3-bank. The 3-8 table prints `(1) #89` for that playfield function; the drawing's two callouts, and the
   two lights the retained known-working script drives there, give two. This page gives no count, so it
-  does not settle which; the record holds the disagreement as an unresolved conflict.
+  does not settle which; the two callouts, the photographs and an owner's report of flashes at both banks do
+  (`production-playfield-photographs.md`).

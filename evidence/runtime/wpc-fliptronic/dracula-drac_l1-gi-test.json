@@ -1,0 +1,233 @@
+{
+  "driver_ids": [
+    "drac_l1"
+  ],
+  "extractor": {
+    "id": "tools/dracula_runtime_evidence.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "williams.bram-stoker-s-dracula.1993"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python -B tools/run_pinmame_harness.py --library <pinned-pinmame64.dll> --game drac_l1 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --scenario tools/harness-scenarios/wpc-fliptronic/drac-gi-test.json --dmd-dir <external-dmd-dir> --watch-switch 5 --watch-switch 7 --watch-switch 8 --watch-switch 22 --output <external-run.json>. T.6 in stop mode first steps all illumination through its brightness levels, then each circuit in turn; while a circuit is selected its brightness steps change that one public G.I. output alone, and the step that selects the next circuit can change both.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+      "sha256": "dfcd9f9407dcb4e107d6ea066ceaccdb07333b552cd30fc1bfc491a385a4dead"
+    },
+    "game": "drac_l1",
+    "observations": {
+      "diagnostic_snapshots": [
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "PRESS \"ENTER\" / FOR MAIN MENU",
+          "label": "Enter 3 (past the game identification)",
+          "nonzero_pixels": 351,
+          "pixel_sha256": "b3a0e2af246e7814c11b78c7f471effa1b4f3249f36572bfab34701c6f350751"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "All Illumination / T.6 BRIGHT=2 STOP",
+          "label": "T.6 step 1, frame 2",
+          "nonzero_pixels": 373,
+          "pixel_sha256": "6aa1df04e964d2b3258562879b917271c2141b4444b88263cde8ba6c39a8fd31"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "1,Plyfld.A/Insert.A / T.6 BRIGHT=2 STOP / WHT-BRN BRN",
+          "label": "T.6 step 9, frame 2",
+          "nonzero_pixels": 564,
+          "pixel_sha256": "2f91b9b3c9d3af3faee7041a386344d5c6b56809462f90c179016e60446c0ad0"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "2,Plyfld.B/Insert.B / T.6 BRIGHT=2 STOP / WHT-ORN ORN",
+          "label": "T.6 step 17, frame 2",
+          "nonzero_pixels": 565,
+          "pixel_sha256": "993dda5e82475519cce0bf591f1fea95de726c1eeb05d34bc8d2a0c640a42b53"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "3,Plyfld.C/Insert.C / T.6 BRIGHT=2 STOP / WHT-YEL YEL",
+          "label": "T.6 step 25, frame 2",
+          "nonzero_pixels": 526,
+          "pixel_sha256": "ddebe5041cf9d77aca9212a2fa6468a94fbd3539e0627ff1f8869dfe71ace75d"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "4,Insert / T.6 BRIGHT=2 STOP / WHT-GRN GRN",
+          "label": "T.6 step 33, frame 2",
+          "nonzero_pixels": 442,
+          "pixel_sha256": "1c90f167fc73fce55a3ac95c303513d801db4d08d926247968de7f2afb50f278"
+        },
+        {
+          "active_solenoid_addresses": [
+            31
+          ],
+          "display_index": 0,
+          "interpreted_text": "5,Insert / T.6 BRIGHT=2 STOP / WHT-VIO VIO",
+          "label": "T.6 step 41, frame 2",
+          "nonzero_pixels": 421,
+          "pixel_sha256": "c543e5e909449da3c800e84d90d8b4ba38f1ad16bfb70e98d889539814cc48bb"
+        }
+      ],
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.6 All Illumination steps the brightness of public GI 0, 1, 2, 3 and 4 together",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.6 1,Plyfld.A/Insert.A (WHT-BRN BRN): Up steps the brightness of public GI 0 alone",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.6 2,Plyfld.B/Insert.B (WHT-ORN ORN): Up steps the brightness of public GI 1 alone",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.6 3,Plyfld.C/Insert.C (WHT-YEL YEL): Up steps the brightness of public GI 2 alone",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.6 4,Insert (WHT-GRN GRN): Up steps the brightness of public GI 3 alone",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            7
+          ],
+          "input_address": 7,
+          "input_kind": "switch",
+          "label": "T.6 5,Insert (WHT-VIO VIO): Up steps the brightness of public GI 4 alone",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        }
+      ],
+      "solenoid_addresses_seen": [
+        1,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        25,
+        28,
+        31,
+        33,
+        34,
+        35
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 161,
+        "initial_switches": [
+          {
+            "state": 0,
+            "switch": 22
+          }
+        ],
+        "name": "drac_l1-gi-test",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory, so the ROM restored its factory settings before the scenario left the message loop with Escape",
+        "retained_from": "external:pinmame-review-artifacts/dracula/harness/gi-test/drac_l1/run.json",
+        "scenario_path": "tools/harness-scenarios/wpc-fliptronic/drac-gi-test.json",
+        "scenario_sha256": "effa48a5bca25d97c86386d4dd296940dfb0fdc6a6370e07ab8131829de56011",
+        "self_test_pulses": 0,
+        "sha256": "82e8268c832efc623aeeee0e133fb4cd64fd799f55ae911fedf87542a61f5137",
+        "snapshot_count": 162,
+        "watch_switches": [
+          5,
+          7,
+          8,
+          22
+        ]
+      }
+    ],
+    "rom_archive_sha256": "4aeb9bea019f5a553529b876c932506b9d9f2b9f1d1fd85d5f6c7aa7559e7156"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. The runner can checkpoint only segment-display text, so the DMD service-menu navigation is counted pulses; every diagnostic snapshot's interpreted_text is the curator's visual reading of its retained DMD frame, identified by its pixel SHA-256. The exact external directory manifest (built by tools/build_external_evidence_manifest.py) lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes. Exact external directory manifest gi-test/drac_l1/manifest.json SHA-256 600ae820272b14782bfa27a81165a897fe44c56b46e7067eb1cff74366a1629d.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/dracula/harness/gi-test/drac_l1",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
+    "sha256": "82e8268c832efc623aeeee0e133fb4cd64fd799f55ae911fedf87542a61f5137"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

@@ -57,7 +57,7 @@ The three photographs were fetched as raw bytes from Wayback Machine captures of
   bulb (item 7) beside the coil, and with the lamp drawing's row of inserts along the mist path. The page
   is an owner's account, a lead rather than an authority; it settles nothing the manual does not already
   show.
-- **Flasher 19's playfield bulb count (not settled).** The tech chart's Solenoid/Flasher Table, whose
+- **Flasher 19's playfield bulb count on the tech chart.** The tech chart's Solenoid/Flasher Table, whose
   Flashlamp Type columns are headed `Playfield` and `Insert`, prints the row as `pdftotext -layout`
   extracts it from the text layer, up to its last flashlamp cell (the rest of that text line belongs to
   the chart's switch matrix):
@@ -67,5 +67,7 @@ The three photographs were fetched as raw bytes from Wayback Machine captures of
   It counts one #89 on the playfield, as the manual's 3-8 table does, and may be copied from it. Its
   other flasher rows match the callouts the 2-45 drawing prints (#906(3) for 17, #906(1) for 18,
   #89(1) #906(1) for 20 on the playfield, #89(2) for 21, one bulb each for 22, 23 and 24); only row 19
-  counts fewer playfield bulbs than the drawing's two callouts 19. None of the photographs shows what
-  drives the bulbs behind either 3-bank.
+  counts fewer playfield bulbs than the drawing's two callouts 19. None of these photographs shows what
+  drives the bulbs behind either 3-bank. The count of two rests on the drawing's two callouts, the wiring and sockets in
+  `production-playfield-photographs.md` (where the left joint and the middle bulb's base are hidden) and the owner's
+  post 1622503 quoted there, taken together.
