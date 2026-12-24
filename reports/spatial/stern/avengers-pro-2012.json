@@ -1,0 +1,6622 @@
+{
+  "coordinate_convention": "x 0 left / 1 right; y 0 rear / 1 apron, player view; the outline of the board on the Limited Edition's plan of the holes; three decimals",
+  "counts": {
+    "devices": {
+      "gi": 1,
+      "lamp": 68,
+      "solenoid": 30,
+      "switch": 50
+    },
+    "observed": 49,
+    "placements": 178
+  },
+  "decision": "partial",
+  "format": "pinmame-spatial-blockers",
+  "machine_id": "stern.avengers-pro.2012",
+  "manual_sha256": "fdabec154947bc814d1b172fe68e91ad440780282c759f71668cfe7754f50031",
+  "not_applicable": {
+    "device.coin-meter": "cabinet_or_service",
+    "device.shaker-motor": "cabinet_or_service",
+    "lamp.start-button": "cabinet_or_service",
+    "lamp.tournament-start": "cabinet_or_service",
+    "lamp.unused-40": "unused",
+    "lamp.unused-56": "unused",
+    "lamp.unused-59": "unused",
+    "lamp.unused-64": "unused",
+    "lamp.unused-72": "unused",
+    "lamp.unused-74": "unused",
+    "lamp.unused-76": "unused",
+    "lamp.unused-77": "unused",
+    "lamp.unused-79": "unused",
+    "lamp.unused-80": "unused",
+    "switch.center-coin-chute": "cabinet_or_service",
+    "switch.coin-door-back-button": "cabinet_or_service",
+    "switch.coin-door-minus-button": "cabinet_or_service",
+    "switch.coin-door-plus-button": "cabinet_or_service",
+    "switch.coin-door-select-button": "cabinet_or_service",
+    "switch.dip-1": "dip_switch",
+    "switch.dip-2": "dip_switch",
+    "switch.dip-3": "dip_switch",
+    "switch.dip-4": "dip_switch",
+    "switch.dip-5": "dip_switch",
+    "switch.dip-6": "dip_switch",
+    "switch.dip-7": "dip_switch",
+    "switch.dip-8": "dip_switch",
+    "switch.fifth-coin-chute": "cabinet_or_service",
+    "switch.fourth-coin-chute": "cabinet_or_service",
+    "switch.left-coin-chute": "cabinet_or_service",
+    "switch.left-flipper-button": "cabinet_or_service",
+    "switch.pendulum-tilt": "cabinet_or_service",
+    "switch.right-coin-chute": "cabinet_or_service",
+    "switch.right-flipper-button": "cabinet_or_service",
+    "switch.slam-tilt": "cabinet_or_service",
+    "switch.start": "cabinet_or_service",
+    "switch.ticket-notch": "cabinet_or_service",
+    "switch.tournament-start": "cabinet_or_service",
+    "switch.unused-dedicated-switch-d13": "unused",
+    "switch.unused-dedicated-switch-d14": "unused",
+    "switch.unused-dedicated-switch-d15": "unused",
+    "switch.unused-dedicated-switch-d16": "unused",
+    "switch.unused-dedicated-switch-d20": "unused",
+    "switch.unused-dedicated-switch-d6": "unused",
+    "switch.unused-dedicated-switch-d7": "unused",
+    "switch.unused-dedicated-switch-d8": "unused",
+    "switch.unused-matrix-switch-17": "unused",
+    "switch.unused-matrix-switch-37": "unused",
+    "switch.unused-matrix-switch-38": "unused",
+    "switch.unused-matrix-switch-39": "unused",
+    "switch.unused-matrix-switch-40": "unused",
+    "switch.unused-matrix-switch-5": "unused",
+    "switch.unused-matrix-switch-56": "unused",
+    "switch.unused-matrix-switch-58": "unused",
+    "switch.unused-matrix-switch-59": "unused",
+    "switch.unused-matrix-switch-6": "unused",
+    "switch.unused-matrix-switch-60": "unused",
+    "switch.unused-matrix-switch-64": "unused",
+    "switch.unused-matrix-switch-8": "unused",
+    "switch.unused-matrix-switch-9": "unused",
+    "virtual.game-on": "virtual",
+    "virtual.unpopulated-le-channel-53": "virtual",
+    "virtual.unpopulated-le-channel-54": "virtual"
+  },
+  "notes": [
+    "The frame is the plan of the holes in the Limited Edition's manual (PDF page 117), because the Pro's own maps print labels over the holes. The Pro's coil and lamp maps repeat it hole for hole within the limits given here, except at lamps 24 to 28, 31 to 36 and the right orbit slot.",
+    "The two editions number their lamps differently. A read of `plan`, `top-view` or `bottom-view` carries the Limited Edition's number.",
+    "The Pro's maps draw the inserts of lamps 31 to 36 half an inch to an inch further to the rear than two photographs of a Pro. The Limited Edition's plan agrees with the photographs, so these six do not use the Pro's maps.",
+    "The Pro's inserts 24 to 27 stand where the Pro's own maps and two photographs of a Pro have them, not where the Limited Edition has its lamps of that row and not where the retained table has them.",
+    "The switch map numbers the four THOR targets 1 to 4 from the rear. In the ROM, switch 1 stops lamp 14 blinking, 2 lamp 15 and 3 lamp 16. Switch 4 completes the row, so all four blink again, and lamp 17 is the one left for it. The lamp map has 14 at the front and 17 at the rear. The placements follow the ROM, as the retained table does.",
+    "The retained table lights lamp 47 between 50 and 51. The lamp map has 47 to 50 from left to right below the HULK targets, and in the ROM drop targets 52 to 55 light 47 to 50.",
+    "The working table swaps the switches of the left and right pop bumpers. The placements follow the switch and coil maps: 30 and output 9 left, 31 and output 10 right.",
+    "The retained table swaps lamps 37 and 38. The lamp matrix and the lamp map name 37 the upper one."
+  ],
+  "placements": [
+    {
+      "address": 0,
+      "basis": "the board's bulb hole beside the table's Light.GI_1, Light.GI_2",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.1",
+      "position": "gi-1",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.756,
+      "y": 0.798
+    },
+    {
+      "address": 0,
+      "basis": "the board's bulb hole beside the table's Light.GI_3, Light.GI_4",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.2",
+      "position": "gi-2",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.215,
+      "y": 0.819
+    },
+    {
+      "address": 0,
+      "basis": "the board's bulb hole beside the table's Light.GI_5, Light.GI_6",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.3",
+      "position": "gi-3",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.69,
+      "y": 0.819
+    },
+    {
+      "address": 0,
+      "basis": "the board's bulb hole beside the table's Light.GI_7, Light.GI_8",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.4",
+      "position": "gi-4",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.15,
+      "y": 0.798
+    },
+    {
+      "address": 0,
+      "basis": "the board's bulb hole beside the table's Light.GI_9, Light.GI_10",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.5",
+      "position": "gi-5",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.688,
+      "y": 0.75
+    },
+    {
+      "address": 0,
+      "basis": "the board's bulb hole beside the table's Light.GI_11, Light.GI_12",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.6",
+      "position": "gi-6",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.219,
+      "y": 0.751
+    },
+    {
+      "address": 0,
+      "basis": "the table's Light.GI_13, Light.GI_14",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.7",
+      "position": "gi-7",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964"
+      ],
+      "status": "observed",
+      "x": 0.198,
+      "y": 0.699
+    },
+    {
+      "address": 0,
+      "basis": "the board's bulb hole beside the table's Light.GI_15, Light.GI_16",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.8",
+      "position": "gi-8",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.727,
+      "y": 0.707
+    },
+    {
+      "address": 0,
+      "basis": "the table's Light.GI_17, Light.GI_18",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.9",
+      "position": "gi-9",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964"
+      ],
+      "status": "observed",
+      "x": 0.863,
+      "y": 0.604
+    },
+    {
+      "address": 0,
+      "basis": "the board's bulb hole beside the table's Light.GI_19, Light.GI_20",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.10",
+      "position": "gi-10",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.112,
+      "y": 0.602
+    },
+    {
+      "address": 0,
+      "basis": "the table's Light.GI_21, Light.GI_22",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.11",
+      "position": "gi-11",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964"
+      ],
+      "status": "observed",
+      "x": 0.931,
+      "y": 0.489
+    },
+    {
+      "address": 0,
+      "basis": "the board's bulb hole beside the table's Light.GI_23, Light.GI_24",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.12",
+      "position": "gi-12",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.043,
+      "y": 0.559
+    },
+    {
+      "address": 0,
+      "basis": "the table's Light.GI_25, Light.GI_26",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.13",
+      "position": "gi-13",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964"
+      ],
+      "status": "observed",
+      "x": 0.052,
+      "y": 0.489
+    },
+    {
+      "address": 0,
+      "basis": "the board's bulb hole beside the table's Light.GI_27, Light.GI_28",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.14",
+      "position": "gi-14",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.056,
+      "y": 0.413
+    },
+    {
+      "address": 0,
+      "basis": "the board's bulb hole beside the table's Light.GI_29, Light.GI_30",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.15",
+      "position": "gi-15",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.054,
+      "y": 0.371
+    },
+    {
+      "address": 0,
+      "basis": "the board's bulb hole beside the table's Light.GI_31, Light.GI_32",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.16",
+      "position": "gi-16",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.796,
+      "y": 0.336
+    },
+    {
+      "address": 0,
+      "basis": "the board's bulb hole beside the table's Light.GI_33, Light.GI_34",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.17",
+      "position": "gi-17",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.701,
+      "y": 0.284
+    },
+    {
+      "address": 0,
+      "basis": "the table's Light.GI_35, Light.GI_36",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.18",
+      "position": "gi-18",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964"
+      ],
+      "status": "observed",
+      "x": 0.954,
+      "y": 0.361
+    },
+    {
+      "address": 0,
+      "basis": "the table's Light.GI_37, Light.GI_38",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.19",
+      "position": "gi-19",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964"
+      ],
+      "status": "observed",
+      "x": 0.813,
+      "y": 0.022
+    },
+    {
+      "address": 0,
+      "basis": "the table's Light.GI_39, Light.GI_40",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.20",
+      "position": "gi-20",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964"
+      ],
+      "status": "observed",
+      "x": 0.953,
+      "y": 0.031
+    },
+    {
+      "address": 0,
+      "basis": "the table's Light.GI_41, Light.GI_42",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.21",
+      "position": "gi-21",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964"
+      ],
+      "status": "observed",
+      "x": 0.273,
+      "y": 0.087
+    },
+    {
+      "address": 0,
+      "basis": "the table's Light.GI_43, Light.GI_44",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.22",
+      "position": "gi-22",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964"
+      ],
+      "status": "observed",
+      "x": 0.513,
+      "y": 0.099
+    },
+    {
+      "address": 0,
+      "basis": "the table's Light.GI_45, Light.GI_46",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.23",
+      "position": "gi-23",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964"
+      ],
+      "status": "observed",
+      "x": 0.051,
+      "y": 0.023
+    },
+    {
+      "address": 0,
+      "basis": "the table's Light.GI_LaneGuide_1",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.24",
+      "position": "gi-24",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964"
+      ],
+      "status": "observed",
+      "x": 0.628,
+      "y": 0.124
+    },
+    {
+      "address": 0,
+      "basis": "the board's bulb hole beside the table's Light.GI_LaneGuide_2",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.25",
+      "position": "gi-25",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.722,
+      "y": 0.121
+    },
+    {
+      "address": 0,
+      "basis": "the board's bulb hole beside the table's Light.GI_LaneGuide_3",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.26",
+      "position": "gi-26",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.811,
+      "y": 0.121
+    },
+    {
+      "address": 0,
+      "basis": "the board's bulb hole beside the table's Light.GI_LaneGuide_4",
+      "device_id": "gi.general-illumination",
+      "group": "gi",
+      "placement_id": "gi.general-illumination.emitter.27",
+      "position": "gi-27",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.9,
+      "y": 0.121
+    },
+    {
+      "address": 3,
+      "basis": "measured in the register",
+      "device_id": "lamp.shoot-again",
+      "group": "lamp",
+      "placement_id": "lamp.shoot-again.emitter",
+      "position": "lamp-3",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.453,
+      "y": 0.865
+    },
+    {
+      "address": 4,
+      "basis": "measured in the register",
+      "device_id": "lamp.left-outlane",
+      "group": "lamp",
+      "placement_id": "lamp.left-outlane.emitter",
+      "position": "lamp-4",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.052,
+      "y": 0.715
+    },
+    {
+      "address": 5,
+      "basis": "measured in the register",
+      "device_id": "lamp.left-return-lane",
+      "group": "lamp",
+      "placement_id": "lamp.left-return-lane.emitter",
+      "position": "lamp-5",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.129,
+      "y": 0.695
+    },
+    {
+      "address": 6,
+      "basis": "measured in the register",
+      "device_id": "lamp.right-return-lane",
+      "group": "lamp",
+      "placement_id": "lamp.right-return-lane.emitter",
+      "position": "lamp-6",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.778,
+      "y": 0.696
+    },
+    {
+      "address": 7,
+      "basis": "measured in the register",
+      "device_id": "lamp.right-outlane",
+      "group": "lamp",
+      "placement_id": "lamp.right-outlane.emitter",
+      "position": "lamp-7",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.853,
+      "y": 0.716
+    },
+    {
+      "address": 8,
+      "basis": "measured in the register",
+      "device_id": "lamp.captain-america",
+      "group": "lamp",
+      "placement_id": "lamp.captain-america.emitter",
+      "position": "lamp-8",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.453,
+      "y": 0.669
+    },
+    {
+      "address": 9,
+      "basis": "measured in the register",
+      "device_id": "lamp.thor",
+      "group": "lamp",
+      "placement_id": "lamp.thor.emitter",
+      "position": "lamp-9",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.54,
+      "y": 0.691
+    },
+    {
+      "address": 10,
+      "basis": "measured in the register",
+      "device_id": "lamp.hawkeye",
+      "group": "lamp",
+      "placement_id": "lamp.hawkeye.emitter",
+      "position": "lamp-10",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.54,
+      "y": 0.736
+    },
+    {
+      "address": 11,
+      "basis": "measured in the register",
+      "device_id": "lamp.hulk",
+      "group": "lamp",
+      "placement_id": "lamp.hulk.emitter",
+      "position": "lamp-11",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.454,
+      "y": 0.759
+    },
+    {
+      "address": 12,
+      "basis": "measured in the register",
+      "device_id": "lamp.black-widow",
+      "group": "lamp",
+      "placement_id": "lamp.black-widow.emitter",
+      "position": "lamp-12",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.367,
+      "y": 0.736
+    },
+    {
+      "address": 13,
+      "basis": "measured in the register",
+      "device_id": "lamp.iron-man",
+      "group": "lamp",
+      "placement_id": "lamp.iron-man.emitter",
+      "position": "lamp-13",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.367,
+      "y": 0.691
+    },
+    {
+      "address": 14,
+      "basis": "measured in the register",
+      "device_id": "lamp.t-hor",
+      "group": "lamp",
+      "placement_id": "lamp.t-hor.emitter",
+      "position": "lamp-14",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.188,
+      "y": 0.551
+    },
+    {
+      "address": 15,
+      "basis": "measured in the register",
+      "device_id": "lamp.t-h-or",
+      "group": "lamp",
+      "placement_id": "lamp.t-h-or.emitter",
+      "position": "lamp-15",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.188,
+      "y": 0.524
+    },
+    {
+      "address": 16,
+      "basis": "measured in the register",
+      "device_id": "lamp.th-o-r",
+      "group": "lamp",
+      "placement_id": "lamp.th-o-r.emitter",
+      "position": "lamp-16",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.188,
+      "y": 0.496
+    },
+    {
+      "address": 17,
+      "basis": "measured in the register",
+      "device_id": "lamp.tho-r",
+      "group": "lamp",
+      "placement_id": "lamp.tho-r.emitter",
+      "position": "lamp-17",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.188,
+      "y": 0.469
+    },
+    {
+      "address": 18,
+      "basis": "measured in the register",
+      "device_id": "lamp.hawkeye-1-bottom",
+      "group": "lamp",
+      "placement_id": "lamp.hawkeye-1-bottom.emitter",
+      "position": "lamp-18",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.161,
+      "y": 0.424
+    },
+    {
+      "address": 19,
+      "basis": "measured in the register",
+      "device_id": "lamp.hawkeye-2",
+      "group": "lamp",
+      "placement_id": "lamp.hawkeye-2.emitter",
+      "position": "lamp-19",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.145,
+      "y": 0.394
+    },
+    {
+      "address": 20,
+      "basis": "measured in the register",
+      "device_id": "lamp.hawkeye-3",
+      "group": "lamp",
+      "placement_id": "lamp.hawkeye-3.emitter",
+      "position": "lamp-20",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.115,
+      "y": 0.358
+    },
+    {
+      "address": 21,
+      "basis": "measured in the register",
+      "device_id": "lamp.hawkeye-4",
+      "group": "lamp",
+      "placement_id": "lamp.hawkeye-4.emitter",
+      "position": "lamp-21",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.101,
+      "y": 0.325
+    },
+    {
+      "address": 22,
+      "basis": "measured in the register",
+      "device_id": "lamp.left-orbit-purple",
+      "group": "lamp",
+      "placement_id": "lamp.left-orbit-purple.emitter",
+      "position": "lamp-22",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.072,
+      "y": 0.276
+    },
+    {
+      "address": 23,
+      "basis": "measured in the register",
+      "device_id": "lamp.tesseract-standup",
+      "group": "lamp",
+      "placement_id": "lamp.tesseract-standup.emitter",
+      "position": "lamp-23",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.145,
+      "y": 0.32
+    },
+    {
+      "address": 24,
+      "basis": "measured in the register",
+      "device_id": "lamp.captain-america-1-bottom",
+      "group": "lamp",
+      "placement_id": "lamp.captain-america-1-bottom.emitter",
+      "position": "lamp-24",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.199,
+      "y": 0.314
+    },
+    {
+      "address": 25,
+      "basis": "measured in the register",
+      "device_id": "lamp.captain-america-2",
+      "group": "lamp",
+      "placement_id": "lamp.captain-america-2.emitter",
+      "position": "lamp-25",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.179,
+      "y": 0.281
+    },
+    {
+      "address": 26,
+      "basis": "measured in the register",
+      "device_id": "lamp.captain-america-3",
+      "group": "lamp",
+      "placement_id": "lamp.captain-america-3.emitter",
+      "position": "lamp-26",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.168,
+      "y": 0.251
+    },
+    {
+      "address": 27,
+      "basis": "measured in the register",
+      "device_id": "lamp.captain-america-4",
+      "group": "lamp",
+      "placement_id": "lamp.captain-america-4.emitter",
+      "position": "lamp-27",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.155,
+      "y": 0.22
+    },
+    {
+      "address": 28,
+      "basis": "measured in the register",
+      "device_id": "lamp.left-inner-loop-red",
+      "group": "lamp",
+      "placement_id": "lamp.left-inner-loop-red.emitter",
+      "position": "lamp-28",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro"
+      ],
+      "status": "observed",
+      "x": 0.144,
+      "y": 0.183
+    },
+    {
+      "address": 29,
+      "basis": "measured in the register",
+      "device_id": "lamp.special",
+      "group": "lamp",
+      "placement_id": "lamp.special.emitter",
+      "position": "lamp-29",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.244,
+      "y": 0.188
+    },
+    {
+      "address": 30,
+      "basis": "measured in the register",
+      "device_id": "lamp.hulk-target-arrow",
+      "group": "lamp",
+      "placement_id": "lamp.hulk-target-arrow.emitter",
+      "position": "lamp-30",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.236,
+      "y": 0.146
+    },
+    {
+      "address": 31,
+      "basis": "measured in the register",
+      "device_id": "lamp.black-widow-1-bottom",
+      "group": "lamp",
+      "placement_id": "lamp.black-widow-1-bottom.emitter",
+      "position": "lamp-31",
+      "role": "emitter",
+      "source_refs": [
+        "photos.avengers-pro.pinside-gallery",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.603,
+      "y": 0.575
+    },
+    {
+      "address": 32,
+      "basis": "measured in the register",
+      "device_id": "lamp.black-widow-2",
+      "group": "lamp",
+      "placement_id": "lamp.black-widow-2.emitter",
+      "position": "lamp-32",
+      "role": "emitter",
+      "source_refs": [
+        "photos.avengers-pro.pinside-gallery",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.618,
+      "y": 0.548
+    },
+    {
+      "address": 33,
+      "basis": "measured in the register",
+      "device_id": "lamp.black-widow-3",
+      "group": "lamp",
+      "placement_id": "lamp.black-widow-3.emitter",
+      "position": "lamp-33",
+      "role": "emitter",
+      "source_refs": [
+        "photos.avengers-pro.pinside-gallery",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.635,
+      "y": 0.522
+    },
+    {
+      "address": 34,
+      "basis": "measured in the register",
+      "device_id": "lamp.black-widow-4",
+      "group": "lamp",
+      "placement_id": "lamp.black-widow-4.emitter",
+      "position": "lamp-34",
+      "role": "emitter",
+      "source_refs": [
+        "photos.avengers-pro.pinside-gallery",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.651,
+      "y": 0.495
+    },
+    {
+      "address": 35,
+      "basis": "measured in the register",
+      "device_id": "lamp.left-ramp-red",
+      "group": "lamp",
+      "placement_id": "lamp.left-ramp-red.emitter",
+      "position": "lamp-35",
+      "role": "emitter",
+      "source_refs": [
+        "photos.avengers-pro.pinside-gallery",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.667,
+      "y": 0.46
+    },
+    {
+      "address": 36,
+      "basis": "measured in the register",
+      "device_id": "lamp.left-ramp-green",
+      "group": "lamp",
+      "placement_id": "lamp.left-ramp-green.emitter",
+      "position": "lamp-36",
+      "role": "emitter",
+      "source_refs": [
+        "photos.avengers-pro.pinside-gallery",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.694,
+      "y": 0.422
+    },
+    {
+      "address": 37,
+      "basis": "measured in the register",
+      "device_id": "lamp.right-2-bank-target-top",
+      "group": "lamp",
+      "placement_id": "lamp.right-2-bank-target-top.emitter",
+      "position": "lamp-37",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.799,
+      "y": 0.521
+    },
+    {
+      "address": 38,
+      "basis": "measured in the register",
+      "device_id": "lamp.right-2-bank-target-bottom",
+      "group": "lamp",
+      "placement_id": "lamp.right-2-bank-target-bottom.emitter",
+      "position": "lamp-38",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.798,
+      "y": 0.559
+    },
+    {
+      "address": 39,
+      "basis": "measured in the register",
+      "device_id": "lamp.hulk-eject-green",
+      "group": "lamp",
+      "placement_id": "lamp.hulk-eject-green.emitter",
+      "position": "lamp-39",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.331,
+      "y": 0.34
+    },
+    {
+      "address": 41,
+      "basis": "measured in the register",
+      "device_id": "lamp.c-osmic",
+      "group": "lamp",
+      "placement_id": "lamp.c-osmic.emitter",
+      "position": "lamp-41",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.439,
+      "y": 0.404
+    },
+    {
+      "address": 42,
+      "basis": "measured in the register",
+      "device_id": "lamp.c-o-smic",
+      "group": "lamp",
+      "placement_id": "lamp.c-o-smic.emitter",
+      "position": "lamp-42",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.469,
+      "y": 0.419
+    },
+    {
+      "address": 43,
+      "basis": "measured in the register",
+      "device_id": "lamp.co-s-mic",
+      "group": "lamp",
+      "placement_id": "lamp.co-s-mic.emitter",
+      "position": "lamp-43",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.507,
+      "y": 0.427
+    },
+    {
+      "address": 44,
+      "basis": "measured in the register",
+      "device_id": "lamp.cos-m-ic",
+      "group": "lamp",
+      "placement_id": "lamp.cos-m-ic.emitter",
+      "position": "lamp-44",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.556,
+      "y": 0.428
+    },
+    {
+      "address": 45,
+      "basis": "measured in the register",
+      "device_id": "lamp.cosm-i-c",
+      "group": "lamp",
+      "placement_id": "lamp.cosm-i-c.emitter",
+      "position": "lamp-45",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.596,
+      "y": 0.422
+    },
+    {
+      "address": 46,
+      "basis": "measured in the register",
+      "device_id": "lamp.cosmi-c",
+      "group": "lamp",
+      "placement_id": "lamp.cosmi-c.emitter",
+      "position": "lamp-46",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.63,
+      "y": 0.409
+    },
+    {
+      "address": 47,
+      "basis": "measured in the register",
+      "device_id": "lamp.h-ulk",
+      "group": "lamp",
+      "placement_id": "lamp.h-ulk.emitter",
+      "position": "lamp-47",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.35,
+      "y": 0.292
+    },
+    {
+      "address": 48,
+      "basis": "measured in the register",
+      "device_id": "lamp.h-u-lk",
+      "group": "lamp",
+      "placement_id": "lamp.h-u-lk.emitter",
+      "position": "lamp-48",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.408,
+      "y": 0.299
+    },
+    {
+      "address": 49,
+      "basis": "measured in the register",
+      "device_id": "lamp.hu-l-k",
+      "group": "lamp",
+      "placement_id": "lamp.hu-l-k.emitter",
+      "position": "lamp-49",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.46,
+      "y": 0.308
+    },
+    {
+      "address": 50,
+      "basis": "measured in the register",
+      "device_id": "lamp.hul-k",
+      "group": "lamp",
+      "placement_id": "lamp.hul-k.emitter",
+      "position": "lamp-50",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.512,
+      "y": 0.316
+    },
+    {
+      "address": 51,
+      "basis": "measured in the register",
+      "device_id": "lamp.tesseract-standup-left",
+      "group": "lamp",
+      "placement_id": "lamp.tesseract-standup-left.emitter",
+      "position": "lamp-51",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.583,
+      "y": 0.338
+    },
+    {
+      "address": 52,
+      "basis": "measured in the register",
+      "device_id": "lamp.tesseract-standup-right",
+      "group": "lamp",
+      "placement_id": "lamp.tesseract-standup-right.emitter",
+      "position": "lamp-52",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.62,
+      "y": 0.356
+    },
+    {
+      "address": 53,
+      "basis": "measured in the register",
+      "device_id": "lamp.right-orbit-red",
+      "group": "lamp",
+      "placement_id": "lamp.right-orbit-red.emitter",
+      "position": "lamp-53",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.916,
+      "y": 0.275
+    },
+    {
+      "address": 54,
+      "basis": "measured in the register",
+      "device_id": "lamp.iron-man-4",
+      "group": "lamp",
+      "placement_id": "lamp.iron-man-4.emitter",
+      "position": "lamp-54",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.892,
+      "y": 0.313
+    },
+    {
+      "address": 55,
+      "basis": "measured in the register",
+      "device_id": "lamp.iron-man-3",
+      "group": "lamp",
+      "placement_id": "lamp.iron-man-3.emitter",
+      "position": "lamp-55",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.872,
+      "y": 0.342
+    },
+    {
+      "address": 57,
+      "basis": "measured in the register",
+      "device_id": "lamp.iron-man-1-bottom",
+      "group": "lamp",
+      "placement_id": "lamp.iron-man-1-bottom.emitter",
+      "position": "lamp-57",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.82,
+      "y": 0.404
+    },
+    {
+      "address": 58,
+      "basis": "measured in the register",
+      "device_id": "lamp.shield-agent",
+      "group": "lamp",
+      "placement_id": "lamp.shield-agent.emitter",
+      "position": "lamp-58",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.88,
+      "y": 0.43
+    },
+    {
+      "address": 60,
+      "basis": "measured in the register",
+      "device_id": "lamp.left-pop-bumper",
+      "group": "lamp",
+      "placement_id": "lamp.left-pop-bumper.emitter",
+      "position": "lamp-60",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.676,
+      "y": 0.214
+    },
+    {
+      "address": 61,
+      "basis": "measured in the register",
+      "device_id": "lamp.right-pop-bumper",
+      "group": "lamp",
+      "placement_id": "lamp.right-pop-bumper.emitter",
+      "position": "lamp-61",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.874,
+      "y": 0.192
+    },
+    {
+      "address": 62,
+      "basis": "measured in the register",
+      "device_id": "lamp.bottom-pop-bumper",
+      "group": "lamp",
+      "placement_id": "lamp.bottom-pop-bumper.emitter",
+      "position": "lamp-62",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.797,
+      "y": 0.292
+    },
+    {
+      "address": 63,
+      "basis": "measured in the register",
+      "device_id": "lamp.top-lane-hulk",
+      "group": "lamp",
+      "placement_id": "lamp.top-lane-hulk.emitter",
+      "position": "lamp-63",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.648,
+      "y": 0.061
+    },
+    {
+      "address": 65,
+      "basis": "measured in the register",
+      "device_id": "lamp.top-lane-captain-america",
+      "group": "lamp",
+      "placement_id": "lamp.top-lane-captain-america.emitter",
+      "position": "lamp-65",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.763,
+      "y": 0.086
+    },
+    {
+      "address": 66,
+      "basis": "measured in the register",
+      "device_id": "lamp.top-lane-hawkeye",
+      "group": "lamp",
+      "placement_id": "lamp.top-lane-hawkeye.emitter",
+      "position": "lamp-66",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.855,
+      "y": 0.089
+    },
+    {
+      "address": 67,
+      "basis": "measured in the register",
+      "device_id": "lamp.top-lane-thor",
+      "group": "lamp",
+      "placement_id": "lamp.top-lane-thor.emitter",
+      "position": "lamp-67",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.767,
+      "y": 0.06
+    },
+    {
+      "address": 68,
+      "basis": "measured in the register",
+      "device_id": "lamp.top-lane-black-widow",
+      "group": "lamp",
+      "placement_id": "lamp.top-lane-black-widow.emitter",
+      "position": "lamp-68",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.852,
+      "y": 0.061
+    },
+    {
+      "address": 69,
+      "basis": "measured in the register",
+      "device_id": "lamp.extra-ball",
+      "group": "lamp",
+      "placement_id": "lamp.extra-ball.emitter",
+      "position": "lamp-69",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.379,
+      "y": 0.38
+    },
+    {
+      "address": 70,
+      "basis": "measured in the register",
+      "device_id": "lamp.top-lane-iron-man",
+      "group": "lamp",
+      "placement_id": "lamp.top-lane-iron-man.emitter",
+      "position": "lamp-70",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.692,
+      "y": 0.085
+    },
+    {
+      "address": 71,
+      "basis": "the table's Primitive.L71",
+      "device_id": "lamp.lock-1",
+      "group": "lamp",
+      "placement_id": "lamp.lock-1.emitter",
+      "position": "lamp-71",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964"
+      ],
+      "status": "observed",
+      "x": 0.157,
+      "y": 0.068
+    },
+    {
+      "address": 73,
+      "basis": "the table's Primitive.L73",
+      "device_id": "lamp.lock-2",
+      "group": "lamp",
+      "placement_id": "lamp.lock-2.emitter",
+      "position": "lamp-73",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964"
+      ],
+      "status": "observed",
+      "x": 0.157,
+      "y": 0.068
+    },
+    {
+      "address": 75,
+      "basis": "the table's Primitive.L75",
+      "device_id": "lamp.lock-3",
+      "group": "lamp",
+      "placement_id": "lamp.lock-3.emitter",
+      "position": "lamp-75",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964"
+      ],
+      "status": "observed",
+      "x": 0.163,
+      "y": 0.068
+    },
+    {
+      "address": 78,
+      "basis": "measured in the register",
+      "device_id": "lamp.iron-man-2",
+      "group": "lamp",
+      "placement_id": "lamp.iron-man-2.emitter",
+      "position": "lamp-78",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.849,
+      "y": 0.372
+    },
+    {
+      "address": 1,
+      "basis": "the axis of the lift's coil on the trough's side view, laid along the trough's opening on the plan of the holes",
+      "device_id": "device.trough-up-kicker",
+      "group": "solenoid",
+      "placement_id": "device.trough-up-kicker.effect",
+      "position": "trough-lift",
+      "role": "effect",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "manual.avengers-pro"
+      ],
+      "status": "validated",
+      "x": 0.862,
+      "y": 0.865
+    },
+    {
+      "address": 2,
+      "basis": "measured in the register",
+      "device_id": "device.auto-launch",
+      "group": "solenoid",
+      "placement_id": "device.auto-launch.effect",
+      "position": "lane-slot-mouth",
+      "role": "effect",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.944,
+      "y": 0.903
+    },
+    {
+      "address": 3,
+      "basis": "measured in the register",
+      "device_id": "device.hulk-counterclockwise",
+      "group": "solenoid",
+      "placement_id": "device.hulk-counterclockwise.effect",
+      "position": "hulk-figure",
+      "role": "effect",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.396,
+      "y": 0.136
+    },
+    {
+      "address": 4,
+      "basis": "measured in the register",
+      "device_id": "device.hulk-clockwise",
+      "group": "solenoid",
+      "placement_id": "device.hulk-clockwise.effect",
+      "position": "hulk-figure",
+      "role": "effect",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.396,
+      "y": 0.136
+    },
+    {
+      "address": 5,
+      "basis": "measured in the register",
+      "device_id": "device.hulk-eject",
+      "group": "solenoid",
+      "placement_id": "device.hulk-eject.effect",
+      "position": "eject-hole",
+      "role": "effect",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.276,
+      "y": 0.283
+    },
+    {
+      "address": 6,
+      "basis": "measured in the register",
+      "device_id": "device.center-4-bank-drop-reset",
+      "group": "solenoid",
+      "placement_id": "device.center-4-bank-drop-reset.effect",
+      "position": "hulk-bank",
+      "role": "effect",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.394,
+      "y": 0.272
+    },
+    {
+      "address": 7,
+      "basis": "measured in the register",
+      "device_id": "device.left-orbit-control-gate",
+      "group": "solenoid",
+      "placement_id": "device.left-orbit-control-gate.effect",
+      "position": "gate-7",
+      "role": "effect",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.582,
+      "y": 0.058
+    },
+    {
+      "address": 9,
+      "basis": "measured in the register",
+      "device_id": "device.left-pop-bumper",
+      "group": "solenoid",
+      "placement_id": "device.left-pop-bumper.effect",
+      "position": "lamp-60",
+      "role": "effect",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.676,
+      "y": 0.214
+    },
+    {
+      "address": 10,
+      "basis": "measured in the register",
+      "device_id": "device.right-pop-bumper",
+      "group": "solenoid",
+      "placement_id": "device.right-pop-bumper.effect",
+      "position": "lamp-61",
+      "role": "effect",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.874,
+      "y": 0.192
+    },
+    {
+      "address": 11,
+      "basis": "measured in the register",
+      "device_id": "device.bottom-pop-bumper",
+      "group": "solenoid",
+      "placement_id": "device.bottom-pop-bumper.effect",
+      "position": "lamp-62",
+      "role": "effect",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.797,
+      "y": 0.292
+    },
+    {
+      "address": 12,
+      "basis": "the table's Wall.RampControlGate",
+      "device_id": "device.left-ramp-control-gate",
+      "group": "solenoid",
+      "placement_id": "device.left-ramp-control-gate.effect",
+      "position": "ramp-gate",
+      "role": "effect",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964"
+      ],
+      "status": "observed",
+      "x": 0.057,
+      "y": 0.264
+    },
+    {
+      "address": 13,
+      "basis": "measured in the register",
+      "device_id": "device.left-slingshot",
+      "group": "solenoid",
+      "placement_id": "device.left-slingshot.effect",
+      "position": "sling-arm-left",
+      "role": "effect",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.217,
+      "y": 0.715
+    },
+    {
+      "address": 14,
+      "basis": "measured in the register",
+      "device_id": "device.right-slingshot",
+      "group": "solenoid",
+      "placement_id": "device.right-slingshot.effect",
+      "position": "sling-arm-right",
+      "role": "effect",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.689,
+      "y": 0.716
+    },
+    {
+      "address": 15,
+      "basis": "measured in the register",
+      "device_id": "device.left-flipper",
+      "group": "solenoid",
+      "placement_id": "device.left-flipper.effect",
+      "position": "flipper-shaft-left",
+      "role": "effect",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.288,
+      "y": 0.842
+    },
+    {
+      "address": 16,
+      "basis": "measured in the register",
+      "device_id": "device.right-flipper",
+      "group": "solenoid",
+      "placement_id": "device.right-flipper.effect",
+      "position": "flipper-shaft-right",
+      "role": "effect",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.62,
+      "y": 0.842
+    },
+    {
+      "address": 17,
+      "basis": "measured in the register",
+      "device_id": "device.hulk-arms",
+      "group": "solenoid",
+      "placement_id": "device.hulk-arms.effect",
+      "position": "hulk-figure",
+      "role": "effect",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.396,
+      "y": 0.136
+    },
+    {
+      "address": 18,
+      "basis": "drawn there",
+      "device_id": "device.left-side-flasher",
+      "group": "solenoid",
+      "placement_id": "device.left-side-flasher.emitter",
+      "position": "red-dome",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.039,
+      "y": 0.181
+    },
+    {
+      "address": 19,
+      "basis": "measured in the register",
+      "device_id": "device.right-side-flasher",
+      "group": "solenoid",
+      "placement_id": "device.right-side-flasher.emitter",
+      "position": "flasher-19",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.947,
+      "y": 0.386
+    },
+    {
+      "address": 20,
+      "basis": "the table's Primitive.S120p1",
+      "device_id": "device.slingshot-flashers",
+      "group": "solenoid",
+      "placement_id": "device.slingshot-flashers.emitter.1",
+      "position": "sling-dome-right",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964"
+      ],
+      "status": "observed",
+      "x": 0.708,
+      "y": 0.736
+    },
+    {
+      "address": 20,
+      "basis": "the table's Primitive.S120p2",
+      "device_id": "device.slingshot-flashers",
+      "group": "solenoid",
+      "placement_id": "device.slingshot-flashers.emitter.2",
+      "position": "sling-dome-left",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964"
+      ],
+      "status": "observed",
+      "x": 0.197,
+      "y": 0.729
+    },
+    {
+      "address": 21,
+      "basis": "drawn there",
+      "device_id": "device.hulk-flasher",
+      "group": "solenoid",
+      "placement_id": "device.hulk-flasher.emitter",
+      "position": "spot-right-mouth",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.715,
+      "y": 0.245
+    },
+    {
+      "address": 22,
+      "basis": "drawn there",
+      "device_id": "device.loki-lockup",
+      "group": "solenoid",
+      "placement_id": "device.loki-lockup.effect",
+      "position": "lock-post",
+      "role": "effect",
+      "source_refs": [
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.898,
+      "y": 0.595
+    },
+    {
+      "address": 23,
+      "basis": "measured in the register",
+      "device_id": "device.hulk-magnet",
+      "group": "solenoid",
+      "placement_id": "device.hulk-magnet.effect",
+      "position": "hulk-magnet",
+      "role": "effect",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.395,
+      "y": 0.229
+    },
+    {
+      "address": 25,
+      "basis": "measured in the register",
+      "device_id": "device.pop-bumper-flasher",
+      "group": "solenoid",
+      "placement_id": "device.pop-bumper-flasher.emitter",
+      "position": "flasher-25",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.794,
+      "y": 0.231
+    },
+    {
+      "address": 26,
+      "basis": "measured in the register",
+      "device_id": "device.tesseract-flasher",
+      "group": "solenoid",
+      "placement_id": "device.tesseract-flasher.emitter",
+      "position": "tesseract-disc",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.538,
+      "y": 0.377
+    },
+    {
+      "address": 27,
+      "basis": "across: the part on the factory's top view; the panel stands at the rear edge",
+      "device_id": "device.backpanel-left-flasher",
+      "group": "solenoid",
+      "placement_id": "device.backpanel-left-flasher.emitter",
+      "position": "panel-dome-1",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.141,
+      "y": 0.0
+    },
+    {
+      "address": 28,
+      "basis": "across: the part on the factory's top view; the panel stands at the rear edge",
+      "device_id": "device.backpanel-flasher-2",
+      "group": "solenoid",
+      "placement_id": "device.backpanel-flasher-2.emitter",
+      "position": "panel-dome-2",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.277,
+      "y": 0.0
+    },
+    {
+      "address": 29,
+      "basis": "across: the part on the factory's top view; the panel stands at the rear edge",
+      "device_id": "device.backpanel-flasher-3",
+      "group": "solenoid",
+      "placement_id": "device.backpanel-flasher-3.emitter",
+      "position": "panel-dome-3",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.425,
+      "y": 0.0
+    },
+    {
+      "address": 30,
+      "basis": "across: the part on the factory's top view; the panel stands at the rear edge",
+      "device_id": "device.backpanel-flasher-4",
+      "group": "solenoid",
+      "placement_id": "device.backpanel-flasher-4.emitter",
+      "position": "panel-dome-4",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.571,
+      "y": 0.0
+    },
+    {
+      "address": 31,
+      "basis": "across: the part on the factory's top view; the panel stands at the rear edge",
+      "device_id": "device.backpanel-flasher-5",
+      "group": "solenoid",
+      "placement_id": "device.backpanel-flasher-5.emitter",
+      "position": "panel-dome-5",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.718,
+      "y": 0.0
+    },
+    {
+      "address": 32,
+      "basis": "across: the part on the factory's top view; the panel stands at the rear edge",
+      "device_id": "device.backpanel-right-flasher",
+      "group": "solenoid",
+      "placement_id": "device.backpanel-right-flasher.emitter",
+      "position": "panel-dome-6",
+      "role": "emitter",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.856,
+      "y": 0.0
+    },
+    {
+      "address": 1,
+      "basis": "its quarter of the bank's opening on the plan of the holes",
+      "device_id": "switch.t-hor-target",
+      "group": "switch",
+      "placement_id": "switch.t-hor-target.sensor",
+      "position": "target-1",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "manual.avengers-pro",
+        "runtime.avengers-pro.avs-170.target-lamps"
+      ],
+      "status": "validated",
+      "x": 0.108,
+      "y": 0.55
+    },
+    {
+      "address": 2,
+      "basis": "its quarter of the bank's opening on the plan of the holes",
+      "device_id": "switch.t-h-or-target",
+      "group": "switch",
+      "placement_id": "switch.t-h-or-target.sensor",
+      "position": "target-2",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "manual.avengers-pro",
+        "runtime.avengers-pro.avs-170.target-lamps"
+      ],
+      "status": "validated",
+      "x": 0.108,
+      "y": 0.522
+    },
+    {
+      "address": 3,
+      "basis": "its quarter of the bank's opening on the plan of the holes",
+      "device_id": "switch.th-o-r-target",
+      "group": "switch",
+      "placement_id": "switch.th-o-r-target.sensor",
+      "position": "target-3",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "manual.avengers-pro",
+        "runtime.avengers-pro.avs-170.target-lamps"
+      ],
+      "status": "validated",
+      "x": 0.108,
+      "y": 0.495
+    },
+    {
+      "address": 4,
+      "basis": "its quarter of the bank's opening on the plan of the holes",
+      "device_id": "switch.tho-r-target",
+      "group": "switch",
+      "placement_id": "switch.tho-r-target.sensor",
+      "position": "target-4",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "manual.avengers-pro",
+        "runtime.avengers-pro.avs-170.target-lamps"
+      ],
+      "status": "validated",
+      "x": 0.109,
+      "y": 0.468
+    },
+    {
+      "address": 7,
+      "basis": "measured in the register",
+      "device_id": "switch.tesseract-standup-1",
+      "group": "switch",
+      "placement_id": "switch.tesseract-standup-1.sensor",
+      "position": "target-7",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.129,
+      "y": 0.294
+    },
+    {
+      "address": 10,
+      "basis": "measured in the register",
+      "device_id": "switch.left-top-lane",
+      "group": "switch",
+      "placement_id": "switch.left-top-lane.sensor",
+      "position": "lane-10",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.68,
+      "y": 0.122
+    },
+    {
+      "address": 11,
+      "basis": "measured in the register",
+      "device_id": "switch.center-top-lane",
+      "group": "switch",
+      "placement_id": "switch.center-top-lane.sensor",
+      "position": "lane-11",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.766,
+      "y": 0.122
+    },
+    {
+      "address": 12,
+      "basis": "measured in the register",
+      "device_id": "switch.right-top-lane",
+      "group": "switch",
+      "placement_id": "switch.right-top-lane.sensor",
+      "position": "lane-12",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.854,
+      "y": 0.122
+    },
+    {
+      "address": 13,
+      "basis": "measured in the register",
+      "device_id": "switch.tesseract-standup-3",
+      "group": "switch",
+      "placement_id": "switch.tesseract-standup-3.sensor",
+      "position": "target-13",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.666,
+      "y": 0.349
+    },
+    {
+      "address": 14,
+      "basis": "measured in the register",
+      "device_id": "switch.tesseract-standup-2",
+      "group": "switch",
+      "placement_id": "switch.tesseract-standup-2.sensor",
+      "position": "target-14",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.599,
+      "y": 0.318
+    },
+    {
+      "address": 18,
+      "basis": "the place of the micro switch's actuator on the trough's side view, laid along the trough's opening on the plan of the holes",
+      "device_id": "switch.trough-4-left",
+      "group": "switch",
+      "placement_id": "switch.trough-4-left.sensor",
+      "position": "trough-18",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "manual.avengers-pro"
+      ],
+      "status": "validated",
+      "x": 0.713,
+      "y": 0.904
+    },
+    {
+      "address": 19,
+      "basis": "the place of the micro switch's actuator on the trough's side view, laid along the trough's opening on the plan of the holes",
+      "device_id": "switch.trough-3",
+      "group": "switch",
+      "placement_id": "switch.trough-3.sensor",
+      "position": "trough-19",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "manual.avengers-pro"
+      ],
+      "status": "validated",
+      "x": 0.758,
+      "y": 0.892
+    },
+    {
+      "address": 20,
+      "basis": "the place of the micro switch's actuator on the trough's side view, laid along the trough's opening on the plan of the holes",
+      "device_id": "switch.trough-2",
+      "group": "switch",
+      "placement_id": "switch.trough-2.sensor",
+      "position": "trough-20",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "manual.avengers-pro"
+      ],
+      "status": "validated",
+      "x": 0.803,
+      "y": 0.88
+    },
+    {
+      "address": 21,
+      "basis": "the beam's light source, carried to the receiver board by their common screws, on the trough's side view, laid along the trough's opening on the plan of the holes",
+      "device_id": "switch.trough-1-right",
+      "group": "switch",
+      "placement_id": "switch.trough-1-right.sensor",
+      "position": "trough-21",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "manual.avengers-pro"
+      ],
+      "status": "validated",
+      "x": 0.864,
+      "y": 0.864
+    },
+    {
+      "address": 22,
+      "basis": "the beam's light source, carried to the receiver board by their common screws, on the trough's side view, laid along the trough's opening on the plan of the holes",
+      "device_id": "switch.trough-jam",
+      "group": "switch",
+      "placement_id": "switch.trough-jam.sensor",
+      "position": "trough-22",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "manual.avengers-pro"
+      ],
+      "status": "validated",
+      "x": 0.871,
+      "y": 0.863
+    },
+    {
+      "address": 23,
+      "basis": "middle of the slot between its two ends",
+      "device_id": "switch.shooter-lane",
+      "group": "switch",
+      "placement_id": "switch.shooter-lane.sensor",
+      "position": "lane-23",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.944,
+      "y": 0.883
+    },
+    {
+      "address": 24,
+      "basis": "measured in the register",
+      "device_id": "switch.left-outlane",
+      "group": "switch",
+      "placement_id": "switch.left-outlane.sensor",
+      "position": "lane-24",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.053,
+      "y": 0.757
+    },
+    {
+      "address": 25,
+      "basis": "measured in the register",
+      "device_id": "switch.left-return-lane",
+      "group": "switch",
+      "placement_id": "switch.left-return-lane.sensor",
+      "position": "lane-25",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.129,
+      "y": 0.738
+    },
+    {
+      "address": 26,
+      "basis": "measured in the register",
+      "device_id": "switch.left-slingshot",
+      "group": "switch",
+      "placement_id": "switch.left-slingshot.sensor",
+      "position": "sling-switch-left-rear",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.203,
+      "y": 0.694
+    },
+    {
+      "address": 26,
+      "basis": "measured in the register",
+      "device_id": "switch.left-slingshot",
+      "group": "switch",
+      "placement_id": "switch.left-slingshot.sensor.2",
+      "position": "sling-switch-left-front",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.238,
+      "y": 0.736
+    },
+    {
+      "address": 27,
+      "basis": "measured in the register",
+      "device_id": "switch.right-slingshot",
+      "group": "switch",
+      "placement_id": "switch.right-slingshot.sensor",
+      "position": "sling-switch-right-rear",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.705,
+      "y": 0.694
+    },
+    {
+      "address": 27,
+      "basis": "measured in the register",
+      "device_id": "switch.right-slingshot",
+      "group": "switch",
+      "placement_id": "switch.right-slingshot.sensor.2",
+      "position": "sling-switch-right-front",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.671,
+      "y": 0.737
+    },
+    {
+      "address": 28,
+      "basis": "measured in the register",
+      "device_id": "switch.right-return-lane",
+      "group": "switch",
+      "placement_id": "switch.right-return-lane.sensor",
+      "position": "lane-28",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.778,
+      "y": 0.739
+    },
+    {
+      "address": 29,
+      "basis": "measured in the register",
+      "device_id": "switch.right-outlane",
+      "group": "switch",
+      "placement_id": "switch.right-outlane.sensor",
+      "position": "lane-29",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.854,
+      "y": 0.759
+    },
+    {
+      "address": 30,
+      "basis": "measured in the register",
+      "device_id": "switch.left-pop-bumper",
+      "group": "switch",
+      "placement_id": "switch.left-pop-bumper.sensor",
+      "position": "lamp-60",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.676,
+      "y": 0.214
+    },
+    {
+      "address": 31,
+      "basis": "measured in the register",
+      "device_id": "switch.right-pop-bumper",
+      "group": "switch",
+      "placement_id": "switch.right-pop-bumper.sensor",
+      "position": "lamp-61",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.874,
+      "y": 0.192
+    },
+    {
+      "address": 32,
+      "basis": "measured in the register",
+      "device_id": "switch.bottom-pop-bumper",
+      "group": "switch",
+      "placement_id": "switch.bottom-pop-bumper.sensor",
+      "position": "lamp-62",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.797,
+      "y": 0.292
+    },
+    {
+      "address": 33,
+      "basis": "measured in the register",
+      "device_id": "switch.left-inner-loop",
+      "group": "switch",
+      "placement_id": "switch.left-inner-loop.sensor",
+      "position": "lane-33",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.143,
+      "y": 0.096
+    },
+    {
+      "address": 34,
+      "basis": "measured in the register",
+      "device_id": "switch.shield-target",
+      "group": "switch",
+      "placement_id": "switch.shield-target.sensor",
+      "position": "target-34",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.927,
+      "y": 0.41
+    },
+    {
+      "address": 35,
+      "basis": "measured in the register",
+      "device_id": "switch.right-2-bank-target-top",
+      "group": "switch",
+      "placement_id": "switch.right-2-bank-target-top.sensor",
+      "position": "target-35",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.853,
+      "y": 0.522
+    },
+    {
+      "address": 36,
+      "basis": "measured in the register",
+      "device_id": "switch.right-2-bank-target-bottom",
+      "group": "switch",
+      "placement_id": "switch.right-2-bank-target-bottom.sensor",
+      "position": "target-36",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.855,
+      "y": 0.56
+    },
+    {
+      "address": 41,
+      "basis": "measured in the register",
+      "device_id": "switch.hulk-wheel-opto-1",
+      "group": "switch",
+      "placement_id": "switch.hulk-wheel-opto-1.sensor",
+      "position": "hulk-figure",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.396,
+      "y": 0.136
+    },
+    {
+      "address": 42,
+      "basis": "measured in the register",
+      "device_id": "switch.hulk-wheel-opto-2",
+      "group": "switch",
+      "placement_id": "switch.hulk-wheel-opto-2.sensor",
+      "position": "hulk-figure",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.396,
+      "y": 0.136
+    },
+    {
+      "address": 43,
+      "basis": "drawn there",
+      "device_id": "switch.left-ramp-exit",
+      "group": "switch",
+      "placement_id": "switch.left-ramp-exit.sensor",
+      "position": "ramp-exit-left",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.128,
+      "y": 0.214
+    },
+    {
+      "address": 44,
+      "basis": "measured in the register",
+      "device_id": "switch.center-spinner",
+      "group": "switch",
+      "placement_id": "switch.center-spinner.sensor",
+      "position": "spinner",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.737,
+      "y": 0.362
+    },
+    {
+      "address": 45,
+      "basis": "measured in the register",
+      "device_id": "switch.tesseract-wheel-1",
+      "group": "switch",
+      "placement_id": "switch.tesseract-wheel-1.sensor",
+      "position": "tesseract-disc",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.538,
+      "y": 0.377
+    },
+    {
+      "address": 46,
+      "basis": "measured in the register",
+      "device_id": "switch.tesseract-wheel-2",
+      "group": "switch",
+      "placement_id": "switch.tesseract-wheel-2.sensor",
+      "position": "tesseract-disc",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.538,
+      "y": 0.377
+    },
+    {
+      "address": 47,
+      "basis": "measured in the register",
+      "device_id": "switch.left-orbit",
+      "group": "switch",
+      "placement_id": "switch.left-orbit.sensor",
+      "position": "lane-47",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.088,
+      "y": 0.069
+    },
+    {
+      "address": 48,
+      "basis": "the table's Trigger.Sw48",
+      "device_id": "switch.right-ramp-exit",
+      "group": "switch",
+      "placement_id": "switch.right-ramp-exit.sensor",
+      "position": "ramp-exit-right",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.avengers-pro-archive-45de3964"
+      ],
+      "status": "observed",
+      "x": 0.938,
+      "y": 0.163
+    },
+    {
+      "address": 49,
+      "basis": "drawn there",
+      "device_id": "switch.loki-lock-1-bottom",
+      "group": "switch",
+      "placement_id": "switch.loki-lock-1-bottom.sensor",
+      "position": "lock-49",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.882,
+      "y": 0.605
+    },
+    {
+      "address": 50,
+      "basis": "drawn there",
+      "device_id": "switch.loki-lock-2",
+      "group": "switch",
+      "placement_id": "switch.loki-lock-2.sensor",
+      "position": "lock-50",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.882,
+      "y": 0.581
+    },
+    {
+      "address": 51,
+      "basis": "drawn there",
+      "device_id": "switch.loki-lock-3",
+      "group": "switch",
+      "placement_id": "switch.loki-lock-3.sensor",
+      "position": "lock-51",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.882,
+      "y": 0.558
+    },
+    {
+      "address": 52,
+      "basis": "its quarter of the bank's opening on the plan of the holes",
+      "device_id": "switch.h-ulk-drop-target",
+      "group": "switch",
+      "placement_id": "switch.h-ulk-drop-target.sensor",
+      "position": "target-52",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "manual.avengers-pro",
+        "runtime.avengers-pro.avs-170.target-lamps"
+      ],
+      "status": "validated",
+      "x": 0.309,
+      "y": 0.258
+    },
+    {
+      "address": 53,
+      "basis": "its quarter of the bank's opening on the plan of the holes",
+      "device_id": "switch.h-u-lk-drop-target",
+      "group": "switch",
+      "placement_id": "switch.h-u-lk-drop-target.sensor",
+      "position": "target-53",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "manual.avengers-pro",
+        "runtime.avengers-pro.avs-170.target-lamps"
+      ],
+      "status": "validated",
+      "x": 0.365,
+      "y": 0.267
+    },
+    {
+      "address": 54,
+      "basis": "its quarter of the bank's opening on the plan of the holes",
+      "device_id": "switch.hu-l-k-drop-target",
+      "group": "switch",
+      "placement_id": "switch.hu-l-k-drop-target.sensor",
+      "position": "target-54",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "manual.avengers-pro",
+        "runtime.avengers-pro.avs-170.target-lamps"
+      ],
+      "status": "validated",
+      "x": 0.422,
+      "y": 0.276
+    },
+    {
+      "address": 55,
+      "basis": "its quarter of the bank's opening on the plan of the holes",
+      "device_id": "switch.hul-k-drop-target",
+      "group": "switch",
+      "placement_id": "switch.hul-k-drop-target.sensor",
+      "position": "target-55",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-limited-edition",
+        "manual.avengers-pro",
+        "runtime.avengers-pro.avs-170.target-lamps"
+      ],
+      "status": "validated",
+      "x": 0.479,
+      "y": 0.285
+    },
+    {
+      "address": 57,
+      "basis": "measured in the register",
+      "device_id": "switch.hulk-platter",
+      "group": "switch",
+      "placement_id": "switch.hulk-platter.sensor",
+      "position": "hulk-plate",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.395,
+      "y": 0.195
+    },
+    {
+      "address": 61,
+      "basis": "drawn there",
+      "device_id": "switch.right-orbit",
+      "group": "switch",
+      "placement_id": "switch.right-orbit.sensor",
+      "position": "lane-61",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-limited-edition"
+      ],
+      "status": "observed",
+      "x": 0.956,
+      "y": 0.112
+    },
+    {
+      "address": 62,
+      "basis": "measured in the register",
+      "device_id": "switch.hulk-eject",
+      "group": "switch",
+      "placement_id": "switch.hulk-eject.sensor",
+      "position": "eject-hole",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition",
+        "photos.avengers-pro.pinside-gallery"
+      ],
+      "status": "validated",
+      "x": 0.276,
+      "y": 0.283
+    },
+    {
+      "address": 63,
+      "basis": "measured in the register",
+      "device_id": "switch.hulk-target",
+      "group": "switch",
+      "placement_id": "switch.hulk-target.sensor",
+      "position": "target-63",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.231,
+      "y": 0.1
+    },
+    {
+      "address": 81,
+      "basis": "measured in the register",
+      "device_id": "switch.right-flipper-end-of-stroke",
+      "group": "switch",
+      "placement_id": "switch.right-flipper-end-of-stroke.sensor",
+      "position": "flipper-shaft-right",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.62,
+      "y": 0.842
+    },
+    {
+      "address": 83,
+      "basis": "measured in the register",
+      "device_id": "switch.left-flipper-end-of-stroke",
+      "group": "switch",
+      "placement_id": "switch.left-flipper-end-of-stroke.sensor",
+      "position": "flipper-shaft-left",
+      "role": "sensor",
+      "source_refs": [
+        "manual.avengers-pro",
+        "manual.avengers-limited-edition"
+      ],
+      "status": "validated",
+      "x": 0.288,
+      "y": 0.842
+    }
+  ],
+  "positions": {
+    "eject-hole": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0054,
+          "page": "flyer"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0031,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.276,
+      "y": 0.283
+    },
+    "flasher-19": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "plan"
+      ],
+      "x": 0.947,
+      "y": 0.386
+    },
+    "flasher-25": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.794,
+      "y": 0.231
+    },
+    "flipper-shaft-left": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0016,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0033,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.288,
+      "y": 0.842
+    },
+    "flipper-shaft-right": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0007,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0002,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.62,
+      "y": 0.842
+    },
+    "gate-7": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0111,
+          "page": "top-view"
+        }
+      ],
+      "pages": [
+        "switch-map",
+        "top-view"
+      ],
+      "x": 0.582,
+      "y": 0.058
+    },
+    "gi-1": {
+      "basis": "the board's bulb hole beside the table's Light.GI_1, Light.GI_2",
+      "checks": [],
+      "pages": [
+        "table",
+        "plan"
+      ],
+      "settled": false,
+      "x": 0.756,
+      "y": 0.798
+    },
+    "gi-10": {
+      "basis": "the board's bulb hole beside the table's Light.GI_19, Light.GI_20",
+      "checks": [],
+      "pages": [
+        "table",
+        "plan"
+      ],
+      "settled": false,
+      "x": 0.112,
+      "y": 0.602
+    },
+    "gi-11": {
+      "basis": "the table's Light.GI_21, Light.GI_22",
+      "checks": [],
+      "pages": [
+        "table"
+      ],
+      "settled": false,
+      "x": 0.931,
+      "y": 0.489
+    },
+    "gi-12": {
+      "basis": "the board's bulb hole beside the table's Light.GI_23, Light.GI_24",
+      "checks": [],
+      "pages": [
+        "table",
+        "plan"
+      ],
+      "settled": false,
+      "x": 0.043,
+      "y": 0.559
+    },
+    "gi-13": {
+      "basis": "the table's Light.GI_25, Light.GI_26",
+      "checks": [],
+      "pages": [
+        "table"
+      ],
+      "settled": false,
+      "x": 0.052,
+      "y": 0.489
+    },
+    "gi-14": {
+      "basis": "the board's bulb hole beside the table's Light.GI_27, Light.GI_28",
+      "checks": [],
+      "pages": [
+        "table",
+        "plan"
+      ],
+      "settled": false,
+      "x": 0.056,
+      "y": 0.413
+    },
+    "gi-15": {
+      "basis": "the board's bulb hole beside the table's Light.GI_29, Light.GI_30",
+      "checks": [],
+      "pages": [
+        "table",
+        "plan"
+      ],
+      "settled": false,
+      "x": 0.054,
+      "y": 0.371
+    },
+    "gi-16": {
+      "basis": "the board's bulb hole beside the table's Light.GI_31, Light.GI_32",
+      "checks": [],
+      "pages": [
+        "table",
+        "plan"
+      ],
+      "settled": false,
+      "x": 0.796,
+      "y": 0.336
+    },
+    "gi-17": {
+      "basis": "the board's bulb hole beside the table's Light.GI_33, Light.GI_34",
+      "checks": [],
+      "pages": [
+        "table",
+        "plan"
+      ],
+      "settled": false,
+      "x": 0.701,
+      "y": 0.284
+    },
+    "gi-18": {
+      "basis": "the table's Light.GI_35, Light.GI_36",
+      "checks": [],
+      "pages": [
+        "table"
+      ],
+      "settled": false,
+      "x": 0.954,
+      "y": 0.361
+    },
+    "gi-19": {
+      "basis": "the table's Light.GI_37, Light.GI_38",
+      "checks": [],
+      "pages": [
+        "table"
+      ],
+      "settled": false,
+      "x": 0.813,
+      "y": 0.022
+    },
+    "gi-2": {
+      "basis": "the board's bulb hole beside the table's Light.GI_3, Light.GI_4",
+      "checks": [],
+      "pages": [
+        "table",
+        "plan"
+      ],
+      "settled": false,
+      "x": 0.215,
+      "y": 0.819
+    },
+    "gi-20": {
+      "basis": "the table's Light.GI_39, Light.GI_40",
+      "checks": [],
+      "pages": [
+        "table"
+      ],
+      "settled": false,
+      "x": 0.953,
+      "y": 0.031
+    },
+    "gi-21": {
+      "basis": "the table's Light.GI_41, Light.GI_42",
+      "checks": [],
+      "pages": [
+        "table"
+      ],
+      "settled": false,
+      "x": 0.273,
+      "y": 0.087
+    },
+    "gi-22": {
+      "basis": "the table's Light.GI_43, Light.GI_44",
+      "checks": [],
+      "pages": [
+        "table"
+      ],
+      "settled": false,
+      "x": 0.513,
+      "y": 0.099
+    },
+    "gi-23": {
+      "basis": "the table's Light.GI_45, Light.GI_46",
+      "checks": [],
+      "pages": [
+        "table"
+      ],
+      "settled": false,
+      "x": 0.051,
+      "y": 0.023
+    },
+    "gi-24": {
+      "basis": "the table's Light.GI_LaneGuide_1",
+      "checks": [],
+      "pages": [
+        "table"
+      ],
+      "settled": false,
+      "x": 0.628,
+      "y": 0.124
+    },
+    "gi-25": {
+      "basis": "the board's bulb hole beside the table's Light.GI_LaneGuide_2",
+      "checks": [],
+      "pages": [
+        "table",
+        "plan"
+      ],
+      "settled": false,
+      "x": 0.722,
+      "y": 0.121
+    },
+    "gi-26": {
+      "basis": "the board's bulb hole beside the table's Light.GI_LaneGuide_3",
+      "checks": [],
+      "pages": [
+        "table",
+        "plan"
+      ],
+      "settled": false,
+      "x": 0.811,
+      "y": 0.121
+    },
+    "gi-27": {
+      "basis": "the board's bulb hole beside the table's Light.GI_LaneGuide_4",
+      "checks": [],
+      "pages": [
+        "table",
+        "plan"
+      ],
+      "settled": false,
+      "x": 0.9,
+      "y": 0.121
+    },
+    "gi-3": {
+      "basis": "the board's bulb hole beside the table's Light.GI_5, Light.GI_6",
+      "checks": [],
+      "pages": [
+        "table",
+        "plan"
+      ],
+      "settled": false,
+      "x": 0.69,
+      "y": 0.819
+    },
+    "gi-4": {
+      "basis": "the board's bulb hole beside the table's Light.GI_7, Light.GI_8",
+      "checks": [],
+      "pages": [
+        "table",
+        "plan"
+      ],
+      "settled": false,
+      "x": 0.15,
+      "y": 0.798
+    },
+    "gi-5": {
+      "basis": "the board's bulb hole beside the table's Light.GI_9, Light.GI_10",
+      "checks": [],
+      "pages": [
+        "table",
+        "plan"
+      ],
+      "settled": false,
+      "x": 0.688,
+      "y": 0.75
+    },
+    "gi-6": {
+      "basis": "the board's bulb hole beside the table's Light.GI_11, Light.GI_12",
+      "checks": [],
+      "pages": [
+        "table",
+        "plan"
+      ],
+      "settled": false,
+      "x": 0.219,
+      "y": 0.751
+    },
+    "gi-7": {
+      "basis": "the table's Light.GI_13, Light.GI_14",
+      "checks": [],
+      "pages": [
+        "table"
+      ],
+      "settled": false,
+      "x": 0.198,
+      "y": 0.699
+    },
+    "gi-8": {
+      "basis": "the board's bulb hole beside the table's Light.GI_15, Light.GI_16",
+      "checks": [],
+      "pages": [
+        "table",
+        "plan"
+      ],
+      "settled": false,
+      "x": 0.727,
+      "y": 0.707
+    },
+    "gi-9": {
+      "basis": "the table's Light.GI_17, Light.GI_18",
+      "checks": [],
+      "pages": [
+        "table"
+      ],
+      "settled": false,
+      "x": 0.863,
+      "y": 0.604
+    },
+    "hulk-bank": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0004,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.394,
+      "y": 0.272
+    },
+    "hulk-figure": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0042,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.396,
+      "y": 0.136
+    },
+    "hulk-magnet": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.003,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.395,
+      "y": 0.229
+    },
+    "hulk-plate": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.395,
+      "y": 0.195
+    },
+    "lamp-10": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0059,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0146,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.54,
+      "y": 0.736
+    },
+    "lamp-11": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0068,
+          "page": "flyer"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0049,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.454,
+      "y": 0.759
+    },
+    "lamp-12": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0004,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0064,
+          "page": "flyer"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0124,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.367,
+      "y": 0.736
+    },
+    "lamp-13": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0052,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0072,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.367,
+      "y": 0.691
+    },
+    "lamp-14": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "flyer"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0033,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.188,
+      "y": 0.551
+    },
+    "lamp-15": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.188,
+      "y": 0.524
+    },
+    "lamp-16": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.188,
+      "y": 0.496
+    },
+    "lamp-17": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0004,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0113,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0071,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.188,
+      "y": 0.469
+    },
+    "lamp-18": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.161,
+      "y": 0.424
+    },
+    "lamp-19": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0027,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.145,
+      "y": 0.394
+    },
+    "lamp-20": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0004,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0072,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.115,
+      "y": 0.358
+    },
+    "lamp-21": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0159,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "flyer"
+      ],
+      "x": 0.101,
+      "y": 0.325
+    },
+    "lamp-22": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.072,
+      "y": 0.276
+    },
+    "lamp-23": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "flyer"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0013,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.145,
+      "y": 0.32
+    },
+    "lamp-24": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0045,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.199,
+      "y": 0.314
+    },
+    "lamp-25": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0042,
+          "page": "flyer"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0067,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.179,
+      "y": 0.281
+    },
+    "lamp-26": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0085,
+          "page": "flyer"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0078,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.168,
+      "y": 0.251
+    },
+    "lamp-27": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0036,
+          "page": "flyer"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0085,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.155,
+      "y": 0.22
+    },
+    "lamp-28": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "lamp-map"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map"
+      ],
+      "x": 0.144,
+      "y": 0.183
+    },
+    "lamp-29": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0026,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.244,
+      "y": 0.188
+    },
+    "lamp-3": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0015,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "plan"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0017,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.453,
+      "y": 0.865
+    },
+    "lamp-30": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0077,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0157,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.236,
+      "y": 0.146
+    },
+    "lamp-31": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "flyer",
+        "plan",
+        "owner"
+      ],
+      "x": 0.603,
+      "y": 0.575
+    },
+    "lamp-32": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "flyer",
+        "plan",
+        "owner"
+      ],
+      "x": 0.618,
+      "y": 0.548
+    },
+    "lamp-33": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "flyer",
+        "plan",
+        "owner"
+      ],
+      "x": 0.635,
+      "y": 0.522
+    },
+    "lamp-34": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "flyer",
+        "plan",
+        "owner"
+      ],
+      "x": 0.651,
+      "y": 0.495
+    },
+    "lamp-35": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0033,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0004,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "flyer",
+        "plan",
+        "owner"
+      ],
+      "x": 0.667,
+      "y": 0.46
+    },
+    "lamp-36": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0054,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "flyer",
+        "plan",
+        "owner"
+      ],
+      "x": 0.694,
+      "y": 0.422
+    },
+    "lamp-37": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0026,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.799,
+      "y": 0.521
+    },
+    "lamp-38": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.798,
+      "y": 0.559
+    },
+    "lamp-39": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0001,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0029,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.006,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.331,
+      "y": 0.34
+    },
+    "lamp-4": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0041,
+          "page": "plan"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0035,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.052,
+      "y": 0.715
+    },
+    "lamp-41": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.439,
+      "y": 0.404
+    },
+    "lamp-42": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.469,
+      "y": 0.419
+    },
+    "lamp-43": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0027,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0042,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.507,
+      "y": 0.427
+    },
+    "lamp-44": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.556,
+      "y": 0.428
+    },
+    "lamp-45": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.596,
+      "y": 0.422
+    },
+    "lamp-46": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.63,
+      "y": 0.409
+    },
+    "lamp-47": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0042,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "plan"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0047,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "owner"
+      ],
+      "x": 0.35,
+      "y": 0.292
+    },
+    "lamp-48": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0033,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "lamp-map",
+        "plan",
+        "owner"
+      ],
+      "x": 0.408,
+      "y": 0.299
+    },
+    "lamp-49": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0071,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "owner"
+      ],
+      "x": 0.46,
+      "y": 0.308
+    },
+    "lamp-5": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0174,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.129,
+      "y": 0.695
+    },
+    "lamp-50": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.512,
+      "y": 0.316
+    },
+    "lamp-51": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "plan"
+      ],
+      "x": 0.583,
+      "y": 0.338
+    },
+    "lamp-52": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0052,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0066,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0068,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.62,
+      "y": 0.356
+    },
+    "lamp-53": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.003,
+          "page": "plan"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0112,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.916,
+      "y": 0.275
+    },
+    "lamp-54": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "plan"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0022,
+          "page": "flyer"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.001,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.892,
+      "y": 0.313
+    },
+    "lamp-55": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0001,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.872,
+      "y": 0.342
+    },
+    "lamp-57": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0035,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.004,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0066,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.82,
+      "y": 0.404
+    },
+    "lamp-58": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0052,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0117,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.88,
+      "y": 0.43
+    },
+    "lamp-6": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0177,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.778,
+      "y": 0.696
+    },
+    "lamp-60": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.676,
+      "y": 0.214
+    },
+    "lamp-61": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.874,
+      "y": 0.192
+    },
+    "lamp-62": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.797,
+      "y": 0.292
+    },
+    "lamp-63": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0039,
+          "page": "plan"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0042,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.648,
+      "y": 0.061
+    },
+    "lamp-65": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.763,
+      "y": 0.086
+    },
+    "lamp-66": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0002,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "bottom-view"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "bottom-view"
+      ],
+      "x": 0.855,
+      "y": 0.089
+    },
+    "lamp-67": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0004,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.767,
+      "y": 0.06
+    },
+    "lamp-68": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0012,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0026,
+          "page": "plan"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0096,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.852,
+      "y": 0.061
+    },
+    "lamp-69": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0041,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.379,
+      "y": 0.38
+    },
+    "lamp-7": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.853,
+      "y": 0.716
+    },
+    "lamp-70": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "plan"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0009,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.692,
+      "y": 0.085
+    },
+    "lamp-71": {
+      "basis": "the table's Primitive.L71",
+      "checks": [],
+      "pages": [
+        "table"
+      ],
+      "settled": false,
+      "x": 0.157,
+      "y": 0.068
+    },
+    "lamp-73": {
+      "basis": "the table's Primitive.L73",
+      "checks": [],
+      "pages": [
+        "table"
+      ],
+      "settled": false,
+      "x": 0.157,
+      "y": 0.068
+    },
+    "lamp-75": {
+      "basis": "the table's Primitive.L75",
+      "checks": [],
+      "pages": [
+        "table"
+      ],
+      "settled": false,
+      "x": 0.163,
+      "y": 0.068
+    },
+    "lamp-78": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0032,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.849,
+      "y": 0.372
+    },
+    "lamp-8": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.007,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0074,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.453,
+      "y": 0.669
+    },
+    "lamp-9": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0051,
+          "page": "flyer"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0059,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.54,
+      "y": 0.691
+    },
+    "lane-10": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.68,
+      "y": 0.122
+    },
+    "lane-11": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0002,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "plan"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0005,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.766,
+      "y": 0.122
+    },
+    "lane-12": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "plan"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0066,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.854,
+      "y": 0.122
+    },
+    "lane-23": {
+      "basis": "middle of the slot between its two ends",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0026,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.944,
+      "y": 0.883
+    },
+    "lane-24": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0014,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0041,
+          "page": "plan"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0019,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.053,
+      "y": 0.757
+    },
+    "lane-25": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0049,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.129,
+      "y": 0.738
+    },
+    "lane-28": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0042,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.778,
+      "y": 0.739
+    },
+    "lane-29": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0004,
+          "page": "plan"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0005,
+          "page": "flyer"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.011,
+          "page": "owner"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.854,
+      "y": 0.759
+    },
+    "lane-33": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0043,
+          "page": "plan"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0079,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.143,
+      "y": 0.096
+    },
+    "lane-47": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0083,
+          "page": "plan"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0116,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "plan",
+        "flyer"
+      ],
+      "x": 0.088,
+      "y": 0.069
+    },
+    "lane-61": {
+      "basis": "drawn there",
+      "checks": [],
+      "pages": [
+        "plan"
+      ],
+      "settled": false,
+      "x": 0.956,
+      "y": 0.112
+    },
+    "lane-slot-mouth": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0026,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.944,
+      "y": 0.903
+    },
+    "lock-49": {
+      "basis": "drawn there",
+      "checks": [],
+      "pages": [
+        "top-view"
+      ],
+      "settled": false,
+      "x": 0.882,
+      "y": 0.605
+    },
+    "lock-50": {
+      "basis": "drawn there",
+      "checks": [],
+      "pages": [
+        "top-view"
+      ],
+      "settled": false,
+      "x": 0.882,
+      "y": 0.581
+    },
+    "lock-51": {
+      "basis": "drawn there",
+      "checks": [],
+      "pages": [
+        "top-view"
+      ],
+      "settled": false,
+      "x": 0.882,
+      "y": 0.558
+    },
+    "lock-post": {
+      "basis": "drawn there",
+      "checks": [],
+      "pages": [
+        "bottom-view"
+      ],
+      "settled": false,
+      "x": 0.898,
+      "y": 0.595
+    },
+    "panel-dome-1": {
+      "basis": "across: the part on the factory's top view; the panel stands at the rear edge",
+      "checks": [
+        {
+          "offset": 0.0022,
+          "page": "panel-drawing",
+          "part": "its place in the row of six"
+        },
+        {
+          "offset": 0.0006,
+          "page": "flyer",
+          "part": "its place in the photograph's row"
+        },
+        {
+          "offset": 0.0004,
+          "page": "owner",
+          "part": "its place in the photograph's row"
+        }
+      ],
+      "pages": [
+        "top-view",
+        "panel-drawing",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.141,
+      "y": 0.0
+    },
+    "panel-dome-2": {
+      "basis": "across: the part on the factory's top view; the panel stands at the rear edge",
+      "checks": [
+        {
+          "offset": 0.0033,
+          "page": "panel-drawing",
+          "part": "its place in the row of six"
+        },
+        {
+          "offset": 0.0009,
+          "page": "flyer",
+          "part": "its place in the photograph's row"
+        },
+        {
+          "offset": 0.0083,
+          "page": "owner",
+          "part": "its place in the photograph's row"
+        }
+      ],
+      "pages": [
+        "top-view",
+        "panel-drawing",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.277,
+      "y": 0.0
+    },
+    "panel-dome-3": {
+      "basis": "across: the part on the factory's top view; the panel stands at the rear edge",
+      "checks": [
+        {
+          "offset": 0.0009,
+          "page": "panel-drawing",
+          "part": "its place in the row of six"
+        },
+        {
+          "offset": 0.0006,
+          "page": "flyer",
+          "part": "its place in the photograph's row"
+        },
+        {
+          "offset": 0.0072,
+          "page": "owner",
+          "part": "its place in the photograph's row"
+        }
+      ],
+      "pages": [
+        "top-view",
+        "panel-drawing",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.425,
+      "y": 0.0
+    },
+    "panel-dome-4": {
+      "basis": "across: the part on the factory's top view; the panel stands at the rear edge",
+      "checks": [
+        {
+          "offset": 0.0002,
+          "page": "panel-drawing",
+          "part": "its place in the row of six"
+        },
+        {
+          "offset": 0.0018,
+          "page": "owner",
+          "part": "its place in the photograph's row"
+        }
+      ],
+      "pages": [
+        "top-view",
+        "panel-drawing",
+        "owner"
+      ],
+      "x": 0.571,
+      "y": 0.0
+    },
+    "panel-dome-5": {
+      "basis": "across: the part on the factory's top view; the panel stands at the rear edge",
+      "checks": [
+        {
+          "offset": 0.0044,
+          "page": "panel-drawing",
+          "part": "its place in the row of six"
+        },
+        {
+          "offset": 0.0049,
+          "page": "flyer",
+          "part": "its place in the photograph's row"
+        },
+        {
+          "offset": 0.0003,
+          "page": "owner",
+          "part": "its place in the photograph's row"
+        }
+      ],
+      "pages": [
+        "top-view",
+        "panel-drawing",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.718,
+      "y": 0.0
+    },
+    "panel-dome-6": {
+      "basis": "across: the part on the factory's top view; the panel stands at the rear edge",
+      "checks": [
+        {
+          "offset": 0.0027,
+          "page": "panel-drawing",
+          "part": "its place in the row of six"
+        },
+        {
+          "offset": 0.0028,
+          "page": "flyer",
+          "part": "its place in the photograph's row"
+        },
+        {
+          "offset": 0.007,
+          "page": "owner",
+          "part": "its place in the photograph's row"
+        }
+      ],
+      "pages": [
+        "top-view",
+        "panel-drawing",
+        "flyer",
+        "owner"
+      ],
+      "x": 0.856,
+      "y": 0.0
+    },
+    "ramp-exit-left": {
+      "basis": "drawn there",
+      "checks": [],
+      "pages": [
+        "top-view"
+      ],
+      "settled": false,
+      "x": 0.128,
+      "y": 0.214
+    },
+    "ramp-exit-right": {
+      "basis": "the table's Trigger.Sw48",
+      "checks": [],
+      "pages": [
+        "table"
+      ],
+      "settled": false,
+      "x": 0.938,
+      "y": 0.163
+    },
+    "ramp-gate": {
+      "basis": "the table's Wall.RampControlGate",
+      "checks": [],
+      "pages": [
+        "table"
+      ],
+      "settled": false,
+      "x": 0.057,
+      "y": 0.264
+    },
+    "red-dome": {
+      "basis": "drawn there",
+      "checks": [],
+      "pages": [
+        "top-view"
+      ],
+      "settled": false,
+      "x": 0.039,
+      "y": 0.181
+    },
+    "sling-arm-left": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0001,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.217,
+      "y": 0.715
+    },
+    "sling-arm-right": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.689,
+      "y": 0.716
+    },
+    "sling-dome-left": {
+      "basis": "the table's Primitive.S120p2",
+      "checks": [],
+      "pages": [
+        "table"
+      ],
+      "settled": false,
+      "x": 0.197,
+      "y": 0.729
+    },
+    "sling-dome-right": {
+      "basis": "the table's Primitive.S120p1",
+      "checks": [],
+      "pages": [
+        "table"
+      ],
+      "settled": false,
+      "x": 0.708,
+      "y": 0.736
+    },
+    "sling-switch-left-front": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.238,
+      "y": 0.736
+    },
+    "sling-switch-left-rear": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.203,
+      "y": 0.694
+    },
+    "sling-switch-right-front": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.671,
+      "y": 0.737
+    },
+    "sling-switch-right-rear": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.705,
+      "y": 0.694
+    },
+    "spinner": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0175,
+          "page": "flyer"
+        }
+      ],
+      "pages": [
+        "plan",
+        "flyer"
+      ],
+      "x": 0.737,
+      "y": 0.362
+    },
+    "spot-right-mouth": {
+      "basis": "drawn there",
+      "checks": [],
+      "pages": [
+        "top-view"
+      ],
+      "settled": false,
+      "x": 0.715,
+      "y": 0.245
+    },
+    "target-1": {
+      "basis": "its quarter of the bank's opening on the plan of the holes",
+      "checks": [
+        {
+          "offset": 0.0021,
+          "page": "lamp-map",
+          "part": "the ends of the opening"
+        },
+        {
+          "offset": 0.0025,
+          "page": "switch-map",
+          "part": "the target's plate"
+        }
+      ],
+      "pages": [
+        "plan",
+        "lamp-map",
+        "switch-map"
+      ],
+      "x": 0.108,
+      "y": 0.55
+    },
+    "target-13": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "bottom-view"
+        }
+      ],
+      "pages": [
+        "switch-map",
+        "bottom-view"
+      ],
+      "x": 0.666,
+      "y": 0.349
+    },
+    "target-14": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0061,
+          "page": "bottom-view"
+        }
+      ],
+      "pages": [
+        "switch-map",
+        "bottom-view"
+      ],
+      "x": 0.599,
+      "y": 0.318
+    },
+    "target-2": {
+      "basis": "its quarter of the bank's opening on the plan of the holes",
+      "checks": [
+        {
+          "offset": 0.0021,
+          "page": "lamp-map",
+          "part": "the ends of the opening"
+        },
+        {
+          "offset": 0.002,
+          "page": "switch-map",
+          "part": "the target's plate"
+        }
+      ],
+      "pages": [
+        "plan",
+        "lamp-map",
+        "switch-map"
+      ],
+      "x": 0.108,
+      "y": 0.522
+    },
+    "target-3": {
+      "basis": "its quarter of the bank's opening on the plan of the holes",
+      "checks": [
+        {
+          "offset": 0.0021,
+          "page": "lamp-map",
+          "part": "the ends of the opening"
+        },
+        {
+          "offset": 0.0016,
+          "page": "switch-map",
+          "part": "the target's plate"
+        }
+      ],
+      "pages": [
+        "plan",
+        "lamp-map",
+        "switch-map"
+      ],
+      "x": 0.108,
+      "y": 0.495
+    },
+    "target-34": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0005,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "plan"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0055,
+          "page": "switch-map"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "switch-map"
+      ],
+      "x": 0.927,
+      "y": 0.41
+    },
+    "target-35": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "bottom-view"
+        }
+      ],
+      "pages": [
+        "switch-map",
+        "bottom-view"
+      ],
+      "x": 0.853,
+      "y": 0.522
+    },
+    "target-36": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0031,
+          "page": "bottom-view"
+        }
+      ],
+      "pages": [
+        "switch-map",
+        "bottom-view"
+      ],
+      "x": 0.855,
+      "y": 0.56
+    },
+    "target-4": {
+      "basis": "its quarter of the bank's opening on the plan of the holes",
+      "checks": [
+        {
+          "offset": 0.0021,
+          "page": "lamp-map",
+          "part": "the ends of the opening"
+        },
+        {
+          "offset": 0.0019,
+          "page": "switch-map",
+          "part": "the target's plate"
+        }
+      ],
+      "pages": [
+        "plan",
+        "lamp-map",
+        "switch-map"
+      ],
+      "x": 0.109,
+      "y": 0.468
+    },
+    "target-52": {
+      "basis": "its quarter of the bank's opening on the plan of the holes",
+      "checks": [
+        {
+          "offset": 0.0011,
+          "page": "lamp-map",
+          "part": "the ends of the opening"
+        }
+      ],
+      "pages": [
+        "plan",
+        "lamp-map"
+      ],
+      "x": 0.309,
+      "y": 0.258
+    },
+    "target-53": {
+      "basis": "its quarter of the bank's opening on the plan of the holes",
+      "checks": [
+        {
+          "offset": 0.0011,
+          "page": "lamp-map",
+          "part": "the ends of the opening"
+        }
+      ],
+      "pages": [
+        "plan",
+        "lamp-map"
+      ],
+      "x": 0.365,
+      "y": 0.267
+    },
+    "target-54": {
+      "basis": "its quarter of the bank's opening on the plan of the holes",
+      "checks": [
+        {
+          "offset": 0.0011,
+          "page": "lamp-map",
+          "part": "the ends of the opening"
+        }
+      ],
+      "pages": [
+        "plan",
+        "lamp-map"
+      ],
+      "x": 0.422,
+      "y": 0.276
+    },
+    "target-55": {
+      "basis": "its quarter of the bank's opening on the plan of the holes",
+      "checks": [
+        {
+          "offset": 0.0011,
+          "page": "lamp-map",
+          "part": "the ends of the opening"
+        }
+      ],
+      "pages": [
+        "plan",
+        "lamp-map"
+      ],
+      "x": 0.479,
+      "y": 0.285
+    },
+    "target-63": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0074,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.231,
+      "y": 0.1
+    },
+    "target-7": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "lamp-map"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "plan"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "flyer"
+        },
+        {
+          "enclosed": false,
+          "offset": 0.0087,
+          "page": "switch-map"
+        }
+      ],
+      "pages": [
+        "coil-map",
+        "lamp-map",
+        "plan",
+        "flyer",
+        "switch-map"
+      ],
+      "x": 0.129,
+      "y": 0.294
+    },
+    "tesseract-disc": {
+      "basis": "measured in the register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "plan"
+        }
+      ],
+      "pages": [
+        "lamp-map",
+        "plan"
+      ],
+      "x": 0.538,
+      "y": 0.377
+    },
+    "trough-18": {
+      "basis": "the place of the micro switch's actuator on the trough's side view, laid along the trough's opening on the plan of the holes",
+      "checks": [
+        {
+          "offset_inch": 0.033,
+          "part": "the drawing's ball against a pinball, in inches"
+        },
+        {
+          "largest_offset": 0.04,
+          "part": "the same drawing in the Avatar manual, in balls"
+        },
+        {
+          "offset": 0.0028,
+          "page": "lamp-map",
+          "part": "three corners of the opening"
+        }
+      ],
+      "pages": [
+        "trough-drawing",
+        "plan",
+        "lamp-map"
+      ],
+      "x": 0.713,
+      "y": 0.904
+    },
+    "trough-19": {
+      "basis": "the place of the micro switch's actuator on the trough's side view, laid along the trough's opening on the plan of the holes",
+      "checks": [
+        {
+          "offset_inch": 0.033,
+          "part": "the drawing's ball against a pinball, in inches"
+        },
+        {
+          "largest_offset": 0.04,
+          "part": "the same drawing in the Avatar manual, in balls"
+        },
+        {
+          "offset": 0.0028,
+          "page": "lamp-map",
+          "part": "three corners of the opening"
+        }
+      ],
+      "pages": [
+        "trough-drawing",
+        "plan",
+        "lamp-map"
+      ],
+      "x": 0.758,
+      "y": 0.892
+    },
+    "trough-20": {
+      "basis": "the place of the micro switch's actuator on the trough's side view, laid along the trough's opening on the plan of the holes",
+      "checks": [
+        {
+          "offset_inch": 0.033,
+          "part": "the drawing's ball against a pinball, in inches"
+        },
+        {
+          "largest_offset": 0.04,
+          "part": "the same drawing in the Avatar manual, in balls"
+        },
+        {
+          "offset": 0.0028,
+          "page": "lamp-map",
+          "part": "three corners of the opening"
+        }
+      ],
+      "pages": [
+        "trough-drawing",
+        "plan",
+        "lamp-map"
+      ],
+      "x": 0.803,
+      "y": 0.88
+    },
+    "trough-21": {
+      "basis": "the beam's light source, carried to the receiver board by their common screws, on the trough's side view, laid along the trough's opening on the plan of the holes",
+      "checks": [
+        {
+          "offset_inch": 0.033,
+          "part": "the drawing's ball against a pinball, in inches"
+        },
+        {
+          "largest_offset": 0.04,
+          "part": "the same drawing in the Avatar manual, in balls"
+        },
+        {
+          "offset": 0.043,
+          "part": "beam of switch 22 and axis of the lift's coil, in balls"
+        },
+        {
+          "offset": 0.0028,
+          "page": "lamp-map",
+          "part": "three corners of the opening"
+        }
+      ],
+      "pages": [
+        "trough-drawing",
+        "plan",
+        "lamp-map"
+      ],
+      "x": 0.864,
+      "y": 0.864
+    },
+    "trough-22": {
+      "basis": "the beam's light source, carried to the receiver board by their common screws, on the trough's side view, laid along the trough's opening on the plan of the holes",
+      "checks": [
+        {
+          "offset_inch": 0.033,
+          "part": "the drawing's ball against a pinball, in inches"
+        },
+        {
+          "largest_offset": 0.04,
+          "part": "the same drawing in the Avatar manual, in balls"
+        },
+        {
+          "offset": 0.0028,
+          "page": "lamp-map",
+          "part": "three corners of the opening"
+        }
+      ],
+      "pages": [
+        "trough-drawing",
+        "plan",
+        "lamp-map"
+      ],
+      "x": 0.871,
+      "y": 0.863
+    },
+    "trough-lift": {
+      "basis": "the axis of the lift's coil on the trough's side view, laid along the trough's opening on the plan of the holes",
+      "checks": [
+        {
+          "offset_inch": 0.033,
+          "part": "the drawing's ball against a pinball, in inches"
+        },
+        {
+          "largest_offset": 0.04,
+          "part": "the same drawing in the Avatar manual, in balls"
+        },
+        {
+          "offset": 0.043,
+          "part": "beam of switch 22 and axis of the lift's coil, in balls"
+        },
+        {
+          "offset": 0.0028,
+          "page": "lamp-map",
+          "part": "three corners of the opening"
+        }
+      ],
+      "pages": [
+        "trough-drawing",
+        "plan",
+        "lamp-map"
+      ],
+      "x": 0.862,
+      "y": 0.865
+    }
+  },
+  "projections": {
+    "gi 0": "The Pro manual neither counts nor draws the general illumination bulbs. The 27 placements are the retained table's bulbs, moved to the board's own bulb hole where one lies within 0.02. All stay observed, and their number is not the machine's.",
+    "solenoid 1": "Placed at the ball it lifts at the exit end of the trough; the coil stands below it.",
+    "solenoid 10": "The working table's script gives the left bumper the right one's address and the other way round. The placement follows the manual's maps.",
+    "solenoid 13": "Placed at the opening its arm comes through.",
+    "solenoid 14": "Placed at the opening its arm comes through.",
+    "solenoid 15": "Placed at the flipper's shaft.",
+    "solenoid 16": "Placed at the flipper's shaft.",
+    "solenoid 17": "Placed at the opening Hulk stands in; the coil works the arms of the figure above it.",
+    "solenoid 2": "Placed at the front end of the shooter lane, where the plunger meets the ball; the coil is in front of that point.",
+    "solenoid 27": "The dome is blue. It is on the upright panel at the rear edge of the playfield; the placement is the point of the edge below it.",
+    "solenoid 28": "The dome is purple. It is on the upright panel at the rear edge of the playfield; the placement is the point of the edge below it.",
+    "solenoid 29": "The dome is green. It is on the upright panel at the rear edge of the playfield; the placement is the point of the edge below it.",
+    "solenoid 3": "Placed at the opening Hulk stands in; the coil turns him from below.",
+    "solenoid 30": "The dome is red. It is on the upright panel at the rear edge of the playfield; the placement is the point of the edge below it.",
+    "solenoid 31": "The dome is clear. It is on the upright panel at the rear edge of the playfield; the placement is the point of the edge below it.",
+    "solenoid 32": "The dome is yellow. It is on the upright panel at the rear edge of the playfield; the placement is the point of the edge below it.",
+    "solenoid 4": "Placed at the opening Hulk stands in; the coil turns him from below.",
+    "solenoid 6": "Placed at the middle of the bank's opening; one coil resets all four targets from below.",
+    "solenoid 9": "The working table's script gives the left bumper the right one's address and the other way round. The placement follows the manual's maps.",
+    "switch 23": "Placed at the middle of the slot at the front end of the shooter lane.",
+    "switch 26": "The two leaf switches stand behind the slingshot's rubber; each has its own placement.",
+    "switch 27": "The two leaf switches stand behind the slingshot's rubber; each has its own placement.",
+    "switch 30": "The working table's script gives the left bumper the right one's address and the other way round. The placement follows the manual's maps.",
+    "switch 31": "The working table's script gives the left bumper the right one's address and the other way round. The placement follows the manual's maps.",
+    "switch 81": "Placed at the flipper's shaft, whose crank opens the contact below the board.",
+    "switch 83": "Placed at the flipper's shaft, whose crank opens the contact below the board."
+  },
+  "read_by": {
+    "method": "The outlines of the holes on the Pro's coil and lamp maps were found as closed lines in the page images and matched to the outlines of the Limited Edition's plan by size and place. The parts on the two photographs were read by eye on gridded enlargements by readers who saw no coordinates and no definition.",
+    "verification": "The curator overlaid every matched outline on both maps and looked at each one that a page's fit did not foretell. A hole under a printed label was left out. The edges of the board are straight stretches of the drawn outline. The curator read the numbers and plates on the switch map, the red dome and the lock's opto strip on the photographs, the ends of the slot in the shooter lane, the ends of the two target openings and three corners of the trough's opening."
+  },
+  "register": {
+    "board_edges": {
+      "coil-map": 0.0049,
+      "lamp-map": 0.0019,
+      "switch-map": 0.0063
+    },
+    "drawing_limit": 0.01,
+    "limit": 0.02,
+    "pages": {
+      "bottom-view": {
+        "controls": 50,
+        "image": "stern/avengers-limited-edition-2012/register/manual-page-51.png",
+        "leave_one_out_max": 0.0063,
+        "residual_max": 0.0055,
+        "sha256": "a40d683e04442c0412fbba0b908c5733f6a026d464af040fe81dd82c16a76c61",
+        "shows": "Limited Edition manual, PDF page 51: playfield bottom, parts drawing (mirrored back to the player view by its fit)"
+      },
+      "coil-map": {
+        "controls": 82,
+        "image": "stern/avengers-pro-2012/register/manual-page-17.png",
+        "leave_one_out_max": 0.0043,
+        "residual_max": 0.0038,
+        "sha256": "6abcf6539ab8d791787d025e51a41dabc91de024a41e8daa931bfc8692ebbeea",
+        "shows": "Pro manual, PDF page 17: COIL TEST map, the board with every hole, seen from above"
+      },
+      "flyer": {
+        "controls": 33,
+        "image": "stern/avengers-pro-2012/register/pinside-flyer-2.png",
+        "leave_one_out_max": 0.0072,
+        "residual_max": 0.0064,
+        "sha256": "6d47a8e4e4db0da71c4ee1eda8d08fcf2a1f321aad22ac7731a46fa67862ba00",
+        "shows": "Photograph: the factory picture of a Pro playfield from above on the flyer"
+      },
+      "lamp-map": {
+        "controls": 103,
+        "image": "stern/avengers-pro-2012/register/manual-page-20.png",
+        "leave_one_out_max": 0.0054,
+        "residual_max": 0.0052,
+        "sha256": "0ae6d1387016d8f6d16efc01b7d2b9046072ac220f203ebb765cce11fec42c7d",
+        "shows": "Pro manual, PDF page 20: LAMP TEST map, the board with every hole and the lamp numbers"
+      },
+      "owner": {
+        "controls": 29,
+        "image": "stern/avengers-pro-2012/register/pinside-019.jpg",
+        "leave_one_out_max": 0.016,
+        "residual_max": 0.013,
+        "sha256": "4152df29a804ae1e88346a01c0331dfb05fea5c126597bbcad7df43c0a415d71",
+        "shows": "Photograph: a lit Pro from above the front"
+      },
+      "plan": {
+        "controls": 0,
+        "image": "stern/avengers-limited-edition-2012/register/manual-page-117.png",
+        "sha256": "29d781dd2584a90f6613c9c49fb907eef0540762cdf0aa60509e93c46c6a93c9",
+        "shows": "Limited Edition manual, PDF page 117: GI LED LOCATIONS: every hole of the board, with the coloured general illumination LEDs lettered R, G and B"
+      },
+      "switch-map": {
+        "controls": 14,
+        "image": "stern/avengers-pro-2012/register/manual-page-14.png",
+        "leave_one_out_max": 0.0088,
+        "residual_max": 0.0046,
+        "sha256": "26cf45af3100b84d4c60179b8c3541e7779c5129fe9287424efbabeca4712b4c",
+        "shows": "Pro manual, PDF page 14: SWITCH TEST map, the assembled board from above"
+      },
+      "top-view": {
+        "controls": 62,
+        "image": "stern/avengers-limited-edition-2012/register/manual-page-49.png",
+        "leave_one_out_max": 0.0072,
+        "residual_max": 0.0053,
+        "sha256": "725824bee3eda3c0716128f013fb4d8d370d17d03b05479b4bbd367c493235fc",
+        "shows": "Limited Edition manual, PDF page 49: playfield top, parts drawing"
+      }
+    }
+  },
+  "retained_reads": {
+    "directory": "stern/avengers-pro-2012/register",
+    "manifest_sha256": "0caaef2ebb696be29c36e8a03c267df1c21c2e44913cb830417d3167c1f384eb"
+  },
+  "seeds": {
+    "tools/seeds/stern/avengers-limited-edition-2012-photo-register.json": "0726a5bfd090059bce2c803a01b0b0bf06196f095dc6ffdf15458c3918a6d923",
+    "tools/seeds/stern/avengers-pro-2012-photo-register.json": "2eca830289380fb73fc36c088cb04a9f7905268d11d66392220af34c622d28cd"
+  },
+  "table": {
+    "extraction": "stern.avengers-le/extracted/03-archive-pro/gameitems",
+    "source": "vpx-table.avengers-pro-archive-45de3964"
+  },
+  "unresolved": [
+    "The flash lamps of outputs 18, 19, 21 and 26. The coil map's boxes are labels beside the parts: those of 18 and 19 stand up to a quarter of the board in front of the lamps, that of 21 stands beside Hulk and that of 26 covers the disc. Output 18 is placed under the red dome of the left ramp, 19 at one of two openings at the right edge, 21 at one of two reflectors beside the left pop bumper and 26 at the disc. Resolution path: the single coil test of a Pro at outputs 18, 19, 21 and 26, noting which lamp lights, or the wires at the sockets (violet-red is output 18, violet-orange 19, violet-green 21, black-red 26).",
+    "The left ramp's gate, output 12, and the lock's post, output 22. The Pro manual has no assembly drawings; the gate comes from the retained table and the post from the Limited Edition's bottom view. Resolution path: a photograph of the left ramp's rear end from above with the plastics off, and one of the board's underside at the lock.",
+    "Lamp 28. Both maps of the Pro draw its insert under the left ramp at (0.144, 0.183), the retained table has it at (0.181, 0.281), and the ramp hides it on the photographs. Resolution path: a photograph of a Pro's playfield with the left ramp off, or of its underside.",
+    "Lamps 71, 73 and 75. They stand one above another on the upright plastic at the left rear, and only the retained table gives their point. Resolution path: a photograph from above of the left rear corner that shows the plastic with the lane slots of switches 33 and 47.",
+    "The right orbit switch, 61. The Limited Edition's plan and a photograph of a Pro agree, but the photograph shows the lane beyond its controls, and the Pro's own maps draw the slot about 1.3 inches further to the front. Resolution path: a photograph of a Pro's right rear corner from above, with the plastics off.",
+    "The two optos of Hulk's wheel, switches 41 and 42, and those of the Tesseract's disc, 45 and 46. The maps print one box for each pair. Resolution path: photographs of the two assemblies below the board, or the switch test while each sensor is covered by hand.",
+    "The sensors at the ends of the two ramps, switches 43 and 48, and the three opto pairs of the lock, 49 to 51. The Pro's switch map prints labels beside them, and the photographs show them beyond their controls. Resolution path: a photograph of each from straight above that also shows lane slots or inserts on every side of it.",
+    "The two domes of output 20 over the slingshots. The retained table and the Limited Edition's top view agree within a tenth of an inch or two, but the photograph from above shows both domes further out. Resolution path: a photograph from straight above each slingshot that shows the dome with the outlane and return-lane slots.",
+    "The general illumination. The Pro manual neither counts nor draws its bulbs; the 27 placements follow the retained table, and the Limited Edition's plan of the same board letters 40 bulb holes. Resolution path: a photograph of a Pro's underside, or of a lit Pro with the glass and the plastics off."
+  ],
+  "version": 1
+}

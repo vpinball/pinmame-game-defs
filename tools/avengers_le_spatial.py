@@ -250,9 +250,12 @@ def positions(root: Path) -> dict[str, Any]:
 	return located(read_seed(root))
 
 
-def located(seed: dict[str, Any]) -> dict[str, Any]:
-	measured, edges = register.evaluate(seed, {}), board_edges(seed)
+def confirmed(seed: dict[str, Any], measured: dict[str, Any], edges: dict[str, dict[str, Any]], repeats: Callable[[str, str, str], bool]) -> dict[str, dict[str, Any]]:
+	"""The registered positions, each inside the controls and edges of a picture that confirms it.
 
+	``repeats`` tells whether the read ``read`` on ``page`` is the outline of position ``name`` itself. Such a
+	drawing must agree within the closer limit; a label, a mechanism or a photograph only shows the part near it.
+	"""
 	def reaches(page: str, point: register.Point) -> bool:
 		"""Whether the controls away from ``point`` and the edges of the board that agree with the plan enclose it on ``page``."""
 		if seed["pages"][page].get("frame"):
@@ -263,13 +266,18 @@ def located(seed: dict[str, Any]) -> dict[str, Any]:
 	out: dict[str, dict[str, Any]] = {}
 	for name, item in measured["positions"].items():
 		for check, asked in zip(item["checks"], seed["positions"][name]["checks"]):
-			# A drawing repeats the outline itself. A label, a mechanism or a photograph only shows the part near it.
-			if check["page"] not in PAGE_SOURCES and asked["read"] == seed["positions"][name]["read"] and check["offset"] > seed["drawing_limit"]:
+			if repeats(name, check["page"], asked["read"]) and check["offset"] > seed["drawing_limit"]:
 				raise ValueError(f"{name}: {check['page']} draws it {check['offset']} away")
 		here = (item["x"], item["y"])
 		if not item["enclosed"] and not (reaches(item["page"], here) and any(reaches(check["page"], here) for check in item["checks"])):
 			raise ValueError(f"{name}: no picture that confirms it encloses it")
 		out[name] = {"x": item["x"], "y": item["y"], "basis": "measured in the register", "checks": item["checks"], "pages": [item["page"], *(check["page"] for check in item["checks"])]}
+	return out
+
+
+def located(seed: dict[str, Any]) -> dict[str, Any]:
+	measured, edges = register.evaluate(seed, {}), board_edges(seed)
+	out = confirmed(seed, measured, edges, lambda name, page, read: page not in PAGE_SOURCES and read == seed["positions"][name]["read"])
 	for name, addresses in BANKS.items():
 		out.update(bank(seed, name, addresses))
 	out.update(trough(seed))

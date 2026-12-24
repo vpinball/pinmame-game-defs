@@ -173,7 +173,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 223 | Eight Ball | `bally.eight-ball.1977` | 100% |
 | 224 | Strikes and Spares | `bally.strikes-and-spares.1978` | 100% |
 | 225 | Count-Down | `gottlieb.count-down.1979` | 100% |
-| 226 | The Avengers | `stern.avengers-pro.2012` | 100% |
+| 226 | The Avengers | `stern.avengers-pro.2012` | 94% |
 | 226 | The Avengers | `stern.avengers-limited-edition.2012` | 94% |
 | 227 | Firepower II | `williams.firepower-ii.1983` | 75% |
 | 228 | Comet | `williams.comet.1985` | 81% |

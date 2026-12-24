@@ -1,5 +1,90 @@
 # Avengers Pro lamp matrix
 
-Source: `Avengers-Pro-Manual.pdf`, PDF page 19, printed page 17.
+Source: `Avengers-Pro-Manual.pdf`, PDF page 19, printed page 17, `LAMP MATRIX GRID [ #1 - #80] {Lamp Locations : next page}`.
 
-The complete `LAMP MATRIX GRID [#1 - #80]` identifies each matrix lamp position, row and column wiring, lamp type, and playfield label. The retained table includes the Thor, Hawkeye, Hulk, Black Widow, Iron Man, Captain America, Tesseract, ramp, lock, pop, orbit, and extra-ball positions, as well as explicitly blank addresses.
+Drives, 18VDC, columns 01 to 08: `IC-U17 YEL-BRN J13-P9`, `IC-U16 YEL-RED J13-P8`, `IC-U15 YEL-ORG J13-P7`, `IC-U14 YEL-BLK J13-P6`, `IC-U13 YEL-GRN J13-P5`, `IC-U12 YEL-BLU J13-P4`, `IC-U11 YEL-VIO J13-P3`, `IC-U10 YEL-GRY J13-P1`.
+
+Grounds, rows 01 to 10: `Q33 RED-BRN J12-P1`, `Q34 RED-BLK J12-P2`, `Q35 RED-ORG J12-P3`, `Q36 RED-YEL J12-P4`, `Q37 RED-GRN J12-P5`, `Q38 RED-BLU J12-P6`, `Q39 RED-VIO J12-P8`, `Q40 RED-GRY J12-P9`, `Q41 RED-WHT J12-P10`, `Q42 RED J12-P11`.
+
+| LP. | Name | Bulb | Part number |
+| ---: | --- | --- | --- |
+| 1 | START BUTTON | # 555 LAMP | 165-5002-00 |
+| 2 | TOURN BUTTON | # 555 LAMP | 165-5002-00 |
+| 3 | SHOOT AGAIN | # 555 LAMP | 165-5002-00 |
+| 4 | LEFT OUTLANE | # 555 LAMP | 165-5002-00 |
+| 5 | LEFT RETURN LANE | # 555 LAMP | 165-5002-00 |
+| 6 | RIGHT RETURN LANE | # 555 LAMP | 165-5002-00 |
+| 7 | RIGHT OUTLANE | # 555 LAMP | 165-5002-00 |
+| 8 | CAPTAIN AMERICA | # 555 LAMP | 165-5002-00 |
+| 9 | THOR | # 55 LAMP | 165-5002-00 |
+| 10 | HAWKEYE | # 555 LAMP | 165-5002-00 |
+| 11 | HULK | # 555 LAMP | 165-5002-00 |
+| 12 | BLACK WIDOW | # 555 LAMP | 165-5002-00 |
+| 13 | IRON MAN | # 555 LAMP | 165-5002-00 |
+| 14 | (T)HOR | # 555 LAMP | 165-5002-00 |
+| 15 | T(H)OR | # 555 LAMP | 165-5002-00 |
+| 16 | TH(O)R | # 555 LAMP | 165-5002-00 |
+| 17 | THO(R) | # 555 LAMP | 165-5002-00 |
+| 18 | HAWKEYE #1 (BOT) | # 555 LAMP | 165-5002-00 |
+| 19 | HAWKEYE # 2 | # 555 LAMP | 165-5002-00 |
+| 20 | HAWKEYE # 3 | # 555 LAMP | 165-5002-00 |
+| 21 | HAWKEYE # 4 | # 555 LAMP | 165-5002-00 |
+| 22 | LEFT ORBIT (PURPLE) | # 555 LAMP | 165-5002-00 |
+| 23 | TESSERACT STANDUP | # 555 LAMP | 165-5000-44-HF |
+| 24 | CAPTAIN AMERICA # 1 (BOT) | # 555 LAMP | 165-5002-00 |
+| 25 | CAPTAIN AMERICA # 2 | # 555 LAMP | 165-5002-00 |
+| 26 | CAPTAIN AMERICA # 3 | # 555 LAMP | 165-5002-00 |
+| 27 | CAPTAIN AMERICA # 4 | # 555 LAMP | 165-5002-00 |
+| 28 | LEFT INNER LOOP (RED) | # 555 LAMP | 165-5002-00 |
+| 29 | SPECIAL | # 555 LAMP | 165-5002-00 |
+| 30 | HULK TARGET ARROW | # 555 LAMP | 165-5002-00 |
+| 31 | BLACK WIDOW # 1 (BOT) | # 555 LAMP | 165-5002-00 |
+| 32 | BLACK WIDOW # 2 | # 555 LAMP | 165-5002-00 |
+| 33 | BLACK WIDOW # 3 | # 555 LAMP | 165-5002-00 |
+| 34 | BLACK WIDOW # 4 | # 555 LAMP | 165-5002-00 |
+| 35 | LEFT RAMP (RED) | # 555 LAMP | 165-5002-00 |
+| 36 | LEFT RAMP (GRN) | # 555 LAMP | 165-5002-00 |
+| 37 | RT. 2 BANK TARGET-TOP | # 555 LAMP | 165-5002-00 |
+| 38 | RT. 2 BANK TARGET-BOT | # 555 LAMP | 165-5002-00 |
+| 39 | HULK EJECT (GRN) | # 555 LAMP | 165-5002-00 |
+| 40 | (blank) | (blank) | (blank) |
+| 41 | (C)OSMIC | # 555 LAMP | 165-5002-00 |
+| 42 | C(O)SMIC | # 44 LAMP | 165-5000-44-HF |
+| 43 | CO(S)MIC | # 555 LAMP | 165-5002-00 |
+| 44 | COS(M)IC | # 555 LAMP | 165-5002-00 |
+| 45 | COSM(I)C | # 44 LAMP | 165-5000-44-HF |
+| 46 | COSMI(C) | # 555 LAMP | 165-5002-00 |
+| 47 | (H)ULK | # 555 LAMP | 165-5002-00 |
+| 48 | H(U)LK | # 555 LAMP | 165-5002-00 |
+| 49 | HU(L)K | # 555 LAMP | 165-5002-00 |
+| 50 | HUL(K) | # 555 LAMP | 165-5002-00 |
+| 51 | TESSERACT STANDUP-L | # 44 LAMP | 165-5000-44-HF |
+| 52 | TESSERACT STANDUP-R | # 44 LAMP | 165-5000-44-HF |
+| 53 | RIGHT OTBIT (RED) | # 555 LAMP | 165-5002-00 |
+| 54 | IRON MAN # 4 | # 555 LAMP | 165-5002-00 |
+| 55 | IRON MAN # 3 | # 555 LAMP | 165-5002-00 |
+| 56 | (blank) | (blank) | (blank) |
+| 57 | IRON MAN #1 (BOT) | # 555 LAMP | 165-5002-00 |
+| 58 | SHIELD AGENT | # 555 LAMP | 165-5002-00 |
+| 59 | (blank) | (blank) | (blank) |
+| 60 | LEFT POP BUMPER | LED | 112-5024-08 |
+| 61 | RIGHT POP BUMPER | LED | 112-5024-08 |
+| 62 | BOTTOM POP BUMPER | LED | 112-5024-08 |
+| 63 | TOP LANE (HULK) | # 555 LAMP | 165-5002-00 |
+| 64 | (blank) | (blank) | (blank) |
+| 65 | TOP LANE (CAPTAIN AMERICA) | # 555 LAMP | 165-5002-00 |
+| 66 | TOP LANE (HAWKEYE) | # 555 LAMP | 165-5002-00 |
+| 67 | TOP LANE (THOR) | # 555 LAMP | 165-5002-00 |
+| 68 | TOP LANE (BLACK WIDOW) | # 555 LAMP | 165-5002-00 |
+| 69 | EXTRA BALL | # 555 LAMP | 165-5002-00 |
+| 70 | TOP LANE (IRON MAN) | # 555 LAMP | 165-5002-00 |
+| 71 | LOCK 1 | # 44 LAMP | 165-5053-04-HF |
+| 72 | (blank) | (blank) | (blank) |
+| 73 | LOCK 2 | # 44 LAMP | 165-5053-04-HF |
+| 74 | (blank) | (blank) | (blank) |
+| 75 | LOCK 3 | # 44 LAMP | 165-5053-04-HF |
+| 76 | (blank) | (blank) | (blank) |
+| 77 | (blank) | (blank) | (blank) |
+| 78 | IRON MAN # 2 | # 555 LAMP | 165-5002-00 |
+| 79 | (blank) | (blank) | (blank) |
+| 80 | (blank) | (blank) | (blank) |

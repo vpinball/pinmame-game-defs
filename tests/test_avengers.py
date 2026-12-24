@@ -16,13 +16,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import avengers_le_spatial as le_spatial  # noqa: E402
+import avengers_pro_spatial as pro_spatial  # noqa: E402
 import curate_avengers  # noqa: E402
+import curate_avengers_pro_spatial as curate_pro  # noqa: E402
 
 LE_PATH = ROOT / "machines" / "partial" / "stern" / "avengers-limited-edition-2012.json"
-PRO_PATH = ROOT / "machines" / "author-ready" / "stern" / "avengers-pro-2012.json"
+PRO_PATH = ROOT / "machines" / "partial" / "stern" / "avengers-pro-2012.json"
 LE_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "avengers-limited-edition-boot-start.json"
 PRO_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "avengers-pro-boot-start.json"
 PRO_SCRIPT_EVIDENCE_PATH = ROOT / "evidence" / "vpx" / "vpxtable-scripts" / "avs_170c" / "85ea928246dbdf4b.json"
+TARGET_LAMPS_PATH = ROOT / "evidence" / "runtime" / "sam" / "avengers-pro-avs_170-target-lamps.json"
 LE_SPATIAL_AUDIT_PATH = ROOT / "reports" / "spatial" / "stern" / "avengers-limited-edition-2012.json"
 SWITCH_TEST_SCENARIO = ROOT / "tools" / "harness-scenarios" / "stern" / "avs-switch-test-58-61.json"
 SWITCH_TESTS = {
@@ -59,14 +62,12 @@ class AvengersDefinitionTests(unittest.TestCase):
 		cls.pro_script_evidence = load_json(PRO_SCRIPT_EVIDENCE_PATH)
 		cls.le_spatial_audit = load_json(LE_SPATIAL_AUDIT_PATH)
 
-	def test_only_pro_is_promoted_after_spatial_reconciliation(self) -> None:
-		self.assertEqual("partial", self.le["coverage"]["status"])
-		self.assertEqual("author_ready", self.pro["coverage"]["status"])
-		self.assertEqual(2, self.le["schema_version"])
-		self.assertEqual(2, self.pro["schema_version"])
-		self.assertIn("spatial_placement", self.le["coverage"]["missing"])
-		self.assertEqual([], self.pro["coverage"]["missing"])
-		self.assertEqual("validated", self.pro["coverage"]["dimensions"]["spatial_placement"])
+	def test_both_editions_miss_only_placements(self) -> None:
+		for definition in (self.le, self.pro):
+			self.assertEqual("partial", definition["coverage"]["status"])
+			self.assertEqual(2, definition["schema_version"])
+			self.assertEqual(["spatial_placement"], definition["coverage"]["missing"])
+			self.assertEqual("observed", definition["coverage"]["dimensions"]["spatial_placement"])
 		le_drivers = {driver["id"] for driver in self.le["drivers"]}
 		pro_drivers = {driver["id"] for driver in self.pro["drivers"]}
 		self.assertEqual({"avs_120h", "avs_140h", "avs_170h", "avs_170hc"}, le_drivers)
@@ -147,96 +148,155 @@ class AvengersDefinitionTests(unittest.TestCase):
 		self.assertEqual(3, len(le["mechanism.loki-lock"]["positions"]))
 		self.assertEqual(3, len(pro["mechanism.loki-lock"]["positions"]))
 
-	def test_pro_spatial_dispositions_cover_every_device_and_preserve_physical_multiplicity(self) -> None:
-		pro_inputs = bindings(self.pro, "inputs", "pinmame.input.switch")
-		pro_outputs = {
-			(item["binding"]["group"], item["binding"]["device"]): item
-			for item in self.pro["outputs"]
-		}
-		for device in [*self.pro["inputs"], *self.pro["outputs"]]:
-			self.assertIn("spatial", device)
-			self.assertIn(device["spatial"]["status"], {"validated", "not_applicable"})
-			if device["spatial"]["status"] == "validated":
-				for placement in device["spatial"]["placements"]:
-					self.assertEqual("playfield", placement["space"])
-					self.assertTrue(0 <= placement["x"] <= 1)
-					self.assertTrue(0 <= placement["y"] <= 1)
-		trough_positions = {
-			address: [(placement["x"], placement["y"]) for placement in pro_inputs[address]["spatial"]["placements"]]
-			for address in (18, 19, 20, 21, 22)
-		}
-		self.assertEqual({18, 19, 20, 21, 22}, {address for address, item in pro_inputs.items() if item["spatial"]["status"] == "validated" and address in {18, 19, 20, 21, 22}})
-		self.assertEqual([(0.532206, 0.948554)], trough_positions[18])
-		self.assertEqual([(0.641676, 0.922299)], trough_positions[19])
-		self.assertEqual([(0.751147, 0.896045)], trough_positions[20])
-		self.assertEqual([(0.860617, 0.86979)], trough_positions[21])
-		self.assertEqual([(0.898, 0.883)], trough_positions[22])
-		for address in (18, 19, 20, 21):
-			self.assertEqual(["ball.position"], pro_inputs[address]["roles"])
-		self.assertEqual(["ball.jam"], pro_inputs[22]["roles"])
-		self.assertEqual("validated", pro_outputs[("pinmame.output.solenoid", 1)]["spatial"]["status"])
-		self.assertEqual([(0.860617, 0.86979)], [(placement["x"], placement["y"]) for placement in pro_outputs[("pinmame.output.solenoid", 1)]["spatial"]["placements"]])
-		self.assertIn("BallRelease", pro_outputs[("pinmame.output.solenoid", 1)]["physical"]["notes"])
-		for address in (41, 42):
-			self.assertEqual([(0.393908, 0.220213)], [(placement["x"], placement["y"]) for placement in pro_inputs[address]["spatial"]["placements"]])
-		for address in (45, 46):
-			self.assertEqual([(0.536243, 0.379225)], [(placement["x"], placement["y"]) for placement in pro_inputs[address]["spatial"]["placements"]])
-		self.assertEqual("not_applicable", pro_outputs[("pinmame.output.solenoid", 27)]["spatial"]["status"])
-		self.assertEqual("cabinet_or_service", pro_outputs[("pinmame.output.solenoid", 27)]["spatial"]["reason"])
-		flasher_positions = {
-			address: [(placement["x"], placement["y"]) for placement in pro_outputs[("pinmame.output.solenoid", address)]["spatial"]["placements"]]
-			for address in {18, 19, 20, 21, 25}
-		}
-		self.assertEqual([(0.043766, 0.43)], flasher_positions[18])
-		self.assertEqual([(0.954245, 0.49)], flasher_positions[19])
-		self.assertEqual([(0.707750, 0.735671), (0.197012, 0.728527)], flasher_positions[20])
-		self.assertEqual([(0.374, 0.252)], flasher_positions[21])
-		self.assertEqual([(0.790702, 0.232974)], flasher_positions[25])
-		lamp_positions = {
-			address: [(placement["x"], placement["y"]) for placement in pro_outputs[("pinmame.output.lamp", address)]["spatial"]["placements"]]
-			for address in {71, 73, 75}
-		}
-		self.assertEqual([(0.157235, 0.068047)], lamp_positions[71])
-		self.assertEqual([(0.156911, 0.068193)], lamp_positions[73])
-		self.assertEqual([(0.163438, 0.067535)], lamp_positions[75])
-		self.assertEqual(3, len({position[0] for position in lamp_positions.values()}))
-		self.assertEqual(2, pro_outputs[("pinmame.output.solenoid", 20)]["physical"]["quantity"])
-		for address in {18, 19, 21, 25}:
-			self.assertEqual(1, pro_outputs[("pinmame.output.solenoid", address)]["physical"]["quantity"])
-		self.assertEqual(27, pro_outputs[("pinmame.output.gi", 0)]["physical"]["quantity"])
-		self.assertEqual(27, len(pro_outputs[("pinmame.output.gi", 0)]["spatial"]["placements"]))
-		self.assertEqual("not_applicable", pro_outputs[("pinmame.output.solenoid", 53)]["spatial"]["status"])
-		self.assertEqual("virtual", pro_outputs[("pinmame.output.solenoid", 53)]["spatial"]["reason"])
+	def test_pro_places_every_fitted_device(self) -> None:
+		devices = [*self.pro["inputs"], *self.pro["outputs"]]
+		self.assertEqual([], [d["id"] for d in devices if "spatial" not in d])
+		placements = [p for d in devices for p in d["spatial"].get("placements", [])]
+		self.assertEqual(178, len(placements))
+		self.assertEqual(len(placements), len({p["id"] for p in placements}))
+		observed = {(d["binding"]["group"].rsplit(".", 1)[1], d["binding"]["device"]) for d in devices if d["spatial"]["status"] == "observed"}
+		self.assertEqual({("switch", n) for n in (41, 42, 43, 45, 46, 48, 49, 50, 51, 61)} | {("solenoid", n) for n in (12, 18, 19, 20, 21, 22, 26)} | {("lamp", n) for n in (28, 71, 73, 75)} | {("gi", 0)}, observed)
+		outputs = bindings(self.pro, "outputs", "pinmame.output.solenoid")
+		self.assertEqual("virtual", outputs[53]["spatial"]["reason"])
+		self.assertEqual([0.0] * 6, [outputs[n]["spatial"]["placements"][0]["y"] for n in range(27, 33)])
+		# The two domes and the first contact of each slingshot keep the names they were published under.
+		self.assertEqual(["device.slingshot-flashers.emitter.1", "device.slingshot-flashers.emitter.2"], [p["id"] for p in outputs[20]["spatial"]["placements"]])
+		self.assertGreater(*(p["x"] for p in outputs[20]["spatial"]["placements"]))
+		switches = bindings(self.pro, "inputs", "pinmame.input.switch")
+		self.assertEqual(["switch.left-slingshot.sensor", "switch.left-slingshot.sensor.2"], [p["id"] for p in switches[26]["spatial"]["placements"]])
+		general = next(d for d in self.pro["outputs"] if d["kind"] == "gi")
+		self.assertEqual([f"gi.general-illumination.emitter.{n}" for n in range(1, 28)], [p["id"] for p in general["spatial"]["placements"]])
+		self.assertNotIn("quantity", general.get("physical", {}))
 
-	def test_pro_spatial_placement_keeps_manual_physics_separate_from_vpx_callback_names(self) -> None:
-		pro_inputs = bindings(self.pro, "inputs", "pinmame.input.switch")
-		pro_outputs = bindings(self.pro, "outputs", "pinmame.output.solenoid")
-		self.assertEqual([(0.678933, 0.213986)], [(placement["x"], placement["y"]) for placement in pro_inputs[30]["spatial"]["placements"]])
-		self.assertEqual([(0.880455, 0.1929)], [(placement["x"], placement["y"]) for placement in pro_inputs[31]["spatial"]["placements"]])
-		self.assertEqual([(0.80385, 0.297933)], [(placement["x"], placement["y"]) for placement in pro_inputs[32]["spatial"]["placements"]])
-		self.assertEqual([(0.678933, 0.213986)], [(placement["x"], placement["y"]) for placement in pro_outputs[9]["spatial"]["placements"]])
-		self.assertEqual([(0.880455, 0.1929)], [(placement["x"], placement["y"]) for placement in pro_outputs[10]["spatial"]["placements"]])
-		self.assertEqual([(0.80385, 0.297933)], [(placement["x"], placement["y"]) for placement in pro_outputs[11]["spatial"]["placements"]])
-		self.assertEqual([(0.057307, 0.47)], [(placement["x"], placement["y"]) for placement in pro_outputs[12]["spatial"]["placements"]])
-		for address in (12, 18, 19, 21):
-			placement = pro_outputs[address]["spatial"]["placements"][0]
-			self.assertEqual(["manual.avengers-pro"], placement["provenance"]["source_refs"])
-			self.assertIn("manual", pro_outputs[address]["physical"]["notes"].casefold())
-		for address in (30, 31, 9, 10):
-			device = pro_inputs[address] if address in (30, 31) else pro_outputs[address]
-			self.assertIn("anomaly", device["physical"]["notes"].casefold())
+	def test_a_placement_only_the_table_gives_stays_observed(self) -> None:
+		placements = [p for d in [*self.pro["inputs"], *self.pro["outputs"]] for p in d["spatial"].get("placements", [])]
+		known = {source["id"] for source in self.pro["sources"]}
+		for placement in placements:
+			refs = set(placement["provenance"]["source_refs"])
+			self.assertLessEqual(refs, known)
+			if pro_spatial.TABLE in refs:
+				self.assertEqual("observed", placement["provenance"]["status"], placement["id"])
+			if placement["provenance"]["status"] == "validated":
+				self.assertGreater(len(refs), 1, placement["id"])
+
+	def test_pro_targets_and_bumpers_follow_the_rom_and_the_maps(self) -> None:
+		switches = bindings(self.pro, "inputs", "pinmame.input.switch")
+		outputs = bindings(self.pro, "outputs", "pinmame.output.solenoid")
+		lamps = bindings(self.pro, "outputs", "pinmame.output.lamp")
+		at = lambda device: (device["spatial"]["placements"][0]["x"], device["spatial"]["placements"][0]["y"])
+		self.assertEqual([1, 2, 3, 4], sorted((1, 2, 3, 4), key=lambda n: -at(switches[n])[1]))
+		self.assertEqual([52, 53, 54, 55], sorted((52, 53, 54, 55), key=lambda n: at(switches[n])[0]))
+		self.assertEqual([18, 19, 20, 21, 22], sorted(range(18, 23), key=lambda n: at(switches[n])[0]))
+		lit = load_json(TARGET_LAMPS_PATH)["runtime"]["observations"]["switch_to_lamp"]
+		self.assertEqual({"1": 14, "2": 15, "3": 16, "4": 17, "52": 47, "53": 48, "54": 49, "55": 50}, lit)
+		for row, axis in (((1, 2, 3, 4), 1), ((52, 53, 54, 55), 0)):
+			self.assertEqual(sorted(row, key=lambda n: at(switches[n])[axis]), sorted(row, key=lambda n: at(lamps[lit[str(n)]])[axis]))
+		for switch, coil, lamp in ((30, 9, 60), (31, 10, 61), (32, 11, 62)):
+			self.assertEqual({at(switches[switch])}, {at(outputs[coil]), at(lamps[lamp])})
+		self.assertLess(at(switches[30])[0], at(switches[32])[0])
+		self.assertLess(at(switches[32])[0], at(switches[31])[0])
 		script_switches = {entry["label"]: entry["address"] for entry in self.pro_script_evidence["switches"]}
-		self.assertEqual(31, script_switches["Bumper1b"])
-		self.assertEqual(30, script_switches["Bumper2b"])
+		self.assertEqual((31, 30), (script_switches["Bumper1b"], script_switches["Bumper2b"]))
+		for device in (switches[30], switches[31], outputs[9], outputs[10]):
+			self.assertIn("table", device["physical"]["notes"])
 
-	def test_catalog_and_definition_paths_promote_pro_only(self) -> None:
+	def test_pro_coils_and_switch_types_follow_its_charts(self) -> None:
+		outputs = bindings(self.pro, "outputs", "pinmame.output.solenoid")
+		self.assertEqual({"coil"}, {outputs[n]["kind"] for n in (3, 4, 17)})
+		self.assertEqual({"23-800 / 090-5001-ND"}, {outputs[n]["physical"]["part_number"] for n in (3, 4)})
+		self.assertEqual({"#906 bulb / 165-5004-00"}, {outputs[n]["physical"]["part_number"] for n in (20, 21, 26)})
+		switches = bindings(self.pro, "inputs", "pinmame.input.switch")
+		self.assertEqual({"opto"}, {switches[n]["physical"]["switch_type"] for n in (21, 22, 41, 42, 43, 45, 46, 49, 50, 51, 52, 53, 54, 55)})
+		self.assertEqual({"microswitch"}, {switches[n]["physical"]["switch_type"] for n in (18, 19, 20, 44, 48)})
+		self.assertFalse(any(m["kind"].endswith("motor") for m in self.pro["mechanisms"] if "hulk" in m["id"]))
+		for definition in (self.le, self.pro):
+			wired = bindings(definition, "outputs", "pinmame.output.solenoid")
+			controls = [wired[n]["wiring"]["control_connection"] for n in range(1, 33) if "wiring" in wired[n]]
+			self.assertEqual(len(controls), len(set(controls)))
+			self.assertEqual(["J9"] * 8, [wired[n]["wiring"]["control_connection"].split("-")[0] for n in range(9, 17)])
+
+	def test_pro_positions_fail_when_a_reading_moves(self) -> None:
+		raw, other = load_json(ROOT / pro_spatial.REGISTER), le_spatial.read_seed(ROOT)
+		pro_spatial.located(pro_spatial.framed(copy.deepcopy(raw), other))
+
+		def moved(change) -> None:
+			seed = copy.deepcopy(raw)
+			change(seed)
+			with self.assertRaises(ValueError):
+				pro_spatial.located(pro_spatial.framed(seed, other))
+
+		def shift(pixel: list[float], dx: float = 0, dy: float = 0) -> None:
+			pixel[0] += dx
+			pixel[1] += dy
+
+		moved(lambda seed: shift(seed["pages"]["switch-map"]["reads"]["plate-thor-2"], dy=90))
+		moved(lambda seed: shift(seed["pages"]["lamp-map"]["reads"]["hulk-bank-first"], dx=40))
+		moved(lambda seed: shift(seed["pages"]["lamp-map"]["reads"]["trough-rear-left"], dx=40))
+		moved(lambda seed: shift(seed["pages"]["flyer"]["reads"]["dome-3"], dx=40))
+		moved(lambda seed: shift(seed["board_edges"]["lamp-map"]["left"][0], dx=60))
+		moved(lambda seed: seed["gi_holes"].update({"gi-9": "gi-red-10"}))
+		for name in ("lamp-24", "lamp-31", "lane-10", "hulk-plate", "target-13", "gate-7"):
+			check = raw["positions"][name]["checks"][0]
+			page = check["page"] if check["page"] in raw["pages"] else raw["positions"][name]["page"]
+			read = check["read"] if check["page"] in raw["pages"] else raw["positions"][name]["read"]
+			moved(lambda seed: shift(seed["pages"][page]["reads"][read], dx=120, dy=120))
+
+	def test_pro_curator_reproduces_its_files_and_reports_what_is_open(self) -> None:
+		roots = lambda name: Path(os.environ[name]) if os.environ.get(name) else None
+		pro_spatial.verify_external(ROOT, roots)
+		for path, content in curate_pro.artifacts().items():
+			self.assertEqual(content, (ROOT / path).read_bytes(), path.as_posix())
+		audit = load_json(ROOT / curate_pro.AUDIT_PATH)
+		knowledge = (ROOT / curate_pro.KNOWLEDGE_PATH).read_text(encoding="utf-8")
+		for text in audit["unresolved"]:
+			self.assertIn("Resolution path: ", text)
+			self.assertIn(text, knowledge)
+		manual = next(source for source in self.pro["sources"] if source["id"] == pro_spatial.MANUAL)
+		self.assertEqual({"switch-matrix", "coils-detailed-chart", "lamp-matrix", "switch-locations", "coil-locations", "lamp-locations"}, {excerpt["id"].rsplit(".", 1)[1] for excerpt in manual["excerpts"]})
+
+	def test_pro_target_lamps_come_from_the_retained_run(self) -> None:
+		evidence = load_json(TARGET_LAMPS_PATH)
+		(raw,) = evidence["runtime"]["raw_runs"]
+		self.assertEqual(raw["scenario_sha256"], hashlib.sha256((ROOT / raw["scenario_path"]).read_bytes()).hexdigest())
+		self.assertEqual(raw["sha256"], evidence["source"]["sha256"])
+		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not root:
+			return
+		import build_external_evidence_manifest as manifest
+
+		folder = Path(root) / "stern/avengers-pro-2012/harness/target-lamps"
+		self.assertIn(f"SHA-256 {manifest.check_manifest(folder, 'avs_170')} ", evidence["source"]["attribution"])
+		run = load_json(folder / "run.json")
+		self.assertEqual(raw["sha256"], hashlib.sha256((folder / "run.json").read_bytes()).hexdigest())
+		self.assertEqual(evidence["runtime"]["emulator"]["sha256"], run["library_sha256"])
+		self.assertIsNone(run["failure"])
+		ends = {snap["label"]: snap["time_s"] for snap in run["snapshots"]}
+		row = (14, 15, 16, 17, 47, 48, 49, 50)
+
+		def steady(label: str) -> set[int]:
+			"""The lamps of the two rows that are lit without a break through the last three seconds of a step."""
+			state = dict.fromkeys(row, 0)
+			broken = set()
+			for event in run["events"]:
+				if event["event"] == "lamp" and event["number"] in state and event["time_s"] <= ends[label]:
+					state[event["number"]] = event["state"]
+					if event["time_s"] > ends[label] - 3:
+						broken.add(event["number"])
+			return {n for n in row if state[n] and n not in broken}
+
+		self.assertEqual([{14}, {14, 15}, {14, 15, 16}, set()], [steady(f"target {n}") for n in (1, 2, 3, 4)])
+		self.assertEqual([{47}, {47, 48}, {47, 48, 49}, {47, 48, 49, 50}], [steady(f"drop target {n}") for n in (52, 53, 54, 55)])
+		self.assertTrue(any(event["event"] == "solenoid" and event["number"] == 6 and event["state"] and event["time_s"] > ends["drop target 54"] for event in run["events"]))
+		self.assertFalse(any(event["event"] == "solenoid" and event["number"] == 6 and event["state"] and ends["boot"] < event["time_s"] < ends["drop target 54"] for event in run["events"]))
+
+	def test_catalog_lists_both_editions_as_partial(self) -> None:
 		catalog = load_json(ROOT / "catalog" / "pinmame.json")
 		machines = {machine["id"]: machine for machine in catalog["machines"] if machine["id"] in {"stern.avengers-limited-edition.2012", "stern.avengers-pro.2012"}}
 		self.assertEqual("partial", machines["stern.avengers-limited-edition.2012"]["coverage_status"])
 		self.assertEqual("machines/partial/stern/avengers-limited-edition-2012.json", machines["stern.avengers-limited-edition.2012"]["definition"])
-		self.assertEqual("author_ready", machines["stern.avengers-pro.2012"]["coverage_status"])
+		self.assertEqual("partial", machines["stern.avengers-pro.2012"]["coverage_status"])
 		self.assertEqual("physical_pinball", machines["stern.avengers-pro.2012"]["machine_kind"])
-		self.assertEqual("machines/author-ready/stern/avengers-pro-2012.json", machines["stern.avengers-pro.2012"]["definition"])
+		self.assertEqual("machines/partial/stern/avengers-pro-2012.json", machines["stern.avengers-pro.2012"]["definition"])
 
 	def test_exact_rom_runs_anchor_display_gi_and_clone_root_artifact(self) -> None:
 		le_runtime = self.le_evidence["runtime"]
@@ -267,7 +327,7 @@ class AvengersDefinitionTests(unittest.TestCase):
 		self.assertFalse((ROOT / "knowledge" / "stubs" / "avs_170h.md").exists())
 		self.assertEqual("complete", self.le["knowledge"]["status"])
 		self.assertEqual("complete", self.pro["knowledge"]["status"])
-		self.assertFalse((ROOT / "machines" / "partial" / "stern" / "avengers-pro-2012.json").exists())
+		self.assertFalse((ROOT / curate_pro.AUTHOR_READY_PATH).exists())
 
 	def test_base_generator_has_no_import_time_writes_or_deletes(self) -> None:
 		source = (ROOT / "tools" / "curate_avengers.py").read_text(encoding="utf-8")

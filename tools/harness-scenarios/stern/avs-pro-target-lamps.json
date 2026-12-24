@@ -1,0 +1,167 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "avs_170",
+  "notes": "Boot the Pro ROM avs_170 from empty NVRAM with four balls in the trough and the lock empty (its optos read 1), coin up, start, let one ball leave the trough and pass the shooter lane, and hit the four THOR targets, switches 1 to 4, and the four HULK drop targets, switches 52 to 55, one after the other. The lamps that stop blinking tell which lamp the ROM ties to each target. S.A.M. applies no inversion, so public 1 is a closed contact. The host leaves each drop target down.",
+  "initial_switches": [
+    {
+      "switch": 18,
+      "state": 1
+    },
+    {
+      "switch": 19,
+      "state": 1
+    },
+    {
+      "switch": 20,
+      "state": 1
+    },
+    {
+      "switch": 21,
+      "state": 1
+    },
+    {
+      "switch": 49,
+      "state": 1
+    },
+    {
+      "switch": 50,
+      "state": 1
+    },
+    {
+      "switch": 51,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 30,
+      "label": "boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "coin"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 150,
+      "settle_s": 1.5,
+      "label": "coin"
+    },
+    {
+      "type": "pulse_until_output",
+      "switch": 16,
+      "channel": "solenoid",
+      "addresses": [
+        1
+      ],
+      "max_pulses": 2,
+      "hold_ms": 200,
+      "settle_s": 10,
+      "label": "start until the trough kicks"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0.3,
+      "label": "one ball leaves the trough: the row rolls on, leaving switch 18 open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 4,
+      "label": "ball in the shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 2,
+      "label": "ball leaves the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 100,
+      "settle_s": 4,
+      "label": "left top lane: playfield validated"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 100,
+      "settle_s": 4,
+      "label": "target 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 100,
+      "settle_s": 4,
+      "label": "target 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 100,
+      "settle_s": 4,
+      "label": "target 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 100,
+      "settle_s": 4,
+      "label": "target 4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 52,
+      "state": 1,
+      "settle_s": 4,
+      "label": "drop target 52"
+    },
+    {
+      "type": "set_switch",
+      "switch": 53,
+      "state": 1,
+      "settle_s": 4,
+      "label": "drop target 53"
+    },
+    {
+      "type": "set_switch",
+      "switch": 54,
+      "state": 1,
+      "settle_s": 4,
+      "label": "drop target 54"
+    },
+    {
+      "type": "set_switch",
+      "switch": 55,
+      "state": 1,
+      "settle_s": 4,
+      "label": "drop target 55"
+    }
+  ]
+}

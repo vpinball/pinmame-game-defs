@@ -126,6 +126,15 @@ COMMON_SWITCHES: dict[int, tuple[str, str, bool, bool]] = {
 
 # The two drop banks and the two ramp exits, whose part numbers are opto boards and opto transceivers.
 LE_OPTO_SWITCHES = (1, 2, 3, 4, 43, 48, 52, 53, 54, 55)
+PRO_OPTO_SWITCHES = (43, 52, 53, 54, 55)
+PRO_SWITCH_NOTES = {
+	**{number: "One opto board, 520-5252-04, reads the four targets of the bank." for number in (52, 53, 54, 55)},
+	21: "One beam of the trough's two-beam opto boards, 515-0173-00 and 515-0174-00. The other three ball positions are micro switches.",
+	22: "One beam of the trough's two-beam opto boards, 515-0173-00 and 515-0174-00.",
+	43: "An opto transceiver pair, 500-6775-01, above the playfield.",
+	44: "A micro switch, 180-5010-04, above the playfield.",
+	48: "The switch matrix prints a micro switch below the playfield, 180-5087-00. The Limited Edition's matrix prints the same, but the parts list of its right upper ramp names an opto pair there. The Pro manual has no ramp assembly to compare.",
+}
 LE_SWITCH_NOTES = {
 	**{number: "One opto board, 520-5252-04, reads the four targets of the bank." for number in (1, 2, 3, 4, 52, 53, 54, 55)},
 	22: "One beam of the trough's two-beam opto boards, 515-0173-00 and 515-0174-00. The other five ball positions are micro switches.",
@@ -140,12 +149,11 @@ def switch_specs(limited_edition: bool) -> dict[int, tuple[str, str, bool, bool]
 	specs = dict(COMMON_SWITCHES)
 	for number, letter in enumerate(("(T)HOR", "T(H)OR", "TH(O)R", "THO(R)"), start=1):
 		specs[number] = (f"{letter} {'drop target' if limited_edition else 'target'}", "microswitch", not limited_edition, False)
+	for number in LE_OPTO_SWITCHES if limited_edition else PRO_OPTO_SWITCHES:
+		label, _, pulse, closed = specs[number]
+		specs[number] = (label, "opto", pulse, closed)
+	specs[44] = ("Center spinner", "microswitch", True, False)
 	if limited_edition:
-		for number in LE_OPTO_SWITCHES:
-			if number in specs:
-				label, _, pulse, closed = specs[number]
-				specs[number] = (label, "opto", pulse, closed)
-		specs[44] = ("Center spinner", "microswitch", True, False)
 		specs.update({
 			8: ("Bridge motor down", "microswitch", False, False),
 			9: ("Bridge motor up", "microswitch", False, False),
@@ -163,8 +171,8 @@ def switch_specs(limited_edition: bool) -> dict[int, tuple[str, str, bool, bool]
 			18: ("Trough #4 left", "microswitch", False, False),
 			19: ("Trough #3", "microswitch", False, False),
 			20: ("Trough #2", "microswitch", False, False),
-			21: ("Trough #1 right", "microswitch", False, False),
-			22: ("Trough jam", "microswitch", False, False),
+			21: ("Trough #1 right", "opto", False, False),
+			22: ("Trough jam", "opto", False, False),
 			23: ("Shooter lane", "microswitch", False, False),
 			61: ("Right orbit", "microswitch", True, False),
 		})
@@ -191,8 +199,8 @@ def matrix_switch(number: int, manual: str, script: str, limited_edition: bool) 
 		result["roles"] = ["ball.position"]
 	elif not limited_edition and number == 22:
 		result["roles"] = ["ball.jam"]
-	if limited_edition and number in LE_SWITCH_NOTES:
-		result["physical"]["notes"] = LE_SWITCH_NOTES[number]
+	if number in (notes := LE_SWITCH_NOTES if limited_edition else PRO_SWITCH_NOTES):
+		result["physical"]["notes"] = notes[number]
 	if limited_edition and number == 58:
 		result["physical"]["notes"] = (
 			"The LE switch matrix grid names 58 RIGHT ORBIT and the known-working LE script drives sw58 from the "
@@ -259,7 +267,7 @@ def inputs(manual: str, script: str, limited_edition: bool) -> list[dict[str, ob
 
 COMMON_MAIN_COILS = {
 	1: ("Trough up-kicker", "coil", "used"), 2: ("Auto launch", "coil", "used"),
-	3: ("Hulk counterclockwise", "motor", "used"), 4: ("Hulk clockwise", "motor", "used"),
+	3: ("Hulk counterclockwise", "coil", "used"), 4: ("Hulk clockwise", "coil", "used"),
 	5: ("Hulk eject", "coil", "used"), 7: ("Left orbit control gate", "coil", "used"),
 	8: ("Shaker motor", "motor", "optional"), 9: ("Left pop bumper", "coil", "used"),
 	10: ("Right pop bumper", "coil", "used"), 11: ("Bottom pop bumper", "coil", "used"),
@@ -276,10 +284,9 @@ COMMON_MAIN_COILS = {
 
 PRO_MAIN_OVERRIDES = {
 	6: ("Center 4-bank drop reset", "coil", "used"), 12: ("Left ramp control gate", "coil", "used"),
-	17: ("Hulk arms", "motor", "used"), 22: ("Loki lockup", "coil", "used"), 23: ("Hulk magnet", "magnet", "used"),
+	17: ("Hulk arms", "coil", "used"), 22: ("Loki lockup", "coil", "used"), 23: ("Hulk magnet", "magnet", "used"),
 }
 LE_MAIN_OVERRIDES = {
-	3: ("Hulk counterclockwise", "coil", "used"), 4: ("Hulk clockwise", "coil", "used"),
 	6: ("Left 4-bank drop reset", "coil", "used"), 12: ("Loki lockup", "coil", "used"),
 	17: ("Blue GI LED relay", "relay", "used"), 22: ("Bridge motor", "motor", "used"), 23: ("Bridge motor relay", "relay", "used"),
 }
@@ -292,21 +299,33 @@ MAIN_CONTROL = [
 ]
 MAIN_CONTROL_CONNECTION = [
 	"J8-P1", "J8-P3", "J8-P4", "J8-P5", "J8-P6", "J8-P7", "J8-P8", "J8-P9",
-	"J8-P11", "J8-P12", "J8-P14", "J8-P15", "J8-P16", "J8-P17", "J8-P18", "J8-P19",
+	# Both charts print J8 on these rows too; the Limited Edition's corrects the first two by hand to J9.
+	"J9-P1", "J9-P2", "J9-P4", "J9-P5", "J9-P6", "J9-P7", "J9-P8", "J9-P9",
 	"J7-P2", "J7-P3", "J7-P4", "J7-P6", "J7-P7", "J7-P8", "J7-P9", "J7-P10",
 	"J6-P1", "J6-P2", "J6-P3", "J6-P4", "J6-P5", "J6-P6", "J6-P7", "J6-P8",
 ]
 
 MAIN_PARTS = {
-	1: "26-1200 / 090-5044-ND", 2: "24-940 / 090-5036-ND", 3: "23-800 / 090-5001-ND", 4: "23-600 / 090-5001-ND",
+	1: "26-1200 / 090-5044-ND", 2: "24-940 / 090-5036-ND", 3: "23-800 / 090-5001-ND", 4: "23-800 / 090-5001-ND",
 	5: "26-1200 / 090-5044-ND", 6: "25-1240 / 090-5034-ND", 7: "32-1250 / 090-5060-01-ND", 8: "502-5027-00",
 	9: "26-1200 / 090-5044-ND", 10: "26-1200 / 090-5044-ND", 11: "26-1200 / 090-5044-ND", 13: "26-1200 / 090-5044-ND",
 	14: "26-1200 / 090-5044-ND", 15: "22-1080 / 090-5032-ND", 16: "22-1080 / 090-5032-ND",
 }
+PRO_PARTS = {
+	12: "515-6596-00-ND", 17: "24-940 / 090-5036", 22: "26-1200 / 090-5044-ND", 23: "22-650 / 090-5076-00",
+	**{address: "#89 bulb / 165-5000-89" for address in (18, 19, 25, *range(27, 33))}, **{address: "#906 bulb / 165-5004-00" for address in (20, 21, 26)},
+}
+PRO_COIL_NOTES = {
+	12: "The coil chart lists the whole gate assembly, 515-6596-00-ND, not a winding.",
+	17: "The row's part number is overprinted by the next row; the wire gauge and the part number are legible.",
+}
 
 
 def main_wiring(address: int, limited_edition: bool) -> dict[str, object]:
-	if address <= 7 or 9 <= address <= 16:
+	if address in (15, 16):
+		# The fused end of the flipper supply, RED-YEL, which the chart also prints.
+		power_wire, power_connection, voltage, voltage_type = "GRY-YEL" if address == 15 else "BLU-YEL", "J10-P6/7", 50, "dc"
+	elif address <= 14 and address != 8:
 		power_wire, power_connection, voltage, voltage_type = "YEL-VIO", "J10-P9/10", 50, "dc"
 	elif address == 8:
 		power_wire, power_connection, voltage, voltage_type = "RED-WHT", "J17-P7", 16, "ac"
@@ -358,9 +377,11 @@ def coils(manual: str, script: str, limited_edition: bool) -> list[dict[str, obj
 	for address in range(1, 33):
 		label, kind, availability = coil_specs[address]
 		physical: dict[str, object] = {"location": "Playfield, cabinet, or backpanel as shown on the manual coil-location map"}
-		part = "23-800 / 090-5001-ND" if limited_edition and address == 4 else MAIN_PARTS.get(address)
+		part = MAIN_PARTS.get(address) or (None if limited_edition else PRO_PARTS.get(address))
 		if part:
 			physical["part_number"] = part
+		if not limited_edition and address in PRO_COIL_NOTES:
+			physical["notes"] = PRO_COIL_NOTES[address]
 		refs = (manual, script, CORE_SOURCE) if availability != "unused" else (manual, CORE_SOURCE)
 		items.append(output(address, label, kind, availability, "pinmame.output.solenoid", refs, str(address), physical=physical, wiring=main_wiring(address, limited_edition)))
 	items.append(output(33, "PinMAME SAM game-on state", "virtual", "used", "pinmame.output.solenoid", (CORE_SOURCE, LE_RUNTIME if limited_edition else PRO_RUNTIME), "33", output_id="virtual.game-on", physical={"notes": "SAM_FASTFLIPSOL synthetic state used for low-latency flipper gating; not a physical I/O Power Driver transistor."}))
@@ -457,9 +478,7 @@ def common_mechanisms(limited_edition: bool) -> list[dict[str, object]]:
 	trough_switches = list(range(17, 24)) if limited_edition else list(range(18, 23))
 	trough_count = 6 if limited_edition else 4
 	shooter = "switch.shooter-lane"
-	hulk_bank_output = "device.center-4-bank-drop-reset" if limited_edition else "device.center-4-bank-drop-reset"
-	if limited_edition:
-		hulk_bank_output = "device.center-4-bank-drop-reset"
+	hulk_bank_output = "device.center-4-bank-drop-reset"
 	arm_output = "device.hulk-arms"
 	magnet_output = "device.hulk-magnet"
 	lock_output = "device.loki-lockup"
@@ -468,7 +487,7 @@ def common_mechanisms(limited_edition: bool) -> list[dict[str, object]]:
 		mech("mechanism.auto-launcher", "Auto launcher", "kicker", ["device.auto-launch"], [shooter], f"Output 2 fires a ball at {('dedicated D15/public 86' if limited_edition else 'matrix switch 23')}. The working script uses a 0.6-second impulse and {'power 62 with 0.3 randomness' if limited_edition else 'power 55 with 0.5 randomness'} as a proven baseline.", manual, script),
 		mech("mechanism.hulk-eject", "Hulk eject", "kicker", ["device.hulk-eject"], [sid(62, limited_edition)], f"A ball rests on switch 62 until output 5 ejects it. The working script uses angle 25, force {'16' if limited_edition else '20'}, and route variance.", manual, script),
 		mech("mechanism.hulk-drop-bank", "HULK four-drop bank", "drop_target_bank", [hulk_bank_output], [sid(number, limited_edition) for number in range(52, 56)], f"Switches 52-55 stay down independently. {'Public auxiliary output 51, physical driver 41' if limited_edition else 'main output 6'} resets all four targets.", manual, script),
-		mech("mechanism.hulk-turntable", "Rotating Hulk assembly", "motorized", ["device.hulk-counterclockwise", "device.hulk-clockwise"], [sid(41, limited_edition), sid(42, limited_edition)], "Outputs 3 and 4 are two equal coils below the playfield. The plunger of each is linked to one arm of the pivot that turns the Hulk, so output 3 turns him counterclockwise and output 4 clockwise; a spring on each plunger lets go again. There is no motor. Optos 41 and 42 read the wheel on the pivot and report how far he has turned. Never energize both coils together." if limited_edition else "Outputs 3 and 4 drive opposite Hulk rotation directions. Wheel optos 41 and 42 report indexed motion; stop each drive at the intended sensed position and never energize both directions together.", manual, script),
+		mech("mechanism.hulk-turntable", "Rotating Hulk assembly", "motorized", ["device.hulk-counterclockwise", "device.hulk-clockwise"], [sid(41, limited_edition), sid(42, limited_edition)], "Outputs 3 and 4 are two equal coils below the playfield. The plunger of each is linked to one arm of the pivot that turns the Hulk, so output 3 turns him counterclockwise and output 4 clockwise; a spring on each plunger lets go again. There is no motor. Optos 41 and 42 read the wheel on the pivot and report how far he has turned. Never energize both coils together." if limited_edition else "Two equal coils turn the Hulk, 23-800 each: output 3 counterclockwise, output 4 clockwise. The coil chart lists no motor. Optos 41 and 42 read a wheel and report how far he has turned. Stop each coil at the sensed position and never energize both together.", manual, script),
 		mech("mechanism.hulk-arms", "Hulk arm lift", "motorized", [arm_output], [], f"{'Public auxiliary output 56, physical driver 46' if limited_edition else 'Main output 17 through the step-up driver board'} raises the Hulk arms while active and lowers them when released. {'The coil stands upright in the figure and pulls the shaft that carries both arms; a spring returns it. ' if limited_edition else ''}The table animation moves from roughly 130 to 200 degrees in two-degree timer steps.", manual, script),
 		mech("mechanism.hulk-magnet", "Hulk platter magnet", "other", [magnet_output], [sid(57, limited_edition)], f"Switch 57 reports a ball on the Hulk platter. {'Public auxiliary output 54, physical driver 44' if limited_edition else 'Main output 23 through the step-up driver board'} energizes the magnet; the working table uses radius 16 and {'does not force the ball to center' if limited_edition else 'centers the captured ball'}.", manual, script),
 		mech("mechanism.loki-lock", "Three-ball Loki lock", "gate", [lock_output], [sid(number, limited_edition) for number in range(49, 52)], f"Three active-low optos are initialized high when empty and fall low as balls occupy positions bottom-to-top. {'Output 12' if limited_edition else 'Output 22 through the step-up driver board'} drops the retaining post/releases locked balls.", manual, script, [
@@ -517,7 +536,7 @@ AVENGERS_PRO_MANUAL_EXCERPTS = [
 		"id": "excerpt.avengers-pro.switch-matrix",
 		"locator": "Avengers-Pro-Manual.pdf page 13, printed page 11, complete Switch Matrix Grid #1-#64 and dedicated switch/DIP blocks",
 		"path": "evidence/excerpts/stern.avengers-pro.2012/switch-matrix.md",
-		"sha256": "704e719f72c896a004c783bd7acc5a475c2ec7cb10bd464e1ac71dfee2f2edbe",
+		"sha256": "424b99d657299211b041fcfd4a5227702ed7282fedcafbd471f7061ce3d09dac",
 		"image": "evidence/excerpts/stern.avengers-pro.2012/switch-matrix.webp",
 		"image_sha256": "27b71d21ca0d805bda374c5857f7736e73a6ac16f023065109e0d80b360fb035",
 		"image_derivation": "Avengers-Pro-Manual.pdf page 13, crop box 0.06,0.08,0.94,0.86, scanned page rendered at its native resolution (embedded image xref 54, 3296px across 10.99in), rendered at 72 dpi, capped to 700px wide, grayscale, 701x477 WebP quality 60",
@@ -527,7 +546,7 @@ AVENGERS_PRO_MANUAL_EXCERPTS = [
 		"id": "excerpt.avengers-pro.coils-detailed-chart",
 		"locator": "Avengers-Pro-Manual.pdf page 16, printed page 14, complete Coils Detailed Chart Table Q1-Q32",
 		"path": "evidence/excerpts/stern.avengers-pro.2012/coils-detailed-chart.md",
-		"sha256": "7a5e3a7129153602ef5b929504d72485431f2a3c8ebd60eb72a93153bdb59f10",
+		"sha256": "7991a3864b3707de7920a598e022cc664ac7157ff5cc89540f678db1810bc70b",
 		"image": "evidence/excerpts/stern.avengers-pro.2012/coils-detailed-chart.webp",
 		"image_sha256": "f0a195b2bc899c801fc92e533c6f355cb9cb1b56e0df4f9f26f8d19c8c59f7d8",
 		"image_derivation": "Avengers-Pro-Manual.pdf page 16, crop box 0.08,0.07,0.93,0.9, scanned page rendered at its native resolution (embedded image xref 68, 2534px across 8.45in), rendered at 84 dpi, capped to 600px wide, grayscale, 601x765 WebP quality 50",
@@ -537,10 +556,40 @@ AVENGERS_PRO_MANUAL_EXCERPTS = [
 		"id": "excerpt.avengers-pro.lamp-matrix",
 		"locator": "Avengers-Pro-Manual.pdf page 19, printed page 17, complete Lamp Matrix Grid #1-#80",
 		"path": "evidence/excerpts/stern.avengers-pro.2012/lamp-matrix.md",
-		"sha256": "9626d08202a649a2479ccf7110fc0e8be5952ccd2af6b324ad5a616e26acdee2",
+		"sha256": "1416c398977ab914c9ccee791325ce5a3aafbb425345968d4c3dfc85b1dcbf81",
 		"image": "evidence/excerpts/stern.avengers-pro.2012/lamp-matrix.webp",
 		"image_sha256": "18e556e7c887e388467fa7411fcd7d9603350a777962eca4832b0894cb9c421d",
 		"image_derivation": "Avengers-Pro-Manual.pdf page 19, crop box 0.08,0.08,0.93,0.9, scanned page rendered at its native resolution (embedded image xref 82, 3296px across 10.99in), rendered at 75 dpi, capped to 700px wide, grayscale, 701x519 WebP quality 60",
+		"method": "manual", "transcribed_by": "curator, visually verified against the rendered page", "reviewed": True,
+	},
+	{
+		"id": "excerpt.avengers-pro.switch-locations",
+		"locator": "Avengers-Pro-Manual.pdf page 14, printed page 12, switch test map of the assembled board with the typical switch wiring schematics",
+		"path": "evidence/excerpts/stern.avengers-pro.2012/switch-locations.md",
+		"sha256": "b7b1bff108d1649f43522c3de2dbb86572a30f6970497334211a1c01bdaae803",
+		"image": "evidence/excerpts/stern.avengers-pro.2012/switch-locations.webp",
+		"image_sha256": "21d25d5f8351b977fbe29fc62da33a6c1e2d60b2802d546ab9a0d4fa2c7e4773",
+		"image_derivation": "Avengers-Pro-Manual.pdf page 14, full page, scanned page rendered at its native resolution (embedded image xref 39, 2528px across 8.43in), rendered at 95 dpi, capped to 800px wide, grayscale, 800x1044 WebP quality 36",
+		"method": "manual", "transcribed_by": "curator, visually verified against the rendered page", "reviewed": True,
+	},
+	{
+		"id": "excerpt.avengers-pro.coil-locations",
+		"locator": "Avengers-Pro-Manual.pdf page 17, printed page 15, coil test map of the board with the typical coil wiring schematic",
+		"path": "evidence/excerpts/stern.avengers-pro.2012/coil-locations.md",
+		"sha256": "32d592cf336a5ee22bc74f1e51575b976551ff94bb71d15ff6fd1a931b5255a1",
+		"image": "evidence/excerpts/stern.avengers-pro.2012/coil-locations.webp",
+		"image_sha256": "05949f99c41130f83727e4cffd2d201f0fe33c2c52c2b8b93505f20f74b6adb4",
+		"image_derivation": "Avengers-Pro-Manual.pdf page 17, full page, scanned page rendered at its native resolution (embedded image xref 48, 2528px across 8.43in), rendered at 95 dpi, capped to 800px wide, grayscale, 800x1044 WebP quality 36",
+		"method": "manual", "transcribed_by": "curator, visually verified against the rendered page", "reviewed": True,
+	},
+	{
+		"id": "excerpt.avengers-pro.lamp-locations",
+		"locator": "Avengers-Pro-Manual.pdf page 20, printed page 18, lamp test map of the board with the typical lamp wiring schematics",
+		"path": "evidence/excerpts/stern.avengers-pro.2012/lamp-locations.md",
+		"sha256": "a2e0a7c0adb3f52b39c39e9ac917d4ad13ad25addf40198b586b65992b631d18",
+		"image": "evidence/excerpts/stern.avengers-pro.2012/lamp-locations.webp",
+		"image_sha256": "ee9aec8c33bb4312d3c276ae552ae922dad2c5327f9a3171ebf4e01d4232363e",
+		"image_derivation": "Avengers-Pro-Manual.pdf page 20, full page, scanned page rendered at its native resolution (embedded image xref 57, 2528px across 8.43in), rendered at 95 dpi, capped to 800px wide, grayscale, 800x1044 WebP quality 36",
 		"method": "manual", "transcribed_by": "curator, visually verified against the rendered page", "reviewed": True,
 	},
 ]
@@ -767,7 +816,7 @@ def sources(limited_edition: bool) -> list[dict[str, object]]:
 		"id": manual, "kind": "manual",
 		"uri": "https://wp.sternpinball.com/wp-content/uploads/2018/10/Avengers-LE-Manual-compressed.pdf" if limited_edition else "https://sternpinball.com/wp-content/uploads/2018/10/Avengers-Pro-Manual.pdf",
 		"sha256": "4687ae0ed0ac249411deff3b0284d5c13d8fab154e430e95b6bd9f7bb82dca62" if limited_edition else "fdabec154947bc814d1b172fe68e91ad440780282c759f71668cfe7754f50031",
-		"locator": "Avengers-LE-Manual-compressed.pdf: PDF pages 63-69, 105-108, and 117, the assembly drawings on pages 5, 11, 21, 24, 31, 33, 36 and 37, and the parts tables and views of the playfield on pages 48-51" if limited_edition else "Avengers-Pro-Manual.pdf: PDF pages 13-20 plus model-specific assembly drawings",
+		"locator": "Avengers-LE-Manual-compressed.pdf: PDF pages 63-69, 105-108, and 117, the assembly drawings on pages 5, 11, 21, 24, 31, 33, 36 and 37, and the parts tables and views of the playfield on pages 48-51" if limited_edition else "Avengers-Pro-Manual.pdf: PDF pages 13-20; the manual has no assembly drawings",
 		"license": "NOASSERTION", "attribution": "Stern Pinball", "source_id": "stern",
 		"original_filename": "Avengers-LE-Manual-compressed.pdf" if limited_edition else "Avengers-Pro-Manual.pdf", "rights": "NOASSERTION", "acquired_at": "2026-08-02T00:00:00Z",
 		"excerpts": AVENGERS_LE_MANUAL_EXCERPTS if limited_edition else AVENGERS_PRO_MANUAL_EXCERPTS,
@@ -914,43 +963,53 @@ The record stays partial because some placements are only observed and output 26
 
 PRO_KNOWLEDGE = """# The Avengers Pro (Stern, 2012)
 
-Coverage: **author-ready - complete Pro I/O, wiring, mechanisms, initial state, and controller bindings validated**
+Coverage: **partial - the flash lamps of outputs 18 to 21 and 26, the general illumination, and parts on the ramps, at the lock, below Hulk and the Tesseract and in the left rear corner have only observed positions; everything else is validated**
 
 ## Identity and evidence precedence
 
-This definition covers `avs_110`, `avs_140`, `avs_170`, and `avs_170c`; the colored ROM changes display presentation only. The known-working VPW-derived Pro table uses `avs_170c` and its callbacks match the model-specific Pro manual: it is ground truth for PinMAME addresses, initial state, ball routing, and mechanism causality. The Pro manual governs physical inventory, service numbering, wiring, assemblies, and edition differences. The exact-ROM harness separately confirms the 128x32 four-bit DMD, GI 0, and conventional lamp activity.
+This definition covers `avs_110`, `avs_140`, `avs_170`, and `avs_170c`. The coloured ROM changes only how the display looks. The working VPW table of the Pro uses `avs_170c`. Its callbacks match the Pro manual, so it decides PinMAME addresses, the initial state, ball routing and what drives what. The Pro manual decides what is fitted, the service numbers, the wiring and the differences between the editions. It has charts and location maps, but no assembly drawings. The harness run of the exact ROM confirms the 128x32 four-bit DMD, GI 0 and conventional lamps.
 
 ## Four-ball trough and launcher
 
-The Pro has four balls at switches 18-21 plus jam switch 22. The working table initializes 21, 20, 19, and 18 and output 1 ejects from the right end. Unlike LE, the shooter lane is matrix switch 23; dedicated D15/public 86 is unused. Output 2 drives the auto launcher with a proven 0.6-second impulse, power 55, and 0.5 randomness.
+The Pro has four balls at switches 18 to 21, and switch 22 is the jam beam above the last place. 18, 19 and 20 are micro switches. 21 and 22 are the two beams of a pair of opto boards. The working table starts with 21, 20, 19 and 18 made, and output 1 lifts the ball at the right end. The shooter lane is matrix switch 23; on the Limited Edition it is dedicated switch D15, public 86, which the Pro leaves unused. Output 2 drives the auto launcher. The table's baseline is a 0.6-second impulse, power 55 and a randomness of 0.5.
 
 ## Pro-specific output topology
 
-The Pro has no LE eight-transistor auxiliary board. Its center HULK reset is main output 6, left ramp gate is 12, Hulk arms are 17 through a step-up board, Loki lock is 22 through a step-up board, and Hulk magnet is 23 through a step-up board. The pinned PinMAME root configures eight custom callback slots for the whole Avengers clone family, so a Pro ROM can emit public 51-58 transitions even though those drivers are physically absent. The model-specific manual and working Pro script resolve that emulator-family artifact: do not instantiate 51-58 on the Pro playfield.
+The Pro does not have the Limited Edition's auxiliary board with eight transistors. Main output 6 resets the HULK drop targets, 12 works the left ramp gate, and 17 (Hulk's arms), 22 (the lock's post) and 23 (Hulk's magnet) each go through a step-up driver board. The pinned PinMAME root configures eight custom callback slots for the whole Avengers family, so a Pro ROM can publish transitions on public 51 to 58 although no such drivers are fitted. Do not build 51 to 58 on a Pro.
+
+The coil chart prints connector J8 for outputs 9 to 16 with pins that outputs 1 to 8 already use. The Limited Edition's chart has the same rows, and somebody corrected the first two by hand to J9. The definition uses J9, the header of these eight drivers on the S.A.M. board.
 
 ## Targets and routes
 
-The Pro THOR switches 1-4 are passive targets with no reset output; do not copy the LE THOR drop bank. The center HULK drop bank uses switches 52-55 and resets through main output 6. Left orbit is switch 47, right ramp exit is 48, and the Pro right orbit is switch 61 rather than LE switch 58. Output 7 opens the left orbit gate and output 12 raises the left ramp gate.
+The THOR switches 1 to 4 are fixed targets without a reset output; do not copy the Limited Edition's THOR drop bank. Switch 1 is at the front and 4 at the rear. In the ROM they answer with lamps 14 to 17, in that order; the numbers on the manual's switch map run the other way. The HULK drop targets are switches 52 to 55 from left to right with lamps 47 to 50 below them, one opto board reads all four, and output 6 resets them after the last one falls. The left orbit is switch 47, the right ramp exit 48 and the right orbit 61, where the Limited Edition uses 58. Output 7 opens the left orbit gate and output 12 raises the left ramp gate.
 
 ## Hulk, Loki, and Tesseract
 
-Outputs 3/4 rotate Hulk in opposite directions with wheel optos 41/42. Output 17 lifts the arms. Switch 57 detects the Hulk plate and output 23 energizes its radius-16 centering magnet. Switch 62 holds the eject ball until output 5 kicks it at the proven angle 25 and force 20. The active-low Loki optos 49-51 initialize high when empty and output 22 drops the retaining post. The Tesseract is passive and inertial: ball impact drives rotation, optos 45/46 report it, and there is no motor output.
+Outputs 3 and 4 are two equal coils that turn Hulk in opposite directions; the chart lists no motor. Optos 41 and 42 read his wheel. Output 17, a coil too, lifts the arms. Switch 57 is the plate in front of Hulk, and output 23 energizes the magnet there; the table's magnet radius is 16. Switch 62 holds the ball in the eject hole until output 5 kicks it, in the table at angle 25 with force 20. The Loki optos 49 to 51 read 1 while the lock is empty, and output 22 drops the post that holds the balls. The Tesseract has no drive. The ball turns it, and optos 45 and 46 report the turning.
 
 ## Lamps and standard devices
 
-All 80 matrix addresses are present, with unused 40, 56, 59, 64, 72, 74, 76, 77, 79, and 80 explicit. This matrix is substantially different from LE and must not be shared by number. GI is address 0. Three pops use switches 30-32/outputs 9-11, slings use 26/27 and 13/14, and the lower flippers use outputs 15/16 with dedicated buttons and normally-closed EOS contacts.
+All 80 matrix addresses are present; 40, 56, 59, 64, 72, 74, 76, 77, 79, and 80 are unused. The numbers differ from the Limited Edition's almost everywhere, although most inserts are at the same places, so never share the two matrices by number. GI is address 0. The three pop bumpers use switches 30 to 32 and outputs 9 to 11, left, right and bottom. The slingshots use switches 26 and 27, two leaf switches on each side, and outputs 13 and 14. The flippers use outputs 15 and 16 with dedicated buttons and normally-closed end-of-stroke contacts.
+
+## Flash lamps
+
+The boxes on the manual's coil map are labels beside the parts, not places. Four of them are far from any flash lamp: 18 and 19 stand at the middle of the board's sides, 21 beside Hulk and 26 on the Tesseract's disc. The photographs show one red dome on the left ramp and two reflectors beside the left pop bumper that point at Hulk. Outputs 18 and 21 are placed there.
 
 ## Recreation checklist
 
-- Build the four-ball trough, matrix shooter lane, passive THOR target bank, resettable center HULK bank, active-low three-ball Loki lock, Hulk rotation/arms/magnet/eject assembly, left orbit and ramp gates, and free-spinning Tesseract.
-- Do not add the LE bridge, second resettable bank, right-orbit/ramp auxiliary gates, RGB GI relay bank, six-ball trough, or physical outputs 41-48.
-- Treat exact Pro manual addresses as authoritative over clone-root callback capacity; observed public 53/54 activity during boot is not proof of physical Pro coils.
-- Preserve sustained/PWM semantics for motors, magnet, lock, gates, and flippers, and use the proven script motion/force values as authoring baselines.
+- Build the four-ball trough, matrix shooter lane, fixed THOR targets, resettable HULK drop targets, the three-ball Loki lock with optos that read 1 when empty, Hulk with his two turning coils, arms, magnet and eject hole, the left orbit and ramp gates, and the free-turning Tesseract.
+- Do not add the Limited Edition's bridge, second resettable bank, right orbit and ramp gates, three G.I. colours, six-ball trough, or physical outputs 41 to 48.
+- Take addresses from the Pro manual, not from the callback slots of the PinMAME root. Activity on public 53 and 54 during boot is no proof of coils on a Pro.
+- Keep the held and pulsed drive of the Hulk coils, magnet, lock, gates and flippers, and use the script's forces as a baseline.
 
 ## Sources
 
-- `manual.avengers-pro`: official Stern `Avengers-Pro-Manual.pdf`, SHA-256 `fdabec154947bc814d1b172fe68e91ad440780282c759f71668cfe7754f50031`; switch chart PDF page 13, coil chart page 16, lamp chart page 19, location maps, and model-specific assembly drawings.
+- `manual.avengers-pro`: official Stern `Avengers-Pro-Manual.pdf`, SHA-256 `fdabec154947bc814d1b172fe68e91ad440780282c759f71668cfe7754f50031`; switch chart PDF page 13, coil chart 16, lamp chart 19, and the location maps on 14, 17 and 20.
+- `manual.avengers-limited-edition`: the Limited Edition's manual, SHA-256 `4687ae0ed0ac249411deff3b0284d5c13d8fab154e430e95b6bd9f7bb82dca62`, for the plan and views of the board that both editions share.
+- `photos.avengers-pro.pinside-gallery`: two photographs of a Pro.
 - `vpx.avengers-pro.vpw-1-3-1`: known-working Pro script at vpxtable_scripts revision `0c036bb61b4b4e8c778c37559f6795df8cd1521e`, SHA-256 `85ea928246dbdf4b59a73e5237b6d248970770d3146381b06a1620c92cba21e8`.
+- `vpx-table.avengers-pro-archive-45de3964`: the plain Pro table `Avengers (Pro), The (Stern 2012).vpx` for `avs_170`, SHA-256 `45de396493ddf562f06baa6950a5b3b46d7803f4aca1ed1df4ad7f45a6a4c5df`. It places only parts that no drawing or photograph shows, and each of those stays observed.
+- `runtime.avengers-pro.avs-170.target-lamps`: harness run that ties the THOR and HULK targets to their lamps (`evidence/runtime/sam/avengers-pro-avs_170-target-lamps.json`).
 - `runtime.avengers-pro.boot-start`: isolated exact `avs_170.zip` run, raw SHA-256 `4fa936ed6307059ef69f17100390a96ef91b9a28a65346d6ca8f45e1823122d6`; ROM archive SHA-256 `5bf37fe0f4a7a101d941de3659dd29dd9913b01f020d3202d644a86ed8802cc3` remains external.
 """
 
@@ -1006,11 +1065,8 @@ def configured_root(name: str) -> Path | None:
 def main(check: bool = False) -> None:
 	"""Generate the canonical Avengers LE bundle, or compare it with the files in the repository.
 
-	The Pro definition is intentionally not generated here.  A separately
-	reviewed Pro promotion may own either its partial or author-ready definition
-	and its knowledge, and the base LE generator must be safe to run before or
-	after that work.  Likewise, a promoted LE definition is authoritative over
-	the base partial and spatial knowledge, so it is never replaced here.
+	``curate_avengers_pro_spatial.py`` generates the Pro's files. A promoted LE
+	definition is authoritative over the base partial, so it is never replaced here.
 	"""
 	if check:
 		le_spatial.verify_external(SOURCE_ROOT, configured_root)

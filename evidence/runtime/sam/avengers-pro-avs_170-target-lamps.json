@@ -1,0 +1,194 @@
+{
+  "driver_ids": [
+    "avs_170"
+  ],
+  "extractor": {
+    "id": "tools/run_pinmame_harness.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.avengers-pro.2012"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game avs_170 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --ready-timeout 60 --scenario tools/harness-scenarios/stern/avs-pro-target-lamps.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Every switch write is a host stimulus. Before a target is hit, its lamp blinks; the answer read here is the lamp that is then lit without a break through the last three seconds of the target's step.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "avs_170",
+    "observations": {
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            1
+          ],
+          "input_address": 1,
+          "input_kind": "switch",
+          "label": "THOR target, public switch 1, hit in play: lamp 14 is then lit without a break",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            2
+          ],
+          "input_address": 2,
+          "input_kind": "switch",
+          "label": "THOR target, public switch 2, hit in play: lamp 15 is then lit without a break",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            3
+          ],
+          "input_address": 3,
+          "input_kind": "switch",
+          "label": "THOR target, public switch 3, hit in play: lamp 16 is then lit without a break",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            4
+          ],
+          "input_address": 4,
+          "input_kind": "switch",
+          "label": "THOR target, public switch 4, hit in play: the four lamps of the row blink together again, as when the row is complete; 17 is the one lamp left for it",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            52
+          ],
+          "input_address": 52,
+          "input_kind": "switch",
+          "label": "HULK drop target, public switch 52, hit in play: lamp 47 is then lit without a break",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            53
+          ],
+          "input_address": 53,
+          "input_kind": "switch",
+          "label": "HULK drop target, public switch 53, hit in play: lamp 48 is then lit without a break",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            54
+          ],
+          "input_address": 54,
+          "input_kind": "switch",
+          "label": "HULK drop target, public switch 54, hit in play: lamp 49 is then lit without a break",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": []
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            55
+          ],
+          "input_address": 55,
+          "input_kind": "switch",
+          "label": "HULK drop target, public switch 55, hit in play: lamp 50 is then lit without a break, and output 6 resets the four targets",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6
+          ]
+        }
+      ],
+      "switch_to_lamp": {
+        "1": 14,
+        "2": 15,
+        "3": 16,
+        "4": 17,
+        "52": 47,
+        "53": 48,
+        "54": 49,
+        "55": 50
+      }
+    },
+    "raw_runs": [
+      {
+        "action_count": 18,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 18
+          },
+          {
+            "state": 1,
+            "switch": 19
+          },
+          {
+            "state": 1,
+            "switch": 20
+          },
+          {
+            "state": 1,
+            "switch": 21
+          },
+          {
+            "state": 1,
+            "switch": 49
+          },
+          {
+            "state": 1,
+            "switch": 50
+          },
+          {
+            "state": 1,
+            "switch": 51
+          }
+        ],
+        "name": "avs-170-target-lamps",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory",
+        "retained_from": "external:pinmame-review-artifacts/stern/avengers-pro-2012/harness/target-lamps/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/avs-pro-target-lamps.json",
+        "scenario_sha256": "b4132ee26cb6cc0e95cb0e5504b8e41d9d962a00b2d19b490333380907d3a3fe",
+        "self_test_pulses": 0,
+        "sha256": "9d3e397f1d358ec35652b703f670945bb6706e544015bafc3ee12d3d66022025",
+        "snapshot_count": 19
+      }
+    ],
+    "rom_archive_sha256": "5bf37fe0f4a7a101d941de3659dd29dd9913b01f020d3202d644a86ed8802cc3"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Exact external directory manifest target-lamps/manifest.json SHA-256 e859ed9e462e3c11bd5d82f2990ded0bf2303063d37b4acc8754791ea1f8dea6 (built by tools/build_external_evidence_manifest.py); it lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/stern/avengers-pro-2012/harness/target-lamps",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "9d3e397f1d358ec35652b703f670945bb6706e544015bafc3ee12d3d66022025"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}
