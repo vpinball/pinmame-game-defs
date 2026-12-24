@@ -2,18 +2,22 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import importlib.util
 import json
 import os
 import re
 import sys
 import unittest
 from pathlib import Path
+from typing import Callable
 from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
+
+import gi_video  # noqa: E402
 
 DEFINITION_PATH = ROOT / "machines" / "partial" / "bally" / "indianapolis-500-1995.json"
 SEED_PATH = ROOT / "tools" / "seeds" / "bally" / "indianapolis-500-1995.json"
@@ -155,15 +159,6 @@ class IndianapolisFiveHundredTests(unittest.TestCase):
 		self.assertLess(distance(lamp18, turbo_target), distance(lamp18, ramp_target))
 		self.assertLess(distance(lamp27, ramp_target), distance(lamp27, turbo_target))
 
-	def test_nothing_placed_on_an_observed_switch_stays_validated(self) -> None:
-		observed = {first_xy(device) for address, device in self.switches.items() if device["spatial"]["status"] == "observed"}
-		for device in self.definition["outputs"]:
-			spatial = device["spatial"]
-			if spatial["status"] == "not_applicable" or device["kind"] == "gi":
-				continue
-			if first_xy(device) in observed:
-				self.assertEqual("observed", spatial["status"], device["id"])
-
 	def test_flipper_prose_describes_fliptronic_end_of_stroke(self) -> None:
 		flippers = next(mechanism for mechanism in self.definition["mechanisms"] if mechanism["id"] == "mechanism.flippers")
 		self.assertNotIn("opens the power path", flippers["behavior"])
@@ -195,11 +190,24 @@ class IndianapolisFiveHundredTests(unittest.TestCase):
 		upper, lower = (placement["y"] for placement in self.solenoids[27]["spatial"]["placements"])
 		self.assertLess(upper, lower)
 
-	def test_race_track_bulbs_are_named_on_gi_string_2_but_not_placed(self) -> None:
+	def test_race_track_bulbs_are_placed_on_gi_string_2(self) -> None:
+		import curate_indianapolis_500 as curator
+
 		gi = self.gis[1]
-		self.assertEqual(13, len(gi["spatial"]["placements"]))
+		raised = curator.raised_parts()
+		bulbs = {placement["id"]: placement for placement in gi["spatial"]["placements"]}
+		self.assertEqual({19, 20, 21, 22}, set(curator.RACE_TRACK_BULBS))
+		raised_units = 952 / 20.25
+		for number, part in curator.RACE_TRACK_BULBS.items():
+			bulb, item = bulbs[f"gi.string-2.emitter.{number}"], (raised["parts"] | raised["unconfirmed"])[part]
+			self.assertEqual((item["x"], item["y"]), (bulb["x"], bulb["y"]))
+			# Only one bulb passes the camera check.
+			self.assertEqual("validated" if number == 19 else "observed", bulb["provenance"]["status"])
+			# The fixtures stand in front of the track, above the playfield.
+			self.assertGreater(bulb["y"], self.solenoids[18]["spatial"]["placements"][0]["y"])
+			self.assertGreater(item["height"] / raised_units, 4)
 		self.assertIn("ORG and ORG/WHT", gi["physical"]["notes"])
-		self.assertIn("Those 4 bulbs come on top of the 13 sockets and are not placed", gi["physical"]["notes"])
+		self.assertIn("Emitters 19-22 are those 4 bulbs, on top of the 13 sockets in the playfield", gi["physical"]["notes"])
 		# The split between the strings is provisional, so no string claims a bulb total.
 		for address in (0, 1, 2):
 			self.assertNotIn("quantity", self.gis[address]["physical"])
@@ -213,9 +221,12 @@ class IndianapolisFiveHundredTests(unittest.TestCase):
 			self.assertEqual(["cabinet.insert-panel"], self.gis[address]["roles"])
 		self.assertEqual("B-9362-R-3", self.solenoids[12]["physical"]["assembly_part_number"])
 
-	def test_only_general_illumination_and_the_drawing_disputed_switch_are_observed(self) -> None:
+	def test_only_unproven_strings_and_places_are_observed(self) -> None:
+		import curate_indianapolis_500 as curator
+
 		statuses = {}
 		ids = []
+		loose = set()
 		for device in self.definition["inputs"] + self.definition["outputs"]:
 			spatial = device["spatial"]
 			if spatial["status"] == "not_applicable":
@@ -224,14 +235,17 @@ class IndianapolisFiveHundredTests(unittest.TestCase):
 			for placement in spatial["placements"]:
 				ids.append(placement["id"])
 				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
-				self.assertEqual(spatial["status"], placement["provenance"]["status"])
+				if placement["provenance"]["status"] == "observed":
+					loose.add(placement["id"])
 		self.assertEqual(len(ids), len(set(ids)))
 		observed = {key for key, status in statuses.items() if status == "observed"}
 		expected = {("pinmame.output.gi", 0), ("pinmame.output.gi", 1), ("pinmame.output.gi", 2)}
-		expected |= {("pinmame.input.switch", 75)}
 		self.assertEqual(expected, observed)
+		without_string = {f"gi.string-1.emitter.{number}" for number in (1, 3, 4, 7, 8, 9, 10)} | {f"gi.string-2.emitter.{number}" for number in (13, 14, 15)} | {"gi.string-3.emitter.20"}
+		self.assertEqual(without_string, {name for name, item in curator.gi_strings().items() if item["string"] is None})
+		self.assertEqual(without_string | {f"gi.string-2.emitter.{number}" for number in (20, 21, 22)}, loose)
 		self.assertEqual({"cabinet_or_service"}, {self.gis[3]["spatial"]["reason"], self.gis[4]["spatial"]["reason"]})
-		self.assertEqual((10, 13, 14), tuple(len(self.gis[address]["spatial"]["placements"]) for address in (0, 1, 2)))
+		self.assertEqual((11, 17, 13), tuple(len(self.gis[address]["spatial"]["placements"]) for address in (0, 1, 2)))
 
 	def test_photo_register_measures_every_socket_and_explains_every_hole(self) -> None:
 		import curate_indianapolis_500 as curator
@@ -242,6 +256,8 @@ class IndianapolisFiveHundredTests(unittest.TestCase):
 		self.assertEqual(38, len(register["positions"]))
 		self.assertTrue(all(item["enclosed"] for item in register["positions"].values()))
 		placements = {placement["id"]: placement for address in (0, 1, 2) for placement in self.gis[address]["spatial"]["placements"]}
+		for number in curator.RACE_TRACK_BULBS:
+			del placements[f"gi.string-2.emitter.{number}"]
 		self.assertEqual(set(register["positions"]) - {"switch.matrix-54.sensor"}, set(placements))
 		for name, placement in placements.items():
 			self.assertEqual((register["positions"][name]["x"], register["positions"][name]["y"]), (placement["x"], placement["y"]), name)
@@ -339,7 +355,136 @@ class IndianapolisFiveHundredTests(unittest.TestCase):
 		self.assertIn("(10, 17, 18)", self.gis[1]["physical"]["notes"])
 		self.assertIn("lights 17 with Light38 and 18 with Light37, from its GIB collection", self.gis[1]["physical"]["notes"])
 		for address in (0, 1, 2):
-			self.assertIn("no source proves it", self.gis[address]["physical"]["notes"])
+			self.assertIn("The count is provisional", self.gis[address]["physical"]["notes"])
+
+	def test_gi_strings_follow_the_filmed_light_show(self) -> None:
+		import curate_indianapolis_500 as curator
+		import gi_video
+
+		seed = load_json(curator.GI_VIDEO_SEED_PATH)
+		# The sign comes from the ROM: public 0, 1 and 2 go dark in that order, and the longer show starts over.
+		longer, shorter = seed["rom"]["show"]
+		self.assertEqual([0, 1, 2] * 4, [string for string, _, _ in longer])
+		self.assertEqual([0, 1, 2], [string for string, _, _ in shorter][:3])
+		for clip_id, (start, end), show in (("machine-1", (413, 416.2), longer), ("machine-2", (667.6, 668.5), shorter[1:]), ("machine-2", (702, 704), shorter)):
+			steps = seed["clips"][clip_id]["measured"]["crossings"]
+			first = {}
+			for name, items in steps.items():
+				for time, lit in items:
+					if not lit and start < time < end:
+						first.setdefault(name, time)
+			order = sorted(first, key=first.get)
+			self.assertEqual([f"string_{string + 1}" for string, _, _ in show][:len(order)], order, clip_id)
+			for name, (_, begin, _) in zip(order, show):
+				self.assertAlmostEqual(begin - show[0][1], first[name] - first[order[0]], delta=0.25, msg=clip_id)
+		# The round of the longer show takes as long in the recording as in the run.
+		(round_start, again) = [time for time, lit in seed["clips"]["machine-1"]["measured"]["crossings"]["string_2"] if not lit and time < 417]
+		self.assertAlmostEqual(longer[4][1] - longer[1][1], again - round_start, delta=0.1)
+		# Both recordings read the traced sockets as their wires show, also the one that is no reference.
+		for clip_id, clip in seed["clips"].items():
+			self.assertTrue(gi_video.reads_traced_sockets(seed, clip), clip_id)
+			for number in (10, 18):
+				self.assertEqual(2, gi_video.string_of(seed, clip["measured"]["readings"][f"gi.string-2.emitter.{number}"]))
+		strings = curator.gi_strings()
+		self.assertEqual(26, sum(item["string"] is not None for item in strings.values()))
+		for name, item in strings.items():
+			if item["string"]:
+				self.assertGreaterEqual(len(item["clips"]) + bool(item["traced"]), 2, name)
+		# The socket beside LIGHT LOCK left string 3 for string 1; its first identifier is gone.
+		self.assertEqual({"machine-1": 1, "machine-2": 1}, strings["gi.string-1.emitter.13"]["clips"])
+		self.assertNotIn("gi.string-3.emitter.12", strings)
+
+	def test_a_reading_that_contradicts_the_record_is_refused(self) -> None:
+		import curate_indianapolis_500 as curator
+
+		original = curator.load_json
+
+		def refused(change, message: str) -> None:
+			def changed(path: Path) -> dict:
+				data = original(path)
+				if path == curator.GI_VIDEO_SEED_PATH:
+					change(data)
+				return data
+
+			with mock.patch.object(curator, "load_json", side_effect=changed), self.assertRaisesRegex(RuntimeError, message):
+				curator.gi_strings()
+
+		def other_string(seed: dict) -> None:
+			for clip in seed["clips"].values():
+				clip["measured"]["readings"]["gi.string-3.emitter.5"]["shares"] = {"string_1": 0.9, "string_2": 0.1, "string_3": 0.0}
+
+		refused(other_string, "the recordings contradict")
+		refused(lambda seed: seed["sockets"]["gi.string-3.emitter.5"]["xy"].__setitem__(0, 0.2), "other places")
+		refused(lambda seed: seed["sockets"]["gi.string-3.emitter.5"].update(traced=2), "traced sockets")
+		# One machine's reading alone leaves the socket open.
+		def one_witness(path: Path) -> dict:
+			data = original(path)
+			if path == curator.GI_VIDEO_SEED_PATH:
+				del data["clips"]["machine-2"]["measured"]["readings"]["gi.string-3.emitter.5"]
+			return data
+
+		with mock.patch.object(curator, "load_json", side_effect=one_witness):
+			self.assertIsNone(curator.gi_strings()["gi.string-3.emitter.5"]["string"])
+			(placement,) = [item for item in curator.gi_placements(2)["placements"] if item["id"] == "gi.string-3.emitter.5"]
+			self.assertEqual("observed", placement["provenance"]["status"])
+
+	def test_raised_parts_stand_where_the_cameras_put_them(self) -> None:
+		import curate_indianapolis_500 as curator
+
+		raised = curator.raised_parts()
+		parts = raised["parts"]
+		gate, hub = parts["ramp gate, axle"], parts["race track, middle of the hub ring"]
+		self.assertEqual((gate["x"], gate["y"]), first_xy(self.switches[75]))
+		self.assertEqual((hub["x"], hub["y"]), first_xy(self.solenoids[18]))
+		for device in (self.switches[75], self.solenoids[18]):
+			self.assertEqual("validated", device["spatial"]["status"])
+			self.assertIn("located on two photographs", device["physical"]["notes"])
+		# The caps and the gate's trigger, of which no camera knows anything, come out at the table's objects.
+		self.assertEqual(set(curator.CAMERA_CHECKS), {item["object"] for item in parts.values() if "object" in item})
+		self.assertEqual(curator.CAMERA_CHECKS["Bumper Bumper2"], curator.SOLENOID_POSITIONS[9][0])
+		self.assertEqual(curator.CAMERA_CHECKS["Bumper Bumper3"], curator.SOLENOID_POSITIONS[10][0])
+		# Each unconfirmed bulb fails a term for a reason the numbers show.
+		limit = load_json(curator.CAMERA_SEED_PATH)["pixel_limit"]
+		self.assertEqual(3, len(raised["unconfirmed"]))
+		for name, item in raised["unconfirmed"].items():
+			self.assertEqual("enclose" in item["reason"], item["beyond_hull"] > 0, name)
+			self.assertEqual("limit" in item["reason"], item["largest_pixels"] > limit, name)
+
+	def test_raised_parts_refuse_a_moved_read(self) -> None:
+		import curate_indianapolis_500 as curator
+
+		original = curator.load_json
+
+		def build(change: Callable[[dict], None]) -> None:
+			def changed(path: Path) -> dict:
+				data = original(path)
+				if path == curator.CAMERA_SEED_PATH:
+					change(data)
+				return data
+
+			with mock.patch.object(curator, "load_json", side_effect=changed):
+				curator.raised_parts()
+
+		def moved(photo: str, read: str, shift: int) -> Callable[[dict], None]:
+			def change(seed: dict) -> None:
+				seed["photos"][photo]["reads"][read][0] += shift
+			return change
+
+		def promoted(seed: dict) -> None:
+			seed["parts"]["right fixture, right bulb"] = {"reads": seed["unconfirmed"].pop("right fixture, right bulb")["reads"]}
+
+		def demoted(seed: dict) -> None:
+			seed["unconfirmed"]["left fixture, left bulb"] = {**seed["parts"].pop("left fixture, left bulb"), "reason": "The controls do not enclose it."}
+
+		for change, error, message in (
+			(moved("lit", "race track, middle of the hub ring", 8), RuntimeError, "race-track-motor.effect stands beside"),
+			(moved("overview", "ramp gate, left end of the axle", 8), RuntimeError, "matrix-75.sensor stands beside"),
+			(moved("lit", "front jet bumper, top of its cap", -90), ValueError, "front jet bumper"),
+			(promoted, ValueError, "outside the controls"),
+			(demoted, RuntimeError, "belongs to the confirmed parts"),
+		):
+			with self.assertRaisesRegex(error, message):
+				build(change)
 
 	def test_socket_numbers_follow_the_table_lights(self) -> None:
 		import curate_indianapolis_500 as curator
@@ -351,13 +496,13 @@ class IndianapolisFiveHundredTests(unittest.TestCase):
 		for address, lights in curator.GI_LIGHTS.items():
 			for number, (light, _, _) in enumerate(lights, start=1):
 				name = f"gi.string-{address + 1}.emitter.{number}"
-				# Two sockets on string 2's feed have their light in the lower string's collection.
-				if light in sockets and sockets[light] not in curator.GI_ORANGE_FED - {"h28"}:
+				# Three sockets of the other strings have their light in the lower string's collection.
+				if light in sockets and sockets[light] not in (curator.GI_ORANGE_FED - {"h28"}) | {"h22"}:
 					self.assertEqual(sockets[light], reads[name], light)
 					kept.add(name)
 				else:
 					self.assertNotIn(name, reads, light)
-		self.assertEqual({"Light37": "h30", "Light38": "h29"}, {light: hole for light, hole in sockets.items() if hole in {"h29", "h30"}})
+		self.assertEqual({"Light35": "h22", "Light37": "h30", "Light38": "h29"}, {light: hole for light, hole in sockets.items() if hole in {"h22", "h29", "h30"}})
 		# Every other socket has a number after the table's.
 		for name in set(reads) - kept - {"switch.matrix-54.sensor"}:
 			address, number = int(name.split("-")[1][0]) - 1, int(name.rsplit(".", 1)[1])
@@ -508,6 +653,14 @@ class IndianapolisFiveHundredRetainedEvidenceTests(unittest.TestCase):
 		for item in load_json(folder / "manifest.json")["files"]:
 			self.assertEqual(item["sha256"], hashlib.sha256((folder / item["path"]).read_bytes()).hexdigest(), item["path"])
 
+	def test_retained_recordings_read_as_the_seed_says(self) -> None:
+		import curate_indianapolis_500 as curator
+
+		root = self._root("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if importlib.util.find_spec("numpy") is None:
+			self.skipTest("numpy is not installed")
+		self.assertEqual(2, curator.verify_recordings(root))
+
 	def test_retained_scan_has_a_drilled_hole_centred_on_every_read(self) -> None:
 		import pymupdf
 
@@ -539,6 +692,19 @@ class IndianapolisFiveHundredRetainedEvidenceTests(unittest.TestCase):
 		root = self._root("PINMAME_MANUALS_ROOT") / "by-machine" / "bally.indianapolis-500.1995"
 		self.assertEqual(curator.HANDBOOK_SHA256, hashlib.sha256((root / "Indianapolis_500_OPS.pdf").read_bytes()).hexdigest())
 		self.assertEqual(curator.MANUAL_SHA256, hashlib.sha256((root / "ipdb-2853" / "indy500manualfull.original-scan.pdf").read_bytes()).hexdigest())
+
+
+class ThreeStringReadingTests(unittest.TestCase):
+	RULE = {"rule": {"coverage": 0.06, "margin": 0.25}}
+
+	def read(self, *shares: float, coverage: float = 0.5) -> int | None:
+		return gi_video.string_of(self.RULE, {"shares": {f"string_{index}": share for index, share in enumerate(shares, start=1)}, "coverage": coverage})
+
+	def test_one_string_must_give_nearly_all_the_light(self) -> None:
+		self.assertEqual([1, 2, 3], [self.read(0.8, 0.1, 0.1), self.read(0.0, 0.75, 0.25), self.read(0.05, 0.05, 0.9)])
+		self.assertIsNone(self.read(0.4, 0.6, 0.0))
+		self.assertIsNone(self.read(0.0, 0.26, 0.74))
+		self.assertIsNone(self.read(0.0, 0.0, 1.0, coverage=0.05))
 
 
 if __name__ == "__main__":

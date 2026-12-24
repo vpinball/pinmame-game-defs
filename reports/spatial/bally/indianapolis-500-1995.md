@@ -1,22 +1,21 @@
 # Indianapolis 500 (Bally, 1995) spatial review
 
-Status: observed. Every switch, coil, flasher, motor and lamp is placed from the retained table or carries a controlled `not_applicable` record. The playfield general-illumination sockets are measured on photographs but `observed`, because their strings are not proven, switch 75 is `observed`, and the race track's four G.I. bulbs are not placed, which keeps the record at `machines/partial/bally/indianapolis-500-1995.json`.
+Status: observed. Every switch, coil, flasher, motor and lamp is placed from the retained table or from photographs, or carries a controlled `not_applicable` record. The playfield general-illumination bulbs are all placed, but the string of 11 of the 37 sockets in the playfield is not proven, and neither is the place of 3 race-track bulbs. They are `observed`, which keeps the record at `machines/partial/bally/indianapolis-500-1995.json`.
 
 The geometry source is the retained known-working `Indianapolis_500_VPX_1.1_RTM.vpx` (SHA-256 `a009c201fa4956ee086243486465e08917540c9a5044f5f14b88e24e704e2aeb`); its embedded script (SHA-256 `bbb957330598291fbd8be3d89e6de2c6f4c541f417f66d443809ff2fe8302f72`) is the runtime binding authority. Exact playfield bounds are `left=0 top=0 right=952 bottom=2162`; every table coordinate is x/952 and y/2162 rounded to six places. The G.I. sockets are read on the table's 1024 x 2048 playfield picture, which spans the same frame: x/1024 and y/2048, rounded to three places.
 
 ## Evidence decisions
 
-- The embedded script is the runtime authority; the July 1995 Operators Handbook and the 152-page operations manual are the physical inventory, construction and wiring authority; pinned PinMAME owns controller topology; the retained table supplies geometry, and photographs of real playfields supply the G.I. sockets.
-- Manual reconciliation (`external:pinmame-review-artifacts/indianapolis-500/manual-reconciliation.md`): All 28 callouts on the handbook's solenoid/flasher location drawing (printed 7) were measured through a least-squares refit; every one reaches its table object within 0.07 normalized (largest 18 at 0.064 and the lower 27 socket at 0.065) except 01, the documented auto-plunger projection. Every placed switch was overlaid on the handbook's switch-location drawing (printed 5) through a seven-point fit and ends on or within about a marker width of its marker; the four closest calls (25, 35, 54, 75) were re-measured through a ten-point least-squares refit, which leaves 54 (0.075) and 75 (0.064-0.078) over the limit. The photo register settles 54; 75 stays observed. The other switches were not re-measured through the refit. The documented projections (trough optos 41-45, turbo optos 63/66) are exempt from the distance rule; their callouts reach the trough and the turbo.
+- The embedded script is the runtime authority; the July 1995 Operators Handbook and the 152-page operations manual are the physical inventory, construction and wiring authority; pinned PinMAME owns controller topology; the retained table supplies geometry, and photographs of real playfields supply the G.I. sockets; recordings of the light show give them their strings.
+- Manual reconciliation (`external:pinmame-review-artifacts/indianapolis-500/manual-reconciliation.md`): All 28 callouts on the handbook's solenoid/flasher location drawing (printed 7) were measured through a least-squares refit; every one reaches its table object within 0.07 normalized (largest the lower 27 socket at 0.065) except 01, the documented auto-plunger projection. Callout 18 was 0.064 from the table's car and ends 0.021 from the hub measured since. Every placed switch was overlaid on the handbook's switch-location drawing (printed 5) through a seven-point fit and ends on or within about a marker width of its marker; the four closest calls (25, 35, 54, 75) were re-measured through a ten-point least-squares refit, which leaves 54 (0.075) and 75 (0.064-0.078) over the limit. The photo register settles 54. Photographs settle 75: they place the gate's axle 0.024 from the table's trigger, and the three reads of callout 75 end 0.051, 0.052 and 0.072 from it. The other switches were not re-measured through the refit. The documented projections (trough optos 41-45, turbo optos 63/66) are exempt from the distance rule; their callouts reach the trough and the turbo.
 - Sensors inside a mechanism (the trough optos, the turbo's ball-sense and index optos) and the Lightup LEDs are documented projections onto the mechanism or target that carries them.
 - Left Side Flasher 27 has two sockets and two placements; every other flasher has one.
 - G.I. strings 4 and 5 and the backbox bulbs of strings 1 and 3 are backbox devices and are not placed.
 
 ## Blockers
 
-- No source traces each playfield G.I. socket to its string. The manuals print only the string names, connectors and bulb types; the table groups its lights by region and contradicts the wires seen at the right edge; and in the underside photographs most sockets show only the thin yellow jumpers every string uses. All 37 sockets are measured but stay observed. Promotion needs the feeds of each socket traced on a real machine, or photographs of the playfield with one string lit at a time.
-- The four bulbs of the race track's two reflector fixtures belong to G.I. string 2 and are known, but not placed: they stand above the playfield, their sockets swivel, and no photograph found shows them inside enough controls.
-- Switch 75 (Right Ramp Enter) stays observed: through the refitted handbook switch drawing its callout ends 0.064-0.078 from its trigger, above the 0.07 limit on one of three reads, and no photograph found shows the switch.
+- 11 of the 37 G.I. sockets in the playfield have no proven string: gi.string-1.emitter.1, gi.string-1.emitter.3, gi.string-1.emitter.4, gi.string-1.emitter.7, gi.string-1.emitter.8, gi.string-1.emitter.9, gi.string-1.emitter.10, gi.string-2.emitter.13, gi.string-2.emitter.14, gi.string-2.emitter.15, gi.string-3.emitter.20. In the recordings of the ROM's light show on two machines the strings mix there, a ramp or plastic hides the socket, only one machine reads it clearly, or the two contradict each other (emitter 1 of string 1). In the underside photographs these sockets show only the thin yellow jumpers every string uses. Promotion needs a photograph from above of the playfield without ramps and plastics in a dark room for each of the strings 1, 2 and 3 lit alone (test T.6 lights them one by one), on two machines, or the feeds of these sockets traced on one machine that a recording confirms.
+- 3 of the race track's four bulbs have an unconfirmed position: gi.string-2.emitter.20 (The sockets swivel, and the pictures of three machines miss one place by 48 pixels, over the limit of 20), gi.string-2.emitter.21 (The controls do not enclose it), gi.string-2.emitter.22 (The controls do not enclose it). Promotion needs two photographs of one machine from different sides that show both fixtures and the playfield's artwork up to the right edge and the rear wall.
 
 ## Photo register
 
@@ -35,6 +34,7 @@ The geometry source is the retained known-working `Indianapolis_500_VPX_1.1_RTM.
 | `gi.string-1.emitter.10` | 0.128 | 0.356 | bare 0.0092, lit 0.0036 |
 | `gi.string-1.emitter.11` | 0.291 | 0.375 | bare 0.0068, lit 0.0042 |
 | `gi.string-1.emitter.12` | 0.166 | 0.422 | bare 0.0091, lit 0.0074 |
+| `gi.string-1.emitter.13` | 0.045 | 0.459 | bare 0.009, lit 0.0079 |
 | `gi.string-1.emitter.2` | 0.076 | 0.113 | bare 0.002, lit 0.0081 |
 | `gi.string-1.emitter.3` | 0.393 | 0.108 | bare 0.0044, lit 0.0063 |
 | `gi.string-1.emitter.4` | 0.114 | 0.271 | bare 0.0082, lit 0.0054 |
@@ -57,7 +57,6 @@ The geometry source is the retained known-working `Indianapolis_500_VPX_1.1_RTM.
 | `gi.string-3.emitter.1` | 0.051 | 0.562 | bare 0.0074, lit 0.0017 |
 | `gi.string-3.emitter.10` | 0.689 | 0.816 | bare 0.0029, lit 0.003 |
 | `gi.string-3.emitter.11` | 0.697 | 0.878 | bare 0.003, lit 0.0005 |
-| `gi.string-3.emitter.12` | 0.045 | 0.459 | bare 0.009, lit 0.0079 |
 | `gi.string-3.emitter.20` | 0.087 | 0.614 | bare 0.0067, lit 0.0028 |
 | `gi.string-3.emitter.22` | 0.865 | 0.618 | bare 0.0088, lit 0.0001 |
 | `gi.string-3.emitter.26` | 0.852 | 0.666 | bare 0.0074 |
@@ -88,6 +87,70 @@ Every other large hole on the flat picture:
 - (0.663, 0.807): right slingshot, front switch hole.
 - (0.627, 0.901): bushing of the lower right flipper.
 
+## Strings of the G.I. sockets
+
+`tools/seeds/bally/indianapolis-500-1995-gi-video.json` holds the reads of the recordings and `tools/gi_video.py` measures them. Each figure is the share of the light around the socket that comes from strings 1, 2 and 3 (public 0, 1 and 2), then the part of that area the strings light clearly. A string needs 0.75 of the light and 0.06 of the area, on both machines or on one and by the wire. Emitter 15 of string 2 sits on that limit on machine-1, so that reading is not counted.
+
+| Socket | machine-1 | machine-2 | Wire | String |
+| --- | --- | --- | --- | --- |
+| `gi.string-1.emitter.1` | 0.00 / 1.00 / 0.00, 0.31 | 0.84 / 0.12 / 0.04, 0.45 |  | open |
+| `gi.string-1.emitter.10` | 0.95 / 0.03 / 0.01, 0.92 | 0.82 / 0.17 / 0.01, 0.03 |  | open |
+| `gi.string-1.emitter.11` | 0.83 / 0.16 / 0.00, 0.71 | 0.86 / 0.12 / 0.03, 0.27 |  | 1 |
+| `gi.string-1.emitter.12` | 0.87 / 0.13 / 0.00, 0.63 | 0.94 / 0.05 / 0.01, 0.34 |  | 1 |
+| `gi.string-1.emitter.13` | 0.91 / 0.07 / 0.02, 0.75 | 0.96 / 0.02 / 0.02, 0.19 |  | 1 |
+| `gi.string-1.emitter.2` | 0.91 / 0.08 / 0.02, 0.32 | 0.92 / 0.06 / 0.02, 0.46 |  | 1 |
+| `gi.string-1.emitter.3` | 0.44 / 0.56 / 0.00, 0.88 | 0.68 / 0.30 / 0.02, 0.55 |  | open |
+| `gi.string-1.emitter.4` | 0.94 / 0.02 / 0.04, 0.93 | - |  | open |
+| `gi.string-1.emitter.7` | - | 0.84 / 0.06 / 0.10, 0.51 |  | open |
+| `gi.string-1.emitter.8` | 0.74 / 0.26 / 0.00, 0.62 | 0.90 / 0.08 / 0.02, 0.53 |  | open |
+| `gi.string-1.emitter.9` | 0.89 / 0.10 / 0.01, 0.98 | 0.79 / 0.21 / 0.00, 0.03 |  | open |
+| `gi.string-2.emitter.10` | 0.08 / 0.89 / 0.03, 0.84 | 0.08 / 0.88 / 0.05, 0.73 | 2 | 2 |
+| `gi.string-2.emitter.12` | 0.03 / 0.96 / 0.01, 0.97 | 0.00 / 0.93 / 0.07, 0.96 |  | 2 |
+| `gi.string-2.emitter.13` | 0.34 / 0.66 / 0.01, 0.92 | 0.20 / 0.70 / 0.09, 0.41 |  | open |
+| `gi.string-2.emitter.14` | 0.34 / 0.63 / 0.03, 0.58 | 0.13 / 0.83 / 0.04, 0.47 |  | open |
+| `gi.string-2.emitter.15` | 0.23 / 0.75 / 0.02, 0.25 | 0.18 / 0.82 / 0.01, 0.73 |  | open |
+| `gi.string-2.emitter.16` | 0.09 / 0.89 / 0.02, 0.92 | 0.00 / 0.93 / 0.07, 0.63 |  | 2 |
+| `gi.string-2.emitter.17` | 0.05 / 0.92 / 0.04, 0.83 | 0.05 / 0.89 / 0.06, 0.59 | 2 | 2 |
+| `gi.string-2.emitter.18` | 0.07 / 0.87 / 0.06, 0.75 | 0.10 / 0.75 / 0.15, 0.53 | 2 | 2 |
+| `gi.string-2.emitter.4` | 0.09 / 0.90 / 0.02, 0.97 | 0.04 / 0.90 / 0.06, 0.92 |  | 2 |
+| `gi.string-2.emitter.5` | 0.05 / 0.91 / 0.03, 0.80 | 0.12 / 0.85 / 0.03, 0.72 |  | 2 |
+| `gi.string-2.emitter.6` | 0.07 / 0.92 / 0.01, 0.92 | 0.15 / 0.84 / 0.02, 0.85 |  | 2 |
+| `gi.string-2.emitter.7` | 0.12 / 0.86 / 0.02, 0.90 | 0.18 / 0.81 / 0.01, 0.86 |  | 2 |
+| `gi.string-2.emitter.8` | 0.12 / 0.86 / 0.02, 0.50 | 0.00 / 0.92 / 0.08, 0.28 |  | 2 |
+| `gi.string-3.emitter.1` | 0.09 / 0.01 / 0.90, 0.33 | 0.00 / 0.09 / 0.90, 0.26 |  | 3 |
+| `gi.string-3.emitter.10` | 0.03 / 0.00 / 0.97, 0.76 | 0.01 / 0.12 / 0.87, 0.77 |  | 3 |
+| `gi.string-3.emitter.11` | 0.04 / 0.00 / 0.96, 0.78 | 0.01 / 0.12 / 0.88, 0.88 |  | 3 |
+| `gi.string-3.emitter.20` | 0.27 / 0.00 / 0.73, 0.03 | 0.00 / 0.04 / 0.96, 0.02 |  | open |
+| `gi.string-3.emitter.22` | 0.09 / 0.00 / 0.90, 0.72 | 0.05 / 0.18 / 0.77, 0.82 |  | 3 |
+| `gi.string-3.emitter.26` | 0.05 / 0.00 / 0.95, 0.76 | 0.02 / 0.15 / 0.83, 0.57 |  | 3 |
+| `gi.string-3.emitter.3` | 0.23 / 0.01 / 0.77, 0.29 | 0.02 / 0.10 / 0.88, 0.33 |  | 3 |
+| `gi.string-3.emitter.4` | 0.01 / 0.00 / 0.98, 0.63 | 0.01 / 0.16 / 0.82, 0.80 |  | 3 |
+| `gi.string-3.emitter.5` | 0.02 / 0.01 / 0.97, 0.83 | 0.00 / 0.15 / 0.85, 0.95 |  | 3 |
+| `gi.string-3.emitter.6` | 0.01 / 0.01 / 0.98, 0.77 | 0.00 / 0.15 / 0.85, 0.92 |  | 3 |
+| `gi.string-3.emitter.7` | 0.01 / 0.01 / 0.98, 0.83 | 0.04 / 0.08 / 0.89, 0.80 |  | 3 |
+| `gi.string-3.emitter.8` | 0.04 / 0.00 / 0.96, 0.78 | 0.04 / 0.12 / 0.84, 0.16 |  | 3 |
+| `gi.string-3.emitter.9` | 0.04 / 0.00 / 0.96, 0.64 | 0.01 / 0.09 / 0.90, 0.90 |  | 3 |
+
+## Raised parts from photographs
+
+`tools/seeds/bally/indianapolis-500-1995-cameras.json` holds the reads; `tools/photo_cameras.py` solves one camera per picture and places the parts. A separate reader, who saw only gridded crops and no table coordinates, read the bulbs, the ends of the gate axle, the bumper caps, the lane slots and the two lane inserts. The curator read the hub. The artwork controls are patches of the table's playfield picture found again on each picture by feature matching (find_artwork.py in the retained folder). The cameras miss their worst control by 3.0 pixels (overview, 32 controls), 4.6 pixels (lit, 33 controls), 0.9 pixels (video, 30 controls). The caps of two jet bumpers and the gate check the cameras: they must come out within 0.03 of the table's objects.
+
+| Part | x | y | Height in inches | Pictures | Largest miss in pixels | From the table's object |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| right jet bumper, top of its cap | 0.833 | 0.217 | 2.7 | 2 | 4.9 | 0.008 (Bumper Bumper2) |
+| front jet bumper, top of its cap | 0.727 | 0.311 | 3.0 | 2 | 2.5 | 0.014 (Bumper Bumper3) |
+| ramp gate, axle | 0.804 | 0.37 | 3.0 | 2 | 12.1 | 0.024 (Trigger sw75) |
+| race track, middle of the hub ring | 0.735 | 0.086 | 5.6 | 3 | 15.2 |  |
+| left fixture, left bulb | 0.437 | 0.186 | 4.7 | 2 | 1.2 |  |
+
+These bulbs fail a term of the check, so their placements stay `observed`:
+
+| Part | x | y | Height in inches | Largest miss in pixels | Beyond the controls | Reason |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| left fixture, right bulb | 0.511 | 0.193 | 6.7 | 48.5 | 0.0 | The sockets swivel, and the pictures of three machines miss one place by 48 pixels, over the limit of 20. |
+| right fixture, left bulb | 0.876 | 0.218 | 5.8 | 6.3 | 0.025 | The controls do not enclose it. |
+| right fixture, right bulb | 0.937 | 0.187 | 5.8 | 6.5 | 0.092 | The controls do not enclose it. |
+
 ## Explicit projections
 
 - pinmame.input.switch 41: Projected onto the trough eject kicker (Kicker BallRelease): the retained script's cvpmTrough keeps the balls virtually and pulses Top Trough on each Trough (solenoid 13) eject, so no table object represents the individual trough opto positions; the manual draws 41-45 along the A-19963 outhole ball trough at the lower right.
@@ -113,9 +176,9 @@ Every other large hole on the flat picture:
 
 ## Counts
 
-- Placements: 172
-- Validated input addresses: 41
-- Observed-only input addresses: 1
+- Placements: 176
+- Validated input addresses: 42
+- Observed-only input addresses: 0
 - Validated output bindings: 92
 - Observed-only output bindings: 3
 - Inputs with a controlled `cabinet_or_service` record: 17
@@ -129,7 +192,7 @@ Every other large hole on the flat picture:
 
 ## Promotion decision
 
-Refused. `coverage.missing` is `["spatial_placement"]`: no source traces the 37 playfield G.I. sockets to their strings, the four race-track bulbs are not placed, and switch 75 fails the factory switch-drawing check.
+Refused. `coverage.missing` is `["spatial_placement"]`: the string of 11 playfield G.I. sockets and the place of 3 race-track bulbs are not proven.
 
 ## Retained evidence
 

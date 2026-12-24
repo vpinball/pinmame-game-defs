@@ -2,11 +2,9 @@
 
 Coverage: **partial**. Every address is enumerated and named, and construction, polarity, mechanism
 and variant facts are validated from the factory manuals, pinned PinMAME and the retained
-known-working table, and no conflict is open. It stays partial on spatial placement alone. All 37
-playfield general-illumination sockets are measured on photographs, but no source traces each one to
-its string. The race track's four G.I. bulbs are known but not placed. The factory switch drawing
-puts the Right Ramp Enter (75) callout just over the check's 0.07 limit from the table's trigger, so
-that placement stays observed.
+known-working table, and no conflict is open. It stays partial on spatial placement alone: 11 of
+the 37 general-illumination sockets in the playfield have no proven string, and three of the race
+track's four bulbs have only an approximate place.
 
 ## Identity and drivers
 
@@ -28,11 +26,15 @@ that placement stays observed.
   A-18159), the turbo multiball rules, the flasher wiring drawing and the power driver board
   connector lists.
 - **Known-working table** `Indianapolis_500_VPX_1.1_RTM.vpx` (JPSalas VP9, Dozer VPX, Flupper ramps,
-  2017) and its embedded script: runtime bindings and all geometry except the G.I. sockets. Its two 4K
-  MOD derivatives are the same geometry lineage.
+  2017) and its embedded script: runtime bindings and all geometry except the G.I. sockets, the race
+  track and the Right Ramp Enter gate. Its two 4K MOD derivatives are the same geometry lineage.
 - **Owners' photographs** (Pinside topic and machine gallery): the bare playfield, the G.I. lit
   without ramps and plastics, the wired underside and the race track. They place the G.I. sockets and
-  confirm the Ten Point switch; see `playfield-photographs.md` among the excerpts.
+  confirm the Ten Point switch; see `playfield-photographs.md` among the excerpts. Several pictures
+  together place the parts above the playfield: the race track's hub and bulbs, and the gate of
+  switch 75.
+- **Gameplay videos** of two machines and a harness run of the same light show: the string of 26 G.I.
+  sockets; see `gameplay-video.md` among the excerpts.
 - **VPW 1.36 script** (TastyWasps, 2023) from the pinned `vpxtable_scripts` corpus: same bindings,
   plus a separately driven upper right flipper.
 - **Pinned PinMAME** `8371478a`: address routing, inverted-switch mask and the turbo model.
@@ -99,7 +101,10 @@ A reflector fixture stands at the front left and the front right of the cover. E
 with a reflector each, so the track has four bulbs. The factory drawing labels their leads ORG and
 ORG/WHT and photographs show the orange and white-orange wires. That is G.I. string 02 (the only string
 printing #555 playfield bulbs), so they are general illumination, dimmed with the string and not
-strobed. The sockets swivel and point differently from machine to machine. The 2017
+strobed. They stand 5 to 7 inches above the playfield. The sockets swivel and point differently from
+machine to machine. Only the left bulb of the left fixture has a confirmed place. The other three are
+measured the same way but stay `observed`: the pictures disagree about the left fixture's right
+bulb, and they show too little of the playfield around the right fixture. The 2017
 table lights that corner from its string-2 collection and adds a strobe effect (IU1-IU5 and car
 shadows) while the car spins; that is a table effect, not a second circuit.
 
@@ -111,9 +116,18 @@ sides, one beside the front jet bumper, both edges down to the target banks, two
 and two in each flipper lane. The retained table lights other places too, such as the jet bumpers and
 the flipper shafts, and misses sockets; use the measured positions.
 
-They are divided here into 10 upper left, 13 upper right and 14 lower sockets by region. The division
-is certain only at the right edge, where photographs show string 02's orange feed. The table puts the
-two sockets on that edge on the lower string instead.
+They are divided here into 11 upper left, 13 upper right and 13 lower sockets. The ROM has a light show
+that darkens the three strings one after the other, public 0, then 1, then 2, each starting about a third
+of a second after the one before. Recordings of it on two machines, and string 02's orange feed at the right edge, prove the
+string of 26 sockets. Two results differ from the 2017 table: the two sockets at the right edge belong
+to string 02, and the one beside LIGHT LOCK on the left belongs to string 01. The table lights all three
+from its lower string.
+
+The other 11 follow their region. They are the turbo and left ramp area (emitters 1, 3, 4, 7, 8, 9 and
+10 of string 01), two on the rear island and one beside the front jet bumper (13, 14 and 15 of string 02)
+and one on the left edge (20 of string 03). There ramps and plastics hide the bulb or two strings light the
+same surface. No socket is known to be wrong, but emitter 1 reads as string 02 on one machine and as string
+01 on the other.
 
 ### Pit ramp diverter
 
@@ -158,7 +172,12 @@ upper flipper with the lower right callback; the 2023 VPW script drives it from 
 
 ## What would complete the record
 
-- The feed of each playfield G.I. socket traced on a real machine, or photographs of the playfield with
-  one of strings 1-3 lit at a time (test T.6 lights them one by one).
-- Photographs that show the race track's two reflector fixtures among enough known parts to place them.
-- A second geometry source for the Right Ramp Enter (75) switch.
+First, the string of the 11 sockets named under General illumination. Either of these would settle it:
+
+- Pictures from above of the playfield without ramps and plastics, in a dark room, with only one of
+  strings 1, 2 and 3 lit in each (test T.6 lights them one by one), on two machines.
+- The feeds of those sockets traced on one real machine whose result agrees with a recording.
+
+Second, the place of the other three race-track bulbs. It needs two photographs of one machine, taken
+from different sides, that show both reflector fixtures together with the playfield's artwork up to the
+right edge and the rear wall.

@@ -1,8 +1,7 @@
 {
   "blockers": [
-    "No source traces each playfield G.I. socket to its string. The manuals print only the string names, connectors and bulb types; the table groups its lights by region and contradicts the wires seen at the right edge; and in the underside photographs most sockets show only the thin yellow jumpers every string uses. All 37 sockets are measured but stay observed. Promotion needs the feeds of each socket traced on a real machine, or photographs of the playfield with one string lit at a time.",
-    "The four bulbs of the race track's two reflector fixtures belong to G.I. string 2 and are known, but not placed: they stand above the playfield, their sockets swivel, and no photograph found shows them inside enough controls.",
-    "Switch 75 (Right Ramp Enter) stays observed: through the refitted handbook switch drawing its callout ends 0.064-0.078 from its trigger, above the 0.07 limit on one of three reads, and no photograph found shows the switch."
+    "11 of the 37 G.I. sockets in the playfield have no proven string: gi.string-1.emitter.1, gi.string-1.emitter.3, gi.string-1.emitter.4, gi.string-1.emitter.7, gi.string-1.emitter.8, gi.string-1.emitter.9, gi.string-1.emitter.10, gi.string-2.emitter.13, gi.string-2.emitter.14, gi.string-2.emitter.15, gi.string-3.emitter.20. In the recordings of the ROM's light show on two machines the strings mix there, a ramp or plastic hides the socket, only one machine reads it clearly, or the two contradict each other (emitter 1 of string 1). In the underside photographs these sockets show only the thin yellow jumpers every string uses. Promotion needs a photograph from above of the playfield without ramps and plastics in a dark room for each of the strings 1, 2 and 3 lit alone (test T.6 lights them one by one), on two machines, or the feeds of these sockets traced on one machine that a recording confirms.",
+    "3 of the race track's four bulbs have an unconfirmed position: gi.string-2.emitter.20 (The sockets swivel, and the pictures of three machines miss one place by 48 pixels, over the limit of 20), gi.string-2.emitter.21 (The controls do not enclose it), gi.string-2.emitter.22 (The controls do not enclose it). Promotion needs two photographs of one machine from different sides that show both fixtures and the playfield's artwork up to the right edge and the rear wall."
   ],
   "coordinate_convention": {
     "gi_sockets": "pixel x/1024 and y/2048 on the table's playfield picture, which spans the same frame, rounded to three places",
@@ -26,7 +25,8 @@
       "Wall sw58"
     ],
     "object_centers": "every other placement uses its retained object's own center",
-    "photo_register": "the G.I. sockets of public 0-2, each at the centre of its drilled hole"
+    "photo_register": "the G.I. sockets of public 0-2, each at the centre of its drilled hole",
+    "raised_parts": "the four race-track bulbs of public 1, solenoid 18 at the track's hub and switch 75 at the middle of its gate's axle"
   },
   "excluded_object_classes": [
     "Second render lights bound to lamps 14, 16, 17, 21, 22 and 23 (L14a, L16a, L17a, L21a, L22a, L23a); the manual prints one bulb per lamp.",
@@ -48,19 +48,982 @@
     "vpxtool_version": "vpxtool git:v0.33.3"
   },
   "format": "pinmame-spatial-blockers",
+  "gi_video_check": {
+    "rule": {
+      "amplitude": 0.2,
+      "coverage": 0.06,
+      "explained": 0.35,
+      "margin": 0.25,
+      "pixels": 15,
+      "reach_inches": 1.7
+    },
+    "seed": "tools/seeds/bally/indianapolis-500-1995-gi-video.json",
+    "sockets": {
+      "gi.string-1.emitter.1": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.31,
+            "shares": {
+              "string_1": 0.0,
+              "string_2": 1.0,
+              "string_3": 0.0
+            }
+          },
+          "machine-2": {
+            "coverage": 0.45,
+            "shares": {
+              "string_1": 0.84,
+              "string_2": 0.12,
+              "string_3": 0.04
+            }
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.219,
+          0.064
+        ]
+      },
+      "gi.string-1.emitter.10": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.92,
+            "shares": {
+              "string_1": 0.95,
+              "string_2": 0.03,
+              "string_3": 0.01
+            }
+          },
+          "machine-2": {
+            "coverage": 0.03,
+            "shares": {
+              "string_1": 0.82,
+              "string_2": 0.17,
+              "string_3": 0.01
+            }
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.128,
+          0.356
+        ]
+      },
+      "gi.string-1.emitter.11": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.71,
+            "shares": {
+              "string_1": 0.83,
+              "string_2": 0.16,
+              "string_3": 0.0
+            }
+          },
+          "machine-2": {
+            "coverage": 0.27,
+            "shares": {
+              "string_1": 0.86,
+              "string_2": 0.12,
+              "string_3": 0.03
+            }
+          }
+        },
+        "string": 1,
+        "traced": null,
+        "xy": [
+          0.291,
+          0.375
+        ]
+      },
+      "gi.string-1.emitter.12": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.63,
+            "shares": {
+              "string_1": 0.87,
+              "string_2": 0.13,
+              "string_3": 0.0
+            }
+          },
+          "machine-2": {
+            "coverage": 0.34,
+            "shares": {
+              "string_1": 0.94,
+              "string_2": 0.05,
+              "string_3": 0.01
+            }
+          }
+        },
+        "string": 1,
+        "traced": null,
+        "xy": [
+          0.166,
+          0.422
+        ]
+      },
+      "gi.string-1.emitter.13": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.75,
+            "shares": {
+              "string_1": 0.91,
+              "string_2": 0.07,
+              "string_3": 0.02
+            }
+          },
+          "machine-2": {
+            "coverage": 0.19,
+            "shares": {
+              "string_1": 0.96,
+              "string_2": 0.02,
+              "string_3": 0.02
+            }
+          }
+        },
+        "string": 1,
+        "traced": null,
+        "xy": [
+          0.045,
+          0.459
+        ]
+      },
+      "gi.string-1.emitter.2": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.32,
+            "shares": {
+              "string_1": 0.91,
+              "string_2": 0.08,
+              "string_3": 0.02
+            }
+          },
+          "machine-2": {
+            "coverage": 0.46,
+            "shares": {
+              "string_1": 0.92,
+              "string_2": 0.06,
+              "string_3": 0.02
+            }
+          }
+        },
+        "string": 1,
+        "traced": null,
+        "xy": [
+          0.076,
+          0.113
+        ]
+      },
+      "gi.string-1.emitter.3": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.88,
+            "shares": {
+              "string_1": 0.44,
+              "string_2": 0.56,
+              "string_3": 0.0
+            }
+          },
+          "machine-2": {
+            "coverage": 0.55,
+            "shares": {
+              "string_1": 0.68,
+              "string_2": 0.3,
+              "string_3": 0.02
+            }
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.393,
+          0.108
+        ]
+      },
+      "gi.string-1.emitter.4": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.93,
+            "shares": {
+              "string_1": 0.94,
+              "string_2": 0.02,
+              "string_3": 0.04
+            }
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.114,
+          0.271
+        ]
+      },
+      "gi.string-1.emitter.7": {
+        "readings": {
+          "machine-2": {
+            "coverage": 0.51,
+            "shares": {
+              "string_1": 0.84,
+              "string_2": 0.06,
+              "string_3": 0.1
+            }
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.124,
+          0.087
+        ]
+      },
+      "gi.string-1.emitter.8": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.62,
+            "shares": {
+              "string_1": 0.74,
+              "string_2": 0.26,
+              "string_3": 0.0
+            }
+          },
+          "machine-2": {
+            "coverage": 0.53,
+            "shares": {
+              "string_1": 0.9,
+              "string_2": 0.08,
+              "string_3": 0.02
+            }
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.406,
+          0.153
+        ]
+      },
+      "gi.string-1.emitter.9": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.98,
+            "shares": {
+              "string_1": 0.89,
+              "string_2": 0.1,
+              "string_3": 0.01
+            }
+          },
+          "machine-2": {
+            "coverage": 0.03,
+            "shares": {
+              "string_1": 0.79,
+              "string_2": 0.21,
+              "string_3": 0.0
+            }
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.196,
+          0.303
+        ]
+      },
+      "gi.string-2.emitter.10": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.84,
+            "shares": {
+              "string_1": 0.08,
+              "string_2": 0.89,
+              "string_3": 0.03
+            }
+          },
+          "machine-2": {
+            "coverage": 0.73,
+            "shares": {
+              "string_1": 0.08,
+              "string_2": 0.88,
+              "string_3": 0.05
+            }
+          }
+        },
+        "string": 2,
+        "traced": 2,
+        "xy": [
+          0.859,
+          0.41
+        ]
+      },
+      "gi.string-2.emitter.12": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.97,
+            "shares": {
+              "string_1": 0.03,
+              "string_2": 0.96,
+              "string_3": 0.01
+            }
+          },
+          "machine-2": {
+            "coverage": 0.96,
+            "shares": {
+              "string_1": 0.0,
+              "string_2": 0.93,
+              "string_3": 0.07
+            }
+          }
+        },
+        "string": 2,
+        "traced": null,
+        "xy": [
+          0.929,
+          0.027
+        ]
+      },
+      "gi.string-2.emitter.13": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.92,
+            "shares": {
+              "string_1": 0.34,
+              "string_2": 0.66,
+              "string_3": 0.01
+            }
+          },
+          "machine-2": {
+            "coverage": 0.41,
+            "shares": {
+              "string_1": 0.2,
+              "string_2": 0.7,
+              "string_3": 0.09
+            }
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.522,
+          0.134
+        ]
+      },
+      "gi.string-2.emitter.14": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.58,
+            "shares": {
+              "string_1": 0.34,
+              "string_2": 0.63,
+              "string_3": 0.03
+            }
+          },
+          "machine-2": {
+            "coverage": 0.47,
+            "shares": {
+              "string_1": 0.13,
+              "string_2": 0.83,
+              "string_3": 0.04
+            }
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.568,
+          0.151
+        ]
+      },
+      "gi.string-2.emitter.15": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.25,
+            "shares": {
+              "string_1": 0.23,
+              "string_2": 0.75,
+              "string_3": 0.02
+            }
+          },
+          "machine-2": {
+            "coverage": 0.73,
+            "shares": {
+              "string_1": 0.18,
+              "string_2": 0.82,
+              "string_3": 0.01
+            }
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.663,
+          0.264
+        ]
+      },
+      "gi.string-2.emitter.16": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.92,
+            "shares": {
+              "string_1": 0.09,
+              "string_2": 0.89,
+              "string_3": 0.02
+            }
+          },
+          "machine-2": {
+            "coverage": 0.63,
+            "shares": {
+              "string_1": 0.0,
+              "string_2": 0.93,
+              "string_3": 0.07
+            }
+          }
+        },
+        "string": 2,
+        "traced": null,
+        "xy": [
+          0.815,
+          0.352
+        ]
+      },
+      "gi.string-2.emitter.17": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.83,
+            "shares": {
+              "string_1": 0.05,
+              "string_2": 0.92,
+              "string_3": 0.04
+            }
+          },
+          "machine-2": {
+            "coverage": 0.59,
+            "shares": {
+              "string_1": 0.05,
+              "string_2": 0.89,
+              "string_3": 0.06
+            }
+          }
+        },
+        "string": 2,
+        "traced": 2,
+        "xy": [
+          0.958,
+          0.458
+        ]
+      },
+      "gi.string-2.emitter.18": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.75,
+            "shares": {
+              "string_1": 0.07,
+              "string_2": 0.87,
+              "string_3": 0.06
+            }
+          },
+          "machine-2": {
+            "coverage": 0.53,
+            "shares": {
+              "string_1": 0.1,
+              "string_2": 0.75,
+              "string_3": 0.15
+            }
+          }
+        },
+        "string": 2,
+        "traced": 2,
+        "xy": [
+          0.929,
+          0.501
+        ]
+      },
+      "gi.string-2.emitter.4": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.97,
+            "shares": {
+              "string_1": 0.09,
+              "string_2": 0.9,
+              "string_3": 0.02
+            }
+          },
+          "machine-2": {
+            "coverage": 0.92,
+            "shares": {
+              "string_1": 0.04,
+              "string_2": 0.9,
+              "string_3": 0.06
+            }
+          }
+        },
+        "string": 2,
+        "traced": null,
+        "xy": [
+          0.59,
+          0.126
+        ]
+      },
+      "gi.string-2.emitter.5": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.8,
+            "shares": {
+              "string_1": 0.05,
+              "string_2": 0.91,
+              "string_3": 0.03
+            }
+          },
+          "machine-2": {
+            "coverage": 0.72,
+            "shares": {
+              "string_1": 0.12,
+              "string_2": 0.85,
+              "string_3": 0.03
+            }
+          }
+        },
+        "string": 2,
+        "traced": null,
+        "xy": [
+          0.866,
+          0.126
+        ]
+      },
+      "gi.string-2.emitter.6": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.92,
+            "shares": {
+              "string_1": 0.07,
+              "string_2": 0.92,
+              "string_3": 0.01
+            }
+          },
+          "machine-2": {
+            "coverage": 0.85,
+            "shares": {
+              "string_1": 0.15,
+              "string_2": 0.84,
+              "string_3": 0.02
+            }
+          }
+        },
+        "string": 2,
+        "traced": null,
+        "xy": [
+          0.774,
+          0.126
+        ]
+      },
+      "gi.string-2.emitter.7": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.9,
+            "shares": {
+              "string_1": 0.12,
+              "string_2": 0.86,
+              "string_3": 0.02
+            }
+          },
+          "machine-2": {
+            "coverage": 0.86,
+            "shares": {
+              "string_1": 0.18,
+              "string_2": 0.81,
+              "string_3": 0.01
+            }
+          }
+        },
+        "string": 2,
+        "traced": null,
+        "xy": [
+          0.682,
+          0.126
+        ]
+      },
+      "gi.string-2.emitter.8": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.5,
+            "shares": {
+              "string_1": 0.12,
+              "string_2": 0.86,
+              "string_3": 0.02
+            }
+          },
+          "machine-2": {
+            "coverage": 0.28,
+            "shares": {
+              "string_1": 0.0,
+              "string_2": 0.92,
+              "string_3": 0.08
+            }
+          }
+        },
+        "string": 2,
+        "traced": null,
+        "xy": [
+          0.723,
+          0.347
+        ]
+      },
+      "gi.string-3.emitter.1": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.33,
+            "shares": {
+              "string_1": 0.09,
+              "string_2": 0.01,
+              "string_3": 0.9
+            }
+          },
+          "machine-2": {
+            "coverage": 0.26,
+            "shares": {
+              "string_1": 0.0,
+              "string_2": 0.09,
+              "string_3": 0.9
+            }
+          }
+        },
+        "string": 3,
+        "traced": null,
+        "xy": [
+          0.051,
+          0.562
+        ]
+      },
+      "gi.string-3.emitter.10": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.76,
+            "shares": {
+              "string_1": 0.03,
+              "string_2": 0.0,
+              "string_3": 0.97
+            }
+          },
+          "machine-2": {
+            "coverage": 0.77,
+            "shares": {
+              "string_1": 0.01,
+              "string_2": 0.12,
+              "string_3": 0.87
+            }
+          }
+        },
+        "string": 3,
+        "traced": null,
+        "xy": [
+          0.689,
+          0.816
+        ]
+      },
+      "gi.string-3.emitter.11": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.78,
+            "shares": {
+              "string_1": 0.04,
+              "string_2": 0.0,
+              "string_3": 0.96
+            }
+          },
+          "machine-2": {
+            "coverage": 0.88,
+            "shares": {
+              "string_1": 0.01,
+              "string_2": 0.12,
+              "string_3": 0.88
+            }
+          }
+        },
+        "string": 3,
+        "traced": null,
+        "xy": [
+          0.697,
+          0.878
+        ]
+      },
+      "gi.string-3.emitter.20": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.03,
+            "shares": {
+              "string_1": 0.27,
+              "string_2": 0.0,
+              "string_3": 0.73
+            }
+          },
+          "machine-2": {
+            "coverage": 0.02,
+            "shares": {
+              "string_1": 0.0,
+              "string_2": 0.04,
+              "string_3": 0.96
+            }
+          }
+        },
+        "string": null,
+        "traced": null,
+        "xy": [
+          0.087,
+          0.614
+        ]
+      },
+      "gi.string-3.emitter.22": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.72,
+            "shares": {
+              "string_1": 0.09,
+              "string_2": 0.0,
+              "string_3": 0.9
+            }
+          },
+          "machine-2": {
+            "coverage": 0.82,
+            "shares": {
+              "string_1": 0.05,
+              "string_2": 0.18,
+              "string_3": 0.77
+            }
+          }
+        },
+        "string": 3,
+        "traced": null,
+        "xy": [
+          0.865,
+          0.618
+        ]
+      },
+      "gi.string-3.emitter.26": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.76,
+            "shares": {
+              "string_1": 0.05,
+              "string_2": 0.0,
+              "string_3": 0.95
+            }
+          },
+          "machine-2": {
+            "coverage": 0.57,
+            "shares": {
+              "string_1": 0.02,
+              "string_2": 0.15,
+              "string_3": 0.83
+            }
+          }
+        },
+        "string": 3,
+        "traced": null,
+        "xy": [
+          0.852,
+          0.666
+        ]
+      },
+      "gi.string-3.emitter.3": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.29,
+            "shares": {
+              "string_1": 0.23,
+              "string_2": 0.01,
+              "string_3": 0.77
+            }
+          },
+          "machine-2": {
+            "coverage": 0.33,
+            "shares": {
+              "string_1": 0.02,
+              "string_2": 0.1,
+              "string_3": 0.88
+            }
+          }
+        },
+        "string": 3,
+        "traced": null,
+        "xy": [
+          0.071,
+          0.656
+        ]
+      },
+      "gi.string-3.emitter.4": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.63,
+            "shares": {
+              "string_1": 0.01,
+              "string_2": 0.0,
+              "string_3": 0.98
+            }
+          },
+          "machine-2": {
+            "coverage": 0.8,
+            "shares": {
+              "string_1": 0.01,
+              "string_2": 0.16,
+              "string_3": 0.82
+            }
+          }
+        },
+        "string": 3,
+        "traced": null,
+        "xy": [
+          0.224,
+          0.816
+        ]
+      },
+      "gi.string-3.emitter.5": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.83,
+            "shares": {
+              "string_1": 0.02,
+              "string_2": 0.01,
+              "string_3": 0.97
+            }
+          },
+          "machine-2": {
+            "coverage": 0.95,
+            "shares": {
+              "string_1": 0.0,
+              "string_2": 0.15,
+              "string_3": 0.85
+            }
+          }
+        },
+        "string": 3,
+        "traced": null,
+        "xy": [
+          0.148,
+          0.856
+        ]
+      },
+      "gi.string-3.emitter.6": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.77,
+            "shares": {
+              "string_1": 0.01,
+              "string_2": 0.01,
+              "string_3": 0.98
+            }
+          },
+          "machine-2": {
+            "coverage": 0.92,
+            "shares": {
+              "string_1": 0.0,
+              "string_2": 0.15,
+              "string_3": 0.85
+            }
+          }
+        },
+        "string": 3,
+        "traced": null,
+        "xy": [
+          0.216,
+          0.878
+        ]
+      },
+      "gi.string-3.emitter.7": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.83,
+            "shares": {
+              "string_1": 0.01,
+              "string_2": 0.01,
+              "string_3": 0.98
+            }
+          },
+          "machine-2": {
+            "coverage": 0.8,
+            "shares": {
+              "string_1": 0.04,
+              "string_2": 0.08,
+              "string_3": 0.89
+            }
+          }
+        },
+        "string": 3,
+        "traced": null,
+        "xy": [
+          0.189,
+          0.775
+        ]
+      },
+      "gi.string-3.emitter.8": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.78,
+            "shares": {
+              "string_1": 0.04,
+              "string_2": 0.0,
+              "string_3": 0.96
+            }
+          },
+          "machine-2": {
+            "coverage": 0.16,
+            "shares": {
+              "string_1": 0.04,
+              "string_2": 0.12,
+              "string_3": 0.84
+            }
+          }
+        },
+        "string": 3,
+        "traced": null,
+        "xy": [
+          0.725,
+          0.775
+        ]
+      },
+      "gi.string-3.emitter.9": {
+        "readings": {
+          "machine-1": {
+            "coverage": 0.64,
+            "shares": {
+              "string_1": 0.04,
+              "string_2": 0.0,
+              "string_3": 0.96
+            }
+          },
+          "machine-2": {
+            "coverage": 0.9,
+            "shares": {
+              "string_1": 0.01,
+              "string_2": 0.09,
+              "string_3": 0.9
+            }
+          }
+        },
+        "string": 3,
+        "traced": null,
+        "xy": [
+          0.764,
+          0.856
+        ]
+      }
+    },
+    "used_clips": [
+      "machine-1",
+      "machine-2"
+    ]
+  },
   "machine_id": "bally.indianapolis-500.1995",
   "manual_reconciliation": {
     "artifact": "external:pinmame-review-artifacts/indianapolis-500/manual-reconciliation.md",
     "artifact_sha256": "f17854d1855d8b40243376c36a26a40d2e535066db6efdf32591fe5aae23623c",
-    "coil_and_flasher_callouts": "All 28 callouts on the handbook's solenoid/flasher location drawing (printed 7) were measured through a least-squares refit; every one reaches its table object within 0.07 normalized (largest 18 at 0.064 and the lower 27 socket at 0.065) except 01, the documented auto-plunger projection.",
+    "coil_and_flasher_callouts": "All 28 callouts on the handbook's solenoid/flasher location drawing (printed 7) were measured through a least-squares refit; every one reaches its table object within 0.07 normalized (largest the lower 27 socket at 0.065) except 01, the documented auto-plunger projection. Callout 18 was 0.064 from the table's car and ends 0.021 from the hub measured since.",
     "overlay_images": {
       "external:pinmame-review-artifacts/indianapolis-500/switch-drawing-overlay-0.png": "89aa6bed040faaeb860cbe9e9d83baf6b31b839bb5c1e75e3805efc80597d9f5",
       "external:pinmame-review-artifacts/indianapolis-500/switch-drawing-overlay-1.png": "aa041b17a37be08d182d2f57d6aad4a48b711d48bff580f7568556fb326ad439",
       "external:pinmame-review-artifacts/indianapolis-500/switch-drawing-overlay-2.png": "ab5797393c2c3b2c92c97aa2dc146f3b5cf7d6c8979b65f38e5c9c25422cdd05",
       "external:pinmame-review-artifacts/indianapolis-500/switch-drawing-overlay.png": "ae8fca87f22222326ca7e52182036c74ef0737e901dd4f8ccbf2f00523208685"
     },
-    "rule": "A measured placement agrees when the drawing callout reaches the same physical feature within 0.07 normalized units, inclusive; a placement with any read above the limit is kept observed unless independent evidence settles it, as the photo register does for switch 54, and so is anything projected onto an observed placement.",
-    "switch_callouts": "Every placed switch was overlaid on the handbook's switch-location drawing (printed 5) through a seven-point fit and ends on or within about a marker width of its marker; the four closest calls (25, 35, 54, 75) were re-measured through a ten-point least-squares refit, which leaves 54 (0.075) and 75 (0.064-0.078) over the limit. The photo register settles 54; 75 stays observed. The other switches were not re-measured through the refit. The documented projections (trough optos 41-45, turbo optos 63/66) are exempt from the distance rule; their callouts reach the trough and the turbo.",
+    "rule": "A measured placement agrees when the drawing callout reaches the same physical feature within 0.07 normalized units, inclusive; a placement with any read above the limit is kept observed unless independent evidence settles it, as the photo register does for switch 54 and the solved cameras for switch 75.",
+    "switch_callouts": "Every placed switch was overlaid on the handbook's switch-location drawing (printed 5) through a seven-point fit and ends on or within about a marker width of its marker; the four closest calls (25, 35, 54, 75) were re-measured through a ten-point least-squares refit, which leaves 54 (0.075) and 75 (0.064-0.078) over the limit. The photo register settles 54. Photographs settle 75: they place the gate's axle 0.024 from the table's trigger, and the three reads of callout 75 end 0.051, 0.052 and 0.072 from it. The other switches were not re-measured through the refit. The documented projections (trough optos 41-45, turbo optos 63/66) are exempt from the distance rule; their callouts reach the trough and the turbo.",
     "transforms": "Both drawings are normalized through least-squares refits recorded in the artifact: page 9 through its 19 originally measured callouts, page 7 through ten leader endpoints including three in the lower third."
   },
   "not_applicable_inputs": {
@@ -225,9 +1188,7 @@
       }
     ]
   },
-  "observed_input_addresses": [
-    75
-  ],
+  "observed_input_addresses": [],
   "observed_output_bindings": [
     {
       "address": 0,
@@ -399,7 +1360,7 @@
       {
         "offset": 0.0,
         "page": "scan",
-        "position": "gi.string-3.emitter.12",
+        "position": "gi.string-1.emitter.13",
         "x": 0.045,
         "y": 0.459
       },
@@ -699,6 +1660,25 @@
         "read": "h21",
         "x": 0.166,
         "y": 0.422
+      },
+      "gi.string-1.emitter.13": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.009,
+            "page": "bare"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0079,
+            "page": "lit"
+          }
+        ],
+        "enclosed": true,
+        "page": "scan",
+        "read": "h22",
+        "x": 0.045,
+        "y": 0.459
       },
       "gi.string-1.emitter.2": {
         "checks": [
@@ -1123,25 +2103,6 @@
         "x": 0.697,
         "y": 0.878
       },
-      "gi.string-3.emitter.12": {
-        "checks": [
-          {
-            "enclosed": true,
-            "offset": 0.009,
-            "page": "bare"
-          },
-          {
-            "enclosed": false,
-            "offset": 0.0079,
-            "page": "lit"
-          }
-        ],
-        "enclosed": true,
-        "page": "scan",
-        "read": "h22",
-        "x": 0.045,
-        "y": 0.459
-      },
       "gi.string-3.emitter.20": {
         "checks": [
           {
@@ -1361,7 +2322,7 @@
     },
     "seed": "tools/seeds/bally/indianapolis-500-1995-photo-register.json"
   },
-  "placement_count": 172,
+  "placement_count": 176,
   "projections": [
     {
       "address": 41,
@@ -1464,6 +2425,101 @@
       "reason": "Auto plunger projected onto shooter-lane switch SW25; the Plunger1 object lies below the playfield bounds."
     }
   ],
+  "raised_parts": {
+    "limit": 0.03,
+    "parts": {
+      "front jet bumper, top of its cap": {
+        "height": 139,
+        "largest_pixels": 2.5,
+        "object": "Bumper Bumper3",
+        "offset": 0.014,
+        "photos": 2,
+        "x": 0.727,
+        "y": 0.311
+      },
+      "left fixture, left bulb": {
+        "height": 220,
+        "largest_pixels": 1.2,
+        "photos": 2,
+        "x": 0.437,
+        "y": 0.186
+      },
+      "race track, middle of the hub ring": {
+        "height": 263,
+        "largest_pixels": 15.2,
+        "photos": 3,
+        "x": 0.735,
+        "y": 0.086
+      },
+      "ramp gate, axle": {
+        "height": 142,
+        "largest_pixels": 12.1,
+        "object": "Trigger sw75",
+        "offset": 0.024,
+        "photos": 2,
+        "x": 0.804,
+        "y": 0.37
+      },
+      "right jet bumper, top of its cap": {
+        "height": 128,
+        "largest_pixels": 4.9,
+        "object": "Bumper Bumper2",
+        "offset": 0.008,
+        "photos": 2,
+        "x": 0.833,
+        "y": 0.217
+      }
+    },
+    "photos": {
+      "lit": {
+        "controls": 33,
+        "largest_pixels": 4.6,
+        "rms_pixels": 2.7
+      },
+      "overview": {
+        "controls": 32,
+        "largest_pixels": 3.0,
+        "rms_pixels": 1.1
+      },
+      "video": {
+        "controls": 30,
+        "largest_pixels": 0.9,
+        "rms_pixels": 0.4
+      }
+    },
+    "read_by": "A separate reader, who saw only gridded crops and no table coordinates, read the bulbs, the ends of the gate axle, the bumper caps, the lane slots and the two lane inserts. The curator read the hub. The artwork controls are patches of the table's playfield picture found again on each picture by feature matching (find_artwork.py in the retained folder).",
+    "seed": "tools/seeds/bally/indianapolis-500-1995-cameras.json",
+    "unconfirmed": {
+      "left fixture, right bulb": {
+        "beyond_hull": 0.0,
+        "height": 317,
+        "largest_pixels": 48.5,
+        "photos": 3,
+        "reason": "The sockets swivel, and the pictures of three machines miss one place by 48 pixels, over the limit of 20.",
+        "x": 0.511,
+        "y": 0.193
+      },
+      "right fixture, left bulb": {
+        "beyond_hull": 0.025,
+        "height": 275,
+        "largest_pixels": 6.3,
+        "photos": 3,
+        "reason": "The controls do not enclose it.",
+        "x": 0.876,
+        "y": 0.218
+      },
+      "right fixture, right bulb": {
+        "beyond_hull": 0.092,
+        "height": 273,
+        "largest_pixels": 6.5,
+        "photos": 3,
+        "reason": "The controls do not enclose it.",
+        "x": 0.937,
+        "y": 0.187
+      }
+    },
+    "units_per_inch": 47.01
+  },
   "resolved_input_addresses": [
     15,
     16,
@@ -1505,6 +2561,7 @@
     72,
     73,
     74,
+    75,
     76
   ],
   "resolved_output_bindings": [
@@ -1878,10 +2935,13 @@
     }
   ],
   "source_hashes": {
+    "cameras_seed_sha256": "1c7d38f6f7a315012aed6b3d2234bdc4d1cb0c2d813680f129ff27c89d7d268c",
     "embedded_script_sha256": "bbb957330598291fbd8be3d89e6de2c6f4c541f417f66d443809ff2fe8302f72",
+    "gi_video_seed_sha256": "25511c9b9d11af392e0a692893e9113f4baaae31419d6f831d68d8a1b39ed6de",
     "handbook_sha256": "537bf77824588e57e34b58a995611b850b25a0445ea2d8b9401a2fd9c50ffdda",
     "manual_sha256": "89d0cb19701e21b6136d073a270d774c2304775655fe29e70e6b802f657df808",
-    "photo_register_seed_sha256": "a3357a904d3fa7d8281b5b9260609047cfb70135d37fa537f373ed44c53ab372",
+    "photo_register_seed_sha256": "ab8659dd35d5eac48559f13aac3b7983d6a4639771afd53869bc706a2037fe80",
+    "recordings_manifest_sha256": "5c248e4eb0605fc294842160d5f80af7407e382ab3be2173358e6d44b75bba44",
     "table_sha256": "a009c201fa4956ee086243486465e08917540c9a5044f5f14b88e24e704e2aeb"
   },
   "status": "observed",

@@ -65,10 +65,10 @@ def two_bulbs_on_one_circuit(led: list[list[float]], filament: list[list[float]]
 
 
 def measure(seed: dict[str, Any], clip: dict[str, Any], frames_path: Path) -> dict[str, Any]:
-	"""One clip's readings: when each reference crosses half level and every socket's string-1 share.
+	"""One clip's readings: when each reference crosses half level and every socket's share of each string.
 
-	Flashers that fire during the show get a reference area each under `flashers`. A pixel then counts by what the
-	two strings explain beyond those.
+	With two strings the share of string 1 is enough. Flashers that fire during the show get a reference area each
+	under `flashers`. A pixel then counts by what the strings explain beyond those.
 	"""
 	import numpy as np
 
@@ -77,23 +77,27 @@ def measure(seed: dict[str, Any], clip: dict[str, Any], frames_path: Path) -> di
 		times, frames = stored["times"], stored["frames"]
 	linear = (frames.astype(np.float32) / 255.0) ** 2.2
 	flashers = clip.get("flashers", {})
+	strings = sorted(clip["references"], reverse=True)
 	references = [level(linear, box) for box in (
-		clip["references"]["string_2"], clip["references"]["string_1"], *(flashers[name] for name in sorted(flashers))
+		*(clip["references"][name] for name in strings), *(flashers[name] for name in sorted(flashers))
 	)]
-	start, end = clip["fit_window"]
-	chosen = (times > start) & (times < end)
-	design = np.stack([np.ones(int(chosen.sum())), *(series[chosen] for series in references)], axis=1)
+	# Exposure can differ between two moments of a recording, so each has a brightness of its own.
+	windows = clip.get("fit_windows") or [clip["fit_window"]]
+	moments = [(times > start) & (times < end) for start, end in windows]
+	chosen = np.logical_or.reduce(moments)
+	design = np.stack([*(moment[chosen].astype(float) for moment in moments), *(series[chosen] for series in references)], axis=1)
 	light = linear[chosen].mean(axis=3)
 	height, width = light.shape[1:]
 	samples = light.reshape(len(light), -1)
 	fitted = np.linalg.pinv(design) @ samples
 	without = samples.mean(axis=0)
 	if flashers:
-		others = np.delete(design, (1, 2), axis=1)
+		others = np.delete(design, range(len(windows), len(windows) + len(strings)), axis=1)
 		without = others @ (np.linalg.pinv(others) @ samples)
 	spread = ((samples - without) ** 2).sum(axis=0).clip(1e-9)
 	explained = 1.0 - ((samples - design @ fitted) ** 2).sum(axis=0) / spread
-	second, first = np.maximum(fitted[1], 0.0), np.maximum(fitted[2], 0.0)
+	parts = {name: np.maximum(fitted[index], 0.0) for index, name in enumerate(strings, start=len(windows))}
+	whole = sum(parts.values())
 
 	# Pixels are counted from the middle of the picture, where the playfield's horizon cannot lie.
 	a, b, c, d, e, f, g, h, i = photo_fit.fit([
@@ -107,31 +111,35 @@ def measure(seed: dict[str, Any], clip: dict[str, Any], frames_path: Path) -> di
 	names = sorted(seed["sockets"])
 	away = np.stack([np.hypot(x - seed["sockets"][name]["xy"][0] * board[0], y - seed["sockets"][name]["xy"][1] * board[1]) for name in names])
 	nearest, reach = away.argmin(axis=0), away.min(axis=0)
-	lit = (explained > rule["explained"]) & (first + second > rule["amplitude"] * clip["full_scale"])
+	lit = (explained > rule["explained"]) & (whole > rule["amplitude"] * clip["full_scale"])
 	readings = {}
 	for index, name in enumerate(names):
 		own = (nearest == index) & (reach < rule["reach_inches"])
 		used = own & lit
 		if not own.any() or used.sum() < rule["pixels"]:
 			continue
+		shares = {string: round(float(parts[string][used].sum() / whole[used].sum()), 2) for string in sorted(strings)}
 		readings[name] = {
-			"string_1_share": round(float(first[used].sum() / (first + second)[used].sum()), 2),
+			**({"string_1_share": shares["string_1"]} if len(strings) == 2 else {"shares": shares}),
 			"coverage": round(float(used.sum() / own.sum()), 2),
 		}
 	return {
 		"crossings": {
 			name: [list(item) for item in onsets(times.tolist(), series.tolist())][:12]
-			for name, series in zip(("string_2", "string_1"), references)
+			for name, series in zip(strings, references)
 		},
 		"readings": readings,
 	}
 
 
 def string_of(seed: dict[str, Any], reading: dict[str, Any] | None) -> int | None:
-	"""The string a reading names, or None where the two strings mix or too little of the area is resolved."""
+	"""The string a reading names, or None where the strings mix or too little of the area is resolved."""
 	rule = seed["rule"]
 	if reading is None or reading["coverage"] < rule["coverage"]:
 		return None
+	if "shares" in reading:
+		string, share = max(reading["shares"].items(), key=lambda item: item[1])
+		return int(string.removeprefix("string_")) if share >= 1 - rule["margin"] else None
 	if reading["string_1_share"] >= 1 - rule["margin"]:
 		return 1
 	return 2 if reading["string_1_share"] <= rule["margin"] else None
