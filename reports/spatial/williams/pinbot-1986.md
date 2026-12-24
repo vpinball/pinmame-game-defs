@@ -1,15 +1,15 @@
 # Pin-Bot (Williams, 1986) spatial review
 
-Status: validated. The machine record stays `partial` at `machines/partial/williams/pinbot-1986.json` because of the 3 spatial blockers below.
+Status: validated. The machine record is `author_ready` at `machines/author-ready/williams/pinbot-1986.json`.
 
 The geometry source is the retained known-working `PinBot (Williams 1986).vpx` by bord (v1.1), SHA-256 `5d0f4c4c0908065a7550864e290bff6ed0afcecf1bce5ba46553bb74903f9e56`, whose embedded script (SHA-256 `164eb3b24ae1be991ad2646d2b80292453712eb6f76658f06d9f936e35a23776`) is the binding authority. Bounds are `left=0 top=0 right=952 bottom=1974`; every coordinate is x/952 and y/1974, rounded to at most six places.
 
 ## Evidence decisions
 
 - A placement is the centre of the table object the script binds to the address: a trigger, target, kicker or bumper for a switch, the `lN` insert light of each lamp's FadeLights triple, the modelled flasher dome or script-driven Light for a flasher, and the bulb-mesh `LightN` of each GI socket pair.
-- 98 of the 99 table placements the manual's numbered drawings check land within 0.07 normalized of their own callout under both fits (rule below) and are validated; the others keep the table's `observed` status.
+- 98 of the 99 table placements the manual's numbered drawings check land within 0.07 normalized of their own callout under both fits (rule below) and are validated; the photographs settle the other.
 - Sensors and coils with no table object of their own (the lane-change, outhole, trough, ramp-down and visor limit switches, and the outhole, trough-feeder, drop-reset, ramp and visor drives) are documented projections onto their own mechanism's object and are not checked against the drawings.
-- Flashers have no factory drawing; their placements are the table's modelled domes or lights, bound by the script and matching the manual's location wording. Playfield G.I. sockets come from the table's GI collection and stay `observed`.
+- Flashers have no factory drawing; their placements are the table's modelled domes or lights, bound by the script and matching the manual's location wording. 27 playfield G.I. bulbs come from the table's GI collection and are checked on photographs; the 28th, the visor's six lamps and their arrangement come from the photographs (below).
 - Backbox and cabinet devices take controlled `not_applicable` records: lamps 1-8, the robot-face, insert-board and top backbox flashers, the backbox G.I. relay, the knocker, the cabinet and diagnostic switches, the Country jumper and all eight display positions.
 
 ## Callout check
@@ -25,6 +25,20 @@ Checked 99, validated 98.
 Not validated by the check:
 
 - `switch.matrix-40.sensor`: page pdf-58, label 40, control_offset 0.075, callout_offset 0.0652
+
+## Playfield scan and photographs
+
+Seed `tools/seeds/williams/pinbot-1986-photos.json` SHA-256 `8e1ab00855d89e4a122a50c14c639f1578e917ea5160f110b7f4b12bbf51ea92`; files `williams.pinbot.1986/playfield-photos`, manifest SHA-256 `3909697b7a91e512525ba0eac042d8a4bed94962a936839660f716581fd1e9c2`. The scan of a bare factory playfield is fitted to the table through 39 inserts, flipper pivots, guide posts, corners and notches; worst leave-one-out 0.0038, at the board's edge 0.0084.
+
+- Playfield G.I. (12): each of the 27 table lights lies over a lamp hole of its own, at most 0.0054 away. Photographs of two populated playfields show bulbs at all of them but Light17, which the upper jet bumper hides; they are at most 0.0081 away on the board and 0.0376 in the raised jet-bumper caps, which a view from above shifts.
+- The 28th G.I. bulb: the lamp hole in the rear right corner is at (0.881923, 0.02962); the two machines' bulbs there are 0.0057 and 0.0066 away. The table has none.
+- The other round holes of the same size: left 10-point rubber (56), left of the lifting ramp, left slingshot, front, left slingshot, rear, right 10-point rubber (59), right of the visor, front, right of the visor, rear, right slingshot, front, right slingshot, rear.
+- Visor lamps, right (10): rear (0.527978, 0.036422), front (0.482297, 0.09849), saucer (0.553344, 0.087973); left (18): rear (0.380532, 0.036947), front (0.427447, 0.098503), saucer (0.353524, 0.088739). The rear bulbs of one machine are 0.0038 (left) and 0.0016 (right) from their holes, and the saucers' holes 0.001 and 0.002 from the table's kickers. The saucer placements are projections: the lamp is tilted below the saucer.
+- Which side is which: the sockets on the blue-red wire, solenoid 18's, turn -101 degrees from the rear to the front one about the eye in a photograph from below; the left side's would turn -91, the right side's 93.
+- Enter Ramp (40): the ramp's only switch slot is at (0.217796, 0.092965), 0.0244 from the table's trigger, in a view from above fitted through 7 screws and domes (worst leave-one-out 0.0182). The ramp stands above the board, so this is a check and not a measurement.
+- Sun flash lamps (32): front left (0.431349, 0.610817), front right (0.470008, 0.606881), rear left (0.441746, 0.592821), rear right (0.462643, 0.588304). The middle of their opening, not in the fit, is 0.004 from the table's light. A second machine's four sockets are at most 0.0202 from the same ones here.
+- Energy flash lamps (30): front (0.896053, 0.327605), left (0.876083, 0.315853), right (0.905088, 0.312919), rear (0.879332, 0.300151). The middle of their opening, not in the fit, is 0.0031 from the table's light. Wires hide most of them on the second machine.
+- That view from below has a worst leave-one-out offset of 0.0048, the second machine's 0.0099.
 
 ## Explicit projections
 
@@ -42,13 +56,15 @@ Not validated by the check:
 - Solenoid 5: Projected onto the ramp-lift lever, the moving part the B-11304 mechanism's raise coil drives.
 - Solenoid 6: Projected onto the ramp-lift lever; the lowering coil (SM-26-600-DC, item 22) acts on the same mechanism.
 - Solenoid 13: Projected onto the visor the motor moves; the relay and motor sit below the playfield and have no object of their own.
+- Solenoid 10: The third lamp is projected onto the middle of the eye saucer's hole, which it lights from below.
+- Solenoid 18: The third lamp is projected onto the middle of the eye saucer's hole, which it lights from below.
 
 ## Counts
 
-- Placements: 148 (observed 28, validated 120)
+- Placements: 161 (validated 161)
 - Located input addresses: 44
-- Located output bindings: 75
-- Outputs with an omitted spatial key: 2
+- Located output bindings: 77
+- Outputs with an omitted spatial key: 0
 - Inputs with a controlled `cabinet_or_service` record: 15
 - Inputs with a controlled `dip_switch` record: 1
 - Inputs with a controlled `unused` record: 17
@@ -57,12 +73,6 @@ Not validated by the check:
 - Outputs with a controlled `unused` record: 1
 - Outputs with a controlled `virtual` record: 20
 
-## Blockers
-
-- Solenoids 10 and 18 (Right and Left Visor G.I.) are #1251 flash lamps that light the visor, but neither the manual nor the retained table gives their sockets a position: the locations drawings mark no visor lamp, and the table lights one Flasher sprite between the eyes for both. Their spatial keys are omitted.
-- Switch 40 (Enter Ramp): the retained table's trigger sits about 0.075 normalized from where the switch drawing's leader 40 ends further down the same ramp curve, beyond the 0.07 callout limit, so its placement stays observed.
-- Solenoid 12 (Playfield G.I. Relay): the 27 placements are the sockets of the retained table's GI collection. The manual prints no G.I. bulb count or layout and a table's grouping is not the machine's wiring, so they stay observed without a quantity.
-
 ## Promotion decision
 
-Every controller address is enumerated with a semantic disposition, every printed wiring detail is recorded, the mechanisms are covered, and polarity is settled by the ROM's Switch Levels test. Promotion to `author_ready` is refused because two visor G.I. outputs have no placement, the playfield G.I. placements come only from the table's grouping and one switch placement is not validated, so `coverage.missing` is `["spatial_placement"]`. A photograph or drawing of the visor lamp sockets, a G.I. lamp layout from the machine, and a second, independent recreation or measurement of the ramp-entrance switch would close them.
+Every controller address is enumerated with a semantic disposition, every printed wiring detail is recorded, the mechanisms are covered, polarity is settled by the ROM's Switch Levels test and every placement is validated, so the record is `author_ready`.

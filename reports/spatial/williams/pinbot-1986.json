@@ -1,9 +1,5 @@
 {
-  "blockers": [
-    "Solenoids 10 and 18 (Right and Left Visor G.I.) are #1251 flash lamps that light the visor, but neither the manual nor the retained table gives their sockets a position: the locations drawings mark no visor lamp, and the table lights one Flasher sprite between the eyes for both. Their spatial keys are omitted.",
-    "Switch 40 (Enter Ramp): the retained table's trigger sits about 0.075 normalized from where the switch drawing's leader 40 ends further down the same ramp curve, beyond the 0.07 callout limit, so its placement stays observed.",
-    "Solenoid 12 (Playfield G.I. Relay): the 27 placements are the sockets of the retained table's GI collection. The manual prints no G.I. bulb count or layout and a table's grouping is not the machine's wiring, so they stay observed without a quantity."
-  ],
+  "blockers": [],
   "callout_check": {
     "checked": 99,
     "limit": 0.07,
@@ -109,7 +105,7 @@
     "file_count": 1840,
     "source_ref": "vpx-extraction.pinbot-bord-1-1"
   },
-  "format": "pinmame-spatial-blockers",
+  "format": "pinmame-spatial-audit",
   "machine_id": "williams.pinbot.1986",
   "not_applicable_inputs": {
     "cabinet_or_service": [
@@ -310,20 +306,179 @@
       }
     ]
   },
-  "omitted_outputs": [
-    {
-      "address": 10,
-      "group": "pinmame.output.solenoid"
+  "omitted_outputs": [],
+  "photo_measurement": {
+    "board_edge_max": 0.0084,
+    "corner_gi": [
+      0.881923,
+      0.02962
+    ],
+    "corner_gi_bulb_offsets": {
+      "populated": 0.0057,
+      "populated_2": 0.0066
     },
-    {
-      "address": 18,
-      "group": "pinmame.output.solenoid"
-    }
-  ],
-  "placement_count": 148,
+    "eye_saucer_offsets": {
+      "left": 0.001,
+      "right": 0.002
+    },
+    "flasher_fit_max": 0.0048,
+    "flasher_opening_offsets": {
+      "30": 0.0031,
+      "32": 0.004
+    },
+    "flasher_second_fit_max": 0.0099,
+    "flasher_second_offsets": {
+      "32": {
+        "front left": 0.0172,
+        "front right": 0.0194,
+        "rear left": 0.0202,
+        "rear right": 0.0152
+      }
+    },
+    "flasher_sockets": {
+      "30": {
+        "front": [
+          0.896053,
+          0.327605
+        ],
+        "left": [
+          0.876083,
+          0.315853
+        ],
+        "rear": [
+          0.879332,
+          0.300151
+        ],
+        "right": [
+          0.905088,
+          0.312919
+        ]
+      },
+      "32": {
+        "front left": [
+          0.431349,
+          0.610817
+        ],
+        "front right": [
+          0.470008,
+          0.606881
+        ],
+        "rear left": [
+          0.441746,
+          0.592821
+        ],
+        "rear right": [
+          0.462643,
+          0.588304
+        ]
+      }
+    },
+    "gi_bulb_hidden": "Light17",
+    "gi_bulb_offset_max": 0.0081,
+    "gi_bulbs_seen": {
+      "populated": 24,
+      "populated_2": 20
+    },
+    "gi_hole_offset_max": 0.0054,
+    "gi_hole_offsets": {
+      "Light1": 0.0019,
+      "Light10": 0.0011,
+      "Light11": 0.0016,
+      "Light12": 0.0013,
+      "Light13": 0.0013,
+      "Light14": 0.0014,
+      "Light15": 0.0011,
+      "Light16": 0.002,
+      "Light17": 0.0036,
+      "Light18": 0.0008,
+      "Light19": 0.001,
+      "Light2": 0.0016,
+      "Light20": 0.0051,
+      "Light21": 0.0011,
+      "Light22": 0.0017,
+      "Light23": 0.0037,
+      "Light24": 0.0032,
+      "Light25": 0.0016,
+      "Light26": 0.0038,
+      "Light27": 0.0054,
+      "Light3": 0.001,
+      "Light4": 0.001,
+      "Light5": 0.0025,
+      "Light6": 0.0006,
+      "Light7": 0.002,
+      "Light8": 0.0007,
+      "Light9": 0.0014
+    },
+    "jet_bulb_offset_max": 0.0376,
+    "other_holes": [
+      "left 10-point rubber (56)",
+      "left of the lifting ramp",
+      "left slingshot, front",
+      "left slingshot, rear",
+      "right 10-point rubber (59)",
+      "right of the visor, front",
+      "right of the visor, rear",
+      "right slingshot, front",
+      "right slingshot, rear"
+    ],
+    "populated_fit_max": {
+      "populated": 0.0062,
+      "populated_2": 0.0044
+    },
+    "ramp_controls": 7,
+    "ramp_fit_max": 0.0182,
+    "ramp_switch": [
+      0.217796,
+      0.092965
+    ],
+    "ramp_switch_offset": 0.0244,
+    "scan_controls": 39,
+    "scan_fit_max": 0.0038,
+    "seed": "tools/seeds/williams/pinbot-1986-photos.json",
+    "seed_sha256": "8e1ab00855d89e4a122a50c14c639f1578e917ea5160f110b7f4b12bbf51ea92",
+    "visor": {
+      "left": {
+        "front": [
+          0.427447,
+          0.098503
+        ],
+        "rear": [
+          0.380532,
+          0.036947
+        ],
+        "saucer": [
+          0.353524,
+          0.088739
+        ]
+      },
+      "right": {
+        "front": [
+          0.482297,
+          0.09849
+        ],
+        "rear": [
+          0.527978,
+          0.036422
+        ],
+        "saucer": [
+          0.553344,
+          0.087973
+        ]
+      }
+    },
+    "visor_bulb_offsets": {
+      "left": 0.0038,
+      "right": 0.0016
+    },
+    "visor_turn_expected": {
+      "left": -91,
+      "right": 93
+    },
+    "visor_turn_from_below": -101
+  },
+  "placement_count": 161,
   "placement_status_counts": {
-    "observed": 28,
-    "validated": 120
+    "validated": 161
   },
   "projections": [
     {
@@ -395,6 +550,16 @@
       "address": 13,
       "group": "pinmame.output.solenoid",
       "reason": "Projected onto the visor the motor moves; the relay and motor sit below the playfield and have no object of their own."
+    },
+    {
+      "address": 10,
+      "group": "pinmame.output.solenoid",
+      "reason": "The third lamp is projected onto the middle of the eye saucer's hole, which it lights from below."
+    },
+    {
+      "address": 18,
+      "group": "pinmame.output.solenoid",
+      "reason": "The third lamp is projected onto the middle of the eye saucer's hole, which it lights from below."
     }
   ],
   "resolved_input_addresses": [
@@ -697,6 +862,10 @@
       "group": "pinmame.output.solenoid"
     },
     {
+      "address": 10,
+      "group": "pinmame.output.solenoid"
+    },
+    {
       "address": 12,
       "group": "pinmame.output.solenoid"
     },
@@ -706,6 +875,10 @@
     },
     {
       "address": 17,
+      "group": "pinmame.output.solenoid"
+    },
+    {
+      "address": 18,
       "group": "pinmame.output.solenoid"
     },
     {
@@ -752,35 +925,6 @@
   },
   "status": "validated",
   "unresolved": [],
-  "unvalidated_placements": [
-    "device.playfield-g-i-relay.emitter.1",
-    "device.playfield-g-i-relay.emitter.10",
-    "device.playfield-g-i-relay.emitter.11",
-    "device.playfield-g-i-relay.emitter.12",
-    "device.playfield-g-i-relay.emitter.13",
-    "device.playfield-g-i-relay.emitter.14",
-    "device.playfield-g-i-relay.emitter.15",
-    "device.playfield-g-i-relay.emitter.16",
-    "device.playfield-g-i-relay.emitter.17",
-    "device.playfield-g-i-relay.emitter.18",
-    "device.playfield-g-i-relay.emitter.19",
-    "device.playfield-g-i-relay.emitter.2",
-    "device.playfield-g-i-relay.emitter.20",
-    "device.playfield-g-i-relay.emitter.21",
-    "device.playfield-g-i-relay.emitter.22",
-    "device.playfield-g-i-relay.emitter.23",
-    "device.playfield-g-i-relay.emitter.24",
-    "device.playfield-g-i-relay.emitter.25",
-    "device.playfield-g-i-relay.emitter.26",
-    "device.playfield-g-i-relay.emitter.27",
-    "device.playfield-g-i-relay.emitter.3",
-    "device.playfield-g-i-relay.emitter.4",
-    "device.playfield-g-i-relay.emitter.5",
-    "device.playfield-g-i-relay.emitter.6",
-    "device.playfield-g-i-relay.emitter.7",
-    "device.playfield-g-i-relay.emitter.8",
-    "device.playfield-g-i-relay.emitter.9",
-    "switch.matrix-40.sensor"
-  ],
+  "unvalidated_placements": [],
   "version": 1
 }

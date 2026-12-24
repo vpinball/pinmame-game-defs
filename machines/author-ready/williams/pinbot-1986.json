@@ -14,13 +14,11 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "observed",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -2976,7 +2974,7 @@
       "label": "Enter Ramp",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix column 5 (GRN-BLK), row 8 (WHT-GRY). The ROM's switch table names it \"ENTER RAMP\". The Switches parts list prints \"Ramp Entrance\". In the ROM's Switch Levels test (run switch-levels) holding public 40 at 1 makes the player 1 and 2 displays show the ROM's name for it, so the ROM reads it active at 1. pbGameData has no inverted-switch mask and pia4a_r returns core_getSwCol raw, so the contact the matrix sees is open at rest and closed when actuated. Placed at the retained table's Trigger sw40, which the script binds to this address. The retained trigger sits at the top of the ramp's curve, while the switch drawing ends leader 40 on the dashed rollover outline further down the same curve. The factory drawing (Pin-Bot manual PDF 58, printed PIN-BOT 52) ends callout 40's leader 0.075 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix column 5 (GRN-BLK), row 8 (WHT-GRY). The ROM's switch table names it \"ENTER RAMP\". The Switches parts list prints \"Ramp Entrance\". In the ROM's Switch Levels test (run switch-levels) holding public 40 at 1 makes the player 1 and 2 displays show the ROM's name for it, so the ROM reads it active at 1. pbGameData has no inverted-switch mask and pia4a_r returns core_getSwCol raw, so the contact the matrix sees is open at rest and closed when actuated. Placed at the retained table's Trigger sw40, which the script binds to this address. It is at the top of the ramp's curve. A photograph from above shows the ramp's only switch slot there, with the switch's actuator in it; the switch drawing ends leader 40 on a dashed rollover outline further down the same curve. The factory drawing (Pin-Bot manual PDF 58, printed PIN-BOT 52) ends callout 40's leader 0.075 normalized from it, beyond the 0.07 limit; the photograph of the ramp confirms the position instead.",
         "part_number": "SW-1A-164",
         "switch_type": "leaf"
       },
@@ -2986,7 +2984,8 @@
           "rom.pinbot.name-tables",
           "runtime.pinbot.l5-service-and-mechanisms",
           "vpx-script.pinbot-bord-1-1",
-          "pinmame.core.97aa922bf8e4"
+          "pinmame.core.97aa922bf8e4",
+          "human-review.pinbot-photographs.2026-12-24"
         ],
         "status": "validated"
       },
@@ -2998,9 +2997,10 @@
               "source_refs": [
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3008,7 +3008,7 @@
             "y": 0.08104
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11A CPU board",
@@ -5789,8 +5789,9 @@
       "kind": "gi",
       "label": "Right Visor G.I.",
       "physical": {
-        "notes": "Solenoid Table entry 10 (\"Right Visor - Gen. Illumin.\"). Solenoid Type \"Controlled\". The ROM's coil table names it \"R. VISOR G.I.\", and the ROM's Coil Test (run coil-test) pulses this address at step 18 while displaying that name. Retained script: SetLamp 101 (commented \"RightEye Flash\"), one Flasher sprite between the eyes (line 182). #1251 flash lamps lighting the right side of the visor; the manual and the ROM (\"R. VISOR G.I.\") call it general illumination. Neither the manual nor the retained table gives the bulbs a position: the manual's locations drawings mark no visor lamp and the Visor Assembly list holds no socket, and the table lights one Flasher sprite between the eyes for both 10 and 18, a glow on the part the bulbs light rather than a socket. The spatial key is omitted. Pinned PinMAME's pb_ block types this address as a reverse-acting \"Playfield GI\" output; see address 12.",
-        "part_number": "#1251 flashlamps"
+        "notes": "Solenoid Table entry 10 (\"Right Visor - Gen. Illumin.\"). Solenoid Type \"Controlled\". The ROM's coil table names it \"R. VISOR G.I.\", and the ROM's Coil Test (run coil-test) pulses this address at step 18 while displaying that name. Retained script: SetLamp 101 (commented \"RightEye Flash\"), one Flasher sprite between the eyes (line 182). Three #1251 flash lamps lighting the right side of the visor; the manual and the ROM (\"R. VISOR G.I.\") call it general illumination. The manual and the retained table give the bulbs no position. Owners count three on each side, and photographs show them: two stand in holes in the playfield, one at the rear and one in front of it beside the eye, and the third is tilted below the right eye's saucer and lights it from there. The first two placements are the holes on a scan of a bare factory playfield; the third is a projection onto the middle of the saucer's hole. Pinned PinMAME's pb_ block types this address as a reverse-acting \"Playfield GI\" output; see address 12.",
+        "part_number": "#1251 flashlamps",
+        "quantity": 3
       },
       "provenance": {
         "source_refs": [
@@ -5798,7 +5799,61 @@
           "rom.pinbot.name-tables",
           "runtime.pinbot.l5-service-and-mechanisms",
           "vpx-script.pinbot-bord-1-1",
-          "pinmame.core.97aa922bf8e4"
+          "pinmame.core.97aa922bf8e4",
+          "human-review.pinbot-photographs.2026-12-24"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.right-visor-g-i.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "human-review.pinbot-photographs.2026-12-24",
+                "vpx-table.pinbot-bord-1-1",
+                "vpx-extraction.pinbot-bord-1-1",
+                "manual.williams.pinbot.1986"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.527978,
+            "y": 0.036422
+          },
+          {
+            "id": "device.right-visor-g-i.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.pinbot-photographs.2026-12-24",
+                "vpx-table.pinbot-bord-1-1",
+                "vpx-extraction.pinbot-bord-1-1",
+                "manual.williams.pinbot.1986"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.482297,
+            "y": 0.09849
+          },
+          {
+            "id": "device.right-visor-g-i.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "human-review.pinbot-photographs.2026-12-24",
+                "vpx-table.pinbot-bord-1-1",
+                "vpx-extraction.pinbot-bord-1-1",
+                "manual.williams.pinbot.1986"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.553344,
+            "y": 0.087973
+          }
         ],
         "status": "validated"
       },
@@ -5844,7 +5899,8 @@
         "status": "validated"
       },
       "roles": [
-        "gi.backbox"
+        "gi.backbox",
+        "cabinet.insert-panel"
       ],
       "spatial": {
         "provenance": {
@@ -5885,8 +5941,9 @@
       "kind": "gi",
       "label": "Playfield G.I. Relay",
       "physical": {
-        "notes": "Solenoid Table entry 12 (\"General Illumin. - Playfield\"); the Solenoids/Flashers list prints \"Gen. Illumin. Relay - Playfield\". Solenoid Type \"Controlled\". The ROM's coil table names it \"PLAYFLD G.I.\", and the ROM's Coil Test (run coil-test) pulses this address at step 20 while displaying that name. Retained script: PFGI, which turns every Light of its 54-member GI collection off while the solenoid is on (line 184). A relay (5580-09555-01 on the C-11232-1 Relay Snubber board) feeding the playfield general illumination from the power supply board (connection 3P7-1). The retained script's PFGI handler treats it as active-low: on turns its 54-light GI collection off. In attract mode the ROM toggles 11 and 12 alternately (power-up probes). Pinned PinMAME leaves it a plain two-state output and instead types address 10 as the reverse-acting \"Playfield GI\", a brightness-model label that disagrees with the manual's wiring and the ROM's \"PLAYFLD G.I.\" name for 12; the manual and the ROM decide the physical role. The manual prints no G.I. bulb count; the placements are the 27 bulb sockets of the retained table's GI collection (the Light member of each pair, which draws the bulb mesh), three of them the #44 bulbs in the B-9414 jet bumper caps. A table's G.I. grouping is not the machine's wiring, so these placements stay observed and no quantity is asserted.",
-        "part_number": "5580-09555-01"
+        "notes": "Solenoid Table entry 12 (\"General Illumin. - Playfield\"); the Solenoids/Flashers list prints \"Gen. Illumin. Relay - Playfield\". Solenoid Type \"Controlled\". The ROM's coil table names it \"PLAYFLD G.I.\", and the ROM's Coil Test (run coil-test) pulses this address at step 20 while displaying that name. Retained script: PFGI, which turns every Light of its 54-member GI collection off while the solenoid is on (line 184). A relay (5580-09555-01 on the C-11232-1 Relay Snubber board) feeding the playfield general illumination from the power supply board (connection 3P7-1). The retained script's PFGI handler treats it as active-low: on turns its 54-light GI collection off. In attract mode the ROM toggles 11 and 12 alternately (power-up probes). Pinned PinMAME leaves it a plain two-state output and instead types address 10 as the reverse-acting \"Playfield GI\", a brightness-model label that disagrees with the manual's wiring and the ROM's \"PLAYFLD G.I.\" name for 12; the manual and the ROM decide the physical role. This relay feeds all of the playfield's general illumination. The manual prints no G.I. bulb count. 27 of the placements are the bulbs of the retained table's GI collection (the Light member of each pair, which draws the bulb mesh), three of them the #44 bulbs in the B-9414 jet bumper caps. On a scan of a bare factory playfield each lies over a lamp hole of its own, and photographs of two machines show bulbs at all but one, which the upper jet bumper hides. The 28th, in the rear right corner, is missing from the table: the bare playfield has a lamp hole of the same size there, both machines have a bulb over it and an owner's diagram of the game's bulbs draws one. Its position is measured on the scan.",
+        "part_number": "5580-09555-01",
+        "quantity": 28
       },
       "provenance": {
         "source_refs": [
@@ -5894,7 +5951,8 @@
           "rom.pinbot.name-tables",
           "runtime.pinbot.l5-service-and-mechanisms",
           "vpx-script.pinbot-bord-1-1",
-          "pinmame.core.97aa922bf8e4"
+          "pinmame.core.97aa922bf8e4",
+          "human-review.pinbot-photographs.2026-12-24"
         ],
         "status": "validated"
       },
@@ -5910,9 +5968,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5926,9 +5985,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5942,9 +6002,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5958,9 +6019,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5974,9 +6036,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5990,9 +6053,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6006,9 +6070,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6022,9 +6087,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6038,9 +6104,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6054,9 +6121,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6070,9 +6138,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6086,9 +6155,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6102,9 +6172,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6118,9 +6189,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6134,9 +6206,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6150,9 +6223,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6166,9 +6240,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6182,9 +6257,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6198,9 +6274,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6214,9 +6291,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6230,9 +6308,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6246,9 +6325,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6262,9 +6342,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6278,9 +6359,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6294,9 +6376,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6310,9 +6393,10 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6326,17 +6410,34 @@
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "vpx-script.pinbot-bord-1-1",
-                "manual.williams.pinbot.1986"
+                "manual.williams.pinbot.1986",
+                "human-review.pinbot-photographs.2026-12-24"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
             "x": 0.837926,
             "y": 0.2582
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.28",
+            "provenance": {
+              "source_refs": [
+                "human-review.pinbot-photographs.2026-12-24",
+                "vpx-table.pinbot-bord-1-1",
+                "vpx-extraction.pinbot-bord-1-1",
+                "manual.williams.pinbot.1986"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.881923,
+            "y": 0.02962
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "System 11A CPU board",
@@ -6656,8 +6757,9 @@
       "kind": "gi",
       "label": "Left Visor G.I.",
       "physical": {
-        "notes": "Solenoid Table entry 18 (\"Left Visor Gen. Illumin.\"); the Solenoids/Flashers list prints \"Left Visor - Gen. Illumin.\". Solenoid Type \"Special #2\". The ROM's coil table names it \"L. VISOR G.I.\", and the ROM's Coil Test (run coil-test) pulses this address at step 26 while displaying that name. pbGameData's sxx.ssSw entry for this slot is 0: it has no actuating switch and is fired only by the CPU through setSSSol, which fits a lamp load on a special driver. Retained script: SetLamp 104 (commented \"LeftEye Flash\"), the same Flasher sprite position as solenoid 10 (line 190). #1251 flash lamps lighting the left side of the visor; the manual and the ROM (\"L. VISOR G.I.\") call it general illumination. Neither the manual nor the retained table gives the bulbs a position: the manual's locations drawings mark no visor lamp and the Visor Assembly list holds no socket, and the table lights one Flasher sprite between the eyes for both 10 and 18, a glow on the part the bulbs light rather than a socket. The spatial key is omitted. Pinned PinMAME's pb_ block types this address as a #89 bulb with the comment \"Aux board\".",
-        "part_number": "#1251 flashlamps"
+        "notes": "Solenoid Table entry 18 (\"Left Visor Gen. Illumin.\"); the Solenoids/Flashers list prints \"Left Visor - Gen. Illumin.\". Solenoid Type \"Special #2\". The ROM's coil table names it \"L. VISOR G.I.\", and the ROM's Coil Test (run coil-test) pulses this address at step 26 while displaying that name. pbGameData's sxx.ssSw entry for this slot is 0: it has no actuating switch and is fired only by the CPU through setSSSol, which fits a lamp load on a special driver. Retained script: SetLamp 104 (commented \"LeftEye Flash\"), the same Flasher sprite position as solenoid 10 (line 190). Three #1251 flash lamps lighting the left side of the visor; the manual and the ROM (\"L. VISOR G.I.\") call it general illumination. The manual and the retained table give the bulbs no position. Owners count three on each side, and photographs show them: two stand in holes in the playfield, one at the rear and one in front of it beside the eye, and the third is tilted below the left eye's saucer and lights it from there. The first two placements are the holes on a scan of a bare factory playfield; the third is a projection onto the middle of the saucer's hole. Pinned PinMAME's pb_ block types this address as a #89 bulb with the comment \"Aux board\".",
+        "part_number": "#1251 flashlamps",
+        "quantity": 3
       },
       "provenance": {
         "source_refs": [
@@ -6665,7 +6767,61 @@
           "rom.pinbot.name-tables",
           "runtime.pinbot.l5-service-and-mechanisms",
           "vpx-script.pinbot-bord-1-1",
-          "pinmame.core.97aa922bf8e4"
+          "pinmame.core.97aa922bf8e4",
+          "human-review.pinbot-photographs.2026-12-24"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.left-visor-g-i.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "human-review.pinbot-photographs.2026-12-24",
+                "vpx-table.pinbot-bord-1-1",
+                "vpx-extraction.pinbot-bord-1-1",
+                "manual.williams.pinbot.1986"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.380532,
+            "y": 0.036947
+          },
+          {
+            "id": "device.left-visor-g-i.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.pinbot-photographs.2026-12-24",
+                "vpx-table.pinbot-bord-1-1",
+                "vpx-extraction.pinbot-bord-1-1",
+                "manual.williams.pinbot.1986"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.427447,
+            "y": 0.098503
+          },
+          {
+            "id": "device.left-visor-g-i.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "human-review.pinbot-photographs.2026-12-24",
+                "vpx-table.pinbot-bord-1-1",
+                "vpx-extraction.pinbot-bord-1-1",
+                "manual.williams.pinbot.1986"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.353524,
+            "y": 0.088739
+          }
         ],
         "status": "validated"
       },
@@ -7278,8 +7434,9 @@
       "kind": "flasher",
       "label": "Energy Flashers",
       "physical": {
-        "notes": "Solenoid Table entry 06C (\"Energy Flashers\"). Switched pair 06A/06C on driver Q23: the \"A\" load is pulsed with the Solenoid Select relay (14) released and the \"C\" load with it energized (the table's note 3). Pinned updsol publishes the A load at 6 and the C load at 30. The ROM's coil table names it \"ENERGY FLASH L.\", and the ROM's Coil Test (run coil-test) pulses this address at step 12 while displaying that name. Retained script: SetLamp 107 (commented \"Bumper Flasher\"), light l107 beside the jet bumpers (line 201). The retained script lights light l107 beside the jet bumpers for this address and also paints a glow sprite on the bumper nest; the placement is l107. In the gameplay runs the ROM flashes this output with each jet-bumper hit, which matches the Energy Value feature the jets build. The manual prints the plural \"flashlamps\" but no count, and the table models one bulb. The manual's locations drawings draw no flasher, so these are the table's modelled bulbs, validated by their script binding and the manual's location wording.",
-        "part_number": "#89 flashlamps"
+        "notes": "Solenoid Table entry 06C (\"Energy Flashers\"). Switched pair 06A/06C on driver Q23: the \"A\" load is pulsed with the Solenoid Select relay (14) released and the \"C\" load with it energized (the table's note 3). Pinned updsol publishes the A load at 6 and the C load at 30. The ROM's coil table names it \"ENERGY FLASH L.\", and the ROM's Coil Test (run coil-test) pulses this address at step 12 while displaying that name. Retained script: SetLamp 107 (commented \"Bumper Flasher\"), light l107 beside the jet bumpers (line 201). Four #89 flash lamps in one opening under the red Energy Value insert. The retained table models one light, l107, in the middle of the insert. The manual prints the plural \"flashlamps\" but no count; a machine photographed from below, an owner's bulb diagram and an owner's post give four. Each emitter is the mouth of a socket, measured as an offset from the opening's middle; two mouths are partly hidden, so the error is estimated at up to about 0.01. In the gameplay runs the ROM flashes this output with each jet-bumper hit, which matches the Energy Value feature the jets build. The manual's locations drawings draw no flasher.",
+        "part_number": "#89 flashlamps",
+        "quantity": 4
       },
       "provenance": {
         "source_refs": [
@@ -7287,7 +7444,8 @@
           "rom.pinbot.name-tables",
           "runtime.pinbot.l5-service-and-mechanisms",
           "vpx-script.pinbot-bord-1-1",
-          "pinmame.core.97aa922bf8e4"
+          "pinmame.core.97aa922bf8e4",
+          "human-review.pinbot-photographs.2026-12-24"
         ],
         "status": "validated"
       },
@@ -7297,6 +7455,7 @@
             "id": "device.energy-flashers.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.pinbot-photographs.2026-12-24",
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "manual.williams.pinbot.1986"
@@ -7305,8 +7464,56 @@
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.882583,
-            "y": 0.318104
+            "x": 0.896053,
+            "y": 0.327605
+          },
+          {
+            "id": "device.energy-flashers.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.pinbot-photographs.2026-12-24",
+                "vpx-table.pinbot-bord-1-1",
+                "vpx-extraction.pinbot-bord-1-1",
+                "manual.williams.pinbot.1986"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.876083,
+            "y": 0.315853
+          },
+          {
+            "id": "device.energy-flashers.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "human-review.pinbot-photographs.2026-12-24",
+                "vpx-table.pinbot-bord-1-1",
+                "vpx-extraction.pinbot-bord-1-1",
+                "manual.williams.pinbot.1986"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.905088,
+            "y": 0.312919
+          },
+          {
+            "id": "device.energy-flashers.emitter.4",
+            "provenance": {
+              "source_refs": [
+                "human-review.pinbot-photographs.2026-12-24",
+                "vpx-table.pinbot-bord-1-1",
+                "vpx-extraction.pinbot-bord-1-1",
+                "manual.williams.pinbot.1986"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.879332,
+            "y": 0.300151
           }
         ],
         "status": "validated"
@@ -7417,8 +7624,9 @@
       "kind": "flasher",
       "label": "Sun Flasher",
       "physical": {
-        "notes": "Solenoid Table entry 08C (\"Sun Flasher\"); the Solenoids/Flashers list prints \"Sun Flashers\". Switched pair 08A/08C on driver Q22: the \"A\" load is pulsed with the Solenoid Select relay (14) released and the \"C\" load with it energized (the table's note 3). Pinned updsol publishes the A load at 8 and the C load at 32. The ROM's coil table names it \"SUN FLASH L.\", and the ROM's Coil Test (run coil-test) pulses this address at step 16 while displaying that name. Retained script: SetLamp 109 (commented \"sun flasher\"), light l109 in the sun (line 203). The retained script lights light l109 in the centre of the sun insert for this address; the placement is l109. The manual's locations drawings draw no flasher, so these are the table's modelled bulbs, validated by their script binding and the manual's location wording.",
-        "part_number": "#89 flashlamps"
+        "notes": "Solenoid Table entry 08C (\"Sun Flasher\"); the Solenoids/Flashers list prints \"Sun Flashers\". Switched pair 08A/08C on driver Q22: the \"A\" load is pulsed with the Solenoid Select relay (14) released and the \"C\" load with it energized (the table's note 3). Pinned updsol publishes the A load at 8 and the C load at 32. The ROM's coil table names it \"SUN FLASH L.\", and the ROM's Coil Test (run coil-test) pulses this address at step 16 while displaying that name. Retained script: SetLamp 109 (commented \"sun flasher\"), light l109 in the sun (line 203). Four #89 flash lamps in one opening under the Sun insert. The retained table models one light, l109, in the middle of the insert. The manual prints no count; two machines photographed from below show four, as an owner's bulb diagram does. Each emitter is the mouth of a socket, measured as an offset from the opening's middle; two mouths are partly hidden, so the error is estimated at up to about 0.01. The manual's locations drawings draw no flasher.",
+        "part_number": "#89 flashlamps",
+        "quantity": 4
       },
       "provenance": {
         "source_refs": [
@@ -7426,7 +7634,8 @@
           "rom.pinbot.name-tables",
           "runtime.pinbot.l5-service-and-mechanisms",
           "vpx-script.pinbot-bord-1-1",
-          "pinmame.core.97aa922bf8e4"
+          "pinmame.core.97aa922bf8e4",
+          "human-review.pinbot-photographs.2026-12-24"
         ],
         "status": "validated"
       },
@@ -7436,6 +7645,7 @@
             "id": "device.sun-flasher.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.pinbot-photographs.2026-12-24",
                 "vpx-table.pinbot-bord-1-1",
                 "vpx-extraction.pinbot-bord-1-1",
                 "manual.williams.pinbot.1986"
@@ -7444,8 +7654,56 @@
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.460727,
-            "y": 0.59438
+            "x": 0.431349,
+            "y": 0.610817
+          },
+          {
+            "id": "device.sun-flasher.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.pinbot-photographs.2026-12-24",
+                "vpx-table.pinbot-bord-1-1",
+                "vpx-extraction.pinbot-bord-1-1",
+                "manual.williams.pinbot.1986"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.470008,
+            "y": 0.606881
+          },
+          {
+            "id": "device.sun-flasher.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "human-review.pinbot-photographs.2026-12-24",
+                "vpx-table.pinbot-bord-1-1",
+                "vpx-extraction.pinbot-bord-1-1",
+                "manual.williams.pinbot.1986"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.441746,
+            "y": 0.592821
+          },
+          {
+            "id": "device.sun-flasher.emitter.4",
+            "provenance": {
+              "source_refs": [
+                "human-review.pinbot-photographs.2026-12-24",
+                "vpx-table.pinbot-bord-1-1",
+                "vpx-extraction.pinbot-bord-1-1",
+                "manual.williams.pinbot.1986"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.462643,
+            "y": 0.588304
           }
         ],
         "status": "validated"
@@ -12602,6 +12860,28 @@
       "locator": "2026-10-09 factory location-drawing callout check of the solenoid (PDF 56), lamp (PDF 57) and switch (PDF 58) drawings: every callout read independently on gridded tiles of the retained renders without table data, one verifier correction recorded with its reason, per-page control and callout fits; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py).",
       "sha256": "c0bb1e56d568e93ec852b7d37da3400ad55a8e6024e0e19eef189cc279b47e32",
       "uri": "internal:tools/seeds/williams/pinbot-1986-callouts.json"
+    },
+    {
+      "attribution": "Unnamed scanner (playfield scan); the Pinside members named in the excerpt (photographs and posts); pinmame-game-defs curation",
+      "excerpts": [
+        {
+          "id": "excerpt.pinbot.playfield-photographs",
+          "locator": "What the playfield scan, the photographs and the owners' posts show, and how positions are measured on them",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.pinbot.1986/playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "c349d0458baa5800780c8923d960eb55e32f3f9c361e81b59f622177305ba744",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "human-review.pinbot-photographs.2026-12-24",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "A scan of a bare factory playfield from the contributor's resource library, photographs of Pin-Bot playfields and owners' posts, pinned by the folder's canonical manifest. Pixel readings in tools/seeds/williams/pinbot-1986-photos.json, made without sight of the table's coordinates; measured by tools/curate_pinbot.py with tools/photo_fit.py.",
+      "revision": "2026-12-24",
+      "rights": "NOASSERTION",
+      "sha256": "3909697b7a91e512525ba0eac042d8a4bed94962a936839660f716581fd1e9c2",
+      "uri": "external:pinmame-review-artifacts/williams.pinbot.1986/playfield-photos/manifest.json"
     }
   ]
 }

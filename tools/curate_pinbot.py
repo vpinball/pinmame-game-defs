@@ -21,11 +21,14 @@ import hashlib
 import json
 import os
 import re
+from itertools import permutations
+from math import atan2, degrees
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
 import drawing_callouts
+import photo_fit
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 from pinmame_flipper_column import (
 	VPM_CORE_SHA256,
@@ -42,11 +45,12 @@ ROOT = Path(__file__).resolve().parents[1]
 MACHINE_ID = "williams.pinbot.1986"
 PARTIAL_PATH = ROOT / "machines/partial/williams/pinbot-1986.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/williams/pinbot-1986.json"
-STATUS = "partial"
+STATUS = "author_ready"
 DEFINITION_PATH = AUTHOR_READY_PATH if STATUS == "author_ready" else PARTIAL_PATH
 STALE_DEFINITION_PATH = PARTIAL_PATH if STATUS == "author_ready" else AUTHOR_READY_PATH
 SEED_PATH = ROOT / "tools/seeds/williams/pinbot-1986.json"
 CALLOUT_SEED_PATH = ROOT / "tools/seeds/williams/pinbot-1986-callouts.json"
+PHOTO_SEED_PATH = ROOT / "tools/seeds/williams/pinbot-1986-photos.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/williams/pinbot-1986.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/williams/pinbot-1986.md"
 KNOWLEDGE_PATH = "knowledge/williams/pinbot-1986.md"
@@ -66,6 +70,42 @@ VPX_SCRIPT_SOURCE = "vpx-script.pinbot-bord-1-1"
 VPX_EXTRACTION_SOURCE = "vpx-extraction.pinbot-bord-1-1"
 CORPUS_SCRIPT_SOURCE = "vpx-script.pinbot-2-1-1"
 CALLOUT_SOURCE = "drawing-callouts.pinbot.2026-10-09"
+PHOTO_SOURCE = "human-review.pinbot-photographs.2026-12-24"
+PHOTO_DIRECTORY = "williams.pinbot.1986/playfield-photos"
+# SHA-256 of the retained photographs' canonical manifest.
+PHOTO_MANIFEST_SHA256 = "3909697b7a91e512525ba0eac042d8a4bed94962a936839660f716581fd1e9c2"
+# Normalized distances, except where noted. photo_measurement() refuses readings beyond them.
+PHOTO_LIMITS = {
+	"scan_fit": 0.004,  # leave-one-out, inserts, flipper pivots and guide posts of the bare playfield
+	"board_edge": 0.01,  # leave-one-out, the board's rear corners and front notches
+	"gi_hole": 0.007,  # a table G.I. light and its lamp hole
+	"between_posts": 5.0,  # pixels of the scan, a return-lane lamp hole off the line between its guide's posts
+	"populated_fit": 0.007,  # leave-one-out, inserts and eye saucers of the populated playfield
+	"bulb": 0.01,  # a photographed bulb and its table light
+	"jet_bulb": 0.04,  # the same for the bulbs in the raised jet-bumper caps
+	"corner_bulb": 0.01,  # the corner bulb and its lamp hole
+	"visor_bulb": 0.005,  # a rear visor bulb and its hole
+	"eye_saucer": 0.005,  # an eye saucer's hole and the table's kicker
+	"visor_turn": 20.0,  # degrees, the visor lamps' arrangement from below and from above
+	"ramp_fit": 0.02,  # leave-one-out, the lifting ramp seen from above
+	"ramp_switch": 0.03,  # the ramp-entrance switch's slot and the table's trigger
+	"flasher_fit": 0.007,  # leave-one-out, the photograph of the Sun and Energy sockets from below
+	"flasher_opening": 0.006,  # the middle of the Sun's or the Energy insert's opening, not in the fit, and the table's light
+	"flasher_second_fit": 0.012,  # leave-one-out, the second machine from below
+	"flasher_second_socket": 0.025,  # a socket of the second machine and the same socket of the first, about the opening's middle
+}
+# Posts of the table's two return-lane guides and the post between the flippers (mesh component centres).
+GUIDE_POSTS = {
+	"left 1": ("laneguideL", (0.1199, 0.7729)), "left 2": ("laneguideL", (0.1848, 0.7945)), "left 3": ("laneguideL", (0.2485, 0.817)),
+	"right 1": ("laneguideR", (0.7879, 0.7731)), "right 2": ("laneguideR", (0.7214, 0.7943)), "right 3": ("laneguideR", (0.6565, 0.816)),
+	"centre": ("metals", (0.4566, 0.886)),
+}
+# The two return-lane lights stand between the first two posts of their guide.
+GUIDE_LIGHTS = {"Light5": ("left 1", "left 2"), "Light3": ("right 1", "right 2")}
+JET_LIGHTS = ("Light25", "Light26", "Light27")
+# Behind the upper jet bumper in both photographs of a populated playfield.
+BELOW_GI_LIGHT = "Light7"  # its socket is in the photograph of the Sun and Energy sockets from below
+HIDDEN_LIGHT = "Light17"
 
 # (left, right) in the driver's own FLIP_SWNO macro order.
 FLIP_SWNO = (10, 11)
@@ -327,8 +367,9 @@ SWITCH_OBJECT_NOTES = {
 	),
 	28: "The table also carries combo HitTargets between neighbouring visor targets that pulse two switches at once; they are table helpers, not separate sensors.",
 	40: (
-		"The retained trigger sits at the top of the ramp's curve, while the switch drawing ends leader 40 on the dashed "
-		"rollover outline further down the same curve."
+		"It is at the top of the ramp's curve. A photograph from above shows the ramp's "
+		"only switch slot there, with the switch's actuator in it; the switch drawing ends leader 40 on a dashed rollover "
+		"outline further down the same curve."
 	),
 	49: "The table also carries two combo walls between the drop targets that report two targets at once; they are table helpers, not separate sensors.",
 	60: (
@@ -480,17 +521,23 @@ FLASHER_NOTES = {
 		"which are the placements; the backbox flasher has no playfield position. The manual prints no bulb count."
 	),
 	30: (
-		"The retained script lights light l107 beside the jet bumpers for this address and also paints a glow sprite on "
-		"the bumper nest; the placement is l107. In the gameplay runs the ROM flashes this output with each jet-bumper "
-		"hit, which matches the Energy Value feature the jets build. The manual prints the plural \"flashlamps\" but no "
-		"count, and the table models one bulb."
+		"Four #89 flash lamps in one opening under the red Energy Value insert. The retained table models one light, l107, in "
+		"the middle of the insert. The manual prints the plural \"flashlamps\" but no count; a machine photographed from "
+		"below, an owner's bulb diagram and an owner's post give four. Each emitter is the mouth of a socket, measured as an "
+		"offset from the opening's middle; two mouths are partly hidden, so the error is estimated at up to about 0.01. In the "
+		"gameplay runs the ROM flashes this output with each jet-bumper hit, which matches the Energy Value feature the jets build."
 	),
 	31: (
 		"The retained script lights the two left-side flasher domes for this address (flash2_b_prim at the drop-target "
 		"side and flash2_t_prim in the upper-left corner), which are the placements. The manual prints the singular "
 		"\"Left Playfield Flasher\" with plural \"flashlamps\" and no count."
 	),
-	32: "The retained script lights light l109 in the centre of the sun insert for this address; the placement is l109.",
+	32: (
+		"Four #89 flash lamps in one opening under the Sun insert. The retained table models one light, l109, in the middle of "
+		"the insert. The manual prints no count; two machines photographed from below show four, as an owner's bulb diagram "
+		"does. Each emitter is the mouth of a socket, measured as an offset from the opening's middle; two mouths are "
+		"partly hidden, so the error is estimated at up to about 0.01."
+	),
 }
 
 VIRTUAL_SOLENOIDS = {
@@ -666,6 +713,54 @@ def verify_extraction_manifest(source_root: Path) -> dict[str, Any]:
 	if len(actual["files"]) != EXTRACTION_FILE_COUNT:
 		raise RuntimeError(f"Pin-Bot retained extraction file count mismatch: {len(actual['files'])} != {EXTRACTION_FILE_COUNT}")
 	return actual
+
+
+def verify_guide_posts(source_root: Path) -> None:
+	"""Recompute the guide-post centres that hold the playfield scan's front end from the retained meshes."""
+	for name in sorted({mesh for mesh, _ in GUIDE_POSTS.values()}):
+		vertices, faces = [], []
+		for line in (source_root / EXTRACTION_RELATIVE_PATH / f"gameitems/Primitive.{name}.obj").read_text(encoding="utf-8").splitlines():
+			words = line.split()
+			if words and words[0] == "v":
+				vertices.append(tuple(float(value) for value in words[1:4]))
+			elif words and words[0] == "f":
+				faces.append([int(word.split("/")[0]) - 1 for word in words[1:]])
+		record = load_json(source_root / EXTRACTION_RELATIVE_PATH / f"gameitems/Primitive.{name}.json")["Primitive"]
+		size = record["size"]
+		parent = list(range(len(vertices)))
+
+		def root_of(index: int) -> int:
+			while parent[index] != index:
+				parent[index] = parent[parent[index]]
+				index = parent[index]
+			return index
+
+		seen: dict[tuple[float, ...], int] = {}
+		for index, vertex in enumerate(vertices):
+			parent[root_of(index)] = root_of(seen.setdefault(tuple(round(value, 2) for value in vertex), index))
+		for face in faces:
+			for index in face[1:]:
+				parent[root_of(index)] = root_of(face[0])
+		parts: dict[int, list[tuple[float, ...]]] = {}
+		for index, vertex in enumerate(vertices):
+			parts.setdefault(root_of(index), []).append(vertex)
+		centres = [
+			tuple((min(v[axis] for v in part) + max(v[axis] for v in part)) / 2 * size["xy"[axis]] / (PLAYFIELD_WIDTH, PLAYFIELD_HEIGHT)[axis] for axis in (0, 1))
+			for part in parts.values()
+		]
+		for key, (mesh, known) in GUIDE_POSTS.items():
+			if mesh == name and min(photo_fit.distance(centre, known) for centre in centres) > 0.0001:
+				raise RuntimeError(f"Pin-Bot guide post {key} is not in the retained mesh {name}")
+
+
+def verify_photographs(review_root: Path) -> None:
+	from build_external_evidence_manifest import check_manifest
+
+	if check_manifest(review_root / PHOTO_DIRECTORY, "pb_l5") != PHOTO_MANIFEST_SHA256:
+		raise RuntimeError("Pin-Bot retained photographs changed")
+	for name, view in load_json(PHOTO_SEED_PATH).items():
+		if isinstance(view, dict) and _file_sha256(review_root / view["path"]) != view["sha256"]:
+			raise RuntimeError(f"Pin-Bot photograph differs from its seed: {name}")
 
 
 def slug(value: str) -> str:
@@ -900,6 +995,20 @@ def source_records() -> list[dict[str, Any]]:
 			),
 			"license": "NOASSERTION", "attribution": "pinmame-game-defs curation",
 		},
+		{
+			"id": PHOTO_SOURCE, "kind": "human_review", "uri": f"external:pinmame-review-artifacts/{PHOTO_DIRECTORY}/manifest.json",
+			"revision": "2026-12-24", "sha256": PHOTO_MANIFEST_SHA256,
+			"locator": (
+				"A scan of a bare factory playfield from the contributor's resource library, photographs of Pin-Bot playfields and "
+				"owners' posts, pinned by the folder's canonical manifest. Pixel readings in "
+				f"{PHOTO_SEED_PATH.relative_to(ROOT).as_posix()}, made without sight of the table's coordinates; measured by "
+				"tools/curate_pinbot.py with tools/photo_fit.py."
+			),
+			"license": "NOASSERTION", "rights": "NOASSERTION",
+			"attribution": "Unnamed scanner (playfield scan); the Pinside members named in the excerpt (photographs and posts); pinmame-game-defs curation",
+			"excerpts": [_excerpt("excerpt.pinbot.playfield-photographs", "What the playfield scan, the photographs and the owners' posts show, and how positions are measured on them", "playfield-photographs.md", transcribed_by="curator")],
+		},
+
 	]
 
 
@@ -1167,7 +1276,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				"active-low (on means backglass G.I. off). Pinned PinMAME types it as a reverse-acting #44 G.I. output, its "
 				"brightness model for the same behaviour."
 			)
-			extra_roles = ["gi.backbox"]
+			extra_roles = ["gi.backbox", "cabinet.insert-panel"]
 			spatial = not_applicable("cabinet_or_service", MANUAL_SOURCE, CORE_SOURCE)
 		elif address == 12:
 			notes += (
@@ -1176,21 +1285,26 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				"turns its 54-light GI collection off. In attract mode the ROM toggles 11 and 12 alternately (power-up probes). "
 				"Pinned PinMAME leaves it a plain two-state output and instead types address 10 as the reverse-acting "
 				"\"Playfield GI\", a brightness-model label that disagrees with the manual's wiring and the ROM's \"PLAYFLD G.I.\" "
-				"name for 12; the manual and the ROM decide the physical role. The manual prints no G.I. bulb count; the "
-				"placements are the 27 bulb sockets of the retained table's GI collection (the Light member of each pair, "
-				"which draws the bulb mesh), three of them the #44 bulbs in the B-9414 jet bumper caps. A table's G.I. grouping is not "
-				"the machine's wiring, so these placements stay observed and no quantity is asserted."
+				"name for 12; the manual and the ROM decide the physical role. This relay feeds all of the playfield's general "
+				"illumination. The manual prints no G.I. bulb count. 27 of the placements are the bulbs of the retained table's GI "
+				"collection (the Light member of each pair, which draws the bulb mesh), three of them the #44 bulbs in the B-9414 "
+				"jet bumper caps. On a scan of a bare factory playfield each lies over a lamp hole of its own, and photographs of two "
+				"machines show bulbs at all but one, which the upper jet bumper hides. The 28th, in the rear right corner, is missing "
+				"from the table: the bare playfield has a lamp hole of the same size there, both machines have a bulb over it and an "
+				"owner's diagram of the game's bulbs draws one. "
+				"Its position is measured on the scan."
 			)
 			extra_roles = ["gi.playfield"]
 			spatial = located(identifier, "emitter", [xy for _, xy in GI_POSITIONS], "observed", VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, VPX_SCRIPT_SOURCE, MANUAL_SOURCE)
 		elif address in (10, 18):
 			side = "right" if address == 10 else "left"
 			notes += (
-				f" #1251 flash lamps lighting the {side} side of the visor; the manual and the ROM (\"{ROM_COIL_NAMES[address]}\") "
-				"call it general illumination. Neither the manual nor the retained table gives the bulbs a position: the "
-				"manual's locations drawings mark no visor lamp and the Visor Assembly list holds no socket, and the table "
-				"lights one Flasher sprite between the eyes for both 10 and 18, a glow on the part the bulbs light rather than "
-				"a socket. The spatial key is omitted."
+				f" Three #1251 flash lamps lighting the {side} side of the visor; the manual and the ROM (\"{ROM_COIL_NAMES[address]}\") "
+				"call it general illumination. The manual and the retained table give the bulbs no position. Owners count three "
+				"on each side, and photographs show them: two stand in holes in the playfield, one at the rear and one in front of "
+				f"it beside the eye, and the third is tilted below the {side} eye's saucer and lights it from there. The first two "
+				"placements are the holes on a scan of a bare factory playfield; the third is a projection onto the middle of the "
+				"saucer's hole."
 			)
 			if address == 10:
 				notes += " Pinned PinMAME's pb_ block types this address as a reverse-acting \"Playfield GI\" output; see address 12."
@@ -1227,7 +1341,8 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			if address in SOLENOID_PROJECTED:
 				notes += f" Placed at the retained table's {objects[0][0]}, a documented projection onto {SOLENOID_PROJECTED[address]}."
 			elif kind == "flasher":
-				notes += " " + FLASHER_NOTES[address] + " The manual's locations drawings draw no flasher, so these are the table's modelled bulbs, validated by their script binding and the manual's location wording."
+				notes += " " + FLASHER_NOTES[address] + " The manual's locations drawings draw no flasher" + (
+					"." if address in (30, 32) else ", so these are the table's modelled bulbs, validated by their script binding and the manual's location wording.")
 			else:
 				notes += f" Placed at the retained table's {objects[0][0]}."
 		physical["notes"] = notes
@@ -1526,7 +1641,7 @@ def drivers() -> list[dict[str, Any]]:
 	return items
 
 
-COVERAGE_MISSING = ["spatial_placement"]
+COVERAGE_MISSING: list[str] = []
 
 
 def build_base() -> dict[str, Any]:
@@ -1544,7 +1659,7 @@ def build_base() -> dict[str, Any]:
 			"dimensions": {
 				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated",
 				"physical_wiring": "validated", "mechanisms": "validated", "variant_coverage": "validated",
-				"recreation_knowledge": "validated", "display_inventory": "validated", "spatial_placement": "observed",
+				"recreation_knowledge": "validated", "display_inventory": "validated", "spatial_placement": "validated",
 			},
 		},
 		"controller": {"platform": "pinmame.system-11", "hardware_generation": "0x100", "inversion_applied_by_emulator": True},
@@ -1565,10 +1680,243 @@ def build_base() -> dict[str, Any]:
 	return definition
 
 
+def photo_measurement(seed: dict[str, Any]) -> dict[str, Any]:
+	"""Positions and checks read on a scan of a bare factory playfield and on photographs of three machines.
+
+	The scan is fitted to the table through its inserts, flipper pivots, guide posts, corners and notches; every
+	position published from it is the image of a hole in the board.
+	"""
+	limits = PHOTO_LIMITS
+
+	def fail(message: str) -> None:
+		raise RuntimeError(f"Pin-Bot photographs: {message}")
+
+	def middle(box: list[float]) -> tuple[float, float]:
+		return (box[0] + box[1]) / 2, (box[2] + box[3]) / 2
+
+	scan, populated, ramp, visor = seed["scan"], seed["populated"], seed["ramp"], seed["visor"]
+	eyes = {"left": SWITCH_OBJECTS[25][1], "right": SWITCH_OBJECTS[26][1]}
+	outline = {"rear left corner": (0.0, 0.0), "rear right corner": (1.0, 0.0), "left notch": (0.0, None), "right notch": (1.0, None)}
+	if set(scan["board_edge"]) != set(outline) or set(scan["guide_posts"]) != set(GUIDE_POSTS) or set(scan["flipper_holes"]) != {"10", "11"}:
+		fail("the scan's corners, notches, guide posts and flipper pivots are not all read")
+	inner = [(middle(box), LAMP_POSITIONS[int(lamp)]) for lamp, box in scan["insert_boxes"].items()]
+	inner += [(scan["flipper_holes"]["10"], LEFT_FLIPPER), (scan["flipper_holes"]["11"], RIGHT_FLIPPER)]
+	inner += [(scan["guide_posts"][name], known) for name, (_, known) in GUIDE_POSTS.items()]
+	controls = inner + [(scan["board_edge"][name], known) for name, known in outline.items()]
+	left_out = photo_fit.leave_one_out(controls)
+	scan_error, edge_error = max(left_out[:len(inner)]), max(left_out[len(inner):])
+	if scan_error > limits["scan_fit"]:
+		fail(f"the bare playfield does not fit the table: {scan_error:.4f}")
+	if edge_error > limits["board_edge"]:
+		fail(f"the board's edge is off the table's: {edge_error:.4f}")
+	board = photo_fit.fit(controls)
+	hulls = [photo_fit.convex_hull([pixel for pixel, known in controls if known[axis] is not None]) for axis in (0, 1)]
+
+	def on_table(name: str, pixel: list[float]) -> tuple[float, float]:
+		if not all(photo_fit.inside(pixel, hull) for hull in hulls):
+			fail(f"{name} lies outside the features that hold the scan")
+		return photo_fit.apply(board, pixel)
+
+	# Playfield G.I.: every table light stands over a lamp hole of its own, and no lamp hole is left over.
+	holes, taken = {}, {}
+	for name, light in GI_POSITIONS:
+		offset, hole = min((photo_fit.distance(photo_fit.apply(board, pixel), light), tuple(pixel)) for pixel in scan["gi_holes"])
+		if offset > limits["gi_hole"]:
+			fail(f"no lamp hole under {name}: {offset:.4f}")
+		if hole in taken:
+			fail(f"{name} and {taken[hole]} share a lamp hole")
+		if name in GUIDE_LIGHTS:
+			along, off = photo_fit.position_on_segment(hole, *(scan["guide_posts"][post] for post in GUIDE_LIGHTS[name]))
+			if not 0 < along < 1 or off > limits["between_posts"]:
+				fail(f"{name}'s lamp hole is not between its guide's posts: {along:.2f}, {off:.1f} px")
+		else:
+			on_table(name, list(hole))
+		taken[hole] = name
+		holes[name] = offset
+	if len(taken) != len(scan["gi_holes"]):
+		fail("a lamp hole has no table light")
+
+	# Two photographed machines have a bulb there; the light behind the upper jet bumper is hidden on both.
+	corner = on_table("the corner G.I. hole", scan["corner_gi_hole"])
+	seen, view_errors, bulbs, corner_bulbs, above = set(), {}, {}, {}, None
+	for key in ("populated", "populated_2"):
+		view = [(middle(box), LAMP_POSITIONS[int(lamp)]) for lamp, box in seed[key]["insert_boxes"].items()]
+		view += [(pixel, eyes[side]) for side, pixel in seed[key].get("eye_saucers", {}).items()]
+		view_errors[key], fitted = max(photo_fit.leave_one_out(view)), photo_fit.fit(view)
+		above = above or fitted
+		if view_errors[key] > limits["populated_fit"]:
+			fail(f"the {key} playfield does not fit the table: {view_errors[key]:.4f}")
+		found = {}
+		for group, jet in (("gi_bulbs", False), ("caps", False), ("jet_bulbs", True)):
+			for pixel in seed[key].get(group, []):
+				lights = [(name, light) for name, light in GI_POSITIONS if (name in JET_LIGHTS) == jet]
+				offset, name = min((photo_fit.distance(photo_fit.apply(fitted, pixel), light), name) for name, light in lights)
+				if name in found or offset > limits["jet_bulb" if jet else "bulb"]:
+					fail(f"a bulb of the {key} playfield has no table light of its own: {name}, {offset:.4f}")
+				found[name] = offset
+		bulbs[key] = found
+		seen |= set(found)
+		corner_bulbs[key] = photo_fit.distance(photo_fit.apply(fitted, seed[key]["corner_gi_bulb"]), corner)
+	if seen != {name for name, _ in GI_POSITIONS} - {HIDDEN_LIGHT}:
+		fail(f"the photographed bulbs are not the table's: {sorted(seen)}")
+	if max(corner_bulbs.values()) > limits["corner_bulb"]:
+		fail(f"the corner bulb is not over its hole: {corner_bulbs}")
+	if min(photo_fit.distance(corner, light) for _, light in GI_POSITIONS) < 3 * limits["bulb"]:
+		fail("the corner bulb is one the table already has")
+
+	# Visor: a rear and a front lamp hole per side, and the saucer the third lamp shines up into.
+	lamps = {side: {**{place: on_table(f"the {side} visor's {place} hole", pixel) for place, pixel in scan["visor_holes"][side].items()},
+	                "saucer": on_table(f"the {side} eye saucer", scan["eye_saucers"][side])} for side in ("left", "right")}
+	for side in lamps:
+		if set(lamps[side]) != {"rear", "front", "saucer"}:
+			fail(f"the {side} visor's two holes are not both read")
+	saucers = {side: photo_fit.distance(lamps[side]["saucer"], eyes[side]) for side in lamps}
+	if max(saucers.values()) > limits["eye_saucer"]:
+		fail(f"an eye saucer is not at the table's kicker: {saucers}")
+	visor_bulbs = {side: photo_fit.distance(photo_fit.apply(above, populated["visor_rear_bulbs"][side]), lamps[side]["rear"]) for side in lamps}
+	if max(visor_bulbs.values()) > limits["visor_bulb"]:
+		fail(f"a rear visor bulb is not over its hole: {visor_bulbs}")
+
+	# The lamps on solenoid 18's wire, seen from below, are arranged like the left side's mirror image.
+	def turn(eye: list[float], rear: list[float], front: list[float]) -> float:
+		angle = degrees(atan2(front[1] - eye[1], front[0] - eye[0]) - atan2(rear[1] - eye[1], rear[0] - eye[0]))
+		return (angle + 180) % 360 - 180
+
+	near, far = sorted(visor["flat_sockets"], key=lambda pixel: photo_fit.distance(pixel, visor["eye_opening"]))
+	below = turn(visor["eye_opening"], far, near)
+	turns = {side: -turn(scan["eye_saucers"][side], scan["visor_holes"][side]["rear"], scan["visor_holes"][side]["front"]) for side in lamps}
+	if abs(below - turns["left"]) > limits["visor_turn"]:
+		fail(f"the sockets on solenoid 18's wire are not the left side's: {below:.0f}, {turns}")
+
+	domes = {"26 left": SOLENOID_OBJECTS[26][0][1], "26 right": SOLENOID_OBJECTS[26][1][1], "31 rear": SOLENOID_OBJECTS[31][1][1]}
+	if set(ramp["ramp_screws"]) != set(scan["ramp_screws"]) or set(ramp["flasher_domes"]) != set(domes):
+		fail("the ramp's screws and the flasher domes are not all read")
+	around = [(pixel, on_table(f"the ramp's screw hole {name}", scan["ramp_screws"][name])) for name, pixel in ramp["ramp_screws"].items()]
+	around += [(pixel, domes[name]) for name, pixel in ramp["flasher_domes"].items()]
+	ramp_error = max(photo_fit.leave_one_out(around))
+	if ramp_error > limits["ramp_fit"]:
+		fail(f"the view of the ramp does not fit: {ramp_error:.4f}")
+	slot = ramp["switch_slot"][1]
+	if not photo_fit.inside(slot, photo_fit.convex_hull([pixel for pixel, _ in around])):
+		fail("the ramp switch lies outside the features that hold its photograph")
+	switch = photo_fit.apply(photo_fit.fit(around), slot)
+	switch_offset = photo_fit.distance(switch, SWITCH_OBJECTS[40][1])
+	if switch_offset > limits["ramp_switch"]:
+		fail(f"the ramp switch is not at the table's trigger: {switch_offset:.4f}")
+
+	# Sun and Energy inserts: four flash lamps in one opening each. A socket is placed by its offset from the middle of
+	# the opening, whose place the table gives; the fit only turns the offset into table units. A second machine shows the
+	# Sun's sockets well enough to check their arrangement.
+	first, second = seed["flashers"], seed["flashers_2"]
+	lights = {address: SOLENOID_OBJECTS[int(address)][0][1] for address in ("30", "32")}
+	below_controls = [(middle(box), LAMP_POSITIONS[int(lamp)]) for lamp, box in first["insert_openings"].items()]
+	below_controls += [(pixel, LAMP_POSITIONS[int(lamp)]) for lamp, pixel in first["lamp_board"].items()]
+	below_controls += [(pixel, (1.0, None)) for pixel in first["right_edge"]] + [(pixel, (None, 0.0)) for pixel in first["rear_edge"]]
+	below_controls += [(first["gi_socket"], dict(GI_POSITIONS)[BELOW_GI_LIGHT]), (first["rear_right_corner"], (1.0, 0.0))]
+	flasher_error = max(photo_fit.leave_one_out(below_controls))
+	if flasher_error > limits["flasher_fit"]:
+		fail(f"the view of the flash lamps from below does not fit: {flasher_error:.4f}")
+	below_hulls = [photo_fit.convex_hull([pixel for pixel, known in below_controls if known[axis] is not None]) for axis in (0, 1)]
+	second_controls = [(pixel, LAMP_POSITIONS[int(lamp)]) for lamp, pixel in second["lamp_sockets"].items()]
+	second_error = max(photo_fit.leave_one_out(second_controls))
+	if second_error > limits["flasher_second_fit"]:
+		fail(f"the second machine from below does not fit: {second_error:.4f}")
+	views = (photo_fit.fit(below_controls), photo_fit.fit(second_controls))
+
+	def about(view: list[float], pixel: list[float], opening: list[float], light: tuple[float, float]) -> tuple[float, float]:
+		here, there = photo_fit.apply(view, pixel), photo_fit.apply(view, opening)
+		return light[0] + here[0] - there[0], light[1] + here[1] - there[1]
+
+	flashers, opening_offsets, second_offsets = {}, {}, {}
+	for address, light in lights.items():
+		opening, sockets = first["openings"][address], first["sockets"][address]
+		if len(sockets) != 4:
+			fail(f"solenoid {address}'s four sockets are not all read")
+		opening_offsets[address] = photo_fit.distance(photo_fit.apply(views[0], opening["centre"]), light)
+		if opening_offsets[address] > limits["flasher_opening"]:
+			fail(f"solenoid {address}'s opening is not at the table's light: {opening_offsets[address]:.4f}")
+		if any(photo_fit.distance(socket["mouth"], opening["centre"]) > opening["diameter"] / 2 for socket in sockets.values()):
+			fail(f"a bulb of solenoid {address} is outside its opening")
+		if not all(photo_fit.inside(pixel, hull) for pixel in (opening["centre"], *(socket["mouth"] for socket in sockets.values())) for hull in below_hulls):
+			fail(f"a bulb of solenoid {address} lies outside the features that hold its photograph")
+		flashers[address] = {name: about(views[0], socket["mouth"], opening["centre"], light) for name, socket in sockets.items()}
+		bases = {name: about(views[0], socket["base"], opening["centre"], light) for name, socket in sockets.items()}
+		if address not in second["sockets"]:
+			continue
+		if set(second["sockets"][address]) != set(sockets):
+			fail("the second machine's four Sun sockets are not all read")
+		others = {name: about(views[1], pixel, second["openings"][address], light) for name, pixel in second["sockets"][address].items()}
+
+		def worst(order: tuple[str, ...]) -> float:
+			return max(photo_fit.distance(others[name], bases[other]) for name, other in zip(others, order))
+
+		if min(permutations(others), key=worst) != tuple(others) or worst(tuple(others)) > limits["flasher_second_socket"]:
+			fail(f"the second machine's Sun sockets are arranged differently: {worst(tuple(others)):.4f}")
+		second_offsets[address] = {name: photo_fit.distance(others[name], bases[name]) for name in others}
+
+	def point(value: tuple[float, float]) -> list[float]:
+		return [round(value[0], 6), round(value[1], 6)]
+
+	return {
+		"seed": PHOTO_SEED_PATH.relative_to(ROOT).as_posix(), "seed_sha256": _file_sha256(PHOTO_SEED_PATH),
+		"scan_controls": len(controls), "scan_fit_max": round(scan_error, 4), "board_edge_max": round(edge_error, 4),
+		"gi_hole_offsets": {name: round(offset, 4) for name, offset in holes.items()}, "gi_hole_offset_max": round(max(holes.values()), 4),
+		"other_holes": sorted(scan["other_holes"]),
+		"populated_fit_max": {key: round(value, 4) for key, value in view_errors.items()},
+		"gi_bulbs_seen": {key: len(found) for key, found in bulbs.items()}, "gi_bulb_hidden": HIDDEN_LIGHT,
+		"gi_bulb_offset_max": round(max(offset for found in bulbs.values() for name, offset in found.items() if name not in JET_LIGHTS), 4),
+		"jet_bulb_offset_max": round(max(bulbs["populated"][name] for name in JET_LIGHTS), 4),
+		"corner_gi": point(corner), "corner_gi_bulb_offsets": {key: round(value, 4) for key, value in corner_bulbs.items()},
+		"visor": {side: {place: point(value) for place, value in lamps[side].items()} for side in lamps},
+		"eye_saucer_offsets": {side: round(value, 4) for side, value in saucers.items()},
+		"visor_bulb_offsets": {side: round(value, 4) for side, value in visor_bulbs.items()},
+		"visor_turn_from_below": round(below), "visor_turn_expected": {side: round(value) for side, value in turns.items()},
+		"ramp_controls": len(around), "ramp_fit_max": round(ramp_error, 4), "ramp_switch": point(switch), "ramp_switch_offset": round(switch_offset, 4),
+		"flasher_fit_max": round(flasher_error, 4), "flasher_second_fit_max": round(second_error, 4),
+		"flasher_opening_offsets": {address: round(value, 4) for address, value in opening_offsets.items()},
+		"flasher_sockets": {address: {name: point(value) for name, value in found.items()} for address, found in flashers.items()},
+		"flasher_second_offsets": {address: {name: round(value, 4) for name, value in found.items()} for address, found in second_offsets.items()},
+	}
+
+
+def apply_photographs(definition: dict[str, Any], measured: dict[str, Any]) -> None:
+	outputs = {device["binding"]["device"]: device for device in definition["outputs"] if device["binding"]["group"] == "pinmame.output.solenoid"}
+	switch = next(device for device in definition["inputs"] if device["id"] == "switch.matrix-40")
+	refs = (PHOTO_SOURCE, VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE, MANUAL_SOURCE)
+	for address, side in ((10, "right"), (18, "left")):
+		device = outputs[address]
+		device["spatial"] = located(device["id"], "emitter", [tuple(measured["visor"][side][place]) for place in ("rear", "front", "saucer")], "validated", *refs)
+		device["physical"]["quantity"] = 3
+	relay = outputs[12]
+	corner = placement(f"{relay['id']}.emitter.{len(GI_POSITIONS) + 1}", "emitter", tuple(measured["corner_gi"]), "validated", *refs)
+	relay["spatial"]["placements"].append(corner)
+	relay["physical"]["quantity"] = len(relay["spatial"]["placements"])
+	for address in (30, 32):
+		device = outputs[address]
+		points = list(measured["flasher_sockets"][str(address)].values())
+		device["spatial"] = {"status": "validated", "placements": [
+			placement(f"{device['id']}.emitter" + (f".{number}" if number > 1 else ""), "emitter", tuple(xy), "validated", *refs)
+			for number, xy in enumerate(points, start=1)
+		]}
+		device["physical"]["quantity"] = len(points)
+	for device in (outputs[10], relay, outputs[18], outputs[30], outputs[32], switch):
+		if PHOTO_SOURCE not in device["provenance"]["source_refs"]:
+			device["provenance"]["source_refs"].append(PHOTO_SOURCE)
+	switch["physical"]["notes"] = switch["physical"]["notes"].replace(
+		", so this placement stays observed.", "; the photograph of the ramp confirms the position instead.")
+	for device in (relay, switch):
+		device["spatial"]["status"] = "validated"
+		for item in device["spatial"]["placements"]:
+			item["provenance"]["status"] = "validated"
+			if PHOTO_SOURCE not in item["provenance"]["source_refs"]:
+				item["provenance"]["source_refs"].append(PHOTO_SOURCE)
+
+
 def build() -> tuple[dict[str, Any], dict[str, Any]]:
 	definition = build_base()
 	seed = json.loads(CALLOUT_SEED_PATH.read_text(encoding="utf-8"))
 	decisions = drawing_callouts.apply_to_definition(definition, seed, CALLOUT_SOURCE)
+	apply_photographs(definition, photo_measurement(load_json(PHOTO_SEED_PATH)))
 	return definition, decisions
 
 
@@ -1604,20 +1952,11 @@ def build_spatial_report(definition: dict[str, Any], decisions: dict[str, Any]) 
 		for item in (device.get("spatial") or {}).get("placements", []) if item["provenance"]["status"] != "validated"
 	)
 	return {
-		"format": "pinmame-spatial-blockers",
+		"format": "pinmame-spatial-audit",
 		"version": 1,
 		"machine_id": MACHINE_ID,
 		"status": "validated",
-		"blockers": [
-			"Solenoids 10 and 18 (Right and Left Visor G.I.) are #1251 flash lamps that light the visor, but neither the "
-			"manual nor the retained table gives their sockets a position: the locations drawings mark no visor lamp, and the "
-			"table lights one Flasher sprite between the eyes for both. Their spatial keys are omitted.",
-			"Switch 40 (Enter Ramp): the retained table's trigger sits about 0.075 normalized from where the switch drawing's "
-			"leader 40 ends further down the same ramp curve, beyond the 0.07 callout limit, so its placement stays observed.",
-			"Solenoid 12 (Playfield G.I. Relay): the 27 placements are the sockets of the retained table's GI collection. The "
-			"manual prints no G.I. bulb count or layout and a table's grouping is not the machine's wiring, so they stay "
-			"observed without a quantity.",
-		],
+		"blockers": [],
 		"coordinate_convention": {
 			"space": "playfield",
 			"source_bounds": {"left": 0.0, "top": 0.0, "right": PLAYFIELD_WIDTH, "bottom": PLAYFIELD_HEIGHT},
@@ -1637,11 +1976,13 @@ def build_spatial_report(definition: dict[str, Any], decisions: dict[str, Any]) 
 		"projections": (
 			[{"group": "pinmame.input.switch", "address": address, "reason": reason} for address, (_, reason) in sorted(SWITCH_PROJECTIONS.items())]
 			+ [{"group": "pinmame.output.solenoid", "address": address, "reason": f"Projected onto {reason}."} for address, reason in sorted(SOLENOID_PROJECTED.items())]
+			+ [{"group": "pinmame.output.solenoid", "address": address, "reason": "The third lamp is projected onto the middle of the eye saucer's hole, which it lights from below."} for address in (10, 18)]
 		),
 		"callout_check": drawing_callouts.summary(
 			json.loads(CALLOUT_SEED_PATH.read_text(encoding="utf-8")), decisions,
 			CALLOUT_SEED_PATH.relative_to(ROOT).as_posix(), _file_sha256(CALLOUT_SEED_PATH),
 		),
+		"photo_measurement": photo_measurement(load_json(PHOTO_SEED_PATH)),
 		"excluded_object_classes": [
 			"lNa and lNz Light objects: glow companions of each script-bound insert light lN",
 			"GIn Light objects: the non-bulb-mesh half of each GI socket pair, at the same socket as LightN (Light5/Light6 sit on GI6/GI5)",
@@ -1659,8 +2000,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines = [
 		"# Pin-Bot (Williams, 1986) spatial review",
 		"",
-		f"Status: {report['status']}. The machine record stays `partial` at `machines/partial/williams/pinbot-1986.json` "
-		f"because of the {len(report['blockers'])} spatial blockers below.",
+		f"Status: {report['status']}. The machine record is `author_ready` at `machines/author-ready/williams/pinbot-1986.json`.",
 		"",
 		f"The geometry source is the retained known-working `PinBot (Williams 1986).vpx` by bord (v1.1), SHA-256 `{TABLE_SHA256}`, "
 		f"whose embedded script (SHA-256 `{SCRIPT_SHA256}`) is the binding authority. Bounds are `{TABLE_BOUNDS}`; every "
@@ -1672,14 +2012,13 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"for a switch, the `lN` insert light of each lamp's FadeLights triple, the modelled flasher dome or script-driven Light "
 		"for a flasher, and the bulb-mesh `LightN` of each GI socket pair.",
 		f"- {check['validated']} of the {check['checked']} table placements the manual's numbered drawings check land within 0.07 "
-		"normalized of their own callout under both fits (rule below) and are validated; the others keep the table's `observed` "
-		"status.",
+		"normalized of their own callout under both fits (rule below) and are validated; the photographs settle the other.",
 		"- Sensors and coils with no table object of their own (the lane-change, outhole, trough, ramp-down and visor limit "
 		"switches, and the outhole, trough-feeder, drop-reset, ramp and visor drives) are documented projections onto their own "
 		"mechanism's object and are not checked against the drawings.",
 		"- Flashers have no factory drawing; their placements are the table's modelled domes or lights, bound by the script "
-		"and matching the manual's location wording. Playfield G.I. sockets come from the table's GI collection and stay "
-		"`observed`.",
+		"and matching the manual's location wording. 27 playfield G.I. bulbs come from the table's GI collection and are checked "
+		"on photographs; the 28th, the visor's six lamps and their arrangement come from the photographs (below).",
 		"- Backbox and cabinet devices take controlled `not_applicable` records: lamps 1-8, the robot-face, insert-board and "
 		"top backbox flashers, the backbox G.I. relay, the knocker, the cabinet and diagnostic switches, the Country jumper "
 		"and all eight display positions.",
@@ -1700,6 +2039,43 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		lines += ["", "Not validated by the check:", ""]
 		for pid, item in check["not_validated"].items():
 			lines.append(f"- `{pid}`: " + ", ".join(f"{k} {v}" for k, v in item.items()))
+	photo = report["photo_measurement"]
+	visor = "; ".join(
+		f"{side} ({address}): " + ", ".join(f"{place} ({x}, {y})" for place, (x, y) in photo["visor"][side].items())
+		for address, side in ((10, "right"), (18, "left"))
+	)
+	lines += [
+		"", "## Playfield scan and photographs", "",
+		f"Seed `{photo['seed']}` SHA-256 `{photo['seed_sha256']}`; files `{PHOTO_DIRECTORY}`, manifest SHA-256 `{PHOTO_MANIFEST_SHA256}`. "
+		f"The scan of a bare factory playfield is fitted to the table through {photo['scan_controls']} inserts, flipper pivots, "
+		f"guide posts, corners and notches; worst leave-one-out {photo['scan_fit_max']}, at the board's edge {photo['board_edge_max']}.",
+		"",
+		f"- Playfield G.I. (12): each of the 27 table lights lies over a lamp hole of its own, at most {photo['gi_hole_offset_max']} away. "
+		f"Photographs of two populated playfields show bulbs at all of them but {photo['gi_bulb_hidden']}, which the upper jet bumper "
+		f"hides; they are at most {photo['gi_bulb_offset_max']} away on the board and {photo['jet_bulb_offset_max']} in the raised "
+		"jet-bumper caps, which a view from above shifts.",
+		f"- The 28th G.I. bulb: the lamp hole in the rear right corner is at ({photo['corner_gi'][0]}, {photo['corner_gi'][1]}); the two "
+		f"machines' bulbs there are {photo['corner_gi_bulb_offsets']['populated']} and {photo['corner_gi_bulb_offsets']['populated_2']} away. The table has none.",
+		"- The other round holes of the same size: " + ", ".join(photo["other_holes"]) + ".",
+		f"- Visor lamps, {visor}. The rear bulbs of one machine are {photo['visor_bulb_offsets']['left']} (left) and "
+		f"{photo['visor_bulb_offsets']['right']} (right) from their holes, and the saucers' holes {photo['eye_saucer_offsets']['left']} and "
+		f"{photo['eye_saucer_offsets']['right']} from the table's kickers. The saucer placements are projections: the lamp is tilted below the saucer.",
+		f"- Which side is which: the sockets on the blue-red wire, solenoid 18's, turn {photo['visor_turn_from_below']} degrees from the rear to the "
+		f"front one about the eye in a photograph from below; the left side's would turn {photo['visor_turn_expected']['left']}, the right side's {photo['visor_turn_expected']['right']}.",
+		f"- Enter Ramp (40): the ramp's only switch slot is at ({photo['ramp_switch'][0]}, {photo['ramp_switch'][1]}), {photo['ramp_switch_offset']} from the "
+		f"table's trigger, in a view from above fitted through {photo['ramp_controls']} screws and domes (worst leave-one-out {photo['ramp_fit_max']}). "
+		"The ramp stands above the board, so this is a check and not a measurement.",
+	]
+	for address, name in (("32", "Sun"), ("30", "Energy")):
+		offsets = photo["flasher_second_offsets"].get(address)
+		lines.append(
+			f"- {name} flash lamps ({address}): " + ", ".join(f"{place} ({x}, {y})" for place, (x, y) in photo["flasher_sockets"][address].items())
+			+ f". The middle of their opening, not in the fit, is {photo['flasher_opening_offsets'][address]} from the table's light."
+			+ (f" A second machine's four sockets are at most {max(offsets.values())} from the same ones here." if offsets else " Wires hide most of them on the second machine.")
+		)
+	lines += [
+		f"- That view from below has a worst leave-one-out offset of {photo['flasher_fit_max']}, the second machine's {photo['flasher_second_fit_max']}.",
+	]
 	lines += ["", "## Explicit projections", ""]
 	for entry in report["projections"]:
 		short = "Switch" if entry["group"] == "pinmame.input.switch" else "Solenoid"
@@ -1717,17 +2093,13 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		lines.append(f"- Inputs with a controlled `{reason}` record: {len(values)}")
 	for reason, values in report["not_applicable_outputs"].items():
 		lines.append(f"- Outputs with a controlled `{reason}` record: {len(values)}")
-	lines += ["", "## Blockers", ""] + [f"- {blocker}" for blocker in report["blockers"]]
 	lines += [
 		"",
 		"## Promotion decision",
 		"",
 		"Every controller address is enumerated with a semantic disposition, every printed wiring detail is recorded, the "
-		"mechanisms are covered, and polarity is settled by the ROM's Switch Levels test. Promotion to `author_ready` is "
-		"refused because two visor G.I. outputs have no placement, the playfield G.I. placements come only from the table's "
-		"grouping and one switch placement is not validated, so `coverage.missing` is `[\"spatial_placement\"]`. A "
-		"photograph or drawing of the visor lamp sockets, a G.I. lamp layout from the machine, and a second, independent "
-		"recreation or measurement of the ramp-entrance switch would close them.",
+		"mechanisms are covered, polarity is settled by the ROM's Switch Levels test and every placement is validated, so the "
+		"record is `author_ready`.",
 		"",
 	]
 	return "\n".join(lines)
@@ -1774,6 +2146,7 @@ def main() -> None:
 	mode.add_argument("--regenerate", action="store_true", help="Write the definition, the pinned seed and the spatial report")
 	mode.add_argument("--write-extraction-manifest", action="store_true", help="Write the retained full-file VPX extraction manifest")
 	mode.add_argument("--verify-extraction", action="store_true", help="Verify the retained extraction against its pinned manifest")
+	mode.add_argument("--verify-photographs", action="store_true", help="Verify the retained photographs against their manifest and the pinned readings")
 	args = parser.parse_args()
 	if args.write_extraction_manifest:
 		source_root = configured_vpx_sources_root(required=True)
@@ -1783,7 +2156,11 @@ def main() -> None:
 		source_root = configured_vpx_sources_root(required=True)
 		assert source_root is not None
 		verify_extraction_manifest(source_root)
+		verify_guide_posts(source_root)
 		print("Pin-Bot retained extraction matches its pinned manifest.")
+	elif args.verify_photographs:
+		verify_photographs(Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]))
+		print("Pin-Bot retained photographs match their pinned manifest.")
 	elif args.check:
 		check(ROOT)
 	else:
