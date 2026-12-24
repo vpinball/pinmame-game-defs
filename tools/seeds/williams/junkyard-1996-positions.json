@@ -1,0 +1,1187 @@
+{
+	"format": "pinmame-position-evidence",
+	"version": 1,
+	"machine_id": "williams.junkyard.1996",
+	"table": {
+		"sha256": "8ff2c1c8ae3457a4b88ff2207bc506d07435b049343301ded4dbf8e855bef07f",
+		"width": 952,
+		"height": 2162
+	},
+	"placements": {
+		"device.auto-plunger.effect": {
+			"object": "Plunger.Auto_Plunger",
+			"raw": [
+				909.9375,
+				2067.2087
+			],
+			"photo_check": "plunger_cutout"
+		},
+		"device.autofire-flashers.emitter": {
+			"photo_measurement": "autofire_socket_left",
+			"drawing_disagrees": "The callout line on the location drawing ends on the slot of the red insert, beside this socket."
+		},
+		"device.autofire-flashers.emitter.2": {
+			"photo_measurement": "autofire_socket_right"
+		},
+		"device.back-left-flashers.emitter": {
+			"object": "Primitive.P_BackLeftFlasher",
+			"raw": [
+				255.0,
+				25.0
+			]
+		},
+		"device.back-right-flashers.emitter": {
+			"object": "Primitive.P_BackRightFlasher",
+			"raw": [
+				866.5,
+				25.0
+			],
+			"drawing_disagrees": "The callout line on the location drawing ends 0.093 to the left, at the top edge. The exploded view of the back panel on manual page 2-21 shows the right dome near the right end of the panel, as in the table."
+		},
+		"device.bus-diverter.effect": {
+			"object": "Wall.Sol6",
+			"raw": [
+				747.18778375,
+				270.2358925
+			]
+		},
+		"device.cars-flashers.emitter": {
+			"drawing_measurement": "2-39",
+			"undecided": "socket"
+		},
+		"device.cars-flashers.emitter.2": {
+			"photo_measurement": "flasher_28_lower_socket",
+			"undecided": "socket"
+		},
+		"device.dog-face-flasher.emitter": {
+			"object": "Kicker.DogHole",
+			"raw": [
+				896.5327,
+				720.41644
+			],
+			"drawing_disagrees": "The callout line on the location drawing ends 0.080 from the kicker, on a bracket beside the dog house. The table has no light for this flasher."
+		},
+		"device.dog-house-flasher.emitter": {
+			"photo_measurement": "flasher_27_socket",
+			"undecided": "socket"
+		},
+		"device.hold-crane.effect": {
+			"object": "Primitive.PCraneArm",
+			"raw": [
+				513.5,
+				82.54341
+			],
+			"evidence": {
+				"kind": "projection",
+				"text": "Solenoids 3 and 15 share one coil assembly, A-20099, on the crane mount: the crane parts list has a single coil, and the two balloons on the location drawing share one line. The point is the one of solenoid 3. The page also footnotes solenoid 15 as in the backbox; the parts list and the drawing rule that out."
+			},
+			"shares": "device.power-crane.effect"
+		},
+		"device.left-side-flashers.emitter": {
+			"object": "Primitive.P_FridgeFlasher",
+			"raw": [
+				50.0,
+				1435.25
+			]
+		},
+		"device.left-slingshot.effect": {
+			"object": "Wall.LeftSlingShot",
+			"raw": [
+				215.73265,
+				1568.85145
+			],
+			"photo_check": "sling_slot_left"
+		},
+		"device.lower-left-flipper-hold.effect": {
+			"shares": "device.lower-left-flipper-power.effect"
+		},
+		"device.lower-left-flipper-power.effect": {
+			"object": "Flipper.LeftFlipper",
+			"raw": [
+				283.25302,
+				1810.7142
+			],
+			"photo_check": "left_flipper_shaft_hole"
+		},
+		"device.lower-right-flipper-hold.effect": {
+			"shares": "device.lower-right-flipper-power.effect"
+		},
+		"device.lower-right-flipper-power.effect": {
+			"object": "Flipper.RightFlipper",
+			"raw": [
+				598.65356,
+				1810.7637
+			],
+			"photo_check": "right_flipper_shaft_hole"
+		},
+		"device.move-dog.effect": {
+			"object": "Primitive.Spike",
+			"raw": [
+				883.0,
+				600.0
+			]
+		},
+		"device.power-crane.effect": {
+			"object": "Primitive.PCraneArm",
+			"raw": [
+				513.5,
+				82.54341
+			]
+		},
+		"device.refrigerator-popper.effect": {
+			"object": "Kicker.Sol2",
+			"raw": [
+				76.53676,
+				1008.89734
+			],
+			"photo_check": "refrigerator_opening"
+		},
+		"device.right-slingshot.effect": {
+			"object": "Wall.RightSlingShot",
+			"raw": [
+				653.9173,
+				1574.9107833333335
+			],
+			"photo_check": "sling_slot_right"
+		},
+		"device.scoop-down.effect": {
+			"object": "Primitive.P_Fork1",
+			"raw": [
+				604.5739,
+				791.6722
+			],
+			"drawing_disagrees": "The callout lines of solenoids 5 and 21 end in dense ramp lines, and two readings of them differ. The point is the left fork of the scoop."
+		},
+		"device.scoop-flashers.emitter": {
+			"object": "Primitive.P_DogScoopFlasher",
+			"raw": [
+				687.0,
+				662.5
+			],
+			"drawing_disagrees": "The callout line on the location drawing runs into the scoop and ends about 0.075 from the dome of the table."
+		},
+		"device.scoop-up.effect": {
+			"object": "Primitive.P_Fork1",
+			"raw": [
+				604.5739,
+				791.6722
+			],
+			"drawing_disagrees": "The callout lines of solenoids 5 and 21 end in dense ramp lines, and two readings of them differ. The point is the left fork of the scoop."
+		},
+		"device.shooter-flasher.emitter": {
+			"drawing_measurement": "2-39"
+		},
+		"device.trough.effect": {
+			"object": "Kicker.BallRelease",
+			"raw": [
+				827.625,
+				1873.125
+			],
+			"photo_check": "trough_opening",
+			"drawing_disagrees": "The callout line on the location drawing ends at the trough behind the apron, not at the opening it feeds."
+		},
+		"device.under-crane-flasher.emitter": {
+			"object": "Light.CraneFlasherLight",
+			"raw": [
+				440.89032,
+				439.73566
+			],
+			"photo_check": "starburst_socket"
+		},
+		"gi.string-1.emitter.1": {
+			"object": "Light.GI3",
+			"raw": [
+				775.625,
+				1674.8792
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.10": {
+			"object": "Light.GI11",
+			"raw": [
+				188.0625,
+				1534.1179
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.11": {
+			"object": "Light.GI12",
+			"raw": [
+				80.5,
+				915.0
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.12": {
+			"object": "Light.GI13",
+			"raw": [
+				809.5,
+				1144.0
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.13": {
+			"object": "Light.GI14",
+			"raw": [
+				64.5,
+				1264.0
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.14": {
+			"object": "Light.GI15",
+			"raw": [
+				814.5,
+				1294.0
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.15": {
+			"object": "Light.GI18",
+			"raw": [
+				819.5,
+				767.0
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.16": {
+			"object": "Light.Light4",
+			"raw": [
+				661.87964,
+				1650.1818
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.17": {
+			"object": "Light.Light3",
+			"raw": [
+				724.1017,
+				1741.738
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.18": {
+			"object": "Light.Light5",
+			"raw": [
+				658.32416,
+				1781.7393
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.19": {
+			"object": "Light.Light2",
+			"raw": [
+				214.76828,
+				1648.4044
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.2": {
+			"object": "Light.GI1",
+			"raw": [
+				669.625,
+				1766.134
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.20": {
+			"object": "Light.Light41",
+			"raw": [
+				152.54622,
+				1739.9607
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.21": {
+			"object": "Light.Light1",
+			"raw": [
+				218.32375,
+				1779.9619
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.22": {
+			"object": "Light.GI21",
+			"raw": [
+				442.49884,
+				2031.2506
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.23": {
+			"object": "Light.GI22",
+			"raw": [
+				32.16678,
+				241.07365
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.24": {
+			"object": "Light.GI23",
+			"raw": [
+				262.09268,
+				145.66629
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.25": {
+			"object": "Light.GI24",
+			"raw": [
+				627.13,
+				145.66635
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.26": {
+			"object": "Light.GI25",
+			"raw": [
+				702.9818,
+				444.92535
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.27": {
+			"object": "Light.GI26",
+			"raw": [
+				879.96924,
+				663.78925
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.28": {
+			"object": "Light.GI27",
+			"raw": [
+				788.31464,
+				66.45572
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.3": {
+			"object": "Light.GI8",
+			"raw": [
+				670.625,
+				1634.7642
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.4": {
+			"object": "Light.GI2",
+			"raw": [
+				730.5,
+				1727.0
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.5": {
+			"object": "Light.GI10",
+			"raw": [
+				689.5,
+				1533.0
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.6": {
+			"object": "Light.GI9",
+			"raw": [
+				206.9375,
+				1635.8821
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.7": {
+			"object": "Light.GI5",
+			"raw": [
+				144.0625,
+				1729.0604
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.8": {
+			"object": "Light.GI6",
+			"raw": [
+				98.9375,
+				1676.9396
+			],
+			"undecided": "string"
+		},
+		"gi.string-1.emitter.9": {
+			"object": "Light.GI4",
+			"raw": [
+				208.5,
+				1768.0
+			],
+			"undecided": "string"
+		},
+		"gi.string-2.emitter.1": {
+			"object": "Light.GI16",
+			"raw": [
+				245.5,
+				297.0
+			],
+			"undecided": "string"
+		},
+		"gi.string-2.emitter.2": {
+			"object": "Light.GI17",
+			"raw": [
+				638.5,
+				301.0
+			],
+			"undecided": "string"
+		},
+		"gi.string-2.emitter.3": {
+			"object": "Light.GI19",
+			"raw": [
+				155.5,
+				547.0
+			],
+			"undecided": "string"
+		},
+		"gi.string-2.emitter.4": {
+			"object": "Light.GI20",
+			"raw": [
+				710.5,
+				467.5
+			],
+			"undecided": "string"
+		},
+		"lamp.matrix-11.emitter": {
+			"object": "Light.Lamp11",
+			"raw": [
+				295.44934,
+				411.46283
+			],
+			"photo_check": "lamp_11_socket"
+		},
+		"lamp.matrix-12.emitter": {
+			"object": "Light.Lamp12",
+			"raw": [
+				345.94934,
+				367.71283
+			],
+			"photo_check": "lamp_12_socket",
+			"drawing_disagrees": "The callout line of this lamp on the location drawing ends beside the target above its lamp board, up to 0.11 from the socket, so the drawing does not check it."
+		},
+		"lamp.matrix-13.emitter": {
+			"object": "Light.Lamp13",
+			"raw": [
+				363.94934,
+				312.71283
+			],
+			"photo_check": "lamp_13_socket",
+			"drawing_disagrees": "The callout line of this lamp on the location drawing ends beside the target above its lamp board, up to 0.11 from the socket, so the drawing does not check it."
+		},
+		"lamp.matrix-14.emitter": {
+			"object": "Light.Lamp14",
+			"raw": [
+				511.69934,
+				312.96283
+			],
+			"photo_check": "lamp_14_socket",
+			"drawing_disagrees": "The callout line of this lamp on the location drawing ends beside the target above its lamp board, up to 0.11 from the socket, so the drawing does not check it."
+		},
+		"lamp.matrix-15.emitter": {
+			"object": "Light.Lamp15",
+			"raw": [
+				540.6992,
+				364.71283
+			],
+			"photo_check": "lamp_15_socket",
+			"drawing_disagrees": "The callout line of this lamp on the location drawing ends beside the target above its lamp board, up to 0.11 from the socket, so the drawing does not check it."
+		},
+		"lamp.matrix-16.emitter": {
+			"object": "Light.Lamp16",
+			"raw": [
+				571.9492,
+				415.21283
+			],
+			"photo_check": "lamp_16_socket"
+		},
+		"lamp.matrix-17.emitter": {
+			"object": "Light.Lamp17",
+			"raw": [
+				824.9953,
+				1470.5239
+			]
+		},
+		"lamp.matrix-18.emitter": {
+			"object": "Light.Lamp18",
+			"raw": [
+				752.2453,
+				1453.4741
+			]
+		},
+		"lamp.matrix-21.emitter": {
+			"object": "Light.Lamp21",
+			"raw": [
+				740.0755,
+				1090.2139
+			]
+		},
+		"lamp.matrix-22.emitter": {
+			"object": "Light.Lamp22",
+			"raw": [
+				740.5354,
+				1152.0039
+			]
+		},
+		"lamp.matrix-23.emitter": {
+			"object": "Light.Lamp23",
+			"raw": [
+				738.2453,
+				1210.609
+			]
+		},
+		"lamp.matrix-24.emitter": {
+			"object": "Light.Lamp24",
+			"raw": [
+				169.11551,
+				1209.824
+			]
+		},
+		"lamp.matrix-25.emitter": {
+			"object": "Light.Lamp25",
+			"raw": [
+				171.03534,
+				1150.6565
+			]
+		},
+		"lamp.matrix-26.emitter": {
+			"object": "Light.Lamp26",
+			"raw": [
+				170.53534,
+				1089.4065
+			]
+		},
+		"lamp.matrix-27.emitter": {
+			"object": "Light.Lamp27",
+			"raw": [
+				706.0427,
+				1377.5186
+			]
+		},
+		"lamp.matrix-28.emitter": {
+			"object": "Light.Lamp28",
+			"raw": [
+				648.5276,
+				1468.3834
+			]
+		},
+		"lamp.matrix-31.emitter": {
+			"object": "Light.Lamp31",
+			"raw": [
+				442.24527,
+				914.954
+			]
+		},
+		"lamp.matrix-32.emitter": {
+			"object": "Light.Lamp32",
+			"raw": [
+				444.7453,
+				813.1988
+			]
+		},
+		"lamp.matrix-33.emitter": {
+			"object": "Light.Lamp33",
+			"raw": [
+				441.9953,
+				693.54407
+			]
+		},
+		"lamp.matrix-34.emitter": {
+			"object": "Light.Lamp34",
+			"raw": [
+				440.972,
+				578.21277
+			]
+		},
+		"lamp.matrix-35.emitter": {
+			"object": "Light.Lamp35",
+			"raw": [
+				263.8255,
+				1132.689
+			]
+		},
+		"lamp.matrix-36.emitter": {
+			"object": "Light.Lamp36",
+			"raw": [
+				327.7854,
+				1113.384
+			]
+		},
+		"lamp.matrix-37.emitter": {
+			"object": "Light.Lamp37",
+			"raw": [
+				399.0755,
+				1107.739
+			]
+		},
+		"lamp.matrix-38.emitter": {
+			"object": "Light.Lamp38",
+			"raw": [
+				467.5755,
+				1113.089
+			]
+		},
+		"lamp.matrix-41.emitter": {
+			"object": "Light.Lamp41",
+			"raw": [
+				245.31064,
+				778.06354
+			]
+		},
+		"lamp.matrix-42.emitter": {
+			"object": "Light.Lamp42",
+			"raw": [
+				278.0755,
+				879.59375
+			]
+		},
+		"lamp.matrix-43.emitter": {
+			"object": "Light.Lamp43",
+			"raw": [
+				301.24274,
+				955.49146
+			]
+		},
+		"lamp.matrix-44.emitter": {
+			"object": "Light.Lamp44",
+			"raw": [
+				321.95767,
+				1023.6882
+			]
+		},
+		"lamp.matrix-45.emitter": {
+			"object": "Light.Lamp45",
+			"raw": [
+				230.20517,
+				1465.7241
+			]
+		},
+		"lamp.matrix-46.emitter": {
+			"object": "Light.Lamp46",
+			"raw": [
+				184.24525,
+				1375.8839
+			]
+		},
+		"lamp.matrix-47.emitter": {
+			"object": "Light.Lamp47",
+			"raw": [
+				185.20044,
+				1306.0665
+			]
+		},
+		"lamp.matrix-48.emitter": {
+			"object": "Light.Lamp48",
+			"raw": [
+				274.2854,
+				1240.244
+			]
+		},
+		"lamp.matrix-51.emitter": {
+			"object": "Light.Lamp51",
+			"raw": [
+				142.4815,
+				837.23663
+			]
+		},
+		"lamp.matrix-52.emitter": {
+			"object": "Light.Lamp52",
+			"raw": [
+				176.4032,
+				924.8496
+			]
+		},
+		"lamp.matrix-53.emitter": {
+			"object": "Light.Lamp53",
+			"raw": [
+				57.285366,
+				1471.6765
+			]
+		},
+		"lamp.matrix-54.emitter": {
+			"object": "Light.Lamp54",
+			"raw": [
+				130.66034,
+				1450.8115
+			]
+		},
+		"lamp.matrix-55.emitter": {
+			"object": "Light.Lamp55",
+			"raw": [
+				441.95523,
+				1881.7498
+			]
+		},
+		"lamp.matrix-57.emitter": {
+			"object": "Light.Lamp57",
+			"raw": [
+				293.78537,
+				1646.8455
+			]
+		},
+		"lamp.matrix-58.emitter": {
+			"object": "Light.Lamp58",
+			"raw": [
+				294.9883,
+				1705.2007
+			]
+		},
+		"lamp.matrix-61.emitter": {
+			"object": "Light.Lamp61",
+			"raw": [
+				507.3255,
+				1272.349
+			]
+		},
+		"lamp.matrix-62.emitter": {
+			"object": "Light.Lamp62",
+			"raw": [
+				516.0354,
+				1158.3939
+			]
+		},
+		"lamp.matrix-63.emitter": {
+			"object": "Light.Lamp63",
+			"raw": [
+				569.6001,
+				1066.0762
+			]
+		},
+		"lamp.matrix-64.emitter": {
+			"object": "Light.Lamp64",
+			"raw": [
+				605.1806,
+				931.9664
+			]
+		},
+		"lamp.matrix-65.emitter": {
+			"object": "Light.Lamp65",
+			"raw": [
+				586.27295,
+				1000.2267
+			]
+		},
+		"lamp.matrix-66.emitter": {
+			"object": "Light.Lamp66",
+			"raw": [
+				203.40709,
+				992.0521
+			],
+			"photo_check": "lamp_66_socket"
+		},
+		"lamp.matrix-67.emitter": {
+			"photo_measurement": "lamp_67_front_hole"
+		},
+		"lamp.matrix-67.emitter.2": {
+			"photo_measurement": "lamp_67_rear_hole"
+		},
+		"lamp.matrix-68.emitter": {
+			"object": "Light.Lamp68",
+			"raw": [
+				533.9479,
+				1590.7495
+			]
+		},
+		"lamp.matrix-71.emitter": {
+			"object": "Light.Lamp71",
+			"raw": [
+				579.2854,
+				1303.3237
+			]
+		},
+		"lamp.matrix-72.emitter": {
+			"object": "Light.Lamp72",
+			"raw": [
+				599.9953,
+				1255.199
+			]
+		},
+		"lamp.matrix-73.emitter": {
+			"object": "Light.Lamp73",
+			"raw": [
+				635.5354,
+				1183.9141
+			]
+		},
+		"lamp.matrix-74.emitter": {
+			"object": "Light.Lamp74",
+			"raw": [
+				668.5755,
+				1112.109
+			]
+		},
+		"lamp.matrix-75.emitter": {
+			"object": "Light.Lamp75",
+			"raw": [
+				717.2453,
+				1019.36633
+			]
+		},
+		"lamp.matrix-76.emitter": {
+			"object": "Light.Lamp76",
+			"raw": [
+				560.2854,
+				853.3287
+			],
+			"photo_check": "lamp_76_socket"
+		},
+		"lamp.matrix-77.emitter": {
+			"object": "Light.Lamp77",
+			"raw": [
+				629.125,
+				845.33167
+			],
+			"photo_check": "lamp_77_socket"
+		},
+		"lamp.matrix-78.emitter": {
+			"photo_measurement": "lamp_78_front_hole"
+		},
+		"lamp.matrix-78.emitter.2": {
+			"photo_measurement": "lamp_78_rear_hole"
+		},
+		"lamp.matrix-86.emitter": {
+			"object": "Light.Lamp86",
+			"raw": [
+				443.62082,
+				301.82703
+			]
+		},
+		"switch.generic-111.sensor": {
+			"shares": "device.lower-right-flipper-power.effect"
+		},
+		"switch.generic-113.sensor": {
+			"shares": "device.lower-left-flipper-power.effect"
+		},
+		"switch.generic-115.sensor": {
+			"object": "Spinner.Switch115",
+			"raw": [
+				888.5047,
+				1092.0714
+			],
+			"drawing_disagrees": "The callout line on the location drawing ends on a part at the right edge of the board, 0.089 from the spinner of the table."
+		},
+		"switch.matrix-11.sensor": {
+			"object": "HitTarget.Switch11",
+			"raw": [
+				609.7915,
+				699.65326
+			],
+			"photo_check": "toaster_gun_hole"
+		},
+		"switch.matrix-12.sensor": {
+			"object": "Wall.Switch12a",
+			"raw": [
+				98.53568250000001,
+				913.074885
+			]
+		},
+		"switch.matrix-12.sensor.2": {
+			"object": "Rubber.Switch12",
+			"raw": [
+				243.97303699999998,
+				531.2562190000001
+			]
+		},
+		"switch.matrix-15.sensor": {
+			"object": "HitTarget.Switch15",
+			"raw": [
+				352.3472,
+				244.88826
+			]
+		},
+		"switch.matrix-16.sensor": {
+			"object": "Trigger.Switch16",
+			"raw": [
+				58.449314,
+				1587.1547
+			]
+		},
+		"switch.matrix-17.sensor": {
+			"object": "Trigger.Switch17",
+			"raw": [
+				129.66132,
+				1594.5876
+			],
+			"photo_check": "left_return_slot"
+		},
+		"switch.matrix-18.sensor": {
+			"object": "Trigger.Switch18",
+			"raw": [
+				901.6902,
+				1903.3799
+			]
+		},
+		"switch.matrix-26.sensor": {
+			"object": "Trigger.Switch26",
+			"raw": [
+				751.71014,
+				1597.3167
+			],
+			"photo_check": "right_return_slot"
+		},
+		"switch.matrix-27.sensor": {
+			"object": "Trigger.Switch27",
+			"raw": [
+				823.71436,
+				1588.6547
+			]
+		},
+		"switch.matrix-28.sensor": {
+			"drawing_measurement": "2-35"
+		},
+		"switch.matrix-31.sensor": {
+			"drawing_measurement": "2-35"
+		},
+		"switch.matrix-32.sensor": {
+			"drawing_measurement": "2-35"
+		},
+		"switch.matrix-33.sensor": {
+			"drawing_measurement": "2-35"
+		},
+		"switch.matrix-34.sensor": {
+			"drawing_measurement": "2-35"
+		},
+		"switch.matrix-35.sensor": {
+			"drawing_measurement": "2-35"
+		},
+		"switch.matrix-36.sensor": {
+			"drawing_measurement": "2-35"
+		},
+		"switch.matrix-37.sensor": {
+			"drawing_measurement": "2-35"
+		},
+		"switch.matrix-38.sensor": {
+			"object": "HitTarget.Switch38",
+			"raw": [
+				532.80365,
+				245.63568
+			]
+		},
+		"switch.matrix-41.sensor": {
+			"object": "Trigger.Switch41",
+			"raw": [
+				895.3971,
+				1028.7313
+			],
+			"photo_check": "spinner_lane_opening"
+		},
+		"switch.matrix-42.sensor": {
+			"object": "Kicker.Sewer",
+			"raw": [
+				760.25,
+				911.0
+			],
+			"photo_check": "sewer_opening"
+		},
+		"switch.matrix-43.sensor": {
+			"object": "Kicker.Sol2",
+			"raw": [
+				76.53676,
+				1008.89734
+			],
+			"photo_check": "refrigerator_opening"
+		},
+		"switch.matrix-44.sensor": {
+			"object": "Trigger.Switch44",
+			"raw": [
+				235.90033,
+				88.647934
+			]
+		},
+		"switch.matrix-45.sensor": {
+			"object": "Trigger.Switch45",
+			"raw": [
+				769.1335,
+				237.0803
+			]
+		},
+		"switch.matrix-46.sensor": {
+			"object": "Primitive.P_Car1",
+			"raw": [
+				266.76672,
+				325.14774
+			]
+		},
+		"switch.matrix-47.sensor": {
+			"object": "Primitive.P_Car2",
+			"raw": [
+				346.51013,
+				254.0678
+			]
+		},
+		"switch.matrix-48.sensor": {
+			"object": "Primitive.P_Car3",
+			"raw": [
+				447.53702,
+				225.35179
+			]
+		},
+		"switch.matrix-51.sensor": {
+			"photo_measurement": "left_sling_rear_hole"
+		},
+		"switch.matrix-51.sensor.2": {
+			"photo_measurement": "left_sling_front_hole"
+		},
+		"switch.matrix-52.sensor": {
+			"photo_measurement": "right_sling_rear_hole"
+		},
+		"switch.matrix-52.sensor.2": {
+			"photo_measurement": "right_sling_front_hole"
+		},
+		"switch.matrix-53.sensor": {
+			"object": "Primitive.P_Car4",
+			"raw": [
+				553.6701,
+				261.46802
+			]
+		},
+		"switch.matrix-54.sensor": {
+			"object": "Primitive.P_Car5",
+			"raw": [
+				627.0555,
+				336.00186
+			]
+		},
+		"switch.matrix-56.sensor": {
+			"object": "HitTarget.Switch56",
+			"raw": [
+				127.23224,
+				1213.5542
+			]
+		},
+		"switch.matrix-57.sensor": {
+			"object": "HitTarget.Switch57",
+			"raw": [
+				129.18112,
+				1149.0074
+			]
+		},
+		"switch.matrix-58.sensor": {
+			"object": "HitTarget.Switch58",
+			"raw": [
+				131.03275,
+				1083.5664
+			]
+		},
+		"switch.matrix-61.sensor": {
+			"object": "HitTarget.Switch61",
+			"raw": [
+				642.43243,
+				378.52084
+			]
+		},
+		"switch.matrix-62.sensor": {
+			"object": "HitTarget.Switch62",
+			"raw": [
+				609.48206,
+				330.49936
+			]
+		},
+		"switch.matrix-63.sensor": {
+			"object": "HitTarget.Switch63",
+			"raw": [
+				575.50555,
+				280.38864
+			]
+		},
+		"switch.matrix-64.sensor": {
+			"object": "HitTarget.Switch64",
+			"raw": [
+				249.37836,
+				385.07037
+			]
+		},
+		"switch.matrix-65.sensor": {
+			"object": "HitTarget.Switch65",
+			"raw": [
+				280.63272,
+				335.9282
+			]
+		},
+		"switch.matrix-66.sensor": {
+			"object": "HitTarget.Switch66",
+			"raw": [
+				312.8397,
+				284.66223
+			],
+			"evidence": {
+				"kind": "target_bank",
+				"text": "The three targets of this bank share one slot. The photographed slot fixes the middle target, and the location drawing marks the other two; it prints 65 twice and leaves out 66."
+			}
+		},
+		"switch.matrix-67.sensor": {
+			"object": "Gate.Switch67",
+			"raw": [
+				89.8334,
+				678.8332
+			]
+		},
+		"switch.matrix-68.sensor": {
+			"object": "Trigger.Switch68",
+			"raw": [
+				179.61465,
+				115.89965
+			]
+		},
+		"switch.matrix-71.sensor": {
+			"object": "Gate.Switch71",
+			"raw": [
+				204.50008,
+				660.167
+			],
+			"drawing_disagrees": "The callout line on the location drawing ends on a post in front of the gate, 0.086 from it."
+		},
+		"switch.matrix-72.sensor": {
+			"object": "Trigger.ScoopMade",
+			"raw": [
+				699.25146,
+				611.5673
+			],
+			"drawing_disagrees": "The callout line on the location drawing runs through dense ramp lines. Two readings of its end differ, so the point is only the scoop trigger of the table."
+		},
+		"switch.matrix-73.sensor": {
+			"object": "Trigger.switch73",
+			"raw": [
+				669.858,
+				716.51227
+			],
+			"drawing_disagrees": "The callout line on the location drawing ends inside the ramp lines beside the scoop, 0.073 from the trigger."
+		},
+		"switch.matrix-74.sensor": {
+			"object": "Trigger.Switch74",
+			"raw": [
+				798.8521,
+				618.96173
+			],
+			"photo_check": "dog_entry_slot"
+		},
+		"switch.matrix-76.sensor": {
+			"object": "HitTarget.Switch76",
+			"raw": [
+				767.59424,
+				1197.0795
+			],
+			"drawing_disagrees": "The callout line on the location drawing ends beside the target bank.",
+			"evidence": {
+				"kind": "target_bank",
+				"text": "The three targets of this bank share one slot. The photographed slot and the middle target fix the bank."
+			}
+		},
+		"switch.matrix-77.sensor": {
+			"object": "HitTarget.Switch77",
+			"raw": [
+				768.56885,
+				1133.7554
+			],
+			"drawing_disagrees": "The callout line on the location drawing ends beside the target bank."
+		},
+		"switch.matrix-78.sensor": {
+			"object": "HitTarget.Switch78",
+			"raw": [
+				769.4306,
+				1070.0073
+			]
+		}
+	}
+}

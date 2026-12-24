@@ -1,10 +1,11 @@
 """Curate the physical Williams Junk Yard (1996) machine definition.
 
-The builder is side-effect free and deterministic: it embeds every reviewed
-label, wiring detail, and normalized coordinate as a literal, so regeneration
+The builder is side-effect free and deterministic: labels and wiring are
+literals here, and every position comes from the evidence seeds, so regeneration
 reproduces the canonical artifact byte-for-byte without reading the external
-evidence roots. ``--check`` refuses drift, and ``--regenerate`` is the only
-path that writes the canonical definition and its pinned seed.
+evidence roots. ``--check`` refuses drift, ``--regenerate`` is the only path that
+writes the canonical definition and its pinned seed, and ``--verify-extraction``
+compares the seeds with the retained table, drawings and photographs.
 """
 
 from __future__ import annotations
@@ -16,6 +17,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+import drawing_callouts
+import photo_fit
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
 
@@ -24,6 +27,9 @@ PARTIAL_PATH = ROOT / "machines/partial/williams/junkyard-1996.json"
 AUTHOR_READY_PATH = ROOT / "machines/author-ready/williams/junkyard-1996.json"
 DEFINITION_PATH = PARTIAL_PATH
 SEED_PATH = ROOT / "tools/seeds/williams/junkyard-1996.json"
+POSITIONS_PATH = ROOT / "tools/seeds/williams/junkyard-1996-positions.json"
+CALLOUTS_PATH = ROOT / "tools/seeds/williams/junkyard-1996-callouts.json"
+PHOTOGRAPH_FITS_PATH = ROOT / "tools/seeds/williams/junkyard-1996-photograph-fits.json"
 SPATIAL_REPORT_PATH = ROOT / "reports/spatial/williams/junkyard-1996.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/williams/junkyard-1996.md"
 
@@ -35,6 +41,14 @@ MANUAL_SOURCE = "manual.williams.junkyard.1996"
 VPX_TABLE_SOURCE = "vpx-table.junkyard-mfuegemann"
 VPX_SCRIPT_SOURCE = "vpx-script.junkyard-mfuegemann"
 VPX_EXTRACTION_SOURCE = "vpx-extraction.junkyard-mfuegemann"
+CALLOUT_SOURCE = "drawing-callouts.junkyard.2026-12-24"
+UNDERSIDE_SOURCE = "photograph.junkyard-underside-3651580"
+PHOTOS_SOURCE = "photographs.junkyard-owner"
+EVIDENCE_FOLDERS = {
+	"photos": "4fea3a24964ac2a191210c27144e50c6f45d14f24bb87ec2f6a859e41ce59a48",
+	"underside-check": "3654704e2babdc89f97e6dae5e4985ed3848b6834770e8dc6212560b42a68692",
+}
+PHOTOS_EXCERPT_PATH = "evidence/excerpts/williams.junkyard.1996/owner-photographs.md"
 RUNTIME_SOURCES = {
 	"jy_12": "runtime.junkyard.jy-12.switch-edges",
 	"jy_11": "runtime.junkyard.jy-11.switch-edges",
@@ -389,151 +403,31 @@ GI_STRINGS = {
 	4: ("Illumination String 5 (always on)", "J106-6 / J104-3 / J106-11 / J104-1", "Q1", "#555"),
 }
 
-# --- Normalized playfield coordinates (x/952, y/2162) from the retained VPX extraction.
-SWITCH_POSITIONS = {
-	11: [(0.640537, 0.323614)], 15: [(0.370113, 0.113269)],
-	12: [(0.103504, 0.422329)],
-	28: [(0.865764, 1.350081)],
-	31: [(0.869354, 0.866385)],
-	32: [(0.869354, 0.866385)],
-	33: [(0.869354, 0.866385)],
-	34: [(0.869354, 0.866385)],
-	35: [(0.869354, 0.866385)],
-	36: [(0.798582, 0.421369)],
-	37: [(0.798582, 0.421369)],
-	42: [(0.798582, 0.421369)],
-	43: [(0.080396, 0.466650)],
-	16: [(0.061396, 0.734114)], 17: [(0.136199, 0.737552)], 18: [(0.947154, 0.880379)],
-	26: [(0.789611, 0.738814)], 27: [(0.865246, 0.734808)],
-	38: [(0.559668, 0.113615)], 41: [(0.940543, 0.475824)],
-	42: [(0.711827, 1.391472)], 44: [(0.247794, 0.041003)], 45: [(0.807913, 0.109658)],
-	46: [(0.280217, 0.150392)], 47: [(0.363981, 0.117515)], 48: [(0.470102, 0.104233)],
-	51: [(0.226610, 0.725648)], 52: [(0.686888, 0.728451)],
-	53: [(0.581586, 0.120938)], 54: [(0.658672, 0.155413)],
-	56: [(0.133647, 0.561311)], 57: [(0.135694, 0.531456)], 58: [(0.137639, 0.501187)],
-	61: [(0.674824, 0.175079)], 62: [(0.640212, 0.152867)], 63: [(0.604523, 0.129689)],
-	64: [(0.261952, 0.178108)], 65: [(0.294782, 0.155378)], 66: [(0.328613, 0.131666)],
-	67: [(0.094363, 0.313984)], 68: [(0.188671, 0.053608)],
-	71: [(0.214811, 0.30535)], 72: [(0.734508, 0.282871)], 73: [(0.734508, 0.282871)], 74: [(0.839130, 0.286291)],
-	76: [(0.806296, 0.553691)], 77: [(0.807320, 0.524401)], 78: [(0.808225, 0.494915)],
-	115: [(0.933303, 0.505121)],
+# What a position in the seed stands for where it is not the part itself.
+PROJECTIONS = {
+	"switch.matrix-42.sensor": "Projected onto the sewer kicker (Kicker Sewer) at the sewer opening. The opto pair sits below the playfield.",
+	"switch.matrix-43.sensor": "Projected onto the refrigerator popper (Kicker Sol2), which the opto pair watches.",
+	"device.auto-plunger.effect": "Projected onto the auto plunger object of the table.",
+	"device.refrigerator-popper.effect": "Projected onto the popper opening (Kicker Sol2). The coil hangs on a bracket below it.",
+	"device.power-crane.effect": "Projected onto the crane arm's mount (Primitive PCraneArm). The coil is the A-20099 Coil Assembly of the Moving Crane Assembly A-21523, which also carries the mount, arm and plunger (2-20).",
+	"device.scoop-down.effect": "Projected onto the left fork of the scoop (Primitive P_Fork1), which the script's ScoopDown handler moves.",
+	"device.scoop-up.effect": "Projected onto the left fork of the scoop (Primitive P_Fork1), which solenoid 21 raises again.",
+	"device.bus-diverter.effect": "Projected onto the diverter flap (Wall Sol6) that the coil turns.",
+	"device.trough.effect": "Projected onto the release kicker (Kicker BallRelease) at the front of the shooter lane, where the ejected ball arrives.",
+	"device.left-slingshot.effect": "Projected onto the slingshot rubber (Wall LeftSlingShot), beside the slot of the kicker arm.",
+	"device.right-slingshot.effect": "Projected onto the slingshot rubber (Wall RightSlingShot), beside the slot of the kicker arm.",
+	"device.move-dog.effect": "Projected onto the dog (Primitive Spike) that the coil moves.",
+	"device.dog-face-flasher.emitter": "Projected onto the dog-house kicker (Kicker DogHole). The table has no object for this bulb.",
 }
-SWITCH_PROJECTIONS = {
-	12: "Projected onto the movable Rebound Switch wall object (Wall.Switch12a, drag-point centroid): "
-	    "the retained script pulses switch 12 from the Switch12 and Switch12a wall hit handlers and there is "
-	    "no separate trigger object.",
-	31: "Projected onto the trough's own release kicker (Kicker BallRelease, table object center): the retained "
-	    "cvpmTrough helper (bsTrough) models switches 32-35 purely as an internal switch array with no separate "
-	    "playfield trigger object, and the trough-eject opto is pulsed in the same SolTrough handler that fires "
-	    "the BallRelease kicker.",
-	32: "Projected onto the trough's own release kicker (Kicker BallRelease, table object center); see switch 31.",
-	33: "Projected onto the trough's own release kicker (Kicker BallRelease, table object center); see switch 31.",
-	34: "Projected onto the trough's own release kicker (Kicker BallRelease, table object center); see switch 31.",
-	35: "Projected onto the trough's own release kicker (Kicker BallRelease, table object center); see switch 31.",
-	36: "Projected onto the sewer kicker (Kicker Sewer, table object center): the lock-up two-slot bank sits "
-	    "beside the sewer/scoop complex and the retained script models the two lock-up optos (36, 37) as part of "
-	    "the same ball stack helper as the sewer entries.",
-	37: "Projected onto the sewer kicker (Kicker Sewer, table object center); see switch 36.",
-	43: "Projected onto the refrigerator popper kicker (Kicker Sol2, table object center): switch 43 "
-	    "(Lock Jam) is the popper's internal position reported by the retained script's bsFridgePopper ball "
-	    "stack handling, and the fridge unit has no separate switch-43 trigger object.",
-}
+# Printed solenoid numbers of the outputs measured on the location drawing. Switches carry theirs in the identifier.
+MEASURED_NUMBERS = {"device.shooter-flasher.emitter": "25", "device.cars-flashers.emitter": "28"}
+GI_STRING_BLOCKER = (
+	"Which string a G.I. socket belongs to is not settled. The points are the lights the retained script switches with "
+	"this string, not measured sockets. Owner photographs of the wired underside contradict that split: the socket beside "
+	"one of the script's string-2 lights carries string 1's white-brown wire. Resolution path: photograph the playfield "
+	"in the ROM's T.6 G.I. test with one string lit at a time, or follow the brown and the orange wire pairs from J105 on a machine."
+)
 
-# Switches whose only retained VPX object sits below the playfield apron (y > 1) and cannot be
-# promoted to a validated playfield coordinate; their spatial key is omitted entirely. Switch 28
-# (Crane Down) has no separate playfield object (its only candidate is off-apron), and switch 42
-# (In The Sewer) likewise reports through the hidden sewer sink rather than a playfield trigger.
-UNRESOLVED_SWITCHES = {28, 42}
-
-SOLENOID_POSITIONS = {
-	1: [(0.955817, 0.956156)], 2: [(0.080396, 0.466650)],
-	3: [(0.539391, 0.038179)], 5: [(0.635057, 0.366176)],
-	6: [(0.784861, 0.124993)], 9: [(0.869354, 0.866385)],
-	10: [(0.226610, 0.725648)], 11: [(0.686888, 0.728451)],
-	16: [(0.927521, 0.277521)],
-	17: [(0.941736, 0.333218)], 19: [(0.459272, 0.807972)],
-	20: [(0.052521, 0.663853)], 21: [(0.635057, 0.366176)],
-	22: [(0.463120, 0.203393)], 23: [(0.267857, 0.011563)],
-	24: [(0.910189, 0.011563)], 26: [(0.721639, 0.306429)],
-	45: [(0.628838, 0.837541)], 46: [(0.628838, 0.837541)],
-	47: [(0.297535, 0.837518)], 48: [(0.297535, 0.837518)],
-}
-SOLENOID_PROJECTIONS = {
-	5: "Projected onto the fork-lift scoop's left fork arm (P_Fork1, table object center): solenoid 5 (Scoop "
-	    "Down) drives the fork arms down and the retained script's ScoopDown handler rotates P_Fork1/P_Fork2, "
-	    "which sit at the scoop mechanism (agreeing with the manual's Solenoid Locations drawing, 'Right side, "
-	    "middle, at the scoop mechanism').",
-	21: "Projected onto the fork-lift scoop's left fork arm (P_Fork1, table object center), co-located with "
-	    "solenoid 5: solenoid 21 (Scoop Up) raises the same fork arms the ScoopDown handler lowers.",
-	17: "Projected onto the dog-house kicker object (Kicker DogHole, table object center): solenoid 17 (Dog "
-	    "Face Flasher) is bound in the retained script only to the setflash channel (SolFlash17), with no "
-	    "separate playfield flasher object, so it is placed at the dog-house assembly.",
-	19: "Placed at the retained script's autofire flasher light (Light Sol19, table object center), which the "
-	    "script's SolCallBack(19) = vpmFlasher Sol19 drives.",
-	20: "Placed at the fridge flasher primitive (P_FridgeFlasher, table object center), which the script's "
-	    "SolFlash20 handler re-textures as the red dome flasher.",
-	23: "Placed at the back-left flasher primitive (P_BackLeftFlasher, table object center), which the "
-	    "script's SolFlash23 handler re-textures.",
-	24: "Placed at the back-right flasher primitive (P_BackRightFlasher, table object center), which the "
-	    "script's SolFlash24 handler re-textures.",
-	26: "Placed at the dog/scoop flasher primitive (P_DogScoopFlasher, table object center), which the "
-	    "script's SolFlash26 handler re-textures as the red dome flasher at the scoop.",
-	3: "Projected onto the crane arm's mount (Primitive PCraneArm, its stored position, 513.5/82.5 in table "
-	    "units; the arm mesh hangs off that pivot and the position is not a zeroed baked-mesh origin). The "
-	    "coil is the A-20099 Coil Assembly of the Moving Crane Assembly A-21523, which also carries the crane "
-	    "mount, arm and plunger (Wrecking Ball & Back Panel Assembly parts list, 2-20); the manual's Solenoid "
-	    "Locations drawing puts the Power Crane callout at that assembly on the top edge, right of center. The "
-	    "arm primitive is a render toy with no collision object, so this is a projection onto the assembly, not "
-	    "an observed coil position.",
-	16: "Projected onto the dog-house spike object (Primitive Spike, table object center): solenoid 16 (Move "
-	    "Dog) drives the spike arm that the retained script's SpikeTimer animates.",
-}
-
-# GI address 0 is the retained script's GIString1 collection plus the six bloom lights (GI22-GI27);
-# GI address 1 is GIString2. GI addresses 2-4 are backbox strings with no playfield coordinate.
-GI_POSITIONS = {
-	0: [
-		(0.814732, 0.774690), (0.703388, 0.816898), (0.704438, 0.756135), (0.767332, 0.798797),
-		(0.724265, 0.709066), (0.217371, 0.756652), (0.151326, 0.799750), (0.103926, 0.775643),
-		(0.219013, 0.817761), (0.197545, 0.709583), (0.084559, 0.423219), (0.850315, 0.529140),
-		(0.067752, 0.584644), (0.855567, 0.598520), (0.860819, 0.354764), (0.695252, 0.763266),
-		(0.760611, 0.805614), (0.691517, 0.824116), (0.225597, 0.762444), (0.160238, 0.804792),
-		(0.229332, 0.823294), (0.464810, 0.939524), (0.033789, 0.111505), (0.275307, 0.067376),
-		(0.658750, 0.067376), (0.738426, 0.205793), (0.924337, 0.307026), (0.828062, 0.030738),
-	],
-	1: [(0.257878, 0.137373), (0.670693, 0.139223), (0.163340, 0.253006), (0.746324, 0.216235)],
-}
-
-LAMP_POSITIONS = {
-	11: [(0.310346, 0.190316)], 12: [(0.363392, 0.170080)], 13: [(0.382300, 0.144641)],
-	14: [(0.537499, 0.144756)], 15: [(0.567961, 0.168692)], 16: [(0.600787, 0.192050)],
-	17: [(0.866592, 0.680168)], 18: [(0.790174, 0.672282)],
-	21: [(0.777390, 0.504262)], 22: [(0.777873, 0.532842)], 23: [(0.775468, 0.559949)],
-	24: [(0.177642, 0.559586)], 25: [(0.179659, 0.532219)], 26: [(0.179134, 0.503888)],
-	27: [(0.741641, 0.637150)], 28: [(0.681226, 0.679178)],
-	31: [(0.464543, 0.423198)], 32: [(0.467169, 0.376133)], 33: [(0.464281, 0.320788)],
-	34: [(0.463206, 0.267443)], 35: [(0.277128, 0.523908)], 36: [(0.344312, 0.514979)],
-	37: [(0.419197, 0.512368)], 38: [(0.491151, 0.514842)],
-	41: [(0.257679, 0.359881)], 42: [(0.292096, 0.406843)], 43: [(0.316431, 0.441948)],
-	44: [(0.338191, 0.473491)], 45: [(0.241812, 0.677948)], 46: [(0.193535, 0.636394)],
-	47: [(0.194538, 0.604101)], 48: [(0.288115, 0.573656)],
-	51: [(0.149665, 0.387251)], 52: [(0.185297, 0.427775)], 53: [(0.060174, 0.680701)],
-	54: [(0.137248, 0.671051)], 55: [(0.464239, 0.870375)], 57: [(0.308598, 0.761723)],
-	58: [(0.309862, 0.788714)],
-	61: [(0.532905, 0.588506)], 62: [(0.542054, 0.535797)], 63: [(0.598319, 0.493097)],
-	64: [(0.635694, 0.431067)], 65: [(0.615833, 0.462640)], 66: [(0.213663, 0.458859)],
-	67: [(0.218045, 0.748307)], 68: [(0.560870, 0.735777)],
-	71: [(0.608493, 0.602832)], 72: [(0.630247, 0.580573)], 73: [(0.667579, 0.547601)],
-	74: [(0.702285, 0.514389)], 75: [(0.753409, 0.471492)], 76: [(0.588535, 0.394694)],
-	77: [(0.660846, 0.390995)], 78: [(0.701554, 0.749743)],
-	86: [(0.465988, 0.139605)],
-}
-# Lamps without a playfield placement in the retained table: 56 and 87 are printed Not Used; 81-85 are
-# insert-panel lamps with no playfield Light object; 88 is the cabinet start button.
-LAMP_POSITIONS_UNUSED_OR_BACKBOX = {56, 81, 82, 83, 84, 85, 87, 88}
-
-GI_STRING1_OBJECTS = {1, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 18, 21}
-GI_STRING2_OBJECTS = {16, 17, 19, 20}
 
 def _file_sha256(path: Path) -> str:
 	digest = hashlib.sha256()
@@ -605,25 +499,136 @@ def slug(value: str) -> str:
 	return re.sub(r"[^a-z0-9]+", "-", value.casefold()).strip("-") or "unnamed"
 
 
-def provenance(*source_refs: str) -> dict[str, Any]:
-	return {"status": "validated", "source_refs": list(source_refs)}
+def provenance(*source_refs: str, status: str = "validated") -> dict[str, Any]:
+	return {"status": status, "source_refs": list(source_refs)}
 
 
-def located(identifier: str, role: str, positions: list[tuple[float, float]], *source_refs: str) -> dict[str, Any]:
-	placements = []
-	for index, (x, y) in enumerate(positions, start=1):
-		suffix = f".{index}" if len(positions) > 1 else ""
-		placements.append(
-			{
-				"id": f"{identifier}.{role}{suffix}",
-				"role": role,
-				"space": "playfield",
-				"x": x,
-				"y": y,
-				"provenance": provenance(*source_refs),
-			}
-		)
-	return {"status": "validated", "placements": placements}
+class Geometry:
+	"""Every playfield position with the evidence behind it.
+
+	A position is validated only when a check that could have failed supports it: its own callout on a factory
+	location drawing, or a read of the underside photograph that the control points enclose. Everything else is
+	observed, also a point measured on a drawing and a part known only from its place in a bank. A callout that disagrees must be explained in the seed.
+	"""
+
+	def __init__(self, seed: dict[str, Any] | None = None, callouts: dict[str, Any] | None = None, fits: dict[str, Any] | None = None) -> None:
+		self.seed = seed or load_json(POSITIONS_PATH)
+		self.callouts = callouts or load_json(CALLOUTS_PATH)
+		self.fits = fits or load_json(PHOTOGRAPH_FITS_PATH)
+		self.entries = self.seed["placements"]
+		controls = [(tuple(item["pixel"]), self._table_point(item)) for item in self.fits["controls"]]
+		self.homography = photo_fit.fit(controls)
+		offsets = photo_fit.leave_one_out(controls)
+		if max(offsets) > self.fits["check_limit"]:
+			raise RuntimeError(f"Junk Yard photograph controls do not fit: {max(offsets)}")
+		self.control_offsets = {item["object"]: offset for item, offset in zip(self.fits["controls"], offsets)}
+		self.outline = photo_fit.convex_hull(pixel for pixel, _ in controls)
+		self.points = {identifier: self._point(identifier) for identifier in self.entries}
+		self.decisions = drawing_callouts.evaluate(self.callouts, self.points, self.callouts["limit"])
+		self.basis = {identifier: self._basis(identifier) for identifier in self.entries}
+
+	@staticmethod
+	def _table_point(entry: dict[str, Any]) -> tuple[float, float]:
+		return round(entry["raw"][0] / TABLE_WIDTH, 6), round(entry["raw"][1] / TABLE_HEIGHT, 6)
+
+	def photographed(self, pixel: list[int]) -> tuple[float, float]:
+		x, y = photo_fit.apply(self.homography, pixel)
+		return round(x, 3), round(y, 3)
+
+	def _point(self, identifier: str) -> tuple[float, float]:
+		entry = self.entries[identifier]
+		if "shares" in entry:
+			return self._point(entry["shares"])
+		if "photo_measurement" in entry:
+			return self.photographed(self.fits["reads"][entry["photo_measurement"]]["pixel"])
+		if "drawing_measurement" in entry:
+			return drawing_callouts.measured(self.callouts, identifier)
+		return self._table_point(entry)
+
+	def _basis(self, identifier: str) -> list[dict[str, Any]]:
+		entry = self.entries[identifier]
+		if "shares" in entry:
+			return self._basis(entry["shares"])
+		here, basis = self.points[identifier], []
+		decision = self.decisions["placements"].get(identifier)
+		if decision and decision["agrees"]:
+			basis.append({"kind": "drawing_callout", "page": decision["page"], "label": decision["label"], "offset": max(decision["control_offset"], decision["callout_offset"]), "checks": True})
+		elif decision and decision["read"] is not None and "drawing_disagrees" not in entry:
+			raise RuntimeError(f"Junk Yard drawing callout disagrees without an explanation: {identifier}")
+		if entry.get("object") in self.control_offsets:
+			basis.append({"kind": "photographed_control", "offset": round(self.control_offsets[entry["object"]], 4), "checks": True})
+		for key in ("photo_check", "photo_measurement"):
+			if key not in entry:
+				continue
+			read = self.fits["reads"][entry[key]]
+			if identifier not in read["parts"]:
+				raise RuntimeError(f"Junk Yard photograph read belongs to another part: {identifier} {entry[key]}")
+			enclosed = photo_fit.inside(read["pixel"], self.outline)
+			if enclosed == bool(read.get("beyond_controls")):
+				raise RuntimeError(f"Junk Yard photograph read is on the other side of its control outline: {entry[key]}")
+			offset = photo_fit.distance(self.photographed(read["pixel"]), here)
+			if offset > self.fits["check_limit"]:
+				raise RuntimeError(f"Junk Yard photograph check failed: {identifier} {offset}")
+			basis.append({"kind": key, "read": entry[key], "offset": round(offset, 4), "enclosed": enclosed, "checks": enclosed})
+		if "drawing_measurement" in entry:
+			measurement = self.callouts["measurements"][identifier]
+			if not measurement["page"] == entry["drawing_measurement"] == ("2-35" if identifier.startswith("switch.") else "2-39"):
+				raise RuntimeError(f"Junk Yard drawing measurement is on another page: {identifier}")
+			family = re.sub(r"\.\d+$", "", identifier)
+			for other, point in self.points.items():
+				if other != identifier and re.sub(r"\.\d+$", "", other) == family and photo_fit.distance(point, here) <= self.callouts["limit"]:
+					raise RuntimeError(f"Junk Yard drawing measurement takes the callout of another part of the device: {identifier} {other}")
+			outline = photo_fit.convex_hull(tuple(control["pixel"]) for control in self.callouts["pages"][measurement["page"]]["controls"])
+			basis.append({"kind": "drawing_measurement", "page": measurement["page"], "extrapolated": not photo_fit.inside(measurement["pixel"], outline), "checks": False})
+		if "evidence" in entry:
+			basis.append({**entry["evidence"], "checks": False})
+		return basis
+
+	def status(self, identifier: str) -> str:
+		return "validated" if "undecided" not in self.entries[identifier] and any(item["checks"] for item in self.basis[identifier]) else "observed"
+
+	def refs(self, identifier: str) -> list[str]:
+		entry = self.entries[identifier]
+		entry = self.entries[entry["shares"]] if "shares" in entry else entry
+		refs = [VPX_TABLE_SOURCE] if "raw" in entry else []
+		for item in self.basis[identifier]:
+			refs += {
+				"drawing_callout": [MANUAL_SOURCE, CALLOUT_SOURCE], "drawing_measurement": [MANUAL_SOURCE, CALLOUT_SOURCE],
+				"photographed_control": [UNDERSIDE_SOURCE], "photo_check": [UNDERSIDE_SOURCE], "photo_measurement": [UNDERSIDE_SOURCE],
+				"target_bank": [MANUAL_SOURCE, UNDERSIDE_SOURCE],
+			}[item["kind"]]
+		return list(dict.fromkeys(refs))
+
+	def located(self, identifier: str, role: str) -> dict[str, Any]:
+		base = f"{identifier}.{role}"
+		names = sorted((name for name in self.entries if name == base or name.startswith(f"{base}.")), key=lambda name: int(name[len(base) + 1:] or 0))
+		if not names:
+			raise RuntimeError(f"Junk Yard device has no position: {base}")
+		placements = [
+			{"id": name, "role": role, "space": "playfield", "x": self.points[name][0], "y": self.points[name][1], "provenance": provenance(*self.refs(name), status=self.status(name))}
+			for name in names
+		]
+		return {"status": "validated" if all(self.status(name) == "validated" for name in names) else "observed", "placements": placements}
+
+	def notes(self, identifier: str, role: str) -> str:
+		texts = []
+		for name, entry in self.entries.items():
+			if name == f"{identifier}.{role}" or name.startswith(f"{identifier}.{role}."):
+				texts += [PROJECTIONS[name]] if name in PROJECTIONS else []
+				texts += [entry["evidence"]["text"]] if "evidence" in entry else []
+				texts += [entry["drawing_disagrees"]] if "drawing_disagrees" in entry else []
+		return " ".join(dict.fromkeys(texts))
+
+
+GEOMETRY = Geometry()
+
+
+def place(extra: dict[str, Any], identifier: str, role: str) -> None:
+	extra["spatial"] = GEOMETRY.located(identifier, role)
+	notes = GEOMETRY.notes(identifier, role)
+	if notes:
+		physical = extra["physical"]
+		physical["notes"] = f"{physical.get('notes', '')} {notes}".strip()
 
 
 def not_applicable(reason: str, *source_refs: str) -> dict[str, Any]:
@@ -858,6 +863,62 @@ def source_records() -> list[dict[str, Any]]:
 			"license": "NOASSERTION",
 			"attribution": "vpxtool extraction",
 		},
+		{
+			"id": CALLOUT_SOURCE,
+			"kind": "human_review",
+			"uri": "internal:tools/seeds/williams/junkyard-1996-callouts.json",
+			"sha256": _file_sha256(CALLOUTS_PATH),
+			"locator": (
+				"Every callout of the switch, lamp and solenoid location drawings (printed pages 2-35, 2-37 and 2-39), read by an "
+				"independent reader, with the control points of each page. Page renders and reads are retained in "
+				"external:pinmame-review-artifacts/junkyard-1996/callout-check, manifest SHA-256 "
+				f"{GEOMETRY.callouts['retained_artifacts']['manifest_sha256']}."
+			),
+			"license": "NOASSERTION",
+			"attribution": "PinMAME game definitions contributors",
+		},
+		{
+			"id": UNDERSIDE_SOURCE,
+			"kind": "human_review",
+			"uri": GEOMETRY.fits["photograph"]["page"],
+			"original_filename": GEOMETRY.fits["photograph"]["file"],
+			"sha256": GEOMETRY.fits["photograph"]["sha256"],
+			"acquired_at": GEOMETRY.fits["photograph"]["acquired_at"],
+			"locator": (
+				"Underside of a bare production playfield with its lamp boards and sockets, Pinside post 3651580. Retained in "
+				"external:pinmame-review-artifacts/junkyard-1996/photos. An independent reader listed its sockets, slots and holes "
+				f"(folder underside-check, manifest SHA-256 {EVIDENCE_FOLDERS['underside-check']}); the reads and the control points are "
+				"in tools/seeds/williams/junkyard-1996-photograph-fits.json."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Pinside member, post 3651580",
+			"rights": "NOASSERTION",
+		},
+		{
+			"id": PHOTOS_SOURCE,
+			"kind": "human_review",
+			"uri": "https://pinside.com/pinball/forum/topic/junkyard-early-proto-playfield-swap-and-full-restoration",
+			"sha256": EVIDENCE_FOLDERS["photos"],
+			"acquired_at": GEOMETRY.fits["photograph"]["acquired_at"],
+			"locator": (
+				"Photographs of a Junk Yard playfield swap, retained in external:pinmame-review-artifacts/junkyard-1996/photos. The "
+				"digest is that folder's manifest; sources.json there names the post of each file."
+			),
+			"license": "NOASSERTION",
+			"attribution": "Pinside members",
+			"rights": "NOASSERTION",
+			"excerpts": [
+				{
+					"id": "excerpt-junkyard.owner-photographs",
+					"locator": "What the cited photographs show",
+					"path": PHOTOS_EXCERPT_PATH,
+					"sha256": _file_sha256(ROOT / PHOTOS_EXCERPT_PATH),
+					"method": "manual",
+					"transcribed_by": "curator, from the independent readers' lists and the photographs",
+					"reviewed": True,
+				},
+			],
+		},
 	] + [
 		{
 			"id": source_id,
@@ -1013,25 +1074,33 @@ def input_devices() -> list[dict[str, Any]]:
 					physical["location"] = "cabinet interior" if address != 13 else "cabinet"
 					if address == 22:
 						extra["initial_active"] = True
-				elif address in UNRESOLVED_SWITCHES:
-					pass  # spatial intentionally omitted; raw VPX object sits below the playfield apron
-				elif address in SWITCH_PROJECTIONS:
-					extra["spatial"] = located(identifier, "sensor", SWITCH_POSITIONS[address], VPX_TABLE_SOURCE, MANUAL_SOURCE)
 				else:
-					extra["spatial"] = located(identifier, "sensor", SWITCH_POSITIONS[address], VPX_TABLE_SOURCE)
+					if address == 12:
+						physical["quantity"] = 2
+						physical["notes"] += (
+							" The Switch Locations drawing shows two rebound switches, one in the inner lane wall and one at the left "
+							"post triangle, and the script pulses 12 from the rubber at each of them (Switch12 and Switch12a)."
+						)
+					if address in {51, 52}:
+						physical["quantity"] = 2
+						physical["notes"] += (
+							" The two placements are the holes on either side of the arm slot; the parts list prints a kick switch "
+							"(A-17800) and a score switch (A-17794) for the slingshot and does not say which sits in front."
+						)
+					place(extra, identifier, "sensor")
 			items.append(_device(identifier, label, kind, "pinmame.input.switch", address, availability, refs, **extra))
 
 	flipper_inputs = {
-		111: ("Lower Right Flipper EOS", "internal.flipper.lower.right.eos", "used", False, "leaf", "SW-1A-194", True, [(0.628838, 0.837541)]),
-		112: ("Lower Right Flipper Button", "flipper.lower.right.button", "used", True, "opto", "A-17316", True, None),
-		113: ("Lower Left Flipper EOS", "internal.flipper.lower.left.eos", "used", False, "leaf", "SW-1A-194", True, [(0.297535, 0.837518)]),
-		114: ("Lower Left Flipper Button", "flipper.lower.left.button", "used", True, "opto", "A-17316", True, None),
-		115: ("Spinner", "playfield.spinner", "used", False, "leaf", "5647-12693-24", True, [(0.933303, 0.505121)]),
-		116: ("Not Fitted Upper Right Flipper Button", "internal.unfitted.flipper-button", "unused", True, "opto", None, True, None),
-		117: ("Not Used Upper Left Flipper EOS", "internal.unused.flipper", "unused", None, "leaf", None, True, None),
-		118: ("Not Fitted Upper Left Flipper Button", "internal.unfitted.flipper-button", "unused", True, "opto", None, True, None),
+		111: ("Lower Right Flipper EOS", "internal.flipper.lower.right.eos", "used", False, "leaf", "SW-1A-194", True),
+		112: ("Lower Right Flipper Button", "flipper.lower.right.button", "used", False, "opto", "A-17316", True),
+		113: ("Lower Left Flipper EOS", "internal.flipper.lower.left.eos", "used", False, "leaf", "SW-1A-194", True),
+		114: ("Lower Left Flipper Button", "flipper.lower.left.button", "used", False, "opto", "A-17316", True),
+		115: ("Spinner", "playfield.spinner", "used", False, "leaf", "5647-12693-24", True),
+		116: ("Not Fitted Upper Right Flipper Button", "internal.unfitted.flipper-button", "unused", False, "opto", None, True),
+		117: ("Not Used Upper Left Flipper EOS", "internal.unused.flipper", "unused", None, "leaf", None, True),
+		118: ("Not Fitted Upper Left Flipper Button", "internal.unfitted.flipper-button", "unused", False, "opto", None, True),
 	}
-	for address, (label, role, availability, normally_closed, switch_type, part_number, keep_wiring, position) in flipper_inputs.items():
+	for address, (label, role, availability, normally_closed, switch_type, part_number, keep_wiring) in flipper_inputs.items():
 		wire, connection = FLIPPER_SWITCH_WIRING[address]
 		location = (
 			"cabinet flipper button" if role.endswith(".button") or role == "internal.unfitted.flipper-button"
@@ -1076,8 +1145,9 @@ def input_devices() -> list[dict[str, Any]]:
 		elif switch_type == "opto":
 			notes += (
 				" The switch matrix's Fliptronic block shades this position as an opto that is typically "
-				"closed. WPC-95 reads the flipper column through WPC_FLIPPERSW95 with a hardware "
-				"inversion, so the public switch state is already normalized."
+				"closed. That is the resting opto beam. WPC-95 reads the flipper column inverted and outside "
+				"the matrix mask, so the contact the CPU sees is open until the button is pressed, and the "
+				"public switch state is already normalized."
 			)
 		physical["notes"] = notes
 		extra: dict[str, Any] = {
@@ -1099,8 +1169,7 @@ def input_devices() -> list[dict[str, Any]]:
 			if role.endswith(".button"):
 				extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 			else:
-				refs_for_location = (VPX_TABLE_SOURCE, MANUAL_SOURCE) if address in {111, 113} else (VPX_TABLE_SOURCE,)
-				extra["spatial"] = located(f"switch.generic-{address}", "sensor", position, *refs_for_location)
+				place(extra, f"switch.generic-{address}", "sensor")
 		items.append(
 			_device(
 				f"switch.generic-{address}",
@@ -1183,20 +1252,8 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				bulbs, quantity, _playfield_emitters = FLASHER_QTY[address]
 				physical["quantity"] = quantity
 				notes += f" Printed flashlamp complement: {bulbs}."
-				if address not in SOLENOID_POSITIONS and address not in SOLENOID_PROJECTIONS and address != 18:
-					notes += (
-						" No retained playfield coordinate is available for this flasher in the current "
-						"extraction, so it is left unresolved rather than assigned a false position."
-					)
 			if address in SOLENOID_CALLBACKS:
 				notes += f" Retained script callback/driver: {SOLENOID_CALLBACKS[address]}."
-			if address == 15:
-				notes += (
-					" The Solenoid Locations page carries a `**IN BACKBOX` footnote on item 15 (Hold Crane) "
-					"while the same page's playfield drawing also runs a callout into the crane mechanism, so "
-					"the physical plane of the hold-crane is not fully settled; it is left unresolved pending "
-					"that reconciliation rather than assigned a coordinate."
-				)
 			if address in {45, 46, 47, 48}:
 				notes += (
 					" PinMAME's public lower-flipper addresses are 45-48 while the printed table numbers the "
@@ -1211,8 +1268,6 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 					"circuit rows both print NOT USED for the upper flipper positions, and jyGameData's "
 					"FLIP_SOL(FLIP_L) never routes these four addresses through any flipper-coil path."
 				)
-			if address in SOLENOID_PROJECTIONS:
-				notes += " " + SOLENOID_PROJECTIONS[address]
 			physical["notes"] = notes
 
 			wiring: dict[str, Any] = {"board": "WPC-95 power driver board", "driver_transistor": wiring_data["driver_transistor"]}
@@ -1240,14 +1295,15 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 			elif address == 18:
 				extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
-			elif address == 15:
-				pass  # hold-crane projection anchor sits below the playfield apron; spatial omitted
-			elif address in SOLENOID_PROJECTIONS:
-				extra["spatial"] = located(identifier, role, SOLENOID_POSITIONS[address], VPX_TABLE_SOURCE, MANUAL_SOURCE)
-			elif address in SOLENOID_POSITIONS:
-				extra["spatial"] = located(identifier, role, SOLENOID_POSITIONS[address], VPX_TABLE_SOURCE)
 			else:
-				pass  # no coordinate or projection; spatial omitted so the device is honestly unresolved
+				if address in {27, 28}:
+					physical["notes"] += (
+						" The location drawing fixes the area. Several sockets of the same size sit there on the underside of the "
+						"playfield, and no retained photograph shows which one this circuit feeds."
+					)
+				if address == 25:
+					physical["notes"] += " The position is read from the location drawing, which prints the bulb beside the shooter lane; the table has no object for it."
+				place(extra, identifier, role)
 			refs = (MANUAL_SOURCE, CORE_SOURCE)
 			if address in SOLENOID_CALLBACKS:
 				refs = (MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE)
@@ -1329,13 +1385,13 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				notes += " The Lamp Locations page footnotes this lamp as located on the insert panel and it has no playfield drawing icon."
 			if address == 86:
 				notes += (
-					" The Lamp Locations page footnotes this lamp as an insert-panel lamp, but the same "
-					"page's playfield drawing runs a leader from badge 86 into the on-playfield crane "
-					"mechanism, and the retained table models a Lamp86 Light object on the playfield. The "
-					"manual disagrees with itself; recorded as conflict.junkyard.lamp-86-plane."
+					" The Lamp Locations page marks this row with the asterisk for insert-panel lamps. That is a misprint: the "
+					"row prints the #44 bulb and holder A-17835 of a playfield lamp where the real insert-panel rows print "
+					"dashes, the page's drawing points at the crane arrow insert, and owner photographs show that insert in the "
+					"playfield and its socket below it."
 				)
-			if address not in LAMP_POSITIONS and not unused and address not in {81, 82, 83, 84, 85, 86, 87, 88}:
-				notes += " No playfield Light object exists in the retained table for this address."
+			if address in {67, 78}:
+				notes += " The two bulbs shine up through the two holes behind the slingshot."
 			physical["notes"] = notes
 
 			drive_wire, drive_connection, column_driver = LAMP_COLUMN_WIRING[column]
@@ -1368,8 +1424,7 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE)
 			else:
 				availability = "used"
-				position = LAMP_POSITIONS[address]
-				extra["spatial"] = located(identifier, "emitter", position, VPX_TABLE_SOURCE)
+				place(extra, identifier, "emitter")
 			items.append(
 				_device(
 					identifier,
@@ -1378,7 +1433,7 @@ def lamp_outputs() -> list[dict[str, Any]]:
 					"pinmame.output.lamp",
 					address,
 					availability,
-					(MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE),
+					(MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE, *((PHOTOS_SOURCE, UNDERSIDE_SOURCE) if address == 86 else ())),
 					**extra,
 				)
 			)
@@ -1390,17 +1445,17 @@ def gi_outputs() -> list[dict[str, Any]]:
 		identifier = f"gi.string-{address + 1}"
 		notes = f"Printed general-illumination string {address + 1:02d} ({label})."
 		extra: dict[str, Any] = {}
-		if address in GI_POSITIONS:
+		if address in {0, 1}:
 			notes += (
-				" The manual prints no per-string bulb count, so the physical quantity and every emitter "
-				"coordinate come from the retained table's GI emitter collection for this string as bound by "
-				"the retained script's UpdateGI dispatch (GI address 0 drives collection GIString1 plus the "
-				"six bloom lights GI22-GI27; GI address 1 drives GIString2)."
+				" The manual prints no per-string bulb count. The points come from the retained "
+				"table's light collection for this string, as bound by the script's UpdateGI dispatch (GI address 0 "
+				"drives collection GIString1 plus the six bloom lights GI22-GI27; GI address 1 drives GIString2). "
+				+ GI_STRING_BLOCKER
 			)
 			if address == 0:
 				notes += " GIString1 contains 22 named members (including the Light1-Light5/Light41 apron lights); all are included."
-			extra["spatial"] = located(identifier, "emitter", GI_POSITIONS[address], VPX_TABLE_SOURCE)
-			extra["physical"] = {"notes": notes, "quantity": len(GI_POSITIONS[address])}
+			extra["physical"] = {"notes": notes}
+			place(extra, identifier, "emitter")
 		else:
 			if address == 2:
 				notes += (
@@ -1436,7 +1491,7 @@ def gi_outputs() -> list[dict[str, Any]]:
 				"pinmame.output.gi",
 				address,
 				"used",
-				(MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE),
+				(MANUAL_SOURCE, VPX_SCRIPT_SOURCE, CORE_SOURCE, *((PHOTOS_SOURCE,) if address in {0, 1} else ())),
 				aliases=[
 					{"namespace": "pinmame.gi", "value": str(address)},
 					{"namespace": "manual.address", "value": f"{address + 1:02d}"},
@@ -1559,7 +1614,7 @@ def mechanisms() -> list[dict[str, Any]]:
 			"popper to eject a captured ball back to the playfield.",
 			[
 				("entry", "Ball in refrigerator popper", [sw(37)], "Popper entry position."),
-				("stack-1", "Lock Up 2", [sw(36)], "Shared lock/scoop position."),
+				("stack-1", "Lock Up 2", [sw(36)], "Second ball held in the refrigerator lock."),
 				("stack-2", "Lock Jam", [sw(43)], "Popper internal position."),
 			],
 			VPX_SCRIPT_SOURCE, MANUAL_SOURCE, CORE_SOURCE,
@@ -1615,9 +1670,8 @@ def mechanisms() -> list[dict[str, Any]]:
 			"other",
 			[],
 			[sw(11), sw(12)],
-			"Toaster Gun (switch 11) and Rebound Switch (switch 12, part A-17794) form the left-side upper "
-			"features; the retained script pulses switch 12 from both the Switch12 and Switch12a wall hit "
-			"handlers.",
+			"The Toaster Gun (switch 11) is a target beside the scoop. Two rebound switches at the left lane share "
+			"switch 12 (part A-17794); the retained script pulses it from the rubber at each of them.",
 			[
 				("gun", "Toaster Gun switch", [sw(11)], "Toaster-gun target."),
 				("rebound", "Rebound Switch", [sw(12)], "Rebound switch (two positions, A-17794)."),
@@ -1657,7 +1711,7 @@ def mechanisms() -> list[dict[str, Any]]:
 			"other",
 			[output_id("Left Slingshot"), output_id("Right Slingshot")],
 			[sw(51), sw(52)],
-			"Each slingshot assembly has a combined kick/score switch (SW-1A-204 kick with SW-1A-205 score); "
+			"Each slingshot assembly has a kick switch (A-17800) and a score switch (A-17794); "
 			"the retained script's LeftSlingShot_Slingshot/RightSlingShot_Slingshot handlers pulse switches 51 "
 			"and 52 while coils 10/11 articulate the arms.",
 			[
@@ -1762,7 +1816,7 @@ def build() -> dict[str, Any]:
 		},
 		"coverage": {
 			"status": "partial",
-			"missing": ["spatial_placement", "unresolved_conflicts"],
+			"missing": ["spatial_placement"],
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
@@ -1787,27 +1841,7 @@ def build() -> dict[str, Any]:
 		"relationships": relationships(),
 		"sources": source_records(),
 		"knowledge": {"path": "knowledge/williams/junkyard-1996.md", "status": "complete"},
-		"conflicts": [
-			{
-				"id": "conflict.junkyard.lamp-86-plane",
-				"status": "unresolved",
-				"description": (
-					"Lamp 86 (Gen. Crane) sits on an unresolved physical plane. The manual's own Lamp "
-					"Locations page (2-37) disagrees with itself: the footnote asterisks items 81-86 as "
-					"\"located on the insert panel\", but the same page's playfield line drawing runs a "
-					"leader from a margin badge 86 into the on-playfield crane mechanism at the top of the "
-					"playfield. The "
-					"retained table models a Lamp86 Light object on the playfield, which agrees with the "
-					"drawing's crane placement but not with the insert-panel footnote. The transcription "
-					"records both facts without picking a side. The definition places lamp 86 on the "
-					"playfield from the retained table and notes the conflict. Resolution path: a "
-					"photograph of an unrestored machine with the Gen. Crane lamp lit, or the insert-panel/"
-					"crane assembly lamp wiring, to confirm which physical plane the #44 socket sits on."
-				),
-				"path": "outputs[binding.device=86]",
-				"source_refs": ["manual.williams.junkyard.1996", "vpx-table.junkyard-mfuegemann"],
-			},
-		],
+		"conflicts": [],
 	}
 	identifiers = [device["id"] for device in definition["inputs"] + definition["outputs"]]
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
@@ -1817,46 +1851,25 @@ def build() -> dict[str, Any]:
 
 
 def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
-	located_inputs: list[int] = []
-	not_applicable_inputs: dict[str, list[int]] = {}
-	unresolved_inputs: list[int] = []
-	for device in definition["inputs"]:
-		address = int(device["binding"]["device"])
-		spatial = device.get("spatial")
-		if spatial is None:
-			unresolved_inputs.append(address)
-		elif spatial["status"] == "not_applicable":
-			not_applicable_inputs.setdefault(spatial["reason"], []).append(address)
-		else:
-			located_inputs.append(address)
-	located_outputs: list[dict[str, Any]] = []
-	not_applicable_outputs: dict[str, list[dict[str, Any]]] = {}
-	unresolved_outputs: list[dict[str, Any]] = []
-	placement_count = 0
-	for device in definition["outputs"]:
-		binding = {"group": device["binding"]["group"], "address": int(device["binding"]["device"])}
-		spatial = device.get("spatial")
-		if spatial is None:
-			unresolved_outputs.append(binding)
-			continue
-		if spatial["status"] == "not_applicable":
-			not_applicable_outputs.setdefault(spatial["reason"], []).append(binding)
-		else:
-			placement_count += len(spatial["placements"])
-			located_outputs.append(binding)
-	for device in definition["inputs"]:
-		spatial = device.get("spatial")
-		if spatial is not None and spatial["status"] != "not_applicable":
-			placement_count += len(spatial["placements"])
+	placements = [
+		(device, placement)
+		for device in definition["inputs"] + definition["outputs"]
+		for placement in (device.get("spatial") or {}).get("placements", [])
+	]
+	by_status = {status: sorted(placement["id"] for _, placement in placements if placement["provenance"]["status"] == status) for status in ("validated", "observed")}
+	not_applicable_devices: dict[str, list[str]] = {}
+	for device in definition["inputs"] + definition["outputs"]:
+		if device["spatial"]["status"] == "not_applicable":
+			not_applicable_devices.setdefault(device["spatial"]["reason"], []).append(device["id"])
 	return {
 		"format": "pinmame-spatial-blockers",
 		"version": 1,
 		"machine_id": definition["machine"]["id"],
-		"status": "validated",
+		"status": "partial",
 		"blockers": [
-			"Lamp 86 (Gen. Crane) sits on a disputed physical plane, and the crane-related sensors carry "
-			"documented projections rather than surveyed coordinates; several GI and flasher devices sit on "
-			"backbox/insert-panel circuits with no playfield placement. See the promotion decision.",
+			"G.I. strings 1 and 2: " + GI_STRING_BLOCKER,
+			"Flashers 27 and 28: the drawing fixes the area, but not which of the sockets there each circuit feeds. Resolution path: a photograph of the rear underside with the BLU-ORG and BLU-YEL drive wires readable, or the ROM's flasher test on a machine.",
+			"The other observed positions have no check that could have failed: their drawing callout ends beside the part, the drawing gives the position itself, or the photograph's control points do not enclose them. Resolution path: a photograph of the wired underside of the front and rear ends of the playfield, square to the board.",
 		],
 		"coordinate_convention": {
 			"space": "playfield",
@@ -1878,108 +1891,180 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"embedded_script_sha256": SCRIPT_SHA256,
 			"manual_sha256": MANUAL_SHA256,
 			"table_sha256": TABLE_SHA256,
+			"positions_seed_sha256": _file_sha256(POSITIONS_PATH),
+			"photograph_fits_seed_sha256": _file_sha256(PHOTOGRAPH_FITS_PATH),
 		},
-		"placement_count": placement_count,
-		"resolved_input_addresses": sorted(located_inputs),
-		"resolved_output_bindings": sorted(located_outputs, key=lambda item: (item["group"], item["address"])),
-		"not_applicable_inputs": {reason: sorted(addresses) for reason, addresses in sorted(not_applicable_inputs.items())},
-		"not_applicable_outputs": {
-			reason: sorted(bindings, key=lambda item: (item["group"], item["address"]))
-			for reason, bindings in sorted(not_applicable_outputs.items())
+		"placement_count": len(placements),
+		"placements_by_status": by_status,
+		"basis": {identifier: GEOMETRY.basis[identifier] for _, placement in placements for identifier in [placement["id"]]},
+		"drawing_callouts": drawing_callouts.summary(GEOMETRY.callouts, GEOMETRY.decisions, "tools/seeds/williams/junkyard-1996-callouts.json", _file_sha256(CALLOUTS_PATH)),
+		"photograph": {
+			"source_ref": UNDERSIDE_SOURCE,
+			"controls": len(GEOMETRY.fits["controls"]),
+			"control_leave_one_out_max": round(max(GEOMETRY.control_offsets.values()), 4),
+			"check_limit": GEOMETRY.fits["check_limit"],
 		},
-		"unresolved_input_addresses": sorted(unresolved_inputs),
-		"unresolved_output_bindings": sorted(unresolved_outputs, key=lambda item: (item["group"], item["address"])),
-		"projections": [
-			{"group": "pinmame.input.switch", "address": address, "reason": reason}
-			for address, reason in sorted(SWITCH_PROJECTIONS.items())
-		] + [
-			{"group": "pinmame.input.switch", "address": 111, "reason": "Lower Right Flipper EOS projected onto the retained table's own flipper pivot center; no separate EOS contact object exists in the extraction."},
-			{"group": "pinmame.input.switch", "address": 113, "reason": "Lower Left Flipper EOS projected onto the retained table's own flipper pivot center; no separate EOS contact object exists in the extraction."},
-		] + [
-			{"group": "pinmame.output.solenoid", "address": address, "reason": reason}
-			for address, reason in sorted(SOLENOID_PROJECTIONS.items())
+		"photographed_gi_sockets": [
+			{"position": list(GEOMETRY.photographed(item["pixel"])), "read": item["read"]["index"], **({"wires": item["wires"]} if "wires" in item else {})}
+			for item in GEOMETRY.fits["gi_sockets"]
 		],
-		"visual_review_cache": {
-			"root": "external:pinmame-manuals/rendered/williams.junkyard.1996/",
-		},
-		"excluded_object_classes": [
-			"Switch 28 (Crane Down) and switch 42 (In The Sewer) have no playfield placement: their only retained VPX objects sit below the playfield apron (y > 1) as modelling artifacts of the crane mechanism and hidden sewer sink, so both are left unresolved rather than promoted to an off-playfield coordinate.",
-			"Flashers 25 (Shooter), 27 (Dog House) and 28 (Cars) and the hold-crane coil (15) have no "
-			"playfield object bound to them in the current extraction (the script's SetFlash/Flash helpers "
-			"are defined but never called for these), so they are listed in unresolved_output_bindings "
-			"rather than assigned a false position.",
-			"Flasher 18 (Window Shop) is a backbox-only flasher and is recorded cabinet_or_service; flashers "
-			"20/23/24/26 additionally drive insert-panel bulbs whose non-playfield planes have no coordinate, "
-			"but the flashers themselves are placed at their script-bound playfield primitives.",
-		],
-		"unresolved": [
-			{"group": "pinmame.output.lamp", "address": 86, "reason": "physical plane disputed (manual insert-panel footnote vs playfield-crane drawing); see conflict.junkyard.lamp-86-plane"},
+		"not_applicable_devices": {reason: sorted(devices) for reason, devices in sorted(not_applicable_devices.items())},
+		"projections": [{"placement": identifier, "reason": reason} for identifier, reason in sorted(PROJECTIONS.items())] + [
+			{"placement": identifier, "reason": f"Shares the point of {entry['shares']}: the same assembly."}
+			for identifier, entry in sorted(GEOMETRY.entries.items()) if "shares" in entry
 		],
 	}
 
 
 def render_spatial_report(report: dict[str, Any]) -> str:
+	summary, photograph = report["drawing_callouts"], report["photograph"]
 	lines = [
 		"# Junk Yard (Williams, 1996) spatial review",
 		"",
-		f"Status: {report['status']} spatial-report format; spatial coverage itself is `candidate`. The "
-		"definition remains `partial` at "
-		"`machines/partial/williams/junkyard-1996.json` because the lamp-86 plane conflict is unresolved "
-		"and several mechanism-internal sensors carry documented projections.",
+		f"{len(report['placements_by_status']['validated'])} of {report['placement_count']} positions are validated and "
+		f"{len(report['placements_by_status']['observed'])} are observed. The definition stays partial.",
 		"",
-		"The matching source is the retained known-working `Junk Yard (Williams 1996).vpx` (v1.3 by "
-		f"mfuegemann) at SHA-256 `{TABLE_SHA256}`. The retained `vpxtool` extraction produced the embedded "
-		f"script at SHA-256 `{SCRIPT_SHA256}`; that embedded stream is the runtime and causality authority. "
-		f"Exact playfield bounds are `{TABLE_BOUNDS}`, and every canonical coordinate is x/952 and y/2162 "
-		"rounded to at most six fractional places.",
+		"## Blockers",
 		"",
-		"## Evidence decisions",
+		*[f"- {blocker}" for blocker in report["blockers"]],
 		"",
-		"- The embedded VPX script is the runtime address and causality authority; the Williams operations "
-		"manual is the physical inventory, quantity, polarity, and wiring authority; pinned PinMAME owns "
-		"controller topology; the retained table supplies geometry.",
-		"- The retained manual (146 pages, 16-50052-101 FINAL) carries a usable OCR text layer but every "
-		"printed table used here was read from 200 dpi renders and transcribed into "
-		"`evidence/excerpts/williams.junkyard.1996/`, cross-checked across the repeated copies.",
-		"- The trough and lock/scoop multi-position sensors have no dedicated playfield trigger objects "
-		"because the retained script's cvpmBallStack helpers model ball sensing purely as an internal switch "
-		"array. Those addresses are explicit documented projections onto the real kicker object that carries "
-		"the mechanism's exit/entry point.",
-		"- Switch 44 (Past Crane) is opto-constructed per the manual but not normalized by jyGameData's "
-		"mask. The ROM's own T.1 SWITCH EDGES test settles that as correct: in hash-pinned jy_12, jy_11 "
-		"and jy_03 runs it reads public 44 = 1 as active, like the normalized opto 41 and the ordinary "
-		"switch 45, so no conflict is recorded and a recreation never inverts it.",
-		"- GI addresses 2-4 are backbox/cabinet circuits with controlled `not_applicable` spatial records. "
-		"Of the playfield flashers, only the backbox-only flasher 18 carries a controlled "
-		"`cabinet_or_service` record; the flashers 25 (Shooter), 27 (Dog House) and 28 (Cars) and the "
-		"hold-crane coil (15) have no spatial key and are listed in `unresolved_output_bindings`.",
-		"- The 128x32 DMD is backbox hardware, so its spatial record is a controlled `not_applicable`.",
+		"## Evidence",
 		"",
-		"## Counts",
+		f"- Table: `Junk Yard (Williams 1996).vpx` v1.3 by mfuegemann, SHA-256 `{TABLE_SHA256}`, bounds `{TABLE_BOUNDS}`. "
+		f"Its extraction has {EXTRACTION_FILE_COUNT} files, manifest SHA-256 `{EXTRACTION_MANIFEST_SHA256}`. It is the only "
+		"retained table; a newer script is a rework of the same one.",
+		"- Location drawings, manual pages 2-35, 2-37 and 2-39: an independent reader read every callout. The three pages print "
+		"the same drawing, so 46 lamp inserts of page 2-37 are the controls of all three. "
+		f"{summary['validated']} of {summary['checked']} checked positions agree within {summary['limit']}.",
+		f"- Underside photograph, Pinside post 3651580: {photograph['controls']} control points, largest leave-one-out offset "
+		f"{photograph['control_leave_one_out_max']}. A read validates a position only inside the outline of the control points.",
 		"",
-		f"- Placements: {report['placement_count']}",
-		f"- Located input addresses: {len(report['resolved_input_addresses'])}",
-		f"- Located output bindings: {len(report['resolved_output_bindings'])}",
-		f"- Unresolved input addresses: {', '.join(str(a) for a in report['unresolved_input_addresses'])}",
-		f"- Unresolved output bindings: {', '.join(str(b['address']) for b in sorted(report['unresolved_output_bindings'], key=lambda b: b['address']))}",
+		"## Observed positions",
 		"",
-		"## Promotion decision",
+		*[f"- `{identifier}`" for identifier in report["placements_by_status"]["observed"] if not identifier.startswith("gi.")],
+		"- all G.I. positions",
 		"",
-		"Junk Yard is a deterministic partial. The lamp-86 plane conflict and the trough/crane projections "
-		"must be resolved before promotion. Before any promotion, a "
-		"curator must also visually re-check the six manual transcriptions (recorded "
-		"`reviewed: false` / `method: model`) against the rendered pages, since the manual-derived device "
-		"labels and wiring rest on those unchecked transcriptions.",
+		"## Positions read off a drawing",
 		"",
-		"## Retained evidence",
+		"The table has no usable object for these parts, so the end of the printed callout line is the position. Those marked "
+		"extrapolated lie outside the outline of the page's control points, where the fit is only an estimate. A second drawing or "
+		"photograph with control points around them would confirm them.",
 		"",
-		f"- Extraction manifest `{report['extraction']['manifest_uri']}`, SHA-256 `{EXTRACTION_MANIFEST_SHA256}`, "
-		f"{EXTRACTION_FILE_COUNT} files, {EXTRACTION_TOTAL_BYTES} bytes.",
-		"- Six manual transcriptions (switch matrix, switch locations, lamp matrix, lamp locations, "
-		"solenoid/flasher table, solenoid locations) under `evidence/excerpts/williams.junkyard.1996/`.",
+		*[f"- `{identifier}`: page {item['page']}{', extrapolated' if item['extrapolated'] else ''}" for identifier, basis in sorted(report["basis"].items()) for item in basis if item["kind"] == "drawing_measurement"],
+		"",
+		"## Sockets of the size G.I. uses, measured in the underside photograph",
+		"",
+		"Wires are what independent readers saw in owner photographs of the wired playfield. String 1 is white-brown and brown at J105, string 2 white-orange and orange. "
+		"One of the rear sockets near the crane belongs to flasher 28. Positions near the board's edges lie outside the control points and are good to about 0.02.",
+		"",
+		"| Position | Wires |",
+		"| --- | --- |",
+		*[f"| {item['position'][0]:.3f}, {item['position'][1]:.3f} | {item.get('wires', 'not readable')} |" for item in report["photographed_gi_sockets"]],
+		"",
+		"## Projections",
+		"",
+		*[f"- `{item['placement']}`: {item['reason']}" for item in report["projections"]],
 		"",
 	]
 	return "\n".join(lines)
+
+
+def _centres(item: dict[str, Any]) -> list[tuple[float, float]]:
+	centres = [(item[key]["x"], item[key]["y"]) for key in ("center", "position") if isinstance(item.get(key), dict) and "x" in item[key]]
+	points = item.get("drag_points")
+	if points:
+		centres.append((sum(point["x"] for point in points) / len(points), sum(point["y"] for point in points) / len(points)))
+	return centres
+
+
+def verify_positions(source_root: Path, seed: dict[str, Any] | None = None) -> int:
+	"""Compare every table position and control of the seeds with the object it names in the retained extraction."""
+	folder = source_root / EXTRACTION_RELATIVE_PATH / "gameitems"
+
+	def centres(name: str) -> list[tuple[float, float]]:
+		return _centres(next(value for value in load_json(folder / f"{name}.json").values() if isinstance(value, dict)))
+
+	checked = 0
+	for entry in list((seed or GEOMETRY.seed)["placements"].values()) + GEOMETRY.fits["controls"]:
+		if "raw" not in entry:
+			continue
+		if not any(abs(x - entry["raw"][0]) < 0.001 and abs(y - entry["raw"][1]) < 0.001 for x, y in centres(entry["object"])):
+			raise RuntimeError(f"Junk Yard position differs from its table object: {entry['object']}")
+		checked += 1
+	for page in GEOMETRY.callouts["pages"].values():
+		for control in page["controls"]:
+			if not any(abs(x / TABLE_WIDTH - control["xy"][0]) < 0.000001 and abs(y / TABLE_HEIGHT - control["xy"][1]) < 0.000001 for x, y in centres(control["object"])):
+				raise RuntimeError(f"Junk Yard drawing control differs from its table object: {control['object']}")
+			checked += 1
+	return checked
+
+
+def verify_reads(review_artifacts: Path, callouts: dict[str, Any] | None = None, fits: dict[str, Any] | None = None) -> int:
+	"""Compare every callout and photograph read with the retained lists of the readers who made them."""
+	callouts, fits = callouts or GEOMETRY.callouts, fits or GEOMETRY.fits
+	folder = review_artifacts / "junkyard-1996"
+	drawing_callouts.verify_retained(callouts, ROOT, None, review_artifacts)
+	for name, digest in EVIDENCE_FOLDERS.items():
+		if _file_sha256(folder / name / "manifest.json") != digest:
+			raise RuntimeError(f"Junk Yard evidence manifest changed: {name}")
+		for item in load_json(folder / name / "manifest.json")["files"]:
+			if _file_sha256(folder / name / item["path"]) != item["sha256"]:
+				raise RuntimeError(f"Junk Yard evidence file changed: {name}/{item['path']}")
+	photographs = {item["file"]: item for item in load_json(folder / "photos" / "sources.json")}
+	source = photographs[fits["photograph"]["file"]]
+	if (source["page"], source["sha256"], source["acquired_at"]) != tuple(fits["photograph"][key] for key in ("page", "sha256", "acquired_at")):
+		raise RuntimeError("Junk Yard underside photograph differs from its retained record")
+	for identifier, item in callouts["measurements"].items():
+		if item["page"] != ("2-35" if identifier.startswith("switch.") else "2-39"):
+			raise RuntimeError(f"Junk Yard drawing measurement is on another page: {identifier}")
+	checked = 0
+	first = {page: load_json(folder / "callout-check" / f"reads-{page}.json") for page in callouts["pages"]}
+	second = load_json(folder / "callout-check" / "reads-close.json")
+	lamps = first["2-37"]
+	for name, page in callouts["pages"].items():
+		listed = {(item["label"], tuple(item["pixel"]), item["confidence"], "first") for item in first[name]["reads"]}
+		listed |= {(item["label"], tuple(item["pixel"]), item["confidence"], "second") for item in second if item["page"] == name}
+		listed |= {(item["feature"], tuple(item["pixel"]), "high", "first") for item in first[name]["controls"]}
+		for read in page["reads"]:
+			if (read["label"], tuple(read["pixel"]), read["confidence"], read["source"]) not in listed:
+				raise RuntimeError(f"Junk Yard callout read differs from its retained entry: {name} {read['label']}")
+			checked += 1
+		shift = None
+		if "carry_over" in page:
+			features = page["carry_over"]["features"]
+			for item in features:
+				if {"feature": item["feature"], "pixel": item["pixel"]} not in first[name]["controls"] or {"feature": item["feature"], "pixel": item["pixel_2_37"]} not in lamps["controls"]:
+					raise RuntimeError(f"Junk Yard carried feature differs from its retained entry: {name} {item['feature']}")
+			shift = drawing_callouts.fit([(tuple(item["pixel_2_37"]), tuple(item["pixel"])) for item in features])
+		for control in page["controls"]:
+			number = control["object"].removeprefix("Light.Lamp")
+			pixel = control["pixel_2_37"] if shift else control["pixel"]
+			if not any(item["label"].startswith(number) and item["pixel"] == pixel for item in lamps["reads"]):
+				raise RuntimeError(f"Junk Yard drawing control differs from its retained entry: {name} {control['object']}")
+			if shift and drawing_callouts.distance(drawing_callouts.apply(shift, pixel), control["pixel"]) > 0.1:
+				raise RuntimeError(f"Junk Yard drawing control was not carried over by the shared features: {name} {control['object']}")
+			checked += 1
+		for identifier, item in callouts["measurements"].items():
+			if item["page"] != name:
+				continue
+			number = MEASURED_NUMBERS.get(identifier) or identifier.removeprefix("switch.matrix-").removesuffix(".sensor")
+			if item["label"] != number or not any((label, pixel) == (number, tuple(item["pixel"])) for label, pixel, _, _ in listed):
+				raise RuntimeError(f"Junk Yard drawing measurement differs from its retained entry: {identifier}")
+			checked += 1
+	lists = load_json(folder / "underside-check" / "reads-3651580-02.json")
+	taken: dict[tuple[str, int], str] = {}
+	for label, item in [*fits["reads"].items(), *((control["object"], control) for control in fits["controls"]), *(("G.I. socket", socket) for socket in fits["gi_sockets"])]:
+		key = (item["read"]["list"], item["read"]["index"])
+		found = lists[key[0]][key[1]]
+		if item["read"]["file"] != "reads-3651580-02.json" or found.get("foot", found.get("pixel")) != item["pixel"]:
+			raise RuntimeError(f"Junk Yard photograph read differs from its retained entry: {label}")
+		if "marks" in item and item["marks"] != {field: found[field] for field in ("kind", "target", "shape", "note") if found.get(field)}:
+			raise RuntimeError(f"Junk Yard photograph read belongs to a part with other marks: {label}")
+		if key in taken:
+			raise RuntimeError(f"Junk Yard photograph reads share a retained entry: {label} {taken[key]}")
+		taken[key] = label
+		checked += 1
+	return checked
 
 
 def generate(root: Path = ROOT) -> Path:
@@ -2037,6 +2122,11 @@ def main() -> None:
 		source_root = configured_vpx_sources_root(required=True)
 		assert source_root is not None
 		verify_extraction_manifest(source_root)
+		artifacts = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not artifacts:
+			raise RuntimeError("PINMAME_REVIEW_ARTIFACTS_ROOT is required to verify the Junk Yard drawing and photograph reads")
+		print(f"{verify_positions(source_root)} table positions match their objects.")
+		print(f"{verify_reads(Path(artifacts))} drawing and photograph reads match the retained reads.")
 		print("Junk Yard retained extraction matches its pinned manifest identity.")
 	elif args.check:
 		check(ROOT)

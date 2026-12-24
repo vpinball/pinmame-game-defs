@@ -125,7 +125,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 119 | 1996 | Io Moon | Sleic (Spain) | partial | 13% |
 | 120 | 1996 | Gun Shot | Spinball (Spain) | partial | 6% |
 | 121 | 1996 | Verne's World | Spinball (Spain) | partial | 13% |
-| 122 | 1996 | Junk Yard | Williams | partial | 88% |
+| 122 | 1996 | Junk Yard | Williams | partial | 94% |
 | 123 | 1996 | Phantom Haus (0.4 Prototype) | Williams | partial | 13% |
 | 124 | 1996 | Tales of the Arabian Nights | Williams | partial | 94% |
 | 125 | 1996 | Ticket Tac Toe (1.0) | Williams | partial | 13% |

@@ -71,7 +71,9 @@ lower end-of-stroke contacts 111 and 113: `core_updateSw` recomputes them from
 111 or 113**. The button addresses 112/114/116/118 are read from and written
 back to the matrix unchanged when keyboard handling is off
 (`core.c:1731`, the LibPinMAME default `g_fHandleKeyboard=0`), so the emulator
-publishes no meaningful runtime state at them; 116/118 are additionally
+publishes no meaningful runtime state at them. 112/114 are normally open
+contacts: the WPC-95 flipper read inverts the opto beam and the mask leaves the
+column alone, so a pressed button is active. 116/118 are
 unfitted (no physical upper-flipper button exists) and are recorded `unused`,
 while 117 (upper-left EOS) is dead because no upper `FLIP_EOS` bit is set.
 F5, however, is **not** a flipper contact at all: the manual prints it
@@ -157,15 +159,20 @@ switch-matrix page's colour.
     drawing runs its leader to a switch on the top-left lane, and the
     retained table models it as a lane trigger before the `CraneHole`
     kickout.
-  - The Power Crane coil is placed at the crane arm's mount (`PCraneArm`),
-    where the solenoid-location drawing puts it.
+  - Solenoids 3 and 15 are placed at the crane arm's mount (`PCraneArm`),
+    where the solenoid-location drawing puts both with one line. That page also
+    footnotes 15 as in the backbox, which the crane parts list rules out.
 - **Refrigerator popper** (A-21216): `bsFridgePopper` uses switch 37 as the
   entry and switches 36/43 as the internal ball-stack array; solenoid 2 ejects.
+  The three opto pairs sit at the refrigerator at the left edge. The sewer
+  opening on the right leads there and has its own opto, 42.
 - **Bus ramp diverter** (A-21409-1): solenoid 6 rotates a diverter flap
   (`Sol6.IsDropped`) with no dedicated switch.
 - **Spike the dog** (A-21383): solenoid 16 drives the dog-house spike arm;
   `SpikeBark`/`SpikeTimer` animate it while switch 74 reports a ball in the
   dog-house entry.
+- **Rebound switches** (A-17794): two switches at the left lane share address
+  12, one in the inner lane wall and one at the left post triangle.
 - **Fork-lift scoop** (A-21220): solenoid 5 (Scoop Down) and solenoid 21
   (Scoop Up) lower/raise the fork arms; switches 73 (Scoop Made) and 72 (state)
   report the scoop.
@@ -175,7 +182,8 @@ switch-matrix page's colour.
 - **Three-bank target clusters** (A-21349-1 / A-21351): four clusters of three
   **standup** targets (56-58, 61-63, 64-66, 76-78); no bank is solenoid-reset.
 - **Slingshots** (B-9362-R-3): left (solenoid 10, switch 51) and right
-  (solenoid 11, switch 52).
+  (solenoid 11, switch 52). Each has a switch in the hole on either side of the
+  arm slot.
 - **Spinner**: Fliptronic F5 (public 115).
 
 ## Service and setup
@@ -186,12 +194,45 @@ four balls. The crane mechanism and the wrecking ball are the headline
 features, with the cars, refrigerator, dog-house, and fork-lift scoop forming
 the themed toy complex.
 
+## Positions
+
+Positions use the frame of the retained table: 952 x 2162, x=0 left, y=0 rear.
+They were checked against every callout of the three location drawings and
+against a photograph of the bare underside of a production playfield. A position
+is `validated` only where one of these checks could have failed. The spatial
+report lists the basis of each one.
+
+- Lamp 86 (Gen. Crane) is the CRANE arrow insert in the playfield, in front of
+  the crane. The manual's Lamp Locations page marks its row with the asterisk
+  for insert-panel lamps by mistake.
+- Lamps 67 and 78 each have two bulbs, in the holes behind the slingshot.
+- Solenoid 19 lights two sockets under the long red slot above the drain.
+- Lamps 11-16 sit on two small boards under the upper target banks.
+- Flashers 20, 23, 24 and 26 each have a second bulb on the insert panel.
+- The trough optos 31-35, switches 28, 36 and 37 and flasher 25 are read from the
+  drawings, because the table has no object for them there.
+  They lie outside the drawings' control points, so they are estimates.
+- Switches 66 and 76 are placed by their banks. The drawing prints 65 twice and
+  leaves out 66, and its line for 76 ends beside the bank.
+
 ## Unresolved
 
-No switch-polarity question remains open. The lamp-86 (Gen. Crane) plane
-conflict is unresolved. Several crane/trough/sewer mechanism-internal sensors are documented
-projections onto the mechanism's real kicker rather than surveyed
-coordinates.
+Which general-illumination string feeds which socket. The underside photograph
+shows 32 short sockets; three of them belong to flashers 27 and 28, so 29 are
+general illumination. The manual prints two playfield strings, white-brown and
+white-orange, and no bulb count or position. Photographs of the wired playfield
+show string 1's wires at sockets at the rear centre right, along the right edge
+and beside the sewer, and an orange wire at the front left. At the rear left
+socket the wires are red-brown, so a plain left/right split does not hold. The
+other wires cannot be read. The retained script switches 28 lights with string 1
+and four rear ones with string 2, which does not fit the wires either: one of
+those four stands beside a socket with white-brown wires. The record keeps the
+script's lights as `observed` positions and lists the measured sockets in the
+spatial report. A photograph of the ROM's T.6 G.I. test with one string lit at a
+time would settle it, and so would following the two wire pairs from J105.
+
+Flashers 27 and 28 have several equal sockets in the area the drawing marks. The
+other `observed` positions are listed in the spatial report.
 
 ## Sources
 
@@ -201,6 +242,10 @@ coordinates.
   mfuegemann, SHA-256 `8ff2c1c8ae3457a4b88ff2207bc506d07435b049343301ded4dbf8e855bef07f`.
 - Pinned PinMAME `8371478a7640f1896dcdf565aed340dc5df989ba`,
   `src/wpc/sims/wpc/prelim/jy.c`.
+- Location-drawing callouts:
+  `tools/seeds/williams/junkyard-1996-callouts.json`.
+- Photographs of a Junk Yard playfield swap from one Pinside topic, described in
+  `evidence/excerpts/williams.junkyard.1996/owner-photographs.md`.
 - T.1 SWITCH EDGES runs of `jy_12`, `jy_11` and `jy_03` on the pinned-revision
   library (`pinmame64.dll`, SHA-256
   `deb2c99f44af3ae669a716943e737aca4b6b5126d5a786544206d0e7bd77e83c`) with

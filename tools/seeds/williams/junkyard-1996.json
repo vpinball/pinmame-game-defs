@@ -1,16 +1,5 @@
 {
-  "conflicts": [
-    {
-      "description": "Lamp 86 (Gen. Crane) sits on an unresolved physical plane. The manual's own Lamp Locations page (2-37) disagrees with itself: the footnote asterisks items 81-86 as \"located on the insert panel\", but the same page's playfield line drawing runs a leader from a margin badge 86 into the on-playfield crane mechanism at the top of the playfield. The retained table models a Lamp86 Light object on the playfield, which agrees with the drawing's crane placement but not with the insert-panel footnote. The transcription records both facts without picking a side. The definition places lamp 86 on the playfield from the retained table and notes the conflict. Resolution path: a photograph of an unrestored machine with the Gen. Crane lamp lit, or the insert-panel/crane assembly lamp wiring, to confirm which physical plane the #44 socket sits on.",
-      "id": "conflict.junkyard.lamp-86-plane",
-      "path": "outputs[binding.device=86]",
-      "source_refs": [
-        "manual.williams.junkyard.1996",
-        "vpx-table.junkyard-mfuegemann"
-      ],
-      "status": "unresolved"
-    }
-  ],
+  "conflicts": [],
   "controller": {
     "hardware_generation": "0x80",
     "inversion_applied_by_emulator": true,
@@ -28,8 +17,7 @@
       "variant_coverage": "validated"
     },
     "missing": [
-      "spatial_placement",
-      "unresolved_conflicts"
+      "spatial_placement"
     ],
     "status": "partial"
   },
@@ -563,7 +551,10 @@
             "id": "switch.matrix-11.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -601,8 +592,9 @@
       "label": "Rebound Switch",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 1, return row 2.",
+        "notes": "Printed switch-matrix drive column 1, return row 2. The Switch Locations drawing shows two rebound switches, one in the inner lane wall and one at the left post triangle, and the script pulses 12 from the rubber at each of them (Switch12 and Switch12a).",
         "part_number": "A-17794",
+        "quantity": 2,
         "switch_type": "microswitch"
       },
       "provenance": {
@@ -621,7 +613,8 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann",
-                "manual.williams.junkyard.1996"
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -629,6 +622,21 @@
             "space": "playfield",
             "x": 0.103504,
             "y": 0.422329
+          },
+          {
+            "id": "switch.matrix-12.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.256274,
+            "y": 0.245724
           }
         ],
         "status": "validated"
@@ -781,7 +789,9 @@
             "id": "switch.matrix-15.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -838,7 +848,10 @@
             "id": "switch.matrix-16.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -895,7 +908,10 @@
             "id": "switch.matrix-17.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -952,7 +968,9 @@
             "id": "switch.matrix-18.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -1251,7 +1269,10 @@
             "id": "switch.matrix-26.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -1308,7 +1329,10 @@
             "id": "switch.matrix-27.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -1359,6 +1383,25 @@
         "status": "validated"
       },
       "pulse": true,
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.matrix-28.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
+              ],
+              "status": "observed"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.486,
+            "y": 0.016
+          }
+        ],
+        "status": "observed"
+      },
       "wiring": {
         "board": "WPC-95 CPU board",
         "drive_connection": "J206-2",
@@ -1403,18 +1446,18 @@
             "id": "switch.matrix-31.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann",
-                "manual.williams.junkyard.1996"
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.869354,
-            "y": 0.866385
+            "x": 0.908,
+            "y": 0.881
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -1460,18 +1503,18 @@
             "id": "switch.matrix-32.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann",
-                "manual.williams.junkyard.1996"
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.869354,
-            "y": 0.866385
+            "x": 0.825,
+            "y": 0.902
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -1517,18 +1560,18 @@
             "id": "switch.matrix-33.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann",
-                "manual.williams.junkyard.1996"
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.869354,
-            "y": 0.866385
+            "x": 0.755,
+            "y": 0.919
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -1574,18 +1617,18 @@
             "id": "switch.matrix-34.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann",
-                "manual.williams.junkyard.1996"
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.869354,
-            "y": 0.866385
+            "x": 0.694,
+            "y": 0.936
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -1631,18 +1674,18 @@
             "id": "switch.matrix-35.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann",
-                "manual.williams.junkyard.1996"
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.869354,
-            "y": 0.866385
+            "x": 0.607,
+            "y": 0.959
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -1688,18 +1731,18 @@
             "id": "switch.matrix-36.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann",
-                "manual.williams.junkyard.1996"
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.798582,
-            "y": 0.421369
+            "x": 0.071,
+            "y": 0.499
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -1745,18 +1788,18 @@
             "id": "switch.matrix-37.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann",
-                "manual.williams.junkyard.1996"
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.798582,
-            "y": 0.421369
+            "x": 0.02,
+            "y": 0.472
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -1802,7 +1845,9 @@
             "id": "switch.matrix-38.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -1859,7 +1904,10 @@
             "id": "switch.matrix-41.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -1897,7 +1945,7 @@
       "label": "In The Sewer",
       "normally_closed": true,
       "physical": {
-        "notes": "Printed switch-matrix drive column 4, return row 2. Printed on the switch-locations parts list with an LED/photo-transistor opto pair and no separate switch part number, printed in column 4, which the switch matrix does not shade (only column 3 is shaded). PinMAME's jyGameData inverted-switch mask normalizes this address, so the public switch state is already normalized and must not be inverted again.",
+        "notes": "Printed switch-matrix drive column 4, return row 2. Printed on the switch-locations parts list with an LED/photo-transistor opto pair and no separate switch part number, printed in column 4, which the switch matrix does not shade (only column 3 is shaded). PinMAME's jyGameData inverted-switch mask normalizes this address, so the public switch state is already normalized and must not be inverted again. Projected onto the sewer kicker (Kicker Sewer) at the sewer opening. The opto pair sits below the playfield.",
         "part_number": "A-16908 (LED) / A-16909 (PHOTO TRANS)",
         "switch_type": "opto"
       },
@@ -1910,6 +1958,27 @@
         "status": "validated"
       },
       "pulse": true,
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.matrix-42.sensor",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.798582,
+            "y": 0.421369
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "WPC-95 CPU board",
         "drive_connection": "J206-4",
@@ -1936,7 +2005,7 @@
       "label": "Lock Jam",
       "normally_closed": true,
       "physical": {
-        "notes": "Printed switch-matrix drive column 4, return row 3. Printed on the switch-locations parts list with an LED/photo-transistor opto pair and no separate switch part number, printed in column 4, which the switch matrix does not shade (only column 3 is shaded). PinMAME's jyGameData inverted-switch mask normalizes this address, so the public switch state is already normalized and must not be inverted again.",
+        "notes": "Printed switch-matrix drive column 4, return row 3. Printed on the switch-locations parts list with an LED/photo-transistor opto pair and no separate switch part number, printed in column 4, which the switch matrix does not shade (only column 3 is shaded). PinMAME's jyGameData inverted-switch mask normalizes this address, so the public switch state is already normalized and must not be inverted again. Projected onto the refrigerator popper (Kicker Sol2), which the opto pair watches.",
         "part_number": "A-16908 (LED) / A-16909 (PHOTO TRANS)",
         "switch_type": "opto"
       },
@@ -1955,7 +2024,9 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann",
-                "manual.williams.junkyard.1996"
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -2015,7 +2086,9 @@
             "id": "switch.matrix-44.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2072,7 +2145,9 @@
             "id": "switch.matrix-45.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2131,7 +2206,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2139,7 +2214,7 @@
             "y": 0.150392
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -2188,7 +2263,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2196,7 +2271,7 @@
             "y": 0.117515
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -2245,7 +2320,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2253,7 +2328,7 @@
             "y": 0.104233
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -2281,8 +2356,9 @@
       "label": "Left Slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 5, return row 1.",
+        "notes": "Printed switch-matrix drive column 5, return row 1. The two placements are the holes on either side of the arm slot; the parts list prints a kick switch (A-17800) and a score switch (A-17794) for the slingshot and does not say which sits in front.",
         "part_number": "A-17800 (KICK) / A-17794 (SCORE)",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2300,14 +2376,29 @@
             "id": "switch.matrix-51.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.22661,
-            "y": 0.725648
+            "x": 0.213,
+            "y": 0.704
+          },
+          {
+            "id": "switch.matrix-51.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "photograph.junkyard-underside-3651580"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.242,
+            "y": 0.747
           }
         ],
         "status": "validated"
@@ -2338,8 +2429,9 @@
       "label": "Right Slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 5, return row 2.",
+        "notes": "Printed switch-matrix drive column 5, return row 2. The two placements are the holes on either side of the arm slot; the parts list prints a kick switch (A-17800) and a score switch (A-17794) for the slingshot and does not say which sits in front.",
         "part_number": "A-17800 (KICK) / A-17794 (SCORE)",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2357,14 +2449,29 @@
             "id": "switch.matrix-52.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.686888,
-            "y": 0.728451
+            "x": 0.713,
+            "y": 0.705
+          },
+          {
+            "id": "switch.matrix-52.sensor.2",
+            "provenance": {
+              "source_refs": [
+                "photograph.junkyard-underside-3651580"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.684,
+            "y": 0.747
           }
         ],
         "status": "validated"
@@ -2415,7 +2522,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2423,7 +2530,7 @@
             "y": 0.120938
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -2471,7 +2578,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2479,7 +2586,7 @@
             "y": 0.155413
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -2569,7 +2676,9 @@
             "id": "switch.matrix-56.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2625,7 +2734,10 @@
             "id": "switch.matrix-57.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -2681,7 +2793,9 @@
             "id": "switch.matrix-58.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2738,7 +2852,9 @@
             "id": "switch.matrix-61.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2795,7 +2911,10 @@
             "id": "switch.matrix-62.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -2852,7 +2971,9 @@
             "id": "switch.matrix-63.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2909,7 +3030,9 @@
             "id": "switch.matrix-64.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -2966,7 +3089,10 @@
             "id": "switch.matrix-65.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -3004,7 +3130,7 @@
       "label": "Upper Left 3-Bank Top",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 6, return row 6.",
+        "notes": "Printed switch-matrix drive column 6, return row 6. The three targets of this bank share one slot. The photographed slot fixes the middle target, and the location drawing marks the other two; it prints 65 twice and leaves out 66.",
         "part_number": "A-21351-6",
         "switch_type": "microswitch"
       },
@@ -3023,9 +3149,11 @@
             "id": "switch.matrix-66.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "photograph.junkyard-underside-3651580"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3033,7 +3161,7 @@
             "y": 0.131666
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -3079,7 +3207,9 @@
             "id": "switch.matrix-67.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -3135,7 +3265,9 @@
             "id": "switch.matrix-68.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -3173,7 +3305,7 @@
       "label": "Ramp Entry",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 7, return row 1.",
+        "notes": "Printed switch-matrix drive column 7, return row 1. The callout line on the location drawing ends on a post in front of the gate, 0.086 from it.",
         "part_number": "5647-12693-21",
         "switch_type": "microswitch"
       },
@@ -3193,7 +3325,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3201,7 +3333,7 @@
             "y": 0.30535
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -3229,7 +3361,7 @@
       "label": "Scoop Down",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 7, return row 2.",
+        "notes": "Printed switch-matrix drive column 7, return row 2. The callout line on the location drawing runs through dense ramp lines. Two readings of its end differ, so the point is only the scoop trigger of the table.",
         "part_number": "5647-12693-36",
         "switch_type": "microswitch"
       },
@@ -3250,7 +3382,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3258,7 +3390,7 @@
             "y": 0.282871
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -3286,7 +3418,7 @@
       "label": "Scoop Made",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 7, return row 3.",
+        "notes": "Printed switch-matrix drive column 7, return row 3. The callout line on the location drawing ends inside the ramp lines beside the scoop, 0.073 from the trigger.",
         "part_number": "5647-12693-21",
         "switch_type": "microswitch"
       },
@@ -3307,15 +3439,15 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.734508,
-            "y": 0.282871
+            "x": 0.703632,
+            "y": 0.331412
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -3361,7 +3493,10 @@
             "id": "switch.matrix-74.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -3443,7 +3578,7 @@
       "label": "Right 3-Bank Bottom",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 7, return row 6.",
+        "notes": "Printed switch-matrix drive column 7, return row 6. The three targets of this bank share one slot. The photographed slot and the middle target fix the bank. The callout line on the location drawing ends beside the target bank.",
         "part_number": "A-21349-1",
         "switch_type": "microswitch"
       },
@@ -3462,9 +3597,11 @@
             "id": "switch.matrix-76.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "photograph.junkyard-underside-3651580"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3472,7 +3609,7 @@
             "y": 0.553691
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -3500,7 +3637,7 @@
       "label": "Right 3-Bank Middle",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 7, return row 7.",
+        "notes": "Printed switch-matrix drive column 7, return row 7. The callout line on the location drawing ends beside the target bank.",
         "part_number": "A-21349-1",
         "switch_type": "microswitch"
       },
@@ -3519,7 +3656,8 @@
             "id": "switch.matrix-77.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -3576,7 +3714,9 @@
             "id": "switch.matrix-78.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -3993,7 +4133,9 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann",
-                "manual.williams.junkyard.1996"
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -4030,10 +4172,10 @@
       "id": "switch.generic-112",
       "kind": "switch",
       "label": "Lower Right Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "location": "cabinet flipper button",
-        "notes": "Printed Fliptronic grounded switch F2. The switch matrix's Fliptronic block shades this position as an opto that is typically closed. WPC-95 reads the flipper column through WPC_FLIPPERSW95 with a hardware inversion, so the public switch state is already normalized.",
+        "notes": "Printed Fliptronic grounded switch F2. The switch matrix's Fliptronic block shades this position as an opto that is typically closed. That is the resting opto beam. WPC-95 reads the flipper column inverted and outside the matrix mask, so the contact the CPU sees is open until the button is pressed, and the public switch state is already normalized.",
         "part_number": "A-17316",
         "switch_type": "opto"
       },
@@ -4108,7 +4250,9 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann",
-                "manual.williams.junkyard.1996"
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -4145,10 +4289,10 @@
       "id": "switch.generic-114",
       "kind": "switch",
       "label": "Lower Left Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "location": "cabinet flipper button",
-        "notes": "Printed Fliptronic grounded switch F4. The switch matrix's Fliptronic block shades this position as an opto that is typically closed. WPC-95 reads the flipper column through WPC_FLIPPERSW95 with a hardware inversion, so the public switch state is already normalized.",
+        "notes": "Printed Fliptronic grounded switch F4. The switch matrix's Fliptronic block shades this position as an opto that is typically closed. That is the resting opto beam. WPC-95 reads the flipper column inverted and outside the matrix mask, so the contact the CPU sees is open until the button is pressed, and the public switch state is already normalized.",
         "part_number": "A-17316",
         "switch_type": "opto"
       },
@@ -4201,7 +4345,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield spinner",
-        "notes": "Printed Fliptronic grounded switch F5.",
+        "notes": "Printed Fliptronic grounded switch F5. The callout line on the location drawing ends on a part at the right edge of the board, 0.089 from the spinner of the table.",
         "part_number": "5647-12693-24",
         "switch_type": "leaf"
       },
@@ -4224,7 +4368,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
@@ -4232,7 +4376,7 @@
             "y": 0.505121
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -4259,7 +4403,7 @@
       "id": "switch.generic-116",
       "kind": "switch",
       "label": "Not Fitted Upper Right Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "location": "cabinet flipper button",
         "notes": "Printed Fliptronic grounded switch F6. Junk Yard fits no upper flippers, so no physical upper-flipper button is installed (the Switch Locations page prints this position Not Used). jyGameData's FLIP_SW(FLIP_L | FLIP_U) includes the FLIP_U bit, so PinMAME's flipMask carries the upper-flipper button bit, but under LibPinMAME (g_fHandleKeyboard=0) the button bits are read straight from and written back to the matrix unchanged, so PinMAME publishes no meaningful runtime state at this address. (In keyboard mode core.c copies the lower-flipper key state into these bits because FLIP_BUT(FLIP_UR/UL) is unset, mirroring the FunHouse pattern.) Recorded unused.",
@@ -4362,7 +4506,7 @@
       "id": "switch.generic-118",
       "kind": "switch",
       "label": "Not Fitted Upper Left Flipper Button",
-      "normally_closed": true,
+      "normally_closed": false,
       "physical": {
         "location": "cabinet flipper button",
         "notes": "Printed Fliptronic grounded switch F8. Junk Yard fits no upper flippers, so no physical upper-flipper button is installed (the Switch Locations page prints this position Not Used). jyGameData's FLIP_SW(FLIP_L | FLIP_U) includes the FLIP_U bit, so PinMAME's flipMask carries the upper-flipper button bit, but under LibPinMAME (g_fHandleKeyboard=0) the button bits are read straight from and written back to the matrix unchanged, so PinMAME publishes no meaningful runtime state at this address. (In keyboard mode core.c copies the lower-flipper key state into these bits because FLIP_BUT(FLIP_UR/UL) is unset, mirroring the FunHouse pattern.) Recorded unused.",
@@ -4968,7 +5112,7 @@
           ]
         },
         {
-          "description": "Shared lock/scoop position.",
+          "description": "Second ball held in the refrigerator lock.",
           "id": "stack-1",
           "label": "Lock Up 2",
           "sensors": [
@@ -5091,7 +5235,7 @@
     {
       "actuators": [],
       "assembly_part_number": "A-18530-6",
-      "behavior": "Toaster Gun (switch 11) and Rebound Switch (switch 12, part A-17794) form the left-side upper features; the retained script pulses switch 12 from both the Switch12 and Switch12a wall hit handlers.",
+      "behavior": "The Toaster Gun (switch 11) is a target beside the scoop. Two rebound switches at the left lane share switch 12 (part A-17794); the retained script pulses it from the rubber at each of them.",
       "id": "mechanism.toaster-gun",
       "kind": "other",
       "label": "Toaster gun and rebound",
@@ -5258,7 +5402,7 @@
         "device.right-slingshot"
       ],
       "assembly_part_number": "B-9362-R-3",
-      "behavior": "Each slingshot assembly has a combined kick/score switch (SW-1A-204 kick with SW-1A-205 score); the retained script's LeftSlingShot_Slingshot/RightSlingShot_Slingshot handlers pulse switches 51 and 52 while coils 10/11 articulate the arms.",
+      "behavior": "Each slingshot assembly has a kick switch (A-17800) and a score switch (A-17794); the retained script's LeftSlingShot_Slingshot/RightSlingShot_Slingshot handlers pulse switches 51 and 52 while coils 10/11 articulate the arms.",
       "id": "mechanism.slingshots",
       "kind": "other",
       "label": "Left and right slingshots",
@@ -5391,7 +5535,7 @@
       "label": "Auto Plunger",
       "physical": {
         "assembly_part_number": "A-21022",
-        "notes": "Printed solenoid/flasher table entry 01 (High Power). Retained script callback/driver: Autoplunger (Auto_Plunger.Pullback/.Fire when switch 18).",
+        "notes": "Printed solenoid/flasher table entry 01 (High Power). Retained script callback/driver: Autoplunger (Auto_Plunger.Pullback/.Fire when switch 18). Projected onto the auto plunger object of the table.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -5408,9 +5552,10 @@
             "id": "device.auto-plunger.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "photograph.junkyard-underside-3651580"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "effect",
             "space": "playfield",
@@ -5418,7 +5563,7 @@
             "y": 0.956156
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -5448,7 +5593,7 @@
       "label": "Refrigerator Popper",
       "physical": {
         "assembly_part_number": "A-21216",
-        "notes": "Printed solenoid/flasher table entry 02 (High Power). Retained script callback/driver: bsFridgePopper.SolOut.",
+        "notes": "Printed solenoid/flasher table entry 02 (High Power). Retained script callback/driver: bsFridgePopper.SolOut. Projected onto the popper opening (Kicker Sol2). The coil hangs on a bracket below it.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -5465,7 +5610,10 @@
             "id": "device.refrigerator-popper.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -5505,7 +5653,7 @@
       "label": "Power Crane",
       "physical": {
         "assembly_part_number": "A-21523",
-        "notes": "Printed solenoid/flasher table entry 03 (High Power). Retained script callback/driver: SolPowerCrane (Wrecker ball chain/crane drive). Projected onto the crane arm's mount (Primitive PCraneArm, its stored position, 513.5/82.5 in table units; the arm mesh hangs off that pivot and the position is not a zeroed baked-mesh origin). The coil is the A-20099 Coil Assembly of the Moving Crane Assembly A-21523, which also carries the crane mount, arm and plunger (Wrecking Ball & Back Panel Assembly parts list, 2-20); the manual's Solenoid Locations drawing puts the Power Crane callout at that assembly on the top edge, right of center. The arm primitive is a render toy with no collision object, so this is a projection onto the assembly, not an observed coil position.",
+        "notes": "Printed solenoid/flasher table entry 03 (High Power). Retained script callback/driver: SolPowerCrane (Wrecker ball chain/crane drive). Projected onto the crane arm's mount (Primitive PCraneArm). The coil is the A-20099 Coil Assembly of the Moving Crane Assembly A-21523, which also carries the mount, arm and plunger (2-20).",
         "part_number": "A-20099"
       },
       "provenance": {
@@ -5523,7 +5671,8 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann",
-                "manual.williams.junkyard.1996"
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -5612,7 +5761,7 @@
       "label": "Scoop Down",
       "physical": {
         "assembly_part_number": "A-21220",
-        "notes": "Printed solenoid/flasher table entry 05 (High Power). Retained script callback/driver: ScoopDown (Controller.Switch(72)=True, fork arms down). Projected onto the fork-lift scoop's left fork arm (P_Fork1, table object center): solenoid 5 (Scoop Down) drives the fork arms down and the retained script's ScoopDown handler rotates P_Fork1/P_Fork2, which sit at the scoop mechanism (agreeing with the manual's Solenoid Locations drawing, 'Right side, middle, at the scoop mechanism').",
+        "notes": "Printed solenoid/flasher table entry 05 (High Power). Retained script callback/driver: ScoopDown (Controller.Switch(72)=True, fork arms down). Projected onto the left fork of the scoop (Primitive P_Fork1), which the script's ScoopDown handler moves. The callout lines of solenoids 5 and 21 end in dense ramp lines, and two readings of them differ. The point is the left fork of the scoop.",
         "part_number": "SM1-28-900"
       },
       "provenance": {
@@ -5629,10 +5778,9 @@
             "id": "device.scoop-down.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann",
-                "manual.williams.junkyard.1996"
+                "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "effect",
             "space": "playfield",
@@ -5640,7 +5788,7 @@
             "y": 0.366176
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -5670,7 +5818,7 @@
       "label": "Bus Diverter",
       "physical": {
         "assembly_part_number": "A-21409-1",
-        "notes": "Printed solenoid/flasher table entry 06 (High Power). Retained script callback/driver: BusDiverter (Sol6.IsDropped).",
+        "notes": "Printed solenoid/flasher table entry 06 (High Power). Retained script callback/driver: BusDiverter (Sol6.IsDropped). Projected onto the diverter flap (Wall Sol6) that the coil turns.",
         "part_number": "AE-27-1200"
       },
       "provenance": {
@@ -5687,7 +5835,9 @@
             "id": "device.bus-diverter.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -5828,7 +5978,7 @@
       "label": "Trough",
       "physical": {
         "assembly_part_number": "A-19963-1",
-        "notes": "Printed solenoid/flasher table entry 09 (Low Power). Retained script callback/driver: SolTrough (bsTrough.ExitSol_On, PulseSw 31).",
+        "notes": "Printed solenoid/flasher table entry 09 (Low Power). Retained script callback/driver: SolTrough (bsTrough.ExitSol_On, PulseSw 31). Projected onto the release kicker (Kicker BallRelease) at the front of the shooter lane, where the ejected ball arrives. The callout line on the location drawing ends at the trough behind the apron, not at the opening it feeds.",
         "part_number": "AE-26-1500"
       },
       "provenance": {
@@ -5845,9 +5995,10 @@
             "id": "device.trough.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "photograph.junkyard-underside-3651580"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "effect",
             "space": "playfield",
@@ -5855,7 +6006,7 @@
             "y": 0.866385
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -5885,7 +6036,7 @@
       "label": "Left Slingshot",
       "physical": {
         "assembly_part_number": "B-9362-R-3",
-        "notes": "Printed solenoid/flasher table entry 10 (Low Power). Retained script callback/driver: vpmSolSound SoundFX(\"Slingshot\") left, PulseSwitch 51.",
+        "notes": "Printed solenoid/flasher table entry 10 (Low Power). Retained script callback/driver: vpmSolSound SoundFX(\"Slingshot\") left, PulseSwitch 51. Projected onto the slingshot rubber (Wall LeftSlingShot), beside the slot of the kicker arm.",
         "part_number": "AE-26-1200"
       },
       "provenance": {
@@ -5902,7 +6053,10 @@
             "id": "device.left-slingshot.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -5942,7 +6096,7 @@
       "label": "Right Slingshot",
       "physical": {
         "assembly_part_number": "B-9362-R-3",
-        "notes": "Printed solenoid/flasher table entry 11 (Low Power). Retained script callback/driver: vpmSolSound SoundFX(\"Slingshot\") right, PulseSwitch 52.",
+        "notes": "Printed solenoid/flasher table entry 11 (Low Power). Retained script callback/driver: vpmSolSound SoundFX(\"Slingshot\") right, PulseSwitch 52. Projected onto the slingshot rubber (Wall RightSlingShot), beside the slot of the kicker arm.",
         "part_number": "AE-26-1200"
       },
       "provenance": {
@@ -5959,7 +6113,10 @@
             "id": "device.right-slingshot.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -6146,7 +6303,7 @@
       "label": "Hold Crane",
       "physical": {
         "assembly_part_number": "A-21523",
-        "notes": "Printed solenoid/flasher table entry 15 (Low Power). Retained script callback/driver: SolHoldCrane (Wrecker ball hold). The Solenoid Locations page carries a `**IN BACKBOX` footnote on item 15 (Hold Crane) while the same page's playfield drawing also runs a callout into the crane mechanism, so the physical plane of the hold-crane is not fully settled; it is left unresolved pending that reconciliation rather than assigned a coordinate.",
+        "notes": "Printed solenoid/flasher table entry 15 (Low Power). Retained script callback/driver: SolHoldCrane (Wrecker ball hold). Solenoids 3 and 15 share one coil assembly, A-20099, on the crane mount: the crane parts list has a single coil, and the two balloons on the location drawing share one line. The point is the one of solenoid 3. The page also footnotes solenoid 15 as in the backbox; the parts list and the drawing rule that out.",
         "part_number": "A-20099"
       },
       "provenance": {
@@ -6154,6 +6311,26 @@
           "manual.williams.junkyard.1996",
           "vpx-script.junkyard-mfuegemann",
           "pinmame.core.8371478a7640"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.hold-crane.effect",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.539391,
+            "y": 0.038179
+          }
         ],
         "status": "validated"
       },
@@ -6185,7 +6362,7 @@
       "label": "Move Dog",
       "physical": {
         "assembly_part_number": "A-21383",
-        "notes": "Printed solenoid/flasher table entry 16 (Low Power). Retained script callback/driver: SpikeBark (SpikeTimer, dog spike). Projected onto the dog-house spike object (Primitive Spike, table object center): solenoid 16 (Move Dog) drives the spike arm that the retained script's SpikeTimer animates.",
+        "notes": "Printed solenoid/flasher table entry 16 (Low Power). Retained script callback/driver: SpikeBark (SpikeTimer, dog spike). Projected onto the dog (Primitive Spike) that the coil moves.",
         "part_number": "AE-26-1200"
       },
       "provenance": {
@@ -6203,7 +6380,8 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann",
-                "manual.williams.junkyard.1996"
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -6243,7 +6421,7 @@
       "label": "Dog Face Flasher",
       "physical": {
         "assembly_part_number": "A-21395",
-        "notes": "Printed solenoid/flasher table entry 17 (Flasher). Printed flashlamp complement: #906 (1) on the playfield. Retained script callback/driver: SolFlash17 (dog face flasher). Projected onto the dog-house kicker object (Kicker DogHole, table object center): solenoid 17 (Dog Face Flasher) is bound in the retained script only to the setflash channel (SolFlash17), with no separate playfield flasher object, so it is placed at the dog-house assembly.",
+        "notes": "Printed solenoid/flasher table entry 17 (Flasher). Printed flashlamp complement: #906 (1) on the playfield. Retained script callback/driver: SolFlash17 (dog face flasher). Projected onto the dog-house kicker (Kicker DogHole). The table has no object for this bulb. The callout line on the location drawing ends 0.080 from the kicker, on a bracket beside the dog house. The table has no light for this flasher.",
         "quantity": 1
       },
       "provenance": {
@@ -6260,10 +6438,9 @@
             "id": "device.dog-face-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann",
-                "manual.williams.junkyard.1996"
+                "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6271,7 +6448,7 @@
             "y": 0.333218
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -6348,7 +6525,7 @@
       "label": "Autofire Flashers",
       "physical": {
         "assembly_part_number": "A-17984",
-        "notes": "Printed solenoid/flasher table entry 19 (Flasher). Printed flashlamp complement: #89 (2) on the playfield. Retained script callback/driver: vpmFlasher Sol19 (autofire flasher). Placed at the retained script's autofire flasher light (Light Sol19, table object center), which the script's SolCallBack(19) = vpmFlasher Sol19 drives.",
+        "notes": "Printed solenoid/flasher table entry 19 (Flasher). Printed flashlamp complement: #89 (2) on the playfield. Retained script callback/driver: vpmFlasher Sol19 (autofire flasher). The callout line on the location drawing ends on the slot of the red insert, beside this socket.",
         "quantity": 2
       },
       "provenance": {
@@ -6365,15 +6542,27 @@
             "id": "device.autofire-flashers.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann",
-                "manual.williams.junkyard.1996"
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.459272,
-            "y": 0.807972
+            "x": 0.439,
+            "y": 0.813
+          },
+          {
+            "id": "device.autofire-flashers.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "photograph.junkyard-underside-3651580"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.502,
+            "y": 0.81
           }
         ],
         "status": "validated"
@@ -6405,7 +6594,7 @@
       "kind": "flasher",
       "label": "Left Side Flashers",
       "physical": {
-        "notes": "Printed solenoid/flasher table entry 20 (Flasher). Printed flashlamp complement: #906 (1) on the playfield and #906 (1) on the insert panel. Retained script callback/driver: SolFlash20 (fridge flasher). Placed at the fridge flasher primitive (P_FridgeFlasher, table object center), which the script's SolFlash20 handler re-textures as the red dome flasher.",
+        "notes": "Printed solenoid/flasher table entry 20 (Flasher). Printed flashlamp complement: #906 (1) on the playfield and #906 (1) on the insert panel. Retained script callback/driver: SolFlash20 (fridge flasher).",
         "quantity": 2
       },
       "provenance": {
@@ -6423,7 +6612,8 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann",
-                "manual.williams.junkyard.1996"
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -6463,7 +6653,7 @@
       "label": "Scoop Up",
       "physical": {
         "assembly_part_number": "A-21220",
-        "notes": "Printed solenoid/flasher table entry 21 (Low Power). Retained script callback/driver: ScoopUp (Controller.Switch(72)=False, forks up). Projected onto the fork-lift scoop's left fork arm (P_Fork1, table object center), co-located with solenoid 5: solenoid 21 (Scoop Up) raises the same fork arms the ScoopDown handler lowers.",
+        "notes": "Printed solenoid/flasher table entry 21 (Low Power). Retained script callback/driver: ScoopUp (Controller.Switch(72)=False, forks up). Projected onto the left fork of the scoop (Primitive P_Fork1), which solenoid 21 raises again. The callout lines of solenoids 5 and 21 end in dense ramp lines, and two readings of them differ. The point is the left fork of the scoop.",
         "part_number": "AE-26-1200"
       },
       "provenance": {
@@ -6480,10 +6670,9 @@
             "id": "device.scoop-up.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann",
-                "manual.williams.junkyard.1996"
+                "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "effect",
             "space": "playfield",
@@ -6491,7 +6680,7 @@
             "y": 0.366176
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -6538,7 +6727,10 @@
             "id": "device.under-crane-flasher.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -6578,7 +6770,7 @@
       "label": "Back Left Flashers",
       "physical": {
         "assembly_part_number": "A-20158",
-        "notes": "Printed solenoid/flasher table entry 23 (Flasher). Printed flashlamp complement: #906 (1) on the playfield and #906 (1) on the insert panel. Retained script callback/driver: SolFlash23 (back-left flasher). Placed at the back-left flasher primitive (P_BackLeftFlasher, table object center), which the script's SolFlash23 handler re-textures.",
+        "notes": "Printed solenoid/flasher table entry 23 (Flasher). Printed flashlamp complement: #906 (1) on the playfield and #906 (1) on the insert panel. Retained script callback/driver: SolFlash23 (back-left flasher).",
         "quantity": 2
       },
       "provenance": {
@@ -6596,7 +6788,8 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann",
-                "manual.williams.junkyard.1996"
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -6636,7 +6829,7 @@
       "label": "Back Right Flashers",
       "physical": {
         "assembly_part_number": "A-20158",
-        "notes": "Printed solenoid/flasher table entry 24 (Flasher). Printed flashlamp complement: #906 (1) on the playfield and #906 (1) on the insert panel. Retained script callback/driver: SolFlash24 (back-right flasher). Placed at the back-right flasher primitive (P_BackRightFlasher, table object center), which the script's SolFlash24 handler re-textures.",
+        "notes": "Printed solenoid/flasher table entry 24 (Flasher). Printed flashlamp complement: #906 (1) on the playfield and #906 (1) on the insert panel. Retained script callback/driver: SolFlash24 (back-right flasher). The callout line on the location drawing ends 0.093 to the left, at the top edge. The exploded view of the back panel on manual page 2-21 shows the right dome near the right end of the panel, as in the table.",
         "quantity": 2
       },
       "provenance": {
@@ -6653,10 +6846,9 @@
             "id": "device.back-right-flashers.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann",
-                "manual.williams.junkyard.1996"
+                "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6664,7 +6856,7 @@
             "y": 0.011563
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -6694,7 +6886,7 @@
       "label": "Shooter Flasher",
       "physical": {
         "assembly_part_number": "A-17802",
-        "notes": "Printed solenoid/flasher table entry 25 (Gen. Purpose). Printed flashlamp complement: #906 (1) on the playfield. No retained playfield coordinate is available for this flasher in the current extraction, so it is left unresolved rather than assigned a false position. Retained script callback/driver: SolFlash25 (shooter flasher).",
+        "notes": "Printed solenoid/flasher table entry 25 (Gen. Purpose). Printed flashlamp complement: #906 (1) on the playfield. Retained script callback/driver: SolFlash25 (shooter flasher). The position is read from the location drawing, which prints the bulb beside the shooter lane; the table has no object for it.",
         "quantity": 1
       },
       "provenance": {
@@ -6704,6 +6896,25 @@
           "pinmame.core.8371478a7640"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.shooter-flasher.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.966,
+            "y": 0.84
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -6733,7 +6944,7 @@
       "label": "Scoop Flashers",
       "physical": {
         "assembly_part_number": "A-21355",
-        "notes": "Printed solenoid/flasher table entry 26 (Gen. Purpose). Printed flashlamp complement: #906 (1) on the playfield and #906 (1) on the insert panel. Retained script callback/driver: SolFlash26 (scoop flasher). Placed at the dog/scoop flasher primitive (P_DogScoopFlasher, table object center), which the script's SolFlash26 handler re-textures as the red dome flasher at the scoop.",
+        "notes": "Printed solenoid/flasher table entry 26 (Gen. Purpose). Printed flashlamp complement: #906 (1) on the playfield and #906 (1) on the insert panel. Retained script callback/driver: SolFlash26 (scoop flasher). The callout line on the location drawing runs into the scoop and ends about 0.075 from the dome of the table.",
         "quantity": 2
       },
       "provenance": {
@@ -6750,10 +6961,9 @@
             "id": "device.scoop-flashers.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann",
-                "manual.williams.junkyard.1996"
+                "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6761,7 +6971,7 @@
             "y": 0.306429
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -6791,7 +7001,7 @@
       "label": "Dog House Flasher",
       "physical": {
         "assembly_part_number": "A-17983",
-        "notes": "Printed solenoid/flasher table entry 27 (Gen. Purpose). Printed flashlamp complement: #89 (1) on the playfield. No retained playfield coordinate is available for this flasher in the current extraction, so it is left unresolved rather than assigned a false position. Retained script callback/driver: SolFlash27 (dog-house flasher).",
+        "notes": "Printed solenoid/flasher table entry 27 (Gen. Purpose). Printed flashlamp complement: #89 (1) on the playfield. Retained script callback/driver: SolFlash27 (dog-house flasher). The location drawing fixes the area. Several sockets of the same size sit there on the underside of the playfield, and no retained photograph shows which one this circuit feeds.",
         "quantity": 1
       },
       "provenance": {
@@ -6801,6 +7011,26 @@
           "pinmame.core.8371478a7640"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.dog-house-flasher.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.883,
+            "y": 0.218
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -6830,7 +7060,7 @@
       "label": "Cars Flashers",
       "physical": {
         "assembly_part_number": "04-10509",
-        "notes": "Printed solenoid/flasher table entry 28 (Gen. Purpose). Printed flashlamp complement: #89 (2) on the playfield. No retained playfield coordinate is available for this flasher in the current extraction, so it is left unresolved rather than assigned a false position. Retained script callback/driver: SolFlash28 (car flashers, two).",
+        "notes": "Printed solenoid/flasher table entry 28 (Gen. Purpose). Printed flashlamp complement: #89 (2) on the playfield. Retained script callback/driver: SolFlash28 (car flashers, two). The location drawing fixes the area. Several sockets of the same size sit there on the underside of the playfield, and no retained photograph shows which one this circuit feeds.",
         "quantity": 2
       },
       "provenance": {
@@ -6840,6 +7070,40 @@
           "pinmame.core.8371478a7640"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.cars-flashers.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.528,
+            "y": 0.073
+          },
+          {
+            "id": "device.cars-flashers.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.249,
+            "y": 0.103
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -7549,7 +7813,10 @@
             "id": "device.lower-right-flipper-power.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -7606,7 +7873,10 @@
             "id": "device.lower-right-flipper-hold.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -7662,7 +7932,10 @@
             "id": "device.lower-left-flipper-power.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -7719,7 +7992,10 @@
             "id": "device.lower-left-flipper-hold.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -7853,7 +8129,10 @@
             "id": "lamp.matrix-11.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -7894,7 +8173,7 @@
       "kind": "lamp",
       "label": "Top Left Bank Middle",
       "physical": {
-        "notes": "Printed lamp-matrix drive column 1, return row 2. Printed bulb type #555.",
+        "notes": "Printed lamp-matrix drive column 1, return row 2. Printed bulb type #555. The callout line of this lamp on the location drawing ends beside the target above its lamp board, up to 0.11 from the socket, so the drawing does not check it.",
         "quantity": 1
       },
       "provenance": {
@@ -7911,9 +8190,10 @@
             "id": "lamp.matrix-12.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "photograph.junkyard-underside-3651580"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7921,7 +8201,7 @@
             "y": 0.17008
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -7952,7 +8232,7 @@
       "kind": "lamp",
       "label": "Top Left Bank Top",
       "physical": {
-        "notes": "Printed lamp-matrix drive column 1, return row 3. Printed bulb type #555.",
+        "notes": "Printed lamp-matrix drive column 1, return row 3. Printed bulb type #555. The callout line of this lamp on the location drawing ends beside the target above its lamp board, up to 0.11 from the socket, so the drawing does not check it.",
         "quantity": 1
       },
       "provenance": {
@@ -7969,9 +8249,10 @@
             "id": "lamp.matrix-13.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "photograph.junkyard-underside-3651580"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7979,7 +8260,7 @@
             "y": 0.144641
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -8010,7 +8291,7 @@
       "kind": "lamp",
       "label": "Top Right Bank Top",
       "physical": {
-        "notes": "Printed lamp-matrix drive column 1, return row 4. Printed bulb type #555.",
+        "notes": "Printed lamp-matrix drive column 1, return row 4. Printed bulb type #555. The callout line of this lamp on the location drawing ends beside the target above its lamp board, up to 0.11 from the socket, so the drawing does not check it.",
         "quantity": 1
       },
       "provenance": {
@@ -8027,9 +8308,10 @@
             "id": "lamp.matrix-14.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "photograph.junkyard-underside-3651580"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8037,7 +8319,7 @@
             "y": 0.144756
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -8068,7 +8350,7 @@
       "kind": "lamp",
       "label": "Top Right Bank Middle",
       "physical": {
-        "notes": "Printed lamp-matrix drive column 1, return row 5. Printed bulb type #555.",
+        "notes": "Printed lamp-matrix drive column 1, return row 5. Printed bulb type #555. The callout line of this lamp on the location drawing ends beside the target above its lamp board, up to 0.11 from the socket, so the drawing does not check it.",
         "quantity": 1
       },
       "provenance": {
@@ -8085,9 +8367,10 @@
             "id": "lamp.matrix-15.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "photograph.junkyard-underside-3651580"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8095,7 +8378,7 @@
             "y": 0.168692
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -8143,7 +8426,10 @@
             "id": "lamp.matrix-16.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -8201,7 +8487,10 @@
             "id": "lamp.matrix-17.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -8259,7 +8548,10 @@
             "id": "lamp.matrix-18.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -8317,7 +8609,9 @@
             "id": "lamp.matrix-21.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -8375,7 +8669,9 @@
             "id": "lamp.matrix-22.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -8433,7 +8729,9 @@
             "id": "lamp.matrix-23.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -8491,7 +8789,9 @@
             "id": "lamp.matrix-24.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -8549,7 +8849,9 @@
             "id": "lamp.matrix-25.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -8607,7 +8909,9 @@
             "id": "lamp.matrix-26.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -8665,7 +8969,10 @@
             "id": "lamp.matrix-27.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -8723,7 +9030,10 @@
             "id": "lamp.matrix-28.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -8781,7 +9091,9 @@
             "id": "lamp.matrix-31.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -8839,7 +9151,9 @@
             "id": "lamp.matrix-32.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -8897,7 +9211,9 @@
             "id": "lamp.matrix-33.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -8955,7 +9271,9 @@
             "id": "lamp.matrix-34.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -9013,7 +9331,9 @@
             "id": "lamp.matrix-35.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -9071,7 +9391,9 @@
             "id": "lamp.matrix-36.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -9129,7 +9451,9 @@
             "id": "lamp.matrix-37.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -9187,7 +9511,9 @@
             "id": "lamp.matrix-38.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -9245,7 +9571,9 @@
             "id": "lamp.matrix-41.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -9303,7 +9631,9 @@
             "id": "lamp.matrix-42.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -9361,7 +9691,9 @@
             "id": "lamp.matrix-43.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -9419,7 +9751,9 @@
             "id": "lamp.matrix-44.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -9477,7 +9811,9 @@
             "id": "lamp.matrix-45.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -9535,7 +9871,9 @@
             "id": "lamp.matrix-46.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -9593,7 +9931,9 @@
             "id": "lamp.matrix-47.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -9651,7 +9991,9 @@
             "id": "lamp.matrix-48.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -9709,7 +10051,9 @@
             "id": "lamp.matrix-51.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -9767,7 +10111,9 @@
             "id": "lamp.matrix-52.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -9825,7 +10171,10 @@
             "id": "lamp.matrix-53.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -9883,7 +10232,10 @@
             "id": "lamp.matrix-54.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -9941,7 +10293,10 @@
             "id": "lamp.matrix-55.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -10049,7 +10404,10 @@
             "id": "lamp.matrix-57.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -10107,7 +10465,10 @@
             "id": "lamp.matrix-58.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -10165,7 +10526,9 @@
             "id": "lamp.matrix-61.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -10223,7 +10586,9 @@
             "id": "lamp.matrix-62.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -10281,7 +10646,9 @@
             "id": "lamp.matrix-63.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -10339,7 +10706,9 @@
             "id": "lamp.matrix-64.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -10397,7 +10766,9 @@
             "id": "lamp.matrix-65.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -10455,7 +10826,10 @@
             "id": "lamp.matrix-66.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -10496,7 +10870,7 @@
       "kind": "lamp",
       "label": "Angel Slingshot",
       "physical": {
-        "notes": "Printed lamp-matrix drive column 6, return row 7. Printed bulb type #44 (2 bulbs).",
+        "notes": "Printed lamp-matrix drive column 6, return row 7. Printed bulb type #44 (2 bulbs). The two bulbs shine up through the two holes behind the slingshot.",
         "quantity": 2
       },
       "provenance": {
@@ -10513,14 +10887,31 @@
             "id": "lamp.matrix-67.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.218045,
-            "y": 0.748307
+            "x": 0.216,
+            "y": 0.756
+          },
+          {
+            "id": "lamp.matrix-67.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.19,
+            "y": 0.698
           }
         ],
         "status": "validated"
@@ -10571,7 +10962,10 @@
             "id": "lamp.matrix-68.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -10629,7 +11023,9 @@
             "id": "lamp.matrix-71.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -10687,7 +11083,9 @@
             "id": "lamp.matrix-72.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -10745,7 +11143,9 @@
             "id": "lamp.matrix-73.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -10803,7 +11203,9 @@
             "id": "lamp.matrix-74.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -10861,7 +11263,9 @@
             "id": "lamp.matrix-75.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24"
               ],
               "status": "validated"
             },
@@ -10919,7 +11323,10 @@
             "id": "lamp.matrix-76.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -10977,7 +11384,10 @@
             "id": "lamp.matrix-77.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -11018,7 +11428,7 @@
       "kind": "lamp",
       "label": "Devil Slingshot",
       "physical": {
-        "notes": "Printed lamp-matrix drive column 7, return row 8. Printed bulb type #44 (2 bulbs).",
+        "notes": "Printed lamp-matrix drive column 7, return row 8. Printed bulb type #44 (2 bulbs). The two bulbs shine up through the two holes behind the slingshot.",
         "quantity": 2
       },
       "provenance": {
@@ -11035,14 +11445,31 @@
             "id": "lamp.matrix-78.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.701554,
-            "y": 0.749743
+            "x": 0.711,
+            "y": 0.756
+          },
+          {
+            "id": "lamp.matrix-78.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.737,
+            "y": 0.699
           }
         ],
         "status": "validated"
@@ -11326,14 +11753,16 @@
       "kind": "lamp",
       "label": "Gen. Crane",
       "physical": {
-        "notes": "Printed lamp-matrix drive column 8, return row 6. Printed bulb type #44. The Lamp Locations page footnotes this lamp as an insert-panel lamp, but the same page's playfield drawing runs a leader from badge 86 into the on-playfield crane mechanism, and the retained table models a Lamp86 Light object on the playfield. The manual disagrees with itself; recorded as conflict.junkyard.lamp-86-plane.",
+        "notes": "Printed lamp-matrix drive column 8, return row 6. Printed bulb type #44. The Lamp Locations page marks this row with the asterisk for insert-panel lamps. That is a misprint: the row prints the #44 bulb and holder A-17835 of a playfield lamp where the real insert-panel rows print dashes, the page's drawing points at the crane arrow insert, and owner photographs show that insert in the playfield and its socket below it.",
         "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.williams.junkyard.1996",
           "vpx-script.junkyard-mfuegemann",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "photographs.junkyard-owner",
+          "photograph.junkyard-underside-3651580"
         ],
         "status": "validated"
       },
@@ -11343,7 +11772,10 @@
             "id": "lamp.matrix-86.emitter",
             "provenance": {
               "source_refs": [
-                "vpx-table.junkyard-mfuegemann"
+                "vpx-table.junkyard-mfuegemann",
+                "manual.williams.junkyard.1996",
+                "drawing-callouts.junkyard.2026-12-24",
+                "photograph.junkyard-underside-3651580"
               ],
               "status": "validated"
             },
@@ -11487,14 +11919,14 @@
       "kind": "gi",
       "label": "Playfield String 1",
       "physical": {
-        "notes": "Printed general-illumination string 01 (Playfield String 1). The manual prints no per-string bulb count, so the physical quantity and every emitter coordinate come from the retained table's GI emitter collection for this string as bound by the retained script's UpdateGI dispatch (GI address 0 drives collection GIString1 plus the six bloom lights GI22-GI27; GI address 1 drives GIString2). GIString1 contains 22 named members (including the Light1-Light5/Light41 apron lights); all are included.",
-        "quantity": 28
+        "notes": "Printed general-illumination string 01 (Playfield String 1). The manual prints no per-string bulb count. The points come from the retained table's light collection for this string, as bound by the script's UpdateGI dispatch (GI address 0 drives collection GIString1 plus the six bloom lights GI22-GI27; GI address 1 drives GIString2). Which string a G.I. socket belongs to is not settled. The points are the lights the retained script switches with this string, not measured sockets. Owner photographs of the wired underside contradict that split: the socket beside one of the script's string-2 lights carries string 1's white-brown wire. Resolution path: photograph the playfield in the ROM's T.6 G.I. test with one string lit at a time, or follow the brown and the orange wire pairs from J105 on a machine. GIString1 contains 22 named members (including the Light1-Light5/Light41 apron lights); all are included."
       },
       "provenance": {
         "source_refs": [
           "manual.williams.junkyard.1996",
           "vpx-script.junkyard-mfuegemann",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "photographs.junkyard-owner"
         ],
         "status": "validated"
       },
@@ -11506,7 +11938,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11519,7 +11951,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11532,7 +11964,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11545,7 +11977,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11558,7 +11990,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11571,7 +12003,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11584,7 +12016,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11597,7 +12029,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11610,7 +12042,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11623,7 +12055,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11636,7 +12068,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11649,7 +12081,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11662,7 +12094,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11675,7 +12107,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11688,7 +12120,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11701,7 +12133,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11714,7 +12146,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11727,7 +12159,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11740,7 +12172,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11753,7 +12185,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11766,7 +12198,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11779,7 +12211,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11792,7 +12224,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11805,7 +12237,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11818,7 +12250,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11831,7 +12263,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11844,7 +12276,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11857,7 +12289,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11865,7 +12297,7 @@
             "y": 0.030738
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -11893,14 +12325,14 @@
       "kind": "gi",
       "label": "Playfield String 2",
       "physical": {
-        "notes": "Printed general-illumination string 02 (Playfield String 2). The manual prints no per-string bulb count, so the physical quantity and every emitter coordinate come from the retained table's GI emitter collection for this string as bound by the retained script's UpdateGI dispatch (GI address 0 drives collection GIString1 plus the six bloom lights GI22-GI27; GI address 1 drives GIString2).",
-        "quantity": 4
+        "notes": "Printed general-illumination string 02 (Playfield String 2). The manual prints no per-string bulb count. The points come from the retained table's light collection for this string, as bound by the script's UpdateGI dispatch (GI address 0 drives collection GIString1 plus the six bloom lights GI22-GI27; GI address 1 drives GIString2). Which string a G.I. socket belongs to is not settled. The points are the lights the retained script switches with this string, not measured sockets. Owner photographs of the wired underside contradict that split: the socket beside one of the script's string-2 lights carries string 1's white-brown wire. Resolution path: photograph the playfield in the ROM's T.6 G.I. test with one string lit at a time, or follow the brown and the orange wire pairs from J105 on a machine."
       },
       "provenance": {
         "source_refs": [
           "manual.williams.junkyard.1996",
           "vpx-script.junkyard-mfuegemann",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "photographs.junkyard-owner"
         ],
         "status": "validated"
       },
@@ -11912,7 +12344,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11925,7 +12357,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11938,7 +12370,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11951,7 +12383,7 @@
               "source_refs": [
                 "vpx-table.junkyard-mfuegemann"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11959,7 +12391,7 @@
             "y": 0.216235
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -12334,6 +12766,49 @@
       "license": "NOASSERTION",
       "locator": "Canonical manifest covering every sorted relative POSIX path, byte size, and SHA-256 under extracted-vpxtool; manifest SHA-256 bb9b127b90d2e892f18707933288e15a080819e7d27cefaf787ee04379adbdbc; 1008 files, 299118752 bytes, produced with vpxtool from the retained table.",
       "uri": "external:pinmame-vpx-sources/williams/junkyard-1996/extracted-vpxtool.manifest.json"
+    },
+    {
+      "attribution": "PinMAME game definitions contributors",
+      "id": "drawing-callouts.junkyard.2026-12-24",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Every callout of the switch, lamp and solenoid location drawings (printed pages 2-35, 2-37 and 2-39), read by an independent reader, with the control points of each page. Page renders and reads are retained in external:pinmame-review-artifacts/junkyard-1996/callout-check, manifest SHA-256 7a5d20eac27d588c3d50764d35100551637f943cc0604c59b27c865967a6fb27.",
+      "sha256": "f2751a0f2c2c003fb2a7ba176a95243ce9b4c277383681dc3919b7f6c30cde78",
+      "uri": "internal:tools/seeds/williams/junkyard-1996-callouts.json"
+    },
+    {
+      "acquired_at": "2026-12-24T12:35:59Z",
+      "attribution": "Pinside member, post 3651580",
+      "id": "photograph.junkyard-underside-3651580",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Underside of a bare production playfield with its lamp boards and sockets, Pinside post 3651580. Retained in external:pinmame-review-artifacts/junkyard-1996/photos. An independent reader listed its sockets, slots and holes (folder underside-check, manifest SHA-256 3654704e2babdc89f97e6dae5e4985ed3848b6834770e8dc6212560b42a68692); the reads and the control points are in tools/seeds/williams/junkyard-1996-photograph-fits.json.",
+      "original_filename": "3651580-02.jpg",
+      "rights": "NOASSERTION",
+      "sha256": "9782c5dc7039973f9063efcc9f1fd1a29e24aa8a95bc95e5991f24610e5f5777",
+      "uri": "https://pinside.com/pinball/forum/topic/junkyard-early-proto-playfield-swap-and-full-restoration/page/4#post-3651580"
+    },
+    {
+      "acquired_at": "2026-12-24T12:35:59Z",
+      "attribution": "Pinside members",
+      "excerpts": [
+        {
+          "id": "excerpt-junkyard.owner-photographs",
+          "locator": "What the cited photographs show",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.junkyard.1996/owner-photographs.md",
+          "reviewed": true,
+          "sha256": "156cc86f941cade93f67fdefd8e3e9d8af2a1c59814a6f929a091f791858c41a",
+          "transcribed_by": "curator, from the independent readers' lists and the photographs"
+        }
+      ],
+      "id": "photographs.junkyard-owner",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of a Junk Yard playfield swap, retained in external:pinmame-review-artifacts/junkyard-1996/photos. The digest is that folder's manifest; sources.json there names the post of each file.",
+      "rights": "NOASSERTION",
+      "sha256": "4fea3a24964ac2a191210c27144e50c6f45d14f24bb87ec2f6a859e41ce59a48",
+      "uri": "https://pinside.com/pinball/forum/topic/junkyard-early-proto-playfield-swap-and-full-restoration"
     },
     {
       "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",

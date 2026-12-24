@@ -148,7 +148,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 197 | Meteor | `stern.meteor.1979` | 88% |
 | 197 | Rollergames | `williams.rollergames.1990` | 88% |
 | 201 | Embryon | `bally.embryon.1981` | 63% |
-| 201 | Junk Yard | `williams.junkyard.1996` | 88% |
+| 201 | Junk Yard | `williams.junkyard.1996` | 94% |
 | 203 | Class of 1812 | `gottlieb.class-of-1812.1991` | 81% |
 | 204 | Last Action Hero | `data-east.last-action-hero.1993` | 63% |
 | 205 | Starship Troopers | `sega.starship-troopers.1997` | 94% |

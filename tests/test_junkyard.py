@@ -57,6 +57,10 @@ def _run_curator_without_mode() -> None:
 		sys.argv = argv
 
 
+# Flashers whose second printed bulb is on the insert panel and has no playfield position.
+INSERT_PANEL_BRANCH = {"device.left-side-flashers", "device.back-left-flashers", "device.back-right-flashers", "device.scoop-flashers"}
+
+
 class JunkyardDefinitionTests(unittest.TestCase):
 	@classmethod
 	def setUpClass(cls) -> None:
@@ -70,7 +74,7 @@ class JunkyardDefinitionTests(unittest.TestCase):
 		self.assertEqual(2, self.definition["schema_version"])
 		self.assertEqual("partial", self.definition["coverage"]["status"])
 		self.assertEqual(
-			["spatial_placement", "unresolved_conflicts"],
+			["spatial_placement"],
 			self.definition["coverage"]["missing"],
 		)
 		for dimension, state in self.definition["coverage"]["dimensions"].items():
@@ -86,7 +90,7 @@ class JunkyardDefinitionTests(unittest.TestCase):
 		self.assertEqual("0x80", self.definition["controller"]["hardware_generation"])
 		self.assertTrue(self.definition["controller"]["inversion_applied_by_emulator"])
 		self.assertEqual("complete", self.definition["knowledge"]["status"])
-		self.assertEqual(1, len(self.definition["conflicts"]))
+		self.assertEqual([], self.definition["conflicts"])
 
 	def test_the_stale_author_ready_artifact_is_gone_and_the_stub_is_superseded(self) -> None:
 		self.assertFalse(AUTHOR_READY_PATH.exists())
@@ -143,10 +147,6 @@ class JunkyardDefinitionTests(unittest.TestCase):
 		self.assertEqual("A-16908 (LED) / A-16909 (PHOTO TRANS)", self.switches[44]["physical"]["part_number"])
 
 	def test_the_past_crane_conflict_is_withdrawn_on_the_roms_switch_edges_test(self) -> None:
-		(lamp_conflict,) = self.definition["conflicts"]
-		self.assertEqual("conflict.junkyard.lamp-86-plane", lamp_conflict["id"])
-		self.assertEqual("unresolved", lamp_conflict["status"])
-		self.assertIn("Resolution path:", lamp_conflict["description"])
 		switch = self.switches[44]
 		self.assertFalse(switch["normally_closed"])
 		self.assertEqual("validated", switch["provenance"]["status"])
@@ -260,8 +260,8 @@ class JunkyardDefinitionTests(unittest.TestCase):
 		# core_getSol + CORE_FLIPSTROKETIME), so a recreation must not drive them.
 		for address in (111, 113):
 			self.assertIn("must not drive", self.switches[address]["physical"]["notes"])
-		self.assertTrue(self.switches[112]["normally_closed"])
-		self.assertTrue(self.switches[114]["normally_closed"])
+		self.assertFalse(self.switches[112]["normally_closed"])
+		self.assertFalse(self.switches[114]["normally_closed"])
 		self.assertFalse(self.switches[111]["normally_closed"])
 		self.assertFalse(self.switches[113]["normally_closed"])
 		# F5 is a playfield spinner, not a flipper contact.
@@ -313,8 +313,10 @@ class JunkyardDefinitionTests(unittest.TestCase):
 
 	def test_gi_playfield_strings_are_located_and_backbox_strings_are_cabinet(self) -> None:
 		for address in (0, 1):
-			self.assertEqual("validated", self.gi[address]["spatial"]["status"], address)
-			self.assertEqual(self.gi[address]["physical"]["quantity"], len(self.gi[address]["spatial"]["placements"]), address)
+			self.assertEqual("observed", self.gi[address]["spatial"]["status"], address)
+			self.assertIn("Resolution path:", self.gi[address]["physical"]["notes"])
+			self.assertNotIn("quantity", self.gi[address]["physical"], address)
+			self.assertIn("photographs.junkyard-owner", self.gi[address]["provenance"]["source_refs"], address)
 		self.assertEqual(28, len(self.gi[0]["spatial"]["placements"]))
 		self.assertEqual(4, len(self.gi[1]["spatial"]["placements"]))
 		for address in (2, 3, 4):
@@ -332,20 +334,23 @@ class JunkyardDefinitionTests(unittest.TestCase):
 		for address in (81, 82, 83, 84, 85):
 			self.assertEqual("not_applicable", self.lamps[address]["spatial"]["status"], address)
 			self.assertEqual("cabinet_or_service", self.lamps[address]["spatial"]["reason"], address)
-		# Lamp 86 (Gen. Crane) is placed on the playfield from the retained table, with its
-		# manual insert-panel-vs-playfield contradiction recorded as a conflict.
+		# Lamp 86 (Gen. Crane) is a playfield lamp; the asterisk on its manual row is a misprint.
 		self.assertEqual("validated", self.lamps[86]["spatial"]["status"])
-		self.assertIn("conflict.junkyard.lamp-86-plane", self.lamps[86]["physical"]["notes"])
+		self.assertIn("misprint", self.lamps[86]["physical"]["notes"])
+		self.assertIn("photographs.junkyard-owner", self.lamps[86]["provenance"]["source_refs"])
 		self.assertEqual("not_applicable", self.lamps[88]["spatial"]["status"])
 
-	def test_every_spatial_placement_is_validated_unique_and_in_range(self) -> None:
+	def test_every_placement_is_unique_in_range_and_carries_its_status(self) -> None:
 		seen: set[str] = set()
 		located = 0
 		for device in list(self.definition["inputs"]) + list(self.definition["outputs"]):
 			spatial = device.get("spatial")
 			if spatial is None or spatial["status"] == "not_applicable":
 				continue
-			self.assertEqual("validated", spatial["status"], device["id"])
+			statuses = {placement["provenance"]["status"] for placement in spatial["placements"]}
+			self.assertEqual("validated" if statuses == {"validated"} else "observed", spatial["status"], device["id"])
+			if device["kind"] != "gi":
+				self.assertEqual(device["physical"].get("quantity", 1) - (1 if device["id"] in INSERT_PANEL_BRANCH else 0), len(spatial["placements"]), device["id"])
 			for placement in spatial["placements"]:
 				located += 1
 				self.assertNotIn(placement["id"], seen)
@@ -355,51 +360,35 @@ class JunkyardDefinitionTests(unittest.TestCase):
 					self.assertGreaterEqual(placement[axis], 0.0)
 					self.assertLessEqual(placement[axis], 1.0)
 					self.assertLessEqual(len(str(placement[axis]).partition(".")[2]), 6)
-				self.assertEqual("validated", placement["provenance"]["status"])
+				self.assertIn(placement["provenance"]["status"], {"validated", "observed"})
 		report = load_json(SPATIAL_REPORT_PATH)
-		self.assertEqual("validated", report["status"])
-		self.assertEqual([28, 42], report["unresolved_input_addresses"])
+		self.assertEqual("partial", report["status"])
+		self.assertEqual(170, located)
 		self.assertEqual(located, report["placement_count"])
+		self.assertEqual((104, 66), tuple(len(report["placements_by_status"][status]) for status in ("validated", "observed")))
 
-	def test_unresolved_switches_omit_spatial_rather_than_place_off_apron(self) -> None:
-		# Switch 28 (Crane Down) and 42 (In The Sewer) have only off-apron objects (y > 1).
-		self.assertNotIn("spatial", self.switches[28])
-		self.assertNotIn("spatial", self.switches[42])
+	def test_every_fitted_device_has_a_position_and_none_lies_off_the_playfield(self) -> None:
+		for device in self.definition["inputs"] + self.definition["outputs"]:
+			self.assertIn("spatial", device, device["id"])
+			self.assertNotEqual("internal_nonvisual", device["spatial"].get("reason"), device["id"])
+		for address in (7, 18):
+			self.assertEqual("cabinet_or_service", self.solenoids[address]["spatial"]["reason"], address)
+		# The lock-up optos sit in the refrigerator lock at the left edge, not at the sewer.
+		for address in (36, 37, 43):
+			self.assertLess(self.switches[address]["spatial"]["placements"][0]["x"], 0.1, address)
+		self.assertGreater(self.switches[42]["spatial"]["placements"][0]["x"], 0.7)
+		# The five trough optos run from the shooter lane down to the drain.
+		trough = [self.switches[address]["spatial"]["placements"][0] for address in range(31, 36)]
+		self.assertEqual(sorted(trough, key=lambda item: -item["x"]), trough)
+		self.assertEqual(sorted(trough, key=lambda item: item["y"]), trough)
 
-	def test_no_flasher_claims_internal_nonvisual_and_unplaced_outputs_are_listed(self) -> None:
-		# A device with no coordinate must omit spatial (and be listed in the report's unresolved
-		# output bindings), never be labelled "internal_nonvisual", which would falsely assert it
-		# has no visible location. Regression guard for the removed catch-all fallback.
-		report = load_json(SPATIAL_REPORT_PATH)
-		unresolved = {b["address"] for b in report["unresolved_output_bindings"]}
-		for device in self.definition["outputs"]:
-			if device["binding"]["group"] != "pinmame.output.solenoid":
-				continue
-			spatial = device.get("spatial")
-			self.assertNotEqual(
-				"internal_nonvisual",
-				spatial.get("reason") if spatial else None,
-				device["id"],
-			)
-			if device["kind"] == "flasher" and device["availability"] == "used":
-				if spatial is None:
-					self.assertIn(device["binding"]["device"], unresolved, device["id"])
-				elif spatial["status"] == "not_applicable":
-					self.assertEqual("cabinet_or_service", spatial["reason"], device["id"])
-				else:
-					self.assertEqual("validated", spatial["status"], device["id"])
-		# The hold-crane coil (15) and the genuinely unbound flashers 25/27/28 are unresolved.
-		for address in (15, 25, 27, 28):
-			self.assertIn(address, unresolved)
-		# The backbox-only flasher 18 and knocker 7 are cabinet_or_service, not unresolved.
-		self.assertNotIn(18, unresolved)
-		self.assertNotIn(7, unresolved)
-		# The script-bound flashers 19/20/23/24/26 and the scoop/crane coils are placed.
-		for address in (5, 19, 20, 21, 23, 24, 26):
-			self.assertEqual("validated", self.solenoids[address]["spatial"]["status"], address)
-		# The lower flipper coils are placed at the flipper assemblies.
-		for address in (45, 46, 47, 48):
-			self.assertEqual("validated", self.solenoids[address]["spatial"]["status"], address)
+	def test_two_part_devices_keep_the_published_placement_id(self) -> None:
+		for device, role in (
+			(self.switches[12], "sensor"), (self.switches[51], "sensor"), (self.switches[52], "sensor"),
+			(self.lamps[67], "emitter"), (self.lamps[78], "emitter"), (self.solenoids[19], "emitter"), (self.solenoids[28], "emitter"),
+		):
+			base = f"{device['id']}.{role}"
+			self.assertEqual([base, f"{base}.2"], [placement["id"] for placement in device["spatial"]["placements"]])
 
 	def test_scoop_coils_are_at_the_scoop_mechanism_not_the_top_left_lane(self) -> None:
 		# Solenoids 5 (Scoop Down) and 21 (Scoop Up) must sit at the scoop mechanism beside their own
@@ -491,6 +480,9 @@ class JunkyardDefinitionTests(unittest.TestCase):
 		(placement,) = self.solenoids[3]["spatial"]["placements"]
 		self.assertEqual((0.539391, 0.038179), (placement["x"], placement["y"]))
 		self.assertIn("PCraneArm", self.solenoids[3]["physical"]["notes"])
+		# One coil assembly serves both crane circuits.
+		(hold,) = self.solenoids[15]["spatial"]["placements"]
+		self.assertEqual((placement["x"], placement["y"]), (hold["x"], hold["y"]))
 		excerpts = {
 			excerpt["id"]
 			for source in self.definition["sources"]
@@ -642,6 +634,106 @@ class JunkyardCuratorTests(unittest.TestCase):
 
 		report = curator.build_spatial_report(curator.build())
 		self.assertEqual(canonical_bytes(report), SPATIAL_REPORT_PATH.read_bytes())
+
+	def test_a_position_is_validated_only_by_a_check_that_could_have_failed(self) -> None:
+		import curate_junkyard as curator
+
+		geometry = curator.GEOMETRY
+		for identifier, basis in geometry.basis.items():
+			for item in basis:
+				if item["kind"] in {"photo_check", "photo_measurement"}:
+					self.assertEqual(item["enclosed"], item["checks"], identifier)
+				if item["kind"] == "drawing_measurement":
+					self.assertTrue(item["extrapolated"], identifier)
+				if item["kind"] in {"drawing_measurement", "target_bank"}:
+					self.assertFalse(item["checks"], identifier)
+			if geometry.status(identifier) == "validated":
+				self.assertTrue(any(item["checks"] for item in basis), identifier)
+		self.assertLess(max(geometry.control_offsets.values()), 0.02)
+		for number in (66, 76):
+			self.assertEqual("observed", geometry.status(f"switch.matrix-{number}.sensor"), number)
+
+	def test_a_position_that_leaves_its_evidence_is_refused_or_loses_its_status(self) -> None:
+		import curate_junkyard as curator
+
+		for name in ("switch.matrix-11.sensor", "switch.matrix-61.sensor", "lamp.matrix-76.emitter", "device.bus-diverter.effect"):
+			seed = load_json(curator.POSITIONS_PATH)
+			seed["placements"][name]["raw"][1] += 200
+			with self.assertRaises(RuntimeError, msg=name):
+				curator.Geometry(seed=seed)
+		seed = load_json(curator.POSITIONS_PATH)
+		seed["placements"]["lamp.matrix-76.emitter"]["photo_check"] = "lamp_77_socket"
+		with self.assertRaisesRegex(RuntimeError, "another part"):
+			curator.Geometry(seed=seed)
+		# Page 2-39 prints 28 twice. The measured flasher must not take the callout of the other one.
+		callouts = load_json(curator.CALLOUTS_PATH)
+		measurement = callouts["measurements"]["device.cars-flashers.emitter"]
+		controls = [(tuple(item["pixel"]), tuple(item["xy"])) for item in callouts["pages"]["2-39"]["controls"]]
+		lower = next(item["pixel"] for item in callouts["pages"]["2-39"]["reads"] if item["label"] == "28" and item["pixel"] != measurement["pixel"] and item["pixel"][0] < 1100)
+		point = curator.drawing_callouts.apply(curator.drawing_callouts.fit(controls), lower)
+		measurement["pixel"], measurement["normalized"] = lower, [round(point[0], 3), round(point[1], 3)]
+		with self.assertRaisesRegex(RuntimeError, "another part of the device"):
+			curator.Geometry(callouts=callouts)
+		callouts = load_json(curator.CALLOUTS_PATH)
+		flasher = callouts["measurements"]["device.cars-flashers.emitter"]
+		callouts["measurements"]["switch.matrix-28.sensor"].update({key: flasher[key] for key in ("page", "pixel", "normalized")})
+		seed = load_json(curator.POSITIONS_PATH)
+		seed["placements"]["switch.matrix-28.sensor"]["drawing_measurement"] = "2-39"
+		with self.assertRaisesRegex(RuntimeError, "another page"):
+			curator.Geometry(seed=seed, callouts=callouts)
+		fits = load_json(curator.PHOTOGRAPH_FITS_PATH)
+		fits["reads"]["flasher_27_socket"].pop("beyond_controls")
+		with self.assertRaisesRegex(RuntimeError, "control outline"):
+			curator.Geometry(fits=fits)
+
+
+@unittest.skipUnless(os.environ.get("PINMAME_VPX_SOURCES_ROOT") and os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained evidence roots are not configured")
+class JunkyardRetainedPositionTests(unittest.TestCase):
+	def test_seeds_match_the_retained_table_and_reads(self) -> None:
+		import curate_junkyard as curator
+
+		sources, artifacts = Path(os.environ["PINMAME_VPX_SOURCES_ROOT"]), Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])
+		self.assertEqual(299, curator.verify_positions(sources))
+		self.assertEqual(354, curator.verify_reads(artifacts))
+		seed = load_json(curator.POSITIONS_PATH)
+		seed["placements"]["switch.matrix-71.sensor"]["raw"][0] += 5
+		with self.assertRaises(RuntimeError):
+			curator.verify_positions(sources, seed)
+		fits = load_json(curator.PHOTOGRAPH_FITS_PATH)
+		fits["reads"]["lamp_76_socket"]["pixel"][0] += 1
+		with self.assertRaises(RuntimeError):
+			curator.verify_reads(artifacts, fits=fits)
+		fits = load_json(curator.PHOTOGRAPH_FITS_PATH)
+		first, second = fits["reads"]["autofire_socket_left"], fits["reads"]["flasher_27_socket"]
+		for key in ("pixel", "read"):
+			first[key], second[key] = second[key], first[key]
+		with self.assertRaisesRegex(RuntimeError, "other marks"):
+			curator.verify_reads(artifacts, fits=fits)
+		callouts = load_json(curator.CALLOUTS_PATH)
+		callouts["pages"]["2-35"]["reads"][0]["pixel"][0] += 1
+		with self.assertRaises(RuntimeError):
+			curator.verify_reads(artifacts, callouts=callouts)
+		callouts = load_json(curator.CALLOUTS_PATH)
+		callouts["measurements"]["switch.matrix-31.sensor"]["pixel"][0] += 30
+		with self.assertRaisesRegex(RuntimeError, "drawing measurement"):
+			curator.verify_reads(artifacts, callouts=callouts)
+		callouts = load_json(curator.CALLOUTS_PATH)
+		callouts["measurements"]["switch.matrix-28.sensor"].update({key: callouts["measurements"]["device.cars-flashers.emitter"][key] for key in ("page", "pixel")})
+		with self.assertRaisesRegex(RuntimeError, "another page"):
+			curator.verify_reads(artifacts, callouts=callouts)
+		callouts["measurements"]["switch.matrix-28.sensor"]["page"] = "2-36"
+		with self.assertRaisesRegex(RuntimeError, "another page"):
+			curator.verify_reads(artifacts, callouts=callouts)
+		callouts = load_json(curator.CALLOUTS_PATH)
+		first, second = (callouts["measurements"][f"switch.matrix-{number}.sensor"] for number in (32, 33))
+		for key in ("label", "pixel"):
+			first[key], second[key] = second[key], first[key]
+		with self.assertRaisesRegex(RuntimeError, "drawing measurement"):
+			curator.verify_reads(artifacts, callouts=callouts)
+		callouts = load_json(curator.CALLOUTS_PATH)
+		callouts["pages"]["2-39"]["controls"][0]["pixel"][0] += 5
+		with self.assertRaises(RuntimeError):
+			curator.verify_reads(artifacts, callouts=callouts)
 
 
 @unittest.skipUnless(os.environ.get("PINMAME_VPX_SOURCES_ROOT"), "retained VPX evidence root is not configured")
