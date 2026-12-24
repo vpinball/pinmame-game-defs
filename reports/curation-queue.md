@@ -546,7 +546,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 540 | 1982 | Spellbinder (L-0 BETA) | Williams / Jess M. Askey | partial | 6% |
 | 541 | 1982 | Soccer Kings | Zaccaria | partial | 13% |
 | 542 | 1981 | Centaur | Bally | author_ready | 100% |
-| 543 | 1981 | Eight Ball Deluxe | Bally | partial | 75% |
+| 543 | 1981 | Eight Ball Deluxe | Bally | author_ready | 100% |
 | 544 | 1981 | Eight Ball Deluxe | Bally | partial | 6% |
 | 545 | 1981 | Elektra | Bally | partial | 88% |
 | 546 | 1981 | Embryon | Bally | partial | 63% |

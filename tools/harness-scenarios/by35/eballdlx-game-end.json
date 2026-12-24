@@ -1,0 +1,125 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "eballdlx",
+  "notes": "Three balls of one player drained after one lane each, to record the lamps at game over, match and in attract mode.",
+  "initial_switches": [
+    {
+      "switch": 8,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "label": "boot",
+      "seconds": 25
+    },
+    {
+      "type": "pulse",
+      "label": "coin chute 1 (public 10)",
+      "switch": 10,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "credit button (public 6)",
+      "switch": 6,
+      "hold_ms": 200,
+      "settle_s": 1
+    },
+    {
+      "type": "wait_until_output",
+      "label": "outhole kicker serves the ball",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 20
+    },
+    {
+      "type": "set_switch",
+      "label": "ball leaves the outhole",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 3
+    },
+    {
+      "type": "pulse",
+      "label": "A lane on ball 1",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 1 in the outhole",
+      "switch": 8,
+      "state": 1,
+      "settle_s": 0.2
+    },
+    {
+      "type": "wait",
+      "label": "end of the ball",
+      "seconds": 9
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 2 leaves the outhole",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 3
+    },
+    {
+      "type": "pulse",
+      "label": "A lane on ball 2",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 2 in the outhole",
+      "switch": 8,
+      "state": 1,
+      "settle_s": 0.2
+    },
+    {
+      "type": "wait",
+      "label": "end of the ball",
+      "seconds": 9
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 3 leaves the outhole",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 3
+    },
+    {
+      "type": "pulse",
+      "label": "A lane on ball 3",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "ball 3 in the outhole",
+      "switch": 8,
+      "state": 1,
+      "settle_s": 0.2
+    },
+    {
+      "type": "wait",
+      "label": "end of the ball",
+      "seconds": 9
+    },
+    {
+      "type": "wait",
+      "label": "game over, match and attract mode",
+      "seconds": 20
+    }
+  ]
+}

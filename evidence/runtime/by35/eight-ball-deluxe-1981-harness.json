@@ -1,0 +1,1465 @@
+{
+  "driver_ids": [
+    "eballdlx"
+  ],
+  "extractor": {
+    "id": "tools/eight_ball_deluxe_runtime_summary.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "bally.eight-ball-deluxe.1981"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game eballdlx --rom-path <roms> --work-dir <fresh-isolated-state> --boot-wait 0 --scenario <scenario.json> --output <external-run.json>",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "eballdlx",
+    "observations": {
+      "runs": {
+        "flippers-and-tilt": {
+          "named_action_observations": [
+            {
+              "input_address": 10,
+              "input_kind": "switch",
+              "label": "coin chute 1 (public 10): coils none; dropped none; lamps on 4 7 8 20 23 24 35 36 39 40 43 51 55 59 63 114; lamps out 5 6 9 14 15 21 22 25 30 37 38 41 46 47 53 57 62 70 71 86 87 98",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 6,
+              "input_kind": "switch",
+              "label": "credit button (public 6): coils none; dropped 18; lamps on 5 6 9 10 12 21 22 25 26 66 70 71 82 86 87; lamps out 33 34 35 36 39 40 43 45 49 50 51 55 59 63 97 99 100 101 102 103 114 116 117 118 119",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 6,
+              "input_kind": "switch",
+              "label": "outhole kicker serves the ball: coils 18 19 9^; dropped none; lamps on 37 38 41 52 53 57 101 102 117 118 119; lamps out 1 2 3 4 7 8 10 12 17 18 19 20 23 24 26 28 65 66 67 68 69 71 81 82 83 84 85 87",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                9,
+                18,
+                19
+              ]
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "ball leaves the outhole: coils none; dropped none; lamps on none; lamps out 52",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 82,
+              "input_kind": "switch",
+              "label": "right button held in play: coils 45 46; dropped none; lamps on 14 15 30 46 62; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                45,
+                46
+              ]
+            },
+            {
+              "input_address": 82,
+              "input_kind": "switch",
+              "label": "right button released: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 84,
+              "input_kind": "switch",
+              "label": "left button held in play: coils 47 48; dropped none; lamps on none; lamps out 14 15 30 46 62",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                47,
+                48
+              ]
+            },
+            {
+              "input_address": 84,
+              "input_kind": "switch",
+              "label": "left button released: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 12,
+              "input_kind": "switch",
+              "label": "A lane, a playfield switch in play: coils none; dropped none; lamps on 14 15 30 46 62; lamps out 9",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 7,
+              "input_kind": "switch",
+              "label": "tilt (public 7): coils none; dropped 19; lamps on 61; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 82,
+              "input_kind": "switch",
+              "label": "right button held after the tilt: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 82,
+              "input_kind": "switch",
+              "label": "right button released: coils none; dropped none; lamps on none; lamps out 14 15 30 46 62",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 84,
+              "input_kind": "switch",
+              "label": "left button held after the tilt: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 84,
+              "input_kind": "switch",
+              "label": "left button released: coils none; dropped none; lamps on 14 15 30 46 62; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            }
+          ],
+          "note": "While the ball is in play the right button (82) raises 45 and 46 and the left (84) 47 and 48. The tilt drops 19, and the buttons then raise nothing. The option switches are at pinned PinMAME's defaults for this input definition: S20 and S21 on, all others off.",
+          "solenoid_addresses_seen": [
+            9,
+            17,
+            18,
+            19,
+            20,
+            45,
+            46,
+            47,
+            48
+          ]
+        },
+        "game-end": {
+          "named_action_observations": [
+            {
+              "input_address": 10,
+              "input_kind": "switch",
+              "label": "coin chute 1 (public 10): coils none; dropped none; lamps on 4 7 8 20 23 24 35 36 39 40 43 51 55 59 102 103; lamps out 5 6 9 14 15 21 22 25 30 37 38 41 46 47 53 57 62 70 71 86 87 98",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 6,
+              "input_kind": "switch",
+              "label": "credit button (public 6): coils none; dropped 18; lamps on 5 6 9 10 12 21 22 25 26 66 70 71 82 86 87; lamps out 33 34 35 36 39 40 43 45 49 50 51 55 59 63 97 99 100 101 102 103 114 116 117 118 119",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 6,
+              "input_kind": "switch",
+              "label": "outhole kicker serves the ball: coils 18 19 9^; dropped none; lamps on 37 38 41 52 53 57 101 102 117 118 119; lamps out 1 2 3 4 7 8 10 12 17 18 19 20 23 24 26 28 65 66 67 68 69 71 81 82 83 84 85 87",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                9,
+                18,
+                19
+              ]
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "ball leaves the outhole: coils none; dropped none; lamps on none; lamps out 52",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 12,
+              "input_kind": "switch",
+              "label": "A lane on ball 1: coils none; dropped none; lamps on none; lamps out 9",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "ball 1 in the outhole: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "end of the ball: coils 18 9^; dropped 18; lamps on 14 15 30 46 62; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                9,
+                18
+              ]
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "ball 2 leaves the outhole: coils none; dropped none; lamps on none; lamps out 14 15 30 46 62",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 12,
+              "input_kind": "switch",
+              "label": "A lane on ball 2: coils none; dropped none; lamps on 14 15 30 46 62; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "ball 2 in the outhole: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "end of the ball: coils 18 9^; dropped 18; lamps on none; lamps out 14 15 30 46 62",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                9,
+                18
+              ]
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "ball 3 leaves the outhole: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 12,
+              "input_kind": "switch",
+              "label": "A lane on ball 3: coils none; dropped none; lamps on 14 15 30 46 62; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "ball 3 in the outhole: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "end of the ball: coils 6 18 6 6; dropped 18 19; lamps on 1 2 9 12 17 29 33 43 45 47 49 59 68 69 71 84 85 87 98 100 103 116; lamps out 13 25 41 57",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                6,
+                18
+              ]
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "game over, match and attract mode: coils none; dropped none; lamps on 7 8 23 24 39 40 55; lamps out 2 5 6 21 22 29 37 38 53",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            }
+          ],
+          "note": "Three balls with one lane switch each. After the last one the knocker fired three times and the flipper relay dropped. The option switches are at pinned PinMAME's defaults for this input definition: S20 and S21 on, all others off.",
+          "solenoid_addresses_seen": [
+            6,
+            9,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "gameplay-extra-ball": {
+          "named_action_observations": [
+            {
+              "input_address": 10,
+              "input_kind": "switch",
+              "label": "coin chute 1 (public 10): coils none; dropped none; lamps on 4 7 8 20 23 24 35 36 39 40 43 47 51 55 59 98 102 103; lamps out 5 6 9 14 15 21 22 25 30 37 38 41 46 53 57 62 63 70 71 86 87 114",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 6,
+              "input_kind": "switch",
+              "label": "credit button (public 6): coils none; dropped 18; lamps on 5 6 9 10 12 66 70 71; lamps out 17 18 19 20 23 24 28 33 34 35 36 39 40 43 45 47 49 50 51 55 59 81 83 84 85 98 100 101 102 103 116 117 118 119",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 6,
+              "input_kind": "switch",
+              "label": "outhole kicker serves the ball: coils 18 19 9^; dropped none; lamps on 21 22 25 37 38 41 52 53 57 86 101 102 117 118 119; lamps out 1 2 3 4 7 8 10 12 65 66 67 68 69 71",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                9,
+                18,
+                19
+              ]
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "ball leaves the outhole: coils none; dropped none; lamps on none; lamps out 52",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 36,
+              "input_kind": "switch",
+              "label": "public 36 Right Slingshot: coils 5; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                5
+              ]
+            },
+            {
+              "input_address": 37,
+              "input_kind": "switch",
+              "label": "public 37 Left Slingshot: coils 4; dropped none; lamps on 14 15 30 46 62; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                4
+              ]
+            },
+            {
+              "input_address": 38,
+              "input_kind": "switch",
+              "label": "public 38 Left Thumper Bumper: coils 3; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                3
+              ]
+            },
+            {
+              "input_address": 39,
+              "input_kind": "switch",
+              "label": "public 39 Right Thumper Bumper: coils 2; dropped none; lamps on none; lamps out 14 15 30 46 62",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                2
+              ]
+            },
+            {
+              "input_address": 40,
+              "input_kind": "switch",
+              "label": "public 40 Bottom Thumper Bumper: coils 1; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                1
+              ]
+            },
+            {
+              "input_address": 24,
+              "input_kind": "switch",
+              "label": "public 24 30 Point Rebound: coils none; dropped none; lamps on 14 15 30 46 62; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 12,
+              "input_kind": "switch",
+              "label": "public 12 \"A\" Rollover Lane: coils none; dropped none; lamps on none; lamps out 9 14 15 30 46 62",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 13,
+              "input_kind": "switch",
+              "label": "public 13 \"B\" Rollover Lane: coils none; dropped none; lamps on 10; lamps out 25",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 14,
+              "input_kind": "switch",
+              "label": "public 14 \"C\" Rollover Lane: coils none; dropped none; lamps on 14 15 30 46 62; lamps out 41",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 15,
+              "input_kind": "switch",
+              "label": "public 15 \"D\" Rollover Lane: coils 9; dropped none; lamps on 1 9 25 41 67; lamps out 5 10 70",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                9
+              ]
+            },
+            {
+              "input_address": 17,
+              "input_kind": "switch",
+              "label": "target 1, 9 falls to its knock-down coil: coils none; dropped none; lamps on 70; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 33,
+              "input_kind": "switch",
+              "label": "single drop target down, visit 1: coils none; dropped none; lamps on 83; lamps out 67 70 101 117 119",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 35,
+              "input_kind": "switch",
+              "label": "rollover button, visit 1: coils none; dropped none; lamps on 65 70 117; lamps out 14 15 30 46 62 118",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 34,
+              "input_kind": "switch",
+              "label": "ball in the saucer, visit 1: coils none; dropped 18; lamps on none; lamps out 1 70",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 34,
+              "input_kind": "switch",
+              "label": "saucer kicks the ball out: coils 18 8^; dropped none; lamps on 1 52; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                8,
+                18
+              ]
+            },
+            {
+              "input_address": 34,
+              "input_kind": "switch",
+              "label": "ball leaves the saucer: coils none; dropped none; lamps on 70; lamps out 52",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 12,
+              "input_kind": "switch",
+              "label": "A lane after the saucer: coils 7; dropped none; lamps on 14 15 30 46 62 101; lamps out 9 70 117",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                7
+              ]
+            },
+            {
+              "input_address": 33,
+              "input_kind": "switch",
+              "label": "single drop target up again: coils none; dropped none; lamps on none; lamps out 14 15 30 46 62",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 33,
+              "input_kind": "switch",
+              "label": "single drop target down, visit 2: coils none; dropped none; lamps on 14 15 30 46 62 99 117; lamps out 83 101",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 35,
+              "input_kind": "switch",
+              "label": "rollover button, visit 2: coils none; dropped none; lamps on 70 81 101; lamps out 65 117",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 34,
+              "input_kind": "switch",
+              "label": "ball in the saucer, visit 2: coils none; dropped 18; lamps on none; lamps out 1 70",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 34,
+              "input_kind": "switch",
+              "label": "saucer kicks the ball out: coils 18 8^; dropped none; lamps on 1 52 70; lamps out 14 15 30 46 62",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                8,
+                18
+              ]
+            },
+            {
+              "input_address": 34,
+              "input_kind": "switch",
+              "label": "ball leaves the saucer: coils none; dropped none; lamps on 14 15 30 46 62; lamps out 52 70",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 12,
+              "input_kind": "switch",
+              "label": "A lane after the saucer: coils 7; dropped none; lamps on 70 119; lamps out 14 15 30 46 62 101",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                7
+              ]
+            },
+            {
+              "input_address": 33,
+              "input_kind": "switch",
+              "label": "single drop target up again: coils none; dropped none; lamps on 14 15 30 46 62; lamps out 70",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 33,
+              "input_kind": "switch",
+              "label": "single drop target down, visit 3: coils none; dropped none; lamps on 58 115; lamps out 14 15 30 46 62 99",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 35,
+              "input_kind": "switch",
+              "label": "rollover button, visit 3: coils none; dropped none; lamps on 97 117; lamps out 81 119",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 34,
+              "input_kind": "switch",
+              "label": "ball in the saucer, visit 3: coils 6; dropped none; lamps on none; lamps out 115",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                6
+              ]
+            },
+            {
+              "input_address": 34,
+              "input_kind": "switch",
+              "label": "saucer kicks the ball out: coils 18 8^; dropped 18; lamps on 52 59 70; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                8,
+                18
+              ]
+            },
+            {
+              "input_address": 34,
+              "input_kind": "switch",
+              "label": "ball leaves the saucer: coils none; dropped none; lamps on 14 15 30 46 62; lamps out 52 70",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 12,
+              "input_kind": "switch",
+              "label": "A lane after the saucer: coils 7; dropped none; lamps on 70 99 101; lamps out 117",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                7
+              ]
+            },
+            {
+              "input_address": 33,
+              "input_kind": "switch",
+              "label": "single drop target up again: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 33,
+              "input_kind": "switch",
+              "label": "single drop target down, visit 4: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 35,
+              "input_kind": "switch",
+              "label": "rollover button, visit 4: coils none; dropped none; lamps on 113 117; lamps out 14 15 30 46 62 70 97 101",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 34,
+              "input_kind": "switch",
+              "label": "ball in the saucer, visit 4: coils none; dropped 18; lamps on 70; lamps out 1",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 34,
+              "input_kind": "switch",
+              "label": "saucer kicks the ball out: coils 18 8^; dropped none; lamps on 1 52; lamps out 70",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                8,
+                18
+              ]
+            },
+            {
+              "input_address": 34,
+              "input_kind": "switch",
+              "label": "ball leaves the saucer: coils none; dropped none; lamps on 70; lamps out 52",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 12,
+              "input_kind": "switch",
+              "label": "A lane after the saucer: coils 7; dropped none; lamps on 101; lamps out 70 117",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                7
+              ]
+            },
+            {
+              "input_address": 33,
+              "input_kind": "switch",
+              "label": "single drop target up again: coils none; dropped none; lamps on 70; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 33,
+              "input_kind": "switch",
+              "label": "single drop target down, visit 5: coils none; dropped none; lamps on none; lamps out 70",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 35,
+              "input_kind": "switch",
+              "label": "rollover button, visit 5: coils none; dropped none; lamps on 11 14 15 30 43 46 62 66 70 119; lamps out 101 113",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 34,
+              "input_kind": "switch",
+              "label": "ball in the saucer, visit 5: coils none; dropped 18; lamps on none; lamps out 1",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 34,
+              "input_kind": "switch",
+              "label": "saucer kicks the ball out: coils 18 8^; dropped none; lamps on 1 52; lamps out 14 15 30 46 62 70",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                8,
+                18
+              ]
+            },
+            {
+              "input_address": 34,
+              "input_kind": "switch",
+              "label": "ball leaves the saucer: coils none; dropped none; lamps on 14 15 30 46 62 70; lamps out 52",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 12,
+              "input_kind": "switch",
+              "label": "A lane after the saucer: coils 7; dropped none; lamps on 118; lamps out 14 15 30 46 62 70 119",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                7
+              ]
+            },
+            {
+              "input_address": 33,
+              "input_kind": "switch",
+              "label": "single drop target up again: coils none; dropped none; lamps on 14 15 30 46 62 70; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 31,
+              "input_kind": "switch",
+              "label": "right outlane: coils none; dropped none; lamps on 117; lamps out 14 15 30 46 62 118",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "ball in the outhole: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "expander relay pulls in for the serve: coils 18; dropped 18; lamps on 52 101 118 119; lamps out 58 66 99",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                18
+              ]
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "outhole kicker serves the next ball: coils 9^; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                9
+              ]
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "ball leaves the outhole: coils none; dropped none; lamps on 14 15 30 46 62; lamps out 52",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 12,
+              "input_kind": "switch",
+              "label": "A lane, first switch of the next ball: coils none; dropped none; lamps on none; lamps out 11 43",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 12,
+              "input_kind": "switch",
+              "label": "play goes on: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            }
+          ],
+          "note": "One player. Coils marked ^ came on with the expander relay (52) on. The five visits step the right lane and the left lane values up; the fifth earns the extra ball. The option switches are at pinned PinMAME's defaults for this input definition: S20 and S21 on, all others off.",
+          "solenoid_addresses_seen": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "solenoid-test": {
+          "note": "The solenoid test fires one coil for each number it shows. The expander relay (lamp 52) is off for numbers 01-15 and on for 16-18. The option switches are at pinned PinMAME's defaults for this input definition: S20 and S21 on, all others off. Number -> public coil (^ = 52 on): 01 -> 4, 02 -> 5, 03 -> 6, 04 -> 3, 05 -> 2, 06 -> 1, 07 -> 7, 08 -> 9, 09 -> 10, 10 -> 11, 11 -> 12, 12 -> 13, 13 -> 14, 14 -> 15, 15 -> 8, 16 -> 10^, 17 -> 8^, 18 -> 9^, 19 -> 18, 20 -> 19.",
+          "solenoid_addresses_seen": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "switch-test": {
+          "note": "Every address 1-40 was closed for 1.5 s in turn; the switch test then showed that number, and no other two-digit number, on the player 1 display. The option switches are at pinned PinMAME's defaults for this input definition: S20 and S21 on, all others off.",
+          "solenoid_addresses_seen": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        "two-players": {
+          "named_action_observations": [
+            {
+              "input_address": 10,
+              "input_kind": "switch",
+              "label": "coin chute 1 (public 10): coils none; dropped none; lamps on 4 20 35 36 43 51 59 63 86 87 114; lamps out 9 14 15 25 30 41 46 47 57 62 98",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 10,
+              "input_kind": "switch",
+              "label": "coin chute 1 (public 10): coils none; dropped none; lamps on 5 6 9 21 22 25 37 38 41 47 53 57 98; lamps out 2 3 4 7 8 18 19 20 23 24 33 34 35 36 39 40 43 49 50 51 55 63 70 71 86 87 114",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 6,
+              "input_kind": "switch",
+              "label": "credit button, first player: coils 18 19 9^; dropped 18; lamps on 14 15 30 46 62 70 86; lamps out 1 17 44 45 47 65 67 68 69 81 83 84 85 97 98 99 100 103 113 115 116",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                9,
+                18,
+                19
+              ]
+            },
+            {
+              "input_address": 6,
+              "input_kind": "switch",
+              "label": "credit button, second player: coils none; dropped none; lamps on none; lamps out 14 15 30 46 59 62",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "player 1 ball 1 leaves the outhole: coils none; dropped none; lamps on 14 15 30 46 62; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 17,
+              "input_kind": "switch",
+              "label": "public 17 1, 9 Drop Target knocked down: coils none; dropped none; lamps on 1; lamps out 5",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 19,
+              "input_kind": "switch",
+              "label": "public 19 3, 11 Drop Target knocked down: coils none; dropped none; lamps on 33; lamps out 37",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 1,
+              "input_kind": "switch",
+              "label": "public 1 2X In-Line Drop Target knocked down: coils none; dropped none; lamps on 12; lamps out 14 15 30 46 62 101 118 119",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 2,
+              "input_kind": "switch",
+              "label": "public 2 3X In-Line Drop Target knocked down: coils none; dropped none; lamps on 28 118; lamps out 12 117",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 3,
+              "input_kind": "switch",
+              "label": "public 3 4X In-Line Drop Target knocked down: coils none; dropped none; lamps on 44; lamps out 28",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 4,
+              "input_kind": "switch",
+              "label": "public 4 5X In-Line Drop Target knocked down: coils none; dropped none; lamps on 60 98; lamps out 44",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "player 1 ball 1 in the outhole: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "the four-target bank resets: coils 8 10^; dropped 18; lamps on 7 8 23 24 39 40 52 55 101 117 119; lamps out 1 6 21 22 33 38 53 60 98",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                8,
+                10
+              ]
+            },
+            {
+              "input_address": 1,
+              "input_kind": "switch",
+              "label": "public 1 up again: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 2,
+              "input_kind": "switch",
+              "label": "public 2 up again: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 3,
+              "input_kind": "switch",
+              "label": "public 3 up again: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 4,
+              "input_kind": "switch",
+              "label": "public 4 up again: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 4,
+              "input_kind": "switch",
+              "label": "the ROM prepares player 2 with targets 17 and 19 still down: coils 18^ 9^; dropped none; lamps on 14 15 30 46 62; lamps out 52",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                9,
+                18
+              ]
+            },
+            {
+              "input_address": 17,
+              "input_kind": "switch",
+              "label": "public 17 up again: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 19,
+              "input_kind": "switch",
+              "label": "public 19 up again: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "player 2 ball 1 leaves the outhole: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 12,
+              "input_kind": "switch",
+              "label": "A lane, player 2: coils none; dropped none; lamps on none; lamps out 9 14 15 30 46 62",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 18,
+              "input_kind": "switch",
+              "label": "public 18 2, 10 Drop Target knocked down: coils none; dropped none; lamps on 19; lamps out 23",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "player 2 ball 1 in the outhole: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "the ROM prepares player 1 with target 18 still down: coils 8 11 9 18 9^; dropped 18; lamps on 1 6 9 21 22 33 38 53; lamps out 7 8 19 24 39 40 55",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                8,
+                9,
+                11,
+                18
+              ]
+            },
+            {
+              "input_address": 18,
+              "input_kind": "switch",
+              "label": "public 18 up again: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 17,
+              "input_kind": "switch",
+              "label": "public 17 follows its knock-down coil: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 19,
+              "input_kind": "switch",
+              "label": "public 19 follows its knock-down coil: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 8,
+              "input_kind": "switch",
+              "label": "player 1 ball 2 leaves the outhole: coils none; dropped none; lamps on 14 15 30 46 62; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 12,
+              "input_kind": "switch",
+              "label": "A lane, player 1: coils none; dropped none; lamps on none; lamps out 9 14 15 30 46 62",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 18,
+              "input_kind": "switch",
+              "label": "public 18 2, 10 Drop Target knocked down: coils none; dropped none; lamps on 14 15 17 30 46 62; lamps out 21",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 20,
+              "input_kind": "switch",
+              "label": "public 20 4, 12 Drop Target knocked down: coils none; dropped none; lamps on 49; lamps out 53",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 21,
+              "input_kind": "switch",
+              "label": "public 21 5, 13 Drop Target knocked down: coils none; dropped none; lamps on 2; lamps out 6",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 22,
+              "input_kind": "switch",
+              "label": "public 22 6, 14 Drop Target knocked down: coils none; dropped none; lamps on 18; lamps out 22",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 23,
+              "input_kind": "switch",
+              "label": "public 23 7, 15 Drop Target knocked down: coils none; dropped none; lamps on 34; lamps out 38",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 23,
+              "input_kind": "switch",
+              "label": "all seven targets are down: coils none; dropped none; lamps on 54; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 34,
+              "input_kind": "switch",
+              "label": "ball in the saucer with the rack complete: coils 18 8^; dropped 18; lamps on none; lamps out 14 15 30 46 62",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                8,
+                18
+              ]
+            },
+            {
+              "input_address": 34,
+              "input_kind": "switch",
+              "label": "ball leaves the saucer: coils none; dropped none; lamps on 14 15 30 46 62; lamps out 54",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 33,
+              "input_kind": "switch",
+              "label": "single drop target 33 knocked down with the rack complete: coils none; dropped none; lamps on 47 50 67 68 69 84 85 100 116; lamps out 101 118 119",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 25,
+              "input_kind": "switch",
+              "label": "public 25 DELUXE D, 8-ball made: coils none; dropped none; lamps on 119; lamps out 14 15 30 46 62 68 117",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 26,
+              "input_kind": "switch",
+              "label": "public 26 DELUXE E, 8-ball made: coils none; dropped none; lamps on 118; lamps out 84 119",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 27,
+              "input_kind": "switch",
+              "label": "public 27 DELUXE L, 8-ball made: coils none; dropped none; lamps on 14 15 30 46 62 117; lamps out 100 118",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 28,
+              "input_kind": "switch",
+              "label": "public 28 DELUXE U, 8-ball made: coils none; dropped none; lamps on 101; lamps out 116 117",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 29,
+              "input_kind": "switch",
+              "label": "public 29 DELUXE X, 8-ball made: coils none; dropped none; lamps on 119; lamps out 14 15 30 46 62 69 101",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 30,
+              "input_kind": "switch",
+              "label": "public 30 DELUXE E, 8-ball made: coils 8; dropped none; lamps on 5 6 14 15 21 22 30 37 38 46 53 62 71; lamps out 1 2 17 18 33 34 47 49 50 85",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": [
+                8
+              ]
+            },
+            {
+              "input_address": 30,
+              "input_kind": "switch",
+              "label": "8-ball and DELUXE are complete: coils none; dropped none; lamps on 101; lamps out 14 15 30 46 62 119",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 17,
+              "input_kind": "switch",
+              "label": "public 17 up again: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 18,
+              "input_kind": "switch",
+              "label": "public 18 up again: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 19,
+              "input_kind": "switch",
+              "label": "public 19 up again: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 20,
+              "input_kind": "switch",
+              "label": "public 20 up again: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 21,
+              "input_kind": "switch",
+              "label": "public 21 up again: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 22,
+              "input_kind": "switch",
+              "label": "public 22 up again: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 23,
+              "input_kind": "switch",
+              "label": "public 23 up again: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            },
+            {
+              "input_address": 23,
+              "input_kind": "switch",
+              "label": "play goes on: coils none; dropped none; lamps on none; lamps out none",
+              "observed_switch_addresses": [],
+              "result": "observed",
+              "transitioned_solenoid_addresses": []
+            }
+          ],
+          "note": "Players 1 and 2 shoot the same seven targets for different balls. The ROM raises the bank and knocks the made targets of the next player down again. At the end the saucer leaves 54 flashing with all seven targets down, the single drop target 33 completes 8-ball, and the last DELUXE target raises the bank (coil 8 with 52 off). The option switches are at pinned PinMAME's defaults for this input definition: S20 and S21 on, all others off.",
+          "solenoid_addresses_seen": [
+            8,
+            9,
+            10,
+            11,
+            17,
+            18,
+            19,
+            20
+          ]
+        }
+      }
+    },
+    "raw_runs": [
+      {
+        "action_count": 5,
+        "boot_wait_s": 0.0,
+        "initial_switches": [],
+        "name": "solenoid-test",
+        "nvram_initialization": "fresh isolated state",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-deluxe/harness-2026-12-24/solenoid-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/eballdlx-solenoid-test.json",
+        "scenario_sha256": "8e1798773cd03e4ac72977a7bea965fcc168ec229534933e06115bfc1836fbbe",
+        "self_test_pulses": 3,
+        "sha256": "6a5625f352f5f94baed38863ff2d869d2281063e4d11221c620ad06bff461318",
+        "snapshot_count": 6
+      },
+      {
+        "action_count": 46,
+        "boot_wait_s": 0.0,
+        "initial_switches": [],
+        "name": "switch-test",
+        "nvram_initialization": "fresh isolated state",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-deluxe/harness-2026-12-24/switch-test.json",
+        "scenario_path": "tools/harness-scenarios/by35/eballdlx-switch-test.json",
+        "scenario_sha256": "d10f4f33e4d2216f85c0d1783bfc0a821ba34bb642eb12de6aea0cf4e0832a87",
+        "self_test_pulses": 5,
+        "sha256": "6df95a4c37758dcd3c9ca2012efc017327d070ea9d384480b9d5b61525668931",
+        "snapshot_count": 87
+      },
+      {
+        "action_count": 15,
+        "boot_wait_s": 0.0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "flippers-and-tilt",
+        "nvram_initialization": "fresh isolated state",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-deluxe/harness-2026-12-24/flippers-and-tilt.json",
+        "scenario_path": "tools/harness-scenarios/by35/eballdlx-flippers-and-tilt.json",
+        "scenario_sha256": "e1267add75f5c44bb76f2c83fbcf44c181901d44b3930673649c866ecbda802f",
+        "self_test_pulses": 0,
+        "sha256": "44efc52b22a92490bb42d5775af7629498f8bec434f45c9039eabbda278f1c62",
+        "snapshot_count": 16
+      },
+      {
+        "action_count": 58,
+        "boot_wait_s": 0.0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "gameplay-extra-ball",
+        "nvram_initialization": "fresh isolated state",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-deluxe/harness-2026-12-24/gameplay-extra-ball.json",
+        "scenario_path": "tools/harness-scenarios/by35/eballdlx-gameplay-extra-ball.json",
+        "scenario_sha256": "14b85b1eda59013badc109d37baf0eeba569a2eb3f50739bdc8c361ccab56ec0",
+        "self_test_pulses": 0,
+        "sha256": "73b171a37f2fd44f92504f7207cb483162e7cd560df8782273274ab33025497d",
+        "snapshot_count": 59
+      },
+      {
+        "action_count": 55,
+        "boot_wait_s": 0.0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "two-players",
+        "nvram_initialization": "fresh isolated state",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-deluxe/harness-2026-12-24/two-players.json",
+        "scenario_path": "tools/harness-scenarios/by35/eballdlx-two-players.json",
+        "scenario_sha256": "a4c19eacb2b8c3d6bb5c76a892acab87cece64910b8af5810756b11c3b731b1e",
+        "self_test_pulses": 0,
+        "sha256": "4fb671b1422de7d1d3afb8399fc25cbe0179bb8ca51804fb49530039961d7192",
+        "snapshot_count": 56
+      },
+      {
+        "action_count": 17,
+        "boot_wait_s": 0.0,
+        "initial_switches": [
+          {
+            "state": 1,
+            "switch": 8
+          }
+        ],
+        "name": "game-end",
+        "nvram_initialization": "fresh isolated state",
+        "retained_from": "external:pinmame-review-artifacts/eight-ball-deluxe/harness-2026-12-24/game-end.json",
+        "scenario_path": "tools/harness-scenarios/by35/eballdlx-game-end.json",
+        "scenario_sha256": "4f0aa7d19037a717152032072e26fe78cd46431aab05037734916f58dfeee92a",
+        "self_test_pulses": 0,
+        "sha256": "18450e33d4921431e83eb074558756f9bc5be13590099a94642e0cb90b0a392e",
+        "snapshot_count": 18
+      }
+    ],
+    "rom_archive_sha256": "921f6935834ecf9d59df166f466ae40f806ce08a8184d283b705686937108824"
+  },
+  "source": {
+    "attribution": "Local LibPinMAME runs using the user-authorized ROM corpus; ROM bytes remain external",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "manifest_algorithm": "Directory manifest from tools/build_external_evidence_manifest.py: sorted relative POSIX paths, sizes and SHA-256 values as compact canonical JSON plus newline",
+    "path": "external:pinmame-review-artifacts/eight-ball-deluxe/harness-2026-12-24",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "7fb663a863978d4f3e276bd2e4214fb525ab74533d8909fb181a6772f2144e71"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

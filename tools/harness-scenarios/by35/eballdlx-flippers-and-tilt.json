@@ -1,0 +1,119 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "eballdlx",
+  "notes": "Cabinet flipper buttons on PinMAME's flipper column in play, then after a tilt.",
+  "initial_switches": [
+    {
+      "switch": 8,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "label": "boot",
+      "seconds": 25
+    },
+    {
+      "type": "pulse",
+      "label": "coin chute 1 (public 10)",
+      "switch": 10,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "credit button (public 6)",
+      "switch": 6,
+      "hold_ms": 200,
+      "settle_s": 1
+    },
+    {
+      "type": "wait_until_output",
+      "label": "outhole kicker serves the ball",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 20
+    },
+    {
+      "type": "set_switch",
+      "label": "ball leaves the outhole",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 3
+    },
+    {
+      "type": "set_switch",
+      "label": "right button held in play",
+      "switch": 82,
+      "state": 1,
+      "settle_s": 1
+    },
+    {
+      "type": "set_switch",
+      "label": "right button released",
+      "switch": 82,
+      "state": 0,
+      "settle_s": 1
+    },
+    {
+      "type": "set_switch",
+      "label": "left button held in play",
+      "switch": 84,
+      "state": 1,
+      "settle_s": 1
+    },
+    {
+      "type": "set_switch",
+      "label": "left button released",
+      "switch": 84,
+      "state": 0,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "label": "A lane, a playfield switch in play",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "tilt (public 7)",
+      "switch": 7,
+      "hold_ms": 200,
+      "settle_s": 3
+    },
+    {
+      "type": "set_switch",
+      "label": "right button held after the tilt",
+      "switch": 82,
+      "state": 1,
+      "settle_s": 1
+    },
+    {
+      "type": "set_switch",
+      "label": "right button released",
+      "switch": 82,
+      "state": 0,
+      "settle_s": 1
+    },
+    {
+      "type": "set_switch",
+      "label": "left button held after the tilt",
+      "switch": 84,
+      "state": 1,
+      "settle_s": 1
+    },
+    {
+      "type": "set_switch",
+      "label": "left button released",
+      "switch": 84,
+      "state": 0,
+      "settle_s": 1
+    }
+  ]
+}

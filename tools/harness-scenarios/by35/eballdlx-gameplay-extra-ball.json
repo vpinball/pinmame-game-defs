@@ -1,0 +1,432 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "eballdlx",
+  "notes": "One game: slingshots, bumpers and lanes, then the left lane is advanced through the single drop target, the rollover button and the saucer until it awards the extra ball, and the ball is drained.",
+  "initial_switches": [
+    {
+      "switch": 8,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "label": "boot",
+      "seconds": 25
+    },
+    {
+      "type": "pulse",
+      "label": "coin chute 1 (public 10)",
+      "switch": 10,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "credit button (public 6)",
+      "switch": 6,
+      "hold_ms": 200,
+      "settle_s": 1
+    },
+    {
+      "type": "wait_until_output",
+      "label": "outhole kicker serves the ball",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 20
+    },
+    {
+      "type": "set_switch",
+      "label": "ball leaves the outhole",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 3
+    },
+    {
+      "type": "pulse",
+      "label": "public 36 Right Slingshot",
+      "switch": 36,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 37 Left Slingshot",
+      "switch": 37,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 38 Left Thumper Bumper",
+      "switch": 38,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 39 Right Thumper Bumper",
+      "switch": 39,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 40 Bottom Thumper Bumper",
+      "switch": 40,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 24 30 Point Rebound",
+      "switch": 24,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 12 \"A\" Rollover Lane",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 13 \"B\" Rollover Lane",
+      "switch": 13,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 14 \"C\" Rollover Lane",
+      "switch": 14,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 15 \"D\" Rollover Lane",
+      "switch": 15,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "target 1, 9 falls to its knock-down coil",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 1
+    },
+    {
+      "type": "set_switch",
+      "label": "single drop target down, visit 1",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "rollover button, visit 1",
+      "switch": 35,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "ball in the saucer, visit 1",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.2
+    },
+    {
+      "type": "wait_until_output",
+      "label": "saucer kicks the ball out",
+      "channel": "solenoid",
+      "addresses": [
+        8
+      ],
+      "timeout_s": 20
+    },
+    {
+      "type": "set_switch",
+      "label": "ball leaves the saucer",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "label": "A lane after the saucer",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "single drop target up again",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 1
+    },
+    {
+      "type": "set_switch",
+      "label": "single drop target down, visit 2",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "rollover button, visit 2",
+      "switch": 35,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "ball in the saucer, visit 2",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.2
+    },
+    {
+      "type": "wait_until_output",
+      "label": "saucer kicks the ball out",
+      "channel": "solenoid",
+      "addresses": [
+        8
+      ],
+      "timeout_s": 20
+    },
+    {
+      "type": "set_switch",
+      "label": "ball leaves the saucer",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "label": "A lane after the saucer",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "single drop target up again",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 1
+    },
+    {
+      "type": "set_switch",
+      "label": "single drop target down, visit 3",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "rollover button, visit 3",
+      "switch": 35,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "ball in the saucer, visit 3",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.2
+    },
+    {
+      "type": "wait_until_output",
+      "label": "saucer kicks the ball out",
+      "channel": "solenoid",
+      "addresses": [
+        8
+      ],
+      "timeout_s": 20
+    },
+    {
+      "type": "set_switch",
+      "label": "ball leaves the saucer",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "label": "A lane after the saucer",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "single drop target up again",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 1
+    },
+    {
+      "type": "set_switch",
+      "label": "single drop target down, visit 4",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "rollover button, visit 4",
+      "switch": 35,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "ball in the saucer, visit 4",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.2
+    },
+    {
+      "type": "wait_until_output",
+      "label": "saucer kicks the ball out",
+      "channel": "solenoid",
+      "addresses": [
+        8
+      ],
+      "timeout_s": 20
+    },
+    {
+      "type": "set_switch",
+      "label": "ball leaves the saucer",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "label": "A lane after the saucer",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "single drop target up again",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 1
+    },
+    {
+      "type": "set_switch",
+      "label": "single drop target down, visit 5",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "rollover button, visit 5",
+      "switch": 35,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "ball in the saucer, visit 5",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 0.2
+    },
+    {
+      "type": "wait_until_output",
+      "label": "saucer kicks the ball out",
+      "channel": "solenoid",
+      "addresses": [
+        8
+      ],
+      "timeout_s": 20
+    },
+    {
+      "type": "set_switch",
+      "label": "ball leaves the saucer",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "label": "A lane after the saucer",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "single drop target up again",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 1
+    },
+    {
+      "type": "pulse",
+      "label": "right outlane",
+      "switch": 31,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "ball in the outhole",
+      "switch": 8,
+      "state": 1,
+      "settle_s": 0.2
+    },
+    {
+      "type": "wait_until_output",
+      "label": "expander relay pulls in for the serve",
+      "channel": "lamp",
+      "addresses": [
+        52
+      ],
+      "timeout_s": 60
+    },
+    {
+      "type": "wait_until_output",
+      "label": "outhole kicker serves the next ball",
+      "channel": "solenoid",
+      "addresses": [
+        9
+      ],
+      "timeout_s": 20
+    },
+    {
+      "type": "set_switch",
+      "label": "ball leaves the outhole",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 3
+    },
+    {
+      "type": "pulse",
+      "label": "A lane, first switch of the next ball",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "wait",
+      "label": "play goes on",
+      "seconds": 4
+    }
+  ]
+}

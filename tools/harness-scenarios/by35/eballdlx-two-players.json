@@ -1,0 +1,389 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "eballdlx",
+  "notes": "Two players: drop targets are down when player 1 drains, player 2 plays, and the ROM then restores player 1's targets. At the end the seven-target bank, 8-ball and DELUXE are completed, and the ROM raises the bank.",
+  "initial_switches": [
+    {
+      "switch": 8,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "label": "boot",
+      "seconds": 25
+    },
+    {
+      "type": "pulse",
+      "label": "coin chute 1 (public 10)",
+      "switch": 10,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "coin chute 1 (public 10)",
+      "switch": 10,
+      "hold_ms": 200,
+      "settle_s": 2
+    },
+    {
+      "type": "pulse",
+      "label": "credit button, first player",
+      "switch": 6,
+      "hold_ms": 200,
+      "settle_s": 5
+    },
+    {
+      "type": "pulse",
+      "label": "credit button, second player",
+      "switch": 6,
+      "hold_ms": 200,
+      "settle_s": 3
+    },
+    {
+      "type": "set_switch",
+      "label": "player 1 ball 1 leaves the outhole",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 3
+    },
+    {
+      "type": "set_switch",
+      "label": "public 17 1, 9 Drop Target knocked down",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 1.2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 19 3, 11 Drop Target knocked down",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 1.2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 1 2X In-Line Drop Target knocked down",
+      "switch": 1,
+      "state": 1,
+      "settle_s": 1.2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 2 3X In-Line Drop Target knocked down",
+      "switch": 2,
+      "state": 1,
+      "settle_s": 1.2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 3 4X In-Line Drop Target knocked down",
+      "switch": 3,
+      "state": 1,
+      "settle_s": 1.2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 4 5X In-Line Drop Target knocked down",
+      "switch": 4,
+      "state": 1,
+      "settle_s": 1.2
+    },
+    {
+      "type": "set_switch",
+      "label": "player 1 ball 1 in the outhole",
+      "switch": 8,
+      "state": 1,
+      "settle_s": 0.2
+    },
+    {
+      "type": "wait_until_output",
+      "label": "the four-target bank resets",
+      "channel": "solenoid",
+      "addresses": [
+        10
+      ],
+      "timeout_s": 60
+    },
+    {
+      "type": "set_switch",
+      "label": "public 1 up again",
+      "switch": 1,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 2 up again",
+      "switch": 2,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 3 up again",
+      "switch": 3,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 4 up again",
+      "switch": 4,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "wait",
+      "label": "the ROM prepares player 2 with targets 17 and 19 still down",
+      "seconds": 4
+    },
+    {
+      "type": "set_switch",
+      "label": "public 17 up again",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 19 up again",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "player 2 ball 1 leaves the outhole",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 3
+    },
+    {
+      "type": "pulse",
+      "label": "A lane, player 2",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "public 18 2, 10 Drop Target knocked down",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "player 2 ball 1 in the outhole",
+      "switch": 8,
+      "state": 1,
+      "settle_s": 0.2
+    },
+    {
+      "type": "wait",
+      "label": "the ROM prepares player 1 with target 18 still down",
+      "seconds": 8
+    },
+    {
+      "type": "set_switch",
+      "label": "public 18 up again",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 17 follows its knock-down coil",
+      "switch": 17,
+      "state": 1,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 19 follows its knock-down coil",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "player 1 ball 2 leaves the outhole",
+      "switch": 8,
+      "state": 0,
+      "settle_s": 3
+    },
+    {
+      "type": "pulse",
+      "label": "A lane, player 1",
+      "switch": 12,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "set_switch",
+      "label": "public 18 2, 10 Drop Target knocked down",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 1.2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 20 4, 12 Drop Target knocked down",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 1.2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 21 5, 13 Drop Target knocked down",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 22 6, 14 Drop Target knocked down",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 1.2
+    },
+    {
+      "type": "set_switch",
+      "label": "public 23 7, 15 Drop Target knocked down",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 1.2
+    },
+    {
+      "type": "wait",
+      "label": "all seven targets are down",
+      "seconds": 3
+    },
+    {
+      "type": "set_switch",
+      "label": "ball in the saucer with the rack complete",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 4
+    },
+    {
+      "type": "set_switch",
+      "label": "ball leaves the saucer",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 3
+    },
+    {
+      "type": "set_switch",
+      "label": "single drop target 33 knocked down with the rack complete",
+      "switch": 33,
+      "state": 1,
+      "settle_s": 4
+    },
+    {
+      "type": "pulse",
+      "label": "public 25 DELUXE D, 8-ball made",
+      "switch": 25,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 26 DELUXE E, 8-ball made",
+      "switch": 26,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 27 DELUXE L, 8-ball made",
+      "switch": 27,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 28 DELUXE U, 8-ball made",
+      "switch": 28,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 29 DELUXE X, 8-ball made",
+      "switch": 29,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "public 30 DELUXE E, 8-ball made",
+      "switch": 30,
+      "hold_ms": 200,
+      "settle_s": 1.5
+    },
+    {
+      "type": "wait",
+      "label": "8-ball and DELUXE are complete",
+      "seconds": 6
+    },
+    {
+      "type": "set_switch",
+      "label": "public 17 up again",
+      "switch": 17,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 18 up again",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 19 up again",
+      "switch": 19,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 20 up again",
+      "switch": 20,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 21 up again",
+      "switch": 21,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 22 up again",
+      "switch": 22,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "set_switch",
+      "label": "public 23 up again",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 0
+    },
+    {
+      "type": "wait",
+      "label": "play goes on",
+      "seconds": 3
+    }
+  ]
+}

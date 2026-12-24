@@ -1,0 +1,39 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "eballdlx",
+  "notes": "Self Test III: every coil in turn, with the solenoid expander lamp (public 52) recorded beside it.",
+  "actions": [
+    {
+      "type": "wait",
+      "label": "boot",
+      "seconds": 25
+    },
+    {
+      "type": "pulse",
+      "label": "Self Test press 1: feature lamp test",
+      "switch": -7,
+      "hold_ms": 600,
+      "settle_s": 4
+    },
+    {
+      "type": "pulse",
+      "label": "Self Test press 2: display test",
+      "switch": -7,
+      "hold_ms": 600,
+      "settle_s": 4
+    },
+    {
+      "type": "pulse",
+      "label": "Self Test press 3: solenoid test",
+      "switch": -7,
+      "hold_ms": 600,
+      "settle_s": 4
+    },
+    {
+      "type": "wait",
+      "label": "two passes of the solenoid test",
+      "seconds": 50
+    }
+  ]
+}

@@ -413,7 +413,7 @@ class RepositoryValidationTests(unittest.TestCase):
 		groups = [group for profile in profiles for group in profile["groups"]]
 		# Mata Hari adds the Bally MPU AS-2518-17 profile with four plain-note groups, and Eight Ball its uncontrolled illumination.
 		# Joker Poker adds the hard-wired contacts, coils, legends and illumination of System 1.
-		# Dungeons & Dragons adds the uncontrolled illumination of the 6803 profile.
+		# Dungeons & Dragons adds the uncontrolled illumination of the 6803 profile, Eight Ball Deluxe that of the AS-2518-35 one.
 		# Breakshot adds the uncontrolled illumination of the Capcom profile.
 		# Paragon adds the uncontrolled illumination of the AS-2518-35 profile.
 		self.assertEqual(25, len(profiles))

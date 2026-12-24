@@ -71,14 +71,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Paragon's too.
 		# Harlem Globetrotters On Tour's too.
 		# TRON: Legacy Pro's too.
+		# Eight Ball Deluxe's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 60,
+				"author_ready_count": 61,
 				"driver_count": 2981,
 				"game_count": 818,
 				"machine_count": 841,
 				"non_game_count": 23,
-				"partial_count": 755,
+				"partial_count": 754,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},
