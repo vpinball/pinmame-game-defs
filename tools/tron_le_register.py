@@ -145,14 +145,21 @@ def _keep(seed: dict[str, Any], name: str) -> float:
 	return seed["limits"]["keep_insert" if name.startswith(("lamp-", "gi-")) else "keep_part"]
 
 
-def back_panel(seed: dict[str, Any], pro: Any) -> dict[str, dict[str, Any]]:
+def _panel_shares(corners: dict[str, list[float]], pixels: list[list[float]]) -> list[float]:
+	"""How far along the drawn panel each pixel lies, 0 at its left end and 1 at its right end, in the drawing's oblique view."""
+	(ox, oy), (lx, ly), (sx, sy) = corners["top_left"], corners["bottom_left"], corners["top_right"]
+	ax, ay, bx, by = lx - ox, ly - oy, sx - ox, sy - oy
+	return [((px - ox) * by - (py - oy) * bx) / (ax * by - ay * bx) for px, py in pixels]
+
+
+def back_panel(seed: dict[str, Any]) -> dict[str, dict[str, Any]]:
 	"""Shares of the panel's width, from the holes in the exploded view; the assembled front view must agree."""
 	panel, front = seed["back_panel"], seed["back_panel"]["front_view"]
 
 	def shares(view: dict[str, Any], pixels: list[list[float]]) -> list[float]:
 		corners = {"top_left": view["corners"]["top_left"], "bottom_left": view["corners"]["bottom_left"], "top_right": view["corners"]["top_right"]}
 		# The helper measures along the side from its first to its second corner.
-		return pro._panel_shares({"top_left": corners["top_left"], "bottom_left": corners["top_right"], "top_right": corners["bottom_left"]}, pixels)
+		return _panel_shares({"top_left": corners["top_left"], "bottom_left": corners["top_right"], "top_right": corners["bottom_left"]}, pixels)
 
 	holes = shares(panel, [*panel["sockets"], *panel["domes"]])
 	# The assembled view shows the front, also standing on its head, so its left end is the player's right.
@@ -347,7 +354,7 @@ def positions(root: Path) -> dict[str, Any]:
 		raise ValueError("flasher 29 does not light the RECOGNIZER insert in the table")
 	out["recognizer-flasher"] = {**insert, "basis": "projected onto the insert that the bulb shares with lamp 54", "checks": [*insert["checks"], {"table": "Light.f129", "offset": offset}]}
 
-	panel = back_panel(seed, pro)
+	panel = back_panel(seed)
 	for name, item in panel.items():
 		here = carry((item["share"], 0.0))
 		reference = {"panel-dome-left": "Light.Flasher4a", "panel-dome-right": "Light.Flasher3a"}.get(name)

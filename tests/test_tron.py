@@ -381,7 +381,7 @@ class TronDefinitionTests(unittest.TestCase):
 			return change
 
 		rejected(shift("board", "lamp-20", 60))
-		rejected(shift("page-50", "callout-35", 60))
+		rejected(shift("page-50", "callout-35", 120))
 		rejected(shift("page-52", "callout-21", 120))
 		rejected(shift("page-50", "callout-18-22", 120))
 		rejected(shift("page-50", "callout-41", 60))
@@ -401,8 +401,56 @@ class TronDefinitionTests(unittest.TestCase):
 		rejected(lambda mutated: mutated["apron_link"].__setitem__("pairs", mutated["apron_link"]["pairs"][5:]))
 		rejected(lambda mutated: mutated["back_panel"]["photograph"]["sockets"][2].__setitem__(0, 330))
 		rejected(lambda mutated: mutated["back_panel"]["photograph"]["sockets"].pop())
-		for picture in ("drawing", "photograph"):
-			rejected(lambda mutated: mutated["back_panel"][picture]["domes"].append([300, 200]))
+		rejected(lambda mutated: mutated["back_panel"]["photograph"]["domes"].append([300, 200]))
+		rejected(lambda mutated: mutated["back_panel"]["drawing"]["holes"].pop("panel-3"))
+		# Shares of the wooden panel, which is wider than the sheet, put the outer lamps too far out.
+		rejected(lambda mutated: mutated["back_panel"]["drawing"].update(sheet_edges=[561, 919]))
+		# The parts under the board stand at the screw holes of a bare one, and the slingshot bulbs in their openings.
+		for name in ("sling-coil-left", "eject-coil", "launch", "bank-assembly", "relay-direction"):
+			rejected(shift("underside", f"{name}-screw-1", 40))
+		rejected(shift("underside", "relay-motor-hole-1", 120))
+		rejected(shift("page-50", "sling-coil-right", 40))
+		rejected(lambda mutated: mutated["mountings"]["screws"].update({"eject-coil": mutated["mountings"]["screws"]["launch"]}))
+		rejected(lambda mutated: mutated["openings"]["parts"].update({"gi-16": "right slingshot bulb"}))
+		rejected(lambda mutated: mutated["openings"]["parts"].pop("gi-25"))
+
+	def test_pro_photographs_locate_the_raised_parts(self) -> None:
+		cameras, measured = pro_spatial.read_cameras(ROOT), pro_spatial.positions(ROOT)
+
+		def rejected(change) -> None:
+			mutated = copy.deepcopy(cameras)
+			change(mutated)
+			with patch.object(pro_spatial, "read_cameras", return_value=mutated), self.assertRaises(ValueError):
+				pro_spatial.positions(ROOT)
+
+		self.assertEqual({"dome-19", "dome-22", "dome-23", "dome-25", "spinner-36", "spinner-44"}, {name for name, part in measured["cameras"]["parts"].items() if "object" in part})
+		rejected(lambda mutated: mutated["photos"]["rear"]["reads"]["ramp-35"].__setitem__(0, 330))
+		rejected(lambda mutated: mutated["photos"]["owner-whole"]["reads"]["panel-2"].__setitem__(0, 540))
+		rejected(lambda mutated: mutated["parts"].update({"dome-25": mutated["parts"]["dome-25"] | {"object": "dome-19"}}))
+		# The photograph that gives the sheet's edges cannot check the drawing as well.
+		rejected(lambda mutated: mutated["panel_sheet"].update(photo="owner-whole"))
+
+	def test_pro_back_panel_agrees_with_photographs_of_one_machine(self) -> None:
+		places = self.pro_extraction["back_panel"]["places"]
+		self.assertEqual(8, len(places))
+		for name, place in places.items():
+			self.assertLessEqual(place["offset"], 0.02, name)
+			self.assertAlmostEqual(abs(place["drawing_x"] - place["photographs_x"]), place["offset"], delta=0.0011)
+			self.assertEqual(place["drawing_x"], self.pro_extraction["positions"][name]["x"])
+		seed = pro_spatial.read_cameras(ROOT)
+		users = {key for name in places for reads in ([seed["parts"][name]["reads"]] if "reads" in seed["parts"][name] else seed["parts"][name]["ends"]) for key in reads}
+		self.assertEqual({"owner-rear", "owner-whole"}, users)
+		posts = {source["id"]: source for source in self.pro["sources"]}
+		self.assertEqual(1, len({posts[pro_spatial.CAMERA_SOURCES[key]]["attribution"] for key in users}))
+
+	def test_pro_names_the_parts_that_rest_on_one_drawing(self) -> None:
+		single = self.pro_extraction["single_drawing"]
+		self.assertEqual(["arch-left", "arch-right", "reflector-left", "reflector-right"], single["measured_inside_the_controls"])
+		self.assertEqual([], single["measured_beyond_the_controls"])
+		coils = bindings(self.pro, "outputs", "pinmame.output.solenoid")
+		for address in (20, 21):
+			self.assertIn("rests on the manual's drawing alone", coils[address]["physical"]["notes"])
+		self.assertIn("two reflectors rest on the manual's drawing alone", bindings(self.pro, "outputs", "pinmame.output.gi")[0]["physical"]["notes"])
 
 	def test_combined_curator_verifies_the_evidence_before_it_writes(self) -> None:
 		with patch.object(pro_spatial, "verify_external", side_effect=RuntimeError("retained pictures changed")), patch("curate_tron.write_json") as written:

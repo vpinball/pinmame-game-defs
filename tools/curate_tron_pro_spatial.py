@@ -1,8 +1,9 @@
 """Place the devices of the TRON: Legacy Pro from its own playfield scan, manual drawings and photographs.
 
 No table of the Pro exists. The frame is the flat scan of its bare playfield, and the register seed
-``tools/seeds/stern/tron-legacy-pro-2011-photo-register.json`` fits the manual's Pro location drawings and
-the photographs to it. ``--check`` compares the committed record and report with what this module builds.
+``tools/seeds/stern/tron-legacy-pro-2011-photo-register.json`` fits the manual's Pro location drawings, the
+underside of a second bare board and two photographs to it. The camera seed beside it locates the parts above the
+board from several photographs. ``--check`` compares the committed record and report with what this module builds.
 """
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ for import_root in (ROOT / "src", TOOLS):
 	if str(import_root) not in sys.path:
 		sys.path.insert(0, str(import_root))
 
+import photo_cameras  # noqa: E402
 import playfield_register as register  # noqa: E402
 from build_external_evidence_manifest import check_manifest  # noqa: E402
 from curate_tron import CORE_SOURCE, MANUAL_SOURCE, PRO_KNOWLEDGE, VPX_SOURCE, build, pro_table_search  # noqa: E402
@@ -35,7 +37,9 @@ PARTIAL = Path("machines/partial/stern/tron-legacy-pro-2011.json")
 REPORT = Path("reports/spatial/stern/tron-legacy-pro-2011.json")
 KNOWLEDGE = Path("knowledge/stern/tron-legacy-pro-2011.md")
 REGISTER = Path("tools/seeds/stern/tron-legacy-pro-2011-photo-register.json")
-REGISTER_SHA = "79afb41d99a12b5f1a98e0a17ee0ecd2e69bd9f78e537433e7e401a639a3c5b8"
+REGISTER_SHA = "e74cb1b76b947a0eab5c8807360c955acd38a479ba8e30c82f39337522fd3716"
+CAMERAS = Path("tools/seeds/stern/tron-legacy-pro-2011-cameras.json")
+CAMERAS_SHA = "431742198d53f82d1666a7048c5956fce879282742cb840292859e56c9c90d1b"
 RETAINED = "by-machine/stern.tron-legacy-pro.2011"
 RETAINED_SHA = "e63e913e12f39cfb9c942ae8b37f4782044a25aef7abf96f5f334b7a0119167a"
 MANUAL_FILE = "by-machine/stern.tron-legacy-pro-limited-edition.2011/official-stern/Tron-Manual.pdf"
@@ -50,9 +54,13 @@ PHOTO_UNDERSIDE = "photo.tron-legacy-pro.underside"
 PHOTO_PANEL = "photo.tron-legacy-pro.back-panel"
 PHOTO_SIDE = "photo.tron-legacy-pro.recognizer-side"
 PHOTO_FLYNN = "photo.tron-legacy-pro.flynns-plastic"
+PHOTO_OWNER_REAR = "photo.tron-legacy-pro.owner-rear"
+PHOTO_OWNER_WHOLE = "photo.tron-legacy-pro.owner-whole"
+PHOTO_BARE_UNDERSIDE = "photo.tron-legacy.bare-underside"
 OWNER_POSTS = "posts.tron-legacy-pro.recognizer-flasher"
 OWNER_POSTS_SHA = "10ab934c6d070f27cbb8bea769f77db2602246b4ab10ed92b7db0ddaa425f496"
-PAGE_SOURCES = {"board": SCAN, "photo-disc": PHOTO_DISC, "photo-arcade": PHOTO_ARCADE, **{f"page-{n}": MANUAL_SOURCE for n in (41, 50, 52, 54)}}
+PAGE_SOURCES = {"board": SCAN, "underside": PHOTO_BARE_UNDERSIDE, "photo-disc": PHOTO_DISC, "photo-arcade": PHOTO_ARCADE, **{f"page-{n}": MANUAL_SOURCE for n in (41, 50, 52, 54)}}
+CAMERA_SOURCES = {"rear": PHOTO_DISC, "middle": PHOTO_STANDUPS, "arcade": PHOTO_ARCADE, "rear-right": PHOTO_SIDE, "owner-rear": PHOTO_OWNER_REAR, "owner-whole": PHOTO_OWNER_WHOLE}
 GROUPS = {"pinmame.input.switch": "switch", "pinmame.output.solenoid": "solenoid", "pinmame.output.lamp": "lamp", "pinmame.output.gi": "gi"}
 
 PLAYFIELD_GI = [f"gi-{n:02d}" for n in range(1, 26)]
@@ -101,24 +109,27 @@ NOTES: dict[tuple[str, int], str] = {
 	("switch", 22): "The placement is the trough's up-kicker, whose exit this opto watches.",
 	("switch", 23): "The placement is the narrow slit in the shooter lane's ball groove.",
 	**{("switch", n): "One contact stands behind each end of the slingshot rubber; both share this address." for n in (26, 27)},
-	**{("switch", n): "The switch stands on a ramp. The placement is the number the manual prints on it, within .025 of the same switch in the retained Limited Edition table." for n in (34, 35, 37, 38)},
+	**{("switch", n): "The switch stands on a ramp. The placement is where photographs from different directions put it, within .025 of the same switch in the retained Limited Edition table." for n in (34, 35, 37, 38)},
 	("switch", 41): "Projected: the opto looks across the front of the disc between the two housings at its front corners. The placement is the middle of that beam, where the manual prints the number; it is not the disc's centre.",
 	**{("switch", n): "The switch belongs to the target bank's motor assembly under the board. The placement is the middle of the four fixing points at the front of that assembly; both limit switches share it." for n in (52, 53)},
 	**{("switch", n): "The contact is part of the flipper mechanism; the placement is the flipper's pivot." for n in (81, 83, 87)},
-	("solenoid", 2): "The placement is the kicker's bracket under the shooter lane, just behind the lane switch.",
-	("solenoid", 3): "The placement is the relay's own board under the playfield, one of three drawn behind and beside the disc.",
-	("solenoid", 6): "The placement is the relay's own board under the playfield. The motor it switches belongs to the target bank's assembly, at the placement of switches 52 and 53.",
-	("solenoid", 30): "The placement is the relay's own board under the playfield, one of three drawn behind and beside the disc.",
+	("solenoid", 2): "The placement is the kicker's bracket under the shooter lane, just behind the lane switch. A bare board has the bracket's screw holes there.",
+	("solenoid", 3): "The placement is the relay's own board under the playfield, one of three drawn behind and beside the disc. A bare board has its screw holes there.",
+	("solenoid", 6): "The placement is the relay's own board under the playfield; a bare board has its screw holes there. The motor it switches belongs to the target bank's assembly, at the placement of switches 52 and 53.",
+	("solenoid", 30): "The placement is the relay's own board under the playfield, one of three drawn behind and beside the disc. A bare board has its screw holes there.",
 	("solenoid", 5): "The motor stands under the disc; the placement is the disc's centre.",
 	**{("solenoid", n): "The placement is the flipper's pivot." for n in (12, 15, 16)},
 	("solenoid", 17): "The bulb stands in the larger of two joined holes under the FLYNN'S plastic; the smaller holds a general illumination bulb.",
 	("solenoid", 18): "Projected onto the scoop's opening: the bulb is inside the arcade cabinet that stands over its rear edge.",
-	("solenoid", 28): "Two blue domes on the back panel, projected onto the playfield's rear edge.",
+	("solenoid", 4): "The placement is the coil drawn under the board; a bare board has its plate's screw holes there.",
+	**{("solenoid", n): "The placement is the coil drawn under the board; a bare board has its bracket's screw holes there." for n in (13, 14)},
+	("solenoid", 20): "The placement is the bulb drawn under the apron's left window. It rests on the manual's drawing alone.",
+	("solenoid", 28): "Two blue domes on the back panel, projected onto the playfield's rear edge. The panel's drawing gives their places along it, and photographs of a Pro agree within .02.",
 	("solenoid", 29): "The bulb stands under the RECOGNIZER insert in front of the three-target bank, which it shares with lamp 44; the placement is the insert's centre. The Pro's Recognizer model over the disc has no lamp of its own.",
 	("lamp", 44): "The insert also holds the bulb of flasher 29.",
 	**{("solenoid", n): "Two wedge lamps share one black housing at the front corner of the disc's cover." for n in (31, 32)},
-	("solenoid", 21): "The placement is the bulb drawn under the apron's right window.",
-	("gi", 0): "One relay on the I/O board (RLY1, driven by Q44) switches four fused circuits together. 25 #44 bulbs stand in the playfield, two #555 bulbs in the light reflectors on the slingshot plastics, and six bulbs on the back panel, projected onto the rear edge. "
+	("solenoid", 21): "The placement is the bulb drawn under the apron's right window. It rests on the manual's drawing alone.",
+	("gi", 0): "One relay on the I/O board (RLY1, driven by Q44) switches four fused circuits together. 25 #44 bulbs stand in the playfield, two #555 bulbs in the light reflectors on the slingshot plastics, and six bulbs on the back panel, projected onto the rear edge. The two reflectors rest on the manual's drawing alone. The panel's drawing gives the places of its bulbs, and photographs of a Pro agree within .02. "
 		"The first two groups match the totals of circuits 1, 2 and 4 on the manual's wiring diagram (PDF page 94): 10, 6 and 9 #44 bulbs and one #555 bulb on each of circuits 2 and 4. For circuit 3 that page prints 10 bulbs and adds that quantities may change during production; the Pro's back panel drawing (PDF page 28) and a photograph of a lit Pro panel show six. The circuit also feeds the #555 bulbs in the coin door, two in the US and three in Europe, which have no playfield placement. The quantity of 35 is the US game: 33 placed bulbs and two in the coin door; a European game has 36.",
 }
 
@@ -131,6 +142,12 @@ def read_seed(root: Path) -> dict[str, Any]:
 	if sha(root / REGISTER) != REGISTER_SHA:
 		raise RuntimeError(f"register seed changed: {REGISTER}")
 	return load_json(root / REGISTER)
+
+
+def read_cameras(root: Path) -> dict[str, Any]:
+	if sha(root / CAMERAS) != CAMERAS_SHA:
+		raise RuntimeError(f"camera seed changed: {CAMERAS}")
+	return load_json(root / CAMERAS)
 
 
 class Page:
@@ -149,33 +166,111 @@ class Page:
 		return register.inside(tuple(self.reads[read]["pixel"]), self.hull)
 
 
-def _panel_shares(corners: dict[str, list[float]], pixels: list[list[float]]) -> list[float]:
-	"""How far along the drawn panel each pixel lies, 0 at its left end and 1 at its right end, in the drawing's oblique view."""
-	(ox, oy), (lx, ly), (sx, sy) = corners["top_left"], corners["bottom_left"], corners["top_right"]
-	ax, ay, bx, by = lx - ox, ly - oy, sx - ox, sy - oy
-	return [((px - ox) * by - (py - oy) * bx) / (ax * by - ay * bx) for px, py in pixels]
+def panel_point(seed: dict[str, Any], objects: dict[str, register.Point], key: str, pixels: list[list[float]]) -> float:
+	"""The mean place along the rear edge that one photograph sees at the pixels, taken as points of the upright back panel."""
+	photo, bounds = seed["photos"][key], seed["bounds"]
+	size = photo["image"]["width"], photo["image"]["height"]
+	controls = [(tuple(photo["reads"][read]), [objects[name][0] * bounds[0], objects[name][1] * bounds[1], 0.0]) for read, name in photo["controls"].items()]
+	camera = photo_cameras.solve_camera(photo["start"], size, controls, photo.get("focal"))
+	places = []
+	for pixel in pixels:
+		def residuals(point: list[float]) -> list[float]:
+			seen = photo_cameras.image_of(camera, size, [point[0], 0.0, point[1]])
+			return [seen[0] - pixel[0], seen[1] - pixel[1]]
+		point = photo_cameras.least_squares(residuals, [bounds[0] / 2, -200.0], [1.0, 1.0])
+		if math.hypot(*residuals(point)) > 0.5:
+			raise ValueError(f"{key}: a pixel does not look at the back panel")
+		places.append(point[0] / bounds[0])
+	return sum(places) / len(places)
 
 
-def back_panel(seed: dict[str, Any]) -> dict[str, dict[str, Any]]:
-	"""The panel's sockets and domes from its drawing; the photograph confirms their number, order and spacing.
+def back_panel(seed: dict[str, Any], cameras: dict[str, Any], objects: dict[str, register.Point], located: dict[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
+	"""The panel's sockets and domes from its drawing, each checked on photographs of one Pro.
 
-	The photograph takes its own scale and origin from the sockets, so the drawing alone places the row on the panel.
+	The drawing gives the share of the plastic sheet at which each hole lies. The sheet is narrower than the board and than the
+	wooden panel behind it, so a photograph of another Pro gives the places of its two edges.
 	"""
-	drawing, photo = seed["back_panel"]["drawing"], seed["back_panel"]["photograph"]
-	drawn = _panel_shares(drawing["corners"], [*drawing["sockets"], *drawing["domes"]])
-	seen = [pixel[0] for pixel in (*photo["sockets"], *photo["domes"])]
-	if any((len(picture["sockets"]), len(picture["domes"])) != (6, 2) for picture in (drawing, photo)):
+	rule, sheet = seed["back_panel"], cameras["panel_sheet"]
+	drawing, photo = rule["drawing"], rule["photograph"]
+	names = ["panel-dome-left", *PANEL_GI, "panel-dome-right"]
+	if list(drawing["holes"]) != names or (len(photo["sockets"]), len(photo["domes"])) != (6, 2):
 		raise ValueError("the back panel has six sockets and two domes")
-	mean_seen, mean_drawn = sum(seen[:6]) / 6, sum(drawn[:6]) / 6
-	slope = sum((s - mean_seen) * (d - mean_drawn) for s, d in zip(seen[:6], drawn[:6])) / sum((s - mean_seen) ** 2 for s in seen[:6])
+	users = {key for name in names for reads in photo_cameras._read_sets(cameras["parts"][name]) for key in reads}
+	if sheet["photo"] in users:
+		raise ValueError("the photograph that gives the sheet's edges may not check the drawing")
+	left, right = (panel_point(cameras, objects, sheet["photo"], sheet[side]) for side in ("left", "right"))
+	near, far = drawing["sheet_edges"]
+	shares = {name: (hole[1] - near) / (far - near) for name, hole in drawing["holes"].items()}
+	mean_seen, mean_drawn = (sum(values) / 6 for values in ([pixel[0] for pixel in photo["sockets"]], [shares[name] for name in PANEL_GI]))
+	slope = sum((pixel[0] - mean_seen) * (shares[name] - mean_drawn) for pixel, name in zip(photo["sockets"], PANEL_GI)) / sum((pixel[0] - mean_seen) ** 2 for pixel in photo["sockets"])
+	spacing = {name: round(abs(mean_drawn + slope * (pixel[0] - mean_seen) - shares[name]), 4) for name, pixel in zip(PANEL_GI, photo["sockets"], strict=True)}
 	out = {}
-	for name, share, pixel in zip([*PANEL_GI, "panel-dome-left", "panel-dome-right"], drawn, seen, strict=True):
-		offset = round(abs(mean_drawn + slope * (pixel - mean_seen) - share), 4)
-		# The domes stand in front of the panel, so a photograph spreads them; they get the wider limit of a printed number.
-		if offset > seed["callout_limit" if "dome" in name else "limit"]:
-			raise ValueError(f"{name}: the photograph spaces it {offset} away from the drawing")
-		out[name] = {"x": round(share, 3), "y": 0.0, "basis": "back panel drawing, projected onto the rear edge; the photograph of a lit panel confirms number, order and spacing", "checks": [{"photograph": "back-panel spacing", "offset": offset}], "sources": [MANUAL_SOURCE, PHOTO_PANEL]}
+	for name in names:
+		x, there = left + shares[name] * (right - left), located[name]["x"]
+		offset = round(abs(x - there), 3)
+		if offset > min(rule["limit"], seed["limit"]) or spacing.get(name, 0) > seed["limit"]:
+			raise ValueError(f"{name}: the photographs put it {offset} away from the drawing")
+		out[name] = {"x": round(x, 3), "y": 0.0, "basis": "back panel drawing, projected onto the rear edge", "checks": [{"photographs": located[name]["photos"], "drawing_x": round(x, 3), "photographs_x": there, "offset": offset}, *([{"photograph": "spacing on the gallery picture of a panel", "offset": spacing[name]}] if name in spacing else [])],
+			"sources": [MANUAL_SOURCE, CAMERA_SOURCES[sheet["photo"]], *(CAMERA_SOURCES[key] for key in sorted(users)), PHOTO_PANEL]}
+	out["panel-dome-left"]["sheet_edges_x"] = [round(left, 3), round(right, 3)]
 	return out
+
+
+def mountings(seed: dict[str, Any], pages: dict[str, Page], out: dict[str, dict[str, Any]]) -> None:
+	"""Parts under the board, checked on the screw holes of a bare one.
+
+	The screws drawn on a part have to fall on the holes. Where the drawing shows no screw of a relay's board, the middle
+	between its two holes has to fall on the part.
+	"""
+	rule = seed["mountings"]
+	drawing, board = pages[rule["drawing"]], pages[rule["board"]]
+	for name, screws in rule["screws"].items():
+		offsets = [register.distance(drawing(screw), board(screw)) for screw in screws]
+		middle = tuple(sum(drawing(screw)[axis] for screw in screws) / len(screws) for axis in (0, 1))
+		if not all(board.encloses(screw) and drawing.encloses(screw) for screw in screws):
+			raise ValueError(f"{name}: a screw lies outside the controls")
+		if max(offsets) > rule["limit"] or register.distance(middle, (out[name]["x"], out[name]["y"])) > rule["reach"]:
+			raise ValueError(f"{name}: its screws are {max(offsets):.4f} away from the holes of the bare board")
+		out[name]["checks"].append({"page": rule["board"], "screw_holes": len(screws), "offset": round(max(offsets), 4)})
+	for name, holes in rule["between_holes"].items():
+		middle = tuple(sum(board(hole)[axis] for hole in holes) / len(holes) for axis in (0, 1))
+		offset = round(register.distance(middle, (out[name]["x"], out[name]["y"])), 4)
+		if offset > rule["limit"]:
+			raise ValueError(f"{name}: the middle between its holes lies {offset} from it")
+		out[name]["checks"].append({"page": rule["board"], "between_holes": len(holes), "offset": offset})
+	for name in (*rule["screws"], *rule["between_holes"]):
+		out[name]["sources"].append(PHOTO_BARE_UNDERSIDE)
+
+
+def openings(seed: dict[str, Any], out: dict[str, dict[str, Any]]) -> None:
+	"""Parts that must stand in one certain opening of the bare board."""
+	rule = seed["openings"]
+	image = seed["pages"][rule["page"]]["image"]
+	for name, opening in rule["parts"].items():
+		outline = [(x / image["width"], y / image["height"]) for x, y in rule["outlines"][opening]]
+		x, y = out[name]["x"], out[name]["y"]
+		crossed = False
+		for (ax, ay), (bx, by) in zip(outline, outline[1:] + outline[:1]):
+			if (ay > y) != (by > y) and x < (bx - ax) * (y - ay) / (by - ay) + ax:
+				crossed = not crossed
+		if not crossed:
+			raise ValueError(f"{name}: it does not stand in the opening for the {opening}")
+		out[name]["checks"].append({"page": rule["page"], "inside_opening": opening})
+
+
+# Only the manual's drawing shows these; their notes say so.
+ONE_DRAWING = {"arch-left", "arch-right", "reflector-left", "reflector-right"}
+# Projected onto the playfield from a part whose own place is measured.
+PROJECTED = {"recognizer-flasher", "disc-opto", "trough-2", "trough-3", "trough-4"}
+# The checks that are not another page of the manual.
+OTHER_SOURCES = ("board", "underside", "photo-disc", "photo-arcade")
+
+
+def single_drawing(known: dict[str, dict[str, Any]]) -> dict[str, list[str]]:
+	"""The positions that no table, board or photograph confirms: the manual's pages are one drawing."""
+	drawn = {name for name, item in known.items() if item["basis"] != "board scan" and not any(check.get("page") in OTHER_SOURCES or "photographs" in check or "limited_edition_table" in check for check in item["checks"])}
+	# ``positions`` refuses a part that the page it is measured on does not enclose.
+	return {"measured_inside_the_controls": sorted(drawn - PROJECTED), "measured_beyond_the_controls": [], "projected": sorted(PROJECTED)}
 
 
 def check_socket_holes(seed: dict[str, Any], out: dict[str, dict[str, Any]]) -> None:
@@ -260,15 +355,21 @@ def positions(root: Path) -> dict[str, Any]:
 	common = [(table["light", light], register._on_scan(board, read)) for light, read in seed["ramp_table_controls"].items()]
 	common += [(table["trigger", part], register._on_scan(board, read)) for part, read in seed["ramp_table_parts"].items()]
 	shared, common_hull = register.homography(common), register.hull([point for point, _ in common])
-	for name, item in seed["ramp_switches"].items():
-		page = pages[item["page"]]
-		if not page.encloses(item["read"]) or not register.inside(table["trigger", name], common_hull):
-			raise ValueError(f"{name}: extrapolated on {item['page']} or in the Limited Edition table")
-		here, other = page(item["read"]), register.project(shared, table["trigger", name])
+	cameras = read_cameras(root)
+	objects = {name: (item["x"], item["y"]) for name, item in out.items()} | {read: register._on_scan(board, read) for read in board["reads"] if read.startswith("corner-")}
+	raised = photo_cameras.evaluate(cameras, objects)
+	located, using = raised["parts"], {name: sorted({key for reads in photo_cameras._read_sets(part) for key in reads}) for name, part in cameras["parts"].items()}
+	for name in seed["raised"]["agreement"]:
+		out[name]["checks"].append({"photographs": located[name]["photos"], "offset": located[name]["offset"]})
+		out[name]["sources"] += [CAMERA_SOURCES[key] for key in using[name]]
+	for name, item in seed["raised"]["switches"].items():
+		if not register.inside(table["trigger", item["table"]], common_hull):
+			raise ValueError(f"{name}: extrapolated in the Limited Edition table")
+		here, other = (located[name]["x"], located[name]["y"]), register.project(shared, table["trigger", item["table"]])
 		offset = round(register.distance(here, other), 4)
 		if offset > seed["limit"]:
-			raise ValueError(f"{name}: the Limited Edition table's switch lies {offset} from the manual's number")
-		out[name.replace("sw", "ramp-")] = {"x": round(here[0], 3), "y": round(here[1], 3), "basis": "number printed on the drawing, page 50", "checks": [{"limited_edition_table": name, "offset": offset}], "sources": [MANUAL_SOURCE, TABLE_SOURCE]}
+			raise ValueError(f"{name}: the Limited Edition table's switch lies {offset} from the photographs'")
+		out[name] = {"x": here[0], "y": here[1], "basis": f"triangulated from {located[name]['photos']} photographs, in plan", "largest_pixels": located[name]["largest_pixels"], "checks": [{"limited_edition_table": item["table"], "offset": offset}, callout(name, here, item["callout"])], "sources": [*(CAMERA_SOURCES[key] for key in using[name]), TABLE_SOURCE, MANUAL_SOURCE]}
 
 	insert = seed["shared_insert"]
 	here = (out[insert["insert"]]["x"], out[insert["insert"]]["y"])
@@ -290,12 +391,17 @@ def positions(root: Path) -> dict[str, Any]:
 	check = callout("trough", middle, trough["callout"])
 	for number, ball in zip((3, 2, 4), (balls[2], balls[1], balls[3])):
 		out[f"trough-{number}"] = {"x": round(ball[0], 3), "y": round(ball[1], 3), "basis": "projected along the trough's axis from the up-kicker, one ball diameter per ball", "checks": [{**check, "of": "the middle of the four balls"}], "sources": [MANUAL_SOURCE, SCAN]}
-	out.update(back_panel(seed))
+	mountings(seed, pages, out)
+	openings(seed, out)
+	out.update(back_panel(seed, cameras, objects, located))
 	for name, item in out.items():
+		item["sources"] = list(dict.fromkeys(item["sources"]))
 		# The bare board is the frame of every coordinate but the back panel's, which has its own drawing.
 		if not name.startswith("panel-") and SCAN not in item["sources"]:
 			item["sources"].append(SCAN)
-	return {"register": measured, "positions": out}
+	if single_drawing(out)["measured_inside_the_controls"] != sorted(ONE_DRAWING):
+		raise ValueError("the parts that rest on one drawing are not the ones that the notes name")
+	return {"register": measured, "cameras": raised, "positions": out}
 
 
 def rows(definition: dict[str, Any], root: Path) -> list[dict[str, Any]]:
@@ -374,6 +480,16 @@ PICTURES = {
 	PHOTO_PANEL: ("https://imgproxy.pinside.com/LnVrBO_8xJHcTABz4_pSd_svtxYIgpZ5KZ-C3yPv0rc/rs:fit:2048/fn:pinside_archive_1182_8e937cf8020c/enc/H_i7vpMltDr2DZ0ZJLaR8lfej-BOjWucK8RANsOXcQmv6OR79P52rgR4eFk91NabZ1FJwBVv5TUCxbIuT13hk-k0OhOjMV0B4cgJAlACNF_7fa6gOYkyo60BQKUtHunC.jpg", "2026-12-24T11:53:30Z", "photographs/pinside_archive_1182_8e937cf8020c.jpg", "DSC00323.JPG", "Pinside gallery contributor",
 		"Pinside gallery photograph, 600x450: a Pro's lit back panel with six bulbs in a row and a blue dome at each end."),
 }
+# id -> the same, for the pictures that owners posted in the forum
+FORUM = "by-machine/stern.tron-legacy-pro.2011-forum-photographs"
+FORUM_PICTURES = {
+	PHOTO_OWNER_REAR: ("https://imgproxy.pinside.com/I0lLg_LDNT-bATx-Fx7kXlJxQyYL2oHYN6iN_2_NFXk/rs:fit:2048:2048/fn:pinside_forum_785896_d9987a1f3b87/enc/8DAH9aYksMX5ldJjSh1q9xwcBrQhQjpSVjwHN3fUxpe1V4Xv7WHqh9RKH0qFSRPZwZ8DtQcsNFtdyd1J8CUxs76mGs6BY1zVaoiffdPEO_EUCo2GqM7XleVCf5C3w2jT.jpg", "2026-12-24T21:47:00Z", "pinside_forum_785896_d9987a1f3b87.jpg", "photo(1).JPG", "Underspin / Pinside",
+		"Pinside forum photograph, 1600x1200: the lit rear of the owner's Pro. The two rear ramps' switches, the six panel bulbs and both panel domes are read on it.", "https://pinside.com/pinball/forum/topic/tron-teardown-completehave-a-look#post-785896", "f70bba4915e0faa08e8ddcf6a9d1f69aaa307b7dad994790df0732488a2efca9"),
+	PHOTO_OWNER_WHOLE: ("https://imgproxy.pinside.com/tIuD4aNIDkXm5aD380CTFiSnqeOc_1tKEv0Y3i3p-Gg/rs:fit:2048:2048/fn:pinside_forum_785908_3e0c45097af7/enc/zjk4CqUNVfZ3Ktxa0q-TrVYl1yJv6F6vc4VXTdbPDskkSHvWw41h53I_fEHkr67llQhpjBSdFUJTR-AqRZE__IBRhmYqckKyJkZ8zlFKJSlJUFTFclxMA0wj7wG6Xdzf.jpg", "2026-12-24T21:47:00Z", "pinside_forum_785908_3e0c45097af7.jpg", "0002.JPG", "Underspin / Pinside",
+		"Pinside forum photograph, 1192x1600: the same owner's whole lit Pro from the front. The panel's bulbs and domes, four domes and two ramp switches are read on it.", "https://pinside.com/pinball/forum/topic/tron-teardown-completehave-a-look#post-785908", "7a7dacfd414f196b1b2a697931470d0a8cf543e6354fadf1ec2901eabd88efaf"),
+	PHOTO_BARE_UNDERSIDE: ("https://imgproxy.pinside.com/OnfjSz0iL5fo8PB08iYN9KmfkMy3tUYQcRDkD4jAn3o/rs:fit:3000:3000/fn:pinside_market_44859_870be18a786b/wm:0.8:soea:10:10:0.07/wmu:aHR0cHM6Ly9waW5zaWRlLmNvbS9pbWcvbG9nby9waW5zaWRlLXdhdGVybWFyay1mdWxsLW9wLnN2Zw/enc/ufcqrmpPkaTCcVwAHNMx5-HJvVsJf94_DySYXlAjWqaTDgS2SZtCNWepNMEahjQovXJP26WeZLYq4KZW-yu9ZQihxae7IN95s0jP-idtd2L1gXmDZyI5HAlnSCpX5MXA.jpg", "2026-12-24T21:47:00Z", "pinside_market_44859_870be18a786b.jpg", "pinside_market_44859_870be18a786b.jpg", "BroncoBob / Pinside",
+		"Pinside forum photograph, 2250x3000: the underside of a bare TRON board, offered for sale without naming the edition. Its inserts, slots and openings are those of the scan. The screw holes of the parts under the board are read on it.", "https://pinside.com/pinball/forum/topic/tron-playfield-hep#post-3576473", "206c77531091e19a589512da82e7c97277eddc8b678375517858358332a06739"),
+}
 
 
 def page_of(uri: str) -> str:
@@ -397,11 +513,14 @@ def add_sources(definition: dict[str, Any], root: Path) -> None:
 		retained = f"{RETAINED}/{path}"
 		definition["sources"].append({"id": source_id, "kind": "human_review", "uri": uri.format(path=retained), "acquired_at": acquired, "sha256": digests[path], "original_filename": original,
 			"locator": f"{shows} {page_of(uri)}Retained as external:pinmame-manuals/{retained}.", "license": "NOASSERTION", "rights": "Rights not asserted; retained locally for curation and not redistributed", "attribution": attribution})
+	for source_id, (uri, acquired, path, original, attribution, shows, page, digest) in FORUM_PICTURES.items():
+		definition["sources"].append({"id": source_id, "kind": "human_review", "uri": uri, "acquired_at": acquired, "sha256": digest, "original_filename": original,
+			"locator": f"{shows} Shown on {page}. Retained as external:pinmame-manuals/{FORUM}/{path}.", "license": "NOASSERTION", "rights": "Rights not asserted; retained locally for curation and not redistributed", "attribution": attribution})
 	definition["sources"].append({"id": OWNER_POSTS, "kind": "human_review", "uri": "https://pinside.com/pinball/forum/topic/mod-led-wiring-help#post-207552", "acquired_at": "2026-12-24T13:29:30Z", "sha256": OWNER_POSTS_SHA, "original_filename": "owner-posts.json",
 		"locator": "Two owners' forum posts, transcribed with their addresses. perryd (post 207552), who is adding lights to the Recognizer toy, asks whether to take their power from \"the Recognizer insert (flasher socket itself)\". marcd (post 3408399 in tron-pro-moving-recognizer) describes a finished modification of a Pro whose added lights flash \"in sync with the recognizer flasher (in front of the three targets)\". "
 			f"Retained as external:pinmame-manuals/{RETAINED}/owner-posts.json.", "license": "NOASSERTION", "rights": "Rights not asserted; short quotations", "attribution": "perryd and marcd / Pinside"})
 	table = _source_record()
-	table["locator"] = "Limited Edition table, used only as a second reading of ramp switches 34, 35, 37 and 38, whose ramps both editions share, and of flasher 29 at the RECOGNIZER insert; it supplies no coordinate of this record. " + str(table["locator"])
+	table["locator"] = "Limited Edition table, used only as a check of ramp switches 34, 35, 37 and 38, whose ramps both editions share, and of flasher 29 at the RECOGNIZER insert; it supplies no coordinate of this record. " + str(table["locator"])
 	definition["sources"].append(table)
 
 
@@ -422,8 +541,12 @@ def report(built: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
 		"promotion_decision": "Author ready: every playfield device has a placement measured on the Pro's own board, drawings or photographs and confirmed as its checks list, and nothing authoring-relevant is open.",
 		"coordinate_convention": "x 0 left / 1 right; y 0 rear / 1 apron, player view; the edges of the bare board, to three decimals",
 		"frame": "The flat picture of the bare Pro board is the coordinate frame. Its proportions, 1460 by 3315, are those of a 20.25 by 46 inch board. The outline corners of the manual's drawings fall on the picture's corners within .02 when they are fitted.",
+		"cameras": {"seed": CAMERAS.as_posix(), "sha256": CAMERAS_SHA, **known["cameras"]},
+		"single_drawing": {"meaning": "Positions that rest on the manual's drawing alone; its pages are one drawing. Each is the part's own drawn outline inside the controls, and no table, hole of a bare board or photograph confirms it. The projected ones follow from a measured part.", **single_drawing(known["positions"])},
+		"back_panel": {"meaning": "Place along the rear edge, from the drawing and from photographs. The drawing (PDF page 28) gives each hole's share of the clear sheet on the panel. The sheet is narrower than the board; IPDB image 10 shows where its edges stand. The photographs are two of another owner's Pro.", "limit": seed["back_panel"]["limit"], "sheet_edges_x": known["positions"]["panel-dome-left"]["sheet_edges_x"],
+			"places": {name: {key: known["positions"][name]["checks"][0][key] for key in ("drawing_x", "photographs_x", "offset")} for name in ["panel-dome-left", *PANEL_GI, "panel-dome-right"]}},
 		"register": {"seed": REGISTER.as_posix(), "sha256": REGISTER_SHA, "limit": seed["limit"], "callout_limit": seed["callout_limit"], "pages": {key: {"image": seed["pages"][key]["image"]["path"], "sha256": seed["pages"][key]["image"]["sha256"], **values} for key, values in known["register"]["pages"].items()}},
-		"retained_pictures": {"directory": RETAINED, "manifest_sha256": RETAINED_SHA}, "retained_reads": seed["retained_reads"], "read_by": seed["read_by"],
+		"retained_pictures": {"directory": RETAINED, "manifest_sha256": RETAINED_SHA}, "forum_photographs": seed["forum_photographs"], "retained_reads": seed["retained_reads"], "photograph_reads": seed["photograph_reads"], "read_by": seed["read_by"],
 		"positions": {name: {k: v for k, v in item.items() if k != "sources"} for name, item in sorted(known["positions"].items())},
 		"placements": placed, "placement_count": len(placed),
 		"placed_devices": dict(sorted(Counter(group for group, _ in plan()).items())),
@@ -440,7 +563,8 @@ def report(built: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
 			"Switches 52 and 53 are part of the target bank's motor assembly. The drawings show its fixing points but not the two switches. The manual prints their number .036 further forward, on the outline of the Recognizer toy, so the number is not used as a check. The photograph of the underside shows the motor on this assembly; its height above the board hides how far forward it stands, so the picture gives no position.",
 			"Page 52 prints a box 28 outside each end of the rear edge. The boxes label the two back panel domes and are not used as a check.",
 			"The large rounded slot that the drawings show at the front end of the shooter lane belongs to the launcher's plate, not to switch 23. The board has the switch's own slit behind it.",
-			"The photograph of the lit back panel puts both domes further out than the drawing does. They stand in front of the panel, nearer the camera than the bulbs that set its scale, so their check uses the wider limit.",
+			"The manual prints 34, 35, 37 and 38 on the ramps, not on the switches: the number 35 is .03 from the switch. The numbers are used only as a coarse check.",
+			"The board, its inserts and its openings are the same on the scan and on the photographed underside, which its seller calls only a TRON playfield.",
 			"Three trough places are projections from the up-kicker, whose own place is measured.",
 		],
 		"unresolved": [],
@@ -467,7 +591,9 @@ def verify_external(root: Path, configured_root: Callable[[str], Path | None] = 
 	if (manuals := configured_root("PINMAME_MANUALS_ROOT")) is not None:
 		if check_manifest(manuals / RETAINED, GAME) != RETAINED_SHA:
 			raise RuntimeError("retained pictures changed")
-		images = [page["image"] for page in seed["pages"].values()] + [part["image"] for part in seed["back_panel"].values()]
+		if check_manifest(manuals / seed["forum_photographs"]["directory"], GAME) != seed["forum_photographs"]["manifest_sha256"]:
+			raise RuntimeError("retained forum photographs changed")
+		images = [part["image"] for part in (*seed["pages"].values(), *read_cameras(root)["photos"].values(), seed["back_panel"]["drawing"], seed["back_panel"]["photograph"])]
 		manual = next(source for source in definition(root)["sources"] if source["id"] == MANUAL_SOURCE)
 		if sha(manuals / MANUAL_FILE) != manual["sha256"]:
 			raise RuntimeError("the service manual changed")
@@ -475,9 +601,9 @@ def verify_external(root: Path, configured_root: Callable[[str], Path | None] = 
 			if sha(manuals / image["path"]) != image["sha256"]:
 				raise RuntimeError(f"register picture changed: {image['path']}")
 	if (review := configured_root("PINMAME_REVIEW_ARTIFACTS_ROOT")) is not None:
-		reads = seed["retained_reads"]
-		if check_manifest(review / reads["directory"], GAME) != reads["manifest_sha256"]:
-			raise RuntimeError("retained reads changed")
+		for reads in (seed["retained_reads"], seed["photograph_reads"]):
+			if check_manifest(review / reads["directory"], GAME) != reads["manifest_sha256"]:
+				raise RuntimeError("retained reads changed")
 
 
 def promote(root: Path = ROOT) -> None:
