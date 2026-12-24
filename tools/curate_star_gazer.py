@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic curator for Stern Star Gazer (1980).
 
-Regenerates ``machines/partial/stern/star-gazer-1980.json`` and its knowledge note from the tables
+Regenerates ``machines/author-ready/stern/star-gazer-1980.json`` and its knowledge note from the tables
 below, so the artifact reproduces byte for byte and drift is detected. ``--check`` refuses drift
 and never writes; ``--regenerate`` writes.
 
@@ -9,13 +9,16 @@ The tables are the curated result of the evidence in the priority the runbook se
 retained ROM's own service and gameplay behaviour for runtime semantics and the public-address
 translation, the IPDB manual and schematics for physical construction, wiring and the printed
 identification numbers, the retained known-working table for runtime bindings and coordinates,
-and the pinned PinMAME source for emulator topology. Three facts here look like tidy-ups and are
+photographs of owners' playfields for sockets, contacts and factory wires, and the pinned
+PinMAME source for emulator topology. Four facts here look like tidy-ups and are
 not; each is argued in ``knowledge/stern/star-gazer-1980.md`` and in the device note it affects:
 
 - the printed solenoid numbers are test-display and driver-position numbers, not public addresses;
-- public lamps 24 and 25 reach the transistors the chart prints as Q25 and Q24, not Q24 and Q25;
-- the matrix drawing names switches 19 and 20 SCORPIO and LIBRA, the ROM lights the Libra lamp for
-  switch 19, and that disagreement stays an open conflict.
+- public lamps 24 and 25 reach Q25 and Q24, and public 42 and 58 reach Q41 and Q46, two crossed
+  pairs against the order of the other fifty-six;
+- the retained table draws the bonus star turned by half and has no lamps 31 and 47;
+- the matrix drawing prints SCORPIO at 19 and LIBRA at 20, but the factory wired the Libra target
+  to switch 19, as the ROM expects.
 """
 
 from __future__ import annotations
@@ -32,8 +35,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from pinmame_game_defs.jsonio import canonical_bytes, file_sha256  # noqa: E402
 
-DEFINITION_PATH = ROOT / "machines" / "partial" / "stern" / "star-gazer-1980.json"
-AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "stern" / "star-gazer-1980.json"
+DEFINITION_PATH = ROOT / "machines" / "author-ready" / "stern" / "star-gazer-1980.json"
+PARTIAL_PATH = ROOT / "machines" / "partial" / "stern" / "star-gazer-1980.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "stern" / "star-gazer-1980.md"
 REPORT_JSON_PATH = ROOT / "reports" / "spatial" / "stern" / "star-gazer-1980.json"
 REPORT_MD_PATH = ROOT / "reports" / "spatial" / "stern" / "star-gazer-1980.md"
@@ -41,6 +44,10 @@ SPATIAL_SEED_PATH = ROOT / "tools" / "seeds" / "stern" / "star-gazer-1980-spatia
 EXCERPT_SEED_PATH = ROOT / "tools" / "seeds" / "stern" / "star-gazer-1980-excerpts.json"
 KNOWLEDGE_SOURCE_PATH = ROOT / "tools" / "seeds" / "stern" / "star-gazer-1980-knowledge.md"
 RUNTIME_SUMMARY = "evidence/runtime/by35/star-gazer-1980-harness.json"
+LAMP_PROBE_SUMMARY = "evidence/runtime/by35/star-gazer-1980-lamp-probe.json"
+PHOTO_SEED_PATH = ROOT / "tools" / "seeds" / "stern" / "star-gazer-1980-photo-register.json"
+# The reviewed pixel reads. Any other seed is refused.
+PHOTO_SEED_SHA256 = "f450f176761f14068643a70d258172b597de41f6393439c51a616f5dcf5ae707"
 EXCERPT_DIR = "evidence/excerpts/stern.star-gazer.1980"
 
 MACHINE_ID = "stern.star-gazer.1980"
@@ -57,6 +64,20 @@ S_LIBRARY = "vpinmame-library.stern-vbs"
 S_SCRIPT = "vpx-script.star-gazer.v2-0-0"
 S_TABLE = "vpx-table.star-gazer.v2-0-0"
 S_RUNTIME = "runtime.star-gazer.harness"
+S_LAMP_PROBE = "runtime.star-gazer.lamp-probe"
+S_HARNESS_FRONT = "photo.star-gazer.harness-maker-front"
+S_HARNESS_REAR = "photo.star-gazer.harness-maker-rear"
+S_ORIGINAL_REAR = "photo.star-gazer.original-board-rear"
+S_ORIGINAL_FRONT = "photo.star-gazer.original-board-front"
+S_REBUILD = "photo.star-gazer.rebuild-underside"
+S_LAMP_KEY = "photo.star-gazer.harness-maker-lamp-key"
+S_LAMP_TEMPLATE = "photo.star-gazer.rebuild-lamp-template"
+S_FACTORY_HARNESS = "photo.star-gazer.factory-harness-a"
+S_FACTORY_HARNESS_B = "photo.star-gazer.factory-harness-b"
+S_FACTORY_TOP = "photo.star-gazer.factory-playfield"
+S_LIGHT_PANEL = "photo.star-gazer.light-panel-back"
+S_LIGHT_PANEL_FRONT = "photo.star-gazer.light-panel-front"
+S_HARNESS_NOTES = "post.star-gazer.harness-maker-notes"
 S_CALLOUTS = "drawing-callouts.star-gazer.2026-10-02"
 CALLOUT_SEED_PATH = ROOT / "tools" / "seeds" / "stern" / "star-gazer-1980-callouts.json"
 
@@ -67,6 +88,27 @@ BOUNDS = SEED["bounds"]
 sys.path.insert(0, str(ROOT / "tools"))
 from star_gazer_spatial_seed import SWITCH_OBJECTS  # noqa: E402
 import drawing_callouts  # noqa: E402
+import playfield_register  # noqa: E402
+
+# photo-register page -> source record. The bare-board scan is the table's own playfield picture.
+PAGE_SOURCES = {
+	"board-scan": S_TABLE, "harness-front-underside": S_HARNESS_FRONT, "harness-rear-underside": S_HARNESS_REAR,
+	"original-rear-top": S_ORIGINAL_REAR, "original-front-top": S_ORIGINAL_FRONT, "sockets-underside": S_REBUILD,
+}
+
+
+def load_register(path: Path = PHOTO_SEED_PATH) -> tuple[dict, dict]:
+	seed = json.loads(path.read_text(encoding="utf-8"))
+	if hashlib.sha256(canonical_bytes(seed)).hexdigest() != PHOTO_SEED_SHA256:
+		raise SystemExit("the photo-register reads differ from the reviewed seed")
+	register = playfield_register.evaluate(seed, {name: (item["x"], item["y"]) for name, item in OBJECTS.items()})
+	weak = [key for key, item in register["positions"].items() if not (item["enclosed"] or "extrapolation" in item)]
+	if weak:
+		raise SystemExit(f"no controls enclose these positions: {weak}")
+	return seed, register
+
+
+PHOTO_SEED, REGISTER = load_register()
 
 
 def slug(value: str) -> str:
@@ -84,6 +126,23 @@ def aliases(*pairs: tuple[str, object]) -> list[dict]:
 def at(name: str) -> tuple[float, float]:
 	item = OBJECTS[name]
 	return item["x"], item["y"]
+
+
+def register_sources(key: str) -> list[str]:
+	pages = [REGISTER["positions"][key]["page"], *(check["page"] for check in PHOTO_SEED["positions"][key]["checks"] if "page" in check)]
+	return list(dict.fromkeys(PAGE_SOURCES[page] for page in pages))
+
+
+def measured(placement_id: str, role: str, key: str, *refs: str, obj: str | None = None) -> dict:
+	"""A placement the photo register confirms: the table object it checks, or its own measurement without one."""
+	item = REGISTER["positions"][key]
+	if obj is None:
+		point = (item["x"], item["y"])
+	elif {"object": obj} in PHOTO_SEED["positions"][key]["checks"]:
+		point = at(obj)
+	else:
+		raise SystemExit(f"the photo register does not check {obj} at {key}")
+	return placement(placement_id, role, point, "validated", *dict.fromkeys((*register_sources(key), *refs)))
 
 
 def placement(placement_id: str, role: str, point: tuple[float, float], status: str, *refs: str) -> dict:
@@ -165,10 +224,10 @@ SWITCH_NOTES = {
 	12: "The manual lists 12 as THUMPER (LEFT) and the playfield drawing numbers the top-left bumper 12. A closure makes the ROM fire public coil 5.",
 	13: "The manual lists 13 as THUMPER (RIGHT) and the playfield drawing numbers the top-right bumper 13. A closure makes the ROM fire public coil 11.",
 	14: "The manual lists 14 as THUMPER (CENTER) and the playfield drawing numbers the lower centre bumper 14. A closure makes the ROM fire public coil 8.",
-	15: "The manual lists 15 as RIGHT SLINGSHOT. A closure makes the ROM fire public coil 1; the factory location drawing prints 15 at the right slingshot and prints no number at the left one.",
-	16: "The manual lists 16 as LEFT SLINGSHOT. A closure makes the ROM fire public coil 2.",
-	19: "OPEN CONFLICT with the printed matrix label. The matrix drawing prints this switch S.U. \"SCORPIO\" and the factory location drawing prints 19 to the right of 20 on the upper-right arch. The ROM lights the Libra lamp (public 2) when this switch closes and scores it as a zodiac target, and the retained table puts it left of switch 20 beside the Libra constellation. The definition follows the ROM for the sign association; see the conflict.",
-	20: "OPEN CONFLICT with the printed matrix label. The matrix drawing prints this switch S.U. \"LIBRA\" and the factory location drawing prints 20 at the left end of the upper-right arch. The ROM lights the Scorpio lamp (public 18) when this switch closes and scores it as a zodiac target, and the retained table puts it right of switch 19. The definition follows the ROM for the sign association; see the conflict.",
+	15: "Two leaf contacts in parallel, one behind each end of the slingshot rubber. The manual lists 15 as RIGHT SLINGSHOT. A closure makes the ROM fire public coil 1; the factory location drawing prints 15 at the right slingshot and prints no number at the left one.",
+	16: "Two leaf contacts in parallel, one behind each end of the slingshot rubber. The manual lists 16 as LEFT SLINGSHOT. A closure makes the ROM fire public coil 2.",
+	19: "The matrix drawing prints this switch S.U. \"SCORPIO\" and the factory location drawing prints 19 to the right of 20; both have the pair the wrong way round. The ROM lights the Libra lamp (public 2) when this switch closes, and on a machine with its factory harness the leftmost target of the upper-right arch, beside the Libra constellation, carries the W-O wire of return A4J2-10, which is this switch. A harness maker who wired a playfield by the printed charts found that the Libra target lit Scorpio and the other way round.",
+	20: "The matrix drawing prints this switch S.U. \"LIBRA\" and the factory location drawing prints 20 at the left end of the upper-right arch; both have the pair the wrong way round. The ROM lights the Scorpio lamp (public 18) when this switch closes, and on a machine with its factory harness the second target of the arch, beside the Scorpio constellation, shows plain white wires and no W-O wire. See switch 19.",
 	33: "The ROM kicks the outhole (public coil 12) while this switch is closed after a credit starts a game and again after a drain. The retained table models the outhole as a kicker beside the shooter lane that feeds the shooter; the manual's drawing numbers 33 at the outhole between the flipper bays, which is where the table's drain kicker sits.",
 	34: "The manual lists 34 as RIGHT OUT LANE; the ROM scores 5,000 for a closure.",
 	35: "The manual lists 35 as LEFT OUT LANE; the ROM scores 5,000 for a closure.",
@@ -181,6 +240,14 @@ ZODIAC = {10: "Gemini", 11: "Cancer", 17: "Leo", 18: "Virgo", 19: "Libra", 20: "
 ZODIAC_LAMP = {10: 1, 11: 17, 17: 33, 18: 49, 19: 2, 20: 18, 21: 34, 31: 50, 32: 3, 38: 19, 39: 35, 40: 51}
 
 
+# The slingshots' contacts, rear one first, and the table objects the photo register checks for a switch.
+SLINGSHOT_CONTACTS = {15: ("slingshot.right-rear-contact", "slingshot.right-front-contact"), 16: ("slingshot.left-rear-contact", "slingshot.left-front-contact")}
+SWITCH_POSITIONS = {
+	12: "bumper.left", 13: "bumper.right", 14: "bumper.center", 19: "target-slot.libra", 20: "target-slot.scorpio",
+	23: "bank.lower-left", 26: "bank.upper-left", 29: "bank.right", 33: "outhole", 36: "rollover.right", 37: "rollover.left",
+}
+
+
 def switch_sources(number: int) -> list[str]:
 	refs = [S_MANUAL, S_SCHEMATIC, S_RUNTIME]
 	if number in {1, 2, 3, 6, 7, 8}:
@@ -189,14 +256,19 @@ def switch_sources(number: int) -> list[str]:
 		refs.extend([S_SCRIPT, S_TABLE])
 	if number in {7, 8}:
 		refs.append(S_CORE)
+	if number in {19, 20}:
+		refs.extend([S_FACTORY_HARNESS, S_HARNESS_NOTES])
+	if number in SLINGSHOT_CONTACTS:
+		refs.append(S_REBUILD)
 	return refs
 
 
 def matrix_switch(number: int) -> dict:
 	label, switch_type, pulse, roles, location, drawn = SWITCHES[number]
 	strobe, row = (number - 1) // 8, (number - 1) % 8
-	conflicted = number in (19, 20)
 	physical: dict = {"switch_type": switch_type, "location": location}
+	if number in SLINGSHOT_CONTACTS:
+		physical["quantity"] = 2
 	notes = []
 	if number in ZODIAC:
 		notes.append(f"Matrix drawing label {drawn}. Closing it in play scores 1,000 and lights the {ZODIAC[number]} lamp (public {ZODIAC_LAMP[number]}) in the retained gameplay run.")
@@ -225,7 +297,7 @@ def matrix_switch(number: int) -> dict:
 			"return_wire": RETURNS[row][0],
 			"return_connection": RETURNS[row][1],
 		},
-		"provenance": prov("conflicted" if conflicted else "validated", *switch_sources(number)),
+		"provenance": prov("validated", *switch_sources(number)),
 	}
 	if roles:
 		item["roles"] = roles
@@ -236,9 +308,14 @@ def matrix_switch(number: int) -> dict:
 def switch_spatial(number: int, roles: list[str]) -> dict:
 	if roles:
 		return not_applicable("cabinet_or_service", S_MANUAL, S_LIBRARY)
+	device_id = f"switch.{slug(SWITCHES[number][0])}"
+	if number in SLINGSHOT_CONTACTS:
+		return located("validated", *(measured(f"{device_id}.sensor{suffix}", "sensor", key) for suffix, key in zip(("", "-2"), SLINGSHOT_CONTACTS[number])))
 	name = SWITCH_OBJECTS[number][1]
+	if number in SWITCH_POSITIONS:
+		return located("validated", measured(f"{device_id}.sensor", "sensor", SWITCH_POSITIONS[number], S_MANUAL, obj=name))
 	# A table placement is an observation until the factory drawing's callout check promotes it.
-	return located("observed", placement(f"switch.{slug(SWITCHES[number][0])}.sensor", "sensor", at(name), "observed", S_TABLE, S_MANUAL))
+	return located("observed", placement(f"{device_id}.sensor", "sensor", at(name), "observed", S_TABLE, S_MANUAL))
 
 
 def service_switch(number: int, label: str, location: str, notes: str) -> dict:
@@ -290,7 +367,8 @@ def flipper_button(number: int, label: str, availability: str, side: str) -> dic
 
 EOS_NOTE = (
 	"Hard-wired contact of the {side} flipper's dual-winding assembly: the manual's flipper wiring page draws it across the hold winding, closed at rest, and "
-	"opening at the end of the flipper stroke so only the hold winding stays energized. It is not a PinMAME switch address and the ROM never sees it."
+	"opening at the end of the flipper stroke so only the hold winding stays energized. It is not a PinMAME switch address and the ROM never sees it. "
+	"A harness maker who wired both contacts as that page draws them had 43 V but dead flippers, and rewired them after a Stern flipper bulletin."
 )
 
 
@@ -306,8 +384,8 @@ def eos_switch(address: int, side: str) -> dict:
 		"pulse": False,
 		"availability": "used",
 		"physical": {"switch_type": "leaf", "location": f"{side.title()} flipper assembly", "notes": EOS_NOTE.format(side=side)},
-		"provenance": prov("validated", S_MANUAL, S_SCHEMATIC, S_PROFILE),
-		"spatial": located("observed", placement(f"switch.{side}-flipper-end-of-stroke.sensor", "sensor", at(flipper), "observed", S_TABLE, S_MANUAL)),
+		"provenance": prov("validated", S_MANUAL, S_SCHEMATIC, S_PROFILE, S_HARNESS_NOTES),
+		"spatial": located("validated", measured(f"switch.{side}-flipper-end-of-stroke.sensor", "sensor", f"flipper.{side}", S_MANUAL, obj=flipper)),
 	}
 
 
@@ -401,6 +479,13 @@ COILS = {
 }
 
 
+# Public coil -> photo-register position. A slingshot coil is placed at the slot its arm works through.
+COIL_POSITIONS = {
+	1: "slingshot.right-arm", 2: "slingshot.left-arm", 3: "bank.upper-left", 4: "bank.right", 5: "bumper.left", 7: "bank.lower-left",
+	8: "bumper.center", 11: "bumper.right", 12: "outhole",
+}
+
+
 def coil_output(address: int) -> dict:
 	test, label, kind, wire, connection, part, availability, obj, role, notes = COILS[address]
 	device_id = f"device.{slug(label)}"
@@ -449,7 +534,8 @@ def coil_output(address: int) -> dict:
 	elif obj is None:
 		item["spatial"] = not_applicable("cabinet_or_service", S_MANUAL)
 	else:
-		item["spatial"] = located("observed", placement(f"{device_id}.effect", "effect", at(obj), "observed", S_TABLE, S_MANUAL))
+		anchor = None if address in (1, 2) else obj
+		item["spatial"] = located("validated", measured(f"{device_id}.effect", "effect", COIL_POSITIONS[address], S_MANUAL, obj=anchor))
 	return item
 
 
@@ -485,7 +571,7 @@ def flipper_output(address: int, side: str) -> dict:
 			"voltage_type": "dc",
 		},
 		"provenance": prov("validated", S_MANUAL, S_SCHEMATIC, S_SCRIPT, S_CORE, S_RUNTIME),
-		"spatial": located("observed", placement(f"device.{side}-flipper.effect", "effect", at(flipper), "observed", S_TABLE, S_MANUAL)),
+		"spatial": located("validated", measured(f"device.{side}-flipper.effect", "effect", f"flipper.{side}", S_MANUAL, obj=flipper)),
 	}
 
 
@@ -522,36 +608,39 @@ CHART = [
 # The chart prints Q27 on the "L. 3 FROM TOP" row; the lamp-driver schematic draws J1 pin 5 at Q24.
 CHART_TRANSISTOR_CORRECTION = {("L. 3 FROM TOP STAR ROLL-OVER", "J1", 5): 24}
 
-# Public lamp -> transistor. Fifty-eight of the sixty follow the LDA board's decoder order shared by
-# every Stern MPU-200 machine; public 24 and 25 are the pair this machine's ROM and chart show
-# transposed relative to that order (the ROM's vari-value sweep puts 3000 at public 24).
+# Public lamp -> transistor. Fifty-six of the sixty follow one decoder order. Two pairs are crossed
+# against it: 24 and 25 (the ROM's vari-value sweep puts 3000, chart Q25, at public 24) and 42 and 58
+# (the ROM scores 3,000 per target, chart Q41, with public 42 lit and 4,000, chart Q46, with 58).
 PUBLIC_LAMP_Q = {
 	1: 14, 2: 12, 3: 13, 4: 8, 5: 9, 6: 10, 7: 11, 8: 4, 9: 1, 10: 2, 11: 3, 12: 7, 13: 16, 14: 5, 15: 6,
 	17: 29, 18: 27, 19: 28, 20: 35, 21: 34, 22: 22, 23: 26, 24: 25, 25: 24, 26: 17, 27: 23, 28: 21, 29: 15, 30: 18, 31: 19,
-	33: 36, 34: 38, 35: 44, 36: 49, 37: 48, 38: 37, 39: 32, 40: 20, 41: 42, 42: 46, 43: 40, 44: 39, 45: 33, 46: 30, 47: 31,
-	49: 57, 50: 50, 51: 51, 52: 54, 53: 55, 54: 60, 55: 59, 56: 58, 57: 56, 58: 41, 59: 52, 60: 53, 61: 47, 62: 43, 63: 45,
+	33: 36, 34: 38, 35: 44, 36: 49, 37: 48, 38: 37, 39: 32, 40: 20, 41: 42, 42: 41, 43: 40, 44: 39, 45: 33, 46: 30, 47: 31,
+	49: 57, 50: 50, 51: 51, 52: 54, 53: 55, 54: 60, 55: 59, 56: 58, 57: 56, 58: 46, 59: 52, 60: 53, 61: 47, 62: 43, 63: 45,
 }
 
 BACKBOX_LAMPS = {13: "High score to date", 45: "Game over", 61: "Tilt", 63: "Match"}
-# Lamps whose socket the playfield art itself identifies: the twelve signs (constellation drawings), the eight
-# spinner-and-bank values (printed 500 to 4000) and the two lites the art captions (extra ball, special). Every other
-# placed lamp rests on the table's light-to-lamp-number binding alone, which a pixel test on same-sized insert holes
-# cannot tell apart, so it stays observed.
-ART_IDENTIFIED_LAMPS = {1, 2, 3, 17, 18, 19, 33, 34, 35, 49, 50, 51, 7, 8, 23, 24, 39, 40, 55, 56, 14, 30}
-SECOND_BULB = {9: "l90", 25: "l250", 41: "l410", 57: "l570"}
-# Lamps the retained table binds by TimerInterval; 31, 47 have no light and 13, 45, 61, 63 drive backglass reels.
-UNPLACED = {31, 47}
+# Lamps 25 and 57 light one insert at each star roll-over: the table light at the right star.
+SECOND_BULB = {25: "l250", 57: "l570"}
+# The table draws two inserts of the right star as second lights of lamps 9 and 41. They are lamps 31 and 47.
+# It also has the bonus star turned by half: its light for n thousand stands where the lamp for n + 6 thousand is.
+BONUS_STAR = (4, 20, 36, 52, 5, 21, 37, 53, 6, 22, 38, 54)
+LAMP_OBJECTS = {31: "l90", 47: "l410", **{public: f"l{BONUS_STAR[(index + 6) % 12]}" for index, public in enumerate(BONUS_STAR)}}
+# Published identifiers stay with their lamp although a better label was found later.
+LAMP_IDS = {
+	9: "star-roll-over-bottom", 25: "left-3-from-top-star-roll-over", 31: "left-b-1-lamp", 41: "left-b-3-star-roll-over",
+	47: "left-b-3-star-roll-lamp", 57: "left-right-b-4-star-roll-over",
+}
 
 LAMP_LABELS = {
 	1: "Gemini", 2: "Libra", 3: "Aquarius", 4: "Bonus 1K", 5: "Bonus 5K", 6: "Bonus 9K", 7: "Spinner and bank 500", 8: "Spinner and bank 2500",
-	9: "Star roll-over bottom", 10: "Zodiac target 1000", 11: "Shoot again", 12: "Bonus multiplier 1X", 13: "High score to date", 14: "Left bank lite",
+	9: "Left star lites right spinner, front", 10: "Zodiac target 1000", 11: "Shoot again", 12: "Bonus multiplier 1X", 13: "High score to date", 14: "Left bank lite",
 	15: "Unused lamp-driver output Q6", 17: "Cancer", 18: "Scorpio", 19: "Pisces", 20: "Bonus 2K", 21: "Bonus 6K", 22: "Bonus 10K",
-	23: "Spinner and bank 1000", 24: "Spinner and bank 3000", 25: "Left 3 from top star roll-over", 26: "Zodiac target 2000", 27: "Bonus 12,000",
-	28: "Bonus multiplier 2X", 29: "Right spinner lite", 30: "Right bank lite", 31: "Left B 1 lamp", 33: "Leo", 34: "Sagittarius", 35: "Aries",
-	36: "Bonus 3K", 37: "Bonus 7K", 38: "Bonus 11K", 39: "Spinner and bank 1500", 40: "Spinner and bank 3500", 41: "Left B 3 star roll-over",
-	42: "Zodiac target 4000", 43: "Bonus 24,000", 44: "Bonus multiplier 3X", 45: "Game over", 46: "Right outlane lite", 47: "Left B 3 star roll lamp",
+	23: "Spinner and bank 1000", 24: "Spinner and bank 3000", 25: "Stars spot zodiac target, front, both sides", 26: "Zodiac target 2000", 27: "Bonus 12,000",
+	28: "Bonus multiplier 2X", 29: "Right spinner lite", 30: "Right bank lite", 31: "Right star lites left spinner, front", 33: "Leo", 34: "Sagittarius", 35: "Aries",
+	36: "Bonus 3K", 37: "Bonus 7K", 38: "Bonus 11K", 39: "Spinner and bank 1500", 40: "Spinner and bank 3500", 41: "Left star lites right spinner, rear",
+	42: "Zodiac target 3000", 43: "Bonus 24,000", 44: "Bonus multiplier 3X", 45: "Game over", 46: "Right outlane lite", 47: "Right star lites left spinner, rear",
 	49: "Virgo", 50: "Capricorn", 51: "Taurus", 52: "Bonus 4K", 53: "Bonus 8K", 54: "Bonus 12K", 55: "Spinner and bank 2000", 56: "Spinner and bank 4000",
-	57: "Left right B 4 star roll-over", 58: "Zodiac target 3000", 59: "Left spinner lite", 60: "Bonus multiplier 4X", 61: "Tilt", 62: "Left outlane lite", 63: "Match",
+	57: "Stars spot zodiac target, rear, both sides", 58: "Zodiac target 4000", 59: "Left spinner lite", 60: "Bonus multiplier 4X", 61: "Tilt", 62: "Left outlane lite", 63: "Match",
 }
 LAMP_WHERE = {
 	"sign": "playfield insert beside the {name} constellation art",
@@ -559,7 +648,7 @@ LAMP_WHERE = {
 	"spinner": "spinner and bank value chart in the red banner left of centre",
 	"zodiac": "zodiac target value column at the upper centre, beside the raven art",
 	"multiplier": "bonus multiplier column in the lower centre",
-	"lane": "star roll-over lane arrow in the left and right lower lanes",
+	"star": "insert beside {star}",
 }
 
 
@@ -581,6 +670,16 @@ LAMP_SPECIAL_WHERE = {
 }
 
 
+STAR_LAMPS = {
+	9: "the left star roll-over button, printed LITE RIGHT SPINNER, front one of two",
+	25: "each star roll-over button, printed SPOT ZODIAC TARGET, front one of two",
+	31: "the right star roll-over button, printed LITE LEFT SPINNER, front one of two",
+	41: "the left star roll-over button, printed LITE RIGHT SPINNER, rear one of two",
+	47: "the right star roll-over button, printed LITE LEFT SPINNER, rear one of two",
+	57: "each star roll-over button, printed SPOT ZODIAC TARGET, rear one of two",
+}
+
+
 def lamp_kind(public: int) -> str:
 	if public in (1, 2, 3, 17, 18, 19, 33, 34, 35, 49, 50, 51):
 		return "sign"
@@ -592,8 +691,8 @@ def lamp_kind(public: int) -> str:
 		return "zodiac"
 	if public in (12, 28, 44, 60):
 		return "multiplier"
-	if public in (9, 25, 41, 57):
-		return "lane"
+	if public in STAR_LAMPS:
+		return "star"
 	return ""
 
 
@@ -609,12 +708,29 @@ def chart_rows(public: int) -> list[tuple[str, str, int, int, bool]]:
 
 SIGN_NAMES = {1: "Gemini", 2: "Libra", 3: "Aquarius", 17: "Cancer", 18: "Scorpio", 19: "Pisces", 33: "Leo", 34: "Sagittarius", 35: "Aries", 49: "Virgo", 50: "Capricorn", 51: "Taurus"}
 RUNTIME_LAMPS = set(SIGN_NAMES) | {7, 23, 39, 55, 8, 24, 40, 56, 11, 13, 45, 61, 63, 9, 25, 41, 57, 31, 47}
-
+LAMP_PROBE_LAMPS = {10, 26, 42, 58, 9, 25, 31, 41, 47, 57, 29, 59}
+STAR_NOTES = {
+	9: "The chart names this row STAR ROLL-OVER BOTTOM: the first insert from the front.",
+	25: "The chart names this row L. 3 FROM TOP STAR ROLL-OVER: the third insert from the rear. One pin feeds one bulb at each star.",
+	31: "The chart names this row L. B 1: the first insert from the front. The retained table has no lamp 31 and lights this insert with lamp 9.",
+	41: "The chart names this row L. B 3 STAR ROLL-OVER: the third insert from the front.",
+	47: "The chart names this row L. B 3 STAR ROLL: the third insert from the front. The retained table has no lamp 47 and lights this insert with lamp 41.",
+	57: "The chart names this row L. R B 4 STAR ROLL-OVER: the fourth insert from the front, left and right. One pin feeds one bulb at each star.",
+}
+STAR_RULE = (
+	"Four inserts stand beside each star. They chase 57, 41 with 47, 25, 9 with 31 and back, from the rear to the front. A star rolled over while 41 with 47 or 9 with 31 is lit lights the spinner printed on its insert, and the ROM flashes that insert alone: "
+	"41 for the left star, 47 or 31 for the right one. While 25 or 57 is lit, the star spots the next zodiac target."
+)
+BONUS_NOTE = (
+	"The twelve bonus lamps run clockwise from 1K at the front of the star to 7K at the rear. The inserts carry no numbers. Two builders wrote the chart's connector pins at them in that order. "
+	"On a machine with its factory harness, the wire colours read at the twelve sockets fit that order best: eight base colours match the chart, against three for the next best of the 24 possible arrangements. "
+	"The retained table has the star turned by half, with 1K at the rear, so its light for this lamp stands at the opposite insert. One wire matches there."
+)
 
 def lamp_output(public: int) -> dict:
 	label = LAMP_LABELS[public]
 	q = PUBLIC_LAMP_Q[public]
-	device_id = f"lamp.{slug(label)}"
+	device_id = f"lamp.{LAMP_IDS.get(public, slug(label))}"
 	rows = chart_rows(public)
 	aliases_ = aliases(("pinmame.lamp", public), ("manual.address", f"Q{q}"))
 	if public == 15:
@@ -639,20 +755,19 @@ def lamp_output(public: int) -> dict:
 	if public in BACKBOX_LAMPS:
 		physical["location"] = "backglass"
 		notes.append("Backglass lamp: the retained table drives a backglass reel from it and no playfield insert, and the manual calls it a feature lite of the back box.")
-	elif public in UNPLACED:
-		physical["location"] = "unknown"
-		notes.append(
-			"No retained source places this lamp. The chart lists it as a circuit, the table binds no light to it, and the retained ROM drives it in lockstep with public "
-			f"{9 if public == 31 else 41} in play. Whether it is the opposite-side bulb of that lane arrow or something else is not settled, so it carries no placement."
-		)
 	elif public == 11:
 		physical["location"] = "playfield insert and backglass"
-		notes.append("One SCR reaches two connector pins (the chart lists J1-26 and J2-21 on Q3), which the retained table treats as a playfield insert and a backglass Shoot Again reel it reads from this lamp. The chart gives no bulb counts, so no quantity is stated and only the playfield light carries a placement.")
+		notes.append("One SCR reaches two connector pins (the chart lists J1-26 and J2-21 on Q3), one bulb each: J2-21 is the playfield insert on both builders' maps, which leaves J1-26 for the backglass. The table also reads this lamp for a backglass Shoot Again reel. Only the playfield bulb carries a placement, so no quantity is stated.")
 	else:
 		where = LAMP_WHERE[kind] if kind else LAMP_SPECIAL_WHERE[public]
-		physical["location"] = where.format(name=SIGN_NAMES.get(public, ""))
-		if public in SECOND_BULB:
-			notes.append("The retained table lights a second bulb with the same lamp number in the opposite lane, and the art draws the arrow in both lanes; the chart gives no bulb counts and circuits 31 and 47 may be further lane bulbs, so both lights are kept as observed placements and no quantity is stated.")
+		physical["location"] = where.format(name=SIGN_NAMES.get(public, ""), star=STAR_LAMPS.get(public, ""))
+		physical["quantity"] = 2 if public in SECOND_BULB else 1
+		if public in STAR_LAMPS:
+			notes.append(f"{STAR_NOTES[public]} {STAR_RULE}")
+		if public in BONUS_STAR:
+			notes.append(BONUS_NOTE)
+	if public in (42, 58):
+		notes.append(f"With this lamp lit the ROM scores {'3,000' if public == 42 else '4,000'} per zodiac target, which names the chart row. The four value lamps step 10, 26, 42, 58, one each time the zodiac is completed. The pattern of the neighbouring addresses would give public 42 Q46 and public 58 Q41; this pair is crossed like 24 and 25.")
 	if public == 24:
 		notes.append("The printed chart gives the 3000 row Q25 and connector pin J1-6. The retained ROM sweeps the eight spinner and bank value lamps 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000 as public 7, 23, 39, 55, 8, 24, 40, 56, so public 24 is the 3000 lamp; this makes public 24 reach Q25 and public 25 reach Q24, the opposite pairing to the board order.")
 	if public == 25:
@@ -664,8 +779,6 @@ def lamp_output(public: int) -> dict:
 		notes.append(TRIANGLE_NOTES[public])
 	if public == 46:
 		notes.append("The chart's second copy on schematic PDF page 4 prints the pin of this row as a bold glyph that reads 5, where the copy on page 2 prints 6; the lamp-driver schematic on page 4 draws pin 6 at Q30, so pin 6 is recorded (a wiring-detail disagreement between two copies of one table).")
-	if public in (2, 18):
-		notes.append("This is the end of the open conflict about stand-up switches 19 and 20: the lamp is where the playfield art draws its sign, and the ROM pairs it with the other switch from the one the matrix drawing implies.")
 	physical["notes"] = " ".join(notes)
 	wiring = {
 		"board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -676,6 +789,13 @@ def lamp_output(public: int) -> dict:
 	sources = [S_SCHEMATIC, S_SCRIPT, S_TABLE]
 	if public in RUNTIME_LAMPS:
 		sources.append(S_RUNTIME)
+	if public in LAMP_PROBE_LAMPS:
+		sources.append(S_LAMP_PROBE)
+	if public not in BACKBOX_LAMPS:
+		sources.append(S_LAMP_KEY)
+		sources.append(S_LAMP_TEMPLATE)
+	if public in BONUS_STAR:
+		sources.append(S_FACTORY_HARNESS)
 	item = {
 		"id": device_id,
 		"label": label,
@@ -691,22 +811,77 @@ def lamp_output(public: int) -> dict:
 		item["provenance"] = prov("validated", S_SCHEMATIC, S_SCRIPT, S_RUNTIME, S_MANUAL)
 		item["spatial"] = not_applicable("cabinet_or_service", S_SCRIPT, S_MANUAL)
 		return item
-	if public in UNPLACED:
-		item["provenance"] = prov("observed", S_SCHEMATIC, S_RUNTIME)
-		return item
 	item["provenance"] = prov("validated", *sources)
-	status = "validated" if public in ART_IDENTIFIED_LAMPS else "observed"
-	points = [placement(f"{device_id}.emitter-1", "emitter", at(f"l{public}"), status, S_TABLE, S_SCHEMATIC)]
-	if public in SECOND_BULB:
-		points.append(placement(f"{device_id}.emitter-2", "emitter", at(SECOND_BULB[public]), status, S_TABLE, S_SCHEMATIC))
-	item["spatial"] = located(status, *points)
+	keys = (f"lamp.{public}-left", f"lamp.{public}-right") if public in SECOND_BULB else (f"lamp.{public}",)
+	objects = (f"l{public}", SECOND_BULB.get(public)) if public in SECOND_BULB else (LAMP_OBJECTS.get(public, f"l{public}"),)
+	item["spatial"] = located("validated", *(
+		measured(f"{device_id}.emitter-{index}", "emitter", key, S_LAMP_KEY, S_SCHEMATIC, *((S_FACTORY_HARNESS,) if public in BONUS_STAR else ()), obj=obj) for index, (key, obj) in enumerate(zip(keys, objects), start=1)
+	))
 	return item
+
+
+# ----------------------------------------------------------------------------------------------
+# General illumination
+# ----------------------------------------------------------------------------------------------
+
+GI_ALWAYS_ON = "No relay, driver or switch is drawn in the feed and PinMAME publishes no address for it: the string is lit whenever the game has power."
+# physical address, id, label, role, location, bus wire and pin, return wire and pin, notes
+GI_STRINGS = [
+	(2, "gi.back-box-upper", "Upper back-box general illumination", "cabinet.backglass", "Back-box light panel, upper chain", ("R", "A2J3-11"), ("W", "A2J3-2"),
+	 "One of two chains on the light panel. A harness maker's note says that red and white feed the upper general illumination. A rebuilt panel has 17 bulbs on this chain, with five separate sockets for the switched caption lamps."),
+	(3, "gi.back-box-lower", "Lower back-box general illumination", "cabinet.backglass", "Back-box light panel, lower chain", ("O", "A2J3-10"), ("G", "A2J3-1"),
+	 "The other chain on the light panel. A harness maker's note says that orange and green feed the lower general illumination. A rebuilt panel has 17 bulbs on this chain."),
+	(4, "gi.coin-door", "Coin-door general illumination", "cabinet.coin-door", "Coin door", ("Y-B", "A2J2-1"), ("G-R", "A2J2-5"),
+	 "The transformer sheet prints this feed in its cabinet connector table; no sheet of the set draws the load or gives its number of bulbs."),
+]
+
+
+def general_illumination() -> list[dict]:
+	holes = [key for key in REGISTER["positions"] if key.startswith("gi.")]
+	targets = [key for key in REGISTER["positions"] if key.startswith("target-slot.")]
+	points = [measured(key, "emitter", key, S_SCHEMATIC) for key in sorted(holes)]
+	points += [measured(f"gi.{key.removeprefix('target-slot.')}-target", "emitter", key, S_LAMP_KEY, S_REBUILD) for key in sorted(targets)]
+	points += [measured(f"gi.{side}-bumper", "emitter", f"bumper.{side}", S_HARNESS_NOTES, obj=obj) for side, obj in (("center", "Bumper3"), ("left", "Bumper1"), ("right", "Bumper2"))]
+	points += [measured(f"gi.{side}-star-roll-over", "emitter", f"rollover.{side}", S_LAMP_KEY, S_REBUILD, obj=obj) for side, obj in (("left", "sw37"), ("right", "sw36"))]
+	if (len(holes), len(targets), len(points)) != (20, 5, 30):
+		raise SystemExit("the playfield illumination census changed")
+	lamp = lambda wire, back: {
+		"board": "A2 rectifier", "power_wire": wire[0], "power_connection": wire[1], "return_wire": back[0], "return_connection": back[1],
+		"nominal_voltage_v": 7.3, "voltage_type": "ac",
+	}
+	items = [{
+		"id": "gi.playfield", "label": "Playfield general illumination", "kind": "gi", "binding": {"group": "physical.output.gi", "device": 1},
+		"aliases": aliases(("manual.address", "GEN. ILLUM")), "availability": "used",
+		"physical": {
+			"quantity": len(points), "location": "Playfield",
+			"notes": (
+				f"{len(holes)} bulbs stand in drilled holes under the plastics. {len(targets)} sit on brackets behind the Libra, Scorpio, Aquarius, Aries and Taurus stand-up targets and shine through the triangular openings of the targets. "
+				"One lights each star roll-over button from below and one is in the body of each thumper bumper. The lamp chart has no row for any of them. "
+				f"The transformer sheet gives a 7.3 VAC winding behind F5 (20 A) where the playfield sheet prints 6 VAC. {GI_ALWAYS_ON}"
+			),
+		},
+		"wiring": lamp(("W", "A2J1-8"), ("R", "A2J1-1")),
+		"provenance": prov("validated", S_SCHEMATIC, S_LAMP_KEY, S_HARNESS_FRONT, S_HARNESS_REAR, S_REBUILD, S_ORIGINAL_REAR, S_ORIGINAL_FRONT, S_FACTORY_HARNESS, S_FACTORY_HARNESS_B, S_FACTORY_TOP, S_HARNESS_NOTES, S_PROFILE),
+		"spatial": located("validated", *points),
+	}]
+	for address, device_id, label, role, location, bus, back, notes in GI_STRINGS:
+		photos = (S_LIGHT_PANEL, S_LIGHT_PANEL_FRONT, S_HARNESS_NOTES) if role == "cabinet.backglass" else ()
+		items.append({
+			"id": device_id, "label": label, "kind": "gi", "binding": {"group": "physical.output.gi", "device": address},
+			"aliases": aliases(("manual.address", bus[1])), "availability": "used", "roles": [role],
+			"physical": {"location": location, "notes": f"{notes} {GI_ALWAYS_ON}"},
+			"wiring": lamp(bus, back),
+			"provenance": prov("validated", S_SCHEMATIC, *photos, S_PROFILE),
+			"spatial": not_applicable("cabinet_or_service", S_SCHEMATIC),
+		})
+	return items
 
 
 def all_outputs() -> list[dict]:
 	items = [coil_output(address) for address in sorted(COILS)]
 	items.extend([flipper_output(46, "right"), flipper_output(48, "left")])
 	items.extend(lamp_output(public) for public in sorted(PUBLIC_LAMP_Q))
+	items.extend(general_illumination())
 	items.sort(key=lambda item: (item["binding"]["group"], item["binding"]["device"]))
 	return items
 
@@ -753,7 +928,7 @@ def mechanisms() -> list[dict]:
 			S_MANUAL, S_SCRIPT, S_RUNTIME, part="J-26-1200"),
 		mechanism(
 			"mechanism.slingshots", "Left and right slingshots", "other", ["device.left-slingshot", "device.right-slingshot"], [sid(16), sid(15)],
-			"Switch 16 makes the ROM fire public coil 2 (the left slingshot, printed test number 1) and switch 15 public coil 1 (the right, printed number 2); each scores 10 points. The reversed-looking numbering is the ROM's own and was confirmed by closing each switch alone.",
+			"Switch 16 makes the ROM fire public coil 2 (the left slingshot, printed test number 1) and switch 15 public coil 1 (the right, printed number 2); each scores 10 points. Each switch is a pair of leaf contacts, one behind each end of the rubber, with the arm between them. The reversed-looking numbering is the ROM's own and was confirmed by closing each switch alone.",
 			S_MANUAL, S_SCRIPT, S_RUNTIME, part="J-26-1200"),
 		mechanism(
 			"mechanism.spinners", "Three spinners", "other", [], [sid(4), sid(5), sid(9)],
@@ -838,6 +1013,59 @@ def excerpt_entries(source_id: str) -> list[dict]:
 	return entries
 
 
+PINSIDE = "https://pinside.com/pinball/forum/topic/"
+PHOTO_ROOT = "external:pinmame-manuals/by-machine/stern.star-gazer.1980/photos/pinside"
+HARNESS_TOPIC = "star-gazer-harnesses-back-box-and-play-field"
+REBUILD_TOPIC = "my-stargazer-crazy-project"
+# source id, file, SHA-256, size, topic page and post, author, fetched, what it shows
+PHOTOS = [
+	(S_HARNESS_FRONT, "pinside_forum_4372112_9cf4342f3770.jpg", "ec8b743de455f911e51a5f574d5db875f4add47357e108e9c0ce35656678eb5b", "2048x1536", f"{HARNESS_TOPIC}#post-4372112", "Mk1Mod0", "2026-12-24T20:29:08Z",
+	 "the front of a playfield from below with every flat and bracket lamp socket fitted and no wires"),
+	(S_HARNESS_REAR, "pinside_forum_4372112_c17c496200f5.jpg", "ca14117b860dd9b9a9c9654c116f7ff16a218f085744af69680239b0520a4c40", "2048x1536", f"{HARNESS_TOPIC}#post-4372112", "Mk1Mod0", "2026-12-24T20:29:10Z",
+	 "the rear of the same underside"),
+	(S_ORIGINAL_REAR, "pinside_forum_336931_92a7ca5aa4e6.jpg", "a1ba1caa97dc0f5f75bbf03eec1f3756c66369906d7bce476b5bf6d20291d131", "1280x960", "stargazer-reborn#post-336931", "mnpinball", "2026-12-24T20:33:37Z",
+	 "the rear of an original playfield from above, stripped, with its inserts and its old illumination bulbs still in the holes"),
+	(S_ORIGINAL_FRONT, "pinside_forum_336931_c7620b9d1525.jpg", "4b01960f577fb443eeda74f181ca9674fe1a83dc2417c210a3067caff62a4346", "1280x960", "stargazer-reborn#post-336931", "mnpinball", "2026-12-24T20:33:39Z",
+	 "the front of the same original playfield from above, stripped"),
+	(S_REBUILD, "pinside_forum_2350257_56bb2306b79f.jpg", "7cf88d92431b04f865a0392acbb05ddfc5e0b9ac39fde88428df3a0a2dcfe72b", "1200x1600", f"{REBUILD_TOPIC}/page/3#post-2350257", "Redketchup", "2026-12-24T20:42:31Z",
+	 "the complete underside of a rebuilt machine with lamp sockets, switches and their wires, no mechanisms yet"),
+	(S_LAMP_KEY, "pinside_forum_4389812_ceec88887ac6.jpg", "a1ee1a6679495137606f72290d3d3867ac5cb187ec945efe191ece949e5d9c62", "768x1311", f"{HARNESS_TOPIC}/page/2#post-4389812", "Mk1Mod0", "2026-12-24T20:29:23Z",
+	 "the harness maker's underside with the lamp-driver connector pin printed at every controlled socket and the general illumination wired in red and white"),
+	(S_LAMP_TEMPLATE, "pinside_forum_1139067_4aa26c995217.jpg", "984f2e0f83132fb69a923e0b782a051b1352e6a6ffb0a0b9f1232469cbdbc378", "1200x1600", f"{REBUILD_TOPIC}#post-1139067", "Redketchup", "2026-12-24T20:42:28Z",
+	 "a mirrored print of the playfield on which another builder wrote the lamp-driver connector pin of every insert"),
+	(S_FACTORY_HARNESS, "pinside_forum_3501200_2153a07839af.jpg", "07dcac01e7560b6e71cd7550561b4606bcf867f36d83d5590293d1e6b5b79b9a", "1536x2048", "star-gazer-rising#post-3501200", "Fytr", "2026-12-24T20:29:55Z",
+	 "the complete underside of a machine with its factory harness"),
+	(S_FACTORY_HARNESS_B, "pinside_forum_4628658_de92b67d3aad.jpg", "6cd0d6d8c804d48e9a949f90706be438290d3816b160ee7bb73887adc166f84e", "2048x1536", "star-gazer-restoration-begins#post-4628658", "PACMAN", "2026-12-24T20:29:53Z",
+	 "the underside of another machine with its factory harness"),
+	(S_FACTORY_TOP, "pinside_forum_4615594_63637293cb0d.jpg", "1311c19ad44f325763af57a54a675a3de7b8426ee03b6474c89aa9d7c2b5a1e8", "1536x2048", "star-gazer-restoration-begins#post-4615594", "PACMAN", "2026-12-24T20:33:24Z",
+	 "the same machine's worn original playfield from above with the plastics off and the slingshot bulbs in place"),
+	(S_LIGHT_PANEL, "pinside_forum_1180771_3c121174ef24.jpg", "9c82877b01ec6ee303ea89ce0af636dcdcd1f3b0e0ee3073514aaaad8e21feea", "2048x1536", f"{REBUILD_TOPIC}/page/2#post-1180771", "Redketchup", "2026-12-24T20:42:47Z",
+	 "the back of a rebuilt back-box light panel with two stapled illumination chains of 17 sockets each and five separate sockets"),
+	(S_LIGHT_PANEL_FRONT, "pinside_forum_2496815_1e99e8636c33.jpg", "4c0f74402b58622fe048c525189be988cac9cae3e62f1b6e70af56dcdca32bbe", "1600x1200", f"{REBUILD_TOPIC}/page/5#post-2496815", "Redketchup", "2026-12-24T20:42:49Z",
+	 "the front of the same panel in the back box with 34 bulbs and the five caption lamps"),
+]
+CAPTURES_SHA256 = "57a4eadbc3dd02abf3e48101f2980a6d719c374e3e4c447fc3c6e0244eff185c"
+
+
+def photo_sources() -> list[dict]:
+	files = {Path(page["path"]).name: page["image"]["sha256"] for page in PHOTO_SEED["pages"].values() if page.get("frame") != "table"}
+	by_name = {name: digest for _, name, digest, *_ in PHOTOS}
+	if any(by_name.get(name) != digest for name, digest in files.items()):
+		raise SystemExit("the photo register and the source records name different files")
+	items = [{
+		"id": source_id, "kind": "human_review", "uri": f"{PINSIDE}{post}", "sha256": digest, "original_filename": name, "acquired_at": fetched,
+		"locator": f"Pinside forum photo of {size}: {shows}. Retained as {PHOTO_ROOT}/{name}.",
+		"license": "NOASSERTION", "attribution": f"Pinside user {author}", "rights": "Rights not asserted; retained locally for curation and not redistributed",
+		**({"excerpts": excerpt_entries(source_id)} if excerpt_entries(source_id) else {}),
+	} for source_id, name, digest, size, post, author, fetched, shows in PHOTOS]
+	items.append({
+		"id": S_HARNESS_NOTES, "kind": "human_review", "uri": f"{PINSIDE}{HARNESS_TOPIC}", "sha256": CAPTURES_SHA256, "original_filename": "captures.json", "acquired_at": "2026-12-24T20:29:55Z",
+		"locator": f"Posts 4327221, 4372112, 4389812, 4393783 and 4444925 of a maker of replacement harnesses who wired a bare Star Gazer playfield and back box and tested both. The text is retained in {PHOTO_ROOT}/captures.json.",
+		"license": "NOASSERTION", "attribution": "Pinside user Mk1Mod0", "rights": "Rights not asserted; retained locally for curation and not redistributed", "excerpts": excerpt_entries(S_HARNESS_NOTES),
+	})
+	return items
+
+
 def sources() -> list[dict]:
 	summary_sha = file_sha256(ROOT / RUNTIME_SUMMARY)
 	return [
@@ -882,29 +1110,44 @@ def sources() -> list[dict]:
 		{"id": S_RUNTIME, "kind": "runtime_scenario", "uri": f"internal:{RUNTIME_SUMMARY}", "revision": PINMAME_REVISION, "sha256": summary_sha,
 		 "locator": "Pinned LibPinMAME harness runs of stargzr, stargzfp and stargzrb from empty NVRAM: the burn-in test, the solenoid test paired with its displayed numbers, the switch test over all forty matrix addresses, and gameplay probes of coils, zodiac lamps, flippers and tilt. Raw runs, scenarios and hashes are listed in the summary.",
 		 "license": "NOASSERTION", "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external"},
+		{"id": S_LAMP_PROBE, "kind": "runtime_scenario", "uri": f"internal:{LAMP_PROBE_SUMMARY}", "revision": PINMAME_REVISION, "sha256": file_sha256(ROOT / LAMP_PROBE_SUMMARY),
+		 "locator": "Two more pinned LibPinMAME runs of stargzr from empty NVRAM: four rounds of the twelve zodiac targets, whose scores name the lit target-value lamp, and repeated star roll-overs while the inserts beside them chase.",
+		 "license": "NOASSERTION", "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external"},
+		*photo_sources(),
 	]
 
 
-def conflicts() -> list[dict]:
-	return [{
-		"id": "conflict.stand-up-switches-19-20-order",
-		"path": "inputs.switch.libra-stand-up-target",
-		"description": (
-			"The factory switch matrix prints switch 19 as S.U. \"SCORPIO\" and switch 20 as S.U. \"LIBRA\", and the factory playfield drawing numbers the upper-right arch `20`, `19`, `21` from its apex, so both pages put the Libra target at the left end of the pair. "
-			"The retained ROM lights the Libra lamp (public 2, chart row LIBRA) when switch 19 closes and the Scorpio lamp (public 18) when switch 20 closes, and the retained table, whose lamps sit on the playfield art's own constellations, puts switch 19 left of switch 20. "
-			"The two documents agree with each other, the ROM and the table agree with each other, and the pairs disagree about which switch number belongs to the left target and which sign it is. "
-			"A recreation must pair each target with the lamp the ROM lights for its switch, which is what the definition's labels do; where the two targets stand and what the printed sign beside each reads is not settled. "
-			"Resolution path: a photograph or a switch test of a production machine showing which stand-up on the upper-right arch reports as switch 19, or a playfield photograph that names the sign printed beside each of the first two arch targets. "
-			"The retained ROM, table and manual cannot settle it, because the ROM and table are internally consistent and the manual's two pages agree with each other."
-		),
-		"source_refs": [S_SCHEMATIC, S_MANUAL, S_RUNTIME, S_TABLE],
-	}]
+def name_the_photographs(definition: dict, decisions: dict) -> None:
+	"""Say what validates a placement whose callout lands beyond the limit."""
+	photographs = {source_id for source_id, *_ in PHOTOS}
+	for collection in ("inputs", "outputs"):
+		for device in definition[collection]:
+			placements = (device.get("spatial") or {}).get("placements") or []
+			for item in placements:
+				if decisions["placements"].get(item["id"], {"agrees": True})["agrees"]:
+					continue
+				target = "this placement" if len(placements) == 1 else f"placement {item['id']}"
+				old = f", so {target} stays validated."
+				if old not in device["physical"]["notes"] or not photographs & set(item["provenance"]["source_refs"]):
+					raise SystemExit(f"{item['id']}: neither the drawing nor a photograph validates it")
+				device["physical"]["notes"] = device["physical"]["notes"].replace(old, f"; the drawing therefore does not confirm {target}, which the photographs validate.")
+
+
+def unvalidated_placements(definition: dict) -> list[str]:
+	return sorted(
+		item["id"] for collection in ("inputs", "outputs") for device in definition[collection]
+		for item in (device.get("spatial") or {}).get("placements", []) if item["provenance"]["status"] != "validated"
+	)
 
 
 def build_definition() -> dict:
 	definition = _build_definition()
 	seed = json.loads(CALLOUT_SEED_PATH.read_text(encoding="utf-8"))
-	drawing_callouts.apply_to_definition(definition, seed, S_CALLOUTS)
+	decisions = drawing_callouts.apply_to_definition(definition, seed, S_CALLOUTS)
+	name_the_photographs(definition, decisions)
+	unvalidated = unvalidated_placements(definition)
+	if unvalidated:
+		raise SystemExit(f"neither the photographs nor the factory drawing validate {unvalidated}")
 	return definition
 
 
@@ -918,12 +1161,12 @@ def _build_definition() -> dict:
 			"playfield": {"width": BOUNDS["right"], "height": BOUNDS["bottom"], "units": "vpx", "provenance": prov("validated", S_TABLE)},
 		},
 		"coverage": {
-			"status": "partial",
-			"missing": ["spatial_placement", "unresolved_conflicts"],
+			"status": "author_ready",
+			"missing": [],
 			"dimensions": {
 				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
 				"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "display_inventory": "validated",
-				"spatial_placement": "observed",
+				"spatial_placement": "validated",
 			},
 		},
 		"controller": {"platform": "pinmame.stern-mpu200", "inversion_applied_by_emulator": True},
@@ -934,87 +1177,123 @@ def _build_definition() -> dict:
 		"mechanisms": mechanisms(),
 		"relationships": relationships(),
 		"sources": sources(),
-		"knowledge": {"path": "knowledge/stern/star-gazer-1980.md", "status": "partial"},
-		"conflicts": conflicts(),
+		"knowledge": {"path": "knowledge/stern/star-gazer-1980.md", "status": "complete"},
+		"conflicts": [],
 	}
 
 
 def build_report(definition: dict) -> tuple[dict, str]:
-	"""The machine-specific spatial blocker report: what is placed, how, and why the record is not promotable."""
+	"""The machine-specific spatial audit: what is placed, how, and what checks it."""
 	seed = json.loads(CALLOUT_SEED_PATH.read_text(encoding="utf-8"))
 	decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition))
 	by_status: dict[str, int] = {}
+	excluded: dict[str, int] = {}
 	unplaced = []
-	not_applicable: dict[str, int] = {}
 	for collection in ("inputs", "outputs"):
 		for device in definition[collection]:
 			spatial = device.get("spatial")
 			if spatial is None:
 				if device.get("availability") == "used":
-					unplaced.append({"id": device["id"], "binding": device["binding"], "reason": "no retained source places this used device"})
+					unplaced.append(device["id"])
 				continue
 			if spatial["status"] == "not_applicable":
-				not_applicable[spatial["reason"]] = not_applicable.get(spatial["reason"], 0) + 1
+				excluded[spatial["reason"]] = excluded.get(spatial["reason"], 0) + 1
 				continue
 			for item in spatial["placements"]:
 				by_status[item["provenance"]["status"]] = by_status.get(item["provenance"]["status"], 0) + 1
-	observed = sorted(
-		item["id"]
-		for collection in ("inputs", "outputs") for device in definition[collection]
-		for item in (device.get("spatial") or {}).get("placements", []) if item["provenance"]["status"] != "validated"
-	)
+	positions = REGISTER["positions"]
+	reached = {key: item["extrapolation"] for key, item in positions.items() if "extrapolation" in item}
+	largest = max(check["offset"] for item in positions.values() for check in item["checks"])
+	beyond = {key: item for key, item in decisions["placements"].items() if not item["agrees"]}
 	report = {
-		"format": "pinmame-spatial-blockers",
+		"format": "pinmame-spatial-audit",
 		"version": 1,
 		"machine_id": MACHINE_ID,
 		"coordinate_convention": {"space": "playfield", "x": "0=left, 1=right in player view", "y": "0=rear/backglass end, 1=apron end in player view"},
 		"coverage": {"status": definition["coverage"]["status"], "missing": definition["coverage"]["missing"]},
 		"definition_sha256": hashlib.sha256(canonical_bytes(definition)).hexdigest(),
-		"transformation": f"x = raw_x / {BOUNDS['right']}, y = raw_y / {BOUNDS['bottom']} (playfield left=0 top=0), rounded to six places by extract_spatial_candidates; objects frozen in tools/seeds/stern/star-gazer-1980-spatial.json",
+		"transformation": f"A table object is x = raw_x / {BOUNDS['right']}, y = raw_y / {BOUNDS['bottom']} (playfield left=0 top=0), rounded to six places by extract_spatial_candidates; objects frozen in tools/seeds/stern/star-gazer-1980-spatial.json. A position measured on the table's playfield scan or on a photograph is rounded to three places.",
 		"source_hashes": {
 			"vpx_table_sha256": SEED["table_sha256"],
 			"extraction_manifest_sha256": "0d5764e06bd013668c6d43ed552125533be59396e2915b812755de4c2bcb43ec",
 			"spatial_seed_sha256": file_sha256(SPATIAL_SEED_PATH),
+			"photo_register_seed_sha256": file_sha256(PHOTO_SEED_PATH),
 			"callout_seed_sha256": file_sha256(CALLOUT_SEED_PATH),
 			"manual_sha256": "0cd28e0b807c9674727a1888c90d0c95697939c4db95a98cdace3a6738ccf8f8",
 			"schematic_sha256": "d99a94939a23cf00455eb19eb33f0019e62de1db0b6324c0082d0926c330109b",
 		},
 		"placement_status_counts": dict(sorted(by_status.items())),
-		"not_applicable_counts": dict(sorted(not_applicable.items())),
+		"not_applicable_counts": dict(sorted(excluded.items())),
+		"photo_register": {
+			"rule": (
+				"The table's playfield picture is a flat scan of a bare board with its inserts, slots and holes cut out, drawn edge to edge, so its pixels are table coordinates. Each photograph is fitted to it with a homography. "
+				f"No check may miss by more than {PHOTO_SEED['limit']}, and a fit leaves out every control within {playfield_register.HOLD_OUT} of the position it checks. Controls must surround a position where it is measured and in one photograph that checks it, or two photographs of different boards must agree on it outside their controls."
+			),
+			"limit": PHOTO_SEED["limit"], "read_by": PHOTO_SEED["read_by"], "retained_artifacts": PHOTO_SEED["retained_artifacts"],
+			"sources": PAGE_SOURCES, "pages": REGISTER["pages"], "positions": positions, "open_holes": REGISTER["open_holes"], "largest_offset": largest,
+		},
 		"callout_check": {
 			"pages": {key: {"locator": seed["pages"][key]["locator"], "image_sha256": seed["pages"][key]["image"]["sha256"]} for key in sorted(seed["pages"])},
 			"checked": len(decisions["placements"]),
-			"validated": sum(1 for d in decisions["placements"].values() if d["agrees"]),
+			"validated": len(decisions["placements"]) - len(beyond),
 			"limit": decisions["limit"],
+			"beyond_limit": {key: {"control_offset": item["control_offset"], "callout_offset": item["callout_offset"], "decided_by": "the photo register"} for key, item in sorted(beyond.items())},
 			"excluded": seed["excluded_checks"],
 		},
 		"projection_disclosures": [
 			{"devices": ["device.upper-left-drop-bank-reset", "device.right-drop-bank-reset", "device.left-drop-bank-reset"], "class": "hidden assembly projected onto the bank's middle drop target (sw26, sw29, sw23)"},
-			{"devices": ["switch.outhole", "device.outhole-kicker"], "class": "placed on the table's Drain kicker, the outhole hole, not on the BallRelease kicker the script binds switch 33 to"},
+			{"devices": ["device.left-slingshot", "device.right-slingshot"], "class": "hidden coil placed at the slot its arm works through"},
+			{"devices": ["switch.left-slingshot", "switch.right-slingshot"], "class": "two parallel contacts on one address, one placement per contact at the hole its blade comes through"},
+			{"devices": ["switch.outhole", "device.outhole-kicker"], "class": "placed on the table's Drain kicker, the outhole slot, not on the BallRelease kicker the script binds switch 33 to"},
+			{"devices": ["switch.left-flipper-end-of-stroke", "switch.right-flipper-end-of-stroke"], "class": "contact of the flipper assembly, placed at the flipper pivot"},
 			{"devices": ["lamp.shoot-again"], "class": "one SCR drives a playfield insert and a backglass lamp; only the playfield bulb is placed"},
-			{"devices": ["lamp.star-roll-over-bottom", "lamp.left-3-from-top-star-roll-over", "lamp.left-b-3-star-roll-over", "lamp.left-right-b-4-star-roll-over"], "class": "one lamp number lights a bulb in each lower lane; both lights are placements"},
+			{"devices": ["lamp.left-3-from-top-star-roll-over", "lamp.left-right-b-4-star-roll-over"], "class": "one lamp number lights a bulb at each star roll-over; both are placements"},
+			{"devices": ["gi.playfield"], "class": "bulbs in the bumper bodies are placed at the bumper centres, bulbs behind stand-up targets at the target openings they shine through"},
 		],
 		"unplaced_physical_devices": unplaced,
-		"unvalidated_placements": observed,
-		"open_conflicts": [c["id"] for c in definition["conflicts"]],
-		"promotion_decision": "Not promotable. Lamp circuits 31 and 47 are fitted and wired but no retained source places them, and the order of the two upper-right arch stand-ups (switches 19 and 20) is an open conflict between the factory pages and the ROM and table. Seven checked placements and five unchecked ones (the left slingshot switch, the two end-of-stroke contacts and the two arch stand-ups) stay observed.",
+		"unvalidated_placements": unvalidated_placements(definition),
+		"open_conflicts": [],
+		"promotion_decision": "Promoted: photographs of three boards or the factory drawings validate every placement, no used playfield device is unplaced and no conflict is open.",
 	}
 	lines = [
-		"# Star Gazer (Stern 1980) spatial blockers",
+		"# Star Gazer (Stern 1980) spatial audit",
 		"",
-		f"Coverage: **{definition['coverage']['status']}**; missing {', '.join(f'`{item}`' for item in definition['coverage']['missing'])}.",
+		f"Coverage: **{definition['coverage']['status']}**.",
 		"",
-		f"Placements by status: {', '.join(f'{count} {status}' for status, count in sorted(by_status.items()))}. Cabinet, backglass, option-switch and unused devices carry controlled `not_applicable` records ({', '.join(f'{count} {reason}' for reason, count in sorted(not_applicable.items()))}).",
+		f"Placements: {', '.join(f'{count} {status}' for status, count in sorted(by_status.items()))}. Cabinet, back-box, option-switch and unused devices carry controlled `not_applicable` records ({', '.join(f'{count} {reason}' for reason, count in sorted(excluded.items()))}).",
 		"",
-		f"Factory-drawing callout check: {report['callout_check']['validated']} of {report['callout_check']['checked']} checked placements validate within 0.07 normalized (the switch drawing PDF 19 and solenoid drawing PDF 21 of the manual).",
+		"## Photographs",
 		"",
-		"## Blockers",
+		f"{report['photo_register']['rule']} [Method and reads](../../../{EXCERPT_DIR}/photo-register.md)",
 		"",
-		"- Unplaced used devices: " + ", ".join(f"`{item['id']}` (public lamp {item['binding']['device']})" for item in unplaced) + ".",
-		"- Open conflict `conflict.stand-up-switches-19-20-order`: the two stand-up switches at the left of the upper-right arch; both placements stay `observed`.",
-		"- Placements that stay `observed`: " + ", ".join(f"`{item}`" for item in observed) + ".",
+		"| Page | Source | Controls | Largest residual | Largest leave-one-out |",
+		"| --- | --- | ---: | ---: | ---: |",
+		*(f"| `{key}` | `{PAGE_SOURCES[key]}` | {page['controls'] or 'the frame itself'} | {page.get('residual_max', '-')} | {page.get('leave_one_out_max', '-')} |" for key, page in REGISTER["pages"].items()),
 		"",
-		"See `knowledge/stern/star-gazer-1980.md` for the evidence and the resolution path.",
+		f"The largest offset of any check is {largest}.",
+		"",
+		"These positions lie outside the controls of their photographs. Two different boards agree on each:",
+		"",
+		*(f"- `{key}`: the two photographs differ by {claim['disagreement']} ({playfield_register.extrapolation_figures(claim)})." for key, claim in sorted(reached.items())),
+		"",
+		"## Factory drawings",
+		"",
+		f"{report['callout_check']['validated']} of {report['callout_check']['checked']} checked placements lie within {decisions['limit']} of their own number on the manual's switch and solenoid drawings. The drawing puts these numbers farther away, and the photographs decide them: "
+		+ ", ".join(f"`{key}`" for key in sorted(beyond)) + ".",
+		"",
+		"## General illumination",
+		"",
+		"| Playfield bulb | x | y |",
+		"| --- | ---: | ---: |",
+		*(f"| `{item['id']}` | {item['x']} | {item['y']} |" for device in definition["outputs"] if device["id"] == "gi.playfield" for item in device["spatial"]["placements"]),
+		"",
+		"Every lamp-sized drilled hole of the scan is used:",
+		"",
+		*(f"- ({hole['x']}, {hole['y']}): {'`' + hole['position'] + '`' if 'position' in hole else hole['part']}." for hole in REGISTER["open_holes"]),
+		"",
+		"## Projections",
+		"",
+		*(f"- {', '.join(f'`{device}`' for device in item['devices'])}: {item['class']}." for item in report["projection_disclosures"]),
 		"",
 	]
 	return report, chr(10).join(lines)
@@ -1040,8 +1319,8 @@ def main() -> int:
 	report, report_md = build_report(built)
 	report_bytes = canonical_bytes(report)
 	report_md_bytes = report_md.encode("utf-8")
-	if AUTHOR_READY_PATH.exists():
-		print(f"stale author-ready artifact: {AUTHOR_READY_PATH}", file=sys.stderr)
+	if PARTIAL_PATH.exists():
+		print(f"stale partial artifact: {PARTIAL_PATH}", file=sys.stderr)
 		return 1
 	if args.check:
 		drifted = False

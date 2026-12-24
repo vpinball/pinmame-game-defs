@@ -95,12 +95,12 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Galaxy's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 97,
+				"author_ready_count": 98,
 				"driver_count": 2981,
 				"game_count": 820,
 				"machine_count": 843,
 				"non_game_count": 23,
-				"partial_count": 720,
+				"partial_count": 719,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

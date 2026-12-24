@@ -1,17 +1,5 @@
 {
-  "conflicts": [
-    {
-      "description": "The factory switch matrix prints switch 19 as S.U. \"SCORPIO\" and switch 20 as S.U. \"LIBRA\", and the factory playfield drawing numbers the upper-right arch `20`, `19`, `21` from its apex, so both pages put the Libra target at the left end of the pair. The retained ROM lights the Libra lamp (public 2, chart row LIBRA) when switch 19 closes and the Scorpio lamp (public 18) when switch 20 closes, and the retained table, whose lamps sit on the playfield art's own constellations, puts switch 19 left of switch 20. The two documents agree with each other, the ROM and the table agree with each other, and the pairs disagree about which switch number belongs to the left target and which sign it is. A recreation must pair each target with the lamp the ROM lights for its switch, which is what the definition's labels do; where the two targets stand and what the printed sign beside each reads is not settled. Resolution path: a photograph or a switch test of a production machine showing which stand-up on the upper-right arch reports as switch 19, or a playfield photograph that names the sign printed beside each of the first two arch targets. The retained ROM, table and manual cannot settle it, because the ROM and table are internally consistent and the manual's two pages agree with each other.",
-      "id": "conflict.stand-up-switches-19-20-order",
-      "path": "inputs.switch.libra-stand-up-target",
-      "source_refs": [
-        "schematic.stern.star-gazer.1980",
-        "manual.stern.star-gazer.1980",
-        "runtime.star-gazer.harness",
-        "vpx-table.star-gazer.v2-0-0"
-      ]
-    }
-  ],
+  "conflicts": [],
   "controller": {
     "inversion_applied_by_emulator": true,
     "platform": "pinmame.stern-mpu200"
@@ -25,14 +13,11 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "observed",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "spatial_placement",
-      "unresolved_conflicts"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -1073,8 +1058,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "manual.stern.star-gazer.1980",
-                "drawing-callouts.star-gazer.2026-10-02"
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "manual.stern.star-gazer.1980"
               ],
               "status": "validated"
             },
@@ -1137,8 +1124,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "manual.stern.star-gazer.1980",
-                "drawing-callouts.star-gazer.2026-10-02"
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "manual.stern.star-gazer.1980"
               ],
               "status": "validated"
             },
@@ -1201,8 +1190,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "manual.stern.star-gazer.1980",
-                "drawing-callouts.star-gazer.2026-10-02"
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "manual.stern.star-gazer.1980"
               ],
               "status": "validated"
             },
@@ -1244,7 +1235,8 @@
       "normally_closed": false,
       "physical": {
         "location": "Right slingshot",
-        "notes": "The manual lists 15 as RIGHT SLINGSHOT. A closure makes the ROM fire public coil 1; the factory location drawing prints 15 at the right slingshot and prints no number at the left one. The matrix drawing prints a capacitor symbol across this switch's contact.",
+        "notes": "Two leaf contacts in parallel, one behind each end of the slingshot rubber. The manual lists 15 as RIGHT SLINGSHOT. A closure makes the ROM fire public coil 1; the factory location drawing prints 15 at the right slingshot and prints no number at the left one. The matrix drawing prints a capacitor symbol across this switch's contact.",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
@@ -1253,7 +1245,8 @@
           "schematic.stern.star-gazer.1980",
           "runtime.star-gazer.harness",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.rebuild-underside"
         ],
         "status": "validated"
       },
@@ -1265,15 +1258,31 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "manual.stern.star-gazer.1980",
-                "drawing-callouts.star-gazer.2026-10-02"
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-front"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.741528,
-            "y": 0.687607
+            "x": 0.767,
+            "y": 0.671
+          },
+          {
+            "id": "switch.right-slingshot.sensor-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.716,
+            "y": 0.712
           }
         ],
         "status": "validated"
@@ -1308,7 +1317,8 @@
       "normally_closed": false,
       "physical": {
         "location": "Left slingshot",
-        "notes": "The manual lists 16 as LEFT SLINGSHOT. A closure makes the ROM fire public coil 2. The matrix drawing prints a capacitor symbol across this switch's contact.",
+        "notes": "Two leaf contacts in parallel, one behind each end of the slingshot rubber. The manual lists 16 as LEFT SLINGSHOT. A closure makes the ROM fire public coil 2. The matrix drawing prints a capacitor symbol across this switch's contact.",
+        "quantity": 2,
         "switch_type": "leaf"
       },
       "provenance": {
@@ -1317,7 +1327,8 @@
           "schematic.stern.star-gazer.1980",
           "runtime.star-gazer.harness",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.rebuild-underside"
         ],
         "status": "validated"
       },
@@ -1329,17 +1340,34 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "manual.stern.star-gazer.1980"
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-front"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.161104,
-            "y": 0.688036
+            "x": 0.123,
+            "y": 0.662
+          },
+          {
+            "id": "switch.left-slingshot.sensor-2",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.173,
+            "y": 0.703
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU module A4",
@@ -1499,7 +1527,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Upper-right arch",
-        "notes": "Matrix drawing label S.U. \"SCORPIO\". Closing it in play scores 1,000 and lights the Libra lamp (public 2) in the retained gameplay run. OPEN CONFLICT with the printed matrix label. The matrix drawing prints this switch S.U. \"SCORPIO\" and the factory location drawing prints 19 to the right of 20 on the upper-right arch. The ROM lights the Libra lamp (public 2) when this switch closes and scores it as a zodiac target, and the retained table puts it left of switch 20 beside the Libra constellation. The definition follows the ROM for the sign association; see the conflict. The matrix drawing prints a capacitor symbol across this switch's contact.",
+        "notes": "Matrix drawing label S.U. \"SCORPIO\". Closing it in play scores 1,000 and lights the Libra lamp (public 2) in the retained gameplay run. The matrix drawing prints this switch S.U. \"SCORPIO\" and the factory location drawing prints 19 to the right of 20; both have the pair the wrong way round. The ROM lights the Libra lamp (public 2) when this switch closes, and on a machine with its factory harness the leftmost target of the upper-right arch, beside the Libra constellation, carries the W-O wire of return A4J2-10, which is this switch. A harness maker who wired a playfield by the printed charts found that the Libra target lit Scorpio and the other way round. The matrix drawing prints a capacitor symbol across this switch's contact.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -1508,9 +1536,11 @@
           "schematic.stern.star-gazer.1980",
           "runtime.star-gazer.harness",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.factory-harness-a",
+          "post.star-gazer.harness-maker-notes"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "pulse": true,
       "spatial": {
@@ -1520,9 +1550,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
                 "manual.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1530,7 +1562,7 @@
             "y": 0.073387
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU module A4",
@@ -1562,7 +1594,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Upper-right arch",
-        "notes": "Matrix drawing label S.U. \"LIBRA\". Closing it in play scores 1,000 and lights the Scorpio lamp (public 18) in the retained gameplay run. OPEN CONFLICT with the printed matrix label. The matrix drawing prints this switch S.U. \"LIBRA\" and the factory location drawing prints 20 at the left end of the upper-right arch. The ROM lights the Scorpio lamp (public 18) when this switch closes and scores it as a zodiac target, and the retained table puts it right of switch 19. The definition follows the ROM for the sign association; see the conflict. The matrix drawing prints a capacitor symbol across this switch's contact.",
+        "notes": "Matrix drawing label S.U. \"LIBRA\". Closing it in play scores 1,000 and lights the Scorpio lamp (public 18) in the retained gameplay run. The matrix drawing prints this switch S.U. \"LIBRA\" and the factory location drawing prints 20 at the left end of the upper-right arch; both have the pair the wrong way round. The ROM lights the Scorpio lamp (public 18) when this switch closes, and on a machine with its factory harness the second target of the arch, beside the Scorpio constellation, shows plain white wires and no W-O wire. See switch 19. The matrix drawing prints a capacitor symbol across this switch's contact.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -1571,9 +1603,11 @@
           "schematic.stern.star-gazer.1980",
           "runtime.star-gazer.harness",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.factory-harness-a",
+          "post.star-gazer.harness-maker-notes"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "pulse": true,
       "spatial": {
@@ -1583,9 +1617,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
                 "manual.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1593,7 +1629,7 @@
             "y": 0.097063
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU module A4",
@@ -1774,8 +1810,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "manual.stern.star-gazer.1980",
-                "drawing-callouts.star-gazer.2026-10-02"
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "manual.stern.star-gazer.1980"
               ],
               "status": "validated"
             },
@@ -1966,8 +2004,9 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "manual.stern.star-gazer.1980",
-                "drawing-callouts.star-gazer.2026-10-02"
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "manual.stern.star-gazer.1980"
               ],
               "status": "validated"
             },
@@ -2158,8 +2197,9 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "manual.stern.star-gazer.1980",
-                "drawing-callouts.star-gazer.2026-10-02"
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "manual.stern.star-gazer.1980"
               ],
               "status": "validated"
             },
@@ -2393,7 +2433,7 @@
       "normally_closed": false,
       "physical": {
         "location": "Outhole between the flipper bays",
-        "notes": "The ROM kicks the outhole (public coil 12) while this switch is closed after a credit starts a game and again after a drain. The retained table models the outhole as a kicker beside the shooter lane that feeds the shooter; the manual's drawing numbers 33 at the outhole between the flipper bays, which is where the table's drain kicker sits. The factory drawing (Stern_1980_Star_Gazer_Manual.pdf PDF 19, printed 18) draws callout 33 without a leader beside a part 0.120 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "The ROM kicks the outhole (public coil 12) while this switch is closed after a credit starts a game and again after a drain. The retained table models the outhole as a kicker beside the shooter lane that feeds the shooter; the manual's drawing numbers 33 at the outhole between the flipper bays, which is where the table's drain kicker sits. The factory drawing (Stern_1980_Star_Gazer_Manual.pdf PDF 19, printed 18) draws callout 33 without a leader beside a part 0.117 normalized from it, beyond the 0.07 limit; the drawing therefore does not confirm this placement, which the photographs validate.",
         "switch_type": "leaf"
       },
       "provenance": {
@@ -2414,9 +2454,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
                 "manual.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2424,7 +2465,7 @@
             "y": 0.944595
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "MPU module A4",
@@ -2605,8 +2646,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "manual.stern.star-gazer.1980",
-                "drawing-callouts.star-gazer.2026-10-02"
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "manual.stern.star-gazer.1980"
               ],
               "status": "validated"
             },
@@ -2669,8 +2712,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "manual.stern.star-gazer.1980",
-                "drawing-callouts.star-gazer.2026-10-02"
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "manual.stern.star-gazer.1980"
               ],
               "status": "validated"
             },
@@ -4416,14 +4461,15 @@
       "normally_closed": true,
       "physical": {
         "location": "Left flipper assembly",
-        "notes": "Hard-wired contact of the left flipper's dual-winding assembly: the manual's flipper wiring page draws it across the hold winding, closed at rest, and opening at the end of the flipper stroke so only the hold winding stays energized. It is not a PinMAME switch address and the ROM never sees it.",
+        "notes": "Hard-wired contact of the left flipper's dual-winding assembly: the manual's flipper wiring page draws it across the hold winding, closed at rest, and opening at the end of the flipper stroke so only the hold winding stays energized. It is not a PinMAME switch address and the ROM never sees it. A harness maker who wired both contacts as that page draws them had 43 V but dead flippers, and rewired them after a Stern flipper bulletin.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern.star-gazer.1980",
           "schematic.stern.star-gazer.1980",
-          "controller-profile.pinmame-stern-mpu200"
+          "controller-profile.pinmame-stern-mpu200",
+          "post.star-gazer.harness-maker-notes"
         ],
         "status": "validated"
       },
@@ -4435,9 +4481,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
                 "manual.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -4445,7 +4494,7 @@
             "y": 0.833556
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     },
     {
@@ -4466,14 +4515,15 @@
       "normally_closed": true,
       "physical": {
         "location": "Right flipper assembly",
-        "notes": "Hard-wired contact of the right flipper's dual-winding assembly: the manual's flipper wiring page draws it across the hold winding, closed at rest, and opening at the end of the flipper stroke so only the hold winding stays energized. It is not a PinMAME switch address and the ROM never sees it.",
+        "notes": "Hard-wired contact of the right flipper's dual-winding assembly: the manual's flipper wiring page draws it across the hold winding, closed at rest, and opening at the end of the flipper stroke so only the hold winding stays energized. It is not a PinMAME switch address and the ROM never sees it. A harness maker who wired both contacts as that page draws them had 43 V but dead flippers, and rewired them after a Stern flipper bulletin.",
         "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern.star-gazer.1980",
           "schematic.stern.star-gazer.1980",
-          "controller-profile.pinmame-stern-mpu200"
+          "controller-profile.pinmame-stern-mpu200",
+          "post.star-gazer.harness-maker-notes"
         ],
         "status": "validated"
       },
@@ -4485,9 +4535,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
                 "manual.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -4495,13 +4548,13 @@
             "y": 0.833556
           }
         ],
-        "status": "observed"
+        "status": "validated"
       }
     }
   ],
   "knowledge": {
     "path": "knowledge/stern/star-gazer-1980.md",
-    "status": "partial"
+    "status": "complete"
   },
   "machine": {
     "id": "stern.star-gazer.1980",
@@ -4645,7 +4698,7 @@
         "device.right-slingshot"
       ],
       "assembly_part_number": "J-26-1200",
-      "behavior": "Switch 16 makes the ROM fire public coil 2 (the left slingshot, printed test number 1) and switch 15 public coil 1 (the right, printed number 2); each scores 10 points. The reversed-looking numbering is the ROM's own and was confirmed by closing each switch alone.",
+      "behavior": "Switch 16 makes the ROM fire public coil 2 (the left slingshot, printed test number 1) and switch 15 public coil 1 (the right, printed number 2); each scores 10 points. Each switch is a pair of leaf contacts, one behind each end of the rubber, with the arm between them. The reversed-looking numbering is the ROM's own and was confirmed by closing each switch alone.",
       "id": "mechanism.slingshots",
       "kind": "other",
       "label": "Left and right slingshots",
@@ -4715,6 +4768,718 @@
     {
       "aliases": [
         {
+          "namespace": "manual.address",
+          "value": "GEN. ILLUM"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 1,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.playfield",
+      "kind": "gi",
+      "label": "Playfield general illumination",
+      "physical": {
+        "location": "Playfield",
+        "notes": "20 bulbs stand in drilled holes under the plastics. 5 sit on brackets behind the Libra, Scorpio, Aquarius, Aries and Taurus stand-up targets and shine through the triangular openings of the targets. One lights each star roll-over button from below and one is in the body of each thumper bumper. The lamp chart has no row for any of them. The transformer sheet gives a 7.3 VAC winding behind F5 (20 A) where the playfield sheet prints 6 VAC. No relay, driver or switch is drawn in the feed and PinMAME publishes no address for it: the string is lit whenever the game has power.",
+        "quantity": 30
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.stern.star-gazer.1980",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.harness-maker-front",
+          "photo.star-gazer.harness-maker-rear",
+          "photo.star-gazer.rebuild-underside",
+          "photo.star-gazer.original-board-rear",
+          "photo.star-gazer.original-board-front",
+          "photo.star-gazer.factory-harness-a",
+          "photo.star-gazer.factory-harness-b",
+          "photo.star-gazer.factory-playfield",
+          "post.star-gazer.harness-maker-notes",
+          "controller-profile.pinmame-stern-mpu200"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.left-bank-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.041,
+            "y": 0.514
+          },
+          {
+            "id": "gi.left-bank-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.041,
+            "y": 0.475
+          },
+          {
+            "id": "gi.left-rear-lower",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.069,
+            "y": 0.175
+          },
+          {
+            "id": "gi.left-rear-upper",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.049,
+            "y": 0.118
+          },
+          {
+            "id": "gi.left-slingshot-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.169,
+            "y": 0.792
+          },
+          {
+            "id": "gi.left-slingshot-middle",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.126,
+            "y": 0.732
+          },
+          {
+            "id": "gi.left-slingshot-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.103,
+            "y": 0.684
+          },
+          {
+            "id": "gi.left-spinner",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.065,
+            "y": 0.241
+          },
+          {
+            "id": "gi.left-wall",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.035,
+            "y": 0.576
+          },
+          {
+            "id": "gi.rear-center",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.386,
+            "y": 0.023
+          },
+          {
+            "id": "gi.rear-left-corner",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.063,
+            "y": 0.034
+          },
+          {
+            "id": "gi.rear-right",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.858,
+            "y": 0.026
+          },
+          {
+            "id": "gi.right-bank-front",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.731,
+            "y": 0.357
+          },
+          {
+            "id": "gi.right-bank-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.731,
+            "y": 0.319
+          },
+          {
+            "id": "gi.right-below-pisces",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.809,
+            "y": 0.263
+          },
+          {
+            "id": "gi.right-below-taurus",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.865,
+            "y": 0.578
+          },
+          {
+            "id": "gi.right-rear-corner",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.923,
+            "y": 0.059
+          },
+          {
+            "id": "gi.right-slingshot-front",
+            "provenance": {
+              "source_refs": [
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.rebuild-underside",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.734,
+            "y": 0.795
+          },
+          {
+            "id": "gi.right-slingshot-middle",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.77,
+            "y": 0.734
+          },
+          {
+            "id": "gi.right-slingshot-rear",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.796,
+            "y": 0.686
+          },
+          {
+            "id": "gi.aquarius-target",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.harness-maker-lamp-key",
+                "photo.star-gazer.rebuild-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.816,
+            "y": 0.228
+          },
+          {
+            "id": "gi.aries-target",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.harness-maker-lamp-key",
+                "photo.star-gazer.rebuild-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.849,
+            "y": 0.474
+          },
+          {
+            "id": "gi.libra-target",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.harness-maker-lamp-key",
+                "photo.star-gazer.rebuild-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.676,
+            "y": 0.065
+          },
+          {
+            "id": "gi.scorpio-target",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.harness-maker-lamp-key",
+                "photo.star-gazer.rebuild-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.769,
+            "y": 0.09
+          },
+          {
+            "id": "gi.taurus-target",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.harness-maker-lamp-key",
+                "photo.star-gazer.rebuild-underside"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.848,
+            "y": 0.528
+          },
+          {
+            "id": "gi.center-bumper",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "post.star-gazer.harness-maker-notes"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.450589,
+            "y": 0.280353
+          },
+          {
+            "id": "gi.left-bumper",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "post.star-gazer.harness-maker-notes"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.241074,
+            "y": 0.116927
+          },
+          {
+            "id": "gi.right-bumper",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "post.star-gazer.harness-maker-notes"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.653977,
+            "y": 0.17139
+          },
+          {
+            "id": "gi.left-star-roll-over",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.222838,
+            "y": 0.768637
+          },
+          {
+            "id": "gi.right-star-roll-over",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.679101,
+            "y": 0.768511
+          }
+        ],
+        "status": "validated"
+      },
+      "wiring": {
+        "board": "A2 rectifier",
+        "nominal_voltage_v": 7.3,
+        "power_connection": "A2J1-8",
+        "power_wire": "W",
+        "return_connection": "A2J1-1",
+        "return_wire": "R",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "manual.address",
+          "value": "A2J3-11"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 2,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.back-box-upper",
+      "kind": "gi",
+      "label": "Upper back-box general illumination",
+      "physical": {
+        "location": "Back-box light panel, upper chain",
+        "notes": "One of two chains on the light panel. A harness maker's note says that red and white feed the upper general illumination. A rebuilt panel has 17 bulbs on this chain, with five separate sockets for the switched caption lamps. No relay, driver or switch is drawn in the feed and PinMAME publishes no address for it: the string is lit whenever the game has power."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.stern.star-gazer.1980",
+          "photo.star-gazer.light-panel-back",
+          "photo.star-gazer.light-panel-front",
+          "post.star-gazer.harness-maker-notes",
+          "controller-profile.pinmame-stern-mpu200"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.backglass"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.stern.star-gazer.1980"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "A2 rectifier",
+        "nominal_voltage_v": 7.3,
+        "power_connection": "A2J3-11",
+        "power_wire": "R",
+        "return_connection": "A2J3-2",
+        "return_wire": "W",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "manual.address",
+          "value": "A2J3-10"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 3,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.back-box-lower",
+      "kind": "gi",
+      "label": "Lower back-box general illumination",
+      "physical": {
+        "location": "Back-box light panel, lower chain",
+        "notes": "The other chain on the light panel. A harness maker's note says that orange and green feed the lower general illumination. A rebuilt panel has 17 bulbs on this chain. No relay, driver or switch is drawn in the feed and PinMAME publishes no address for it: the string is lit whenever the game has power."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.stern.star-gazer.1980",
+          "photo.star-gazer.light-panel-back",
+          "photo.star-gazer.light-panel-front",
+          "post.star-gazer.harness-maker-notes",
+          "controller-profile.pinmame-stern-mpu200"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.backglass"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.stern.star-gazer.1980"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "A2 rectifier",
+        "nominal_voltage_v": 7.3,
+        "power_connection": "A2J3-10",
+        "power_wire": "O",
+        "return_connection": "A2J3-1",
+        "return_wire": "G",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "namespace": "manual.address",
+          "value": "A2J2-1"
+        }
+      ],
+      "availability": "used",
+      "binding": {
+        "device": 4,
+        "group": "physical.output.gi"
+      },
+      "id": "gi.coin-door",
+      "kind": "gi",
+      "label": "Coin-door general illumination",
+      "physical": {
+        "location": "Coin door",
+        "notes": "The transformer sheet prints this feed in its cabinet connector table; no sheet of the set draws the load or gives its number of bulbs. No relay, driver or switch is drawn in the feed and PinMAME publishes no address for it: the string is lit whenever the game has power."
+      },
+      "provenance": {
+        "source_refs": [
+          "schematic.stern.star-gazer.1980",
+          "controller-profile.pinmame-stern-mpu200"
+        ],
+        "status": "validated"
+      },
+      "roles": [
+        "cabinet.coin-door"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "schematic.stern.star-gazer.1980"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
+      },
+      "wiring": {
+        "board": "A2 rectifier",
+        "nominal_voltage_v": 7.3,
+        "power_connection": "A2J2-1",
+        "power_wire": "Y-B",
+        "return_connection": "A2J2-5",
+        "return_wire": "G-R",
+        "voltage_type": "ac"
+      }
+    },
+    {
+      "aliases": [
+        {
           "namespace": "pinmame.lamp",
           "value": "1"
         },
@@ -4733,14 +5498,17 @@
       "label": "Gemini",
       "physical": {
         "location": "playfield insert beside the Gemini constellation art",
-        "notes": "Chart row 'GEMINI' on transistor Q14 (MCR106-1), connector LDA J1-18, wire BRN-B. Closing switch 10 in play lights this lamp in the retained gameplay run. The chart marks Q14 with an asterisk (MCR106-1); the page-4 lamp-driver diagram draws no triangle at pin J1-18. The chart's type is recorded."
+        "notes": "Chart row 'GEMINI' on transistor Q14 (MCR106-1), connector LDA J1-18, wire BRN-B. Closing switch 10 in play lights this lamp in the retained gameplay run. The chart marks Q14 with an asterisk (MCR106-1); the page-4 lamp-driver diagram draws no triangle at pin J1-18. The chart's type is recorded.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -4751,6 +5519,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -4791,14 +5563,17 @@
       "label": "Libra",
       "physical": {
         "location": "playfield insert beside the Libra constellation art",
-        "notes": "Chart row 'LIBRA' on transistor Q12 (2N5060), connector LDA J1-19, wire GREY-G. Closing switch 19 in play lights this lamp in the retained gameplay run. This is the end of the open conflict about stand-up switches 19 and 20: the lamp is where the playfield art draws its sign, and the ROM pairs it with the other switch from the one the matrix drawing implies."
+        "notes": "Chart row 'LIBRA' on transistor Q12 (2N5060), connector LDA J1-19, wire GREY-G. Closing switch 19 in play lights this lamp in the retained gameplay run.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -4809,6 +5584,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -4849,14 +5628,17 @@
       "label": "Aquarius",
       "physical": {
         "location": "playfield insert beside the Aquarius constellation art",
-        "notes": "Chart row 'AQUARIUS' on transistor Q13 (2N5060), connector LDA J1-17, wire PUR. Closing switch 32 in play lights this lamp in the retained gameplay run."
+        "notes": "Chart row 'AQUARIUS' on transistor Q13 (2N5060), connector LDA J1-17, wire PUR. Closing switch 32 in play lights this lamp in the retained gameplay run.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -4867,6 +5649,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -4907,13 +5693,17 @@
       "label": "Bonus 1K",
       "physical": {
         "location": "bonus star insert at the centre of the playfield",
-        "notes": "Chart row 'BONUS 1K' on transistor Q8 (MCR106-1), connector LDA J1-23, wire BLU-W."
+        "notes": "Chart row 'BONUS 1K' on transistor Q8 (MCR106-1), connector LDA J1-23, wire BLU-W. The twelve bonus lamps run clockwise from 1K at the front of the star to 7K at the rear. The inserts carry no numbers. Two builders wrote the chart's connector pins at them in that order. On a machine with its factory harness, the wire colours read at the twelve sockets fit that order best: eight base colours match the chart, against three for the next best of the 24 possible arrangements. The retained table has the star turned by half, with 1K at the rear, so its light for this lamp stands at the opposite insert. One wire matches there.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template",
+          "photo.star-gazer.factory-harness-a"
         ],
         "status": "validated"
       },
@@ -4924,17 +5714,22 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "schematic.stern.star-gazer.1980"
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
+                "schematic.stern.star-gazer.1980",
+                "photo.star-gazer.factory-harness-a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.452077,
-            "y": 0.451491
+            "x": 0.452033,
+            "y": 0.606768
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -4964,13 +5759,17 @@
       "label": "Bonus 5K",
       "physical": {
         "location": "bonus star insert at the centre of the playfield",
-        "notes": "Chart row 'BONUS 5K' on transistor Q9 (MCR106-1), connector LDA J1-14, wire GREY-O."
+        "notes": "Chart row 'BONUS 5K' on transistor Q9 (MCR106-1), connector LDA J1-14, wire GREY-O. The twelve bonus lamps run clockwise from 1K at the front of the star to 7K at the rear. The inserts carry no numbers. Two builders wrote the chart's connector pins at them in that order. On a machine with its factory harness, the wire colours read at the twelve sockets fit that order best: eight base colours match the chart, against three for the next best of the 24 possible arrangements. The retained table has the star turned by half, with 1K at the rear, so its light for this lamp stands at the opposite insert. One wire matches there.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template",
+          "photo.star-gazer.factory-harness-a"
         ],
         "status": "validated"
       },
@@ -4981,17 +5780,22 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "schematic.stern.star-gazer.1980"
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
+                "schematic.stern.star-gazer.1980",
+                "photo.star-gazer.factory-harness-a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.590599,
-            "y": 0.568514
+            "x": 0.312388,
+            "y": 0.490196
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -5021,13 +5825,17 @@
       "label": "Bonus 9K",
       "physical": {
         "location": "bonus star insert at the centre of the playfield",
-        "notes": "Chart row 'BONUS 9K' on transistor Q10 (MCR106-1), connector LDA J1-15, wire GREY-Y."
+        "notes": "Chart row 'BONUS 9K' on transistor Q10 (MCR106-1), connector LDA J1-15, wire GREY-Y. The twelve bonus lamps run clockwise from 1K at the front of the star to 7K at the rear. The inserts carry no numbers. Two builders wrote the chart's connector pins at them in that order. On a machine with its factory harness, the wire colours read at the twelve sockets fit that order best: eight base colours match the chart, against three for the next best of the 24 possible arrangements. The retained table has the star turned by half, with 1K at the rear, so its light for this lamp stands at the opposite insert. One wire matches there.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template",
+          "photo.star-gazer.factory-harness-a"
         ],
         "status": "validated"
       },
@@ -5038,17 +5846,22 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "schematic.stern.star-gazer.1980"
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
+                "schematic.stern.star-gazer.1980",
+                "photo.star-gazer.factory-harness-a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.312798,
-            "y": 0.568162
+            "x": 0.591226,
+            "y": 0.491006
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -5078,14 +5891,17 @@
       "label": "Spinner and bank 500",
       "physical": {
         "location": "spinner and bank value chart in the red banner left of centre",
-        "notes": "Chart row 'SPINNER & BANK 500' on transistor Q11 (2N5060), connector LDA J1-16, wire B."
+        "notes": "Chart row 'SPINNER & BANK 500' on transistor Q11 (2N5060), connector LDA J1-16, wire B.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -5096,6 +5912,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -5136,14 +5956,17 @@
       "label": "Spinner and bank 2500",
       "physical": {
         "location": "spinner and bank value chart in the red banner left of centre",
-        "notes": "Chart row 'SPINNER & BANK 2500' on transistor Q4 (2N5060), connector LDA J1-28, wire B-W."
+        "notes": "Chart row 'SPINNER & BANK 2500' on transistor Q4 (2N5060), connector LDA J1-28, wire B-W.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -5154,6 +5977,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -5191,17 +6018,21 @@
       },
       "id": "lamp.star-roll-over-bottom",
       "kind": "lamp",
-      "label": "Star roll-over bottom",
+      "label": "Left star lites right spinner, front",
       "physical": {
-        "location": "star roll-over lane arrow in the left and right lower lanes",
-        "notes": "Chart row 'STAR ROLL-OVER BOTTOM' on transistor Q1 (MCR106-1), connector LDA J1-24, wire BRN-BLU. The retained table lights a second bulb with the same lamp number in the opposite lane, and the art draws the arrow in both lanes; the chart gives no bulb counts and circuits 31 and 47 may be further lane bulbs, so both lights are kept as observed placements and no quantity is stated."
+        "location": "insert beside the left star roll-over button, printed LITE RIGHT SPINNER, front one of two",
+        "notes": "Chart row 'STAR ROLL-OVER BOTTOM' on transistor Q1 (MCR106-1), connector LDA J1-24, wire BRN-BLU. The chart names this row STAR ROLL-OVER BOTTOM: the first insert from the front. Four inserts stand beside each star. They chase 57, 41 with 47, 25, 9 with 31 and back, from the rear to the front. A star rolled over while 41 with 47 or 9 with 31 is lit lights the spinner printed on its insert, and the ROM flashes that insert alone: 41 for the left star, 47 or 31 for the right one. While 25 or 57 is lit, the star spots the next zodiac target.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "runtime.star-gazer.lamp-probe",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -5212,31 +6043,21 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
             "x": 0.319527,
             "y": 0.801142
-          },
-          {
-            "id": "lamp.star-roll-over-bottom.emitter-2",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.star-gazer.v2-0-0",
-                "schematic.stern.star-gazer.1980"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.584055,
-            "y": 0.799734
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -5266,13 +6087,17 @@
       "label": "Zodiac target 1000",
       "physical": {
         "location": "zodiac target value column at the upper centre, beside the raven art",
-        "notes": "Chart row 'ZODIAC TARGET 1000' on transistor Q2 (MCR106-1), connector LDA J1-25, wire PUR-B."
+        "notes": "Chart row 'ZODIAC TARGET 1000' on transistor Q2 (MCR106-1), connector LDA J1-25, wire PUR-B.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "runtime.star-gazer.lamp-probe",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -5283,9 +6108,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5293,7 +6122,7 @@
             "y": 0.150757
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -5323,14 +6152,16 @@
       "label": "Shoot again",
       "physical": {
         "location": "playfield insert and backglass",
-        "notes": "Chart row 'SHOOT AGAIN', 'SHOOT AGAIN' on transistor Q3 (MCR106-1), connector LDA J1-26, LDA J2-21, wire GREY-R. One SCR reaches two connector pins (the chart lists J1-26 and J2-21 on Q3), which the retained table treats as a playfield insert and a backglass Shoot Again reel it reads from this lamp. The chart gives no bulb counts, so no quantity is stated and only the playfield light carries a placement."
+        "notes": "Chart row 'SHOOT AGAIN', 'SHOOT AGAIN' on transistor Q3 (MCR106-1), connector LDA J1-26, LDA J2-21, wire GREY-R. One SCR reaches two connector pins (the chart lists J1-26 and J2-21 on Q3), one bulb each: J2-21 is the playfield insert on both builders' maps, which leaves J1-26 for the backglass. The table also reads this lamp for a backglass Shoot Again reel. Only the playfield bulb carries a placement, so no quantity is stated."
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -5341,9 +6172,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5351,7 +6186,7 @@
             "y": 0.80113
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -5381,13 +6216,16 @@
       "label": "Bonus multiplier 1X",
       "physical": {
         "location": "bonus multiplier column in the lower centre",
-        "notes": "Chart row '1 X' on transistor Q7 (2N5060), connector LDA J2-13, wire GREY-G."
+        "notes": "Chart row '1 X' on transistor Q7 (2N5060), connector LDA J2-13, wire GREY-G.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -5398,9 +6236,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5408,7 +6251,7 @@
             "y": 0.668342
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -5491,13 +6334,16 @@
       "label": "Left bank lite",
       "physical": {
         "location": "insert on the lower-left drop bank marked CENTER TARGET SCORES EXTRA BALL WHEN LIT",
-        "notes": "Chart row 'L. BANK' on transistor Q5 (MCR106-1), connector LDA J2-16, wire G."
+        "notes": "Chart row 'L. BANK' on transistor Q5 (MCR106-1), connector LDA J2-16, wire G.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -5508,6 +6354,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -5596,14 +6446,17 @@
       "label": "Cancer",
       "physical": {
         "location": "playfield insert beside the Cancer constellation art",
-        "notes": "Chart row 'CANCER' on transistor Q29 (2N5060), connector LDA J1-1, wire BLU-R. Closing switch 11 in play lights this lamp in the retained gameplay run."
+        "notes": "Chart row 'CANCER' on transistor Q29 (2N5060), connector LDA J1-1, wire BLU-R. Closing switch 11 in play lights this lamp in the retained gameplay run.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -5614,6 +6467,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -5654,14 +6511,17 @@
       "label": "Scorpio",
       "physical": {
         "location": "playfield insert beside the Scorpio constellation art",
-        "notes": "Chart row 'SCORPIO' on transistor Q27 (2N5060), connector LDA J1-9, wire GREY. Closing switch 20 in play lights this lamp in the retained gameplay run. This is the end of the open conflict about stand-up switches 19 and 20: the lamp is where the playfield art draws its sign, and the ROM pairs it with the other switch from the one the matrix drawing implies."
+        "notes": "Chart row 'SCORPIO' on transistor Q27 (2N5060), connector LDA J1-9, wire GREY. Closing switch 20 in play lights this lamp in the retained gameplay run.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -5672,6 +6532,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -5712,14 +6576,17 @@
       "label": "Pisces",
       "physical": {
         "location": "playfield insert beside the Pisces constellation art",
-        "notes": "Chart row 'PISCES' on transistor Q28 (2N5060), connector LDA J1-8, wire G-B. Closing switch 38 in play lights this lamp in the retained gameplay run."
+        "notes": "Chart row 'PISCES' on transistor Q28 (2N5060), connector LDA J1-8, wire G-B. Closing switch 38 in play lights this lamp in the retained gameplay run.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -5730,6 +6597,9 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -5770,13 +6640,17 @@
       "label": "Bonus 2K",
       "physical": {
         "location": "bonus star insert at the centre of the playfield",
-        "notes": "Chart row 'BONUS 2K' on transistor Q35 (MCR106-1), connector LDA J1-3, wire R-G."
+        "notes": "Chart row 'BONUS 2K' on transistor Q35 (MCR106-1), connector LDA J1-3, wire R-G. The twelve bonus lamps run clockwise from 1K at the front of the star to 7K at the rear. The inserts carry no numbers. Two builders wrote the chart's connector pins at them in that order. On a machine with its factory harness, the wire colours read at the twelve sockets fit that order best: eight base colours match the chart, against three for the next best of the 24 possible arrangements. The retained table has the star turned by half, with 1K at the rear, so its light for this lamp stands at the opposite insert. One wire matches there.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template",
+          "photo.star-gazer.factory-harness-a"
         ],
         "status": "validated"
       },
@@ -5787,17 +6661,22 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "schematic.stern.star-gazer.1980"
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
+                "schematic.stern.star-gazer.1980",
+                "photo.star-gazer.factory-harness-a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.531735,
-            "y": 0.462333
+            "x": 0.371306,
+            "y": 0.596187
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -5827,13 +6706,17 @@
       "label": "Bonus 6K",
       "physical": {
         "location": "bonus star insert at the centre of the playfield",
-        "notes": "Chart row 'BONUS 6K' on transistor Q34 (MCR106-1), connector LDA J1-2, wire PUR-W."
+        "notes": "Chart row 'BONUS 6K' on transistor Q34 (MCR106-1), connector LDA J1-2, wire PUR-W. The twelve bonus lamps run clockwise from 1K at the front of the star to 7K at the rear. The inserts carry no numbers. Two builders wrote the chart's connector pins at them in that order. On a machine with its factory harness, the wire colours read at the twelve sockets fit that order best: eight base colours match the chart, against three for the next best of the 24 possible arrangements. The retained table has the star turned by half, with 1K at the rear, so its light for this lamp stands at the opposite insert. One wire matches there.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template",
+          "photo.star-gazer.factory-harness-a"
         ],
         "status": "validated"
       },
@@ -5844,17 +6727,22 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "schematic.stern.star-gazer.1980"
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
+                "schematic.stern.star-gazer.1980",
+                "photo.star-gazer.factory-harness-a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.531421,
-            "y": 0.596324
+            "x": 0.371429,
+            "y": 0.462124
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -5884,13 +6772,17 @@
       "label": "Bonus 10K",
       "physical": {
         "location": "bonus star insert at the centre of the playfield",
-        "notes": "Chart row 'BONUS 10K' on transistor Q22 (MCR106-1), connector LDA J1-10, wire GREY-BLU."
+        "notes": "Chart row 'BONUS 10K' on transistor Q22 (MCR106-1), connector LDA J1-10, wire GREY-BLU. The twelve bonus lamps run clockwise from 1K at the front of the star to 7K at the rear. The inserts carry no numbers. Two builders wrote the chart's connector pins at them in that order. On a machine with its factory harness, the wire colours read at the twelve sockets fit that order best: eight base colours match the chart, against three for the next best of the 24 possible arrangements. The retained table has the star turned by half, with 1K at the rear, so its light for this lamp stands at the opposite insert. One wire matches there.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template",
+          "photo.star-gazer.factory-harness-a"
         ],
         "status": "validated"
       },
@@ -5901,17 +6793,22 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "schematic.stern.star-gazer.1980"
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
+                "schematic.stern.star-gazer.1980",
+                "photo.star-gazer.factory-harness-a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.288704,
-            "y": 0.528765
+            "x": 0.612917,
+            "y": 0.529574
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -5941,14 +6838,17 @@
       "label": "Spinner and bank 1000",
       "physical": {
         "location": "spinner and bank value chart in the red banner left of centre",
-        "notes": "Chart row 'SPINNER & BANK 1000' on transistor Q26 (2N5060), connector LDA J1-7, wire Y-G."
+        "notes": "Chart row 'SPINNER & BANK 1000' on transistor Q26 (2N5060), connector LDA J1-7, wire Y-G.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -5959,6 +6859,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -5999,14 +6903,17 @@
       "label": "Spinner and bank 3000",
       "physical": {
         "location": "spinner and bank value chart in the red banner left of centre",
-        "notes": "Chart row 'SPINNER & BANK 3000' on transistor Q25 (2N5060), connector LDA J1-6, wire BRN-R. The printed chart gives the 3000 row Q25 and connector pin J1-6. The retained ROM sweeps the eight spinner and bank value lamps 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000 as public 7, 23, 39, 55, 8, 24, 40, 56, so public 24 is the 3000 lamp; this makes public 24 reach Q25 and public 25 reach Q24, the opposite pairing to the board order."
+        "notes": "Chart row 'SPINNER & BANK 3000' on transistor Q25 (2N5060), connector LDA J1-6, wire BRN-R. The printed chart gives the 3000 row Q25 and connector pin J1-6. The retained ROM sweeps the eight spinner and bank value lamps 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000 as public 7, 23, 39, 55, 8, 24, 40, 56, so public 24 is the 3000 lamp; this makes public 24 reach Q25 and public 25 reach Q24, the opposite pairing to the board order.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -6017,6 +6924,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -6054,17 +6965,21 @@
       },
       "id": "lamp.left-3-from-top-star-roll-over",
       "kind": "lamp",
-      "label": "Left 3 from top star roll-over",
+      "label": "Stars spot zodiac target, front, both sides",
       "physical": {
-        "location": "star roll-over lane arrow in the left and right lower lanes",
-        "notes": "Chart row 'L. 3 FROM TOP STAR ROLL-OVER' on transistor Q24, connector LDA J1-5, wire BLU-O. The retained table lights a second bulb with the same lamp number in the opposite lane, and the art draws the arrow in both lanes; the chart gives no bulb counts and circuits 31 and 47 may be further lane bulbs, so both lights are kept as observed placements and no quantity is stated. The printed chart gives this row Q27, the transistor it also gives SCORPIO; the lamp-driver schematic draws connector pin J1-5 at Q24 and the pin below it, J1-6, at Q25. The row is read as Q24, which the ROM sweep agrees with, since public 25 is not one of the eight value lamps and blinks with the lane arrows. The transistor type is not recorded: the chart row prints no asterisk (2N5060) under its misprinted Q27, while the page-4 diagram draws Q24 with a triangle (MCR106-1) and labels it MCR106-1."
+        "location": "insert beside each star roll-over button, printed SPOT ZODIAC TARGET, front one of two",
+        "notes": "Chart row 'L. 3 FROM TOP STAR ROLL-OVER' on transistor Q24, connector LDA J1-5, wire BLU-O. The chart names this row L. 3 FROM TOP STAR ROLL-OVER: the third insert from the rear. One pin feeds one bulb at each star. Four inserts stand beside each star. They chase 57, 41 with 47, 25, 9 with 31 and back, from the rear to the front. A star rolled over while 41 with 47 or 9 with 31 is lit lights the spinner printed on its insert, and the ROM flashes that insert alone: 41 for the left star, 47 or 31 for the right one. While 25 or 57 is lit, the star spots the next zodiac target. The printed chart gives this row Q27, the transistor it also gives SCORPIO; the lamp-driver schematic draws connector pin J1-5 at Q24 and the pin below it, J1-6, at Q25. The row is read as Q24, which the ROM sweep agrees with, since public 25 is not one of the eight value lamps and blinks with the lane arrows. The transistor type is not recorded: the chart row prints no asterisk (2N5060) under its misprinted Q27, while the page-4 diagram draws Q24 with a triangle (MCR106-1) and labels it MCR106-1.",
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "runtime.star-gazer.lamp-probe",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -6075,9 +6990,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6089,9 +7008,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6099,7 +7022,7 @@
             "y": 0.779011
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -6129,13 +7052,17 @@
       "label": "Zodiac target 2000",
       "physical": {
         "location": "zodiac target value column at the upper centre, beside the raven art",
-        "notes": "Chart row 'ZODIAC TARGET 2000' on transistor Q17 (MCR106-1), connector LDA J1-11, wire B-O."
+        "notes": "Chart row 'ZODIAC TARGET 2000' on transistor Q17 (MCR106-1), connector LDA J1-11, wire B-O.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "runtime.star-gazer.lamp-probe",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -6146,9 +7073,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6156,7 +7087,7 @@
             "y": 0.175147
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -6186,13 +7117,16 @@
       "label": "Bonus 12,000",
       "physical": {
         "location": "bonus star insert at the centre of the playfield",
-        "notes": "Chart row 'BONUS 12,000' on transistor Q23 (MCR106-1), connector LDA J2-8, wire PUR."
+        "notes": "Chart row 'BONUS 12,000' on transistor Q23 (MCR106-1), connector LDA J2-8, wire PUR.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -6203,9 +7137,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6213,7 +7151,7 @@
             "y": 0.556325
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -6243,13 +7181,16 @@
       "label": "Bonus multiplier 2X",
       "physical": {
         "location": "bonus multiplier column in the lower centre",
-        "notes": "Chart row '2 X' on transistor Q21 (2N5060), connector LDA J2-12, wire W-Y."
+        "notes": "Chart row '2 X' on transistor Q21 (2N5060), connector LDA J2-12, wire W-Y.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -6260,9 +7201,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6270,7 +7215,7 @@
             "y": 0.698445
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -6300,13 +7245,17 @@
       "label": "Right spinner lite",
       "physical": {
         "location": "insert beside the right spinner",
-        "notes": "Chart row 'R. SPINNER' on transistor Q15 (MCR106-1), connector LDA J2-23, wire W."
+        "notes": "Chart row 'R. SPINNER' on transistor Q15 (MCR106-1), connector LDA J2-23, wire W.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "runtime.star-gazer.lamp-probe",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -6317,9 +7266,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6327,7 +7280,7 @@
             "y": 0.44556
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -6357,13 +7310,16 @@
       "label": "Right bank lite",
       "physical": {
         "location": "insert on the right drop bank marked ALL TARGETS DOWN SCORES SPECIAL WHEN LIT",
-        "notes": "Chart row 'R. BANK L' on transistor Q18 (2N5060), connector LDA J2-20, wire G-O."
+        "notes": "Chart row 'R. BANK L' on transistor Q18 (2N5060), connector LDA J2-20, wire G-O.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -6374,6 +7330,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -6411,17 +7371,46 @@
       },
       "id": "lamp.left-b-1-lamp",
       "kind": "lamp",
-      "label": "Left B 1 lamp",
+      "label": "Right star lites left spinner, front",
       "physical": {
-        "location": "unknown",
-        "notes": "Chart row 'L. B 1' on transistor Q19 (2N5060), connector LDA J2-15, wire BLU. No retained source places this lamp. The chart lists it as a circuit, the table binds no light to it, and the retained ROM drives it in lockstep with public 9 in play. Whether it is the opposite-side bulb of that lane arrow or something else is not settled, so it carries no placement."
+        "location": "insert beside the right star roll-over button, printed LITE LEFT SPINNER, front one of two",
+        "notes": "Chart row 'L. B 1' on transistor Q19 (2N5060), connector LDA J2-15, wire BLU. The chart names this row L. B 1: the first insert from the front. The retained table has no lamp 31 and lights this insert with lamp 9. Four inserts stand beside each star. They chase 57, 41 with 47, 25, 9 with 31 and back, from the rear to the front. A star rolled over while 41 with 47 or 9 with 31 is lit lights the spinner printed on its insert, and the ROM flashes that insert alone: 41 for the left star, 47 or 31 for the right one. While 25 or 57 is lit, the star spots the next zodiac target.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
-          "runtime.star-gazer.harness"
+          "vpx-script.star-gazer.v2-0-0",
+          "vpx-table.star-gazer.v2-0-0",
+          "runtime.star-gazer.harness",
+          "runtime.star-gazer.lamp-probe",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.left-b-1-lamp.emitter-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.584055,
+            "y": 0.799734
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -6451,14 +7440,17 @@
       "label": "Leo",
       "physical": {
         "location": "playfield insert beside the Leo constellation art",
-        "notes": "Chart row 'LEO' on transistor Q36 (2N5060), connector LDA J3-26, wire B. Closing switch 17 in play lights this lamp in the retained gameplay run."
+        "notes": "Chart row 'LEO' on transistor Q36 (2N5060), connector LDA J3-26, wire B. Closing switch 17 in play lights this lamp in the retained gameplay run.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -6469,6 +7461,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -6509,14 +7505,17 @@
       "label": "Sagittarius",
       "physical": {
         "location": "playfield insert beside the Sagittarius constellation art",
-        "notes": "Chart row 'SAGITTARIUS' on transistor Q38 (2N5060), connector LDA J3-25, wire R-Y. Closing switch 21 in play lights this lamp in the retained gameplay run."
+        "notes": "Chart row 'SAGITTARIUS' on transistor Q38 (2N5060), connector LDA J3-25, wire R-Y. Closing switch 21 in play lights this lamp in the retained gameplay run.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -6527,6 +7526,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -6567,14 +7570,17 @@
       "label": "Aries",
       "physical": {
         "location": "playfield insert beside the Aries constellation art",
-        "notes": "Chart row 'ARIES' on transistor Q44 (2N5060), connector LDA J3-19, wire B-R. Closing switch 39 in play lights this lamp in the retained gameplay run."
+        "notes": "Chart row 'ARIES' on transistor Q44 (2N5060), connector LDA J3-19, wire B-R. Closing switch 39 in play lights this lamp in the retained gameplay run.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -6585,6 +7591,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -6625,13 +7635,17 @@
       "label": "Bonus 3K",
       "physical": {
         "location": "bonus star insert at the centre of the playfield",
-        "notes": "Chart row 'BONUS 3K' on transistor Q49 (MCR106-1), connector LDA J3-17, wire Y-BLU."
+        "notes": "Chart row 'BONUS 3K' on transistor Q49 (MCR106-1), connector LDA J3-17, wire Y-BLU. The twelve bonus lamps run clockwise from 1K at the front of the star to 7K at the rear. The inserts carry no numbers. Two builders wrote the chart's connector pins at them in that order. On a machine with its factory harness, the wire colours read at the twelve sockets fit that order best: eight base colours match the chart, against three for the next best of the 24 possible arrangements. The retained table has the star turned by half, with 1K at the rear, so its light for this lamp stands at the opposite insert. One wire matches there.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template",
+          "photo.star-gazer.factory-harness-a"
         ],
         "status": "validated"
       },
@@ -6642,17 +7656,22 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "schematic.stern.star-gazer.1980"
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
+                "schematic.stern.star-gazer.1980",
+                "photo.star-gazer.factory-harness-a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.591226,
-            "y": 0.491006
+            "x": 0.312798,
+            "y": 0.568162
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -6682,13 +7701,17 @@
       "label": "Bonus 7K",
       "physical": {
         "location": "bonus star insert at the centre of the playfield",
-        "notes": "Chart row 'BONUS 7K' on transistor Q48 (MCR106-1), connector LDA J3-16, wire R-B."
+        "notes": "Chart row 'BONUS 7K' on transistor Q48 (MCR106-1), connector LDA J3-16, wire R-B. The twelve bonus lamps run clockwise from 1K at the front of the star to 7K at the rear. The inserts carry no numbers. Two builders wrote the chart's connector pins at them in that order. On a machine with its factory harness, the wire colours read at the twelve sockets fit that order best: eight base colours match the chart, against three for the next best of the 24 possible arrangements. The retained table has the star turned by half, with 1K at the rear, so its light for this lamp stands at the opposite insert. One wire matches there.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template",
+          "photo.star-gazer.factory-harness-a"
         ],
         "status": "validated"
       },
@@ -6699,17 +7722,22 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "schematic.stern.star-gazer.1980"
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
+                "schematic.stern.star-gazer.1980",
+                "photo.star-gazer.factory-harness-a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.452033,
-            "y": 0.606768
+            "x": 0.452077,
+            "y": 0.451491
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -6739,13 +7767,17 @@
       "label": "Bonus 11K",
       "physical": {
         "location": "bonus star insert at the centre of the playfield",
-        "notes": "Chart row 'BONUS 11K' on transistor Q37 (MCR106-1), connector LDA J3-23, wire W."
+        "notes": "Chart row 'BONUS 11K' on transistor Q37 (MCR106-1), connector LDA J3-23, wire W. The twelve bonus lamps run clockwise from 1K at the front of the star to 7K at the rear. The inserts carry no numbers. Two builders wrote the chart's connector pins at them in that order. On a machine with its factory harness, the wire colours read at the twelve sockets fit that order best: eight base colours match the chart, against three for the next best of the 24 possible arrangements. The retained table has the star turned by half, with 1K at the rear, so its light for this lamp stands at the opposite insert. One wire matches there.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template",
+          "photo.star-gazer.factory-harness-a"
         ],
         "status": "validated"
       },
@@ -6756,17 +7788,22 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "schematic.stern.star-gazer.1980"
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
+                "schematic.stern.star-gazer.1980",
+                "photo.star-gazer.factory-harness-a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.312388,
-            "y": 0.490196
+            "x": 0.590599,
+            "y": 0.568514
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -6796,14 +7833,17 @@
       "label": "Spinner and bank 1500",
       "physical": {
         "location": "spinner and bank value chart in the red banner left of centre",
-        "notes": "Chart row 'SPINNER & BANK 1500' on transistor Q32 (2N5060), connector LDA J3-27, wire O-W."
+        "notes": "Chart row 'SPINNER & BANK 1500' on transistor Q32 (2N5060), connector LDA J3-27, wire O-W.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -6814,6 +7854,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -6854,14 +7898,17 @@
       "label": "Spinner and bank 3500",
       "physical": {
         "location": "spinner and bank value chart in the red banner left of centre",
-        "notes": "Chart row 'SPINNER & BANK 3500' on transistor Q20 (2N5060), connector LDA J1-13, wire W-BLU."
+        "notes": "Chart row 'SPINNER & BANK 3500' on transistor Q20 (2N5060), connector LDA J1-13, wire W-BLU.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -6872,6 +7919,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -6909,17 +7960,21 @@
       },
       "id": "lamp.left-b-3-star-roll-over",
       "kind": "lamp",
-      "label": "Left B 3 star roll-over",
+      "label": "Left star lites right spinner, rear",
       "physical": {
-        "location": "star roll-over lane arrow in the left and right lower lanes",
-        "notes": "Chart row 'L. B 3 STAR ROLL-OVER' on transistor Q42 (MCR106-1), connector LDA J3-21, wire B-G. The retained table lights a second bulb with the same lamp number in the opposite lane, and the art draws the arrow in both lanes; the chart gives no bulb counts and circuits 31 and 47 may be further lane bulbs, so both lights are kept as observed placements and no quantity is stated."
+        "location": "insert beside the left star roll-over button, printed LITE RIGHT SPINNER, rear one of two",
+        "notes": "Chart row 'L. B 3 STAR ROLL-OVER' on transistor Q42 (MCR106-1), connector LDA J3-21, wire B-G. The chart names this row L. B 3 STAR ROLL-OVER: the third insert from the front. Four inserts stand beside each star. They chase 57, 41 with 47, 25, 9 with 31 and back, from the rear to the front. A star rolled over while 41 with 47 or 9 with 31 is lit lights the spinner printed on its insert, and the ROM flashes that insert alone: 41 for the left star, 47 or 31 for the right one. While 25 or 57 is lit, the star spots the next zodiac target.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "runtime.star-gazer.lamp-probe",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -6930,31 +7985,21 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
             "x": 0.337136,
             "y": 0.75534
-          },
-          {
-            "id": "lamp.left-b-3-star-roll-over.emitter-2",
-            "provenance": {
-              "source_refs": [
-                "vpx-table.star-gazer.v2-0-0",
-                "schematic.stern.star-gazer.1980"
-              ],
-              "status": "observed"
-            },
-            "role": "emitter",
-            "space": "playfield",
-            "x": 0.567929,
-            "y": 0.755422
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -6971,7 +8016,7 @@
         },
         {
           "namespace": "manual.address",
-          "value": "Q46"
+          "value": "Q41"
         }
       ],
       "availability": "used",
@@ -6979,31 +8024,39 @@
         "device": 42,
         "group": "pinmame.output.lamp"
       },
-      "id": "lamp.zodiac-target-4000",
+      "id": "lamp.zodiac-target-3000",
       "kind": "lamp",
-      "label": "Zodiac target 4000",
+      "label": "Zodiac target 3000",
       "physical": {
         "location": "zodiac target value column at the upper centre, beside the raven art",
-        "notes": "Chart row 'ZODIAC TARGET 4000' on transistor Q46 (2N5060), connector LDA J3-18, wire R-BLU."
+        "notes": "Chart row 'ZODIAC TARGET 3000' on transistor Q41 (MCR106-1), connector LDA J3-20, wire G-B. With this lamp lit the ROM scores 3,000 per zodiac target, which names the chart row. The four value lamps step 10, 26, 42, 58, one each time the zodiac is completed. The pattern of the neighbouring addresses would give public 42 Q46 and public 58 Q41; this pair is crossed like 24 and 25.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "runtime.star-gazer.lamp-probe",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
       "spatial": {
         "placements": [
           {
-            "id": "lamp.zodiac-target-4000.emitter-1",
+            "id": "lamp.zodiac-target-3000.emitter-1",
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7011,13 +8064,13 @@
             "y": 0.199268
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
-        "drive_connection": "LDA J3-18",
-        "drive_wire": "R-BLU",
-        "driver_transistor": "Q46 (2N5060)"
+        "drive_connection": "LDA J3-20",
+        "drive_wire": "G-B",
+        "driver_transistor": "Q41 (MCR106-1)"
       }
     },
     {
@@ -7041,13 +8094,16 @@
       "label": "Bonus 24,000",
       "physical": {
         "location": "bonus star insert at the centre of the playfield",
-        "notes": "Chart row 'BONUS 24,000' on transistor Q40 (MCR106-1), connector LDA J2-9, wire GREY."
+        "notes": "Chart row 'BONUS 24,000' on transistor Q40 (MCR106-1), connector LDA J2-9, wire GREY.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -7058,9 +8114,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7068,7 +8128,7 @@
             "y": 0.502202
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -7098,13 +8158,16 @@
       "label": "Bonus multiplier 3X",
       "physical": {
         "location": "bonus multiplier column in the lower centre",
-        "notes": "Chart row '3 X' on transistor Q39 (2N5060), connector LDA J2-4, wire PUR-B."
+        "notes": "Chart row '3 X' on transistor Q39 (2N5060), connector LDA J2-4, wire PUR-B.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -7115,9 +8178,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7125,7 +8192,7 @@
             "y": 0.728625
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -7208,13 +8275,16 @@
       "label": "Right outlane lite",
       "physical": {
         "location": "right outlane insert",
-        "notes": "Chart row 'R. OUT L' on transistor Q30 (2N5060), connector LDA J2-6, wire Y. The chart's second copy on schematic PDF page 4 prints the pin of this row as a bold glyph that reads 5, where the copy on page 2 prints 6; the lamp-driver schematic on page 4 draws pin 6 at Q30, so pin 6 is recorded (a wiring-detail disagreement between two copies of one table)."
+        "notes": "Chart row 'R. OUT L' on transistor Q30 (2N5060), connector LDA J2-6, wire Y. The chart's second copy on schematic PDF page 4 prints the pin of this row as a bold glyph that reads 5, where the copy on page 2 prints 6; the lamp-driver schematic on page 4 draws pin 6 at Q30, so pin 6 is recorded (a wiring-detail disagreement between two copies of one table).",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -7225,9 +8295,14 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7235,7 +8310,7 @@
             "y": 0.645155
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -7262,17 +8337,46 @@
       },
       "id": "lamp.left-b-3-star-roll-lamp",
       "kind": "lamp",
-      "label": "Left B 3 star roll lamp",
+      "label": "Right star lites left spinner, rear",
       "physical": {
-        "location": "unknown",
-        "notes": "Chart row 'L. B 3 STAR ROLL' on transistor Q31 (2N5060), connector LDA J2-2, wire B. No retained source places this lamp. The chart lists it as a circuit, the table binds no light to it, and the retained ROM drives it in lockstep with public 41 in play. Whether it is the opposite-side bulb of that lane arrow or something else is not settled, so it carries no placement."
+        "location": "insert beside the right star roll-over button, printed LITE LEFT SPINNER, rear one of two",
+        "notes": "Chart row 'L. B 3 STAR ROLL' on transistor Q31 (2N5060), connector LDA J2-2, wire B. The chart names this row L. B 3 STAR ROLL: the third insert from the front. The retained table has no lamp 47 and lights this insert with lamp 41. Four inserts stand beside each star. They chase 57, 41 with 47, 25, 9 with 31 and back, from the rear to the front. A star rolled over while 41 with 47 or 9 with 31 is lit lights the spinner printed on its insert, and the ROM flashes that insert alone: 41 for the left star, 47 or 31 for the right one. While 25 or 57 is lit, the star spots the next zodiac target.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
-          "runtime.star-gazer.harness"
+          "vpx-script.star-gazer.v2-0-0",
+          "vpx-table.star-gazer.v2-0-0",
+          "runtime.star-gazer.harness",
+          "runtime.star-gazer.lamp-probe",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
-        "status": "observed"
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.left-b-3-star-roll-lamp.emitter-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
+                "schematic.stern.star-gazer.1980"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.567929,
+            "y": 0.755422
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -7302,14 +8406,17 @@
       "label": "Virgo",
       "physical": {
         "location": "playfield insert beside the Virgo constellation art",
-        "notes": "Chart row 'VIRGO' on transistor Q57 (2N5060), connector LDA J3-1, wire R-G. Closing switch 18 in play lights this lamp in the retained gameplay run."
+        "notes": "Chart row 'VIRGO' on transistor Q57 (2N5060), connector LDA J3-1, wire R-G. Closing switch 18 in play lights this lamp in the retained gameplay run.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -7320,6 +8427,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -7360,14 +8471,17 @@
       "label": "Capricorn",
       "physical": {
         "location": "playfield insert beside the Capricorn constellation art",
-        "notes": "Chart row 'CAPRICORN' on transistor Q50 (2N5060), connector LDA J3-12, wire G-R. Closing switch 31 in play lights this lamp in the retained gameplay run."
+        "notes": "Chart row 'CAPRICORN' on transistor Q50 (2N5060), connector LDA J3-12, wire G-R. Closing switch 31 in play lights this lamp in the retained gameplay run.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -7378,6 +8492,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -7418,14 +8536,17 @@
       "label": "Taurus",
       "physical": {
         "location": "playfield insert beside the Taurus constellation art",
-        "notes": "Chart row 'TAURUS' on transistor Q51 (2N5060), connector LDA J3-15, wire W-B. Closing switch 40 in play lights this lamp in the retained gameplay run."
+        "notes": "Chart row 'TAURUS' on transistor Q51 (2N5060), connector LDA J3-15, wire W-B. Closing switch 40 in play lights this lamp in the retained gameplay run.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -7436,6 +8557,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -7476,13 +8601,17 @@
       "label": "Bonus 4K",
       "physical": {
         "location": "bonus star insert at the centre of the playfield",
-        "notes": "Chart row 'BONUS 4K' on transistor Q54 (MCR106-1), connector LDA J3-11, wire W-BLU."
+        "notes": "Chart row 'BONUS 4K' on transistor Q54 (MCR106-1), connector LDA J3-11, wire W-BLU. The twelve bonus lamps run clockwise from 1K at the front of the star to 7K at the rear. The inserts carry no numbers. Two builders wrote the chart's connector pins at them in that order. On a machine with its factory harness, the wire colours read at the twelve sockets fit that order best: eight base colours match the chart, against three for the next best of the 24 possible arrangements. The retained table has the star turned by half, with 1K at the rear, so its light for this lamp stands at the opposite insert. One wire matches there.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template",
+          "photo.star-gazer.factory-harness-a"
         ],
         "status": "validated"
       },
@@ -7493,17 +8622,22 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "schematic.stern.star-gazer.1980"
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
+                "schematic.stern.star-gazer.1980",
+                "photo.star-gazer.factory-harness-a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.612917,
-            "y": 0.529574
+            "x": 0.288704,
+            "y": 0.528765
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -7533,13 +8667,17 @@
       "label": "Bonus 8K",
       "physical": {
         "location": "bonus star insert at the centre of the playfield",
-        "notes": "Chart row 'BONUS 8K' on transistor Q55 (MCR106-1), connector LDA J3-9, wire O."
+        "notes": "Chart row 'BONUS 8K' on transistor Q55 (MCR106-1), connector LDA J3-9, wire O. The twelve bonus lamps run clockwise from 1K at the front of the star to 7K at the rear. The inserts carry no numbers. Two builders wrote the chart's connector pins at them in that order. On a machine with its factory harness, the wire colours read at the twelve sockets fit that order best: eight base colours match the chart, against three for the next best of the 24 possible arrangements. The retained table has the star turned by half, with 1K at the rear, so its light for this lamp stands at the opposite insert. One wire matches there.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template",
+          "photo.star-gazer.factory-harness-a"
         ],
         "status": "validated"
       },
@@ -7550,17 +8688,22 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "schematic.stern.star-gazer.1980"
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
+                "schematic.stern.star-gazer.1980",
+                "photo.star-gazer.factory-harness-a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.371306,
-            "y": 0.596187
+            "x": 0.531735,
+            "y": 0.462333
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -7590,13 +8733,17 @@
       "label": "Bonus 12K",
       "physical": {
         "location": "bonus star insert at the centre of the playfield",
-        "notes": "Chart row 'BONUS 12K' on transistor Q60 (MCR106-1), connector LDA J3-3, wire G."
+        "notes": "Chart row 'BONUS 12K' on transistor Q60 (MCR106-1), connector LDA J3-3, wire G. The twelve bonus lamps run clockwise from 1K at the front of the star to 7K at the rear. The inserts carry no numbers. Two builders wrote the chart's connector pins at them in that order. On a machine with its factory harness, the wire colours read at the twelve sockets fit that order best: eight base colours match the chart, against three for the next best of the 24 possible arrangements. The retained table has the star turned by half, with 1K at the rear, so its light for this lamp stands at the opposite insert. One wire matches there.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template",
+          "photo.star-gazer.factory-harness-a"
         ],
         "status": "validated"
       },
@@ -7607,17 +8754,22 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "schematic.stern.star-gazer.1980"
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
+                "schematic.stern.star-gazer.1980",
+                "photo.star-gazer.factory-harness-a"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.371429,
-            "y": 0.462124
+            "x": 0.531421,
+            "y": 0.596324
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -7647,14 +8799,17 @@
       "label": "Spinner and bank 2000",
       "physical": {
         "location": "spinner and bank value chart in the red banner left of centre",
-        "notes": "Chart row 'SPINNER & BANK 2000' on transistor Q59 (2N5060), connector LDA J3-4, wire R-W."
+        "notes": "Chart row 'SPINNER & BANK 2000' on transistor Q59 (2N5060), connector LDA J3-4, wire R-W.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -7665,6 +8820,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -7705,14 +8865,17 @@
       "label": "Spinner and bank 4000",
       "physical": {
         "location": "spinner and bank value chart in the red banner left of centre",
-        "notes": "Chart row 'SPINNER & BANK 4000' on transistor Q58 (2N5060), connector LDA J3-2, wire Y-BLU."
+        "notes": "Chart row 'SPINNER & BANK 4000' on transistor Q58 (2N5060), connector LDA J3-2, wire Y-BLU.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -7723,6 +8886,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
               "status": "validated"
@@ -7760,17 +8927,21 @@
       },
       "id": "lamp.left-right-b-4-star-roll-over",
       "kind": "lamp",
-      "label": "Left right B 4 star roll-over",
+      "label": "Stars spot zodiac target, rear, both sides",
       "physical": {
-        "location": "star roll-over lane arrow in the left and right lower lanes",
-        "notes": "Chart row 'L. R B 4 STAR ROLL-OVER' on transistor Q56 (MCR106-1), connector LDA J3-10, wire GREY-B. The retained table lights a second bulb with the same lamp number in the opposite lane, and the art draws the arrow in both lanes; the chart gives no bulb counts and circuits 31 and 47 may be further lane bulbs, so both lights are kept as observed placements and no quantity is stated."
+        "location": "insert beside each star roll-over button, printed SPOT ZODIAC TARGET, rear one of two",
+        "notes": "Chart row 'L. R B 4 STAR ROLL-OVER' on transistor Q56 (MCR106-1), connector LDA J3-10, wire GREY-B. The chart names this row L. R B 4 STAR ROLL-OVER: the fourth insert from the front, left and right. One pin feeds one bulb at each star. Four inserts stand beside each star. They chase 57, 41 with 47, 25, 9 with 31 and back, from the rear to the front. A star rolled over while 41 with 47 or 9 with 31 is lit lights the spinner printed on its insert, and the ROM flashes that insert alone: 41 for the left star, 47 or 31 for the right one. While 25 or 57 is lit, the star spots the next zodiac target.",
+        "quantity": 2
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
           "vpx-table.star-gazer.v2-0-0",
-          "runtime.star-gazer.harness"
+          "runtime.star-gazer.harness",
+          "runtime.star-gazer.lamp-probe",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -7781,9 +8952,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7795,9 +8970,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7805,7 +8984,7 @@
             "y": 0.733705
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -7822,7 +9001,7 @@
         },
         {
           "namespace": "manual.address",
-          "value": "Q41"
+          "value": "Q46"
         }
       ],
       "availability": "used",
@@ -7830,31 +9009,39 @@
         "device": 58,
         "group": "pinmame.output.lamp"
       },
-      "id": "lamp.zodiac-target-3000",
+      "id": "lamp.zodiac-target-4000",
       "kind": "lamp",
-      "label": "Zodiac target 3000",
+      "label": "Zodiac target 4000",
       "physical": {
         "location": "zodiac target value column at the upper centre, beside the raven art",
-        "notes": "Chart row 'ZODIAC TARGET 3000' on transistor Q41 (MCR106-1), connector LDA J3-20, wire G-B."
+        "notes": "Chart row 'ZODIAC TARGET 4000' on transistor Q46 (2N5060), connector LDA J3-18, wire R-BLU. With this lamp lit the ROM scores 4,000 per zodiac target, which names the chart row. The four value lamps step 10, 26, 42, 58, one each time the zodiac is completed. The pattern of the neighbouring addresses would give public 42 Q46 and public 58 Q41; this pair is crossed like 24 and 25.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "runtime.star-gazer.lamp-probe",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
       "spatial": {
         "placements": [
           {
-            "id": "lamp.zodiac-target-3000.emitter-1",
+            "id": "lamp.zodiac-target-4000.emitter-1",
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7862,13 +9049,13 @@
             "y": 0.22305
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
-        "drive_connection": "LDA J3-20",
-        "drive_wire": "G-B",
-        "driver_transistor": "Q41 (MCR106-1)"
+        "drive_connection": "LDA J3-18",
+        "drive_wire": "R-BLU",
+        "driver_transistor": "Q46 (2N5060)"
       }
     },
     {
@@ -7892,13 +9079,17 @@
       "label": "Left spinner lite",
       "physical": {
         "location": "insert beside the left spinner",
-        "notes": "Chart row 'L. SPINNER LITE' on transistor Q52 (2N5060), connector LDA J2-5, wire B-Y."
+        "notes": "Chart row 'L. SPINNER LITE' on transistor Q52 (2N5060), connector LDA J2-5, wire B-Y.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "runtime.star-gazer.lamp-probe",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -7909,9 +9100,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7919,7 +9114,7 @@
             "y": 0.381018
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -7949,13 +9144,16 @@
       "label": "Bonus multiplier 4X",
       "physical": {
         "location": "bonus multiplier column in the lower centre",
-        "notes": "Chart row '4 X' on transistor Q53 (2N5060), connector LDA J2-3, wire B-W."
+        "notes": "Chart row '4 X' on transistor Q53 (2N5060), connector LDA J2-3, wire B-W.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -7966,9 +9164,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7976,7 +9178,7 @@
             "y": 0.757833
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -8059,13 +9261,16 @@
       "label": "Left outlane lite",
       "physical": {
         "location": "left outlane insert",
-        "notes": "Chart row 'L OUT L' on transistor Q43 (2N5060), connector LDA J2-7, wire BLU-W."
+        "notes": "Chart row 'L OUT L' on transistor Q43 (2N5060), connector LDA J2-7, wire BLU-W.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "schematic.stern.star-gazer.1980",
           "vpx-script.star-gazer.v2-0-0",
-          "vpx-table.star-gazer.v2-0-0"
+          "vpx-table.star-gazer.v2-0-0",
+          "photo.star-gazer.harness-maker-lamp-key",
+          "photo.star-gazer.rebuild-lamp-template"
         ],
         "status": "validated"
       },
@@ -8076,9 +9281,13 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "photo.star-gazer.harness-maker-lamp-key",
                 "schematic.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8086,7 +9295,7 @@
             "y": 0.645213
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Lamp Driver module LDA-100 (parts list B-431)",
@@ -8187,15 +9396,17 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "manual.stern.star-gazer.1980",
-                "drawing-callouts.star-gazer.2026-10-02"
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
+                "manual.stern.star-gazer.1980"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.741528,
-            "y": 0.687607
+            "x": 0.752,
+            "y": 0.689
           }
         ],
         "status": "validated"
@@ -8230,7 +9441,7 @@
       "label": "Left slingshot",
       "physical": {
         "location": "Left slingshot",
-        "notes": "Printed self-test number 01, which is also the driver transistor position Q1; the printed number is a test order and a driver position, not a public address, and the retained ROM pairs it with this public address. Fired by switch 16. The manual's test list calls its position 1, LEFT SLING-SHOT. The factory drawing (Stern_1980_Star_Gazer_Manual.pdf PDF 21, printed 20) draws callout 1 without a leader beside a part 0.104 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed self-test number 01, which is also the driver transistor position Q1; the printed number is a test order and a driver position, not a public address, and the retained ROM pairs it with this public address. Fired by switch 16. The manual's test list calls its position 1, LEFT SLING-SHOT. The factory drawing (Stern_1980_Star_Gazer_Manual.pdf PDF 21, printed 20) draws callout 1 without a leader beside a part 0.115 normalized from it, beyond the 0.07 limit; the drawing therefore does not confirm this placement, which the photographs validate.",
         "part_number": "J-26-1200"
       },
       "provenance": {
@@ -8248,17 +9459,20 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
                 "manual.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.161104,
-            "y": 0.688036
+            "x": 0.148,
+            "y": 0.688
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid Driver / Voltage Regulator module SDU A3",
@@ -8309,8 +9523,9 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "manual.stern.star-gazer.1980",
-                "drawing-callouts.star-gazer.2026-10-02"
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
+                "manual.stern.star-gazer.1980"
               ],
               "status": "validated"
             },
@@ -8352,7 +9567,7 @@
       "label": "Right drop bank reset",
       "physical": {
         "location": "Right drop bank reset",
-        "notes": "Printed self-test number 06, which is also the driver transistor position Q6; the printed number is a test order and a driver position, not a public address, and the retained ROM pairs it with this public address. Resets drop targets 28, 29 and 30. The manual's list calls its position 6, RIGHT DROP BANK. It is placed on the bank's middle target because the coil is a hidden assembly behind the bank. The factory drawing (Stern_1980_Star_Gazer_Manual.pdf PDF 21, printed 20) draws callout 6 without a leader beside a part 0.114 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed self-test number 06, which is also the driver transistor position Q6; the printed number is a test order and a driver position, not a public address, and the retained ROM pairs it with this public address. Resets drop targets 28, 29 and 30. The manual's list calls its position 6, RIGHT DROP BANK. It is placed on the bank's middle target because the coil is a hidden assembly behind the bank. The factory drawing (Stern_1980_Star_Gazer_Manual.pdf PDF 21, printed 20) draws callout 6 without a leader beside a part 0.114 normalized from it, beyond the 0.07 limit; the drawing therefore does not confirm this placement, which the photographs validate.",
         "part_number": "B-27-2300"
       },
       "provenance": {
@@ -8371,9 +9586,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
                 "manual.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -8381,7 +9598,7 @@
             "y": 0.338482
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid Driver / Voltage Regulator module SDU A3",
@@ -8431,8 +9648,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "manual.stern.star-gazer.1980",
-                "drawing-callouts.star-gazer.2026-10-02"
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "manual.stern.star-gazer.1980"
               ],
               "status": "validated"
             },
@@ -8529,7 +9748,7 @@
       "label": "Left drop bank reset",
       "physical": {
         "location": "Left drop bank reset",
-        "notes": "Printed self-test number 04, which is also the driver transistor position Q4; the printed number is a test order and a driver position, not a public address, and the retained ROM pairs it with this public address. Resets drop targets 22, 23 and 24. The manual's list calls its position 4, LEFT DROP TARGET. The playfield sheet draws it on connector A3J1 pin 5, and the solenoid sheet shows pins 5, 2 and 3 of J1 on it. It is placed on the bank's middle target because the coil is a hidden assembly behind the bank. The factory drawing (Stern_1980_Star_Gazer_Manual.pdf PDF 21, printed 20) draws callout 4 without a leader beside a part 0.134 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed self-test number 04, which is also the driver transistor position Q4; the printed number is a test order and a driver position, not a public address, and the retained ROM pairs it with this public address. Resets drop targets 22, 23 and 24. The manual's list calls its position 4, LEFT DROP TARGET. The playfield sheet draws it on connector A3J1 pin 5, and the solenoid sheet shows pins 5, 2 and 3 of J1 on it. It is placed on the bank's middle target because the coil is a hidden assembly behind the bank. The factory drawing (Stern_1980_Star_Gazer_Manual.pdf PDF 21, printed 20) draws callout 4 without a leader beside a part 0.131 normalized from it, beyond the 0.07 limit; the drawing therefore does not confirm this placement, which the photographs validate.",
         "part_number": "B-27-2300"
       },
       "provenance": {
@@ -8548,9 +9767,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.rebuild-underside",
                 "manual.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -8558,7 +9780,7 @@
             "y": 0.495456
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid Driver / Voltage Regulator module SDU A3",
@@ -8608,8 +9830,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "manual.stern.star-gazer.1980",
-                "drawing-callouts.star-gazer.2026-10-02"
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "manual.stern.star-gazer.1980"
               ],
               "status": "validated"
             },
@@ -8767,8 +9991,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
-                "manual.stern.star-gazer.1980",
-                "drawing-callouts.star-gazer.2026-10-02"
+                "photo.star-gazer.harness-maker-rear",
+                "photo.star-gazer.original-board-rear",
+                "photo.star-gazer.rebuild-underside",
+                "manual.stern.star-gazer.1980"
               ],
               "status": "validated"
             },
@@ -8810,7 +10036,7 @@
       "label": "Outhole kicker",
       "physical": {
         "location": "Outhole kicker",
-        "notes": "Printed self-test number 10, which is also the driver transistor position Q10; the printed number is a test order and a driver position, not a public address, and the retained ROM pairs it with this public address. Kicks the ball from the outhole to the shooter lane. The ROM fires it while switch 33 is closed after a credit starts a game and again after a drain. The factory drawing (Stern_1980_Star_Gazer_Manual.pdf PDF 21, printed 20) draws callout 10 without a leader beside a part 0.093 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed self-test number 10, which is also the driver transistor position Q10; the printed number is a test order and a driver position, not a public address, and the retained ROM pairs it with this public address. Kicks the ball from the outhole to the shooter lane. The ROM fires it while switch 33 is closed after a credit starts a game and again after a drain. The factory drawing (Stern_1980_Star_Gazer_Manual.pdf PDF 21, printed 20) draws callout 10 without a leader beside a part 0.093 normalized from it, beyond the 0.07 limit; the drawing therefore does not confirm this placement, which the photographs validate.",
         "part_number": "JX-26-1200"
       },
       "provenance": {
@@ -8832,9 +10058,10 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
                 "manual.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -8842,7 +10069,7 @@
             "y": 0.944595
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Solenoid Driver / Voltage Regulator module SDU A3",
@@ -9229,7 +10456,7 @@
       "label": "Right lower flipper dual-winding coil",
       "physical": {
         "location": "Right flipper assembly",
-        "notes": "The lower flippers are hard-wired dual-winding circuits (a J-25-475/34-4500 assembly each) gated by the flipper enable relay (public 19). PinMAME publishes the generic lower-right flipper callback at 46 while the right button is held with the relay raised, and also sets 45 (PinMAME's sLRFlipPow bit) in the same press; PinMAME fabricates both bits together for a cabinet-wired flipper, only 46 is an addressable output in the controller profile, and which physical winding 45 stands for is not settled by any source here. The factory drawing (Stern_1980_Star_Gazer_Manual.pdf PDF 21, printed 20) draws callout 15 without a leader beside a part 0.071 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "The lower flippers are hard-wired dual-winding circuits (a J-25-475/34-4500 assembly each) gated by the flipper enable relay (public 19). PinMAME publishes the generic lower-right flipper callback at 46 while the right button is held with the relay raised, and also sets 45 (PinMAME's sLRFlipPow bit) in the same press; PinMAME fabricates both bits together for a cabinet-wired flipper, only 46 is an addressable output in the controller profile, and which physical winding 45 stands for is not settled by any source here. The factory drawing (Stern_1980_Star_Gazer_Manual.pdf PDF 21, printed 20) draws callout 15 without a leader beside a part 0.071 normalized from it, beyond the 0.07 limit; the drawing therefore does not confirm this placement, which the photographs validate.",
         "part_number": "J-25-475/34-4500"
       },
       "provenance": {
@@ -9249,9 +10476,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
                 "manual.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -9259,7 +10489,7 @@
             "y": 0.833556
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Hard-wired flipper circuit gated by output 19",
@@ -9294,7 +10524,7 @@
       "label": "Left lower flipper dual-winding coil",
       "physical": {
         "location": "Left flipper assembly",
-        "notes": "The lower flippers are hard-wired dual-winding circuits (a J-25-475/34-4500 assembly each) gated by the flipper enable relay (public 19). PinMAME publishes the generic lower-left flipper callback at 48 while the left button is held with the relay raised, and also sets 47 (PinMAME's sLLFlipPow bit) in the same press; PinMAME fabricates both bits together for a cabinet-wired flipper, only 48 is an addressable output in the controller profile, and which physical winding 47 stands for is not settled by any source here. The factory drawing (Stern_1980_Star_Gazer_Manual.pdf PDF 21, printed 20) draws callout 15 without a leader beside a part 0.165 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "The lower flippers are hard-wired dual-winding circuits (a J-25-475/34-4500 assembly each) gated by the flipper enable relay (public 19). PinMAME publishes the generic lower-left flipper callback at 48 while the left button is held with the relay raised, and also sets 47 (PinMAME's sLLFlipPow bit) in the same press; PinMAME fabricates both bits together for a cabinet-wired flipper, only 48 is an addressable output in the controller profile, and which physical winding 47 stands for is not settled by any source here. The factory drawing (Stern_1980_Star_Gazer_Manual.pdf PDF 21, printed 20) draws callout 15 without a leader beside a part 0.165 normalized from it, beyond the 0.07 limit; the drawing therefore does not confirm this placement, which the photographs validate.",
         "part_number": "J-25-475/34-4500"
       },
       "provenance": {
@@ -9314,9 +10544,12 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.star-gazer.v2-0-0",
+                "photo.star-gazer.harness-maker-front",
+                "photo.star-gazer.original-board-front",
+                "photo.star-gazer.rebuild-underside",
                 "manual.stern.star-gazer.1980"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -9324,7 +10557,7 @@
             "y": 0.833556
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "Hard-wired flipper circuit gated by output 19",
@@ -9637,6 +10870,15 @@
           "reviewed": true,
           "sha256": "20bbb5ed60682c8549673ad50510583048ffcf30e27498e2d186db32fb926ae2",
           "transcribed_by": "curator, read from the rendered page"
+        },
+        {
+          "id": "excerpt.star-gazer.general-illumination",
+          "locator": "PDF page 1, transformer schematic 12B-16B-6A, general-illumination pins of J1, J2 and J3; PDF page 2, GEN. ILLUM; and the bulbs counted on the cited photographs",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.star-gazer.1980/general-illumination.md",
+          "reviewed": true,
+          "sha256": "48e5562860a3c511fb7705f3855833ed8554335ad593e6005c70908467e95535",
+          "transcribed_by": "curator, read from the rendered page"
         }
       ],
       "id": "schematic.stern.star-gazer.1980",
@@ -9722,7 +10964,7 @@
       "license": "NOASSERTION",
       "locator": "2026-10-02 factory location-drawing callout check of the manual's switch drawing (PDF 19, printed 18) and solenoid drawing (PDF 21, printed 20): every callout transcribed independently on gridded tiles of the retained renders, one verifier correction recorded with its reason, per-page control and callout fits; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). Reads and overlays are retained under review-artifacts with a pinned manifest.",
       "rights": "NOASSERTION",
-      "sha256": "140af98d7300bfba067907e0fa3e24dfee3230bba0d018f2cef0cff0e66f8210",
+      "sha256": "513d6151f06a11a668c1bb20b0c1cf438510f10e695f97a46ba2f0a0ce419066",
       "uri": "internal:tools/seeds/stern/star-gazer-1980-callouts.json"
     },
     {
@@ -9734,6 +10976,216 @@
       "revision": "8371478a7640f1896dcdf565aed340dc5df989ba",
       "sha256": "9fab94a16b8819e2a38b2fbb8d28d1ae68c7f8fd65a93ca94985ee5fdccd732d",
       "uri": "internal:evidence/runtime/by35/star-gazer-1980-harness.json"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.star-gazer.lamp-probe",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "Two more pinned LibPinMAME runs of stargzr from empty NVRAM: four rounds of the twelve zodiac targets, whose scores name the lit target-value lamp, and repeated star roll-overs while the inserts beside them chase.",
+      "revision": "8371478a7640f1896dcdf565aed340dc5df989ba",
+      "sha256": "8580ccc3ecaa7e7e9a9333e5637e9a260cd42deafb24cd5e9379e2c3e8591b00",
+      "uri": "internal:evidence/runtime/by35/star-gazer-1980-lamp-probe.json"
+    },
+    {
+      "acquired_at": "2026-12-24T20:29:08Z",
+      "attribution": "Pinside user Mk1Mod0",
+      "excerpts": [
+        {
+          "id": "excerpt.star-gazer.photo-register",
+          "locator": "Whole photograph, with the five other pages of the photo register",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.star-gazer.1980/photo-register.md",
+          "reviewed": true,
+          "sha256": "0da6ef8927fa4cffa698e7c09c1333de3a44522d7968a30bfb1fded9e060eeea",
+          "transcribed_by": "curator, read from the rendered page"
+        }
+      ],
+      "id": "photo.star-gazer.harness-maker-front",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo of 2048x1536: the front of a playfield from below with every flat and bracket lamp socket fitted and no wires. Retained as external:pinmame-manuals/by-machine/stern.star-gazer.1980/photos/pinside/pinside_forum_4372112_9cf4342f3770.jpg.",
+      "original_filename": "pinside_forum_4372112_9cf4342f3770.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "ec8b743de455f911e51a5f574d5db875f4add47357e108e9c0ce35656678eb5b",
+      "uri": "https://pinside.com/pinball/forum/topic/star-gazer-harnesses-back-box-and-play-field#post-4372112"
+    },
+    {
+      "acquired_at": "2026-12-24T20:29:10Z",
+      "attribution": "Pinside user Mk1Mod0",
+      "id": "photo.star-gazer.harness-maker-rear",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo of 2048x1536: the rear of the same underside. Retained as external:pinmame-manuals/by-machine/stern.star-gazer.1980/photos/pinside/pinside_forum_4372112_c17c496200f5.jpg.",
+      "original_filename": "pinside_forum_4372112_c17c496200f5.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "ca14117b860dd9b9a9c9654c116f7ff16a218f085744af69680239b0520a4c40",
+      "uri": "https://pinside.com/pinball/forum/topic/star-gazer-harnesses-back-box-and-play-field#post-4372112"
+    },
+    {
+      "acquired_at": "2026-12-24T20:33:37Z",
+      "attribution": "Pinside user mnpinball",
+      "id": "photo.star-gazer.original-board-rear",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo of 1280x960: the rear of an original playfield from above, stripped, with its inserts and its old illumination bulbs still in the holes. Retained as external:pinmame-manuals/by-machine/stern.star-gazer.1980/photos/pinside/pinside_forum_336931_92a7ca5aa4e6.jpg.",
+      "original_filename": "pinside_forum_336931_92a7ca5aa4e6.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "a1ba1caa97dc0f5f75bbf03eec1f3756c66369906d7bce476b5bf6d20291d131",
+      "uri": "https://pinside.com/pinball/forum/topic/stargazer-reborn#post-336931"
+    },
+    {
+      "acquired_at": "2026-12-24T20:33:39Z",
+      "attribution": "Pinside user mnpinball",
+      "id": "photo.star-gazer.original-board-front",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo of 1280x960: the front of the same original playfield from above, stripped. Retained as external:pinmame-manuals/by-machine/stern.star-gazer.1980/photos/pinside/pinside_forum_336931_c7620b9d1525.jpg.",
+      "original_filename": "pinside_forum_336931_c7620b9d1525.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "4b01960f577fb443eeda74f181ca9674fe1a83dc2417c210a3067caff62a4346",
+      "uri": "https://pinside.com/pinball/forum/topic/stargazer-reborn#post-336931"
+    },
+    {
+      "acquired_at": "2026-12-24T20:42:31Z",
+      "attribution": "Pinside user Redketchup",
+      "id": "photo.star-gazer.rebuild-underside",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo of 1200x1600: the complete underside of a rebuilt machine with lamp sockets, switches and their wires, no mechanisms yet. Retained as external:pinmame-manuals/by-machine/stern.star-gazer.1980/photos/pinside/pinside_forum_2350257_56bb2306b79f.jpg.",
+      "original_filename": "pinside_forum_2350257_56bb2306b79f.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "7cf88d92431b04f865a0392acbb05ddfc5e0b9ac39fde88428df3a0a2dcfe72b",
+      "uri": "https://pinside.com/pinball/forum/topic/my-stargazer-crazy-project/page/3#post-2350257"
+    },
+    {
+      "acquired_at": "2026-12-24T20:29:23Z",
+      "attribution": "Pinside user Mk1Mod0",
+      "excerpts": [
+        {
+          "id": "excerpt.star-gazer.lamp-maps",
+          "locator": "Every connector pin printed on the photograph, compared with photo.star-gazer.rebuild-lamp-template",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.star-gazer.1980/lamp-maps.md",
+          "reviewed": true,
+          "sha256": "32f1c8f840d8a96676a2aaeda3fd2da1cf0e907e0ada5db7948bf476539091e5",
+          "transcribed_by": "curator, read from the rendered page"
+        }
+      ],
+      "id": "photo.star-gazer.harness-maker-lamp-key",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo of 768x1311: the harness maker's underside with the lamp-driver connector pin printed at every controlled socket and the general illumination wired in red and white. Retained as external:pinmame-manuals/by-machine/stern.star-gazer.1980/photos/pinside/pinside_forum_4389812_ceec88887ac6.jpg.",
+      "original_filename": "pinside_forum_4389812_ceec88887ac6.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "a1ee1a6679495137606f72290d3d3867ac5cb187ec945efe191ece949e5d9c62",
+      "uri": "https://pinside.com/pinball/forum/topic/star-gazer-harnesses-back-box-and-play-field/page/2#post-4389812"
+    },
+    {
+      "acquired_at": "2026-12-24T20:42:28Z",
+      "attribution": "Pinside user Redketchup",
+      "id": "photo.star-gazer.rebuild-lamp-template",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo of 1200x1600: a mirrored print of the playfield on which another builder wrote the lamp-driver connector pin of every insert. Retained as external:pinmame-manuals/by-machine/stern.star-gazer.1980/photos/pinside/pinside_forum_1139067_4aa26c995217.jpg.",
+      "original_filename": "pinside_forum_1139067_4aa26c995217.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "984f2e0f83132fb69a923e0b782a051b1352e6a6ffb0a0b9f1232469cbdbc378",
+      "uri": "https://pinside.com/pinball/forum/topic/my-stargazer-crazy-project#post-1139067"
+    },
+    {
+      "acquired_at": "2026-12-24T20:29:55Z",
+      "attribution": "Pinside user Fytr",
+      "excerpts": [
+        {
+          "id": "excerpt.star-gazer.factory-harness",
+          "locator": "The first three stand-up targets of the upper-right arch, at the lower edge of the photograph; the lamp sockets of the bonus star and of the two star roll-overs",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.star-gazer.1980/factory-harness.md",
+          "reviewed": true,
+          "sha256": "1e74ef96b8ee10625672e214c070fdc208f97436ccc2fcbbf56e0e27d866d77b",
+          "transcribed_by": "curator, read from the rendered page"
+        }
+      ],
+      "id": "photo.star-gazer.factory-harness-a",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo of 1536x2048: the complete underside of a machine with its factory harness. Retained as external:pinmame-manuals/by-machine/stern.star-gazer.1980/photos/pinside/pinside_forum_3501200_2153a07839af.jpg.",
+      "original_filename": "pinside_forum_3501200_2153a07839af.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "07dcac01e7560b6e71cd7550561b4606bcf867f36d83d5590293d1e6b5b79b9a",
+      "uri": "https://pinside.com/pinball/forum/topic/star-gazer-rising#post-3501200"
+    },
+    {
+      "acquired_at": "2026-12-24T20:29:53Z",
+      "attribution": "Pinside user PACMAN",
+      "id": "photo.star-gazer.factory-harness-b",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo of 2048x1536: the underside of another machine with its factory harness. Retained as external:pinmame-manuals/by-machine/stern.star-gazer.1980/photos/pinside/pinside_forum_4628658_de92b67d3aad.jpg.",
+      "original_filename": "pinside_forum_4628658_de92b67d3aad.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "6cd0d6d8c804d48e9a949f90706be438290d3816b160ee7bb73887adc166f84e",
+      "uri": "https://pinside.com/pinball/forum/topic/star-gazer-restoration-begins#post-4628658"
+    },
+    {
+      "acquired_at": "2026-12-24T20:33:24Z",
+      "attribution": "Pinside user PACMAN",
+      "id": "photo.star-gazer.factory-playfield",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo of 1536x2048: the same machine's worn original playfield from above with the plastics off and the slingshot bulbs in place. Retained as external:pinmame-manuals/by-machine/stern.star-gazer.1980/photos/pinside/pinside_forum_4615594_63637293cb0d.jpg.",
+      "original_filename": "pinside_forum_4615594_63637293cb0d.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "1311c19ad44f325763af57a54a675a3de7b8426ee03b6474c89aa9d7c2b5a1e8",
+      "uri": "https://pinside.com/pinball/forum/topic/star-gazer-restoration-begins#post-4615594"
+    },
+    {
+      "acquired_at": "2026-12-24T20:42:47Z",
+      "attribution": "Pinside user Redketchup",
+      "id": "photo.star-gazer.light-panel-back",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo of 2048x1536: the back of a rebuilt back-box light panel with two stapled illumination chains of 17 sockets each and five separate sockets. Retained as external:pinmame-manuals/by-machine/stern.star-gazer.1980/photos/pinside/pinside_forum_1180771_3c121174ef24.jpg.",
+      "original_filename": "pinside_forum_1180771_3c121174ef24.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "9c82877b01ec6ee303ea89ce0af636dcdcd1f3b0e0ee3073514aaaad8e21feea",
+      "uri": "https://pinside.com/pinball/forum/topic/my-stargazer-crazy-project/page/2#post-1180771"
+    },
+    {
+      "acquired_at": "2026-12-24T20:42:49Z",
+      "attribution": "Pinside user Redketchup",
+      "id": "photo.star-gazer.light-panel-front",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Pinside forum photo of 1600x1200: the front of the same panel in the back box with 34 bulbs and the five caption lamps. Retained as external:pinmame-manuals/by-machine/stern.star-gazer.1980/photos/pinside/pinside_forum_2496815_1e99e8636c33.jpg.",
+      "original_filename": "pinside_forum_2496815_1e99e8636c33.jpg",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "4c0f74402b58622fe048c525189be988cac9cae3e62f1b6e70af56dcdca32bbe",
+      "uri": "https://pinside.com/pinball/forum/topic/my-stargazer-crazy-project/page/5#post-2496815"
+    },
+    {
+      "acquired_at": "2026-12-24T20:29:55Z",
+      "attribution": "Pinside user Mk1Mod0",
+      "excerpts": [
+        {
+          "id": "excerpt.star-gazer.harness-maker-notes",
+          "locator": "Posts 4327221, 4372112, 4389812, 4393783 and 4444925",
+          "method": "manual",
+          "path": "evidence/excerpts/stern.star-gazer.1980/harness-maker-notes.md",
+          "reviewed": true,
+          "sha256": "5a18d488ab28144ddccd229530819ea61252ee3e81bd7aac4efa6265447d9bd3",
+          "transcribed_by": "curator, read from the rendered page"
+        }
+      ],
+      "id": "post.star-gazer.harness-maker-notes",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Posts 4327221, 4372112, 4389812, 4393783 and 4444925 of a maker of replacement harnesses who wired a bare Star Gazer playfield and back box and tested both. The text is retained in external:pinmame-manuals/by-machine/stern.star-gazer.1980/photos/pinside/captures.json.",
+      "original_filename": "captures.json",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "sha256": "57a4eadbc3dd02abf3e48101f2980a6d719c374e3e4c447fc3c6e0244eff185c",
+      "uri": "https://pinside.com/pinball/forum/topic/star-gazer-harnesses-back-box-and-play-field"
     }
   ]
 }

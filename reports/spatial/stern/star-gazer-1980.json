@@ -1,10 +1,47 @@
 {
   "callout_check": {
+    "beyond_limit": {
+      "device.left-drop-bank-reset.effect": {
+        "callout_offset": 0.1307,
+        "control_offset": 0.054,
+        "decided_by": "the photo register"
+      },
+      "device.left-flipper.effect": {
+        "callout_offset": 0.1652,
+        "control_offset": 0.0716,
+        "decided_by": "the photo register"
+      },
+      "device.left-slingshot.effect": {
+        "callout_offset": 0.1149,
+        "control_offset": 0.0107,
+        "decided_by": "the photo register"
+      },
+      "device.outhole-kicker.effect": {
+        "callout_offset": 0.0555,
+        "control_offset": 0.0933,
+        "decided_by": "the photo register"
+      },
+      "device.right-drop-bank-reset.effect": {
+        "callout_offset": 0.0819,
+        "control_offset": 0.114,
+        "decided_by": "the photo register"
+      },
+      "device.right-flipper.effect": {
+        "callout_offset": 0.0335,
+        "control_offset": 0.071,
+        "decided_by": "the photo register"
+      },
+      "switch.outhole.sensor": {
+        "callout_offset": 0.1165,
+        "control_offset": 0.1111,
+        "decided_by": "the photo register"
+      }
+    },
     "checked": 42,
     "excluded": {
       "switch.left-slingshot.sensor": "the factory switch drawing prints no number at the left slingshot",
-      "switch.libra-stand-up-target.sensor": "the switch is in an open conflict about which of the two arch targets it is; its placement is not promoted by this check",
-      "switch.scorpio-stand-up-target.sensor": "the switch is in an open conflict about which of the two arch targets it is; its placement is not promoted by this check"
+      "switch.libra-stand-up-target.sensor": "the factory drawing prints 19 and 20 at each other's target; the photo register validates the placement",
+      "switch.scorpio-stand-up-target.sensor": "the factory drawing prints 19 and 20 at each other's target; the photo register validates the placement"
     },
     "limit": 0.07,
     "pages": {
@@ -25,26 +62,3018 @@
     "y": "0=rear/backglass end, 1=apron end in player view"
   },
   "coverage": {
-    "missing": [
-      "spatial_placement",
-      "unresolved_conflicts"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
-  "definition_sha256": "a79c4c0621924568e4d970800c2c761c4956d6b5928db3d6e8f6d187314c71de",
-  "format": "pinmame-spatial-blockers",
+  "definition_sha256": "229d17f5b04c07504b0518f5048edd032117c81cdd61e89c762b11df9a2f209d",
+  "format": "pinmame-spatial-audit",
   "machine_id": "stern.star-gazer.1980",
   "not_applicable_counts": {
-    "cabinet_or_service": 18,
+    "cabinet_or_service": 21,
     "dip_switch": 32,
     "unused": 10
   },
-  "open_conflicts": [
-    "conflict.stand-up-switches-19-20-order"
-  ],
+  "open_conflicts": [],
+  "photo_register": {
+    "largest_offset": 0.0098,
+    "limit": 0.0125,
+    "open_holes": [
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "gi.rear-center",
+        "x": 0.386,
+        "y": 0.023
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "gi.rear-right",
+        "x": 0.858,
+        "y": 0.026
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "gi.rear-left-corner",
+        "x": 0.063,
+        "y": 0.034
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "gi.right-rear-corner",
+        "x": 0.923,
+        "y": 0.059
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "gi.left-rear-upper",
+        "x": 0.049,
+        "y": 0.118
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "gi.left-rear-lower",
+        "x": 0.069,
+        "y": 0.175
+      },
+      {
+        "page": "board-scan",
+        "part": "hole of the center spinner's leaf switch",
+        "x": 0.1,
+        "y": 0.218
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "gi.left-spinner",
+        "x": 0.065,
+        "y": 0.241
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "gi.right-below-pisces",
+        "x": 0.809,
+        "y": 0.263
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "gi.right-bank-rear",
+        "x": 0.731,
+        "y": 0.319
+      },
+      {
+        "page": "board-scan",
+        "part": "hole of the left spinner's leaf switch",
+        "x": 0.132,
+        "y": 0.335
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "gi.right-bank-front",
+        "x": 0.731,
+        "y": 0.357
+      },
+      {
+        "page": "board-scan",
+        "part": "hole of the right spinner's leaf switch",
+        "x": 0.738,
+        "y": 0.398
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "gi.left-bank-rear",
+        "x": 0.041,
+        "y": 0.475
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "gi.left-bank-front",
+        "x": 0.041,
+        "y": 0.514
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "gi.left-wall",
+        "x": 0.035,
+        "y": 0.576
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "gi.right-below-taurus",
+        "x": 0.865,
+        "y": 0.578
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "slingshot.left-rear-contact",
+        "x": 0.123,
+        "y": 0.662
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "slingshot.right-rear-contact",
+        "x": 0.767,
+        "y": 0.671
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "gi.left-slingshot-rear",
+        "x": 0.103,
+        "y": 0.684
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "gi.right-slingshot-rear",
+        "x": 0.796,
+        "y": 0.686
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "slingshot.left-front-contact",
+        "x": 0.173,
+        "y": 0.703
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "slingshot.right-front-contact",
+        "x": 0.716,
+        "y": 0.712
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "gi.left-slingshot-middle",
+        "x": 0.126,
+        "y": 0.732
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "gi.right-slingshot-middle",
+        "x": 0.77,
+        "y": 0.734
+      },
+      {
+        "page": "board-scan",
+        "part": "front socket hole of the right slingshot, drawn too far to the right; the position is measured on a photograph instead",
+        "x": 0.745,
+        "y": 0.788
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "gi.left-slingshot-front",
+        "x": 0.169,
+        "y": 0.792
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "flipper.left",
+        "x": 0.276,
+        "y": 0.834
+      },
+      {
+        "offset": 0.0,
+        "page": "board-scan",
+        "position": "flipper.right",
+        "x": 0.623,
+        "y": 0.834
+      }
+    ],
+    "pages": {
+      "board-scan": {
+        "controls": 0
+      },
+      "harness-front-underside": {
+        "controls": 47,
+        "leave_one_out_max": 0.0071,
+        "residual_max": 0.005
+      },
+      "harness-rear-underside": {
+        "controls": 55,
+        "leave_one_out_max": 0.0122,
+        "residual_max": 0.0084
+      },
+      "original-front-top": {
+        "controls": 30,
+        "leave_one_out_max": 0.0076,
+        "residual_max": 0.0066
+      },
+      "original-rear-top": {
+        "controls": 34,
+        "leave_one_out_max": 0.0085,
+        "residual_max": 0.005
+      },
+      "sockets-underside": {
+        "controls": 62,
+        "leave_one_out_max": 0.007,
+        "residual_max": 0.0064
+      }
+    },
+    "positions": {
+      "bank.lower-left": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0044,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "sw23",
+            "offset": 0.0006
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "bank.lower-left",
+        "x": 0.076,
+        "y": 0.495
+      },
+      "bank.right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0063,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "sw29",
+            "offset": 0.0011
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "bank.right",
+        "x": 0.698,
+        "y": 0.338
+      },
+      "bank.upper-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "sw26",
+            "offset": 0.0003
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "bank.upper-left",
+        "x": 0.313,
+        "y": 0.193
+      },
+      "bumper.center": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "Bumper3",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "bumper.center",
+        "x": 0.451,
+        "y": 0.28
+      },
+      "bumper.left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0019,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "Bumper1",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "bumper.left",
+        "x": 0.241,
+        "y": 0.117
+      },
+      "bumper.right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "Bumper2",
+            "offset": 0.0005
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "bumper.right",
+        "x": 0.654,
+        "y": 0.172
+      },
+      "flipper.left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.006,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0039,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "LeftFlipper",
+            "offset": 0.0017
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "flipper.left",
+        "x": 0.276,
+        "y": 0.834
+      },
+      "flipper.right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0046,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0076,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0059,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "RightFlipper",
+            "offset": 0.0015
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "flipper.right",
+        "x": 0.623,
+        "y": 0.834
+      },
+      "gi.left-bank-front": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0034,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0031,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0029,
+            "page": "sockets-underside"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0007,
+          "pages": {
+            "harness-front-underside": {
+              "beyond_hull": 0.0311,
+              "held_out": 4,
+              "hold_out_distance": 0.1202,
+              "worst_held_out_error": 0.0056
+            },
+            "sockets-underside": {
+              "beyond_hull": 0.0257,
+              "held_out": 2,
+              "hold_out_distance": 0.0808,
+              "worst_held_out_error": 0.0028
+            }
+          }
+        },
+        "page": "board-scan",
+        "read": "gi.left-bank-front",
+        "x": 0.041,
+        "y": 0.514
+      },
+      "gi.left-bank-rear": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0052,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0025,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0029,
+            "page": "sockets-underside"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0027,
+          "pages": {
+            "harness-front-underside": {
+              "beyond_hull": 0.0395,
+              "held_out": 2,
+              "hold_out_distance": 0.1202,
+              "worst_held_out_error": 0.0066
+            },
+            "sockets-underside": {
+              "beyond_hull": 0.0308,
+              "held_out": 2,
+              "hold_out_distance": 0.0808,
+              "worst_held_out_error": 0.0028
+            }
+          }
+        },
+        "page": "board-scan",
+        "read": "gi.left-bank-rear",
+        "x": 0.041,
+        "y": 0.475
+      },
+      "gi.left-rear-lower": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0005,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0032,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "sockets-underside"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0027,
+          "pages": {
+            "harness-rear-underside": {
+              "beyond_hull": 0.0,
+              "leave_one_out_max": 0.0122
+            },
+            "original-rear-top": {
+              "beyond_hull": 0.0222,
+              "held_out": 2,
+              "hold_out_distance": 0.0705,
+              "worst_held_out_error": 0.004
+            }
+          }
+        },
+        "page": "board-scan",
+        "read": "gi.left-rear-lower",
+        "x": 0.069,
+        "y": 0.175
+      },
+      "gi.left-rear-upper": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0021,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0049,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0033,
+            "page": "sockets-underside"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0029,
+          "pages": {
+            "harness-rear-underside": {
+              "beyond_hull": 0.0185,
+              "held_out": 2,
+              "hold_out_distance": 0.0632,
+              "worst_held_out_error": 0.006
+            },
+            "original-rear-top": {
+              "beyond_hull": 0.0296,
+              "held_out": 2,
+              "hold_out_distance": 0.0705,
+              "worst_held_out_error": 0.004
+            }
+          }
+        },
+        "page": "board-scan",
+        "read": "gi.left-rear-upper",
+        "x": 0.049,
+        "y": 0.118
+      },
+      "gi.left-slingshot-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0042,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0065,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0036,
+            "page": "sockets-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "gi.left-slingshot-front",
+        "x": 0.169,
+        "y": 0.792
+      },
+      "gi.left-slingshot-middle": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0034,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0054,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0074,
+            "page": "sockets-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "gi.left-slingshot-middle",
+        "x": 0.126,
+        "y": 0.732
+      },
+      "gi.left-slingshot-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0044,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "sockets-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "gi.left-slingshot-rear",
+        "x": 0.103,
+        "y": 0.684
+      },
+      "gi.left-spinner": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0025,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0039,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0022,
+            "page": "sockets-underside"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0053,
+          "pages": {
+            "harness-rear-underside": {
+              "beyond_hull": 0.0019,
+              "held_out": 2,
+              "hold_out_distance": 0.0632,
+              "worst_held_out_error": 0.006
+            },
+            "original-rear-top": {
+              "beyond_hull": 0.0401,
+              "held_out": 2,
+              "hold_out_distance": 0.1153,
+              "worst_held_out_error": 0.0086
+            }
+          }
+        },
+        "page": "board-scan",
+        "read": "gi.left-spinner",
+        "x": 0.065,
+        "y": 0.241
+      },
+      "gi.left-wall": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0026,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0058,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0066,
+            "page": "sockets-underside"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0083,
+          "pages": {
+            "harness-front-underside": {
+              "beyond_hull": 0.0284,
+              "held_out": 3,
+              "hold_out_distance": 0.0599,
+              "worst_held_out_error": 0.006
+            },
+            "sockets-underside": {
+              "beyond_hull": 0.0305,
+              "held_out": 2,
+              "hold_out_distance": 0.0808,
+              "worst_held_out_error": 0.0028
+            }
+          }
+        },
+        "page": "board-scan",
+        "read": "gi.left-wall",
+        "x": 0.035,
+        "y": 0.576
+      },
+      "gi.rear-center": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0014,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0032,
+            "page": "sockets-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "gi.rear-center",
+        "x": 0.386,
+        "y": 0.023
+      },
+      "gi.rear-left-corner": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0066,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0064,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0081,
+            "page": "sockets-underside"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0001,
+          "pages": {
+            "harness-rear-underside": {
+              "beyond_hull": 0.0338,
+              "held_out": 2,
+              "hold_out_distance": 0.0686,
+              "worst_held_out_error": 0.0067
+            },
+            "original-rear-top": {
+              "beyond_hull": 0.0338,
+              "held_out": 2,
+              "hold_out_distance": 0.0686,
+              "worst_held_out_error": 0.0047
+            }
+          }
+        },
+        "page": "board-scan",
+        "read": "gi.rear-left-corner",
+        "x": 0.063,
+        "y": 0.034
+      },
+      "gi.rear-right": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0058,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.002,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.006,
+            "page": "sockets-underside"
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0046,
+          "pages": {
+            "harness-rear-underside": {
+              "beyond_hull": 0.0007,
+              "held_out": 2,
+              "hold_out_distance": 0.1425,
+              "worst_held_out_error": 0.0123
+            },
+            "original-rear-top": {
+              "beyond_hull": 0.0007,
+              "held_out": 2,
+              "hold_out_distance": 0.1425,
+              "worst_held_out_error": 0.0087
+            }
+          }
+        },
+        "page": "board-scan",
+        "read": "gi.rear-right",
+        "x": 0.858,
+        "y": 0.026
+      },
+      "gi.right-bank-front": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0046,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "sockets-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "gi.right-bank-front",
+        "x": 0.731,
+        "y": 0.357
+      },
+      "gi.right-bank-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "sockets-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "gi.right-bank-rear",
+        "x": 0.731,
+        "y": 0.319
+      },
+      "gi.right-below-pisces": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0007,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "sockets-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "gi.right-below-pisces",
+        "x": 0.809,
+        "y": 0.263
+      },
+      "gi.right-below-taurus": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.003,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "sockets-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "gi.right-below-taurus",
+        "x": 0.865,
+        "y": 0.578
+      },
+      "gi.right-rear-corner": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0051,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0035,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "sockets-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "gi.right-rear-corner",
+        "x": 0.923,
+        "y": 0.059
+      },
+      "gi.right-slingshot-front": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0023,
+            "page": "sockets-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "original-front-top",
+        "read": "gi.right-slingshot-front",
+        "x": 0.734,
+        "y": 0.795
+      },
+      "gi.right-slingshot-middle": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0084,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0081,
+            "page": "sockets-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "gi.right-slingshot-middle",
+        "x": 0.77,
+        "y": 0.734
+      },
+      "gi.right-slingshot-rear": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0005,
+            "page": "original-front-top"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "gi.right-slingshot-rear",
+        "x": 0.796,
+        "y": 0.686
+      },
+      "lamp.1": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0068,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l1",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.1",
+        "x": 0.14,
+        "y": 0.07
+      },
+      "lamp.10": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l10",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.10",
+        "x": 0.549,
+        "y": 0.151
+      },
+      "lamp.11": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l11",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.11",
+        "x": 0.454,
+        "y": 0.801
+      },
+      "lamp.12": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0019,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0052,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l12",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.12",
+        "x": 0.452,
+        "y": 0.668
+      },
+      "lamp.14": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0051,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l14",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.14",
+        "x": 0.16,
+        "y": 0.498
+      },
+      "lamp.17": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0075,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l17",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.17",
+        "x": 0.207,
+        "y": 0.052
+      },
+      "lamp.18": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.004,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l18",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.18",
+        "x": 0.708,
+        "y": 0.108
+      },
+      "lamp.19": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "original-rear-top"
+          },
+          {
+            "object": "l19",
+            "offset": 0.0003
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.19",
+        "x": 0.745,
+        "y": 0.228
+      },
+      "lamp.2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.008,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l2",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.2",
+        "x": 0.621,
+        "y": 0.089
+      },
+      "lamp.20": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l53",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.20",
+        "x": 0.371,
+        "y": 0.596
+      },
+      "lamp.21": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l54",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.21",
+        "x": 0.372,
+        "y": 0.462
+      },
+      "lamp.22": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l52",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.22",
+        "x": 0.613,
+        "y": 0.53
+      },
+      "lamp.23": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l23",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.23",
+        "x": 0.338,
+        "y": 0.387
+      },
+      "lamp.24": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l24",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.24",
+        "x": 0.309,
+        "y": 0.317
+      },
+      "lamp.25-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0054,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0036,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l25",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.25-left",
+        "x": 0.34,
+        "y": 0.78
+      },
+      "lamp.25-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l250",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.25-right",
+        "x": 0.564,
+        "y": 0.779
+      },
+      "lamp.26": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l26",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.26",
+        "x": 0.548,
+        "y": 0.175
+      },
+      "lamp.27": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l27",
+            "offset": 0.0004
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.27",
+        "x": 0.452,
+        "y": 0.556
+      },
+      "lamp.28": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0063,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l28",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.28",
+        "x": 0.452,
+        "y": 0.699
+      },
+      "lamp.29": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0032,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l29",
+            "offset": 0.0003
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.29",
+        "x": 0.779,
+        "y": 0.446
+      },
+      "lamp.3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0098,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l3",
+            "offset": 0.0004
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.3",
+        "x": 0.79,
+        "y": 0.199
+      },
+      "lamp.30": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0023,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l30",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.30",
+        "x": 0.62,
+        "y": 0.34
+      },
+      "lamp.31": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0013,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l90",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.31",
+        "x": 0.584,
+        "y": 0.8
+      },
+      "lamp.33": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0033,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.007,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l33",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.33",
+        "x": 0.28,
+        "y": 0.052
+      },
+      "lamp.34": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0092,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l34",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.34",
+        "x": 0.769,
+        "y": 0.129
+      },
+      "lamp.35": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l35",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.35",
+        "x": 0.782,
+        "y": 0.502
+      },
+      "lamp.36": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l6",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.36",
+        "x": 0.313,
+        "y": 0.568
+      },
+      "lamp.37": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l4",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.37",
+        "x": 0.452,
+        "y": 0.452
+      },
+      "lamp.38": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l5",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.38",
+        "x": 0.59,
+        "y": 0.569
+      },
+      "lamp.39": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0027,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0062,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l39",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.39",
+        "x": 0.293,
+        "y": 0.373
+      },
+      "lamp.4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l37",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.4",
+        "x": 0.452,
+        "y": 0.607
+      },
+      "lamp.40": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l40",
+            "offset": 0.0
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.40",
+        "x": 0.265,
+        "y": 0.303
+      },
+      "lamp.41": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0044,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l41",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.41",
+        "x": 0.337,
+        "y": 0.755
+      },
+      "lamp.42": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0003,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l42",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.42",
+        "x": 0.548,
+        "y": 0.199
+      },
+      "lamp.43": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l43",
+            "offset": 0.0
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.43",
+        "x": 0.452,
+        "y": 0.502
+      },
+      "lamp.44": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l44",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.44",
+        "x": 0.452,
+        "y": 0.729
+      },
+      "lamp.46": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0013,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0097,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0034,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l46",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.46",
+        "x": 0.856,
+        "y": 0.645
+      },
+      "lamp.47": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l410",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.47",
+        "x": 0.568,
+        "y": 0.755
+      },
+      "lamp.49": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0035,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l49",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.49",
+        "x": 0.346,
+        "y": 0.07
+      },
+      "lamp.5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0032,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l38",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.5",
+        "x": 0.312,
+        "y": 0.49
+      },
+      "lamp.50": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0007,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0071,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l50",
+            "offset": 0.0
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.50",
+        "x": 0.8,
+        "y": 0.162
+      },
+      "lamp.51": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l51",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.51",
+        "x": 0.782,
+        "y": 0.556
+      },
+      "lamp.52": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l22",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.52",
+        "x": 0.289,
+        "y": 0.529
+      },
+      "lamp.53": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0065,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l20",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.53",
+        "x": 0.532,
+        "y": 0.462
+      },
+      "lamp.54": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l21",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.54",
+        "x": 0.532,
+        "y": 0.596
+      },
+      "lamp.55": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0075,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0019,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l55",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.55",
+        "x": 0.323,
+        "y": 0.352
+      },
+      "lamp.56": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l56",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.56",
+        "x": 0.295,
+        "y": 0.282
+      },
+      "lamp.57-left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0026,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l57",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.57-left",
+        "x": 0.313,
+        "y": 0.734
+      },
+      "lamp.57-right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l570",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.57-right",
+        "x": 0.589,
+        "y": 0.734
+      },
+      "lamp.58": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l58",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.58",
+        "x": 0.548,
+        "y": 0.223
+      },
+      "lamp.59": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0054,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0064,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l59",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.59",
+        "x": 0.109,
+        "y": 0.381
+      },
+      "lamp.6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l36",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.6",
+        "x": 0.591,
+        "y": 0.491
+      },
+      "lamp.60": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l60",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.60",
+        "x": 0.452,
+        "y": 0.758
+      },
+      "lamp.62": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0033,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0057,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0008,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l62",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": false,
+        "extrapolation": {
+          "disagreement": 0.0026,
+          "pages": {
+            "harness-front-underside": {
+              "beyond_hull": 0.01,
+              "held_out": 2,
+              "hold_out_distance": 0.0598,
+              "worst_held_out_error": 0.006
+            },
+            "sockets-underside": {
+              "beyond_hull": 0.0749,
+              "held_out": 8,
+              "hold_out_distance": 0.2073,
+              "worst_held_out_error": 0.0078
+            }
+          }
+        },
+        "page": "board-scan",
+        "read": "lamp.62",
+        "x": 0.053,
+        "y": 0.645
+      },
+      "lamp.7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0039,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l7",
+            "offset": 0.0002
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.7",
+        "x": 0.309,
+        "y": 0.411
+      },
+      "lamp.8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0054,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0018,
+            "page": "original-rear-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l8",
+            "offset": 0.0
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.8",
+        "x": 0.28,
+        "y": 0.337
+      },
+      "lamp.9": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0022,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "l9",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "lamp.9",
+        "x": 0.32,
+        "y": 0.801
+      },
+      "outhole": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "harness-front-underside"
+          },
+          {
+            "object": "Drain",
+            "offset": 0.001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "outhole",
+        "x": 0.53,
+        "y": 0.945
+      },
+      "rollover.left": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0002,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.007,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "sw37",
+            "offset": 0.0003
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "rollover.left",
+        "x": 0.223,
+        "y": 0.768
+      },
+      "rollover.right": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0023,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "sockets-underside"
+          },
+          {
+            "object": "sw36",
+            "offset": 0.0001
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "rollover.right",
+        "x": 0.679,
+        "y": 0.769
+      },
+      "slingshot.left-arm": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0014,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "sockets-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "slingshot.left-arm",
+        "x": 0.148,
+        "y": 0.688
+      },
+      "slingshot.left-front-contact": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0027,
+            "page": "original-front-top"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "slingshot.left-front-contact",
+        "x": 0.173,
+        "y": 0.703
+      },
+      "slingshot.left-rear-contact": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0094,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0047,
+            "page": "original-front-top"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "slingshot.left-rear-contact",
+        "x": 0.123,
+        "y": 0.662
+      },
+      "slingshot.right-arm": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0054,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0054,
+            "page": "original-front-top"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0031,
+            "page": "sockets-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "slingshot.right-arm",
+        "x": 0.752,
+        "y": 0.689
+      },
+      "slingshot.right-front-contact": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.005,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0051,
+            "page": "original-front-top"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "slingshot.right-front-contact",
+        "x": 0.716,
+        "y": 0.712
+      },
+      "slingshot.right-rear-contact": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0043,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0049,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0024,
+            "page": "original-front-top"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "slingshot.right-rear-contact",
+        "x": 0.767,
+        "y": 0.671
+      },
+      "target-slot.aquarius": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0072,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": false,
+            "offset": 0.0024,
+            "page": "original-rear-top"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "target-slot.aquarius",
+        "x": 0.816,
+        "y": 0.228
+      },
+      "target-slot.aries": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0018,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "harness-rear-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "target-slot.aries",
+        "x": 0.849,
+        "y": 0.474
+      },
+      "target-slot.libra": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0038,
+            "page": "original-rear-top"
+          },
+          {
+            "object": "sw19",
+            "offset": 0.008
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "target-slot.libra",
+        "x": 0.676,
+        "y": 0.065
+      },
+      "target-slot.scorpio": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0054,
+            "page": "harness-rear-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0037,
+            "page": "original-rear-top"
+          },
+          {
+            "object": "sw20",
+            "offset": 0.0067
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "target-slot.scorpio",
+        "x": 0.769,
+        "y": 0.09
+      },
+      "target-slot.taurus": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0026,
+            "page": "harness-front-underside"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "harness-rear-underside"
+          }
+        ],
+        "enclosed": true,
+        "page": "board-scan",
+        "read": "target-slot.taurus",
+        "x": 0.848,
+        "y": 0.528
+      }
+    },
+    "read_by": "Three separate reading passes that had only the photographs, as gridded and enlarged tiles, and no table, definition or drawing data. The scan's openings are the centres of the transparent or black areas of the image, computed.",
+    "retained_artifacts": {
+      "manifest_sha256": "2588a6a3528d82e661700864166a5170bf5376700b0f7bda7f82bd334ea83ab7",
+      "path": "external:pinmame-review-artifacts/star-gazer-1980/photo-reads-2026-12-24"
+    },
+    "rule": "The table's playfield picture is a flat scan of a bare board with its inserts, slots and holes cut out, drawn edge to edge, so its pixels are table coordinates. Each photograph is fitted to it with a homography. No check may miss by more than 0.0125, and a fit leaves out every control within 0.02 of the position it checks. Controls must surround a position where it is measured and in one photograph that checks it, or two photographs of different boards must agree on it outside their controls.",
+    "sources": {
+      "board-scan": "vpx-table.star-gazer.v2-0-0",
+      "harness-front-underside": "photo.star-gazer.harness-maker-front",
+      "harness-rear-underside": "photo.star-gazer.harness-maker-rear",
+      "original-front-top": "photo.star-gazer.original-board-front",
+      "original-rear-top": "photo.star-gazer.original-board-rear",
+      "sockets-underside": "photo.star-gazer.rebuild-underside"
+    }
+  },
   "placement_status_counts": {
-    "observed": 47,
-    "validated": 57
+    "validated": 136
   },
   "projection_disclosures": [
     {
@@ -56,10 +3085,31 @@
       ]
     },
     {
-      "class": "placed on the table's Drain kicker, the outhole hole, not on the BallRelease kicker the script binds switch 33 to",
+      "class": "hidden coil placed at the slot its arm works through",
+      "devices": [
+        "device.left-slingshot",
+        "device.right-slingshot"
+      ]
+    },
+    {
+      "class": "two parallel contacts on one address, one placement per contact at the hole its blade comes through",
+      "devices": [
+        "switch.left-slingshot",
+        "switch.right-slingshot"
+      ]
+    },
+    {
+      "class": "placed on the table's Drain kicker, the outhole slot, not on the BallRelease kicker the script binds switch 33 to",
       "devices": [
         "switch.outhole",
         "device.outhole-kicker"
+      ]
+    },
+    {
+      "class": "contact of the flipper assembly, placed at the flipper pivot",
+      "devices": [
+        "switch.left-flipper-end-of-stroke",
+        "switch.right-flipper-end-of-stroke"
       ]
     },
     {
@@ -69,91 +3119,31 @@
       ]
     },
     {
-      "class": "one lamp number lights a bulb in each lower lane; both lights are placements",
+      "class": "one lamp number lights a bulb at each star roll-over; both are placements",
       "devices": [
-        "lamp.star-roll-over-bottom",
         "lamp.left-3-from-top-star-roll-over",
-        "lamp.left-b-3-star-roll-over",
         "lamp.left-right-b-4-star-roll-over"
+      ]
+    },
+    {
+      "class": "bulbs in the bumper bodies are placed at the bumper centres, bulbs behind stand-up targets at the target openings they shine through",
+      "devices": [
+        "gi.playfield"
       ]
     }
   ],
-  "promotion_decision": "Not promotable. Lamp circuits 31 and 47 are fitted and wired but no retained source places them, and the order of the two upper-right arch stand-ups (switches 19 and 20) is an open conflict between the factory pages and the ROM and table. Seven checked placements and five unchecked ones (the left slingshot switch, the two end-of-stroke contacts and the two arch stand-ups) stay observed.",
+  "promotion_decision": "Promoted: photographs of three boards or the factory drawings validate every placement, no used playfield device is unplaced and no conflict is open.",
   "source_hashes": {
-    "callout_seed_sha256": "140af98d7300bfba067907e0fa3e24dfee3230bba0d018f2cef0cff0e66f8210",
+    "callout_seed_sha256": "513d6151f06a11a668c1bb20b0c1cf438510f10e695f97a46ba2f0a0ce419066",
     "extraction_manifest_sha256": "0d5764e06bd013668c6d43ed552125533be59396e2915b812755de4c2bcb43ec",
     "manual_sha256": "0cd28e0b807c9674727a1888c90d0c95697939c4db95a98cdace3a6738ccf8f8",
+    "photo_register_seed_sha256": "f450f176761f14068643a70d258172b597de41f6393439c51a616f5dcf5ae707",
     "schematic_sha256": "d99a94939a23cf00455eb19eb33f0019e62de1db0b6324c0082d0926c330109b",
     "spatial_seed_sha256": "23d4d828649e00ef67981c800d832ec2dd3ce8d18d76f0deb61128de92651dfa",
     "vpx_table_sha256": "b15a49d6902164ae27b946b2f67d1c5682f92bd382288f2c94e2641045128085"
   },
-  "transformation": "x = raw_x / 952.941, y = raw_y / 1976.471 (playfield left=0 top=0), rounded to six places by extract_spatial_candidates; objects frozen in tools/seeds/stern/star-gazer-1980-spatial.json",
-  "unplaced_physical_devices": [
-    {
-      "binding": {
-        "device": 31,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.left-b-1-lamp",
-      "reason": "no retained source places this used device"
-    },
-    {
-      "binding": {
-        "device": 47,
-        "group": "pinmame.output.lamp"
-      },
-      "id": "lamp.left-b-3-star-roll-lamp",
-      "reason": "no retained source places this used device"
-    }
-  ],
-  "unvalidated_placements": [
-    "device.left-drop-bank-reset.effect",
-    "device.left-flipper.effect",
-    "device.left-slingshot.effect",
-    "device.outhole-kicker.effect",
-    "device.right-drop-bank-reset.effect",
-    "device.right-flipper.effect",
-    "lamp.bonus-10k.emitter-1",
-    "lamp.bonus-11k.emitter-1",
-    "lamp.bonus-12-000.emitter-1",
-    "lamp.bonus-12k.emitter-1",
-    "lamp.bonus-1k.emitter-1",
-    "lamp.bonus-24-000.emitter-1",
-    "lamp.bonus-2k.emitter-1",
-    "lamp.bonus-3k.emitter-1",
-    "lamp.bonus-4k.emitter-1",
-    "lamp.bonus-5k.emitter-1",
-    "lamp.bonus-6k.emitter-1",
-    "lamp.bonus-7k.emitter-1",
-    "lamp.bonus-8k.emitter-1",
-    "lamp.bonus-9k.emitter-1",
-    "lamp.bonus-multiplier-1x.emitter-1",
-    "lamp.bonus-multiplier-2x.emitter-1",
-    "lamp.bonus-multiplier-3x.emitter-1",
-    "lamp.bonus-multiplier-4x.emitter-1",
-    "lamp.left-3-from-top-star-roll-over.emitter-1",
-    "lamp.left-3-from-top-star-roll-over.emitter-2",
-    "lamp.left-b-3-star-roll-over.emitter-1",
-    "lamp.left-b-3-star-roll-over.emitter-2",
-    "lamp.left-outlane-lite.emitter-1",
-    "lamp.left-right-b-4-star-roll-over.emitter-1",
-    "lamp.left-right-b-4-star-roll-over.emitter-2",
-    "lamp.left-spinner-lite.emitter-1",
-    "lamp.right-outlane-lite.emitter-1",
-    "lamp.right-spinner-lite.emitter-1",
-    "lamp.shoot-again.emitter-1",
-    "lamp.star-roll-over-bottom.emitter-1",
-    "lamp.star-roll-over-bottom.emitter-2",
-    "lamp.zodiac-target-1000.emitter-1",
-    "lamp.zodiac-target-2000.emitter-1",
-    "lamp.zodiac-target-3000.emitter-1",
-    "lamp.zodiac-target-4000.emitter-1",
-    "switch.left-flipper-end-of-stroke.sensor",
-    "switch.left-slingshot.sensor",
-    "switch.libra-stand-up-target.sensor",
-    "switch.outhole.sensor",
-    "switch.right-flipper-end-of-stroke.sensor",
-    "switch.scorpio-stand-up-target.sensor"
-  ],
+  "transformation": "A table object is x = raw_x / 952.941, y = raw_y / 1976.471 (playfield left=0 top=0), rounded to six places by extract_spatial_candidates; objects frozen in tools/seeds/stern/star-gazer-1980-spatial.json. A position measured on the table's playfield scan or on a photograph is rounded to three places.",
+  "unplaced_physical_devices": [],
+  "unvalidated_placements": [],
   "version": 1
 }

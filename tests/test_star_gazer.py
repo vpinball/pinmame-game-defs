@@ -8,6 +8,7 @@ decided it, so a regression names the fact that broke.
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -16,18 +17,23 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src"))
 
+import curate_star_gazer as curator  # noqa: E402
 import drawing_callouts  # noqa: E402
+import playfield_register  # noqa: E402
 
-DEFINITION_PATH = ROOT / "machines" / "partial" / "stern" / "star-gazer-1980.json"
+DEFINITION_PATH = ROOT / "machines" / "author-ready" / "stern" / "star-gazer-1980.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "stern" / "star-gazer-1980.md"
 SUMMARY_PATH = ROOT / "evidence" / "runtime" / "by35" / "star-gazer-1980-harness.json"
 SPATIAL_SEED = ROOT / "tools" / "seeds" / "stern" / "star-gazer-1980-spatial.json"
 CALLOUT_SEED = ROOT / "tools" / "seeds" / "stern" / "star-gazer-1980-callouts.json"
+PHOTO_SEED = ROOT / "tools" / "seeds" / "stern" / "star-gazer-1980-photo-register.json"
+LAMP_PROBE = ROOT / "evidence" / "runtime" / "by35" / "star-gazer-1980-lamp-probe.json"
 EXCERPTS = ROOT / "evidence" / "excerpts" / "stern.star-gazer.1980"
 
 # Printed solenoid test number -> public address, as paired by the ROM's own solenoid test.
@@ -45,6 +51,10 @@ def load(path: Path) -> dict:
 
 def file_digest(path: Path) -> str:
 	return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def table_points() -> dict[str, tuple[float, float]]:
+	return {name: (item["x"], item["y"]) for name, item in curator.OBJECTS.items()}
 
 
 def synthetic_display(text: str) -> list[int]:
@@ -107,6 +117,89 @@ class StarGazerSummaryGuardTests(unittest.TestCase):
 			summary.verify_switch_test({"snapshots": []})
 
 
+class StarGazerLampProbeGuardTests(unittest.TestCase):
+	"""The lamp-probe summary must refuse runs that do not show what its notes say."""
+
+	@staticmethod
+	def scoring_run(points: dict[int, int]) -> dict:
+		import star_gazer_lamp_probe_summary as probe
+
+		total, snapshots = 0, []
+		for turn, lamp in enumerate((10, 26, 42, 58), start=1):
+			for switch in probe.ZODIAC_SWITCHES:
+				total += points[lamp]
+				snapshots.append({"label": f"round {turn}: zodiac stand-up public {switch}", "active_lamps": [lamp], "displays": [{"index": 0, "segments": synthetic_display(f"{total:7d}")}]})
+		return {"snapshots": snapshots}
+
+	@staticmethod
+	def lamp(number: int, state: int, moment: float) -> dict:
+		return {"event": "lamp", "number": number, "state": state, "time_s": moment}
+
+	def chase(self, order: list[int], late: int | None = None) -> dict:
+		import star_gazer_lamp_probe_summary as probe
+
+		events = []
+		for index, step in enumerate(order):
+			for number in probe.STAR_STEPS[step]:
+				start = 34.1 + 0.6 * index + (0.05 if number == late else 0)
+				events += [self.lamp(number, 1, start), self.lamp(number, 0, start + 0.5)]
+		return {"events": sorted(events, key=lambda item: item["time_s"])}
+
+	def test_target_values_need_one_value_per_lamp(self) -> None:
+		import star_gazer_lamp_probe_summary as probe
+
+		values = {10: 1000, 26: 2000, 42: 3000, 58: 4000}
+		self.assertEqual(values, probe.verify_target_values(self.scoring_run(values)))
+		uneven = self.scoring_run(values)
+		uneven["snapshots"][5]["displays"][0]["segments"] = synthetic_display("   5000")
+		dark = self.scoring_run(values)
+		dark["snapshots"][3]["active_lamps"] = []
+		for bad in (uneven, dark):
+			with self.assertRaises(SystemExit):
+				probe.verify_target_values(bad)
+
+	def test_the_star_chase_must_run_in_order_and_in_pairs(self) -> None:
+		import star_gazer_lamp_probe_summary as probe
+
+		self.assertEqual(9, probe.verify_star_chase(self.chase([0, 1, 2, 3, 2, 1, 0, 1, 2])))
+		for bad in (self.chase([0, 2, 1, 3, 2, 1, 0, 1, 2]), self.chase([0, 1, 2, 1, 0, 1, 2, 3]), self.chase([0, 1, 2, 3]), self.chase([0, 1, 2, 3, 2, 1, 0, 1, 2], late=47)):
+			with self.assertRaises(SystemExit):
+				probe.verify_star_chase(bad)
+
+	def flashing(self, alone: dict[int, list[int]], lit: bool = True) -> dict:
+		events, moment = [], 10.0
+		for switch, lamps in alone.items():
+			for number in lamps:
+				pair = next(step for step in ((41, 47), (9, 31)) if number in step)
+				events += [self.lamp(each, int(lit), moment - 0.1) for each in pair]
+				events.append({"event": "switch", "number": switch, "state": 1, "time_s": moment})
+				events += [self.lamp(number, index % 2, moment + 0.1 * (index + 1)) for index in range(6)]
+				moment += 5
+		return {"events": events}
+
+	def test_a_star_must_flash_its_own_insert(self) -> None:
+		import star_gazer_lamp_probe_summary as probe
+
+		self.assertEqual({36: {31: 1, 47: 1}, 37: {41: 1}}, probe.verify_flashing_side(self.flashing({36: [47, 31], 37: [41]})))
+		for bad in (self.flashing({36: [41, 31], 37: [47]}), self.flashing({36: [47], 37: [41]}), self.flashing({36: [47, 31], 37: [41]}, lit=False)):
+			with self.assertRaises(SystemExit):
+				probe.verify_flashing_side(bad)
+
+	def test_a_star_must_light_the_opposite_spinner(self) -> None:
+		import star_gazer_lamp_probe_summary as probe
+
+		def run(first: int, second: int, lit: int = 1) -> dict:
+			events = [self.lamp(41, lit, 9.0), self.lamp(47, lit, 9.0)]
+			for switch, spinner, moment in ((37, first, 10.0), (36, second, 11.0)):
+				events += [{"event": "switch", "number": switch, "state": 1, "time_s": moment}, self.lamp(spinner, 1, moment + 0.05)]
+			return {"events": events}
+
+		self.assertEqual({37: 29, 36: 59}, probe.verify_star_awards(run(29, 59)))
+		for bad in (run(59, 29), run(29, 29), run(29, 59, lit=0)):
+			with self.assertRaises(SystemExit):
+				probe.verify_star_awards(bad)
+
+
 class StarGazerDefinitionTests(unittest.TestCase):
 	@classmethod
 	def setUpClass(cls) -> None:
@@ -120,6 +213,7 @@ class StarGazerDefinitionTests(unittest.TestCase):
 		cls.lamps = {o["binding"]["device"]: o for o in cls.outputs if o["binding"]["group"] == "pinmame.output.lamp"}
 		cls.summary = load(SUMMARY_PATH)
 		cls.seed = load(SPATIAL_SEED)
+		cls.photo = load(PHOTO_SEED)
 
 	def test_identity(self) -> None:
 		machine = self.definition["machine"]
@@ -131,15 +225,11 @@ class StarGazerDefinitionTests(unittest.TestCase):
 			self.assertEqual("identical", driver["physical_compatibility"], driver["id"])
 			self.assertNotIn("display_overrides", driver)
 
-	def test_is_partial_with_exactly_the_named_blockers(self) -> None:
-		coverage = self.definition["coverage"]
-		self.assertEqual("partial", coverage["status"])
-		self.assertEqual(["spatial_placement", "unresolved_conflicts"], coverage["missing"])
-		self.assertEqual(1, len(self.definition["conflicts"]))
-		conflict = self.definition["conflicts"][0]
-		self.assertNotEqual("ignored", conflict.get("status"))
-		self.assertIn("Resolution path:", conflict["description"])
-		self.assertFalse((ROOT / "machines" / "author-ready" / "stern" / "star-gazer-1980.json").exists())
+	def test_is_author_ready_without_an_open_item(self) -> None:
+		self.assertEqual({"status": "author_ready", "missing": []}, {key: self.definition["coverage"][key] for key in ("status", "missing")})
+		self.assertEqual([], self.definition["conflicts"])
+		self.assertEqual([], curator.unvalidated_placements(self.definition))
+		self.assertFalse((ROOT / "machines" / "partial" / "stern" / "star-gazer-1980.json").exists())
 
 	def test_every_matrix_address_is_enumerated_and_used(self) -> None:
 		self.assertEqual(set(range(1, 41)) | {-7, -6, -5, 81, 82, 83, 84}, set(self.switches))
@@ -268,9 +358,18 @@ class StarGazerDefinitionTests(unittest.TestCase):
 		self.assertTrue(self.lamps[24]["wiring"]["driver_transistor"].startswith("Q25"))
 		self.assertEqual("Q24", self.lamps[25]["wiring"]["driver_transistor"])
 		self.assertIn("3000", self.lamps[24]["label"])
-		self.assertIn("star roll-over", self.lamps[25]["label"].lower())
+		self.assertEqual("lamp.left-3-from-top-star-roll-over", self.lamps[25]["id"])
 		self.assertEqual("LDA J1-6", self.lamps[24]["wiring"]["drive_connection"])
 		self.assertEqual("LDA J1-5", self.lamps[25]["wiring"]["drive_connection"])
+
+	def test_lamps_42_and_58_follow_the_scores(self) -> None:
+		note = load(LAMP_PROBE)["runtime"]["observations"]["runs"]["zodiac-target-value-stargzr"]["note"]
+		for address, points, transistor, connection in ((10, "1,000", "Q2", "J1-25"), (26, "2,000", "Q17", "J1-11"), (42, "3,000", "Q41", "J3-20"), (58, "4,000", "Q46", "J3-18")):
+			self.assertIn(f"public {address} lit, {points} per hit", note)
+			lamp = self.lamps[address]
+			self.assertEqual(f"Zodiac target {points.replace(',', '')}", lamp["label"])
+			self.assertTrue(lamp["wiring"]["driver_transistor"].startswith(f"{transistor} "), address)
+			self.assertEqual(f"LDA {connection}", lamp["wiring"]["drive_connection"])
 
 	def test_zodiac_pairs_follow_the_rom(self) -> None:
 		observed = self.summary["runtime"]["observations"]["switch_to_lamp"]
@@ -279,50 +378,95 @@ class StarGazerDefinitionTests(unittest.TestCase):
 			sign = SIGNS[lamp]
 			self.assertIn(sign.lower(), self.switches[switch]["label"].lower(), switch)
 			self.assertIn(sign.lower(), self.lamps[lamp]["label"].lower(), lamp)
-			self.assertEqual("conflicted" if switch in (19, 20) else "validated", self.switches[switch]["provenance"]["status"], switch)
+			self.assertEqual("validated", self.switches[switch]["provenance"]["status"], switch)
 
 	def test_the_matrix_label_disagreement_is_recorded_on_both_switches(self) -> None:
 		for switch, drawn in ((19, "SCORPIO"), (20, "LIBRA")):
 			notes = self.switches[switch]["physical"]["notes"]
-			self.assertIn("OPEN CONFLICT", notes)
-			self.assertIn(drawn, notes)
-			self.assertEqual("observed", self.switches[switch]["spatial"]["status"])
+			self.assertIn(f'S.U. "{drawn}"', notes)
+			self.assertEqual("validated", self.switches[switch]["spatial"]["status"])
+			self.assertIn("photo.star-gazer.factory-harness-a", self.switches[switch]["provenance"]["source_refs"])
 		matrix = (EXCERPTS / "schematic-switch-matrix.md").read_text(encoding="utf-8")
 		self.assertIn('S.U. "SCORPIO" = 19', matrix)
 		self.assertIn('S.U. "LIBRA" = 20', matrix)
 
-	def test_unused_and_unplaced_lamps(self) -> None:
+	def test_unused_and_back_box_lamps(self) -> None:
 		self.assertEqual("unused", self.lamps[15]["availability"])
 		self.assertEqual("unused", self.lamps[15]["spatial"]["reason"])
-		for address in (31, 47):
-			self.assertEqual("used", self.lamps[address]["availability"])
-			self.assertNotIn("spatial", self.lamps[address], address)
 		for address in (13, 45, 61, 63):
 			self.assertEqual("cabinet_or_service", self.lamps[address]["spatial"]["reason"], address)
 			self.assertIn("cabinet.backglass", self.lamps[address]["roles"], address)
 
-	def test_lamps_with_two_lights_have_two_placements_and_no_invented_quantity(self) -> None:
-		for address in (9, 25, 41, 57):
-			self.assertNotIn("quantity", self.lamps[address]["physical"], address)
-			self.assertEqual(2, len(self.lamps[address]["spatial"]["placements"]), address)
-			self.assertEqual("observed", self.lamps[address]["spatial"]["status"], address)
-		self.assertNotIn("quantity", self.lamps[11]["physical"])
-		self.assertEqual(1, len(self.lamps[11]["spatial"]["placements"]))
+	def test_the_star_lamps_split_between_the_stars(self) -> None:
+		"""25 and 57 light one insert at each star; 9 and 41 belong to the left star, 31 and 47 to the right."""
+		points = {address: [(p["x"], p["y"]) for p in lamp["spatial"].get("placements", [])] for address, lamp in self.lamps.items()}
+		for address, found in points.items():
+			if found:
+				self.assertEqual(2 if address in (25, 57) else 1, len(found), address)
+		left, right = ([points[a][side if len(points[a]) == 2 else 0] for a in order] for side, order in ((0, (57, 41, 25, 9)), (1, (57, 47, 25, 31))))
+		for column in (left, right):
+			self.assertEqual(sorted(y for _, y in column), [y for _, y in column])
+		self.assertTrue(all(x < 0.45 for x, _ in left) and all(x > 0.45 for x, _ in right))
 		self.assertEqual("LDA J1-26, LDA J2-21", self.lamps[11]["wiring"]["drive_connection"])
-		for address, lamp in self.lamps.items():
-			placements = lamp.get("spatial", {}).get("placements", [])
-			if address not in (9, 25, 41, 57):
-				self.assertLessEqual(len(placements), 1, address)
 
-	def test_only_art_identified_lamp_placements_are_validated(self) -> None:
-		art_identified = set(SIGNS) | {7, 23, 39, 55, 8, 24, 40, 56, 14, 30}
-		for address, lamp in self.lamps.items():
-			spatial = lamp.get("spatial", {})
-			if spatial.get("status") in (None, "not_applicable"):
-				continue
-			self.assertEqual("validated" if address in art_identified else "observed", spatial["status"], address)
-			for placement in spatial["placements"]:
-				self.assertEqual(spatial["status"], placement["provenance"]["status"], address)
+	def test_the_bonus_star_counts_clockwise_from_the_front(self) -> None:
+		points = [self.lamps[address]["spatial"]["placements"][0] for address in (4, 20, 36, 52, 5, 21, 37, 53, 6, 22, 38, 54)]
+		self.assertEqual([f"Bonus {number}K" for number in range(1, 13)], [self.lamps[address]["label"] for address in (4, 20, 36, 52, 5, 21, 37, 53, 6, 22, 38, 54)])
+		self.assertEqual(max(p["y"] for p in points), points[0]["y"])
+		self.assertEqual(min(p["y"] for p in points), points[6]["y"])
+		self.assertEqual(min(p["x"] for p in points), points[3]["x"])
+		self.assertEqual(max(p["x"] for p in points), points[9]["x"])
+
+	def test_the_factory_wire_reads_prefer_the_recorded_star(self) -> None:
+		"""Of the 24 ways to lay the chart's bonus order on the ring, the recorded one matches the read base colours best."""
+		text = (EXCERPTS / "factory-harness.md").read_text(encoding="utf-8")
+		rows = re.findall(r"^\| [^|]+ \| (\d+)K ([A-Z-]+) \| (\w+)", text, re.M)
+		self.assertEqual([str(number) for number in range(1, 13)], [row[0] for row in rows])
+		names = {"BLU": "blue", "R": "red", "Y": "yellow", "W": "white", "GREY": "grey", "PUR": "purple", "O": "orange", "G": "green"}
+		chart = [names[row[1].split("-")[0]] for row in rows]
+		for number, address in enumerate((4, 20, 36, 52, 5, 21, 37, 53, 6, 22, 38, 54)):
+			self.assertEqual(rows[number][1], self.lamps[address]["wiring"]["drive_wire"])
+		read = [row[2] for row in rows]
+		scores = {(way, turn): sum(read[i] == chart[(way * i + turn) % 12] for i in range(12)) for way in (1, -1) for turn in range(12)}
+		self.assertEqual((8, 1), (scores.pop((1, 0)), scores[(1, 6)]))
+		self.assertEqual(3, max(scores.values()))
+
+	def test_every_placement_is_validated(self) -> None:
+		for device in self.inputs + self.outputs:
+			for placement in device.get("spatial", {}).get("placements", []):
+				self.assertEqual("validated", placement["provenance"]["status"], placement["id"])
+
+	def test_the_register_loader_refuses_an_edit_and_an_unenclosed_position(self) -> None:
+		import tempfile
+
+		weak = copy.deepcopy(self.photo)
+		del weak["positions"]["gi.rear-left-corner"]["extrapolation"]
+		with tempfile.TemporaryDirectory() as temporary:
+			path = Path(temporary) / "register.json"
+			path.write_bytes(curator.canonical_bytes(weak))
+			with self.assertRaisesRegex(SystemExit, "differ from the reviewed seed"):
+				curator.load_register(path)
+			with mock.patch.object(curator, "PHOTO_SEED_SHA256", file_digest(path)), self.assertRaisesRegex(SystemExit, "gi.rear-left-corner"):
+				curator.load_register(path)
+
+	def test_the_build_refuses_a_placement_nothing_validates(self) -> None:
+		with mock.patch.object(curator, "unvalidated_placements", return_value=["lamp.leo.emitter-1"]), self.assertRaisesRegex(SystemExit, "lamp.leo"):
+			curator.build_definition()
+
+	def test_the_photo_register_is_pinned_and_refuses_a_moved_read(self) -> None:
+		self.assertEqual(curator.PHOTO_SEED_SHA256, file_digest(PHOTO_SEED))
+		self.assertEqual(curator.REGISTER, playfield_register.evaluate(self.photo, table_points()))
+		moved = copy.deepcopy(self.photo)
+		position = moved["positions"]["gi.rear-center"]
+		check = position["checks"][0]
+		moved["pages"][check["page"]]["reads"][check["read"]]["pixel"][0] += 100
+		with self.assertRaises(ValueError):
+			playfield_register.evaluate(moved, table_points())
+
+	def test_every_drilled_hole_of_the_scan_is_explained(self) -> None:
+		holes = self.photo["open_holes"]
+		self.assertEqual(29, len(holes))
+		self.assertTrue(all(("position" in hole) != ("part" in hole) for hole in holes))
 
 	def test_displays_are_seven_digit_player_displays(self) -> None:
 		displays = {d["id"]: d for d in self.definition["displays"]}
@@ -332,14 +476,21 @@ class StarGazerDefinitionTests(unittest.TestCase):
 		self.assertEqual((35, 2), (displays["display.credits"]["segment_start"], displays["display.credits"]["width"]))
 		self.assertEqual((38, 2), (displays["display.ball-in-play-match"]["segment_start"], displays["display.ball-in-play-match"]["width"]))
 
-	def test_no_general_illumination_output_is_invented(self) -> None:
-		self.assertEqual([], [o for o in self.outputs if o["kind"] == "gi"])
+	def test_general_illumination_is_four_uncontrolled_strings(self) -> None:
+		strings = {o["binding"]["device"]: o for o in self.outputs if o["kind"] == "gi"}
+		self.assertEqual({1: "gi.playfield", 2: "gi.back-box-upper", 3: "gi.back-box-lower", 4: "gi.coin-door"}, {number: item["id"] for number, item in strings.items()})
+		self.assertEqual({"physical.output.gi"}, {item["binding"]["group"] for item in strings.values()})
+		self.assertEqual({1: ("W", "R"), 2: ("R", "W"), 3: ("O", "G"), 4: ("Y-B", "G-R")}, {n: (item["wiring"]["power_wire"], item["wiring"]["return_wire"]) for n, item in strings.items()})
+		self.assertEqual((30, 30), (strings[1]["physical"]["quantity"], len(strings[1]["spatial"]["placements"])))
+		for number in (2, 3, 4):
+			self.assertEqual("cabinet_or_service", strings[number]["spatial"]["reason"])
+			self.assertNotIn("quantity", strings[number]["physical"])
 		self.assertIn("always on", KNOWLEDGE_PATH.read_text(encoding="utf-8"))
 
-	def test_placements_are_the_frozen_table_objects(self) -> None:
+	def test_placements_are_table_objects_or_register_positions(self) -> None:
 		bounds = self.seed["bounds"]
 		self.assertEqual((0.0, 0.0, 952.941, 1976.471), (bounds["left"], bounds["top"], bounds["right"], bounds["bottom"]))
-		objects = self.seed["objects"]
+		points = {(o["x"], o["y"]) for o in self.seed["objects"].values()} | {(p["x"], p["y"]) for p in curator.REGISTER["positions"].values() if "x" in p}
 		seen: set[str] = set()
 		for collection in (self.inputs, self.outputs):
 			for device in collection:
@@ -347,12 +498,14 @@ class StarGazerDefinitionTests(unittest.TestCase):
 					self.assertNotIn(placement["id"], seen)
 					seen.add(placement["id"])
 					self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1)
-					self.assertTrue(any(abs(o["x"] - placement["x"]) < 1e-9 and abs(o["y"] - placement["y"]) < 1e-9 for o in objects.values()), placement["id"])
+					self.assertIn((placement["x"], placement["y"]), points, placement["id"])
 
 	def test_each_switch_is_placed_on_the_object_the_script_binds(self) -> None:
 		from star_gazer_spatial_seed import SWITCH_OBJECTS
 
 		for number, (kind, name) in SWITCH_OBJECTS.items():
+			if number in (15, 16):
+				continue  # two contacts per slingshot, measured on photographs
 			item = self.switches[number]
 			point = (self.seed["objects"][name]["x"], self.seed["objects"][name]["y"])
 			placement = item["spatial"]["placements"][0]
@@ -373,12 +526,7 @@ class StarGazerDefinitionTests(unittest.TestCase):
 		decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(self.definition))
 		agreeing = {pid for pid, d in decisions["placements"].items() if d["agrees"]}
 		self.assertEqual(35, len(agreeing))
-		for collection in (self.inputs, self.outputs):
-			for device in collection:
-				for placement in device.get("spatial", {}).get("placements", []):
-					if placement["id"] in decisions["placements"]:
-						expected = "validated" if placement["id"] in agreeing else "observed"
-						self.assertEqual(expected, placement["provenance"]["status"], placement["id"])
+		self.assertEqual(set(decisions["placements"]) - agreeing, set(load(ROOT / "reports" / "spatial" / "stern" / "star-gazer-1980.json")["callout_check"]["beyond_limit"]))
 		self.assertEqual({"pdf-19", "pdf-21"}, set(seed["pages"]))
 		self.assertNotIn("switch.libra-stand-up-target.sensor", decisions["placements"])
 		self.assertNotIn("switch.scorpio-stand-up-target.sensor", decisions["placements"])
@@ -403,7 +551,7 @@ class StarGazerDefinitionTests(unittest.TestCase):
 		foreign = {d["id"] for d in catalog["drivers"] if d["machine_id"].startswith("stern.") and d["machine_id"] != self.definition["machine"]["id"]}
 		self.assertIn("alifp", foreign)
 		text = json.dumps(self.definition) + KNOWLEDGE_PATH.read_text(encoding="utf-8")
-		tokens = set(re.findall(r"[a-z0-9_]{3,}", text))
+		tokens = set(re.findall(r"[a-z0-9_]{3,}", text.replace(curator.PINSIDE, "")))
 		self.assertEqual(set(), tokens & foreign, "another Stern machine's driver ids appear in the artifacts")
 
 	def test_curator_reproduces_the_artifacts(self) -> None:
@@ -444,17 +592,27 @@ class StarGazerDefinitionTests(unittest.TestCase):
 
 	def test_spatial_report_matches_the_definition(self) -> None:
 		report = load(ROOT / "reports" / "spatial" / "stern" / "star-gazer-1980.json")
-		self.assertEqual("pinmame-spatial-blockers", report["format"])
+		self.assertEqual("pinmame-spatial-audit", report["format"])
 		self.assertEqual(file_digest(DEFINITION_PATH), report["definition_sha256"])
 		ids = {d["id"] for d in self.inputs + self.outputs}
 		for disclosure in report["projection_disclosures"]:
 			self.assertTrue(set(disclosure["devices"]) <= ids, disclosure["devices"])
-		self.assertEqual({"lamp.left-b-1-lamp", "lamp.left-b-3-star-roll-lamp"}, {d["id"] for d in report["unplaced_physical_devices"]})
+		self.assertEqual(([], [], []), (report["unplaced_physical_devices"], report["unvalidated_placements"], report["open_conflicts"]))
 		self.assertEqual(self.definition["coverage"]["missing"], report["coverage"]["missing"])
 
-	def test_conflict_names_both_pages_and_the_rom(self) -> None:
-		conflict = self.definition["conflicts"][0]
-		self.assertEqual({"schematic.stern.star-gazer.1980", "manual.stern.star-gazer.1980", "runtime.star-gazer.harness", "vpx-table.star-gazer.v2-0-0"}, set(conflict["source_refs"]))
+	def test_the_harness_halves_name_their_own_photographs(self) -> None:
+		pages = self.photo["pages"]
+		self.assertIn("pinside_forum_4372112_9cf4342f3770", pages["harness-front-underside"]["path"])
+		self.assertIn("outhole", pages["harness-front-underside"]["reads"])
+		self.assertIn("pinside_forum_4372112_c17c496200f5", pages["harness-rear-underside"]["path"])
+		self.assertIn("bumper.left", pages["harness-rear-underside"]["reads"])
+
+	def test_photograph_sources_carry_the_register_digests(self) -> None:
+		sources = {Path(s["original_filename"]).name: s["sha256"] for s in self.definition["sources"] if s["id"].startswith("photo.")}
+		self.assertEqual(12, len(sources))
+		for key, page in self.photo["pages"].items():
+			if page.get("frame") != "table":
+				self.assertEqual(page["image"]["sha256"], sources[Path(page["path"]).name], key)
 
 	def test_runtime_summary_is_reachable_when_configured(self) -> None:
 		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
@@ -476,6 +634,32 @@ class StarGazerDefinitionTests(unittest.TestCase):
 		from build_external_evidence_manifest import check_manifest
 
 		self.assertEqual(self.summary["source"]["sha256"], check_manifest(runs, "stargzr"))
+
+	def test_lamp_probe_and_photo_reads_are_reachable_when_configured(self) -> None:
+		root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if not root:
+			self.skipTest("evidence roots are not configured")
+		from build_external_evidence_manifest import check_manifest
+
+		base = Path(root) / "star-gazer-1980"
+		result = subprocess.run(
+			[sys.executable, "-B", str(ROOT / "tools" / "star_gazer_lamp_probe_summary.py"), "--runs", str(base / "harness-2026-12-24"), "--check"],
+			capture_output=True, text=True, encoding="utf-8",
+		)
+		self.assertEqual(0, result.returncode, result.stderr)
+		self.assertEqual(load(LAMP_PROBE)["source"]["sha256"], check_manifest(base / "harness-2026-12-24", "stargzr"))
+		self.assertIn(check_manifest(base / "photo-reads-2026-12-24", "stargzr"), PHOTO_SEED.read_text(encoding="utf-8"))
+		self.assertIn(check_manifest(base / "lamp-wire-reads-2026-12-24", "stargzr"), (EXCERPTS / "factory-harness.md").read_text(encoding="utf-8"))
+
+	def test_photographs_are_reachable_when_configured(self) -> None:
+		root = os.environ.get("PINMAME_MANUALS_ROOT")
+		if not root:
+			self.skipTest("evidence roots are not configured")
+		photos = Path(root) / "by-machine" / "stern.star-gazer.1980" / "photos" / "pinside"
+		for source in self.definition["sources"]:
+			if source["id"].startswith("photo."):
+				self.assertEqual(source["sha256"], file_digest(photos / source["original_filename"]), source["id"])
+		self.assertEqual(curator.CAPTURES_SHA256, file_digest(photos / "captures.json"))
 
 	def test_table_geometry_is_reachable_when_configured(self) -> None:
 		root = os.environ.get("PINMAME_VPX_SOURCES_ROOT")
