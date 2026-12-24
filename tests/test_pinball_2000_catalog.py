@@ -87,14 +87,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# And Strikes and Spares'.
 		# Joker Poker's curation moves one more partial to author_ready.
 		# Evel Knievel's too.
+		# Sinbad's likewise.
 		self.assertEqual(
 			{
-				"author_ready_count": 51,
+				"author_ready_count": 52,
 				"driver_count": 2981,
 				"game_count": 817,
 				"machine_count": 840,
 				"non_game_count": 23,
-				"partial_count": 763,
+				"partial_count": 762,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

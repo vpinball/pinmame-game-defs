@@ -1,0 +1,746 @@
+{
+  "emulator": {
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+  },
+  "machine_id": "gottlieb.sinbad.1978",
+  "manifest_sha256": "fe3bdc2fb37dc4eb11b40de8cf755edc1c260b455b87fca833647bed74d07415",
+  "norway_rom_archive_sha256": "ab78f5a90959a5db0982065a30815f8310a3d072ef62feec0a29814e425ca516",
+  "rom_archive_sha256": "aaee0c2097fa4c156c1bee2ede3223842cc3f1441fc5fc33d681d67ab85d1125",
+  "rom_note": "The game PROMs 412.cpu (sinbad, CRC 84a86b83) and 412no1.cpu (sinbadn, CRC f5373f5f) are the pinned catalog's images. The authorized library holds no correct copy of the shared System 1 chip A1752CF: its only dump (CRC e0d4b405) differs from the pinned image in one bit, byte 0x9a reading 0x09 for 0x08. Both run archives carry that byte corrected, which gives the pinned CRC 614a3bd9 and SHA-1 febca18fb6f96037ca82e515dd161dfcb0e4c776. A1753CE is the pinned image as found (CRC 4cd312dd).",
+  "runs": {
+    "advance": {
+      "scenario": "advance",
+      "sha256": "4666893e2cc6f41c054e51cd038efafd4c5dd2beb448cab6773001758f602d6f"
+    },
+    "advance-s9-off": {
+      "option_bytes": [
+        0,
+        62,
+        123
+      ],
+      "scenario": "advance",
+      "sha256": "9da8dca26734a76571f8660ed00d6d2456ae61bdb2b244f04039164d906c2f9b"
+    },
+    "audit-reset-56": {
+      "scenario": "audit-reset-56",
+      "sha256": "5ca80b1f98adeea1e54f1fe11fe40bf31c30cba2532fef811709ba66a0f1700d"
+    },
+    "bonus-maximum": {
+      "scenario": "bonus-maximum",
+      "sha256": "00920e6e3811d9b58674384046a4f7d81f3be48fc24e8d40a96ccf13f152cb64"
+    },
+    "extra-ball": {
+      "scenario": "extra-ball",
+      "sha256": "ab5706886a5c1ef399882687993c0600da9f9a7d0e2161a774837f7647dd3716"
+    },
+    "extra-ball-s11-off": {
+      "option_bytes": [
+        0,
+        59,
+        123
+      ],
+      "scenario": "extra-ball",
+      "sha256": "61371b1027669265c6390933609a829ba0e6d31720fb11f27262c54547b394ff"
+    },
+    "extra-ball-s9-off": {
+      "option_bytes": [
+        0,
+        62,
+        123
+      ],
+      "scenario": "extra-ball",
+      "sha256": "b8fa2f1a03fd78351067f15bd426825b238a8d3324d15afa5d94dc9a353ef964"
+    },
+    "flippers": {
+      "scenario": "flippers",
+      "sha256": "d6d36be0a822ebbe3a67a98d12c6f29b2a651f28016b0c0649ccca88f2539cac"
+    },
+    "gameplay": {
+      "scenario": "gameplay",
+      "sha256": "11ecaf98ef0fb9a69c3ca8586122573563fbb53a70a151697db4f19f5d358456"
+    },
+    "gameplay-s9-off": {
+      "option_bytes": [
+        0,
+        62,
+        123
+      ],
+      "scenario": "gameplay",
+      "sha256": "734ae03d88a6dcb4eff22853704fd3750338fa7b4fb15fa994f25dfe3fba54ed"
+    },
+    "no-ball-home": {
+      "scenario": "no-ball-home",
+      "sha256": "2884d781b121e4489722172fc46d350de50c45ef6ed1c145af26c02c7ed80b52"
+    },
+    "norway-extra-ball": {
+      "scenario": "extra-ball",
+      "sha256": "2df07b6a2b280dc09d01f3213e674d7a7335ffcfd19543bb83101c00a467caa3"
+    },
+    "norway-extra-ball-s11-off": {
+      "option_bytes": [
+        0,
+        59,
+        123
+      ],
+      "scenario": "extra-ball",
+      "sha256": "fa2f572951048ad5b80111bcf30d1ab9d7a56de6f1faffb5b6497a4dd66ede7b"
+    },
+    "norway-flippers": {
+      "scenario": "flippers",
+      "sha256": "e9306fd12a98a9cf07ee90dc9f496596700867ab939ac455b5fe69da65f9487f"
+    },
+    "norway-gameplay": {
+      "scenario": "gameplay",
+      "sha256": "a35646ee17700192f72af24cce3305402e25cc5194291b40cc3098cda3e680f9"
+    },
+    "norway-gameplay-s9-off": {
+      "option_bytes": [
+        0,
+        62,
+        123
+      ],
+      "scenario": "gameplay",
+      "sha256": "1b23767820a17bd24e293db58d66b790b07b4e1b0424f52aa7efe4465d907818"
+    },
+    "norway-option-flags-default": {
+      "option_bytes": [
+        0,
+        63,
+        123
+      ],
+      "scenario": "option-flags",
+      "sha256": "317a9050c4fa45f1010bb867ae1629c028daf45b6166df962f99aa42672e016f"
+    },
+    "norway-option-flags-s21-off": {
+      "option_bytes": [
+        0,
+        63,
+        107
+      ],
+      "scenario": "option-flags",
+      "sha256": "e3b181dacf8ddb80dc5217b46c4145dea3e88626d9f921dffdb2605bd015c27a"
+    },
+    "norway-option-flags-s22-off": {
+      "option_bytes": [
+        0,
+        63,
+        91
+      ],
+      "scenario": "option-flags",
+      "sha256": "a32fd40af1f733d4c3aaf7d2593722a31d64f4c6d9cbf734ffae79f2d59d6edc"
+    },
+    "norway-service": {
+      "scenario": "service",
+      "sha256": "c52944ee77a2d6eb9a2f3421b560c08325e81fa39aeb8acf01d629fc982fac36"
+    },
+    "norway-special": {
+      "scenario": "special",
+      "sha256": "254bd3549769760259954d8bac23927e6d5ca94d4ecf9807fafea8f586c9b4b8"
+    },
+    "norway-special-s11-off": {
+      "option_bytes": [
+        0,
+        59,
+        123
+      ],
+      "scenario": "special",
+      "sha256": "8a9a0c3fd584bf4a2fa81fcf1ed0c30be05e36a1ac206dc1d3eef68520019901"
+    },
+    "norway-tilt-and-slam": {
+      "scenario": "tilt-and-slam",
+      "sha256": "a96bd46efc38e30b6e365d00fd2dfe99d896a038a180a5d4c067d4e377a1c162"
+    },
+    "option-coins-chute-1-00": {
+      "option_bytes": [
+        0,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-1",
+      "sha256": "3077cb9d1773b48af7a374492231e2d7a2d599d9fe6a26f3dd07f532e2794d99"
+    },
+    "option-coins-chute-1-01": {
+      "option_bytes": [
+        8,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-1",
+      "sha256": "08a87ebb7140cd8fa810c3e07aed31c8bab29c2ed65c463ebb80341d77a84747"
+    },
+    "option-coins-chute-1-02": {
+      "option_bytes": [
+        4,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-1",
+      "sha256": "ffef037c13dc842c364363e4237f32d99c2209e8294c948b42de1769c63f7486"
+    },
+    "option-coins-chute-1-03": {
+      "option_bytes": [
+        12,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-1",
+      "sha256": "7c9467c2956d25cf9256278525a68053af3c250e63b37168595f31c8cc87fbfa"
+    },
+    "option-coins-chute-1-04": {
+      "option_bytes": [
+        2,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-1",
+      "sha256": "08ddbb988a8fe5d825c81d956e1e433fef72f7b9fb0548ddf74da687297cd6b5"
+    },
+    "option-coins-chute-1-05": {
+      "option_bytes": [
+        10,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-1",
+      "sha256": "cb67fe0821176f1cc8785952f82fae610f7dc46119483ce916f4a5917a5811b2"
+    },
+    "option-coins-chute-1-06": {
+      "option_bytes": [
+        6,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-1",
+      "sha256": "c816a06aca6d6a4ea8802d63287bbc8ac2129e89c292f07a98e5f996245c042f"
+    },
+    "option-coins-chute-1-07": {
+      "option_bytes": [
+        14,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-1",
+      "sha256": "09d977387594bc15bcbd66c742fed39df43f6b03e0cb1ab1085d9a1cef9b0935"
+    },
+    "option-coins-chute-1-08": {
+      "option_bytes": [
+        1,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-1",
+      "sha256": "9e324ee2f02cf91888a5a3314f005cbcd6c235597b8c324912edc4198abdffcb"
+    },
+    "option-coins-chute-1-09": {
+      "option_bytes": [
+        9,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-1",
+      "sha256": "1d292fdaf5f89aa5fddcea35eafb6762b9a2e01fcafa5226b516ec739b314d3e"
+    },
+    "option-coins-chute-1-10": {
+      "option_bytes": [
+        5,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-1",
+      "sha256": "b401ba627140a4ede0af4bdb81afac0aca07c4739555d34fa757761ab4b8cbec"
+    },
+    "option-coins-chute-1-11": {
+      "option_bytes": [
+        13,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-1",
+      "sha256": "f9151f748cf8a29f0114a8d542e4c7b00650c6bd8b8c31eae374a471ee5f31fe"
+    },
+    "option-coins-chute-1-12": {
+      "option_bytes": [
+        3,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-1",
+      "sha256": "327acc511c9949fc03ff2003d4c80c2b5936fdeb2cfc6af3cd243476a756ab65"
+    },
+    "option-coins-chute-1-13": {
+      "option_bytes": [
+        11,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-1",
+      "sha256": "2c2bc8b81861352ea17eebe70bb4e72a05b5f654d85545ba8cdcb5281d50ee95"
+    },
+    "option-coins-chute-1-14": {
+      "option_bytes": [
+        7,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-1",
+      "sha256": "4df4d645015c6a6632e09371f0d19167148a7c477ca4eceb3568f689bdd2c9ac"
+    },
+    "option-coins-chute-1-15": {
+      "option_bytes": [
+        15,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-1",
+      "sha256": "aae7d55ae7f8697e29193b3064f881d2448f136054f0aa10894bc49a37ea1aa7"
+    },
+    "option-coins-chute-2-00": {
+      "option_bytes": [
+        0,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-2",
+      "sha256": "dac77d759db63fc2bf990a18d5b21d972137b499afdab5a7f9d0d114bbaa47c9"
+    },
+    "option-coins-chute-2-01": {
+      "option_bytes": [
+        128,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-2",
+      "sha256": "60db98ca412deee02fcc2f5342f026f59e558f27f1e23d0df078b894933addba"
+    },
+    "option-coins-chute-2-02": {
+      "option_bytes": [
+        64,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-2",
+      "sha256": "32a809b3c094a8252daba221710cd06d5a094a6564bf146da17b3b4f22c55aa1"
+    },
+    "option-coins-chute-2-03": {
+      "option_bytes": [
+        192,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-2",
+      "sha256": "f841c112c7782417065471642b55b3fba7daa0b4800aca54b32c8bbf8c7c4296"
+    },
+    "option-coins-chute-2-04": {
+      "option_bytes": [
+        32,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-2",
+      "sha256": "497f4a65a01dc4cfb7cadf2825d51af94f639ff1db5b3f6b84a90f3474d063c8"
+    },
+    "option-coins-chute-2-05": {
+      "option_bytes": [
+        160,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-2",
+      "sha256": "b8e07f88e01e7fdcf2460bd14b796a4dd2d28efc35c1cc5e657d940a060eea6e"
+    },
+    "option-coins-chute-2-06": {
+      "option_bytes": [
+        96,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-2",
+      "sha256": "c6fd04cd26bb35b6f0b90f344f380c96cc2ef0bf3d024ecf50e90edd54a80259"
+    },
+    "option-coins-chute-2-07": {
+      "option_bytes": [
+        224,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-2",
+      "sha256": "41f8fdba6e8a0d76bfd06e54f118e57e820b5ab1eb7fc8e604a8d35bd7885f15"
+    },
+    "option-coins-chute-2-08": {
+      "option_bytes": [
+        16,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-2",
+      "sha256": "9b39b28035171a3924c7c0bf2d40e4f6af6d1b009694ada1a9eb8a10c249111f"
+    },
+    "option-coins-chute-2-09": {
+      "option_bytes": [
+        144,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-2",
+      "sha256": "a881a3ab080269eda87a3ff5c91a377461f53f8e5fd685159f00ab6710f465b1"
+    },
+    "option-coins-chute-2-10": {
+      "option_bytes": [
+        80,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-2",
+      "sha256": "993e6a2f8b53cd341849cc620855b62d51a66db25a38a46a07dc21a0b4d17b87"
+    },
+    "option-coins-chute-2-11": {
+      "option_bytes": [
+        208,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-2",
+      "sha256": "438e7db8de4402f26f6b3993ecefa987e3561e0b08c2ca0ee2adaa0e2d5aedc8"
+    },
+    "option-coins-chute-2-12": {
+      "option_bytes": [
+        48,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-2",
+      "sha256": "ef214a455a1708894f219b30dfe08b138f5e52cb2df7b294c576c1ffcaa5509e"
+    },
+    "option-coins-chute-2-13": {
+      "option_bytes": [
+        176,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-2",
+      "sha256": "7b04b0af071e12bd9f76d9430c24ded611828c9266e6ca2ef7c5066fafa39282"
+    },
+    "option-coins-chute-2-14": {
+      "option_bytes": [
+        112,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-2",
+      "sha256": "7f3f6e9093f3a07e10360b114b95a55670220e356b201f0472f014dfac05cc81"
+    },
+    "option-coins-chute-2-15": {
+      "option_bytes": [
+        240,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-2",
+      "sha256": "6a5be4cd940ef85bb5d450fa2d38e26434c0b92056feb3f757de7fff17f9904a"
+    },
+    "option-coins-s1-on-s19-off": {
+      "option_bytes": [
+        8,
+        63,
+        123
+      ],
+      "scenario": "option-coins-chute-2",
+      "sha256": "9d57784cd646f6b3610f5d49079e456ea40047c7d2f57e073eb6ba4967511db0"
+    },
+    "option-coins-s1-on-s19-on": {
+      "option_bytes": [
+        8,
+        63,
+        127
+      ],
+      "scenario": "option-coins-chute-2",
+      "sha256": "f3c41021e4e229aa54780147e8ed5736beb4309147c08bb1d127e669807c49e0"
+    },
+    "option-credit-limit-s17-off-s18-off": {
+      "option_bytes": [
+        8,
+        63,
+        120
+      ],
+      "scenario": "option-credit-limit",
+      "sha256": "b1415411f5d8b0a28fae42f470d9c0170ae2467f3be626d0fe63becd6cd5d9ce"
+    },
+    "option-credit-limit-s17-off-s18-on": {
+      "option_bytes": [
+        8,
+        63,
+        122
+      ],
+      "scenario": "option-credit-limit",
+      "sha256": "8fc70b2ac9192a4a608d94ebd8776241872bf06ef6d52862cbf711f6f6dc98cb"
+    },
+    "option-credit-limit-s17-on-s18-off": {
+      "option_bytes": [
+        8,
+        63,
+        121
+      ],
+      "scenario": "option-credit-limit",
+      "sha256": "36e8686a257932e795e8ef4d9f1f79db8d216326d4ca2b30d8f4019b40a398fc"
+    },
+    "option-credit-limit-s17-on-s18-on": {
+      "option_bytes": [
+        8,
+        63,
+        123
+      ],
+      "scenario": "option-credit-limit",
+      "sha256": "633383220f782b0fa6fb957f207bd8cd9084777254222916fcc6cf8ce10553af"
+    },
+    "option-flags-default": {
+      "option_bytes": [
+        0,
+        63,
+        123
+      ],
+      "scenario": "option-flags",
+      "sha256": "7e897725a3b402206bc2b101034b127915d9a743cded3b581768a185e091b438"
+    },
+    "option-flags-s10-off": {
+      "option_bytes": [
+        0,
+        61,
+        123
+      ],
+      "scenario": "option-flags",
+      "sha256": "a4f677096f5f4871e7b118247a22fe096b986c23ef6ec2151f378782957e7042"
+    },
+    "option-flags-s13-off": {
+      "option_bytes": [
+        0,
+        47,
+        123
+      ],
+      "scenario": "option-flags",
+      "sha256": "0be8ad7499fcd971c2ec7ac185ac659ff80fa3762c12e60bff2899c2a80d6d2b"
+    },
+    "option-flags-s14-off": {
+      "option_bytes": [
+        0,
+        31,
+        123
+      ],
+      "scenario": "option-flags",
+      "sha256": "c66f645a301dadc12cb0313a0cf571e449efc77a2d9e673cdc468d70eb02b54c"
+    },
+    "option-flags-s20-off": {
+      "option_bytes": [
+        0,
+        63,
+        115
+      ],
+      "scenario": "option-flags",
+      "sha256": "5c6cec320b6f2e005b30c7cb22d6bfcda46291a8ca7b9fd0181ad453bd7ab7a5"
+    },
+    "option-flags-s21-off": {
+      "option_bytes": [
+        0,
+        63,
+        107
+      ],
+      "scenario": "option-flags",
+      "sha256": "9d36dd73d1f15092ca2de35200a4fc68ce5c526f53141d5fab1aeec2051a2ae4"
+    },
+    "option-flags-s22-off": {
+      "option_bytes": [
+        0,
+        63,
+        91
+      ],
+      "scenario": "option-flags",
+      "sha256": "0f055faa8c93cc1c3bb66acfeb92a604d08294f25e9da2699a822f0b420443fc"
+    },
+    "option-flags-s23-off": {
+      "option_bytes": [
+        0,
+        63,
+        59
+      ],
+      "scenario": "option-flags",
+      "sha256": "5442c8083b3526275f42b1d036f3f249336b9d1510734af24a17899b6cf346f2"
+    },
+    "option-tilt-default": {
+      "option_bytes": [
+        0,
+        63,
+        123
+      ],
+      "scenario": "option-tilt",
+      "sha256": "5c6dd8f7eb9622056840c043a3e69264f23efaf18c1d276a0060a542abf63c6b"
+    },
+    "option-tilt-s12-off": {
+      "option_bytes": [
+        0,
+        55,
+        123
+      ],
+      "scenario": "option-tilt",
+      "sha256": "9bbed7c46dba0aa5f21c3572e226dac1eb22794074d5a55dcc10d93e9df3ef40"
+    },
+    "order-prwy": {
+      "scenario": "order-prwy",
+      "sha256": "c86837752e313b7ffd808fcd321ae3b4b3ab9f0b7bc79fdfe408f6dce441aceb"
+    },
+    "order-rpyw": {
+      "scenario": "order-rpyw",
+      "sha256": "8b34aabc8716863c29075e3e4668ebbdd52c6ae2d7ed2c8290c52d05fad754ad"
+    },
+    "order-rpyw-s9-off": {
+      "option_bytes": [
+        0,
+        62,
+        123
+      ],
+      "scenario": "order-rpyw",
+      "sha256": "f77219420d020d47961c8b8ad7591e73c11bd5deaba3527bd2c17ede9840bdc3"
+    },
+    "order-wypr": {
+      "scenario": "order-wypr",
+      "sha256": "1355a00b65009b75b4439c0983389524bc653f0f2bb0920d104cbf3c65af3266"
+    },
+    "order-wypr-s9-off": {
+      "option_bytes": [
+        0,
+        62,
+        123
+      ],
+      "scenario": "order-wypr",
+      "sha256": "804a2df289769b5267b4df48f022b18049a59c5573aadaf2bbffa1b8132a9eb2"
+    },
+    "order-ywrp": {
+      "scenario": "order-ywrp",
+      "sha256": "08c03a3cf1860d29aaafc2b903b65ecde5282a79d941e5b83bf70644d28a3427"
+    },
+    "pop-bumper-alternation": {
+      "scenario": "pop-bumper-alternation",
+      "sha256": "ad5063c3555fe73d317cd0e57759d03c43749bf7d28e96cf49d78dd03571cb91"
+    },
+    "pop-bumper-alternation-s9-off": {
+      "option_bytes": [
+        0,
+        62,
+        123
+      ],
+      "scenario": "pop-bumper-alternation",
+      "sha256": "2ce15394d4a03278835caace097eb592912617ae62112ae752bbbcea546d7f68"
+    },
+    "replay-button-after-score": {
+      "scenario": "replay-button-after-score",
+      "sha256": "accc3631a9fff6a4de2904ff5fb201694c65a464b163fcb4f1a7b96f50701a38"
+    },
+    "replay-button-on-ball-2": {
+      "scenario": "replay-button-on-ball-2",
+      "sha256": "1de88ba5df5827082a76fe32447dd9d5c1e6776bae882d11d4d7db9146301c2a"
+    },
+    "second-set": {
+      "scenario": "second-set",
+      "sha256": "ae9280f94bb884362cfb44fdedc41e8661f2429e51d9ed43360e1cfa33aa51ef"
+    },
+    "second-set-s9-off": {
+      "option_bytes": [
+        0,
+        62,
+        123
+      ],
+      "scenario": "second-set",
+      "sha256": "0d4948ef6b87c36434941c5ead63c5be05b9e39216cdf676d2637e34aa1f15ff"
+    },
+    "service": {
+      "scenario": "service",
+      "sha256": "ccd6d461d94704eba8af23ac66cc8212ff772bdaad897acff06083c3e5807eac"
+    },
+    "special": {
+      "scenario": "special",
+      "sha256": "1ba2c4364a960cfe2e4b13d7ea6611a401ab2866862905f4cecdff58553d0583"
+    },
+    "special-s11-off": {
+      "option_bytes": [
+        0,
+        59,
+        123
+      ],
+      "scenario": "special",
+      "sha256": "8e1c3c1f052797304ac66c2676efeff11aa5399c1adf3d17a7447e8d36ad3e55"
+    },
+    "special-s9-off": {
+      "option_bytes": [
+        0,
+        62,
+        123
+      ],
+      "scenario": "special",
+      "sha256": "463740382f26a8515a53ee3f19cebe39052f74f1b89e3d5627ca8d88b15c6e68"
+    },
+    "switch-test-a": {
+      "scenario": "switch-test-a",
+      "sha256": "5f0bc255ecb1cbd17bfd4b2aa961acb980d449da956b1074d63a62956b9ff423"
+    },
+    "switch-test-b": {
+      "scenario": "switch-test-b",
+      "sha256": "6cc148eda2ffd7b2020c0b97e25186c1f9fe7acabc53782980c3a1d2c62ae63a"
+    },
+    "switch-test-c": {
+      "scenario": "switch-test-c",
+      "sha256": "cefaf7ede34e758ead817b711a45b62f556142f97fcac02aaa8c3b1c593da68b"
+    },
+    "switch-test-d": {
+      "scenario": "switch-test-d",
+      "sha256": "4845a6a9ccdcc9f3591d18cf94b16f976a1efdb64a7ab790c04657f65991aee1"
+    },
+    "switch-test-e": {
+      "scenario": "switch-test-e",
+      "sha256": "aa94cd625c2c3ffdf7de3998cddd26f8b3ee161ef1927df038993e85b728f09d"
+    },
+    "switch-test-f": {
+      "scenario": "switch-test-f",
+      "sha256": "4aaf6b7bebe3d0c119b2b60e4a8f218769c8e3becd434d924cdf31c196385b8f"
+    },
+    "target-twice": {
+      "scenario": "target-twice",
+      "sha256": "b314dee7791f6758294aed6041e77277c4c5578bf81149c155849e5cade82ad7"
+    },
+    "tilt-and-slam": {
+      "scenario": "tilt-and-slam",
+      "sha256": "c2768475f9ae823cd351e62a3d0c137eb0eb3f94c9aa668943a25111cd8933dc"
+    },
+    "two-player": {
+      "scenario": "two-player",
+      "sha256": "9105c496942bbc50eb96f9a115e70fddbbe81b1eb891433aad9e2643a6dbd78b"
+    },
+    "unwired-a": {
+      "scenario": "unwired-a",
+      "sha256": "66155e2cbee365313cb618417f21036afac1f0b20021b2a6890c68129c4db3b4"
+    },
+    "unwired-b": {
+      "scenario": "unwired-b",
+      "sha256": "354b256a28c421a0b96b4a49a13c4c0107f5ac384704a26fa5af7635166337e7"
+    },
+    "unwired-c": {
+      "scenario": "unwired-c",
+      "sha256": "a7d06dcb96b790b9f5cb2223f2b2ca68a8b8be3acf90f80058e326e4eff496ef"
+    },
+    "unwired-d": {
+      "scenario": "unwired-d",
+      "sha256": "8c7c7a96db4c7827b0cda7eea7fce3d9dc7c5445e883f207d0c9910f4b3509cd"
+    },
+    "white-and-yellow": {
+      "scenario": "white-and-yellow",
+      "sha256": "cc8e61dc1729125f3afadb516feb40d197e2b8cc6478f89d8990deb128618291"
+    },
+    "white-and-yellow-s9-off": {
+      "option_bytes": [
+        0,
+        62,
+        123
+      ],
+      "scenario": "white-and-yellow",
+      "sha256": "37b36e03845c54a6a8602fa8b01e677df992f31cbb47c8de8bd55ae37260d6b8"
+    }
+  }
+}

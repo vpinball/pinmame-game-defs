@@ -1,0 +1,150 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "sinbadn",
+  "notes": "Purple bank, then the extra ball twice, the purple bank a second time, and the ball that is shot again.",
+  "initial_switches": [
+    {
+      "switch": 66,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "003 replay button starts game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "004 ball leaves outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 0.9,
+      "label": "005 purple target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 0.9,
+      "label": "006 purple target 2 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "007 purple target 3 drops"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 3,
+      "label": "008 purple rollover lit"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 1.8,
+      "label": "009 purple rollover again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "010 purple target 1 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "011 purple target 2 raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 1,
+      "label": "012 purple targets raised"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 0.9,
+      "label": "013 again purple target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 31,
+      "state": 1,
+      "settle_s": 0.9,
+      "label": "014 again purple target 2 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 34,
+      "state": 1,
+      "settle_s": 2.5,
+      "label": "015 again purple target 3 drops"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 1.8,
+      "label": "016 purple rollover after the second bank"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 9,
+      "label": "017 ball 1 in outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "018 ball leaves outhole again"
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5,
+      "label": "019 settled"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "020 10-point contact after the outhole"
+    }
+  ]
+}

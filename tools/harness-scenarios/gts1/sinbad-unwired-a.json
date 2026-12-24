@@ -1,0 +1,96 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "sinbad",
+  "notes": "Printed Not Used and strobe 5 cells closed one at a time with long gaps.",
+  "initial_switches": [
+    {
+      "switch": 66,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "003 replay button starts game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "004 ball leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "005 pop bumper control before"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "006 unwired cell 05"
+    },
+    {
+      "type": "pulse",
+      "switch": 45,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "007 unwired cell 45"
+    },
+    {
+      "type": "pulse",
+      "switch": 11,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "008 unwired cell 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 23,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "009 unwired cell 23"
+    },
+    {
+      "type": "pulse",
+      "switch": 43,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "010 unwired cell 43"
+    },
+    {
+      "type": "pulse",
+      "switch": 63,
+      "hold_ms": 120,
+      "settle_s": 4,
+      "label": "011 unwired cell 63"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 120,
+      "settle_s": 2.5,
+      "label": "012 pop bumper control after"
+    }
+  ]
+}

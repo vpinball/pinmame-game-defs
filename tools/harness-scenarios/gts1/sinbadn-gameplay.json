@@ -1,0 +1,152 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "sinbadn",
+  "notes": "Every scoring switch once with nothing lit, then one target of each bank, on the first ball.",
+  "initial_switches": [
+    {
+      "switch": 66,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "003 replay button starts game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "004 ball leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "005 10-point contact unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "006 pop bumper unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "007 swinging target unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 74,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "008 rollover button unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 40,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "009 left yellow rollover unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 44,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "010 right yellow rollover unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 41,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "011 white rollover or target unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 70,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "012 red rollover unlit"
+    },
+    {
+      "type": "pulse",
+      "switch": 71,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "013 purple rollover unlit"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 1.8,
+      "label": "014 white target drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 1.8,
+      "label": "015 yellow target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 30,
+      "state": 1,
+      "settle_s": 1.8,
+      "label": "016 purple target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 50,
+      "state": 1,
+      "settle_s": 1.8,
+      "label": "017 red target 1 drops"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 9,
+      "label": "018 ball 1 in outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "019 ball 2 leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 54,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "020 10-point contact on ball 2"
+    }
+  ]
+}

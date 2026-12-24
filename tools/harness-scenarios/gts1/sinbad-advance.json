@@ -1,0 +1,145 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "sinbad",
+  "notes": "Swinging target and rollover buttons in turn, twelve advances, then the outhole and one advance on the next ball.",
+  "initial_switches": [
+    {
+      "switch": 66,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "003 replay button starts game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "004 ball leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 74,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "005 advance 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "006 advance 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 74,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "007 advance 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "008 advance 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 74,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "009 advance 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "010 advance 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 74,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "011 advance 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "012 advance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 74,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "013 advance 9"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "014 advance 10"
+    },
+    {
+      "type": "pulse",
+      "switch": 74,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "015 advance 11"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 1.3,
+      "label": "016 advance 12"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 9,
+      "label": "017 ball 1 in outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "018 ball 2 leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 10,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "019 advance on ball 2"
+    }
+  ]
+}

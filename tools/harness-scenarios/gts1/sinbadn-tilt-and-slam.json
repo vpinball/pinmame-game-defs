@@ -1,0 +1,124 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "game": "sinbadn",
+  "notes": "Tilt, recovery through the outhole, then the normally closed slam input opened during play.",
+  "initial_switches": [
+    {
+      "switch": 66,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 5,
+      "label": "001 boot"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "002 coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 120,
+      "settle_s": 0.8,
+      "label": "003 coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 2.5,
+      "label": "004 replay button starts game"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 2.5,
+      "label": "005 ball leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "006 pop bumper before tilt"
+    },
+    {
+      "type": "pulse",
+      "switch": 46,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "007 unassigned special input 46"
+    },
+    {
+      "type": "pulse",
+      "switch": 56,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "008 bookkeeping reset input 56 during play"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 150,
+      "settle_s": 2,
+      "label": "009 tilt"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "010 pop bumper while tilted"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 6,
+      "label": "011 ball 1 in outhole"
+    },
+    {
+      "type": "set_switch",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 3,
+      "label": "012 next ball leaves outhole"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "013 pop bumper after recovery"
+    },
+    {
+      "type": "pulse",
+      "switch": 76,
+      "hold_ms": 200,
+      "settle_s": 5,
+      "label": "014 slam input opens"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 120,
+      "settle_s": 1.5,
+      "label": "015 pop bumper after slam"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 200,
+      "settle_s": 3,
+      "label": "016 replay button starts new game"
+    }
+  ]
+}

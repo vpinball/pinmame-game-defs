@@ -75,9 +75,10 @@ CORPUS_REPOSITORIES = (
 # Eight Ball's curation replaces its 83 imported candidate devices from two corpus scripts.
 # Strikes and Spares' curation replaces its 74 imported candidate devices from two corpus scripts.
 # Evel Knievel's curation replaces its 19 imported candidate devices from two corpus scripts.
-EXPECTED_ATTACHED_MACHINES = 217
-EXPECTED_ATTACHED_DEVICES = 9521
-EXPECTED_ATTACHED_SCRIPTS = 257
+# Sinbad replaces its 35 imported candidate devices from one corpus script.
+EXPECTED_ATTACHED_MACHINES = 216
+EXPECTED_ATTACHED_DEVICES = 9486
+EXPECTED_ATTACHED_SCRIPTS = 256
 
 
 def corpus_source_records(definition: dict[str, object]) -> list[dict[str, object]]:
