@@ -86,12 +86,12 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Cyclone's too.
 		self.assertEqual(
 			{
-				"author_ready_count": 83,
+				"author_ready_count": 84,
 				"driver_count": 2981,
 				"game_count": 819,
 				"machine_count": 842,
 				"non_game_count": 23,
-				"partial_count": 733,
+				"partial_count": 732,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

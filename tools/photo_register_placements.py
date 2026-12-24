@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
-from build_external_evidence_manifest import check_manifest
+from build_external_evidence_manifest import build_manifest, canonical_bytes, check_manifest
 import playfield_register as register
 from pinmame_game_defs.jsonio import load_json
 from pinmame_game_defs.spatial import _item_point
@@ -46,10 +46,11 @@ class Table:
 	file_count: int
 	byte_count: int
 	script_sha256: str
+	extracted: str = "extracted-vpxtool"
 
 	@property
 	def extraction(self) -> Path:
-		return self.folder / "extracted-vpxtool"
+		return self.folder / self.extracted
 
 
 @dataclass(frozen=True)
@@ -79,6 +80,8 @@ class Game:
 	roles: dict[Key, str] = field(default_factory=dict)
 	# A placement that the register cannot confirm -> why; the machine then stays partial.
 	unsettled: dict[Key, str] = field(default_factory=dict)
+	# The machine's published placement ids name the device and the role, as in ``switch.10.sensor-1``.
+	role_ids: bool = False
 
 
 def sha(path: Path) -> str:
@@ -165,6 +168,12 @@ def devices_by_key(definition: dict[str, Any]) -> dict[Key, dict[str, Any]]:
 	return {(inverse[d["binding"]["group"]], d["binding"]["device"]): d for kind in ("inputs", "outputs") for d in definition[kind] if d["binding"]["group"] in inverse}
 
 
+def placement_id(game: Game, device_id: str, key: Key, role: str, number: int) -> str:
+	if game.role_ids:
+		return f"{device_id}.{role}-{number}"
+	return f"placement.{key[0]}-{key[1]}" + ("" if isinstance(game.plan[key], str) else f"-{number}")
+
+
 def rows(game: Game, definition: dict[str, Any], root: Path) -> list[dict[str, Any]]:
 	known, devices, out = positions(game, root)["positions"], devices_by_key(definition), []
 	for (group, address), planned in sorted(game.plan.items()):
@@ -174,8 +183,9 @@ def rows(game: Game, definition: dict[str, Any], root: Path) -> list[dict[str, A
 		for number, name in enumerate(names, 1):
 			position = known[name]
 			extra = [r for r in game.extra_sources.get((group, address), ()) if r not in position["sources"]]
-			row = {"group": group, "address": address, "device_id": devices[group, address]["id"], "placement_id": f"placement.{group}-{address}" + ("" if isinstance(planned, str) else f"-{number}"),
-				"position": name, "role": game.roles.get((group, address), ROLES[group]), "x": position["x"], "y": position["y"], "status": position["status"], "basis": position["basis"],
+			device_id, role = devices[group, address]["id"], game.roles.get((group, address), ROLES[group])
+			row = {"group": group, "address": address, "device_id": device_id, "placement_id": placement_id(game, device_id, (group, address), role, number),
+				"position": name, "role": role, "x": position["x"], "y": position["y"], "status": position["status"], "basis": position["basis"],
 				"source_refs": [*position["sources"], *extra]}
 			if (group, address) in game.projections:
 				row["projection"] = game.projections[group, address]
@@ -301,8 +311,15 @@ def verify_external(game: Game, root: Path, configured_root: Callable[[str], Pat
 		if not source.is_file() or source.stat().st_size != table.size or sha(source) != table.sha256:
 			raise RuntimeError("retained spatial VPX absent or changed")
 		extracted = vpx / table.extraction
-		manifest(extracted, table.manifest_sha256)
-		files = load_json(extracted / "manifest.json")["files"]
+		if (extracted / "manifest.json").is_file():
+			manifest(extracted, table.manifest_sha256)
+			files = load_json(extracted / "manifest.json")["files"]
+		else:
+			# An older extraction whose manifest is pinned but not kept in its folder: recompute it.
+			record = build_manifest(extracted, game.driver)
+			if hashlib.sha256(canonical_bytes(record) + b"\n").hexdigest() != table.manifest_sha256:
+				raise RuntimeError(f"spatial evidence manifest absent or changed: {extracted}")
+			files = record["files"]
 		if (len(files), sum(f["size"] for f in files)) != (table.file_count, table.byte_count) or sha(extracted / "script.vbs") != table.script_sha256:
 			raise RuntimeError("table extraction totals or script changed")
 		data, bounds = load_json(extracted / "gamedata.json"), geometry["bounds"]

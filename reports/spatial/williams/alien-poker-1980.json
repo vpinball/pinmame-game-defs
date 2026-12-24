@@ -1,779 +1,5034 @@
 {
-  "blockers": [
-    "Exact service-contact construction remains outside the game's retained booklet; matrix contacts 1-42 have independent read-path and ROM polarity evidence.",
-    "Factory lane-change contact 43 has unresolved mounting and construction. Its virtual PinMAME copy from cabinet input 82 does not establish physical location or polarity.",
-    "Physical playfield credit socket 56 and under-apron switch 9/coil 1/tilt 31 lack a defensible measured position.",
-    "Observed insert, raised-plastic and mechanism projections have not been independently established as every physical socket/contact centre.",
-    "Uncontrolled GI socket inventory/wiring is incomplete; no separate System 6 public GI group exists. Do not fabricate one."
-  ],
   "coordinate_convention": {
-    "bounds": {
-      "bottom": 1974,
-      "left": 0,
-      "right": 952,
-      "top": 0
+    "precision": "table objects six decimals, register measurements three",
+    "source_bounds": {
+      "bottom": 1974.0,
+      "left": 0.0,
+      "right": 952.0,
+      "top": 0.0
     },
-    "formula": "(x-left)/(right-left), (y-top)/(bottom-top), shared extractor rounded to six decimals",
     "space": "playfield",
-    "x": "left 0/right 1",
-    "y": "back 0/front 1"
+    "x": "x/952.0; 0=left, 1=right",
+    "y": "y/1974.0; 0=rear/backglass, 1=apron/player"
   },
-  "evidence": {
-    "external_artifacts": {
-      "manuals": {
-        "by-machine/williams.alien-poker.1980/Alien_Poker_op.pdf": {
-          "sha256": "e51781256a100cf9d502c1f94bb77755f36c0e2409bec82ad0293db1c35afb99",
-          "size": 1028133
-        },
-        "by-machine/williams.alien-poker.1980/ipdb-48-retained.html": {
-          "sha256": "6f044600e7b8d6148783471c1e32a0b0c1f69ed12e70485e2a3cb31a1b661bed",
-          "size": 35967
-        },
-        "by-machine/williams.alien-poker.1980/ipdb-image-19.jpg": {
-          "sha256": "d661fec9c18e75ec61e49e6c163c4bf8a27606d9c8ba66c709308df22af9313f",
-          "size": 277597
-        },
-        "by-machine/williams.alien-poker.1980/ipdb-image-21.jpg": {
-          "sha256": "42513d0f5edb5a17118b337585b5f6c8a33db4fbdf726863e20a54398fdf910c",
-          "size": 384848
-        },
-        "by-machine/williams.alien-poker.1980/ipdb-image-23.jpg": {
-          "sha256": "c216df7cd6bf20bd0de2a801f38707e7fa546a728066a25aa8f63583ac6d6371",
-          "size": 365928
-        },
-        "by-machine/williams.alien-poker.1980/ipdb-image-24.jpg": {
-          "sha256": "52c75343ab5b61de98494d98fc3949fa61e02c1ad83d5e69985816f51fd9eeec",
-          "size": 931216
-        },
-        "by-machine/williams.alien-poker.1980/oliver-alien-mp0003.jpg": {
-          "sha256": "cb1d948ddaedd6c4541712d7e25e1fe7fb077282e8b515c2e078f5e6675c7cb2",
-          "size": 50346
-        },
-        "by-machine/williams.alien-poker.1980/oliver-alien-mp0006.jpg": {
-          "sha256": "9252e3c9d54c2706fb04dd35bfb3fc3029222aef04d19042b46ebe5d02eb8a00",
-          "size": 131333
-        },
-        "by-machine/williams.alien-poker.1980/oliver-multiball.html": {
-          "sha256": "4122ff6b9fc5dc6a27cee66605e8a9dd49f893cf55392499225cddbfe5820278",
-          "size": 13232
-        }
-      },
-      "review": {
-        "williams.alien-poker.1980/parent-parts-renders/official-viewer-manifest.json": {
-          "sha256": "9acba9544a0012008458a6674445ae5f02547c25110d0bffeca7a27eaf73cf0a",
-          "size": 3676
-        },
-        "williams.alien-poker.1980/parent-rebuild-photos/IMG_2480 (resized).jpg": {
-          "sha256": "f32331f7caf37f2982209d1d452df457d87aac7c8771badf23d59993beff36e4",
-          "size": 536818
-        },
-        "williams.alien-poker.1980/parent-rebuild-photos/PXL_20241022_172054383 (resized).jpg": {
-          "sha256": "aaae615f134921e487779f73b8d72d592d8a7a62f4e8aa870d96ca6978078d52",
-          "size": 896478
-        },
-        "williams.alien-poker.1980/parent-rebuild-photos/PXL_20241022_172100854 (resized).jpg": {
-          "sha256": "3dbee426be81e39edbdbb5000bddee10cd4b3a8913010cad3f85a290a2f79b72",
-          "size": 923906
-        },
-        "williams.alien-poker.1980/parent-rebuild-photos/PXL_20241022_172112803 (resized).jpg": {
-          "sha256": "eb6756f317b32f02adeb9316cb1cb8b8e87d21c9f4a9455d75bfef1ddab71c6f",
-          "size": 802313
-        },
-        "williams.alien-poker.1980/parent-rebuild-photos/PXL_20241023_153927626 (resized).jpg": {
-          "sha256": "d477fefe3d88800f9034f43ae355a63bc9fd8472ce1ff04cb2a4498ef60a5cfd",
-          "size": 631727
-        },
-        "williams.alien-poker.1980/parent-rebuild-photos/PXL_20241023_154126859 (resized).jpg": {
-          "sha256": "55b59e2bd306c6fd7bea3aac2b50357c9673cd408916ebba7408bb29c876d72d",
-          "size": 669383
-        },
-        "williams.alien-poker.1980/parent-rebuild-photos/manifest.json": {
-          "sha256": "244a98aa063459ddf49035157475d3dfb8bd1369633fc30d81b99dccaf07c6a6",
-          "size": 4178
-        },
-        "williams.alien-poker.1980/pinside-rebuild-capture.json": {
-          "sha256": "8a757649f1f8f9bc6fe1ad5a02da7fa02fb3374b8328e06032f9312ee3cdde83",
-          "size": 35635
-        }
-      },
-      "vpx": {
-        "williams/alien-poker-1980/Alien Poker (Williams 1980).vpx": {
-          "sha256": "0d3d61ba86415cd68b97e03bc6f52038a96906fae106bb3315f43f19577361e2",
-          "size": 16093184
-        },
-        "williams/alien-poker-1980/extracted/script.vbs": {
-          "sha256": "808b4cd61e0d836a593cf733ae47c09a180e739954314cb55910db2ba4f6e9f7",
-          "size": 28789
-        },
-        "williams/alien-poker-1980/libraries/core.vbs": {
-          "sha256": "a228644ec9714e32c5c6764254b151dc3ec9df2c438dd5a7ce9e9f324cc56f69",
-          "size": 104981
-        },
-        "williams/alien-poker-1980/libraries/s6.vbs": {
-          "sha256": "51540940fc31d7afccbee636815c40369fa852b86116339c641073845a6ad24a",
-          "size": 6978
-        }
-      }
-    },
-    "inner_extraction": {
-      "bytes": 21693281,
-      "file_count": 748,
-      "sha256": "c35dcc798caf34769c3f525d4a0a10bc2c554f7cfb1eb410e7b19703706b3c16"
-    },
-    "manifest_algorithm": "tools/build_external_evidence_manifest.py: every relative POSIX path/size/SHA256, case-sensitive path sort, compact UTF8 JSON sorted keys plus LF; exclude only root manifest.json and manifest.sha256. Inner root is extracted; outer root includes table, extracted files and two libraries.",
-    "manual_sha256": "e51781256a100cf9d502c1f94bb77755f36c0e2409bec82ad0293db1c35afb99",
-    "original_bank_photographs": [
-      {
-        "acquired_at": "2026-11-06T08:44:25.837083+00:00",
-        "attribution": "Pinside photos by CUJO (target assembly/boards), idealjoker (stripped upper playfield and GI wires)",
-        "filename": "IMG_2480 (resized).jpg",
-        "sha256": "f32331f7caf37f2982209d1d452df457d87aac7c8771badf23d59993beff36e4",
-        "url": "https://imgproxy.pinside.com/h4_aAWRzeo4JLXMBwYCn0whbVoIyl1jnKF6AY0FGXoA/rs:fit:2048:2048/fn:pinside_forum_8423251_9f908c2f0037/enc/_ypY8rioSAKyET4_3f-AhFkd1uVcJ_cJfWoQXlO7JbKHAN6xQkuIzfX45gm7fpIgOWq0UqJRzKabaByPPn7B1TglCM2snPQauegOwnVk-OrVa0LMps4DW0_dt617_LH3.jpg"
-      },
-      {
-        "acquired_at": "2026-11-06T08:44:25.837083+00:00",
-        "attribution": "Pinside photos by CUJO (target assembly/boards), idealjoker (stripped upper playfield and GI wires)",
-        "filename": "PXL_20241022_172054383 (resized).jpg",
-        "sha256": "aaae615f134921e487779f73b8d72d592d8a7a62f4e8aa870d96ca6978078d52",
-        "url": "https://imgproxy.pinside.com/yYC1QmKxn6yXFZByJYALdj5jIxoTYpHgX9jf4eTo6Ts/rs:fit:2048:2048/fn:pinside_forum_8404372_c8e3ec02990b/enc/2hcUayxIm_OfNZ-kssUx3rmrMUkoIMmas27u6LCE5zCkHI5rDXp-DzdMT6iAQmxdBNNu5jKTF-Hs1k1CT8TFxTolA6g7N5NQ4fPQfWqPhbROVLmH8XSaknrb7mV0_uie.jpg"
-      },
-      {
-        "acquired_at": "2026-11-06T08:44:25.837083+00:00",
-        "attribution": "Pinside photos by CUJO (target assembly/boards), idealjoker (stripped upper playfield and GI wires)",
-        "filename": "PXL_20241022_172100854 (resized).jpg",
-        "sha256": "3dbee426be81e39edbdbb5000bddee10cd4b3a8913010cad3f85a290a2f79b72",
-        "url": "https://imgproxy.pinside.com/Q4sLPOCGktXEYpyVyTdZtGWgDoyaELIq1KI7-Z84lgo/rs:fit:2048:2048/fn:pinside_forum_8404372_1_396be06656e7/enc/Zc9WXwh24ov4N9sX2D2EL7qekSkX-_xKR-n3cU7kHZlX8D1yfXdvwr4D5jA8jsy7Epax8GKI8v66h_zG5NUCaYOYDOBSIDXZPL_8KyKvOhQFNbMDbHaL9hPUmYntgkI6.jpg"
-      },
-      {
-        "acquired_at": "2026-11-06T08:44:25.837083+00:00",
-        "attribution": "Pinside photos by CUJO (target assembly/boards), idealjoker (stripped upper playfield and GI wires)",
-        "filename": "PXL_20241022_172112803 (resized).jpg",
-        "sha256": "eb6756f317b32f02adeb9316cb1cb8b8e87d21c9f4a9455d75bfef1ddab71c6f",
-        "url": "https://imgproxy.pinside.com/QjQnEIGzKmBsHyuS2oyro7ugR4OKFX5NGCCgP_gP8Fo/rs:fit:2048:2048/fn:pinside_forum_8404372_2_e67aa34563d5/enc/j7iqKm3u2w6FNoZ1GfPr3TcRMYn4MUb8ZNIE9PPgvlXcFEkC83NH9hzV5uHQvmOG7pXO02xY6emBi_MBTEoANBk9hLwXtSh3OUL0Mtb_g7DIcVQMunQ_Hx21BcwAQd8-.jpg"
-      },
-      {
-        "acquired_at": "2026-11-06T08:44:25.837083+00:00",
-        "attribution": "Pinside photos by CUJO (target assembly/boards), idealjoker (stripped upper playfield and GI wires)",
-        "filename": "PXL_20241023_153927626 (resized).jpg",
-        "sha256": "d477fefe3d88800f9034f43ae355a63bc9fd8472ce1ff04cb2a4498ef60a5cfd",
-        "url": "https://imgproxy.pinside.com/4ysR95ztntsZsZTXP2N_J63GVQqQ3dIDm1K6m79BwTw/rs:fit:2048:2048/fn:pinside_forum_8405983_b856c001b4e1/enc/Cz1om4X-8pQOUQKrvZOETG2vbMwZaUp1tNcf8YnD2MfbZvXceAiNuSuyRPBBm3wMpUxFaL1WKJkfeHU0YMs_UwgR3cz88mtu0r-oIRMdyTULqtFuwL6DjjBEfg-NdILP.jpg"
-      },
-      {
-        "acquired_at": "2026-11-06T08:44:25.837083+00:00",
-        "attribution": "Pinside photos by CUJO (target assembly/boards), idealjoker (stripped upper playfield and GI wires)",
-        "filename": "PXL_20241023_154126859 (resized).jpg",
-        "sha256": "55b59e2bd306c6fd7bea3aac2b50357c9673cd408916ebba7408bb29c876d72d",
-        "url": "https://imgproxy.pinside.com/KBbX1WxdRVnZjHLGjGGwzdiodD7vQEtW0k4WZowCFq4/rs:fit:2048:2048/fn:pinside_forum_8405983_1_34286f8c350e/enc/FuZCizRIKhwLLwEU6ZvQEff7pLXjXmsr-uSftcah-lQbd8O-6tkEREeiSHJI-_9mZyY_pFbBAhpG_DN2knXr9kcryJWvjWNt_yJ-oe-fSTZqFTpYO4ID6o4x0tzDrsKt.jpg"
-      }
-    ],
-    "production_photographs": [
-      {
-        "acquired_at": "2026-11-06T08:39:06.516447+00:00",
-        "attribution": "Jean-Pierre Renault",
-        "id": "photo.ipdb.alien-poker.19",
-        "role": "backglass/physical display",
-        "sha256": "d661fec9c18e75ec61e49e6c163c4bf8a27606d9c8ba66c709308df22af9313f",
-        "url": "https://www.ipdb.org/images/48/image-19.jpg"
-      },
-      {
-        "acquired_at": "2026-11-06T08:39:36.754917+00:00",
-        "attribution": "Mark Steinman",
-        "id": "photo.ipdb.alien-poker.21",
-        "role": "production layout count/side/order; not calibrated sockets",
-        "sha256": "42513d0f5edb5a17118b337585b5f6c8a33db4fbdf726863e20a54398fdf910c",
-        "url": "https://www.ipdb.org/images/48/image-21.jpg"
-      },
-      {
-        "acquired_at": "2026-11-06T08:39:49.274756+00:00",
-        "attribution": "Mark Steinman",
-        "id": "photo.ipdb.alien-poker.23",
-        "role": "production layout count/side/order; not calibrated sockets",
-        "sha256": "c216df7cd6bf20bd0de2a801f38707e7fa546a728066a25aa8f63583ac6d6371",
-        "url": "https://www.ipdb.org/images/48/image-23.jpg"
-      },
-      {
-        "acquired_at": "2026-11-06T08:39:55.926136+00:00",
-        "attribution": "Mark Steinman",
-        "id": "photo.ipdb.alien-poker.24",
-        "role": "production layout count/side/order; not calibrated sockets",
-        "sha256": "52c75343ab5b61de98494d98fc3949fa61e02c1ad83d5e69985816f51fd9eeec",
-        "url": "https://www.ipdb.org/images/48/image-24.jpg"
-      }
-    ],
-    "retained_source_bundle": {
-      "bytes": 37898424,
-      "file_count": 751,
-      "sha256": "256a0d082e6b189e0968d0dad2d618452fc837c7f923651f4480bfcdf4c4d87a"
-    },
-    "runtime": {
-      "bytes": 3147701,
-      "file_count": 19,
-      "sha256": "bbbaabafbf550ad84106ebbd92a4e01b38da2344df10f6184383c9434abe6527"
-    },
-    "script_sha256": "808b4cd61e0d836a593cf733ae47c09a180e739954314cb55910db2ba4f6e9f7",
-    "table_sha256": "0d3d61ba86415cd68b97e03bc6f52038a96906fae106bb3315f43f19577361e2"
+  "counts": {
+    "lamp": 49,
+    "solenoid": 15,
+    "switch": 34
   },
-  "factory_reconciliation": "The curator visually compared factory Figures 3/4 and original production photos with exact retained PF overlays for count/side/order. No calibrated factory affine fit is claimed; no manual balloon supplied coordinates.",
-  "format": "pinmame-spatial-blockers",
+  "extraction": {
+    "byte_count": 21693281,
+    "file_count": 748,
+    "manifest_algorithm": "tools/build_external_evidence_manifest.py canonical sorted POSIX path/size/SHA256 entries, compact sorted-key JSON plus LF; exclude only manifest.json/manifest.sha256",
+    "manifest_sha256": "c35dcc798caf34769c3f525d4a0a10bc2c554f7cfb1eb410e7b19703706b3c16",
+    "path": "williams/alien-poker-1980/extracted"
+  },
+  "extrapolations": [
+    {
+      "disagreement": 0.002,
+      "pages": {
+        "bare-board-a-front": {
+          "beyond_hull": 0.0481,
+          "held_out": 12,
+          "hold_out_distance": 0.1014,
+          "worst_held_out_error": 0.0051
+        },
+        "bare-board-b": {
+          "beyond_hull": 0.0507,
+          "held_out": 12,
+          "hold_out_distance": 0.1029,
+          "worst_held_out_error": 0.0037
+        }
+      },
+      "placement_id": "lamp.56.emitter-1"
+    },
+    {
+      "disagreement": 0.0029,
+      "pages": {
+        "bare-board-a-front": {
+          "beyond_hull": 0.0463,
+          "held_out": 15,
+          "hold_out_distance": 0.1038,
+          "worst_held_out_error": 0.0055
+        },
+        "bare-board-b": {
+          "beyond_hull": 0.0599,
+          "held_out": 19,
+          "hold_out_distance": 0.1199,
+          "worst_held_out_error": 0.0046
+        }
+      },
+      "placement_id": "solenoid.1.effect-1"
+    },
+    {
+      "disagreement": 0.0029,
+      "pages": {
+        "bare-board-a-front": {
+          "beyond_hull": 0.0463,
+          "held_out": 15,
+          "hold_out_distance": 0.1038,
+          "worst_held_out_error": 0.0055
+        },
+        "bare-board-b": {
+          "beyond_hull": 0.0599,
+          "held_out": 19,
+          "hold_out_distance": 0.1199,
+          "worst_held_out_error": 0.0046
+        }
+      },
+      "placement_id": "switch.9.sensor-1"
+    },
+    {
+      "disagreement": 0.0047,
+      "pages": {
+        "underside-1": {
+          "beyond_hull": 0.0431,
+          "held_out": 7,
+          "hold_out_distance": 0.1154,
+          "worst_held_out_error": 0.0114
+        },
+        "underside-2": {
+          "beyond_hull": 0.0178,
+          "held_out": 2,
+          "hold_out_distance": 0.2912,
+          "worst_held_out_error": 0.0037
+        }
+      },
+      "placement_id": "switch.31.sensor-1"
+    }
+  ],
+  "format": "pinmame-spatial-audit",
   "machine_id": "williams.alien-poker.1980",
-  "objects": {
+  "not_applicable": {
+    "dip.1": "dip_switch",
+    "dip.10": "dip_switch",
+    "dip.11": "dip_switch",
+    "dip.12": "dip_switch",
+    "dip.13": "dip_switch",
+    "dip.14": "dip_switch",
+    "dip.15": "dip_switch",
+    "dip.16": "dip_switch",
+    "dip.17": "dip_switch",
+    "dip.18": "dip_switch",
+    "dip.19": "dip_switch",
+    "dip.2": "dip_switch",
+    "dip.20": "dip_switch",
+    "dip.21": "dip_switch",
+    "dip.22": "dip_switch",
+    "dip.23": "dip_switch",
+    "dip.24": "dip_switch",
+    "dip.9": "dip_switch",
+    "display.0": "cabinet_or_service",
+    "display.1": "cabinet_or_service",
+    "display.2": "cabinet_or_service",
+    "display.3": "cabinet_or_service",
+    "display.4": "cabinet_or_service",
+    "display.5": "cabinet_or_service",
+    "display.6": "cabinet_or_service",
+    "display.7": "cabinet_or_service",
+    "lamp.49": "virtual",
+    "lamp.50": "cabinet_or_service",
+    "lamp.51": "cabinet_or_service",
+    "lamp.52": "cabinet_or_service",
+    "lamp.53": "cabinet_or_service",
+    "lamp.54": "cabinet_or_service",
+    "lamp.55": "cabinet_or_service",
+    "lamp.57": "cabinet_or_service",
+    "lamp.58": "cabinet_or_service",
+    "lamp.59": "cabinet_or_service",
+    "lamp.60": "cabinet_or_service",
+    "lamp.61": "cabinet_or_service",
+    "lamp.62": "cabinet_or_service",
+    "lamp.63": "cabinet_or_service",
+    "lamp.64": "cabinet_or_service",
+    "solenoid.10": "internal_nonvisual",
+    "solenoid.11": "internal_nonvisual",
+    "solenoid.12": "internal_nonvisual",
+    "solenoid.13": "internal_nonvisual",
+    "solenoid.14": "cabinet_or_service",
+    "solenoid.16": "cabinet_or_service",
+    "solenoid.23": "cabinet_or_service",
+    "solenoid.45": "virtual",
+    "solenoid.46": "virtual",
+    "solenoid.47": "virtual",
+    "solenoid.48": "virtual",
+    "solenoid.9": "internal_nonvisual",
+    "switch.1": "cabinet_or_service",
+    "switch.2": "cabinet_or_service",
+    "switch.3": "cabinet_or_service",
+    "switch.4": "cabinet_or_service",
+    "switch.43": "virtual",
+    "switch.44": "virtual",
+    "switch.45": "virtual",
+    "switch.46": "virtual",
+    "switch.47": "virtual",
+    "switch.48": "virtual",
+    "switch.49": "virtual",
+    "switch.5": "cabinet_or_service",
+    "switch.50": "virtual",
+    "switch.51": "virtual",
+    "switch.52": "virtual",
+    "switch.53": "virtual",
+    "switch.54": "virtual",
+    "switch.55": "virtual",
+    "switch.56": "virtual",
+    "switch.57": "virtual",
+    "switch.58": "virtual",
+    "switch.59": "virtual",
+    "switch.6": "cabinet_or_service",
+    "switch.60": "virtual",
+    "switch.61": "virtual",
+    "switch.62": "virtual",
+    "switch.63": "virtual",
+    "switch.64": "virtual",
+    "switch.7": "cabinet_or_service",
+    "switch.8": "cabinet_or_service",
+    "switch.81": "virtual",
+    "switch.82": "virtual",
+    "switch.83": "virtual",
+    "switch.84": "virtual",
+    "switch.85": "virtual",
+    "switch.86": "virtual",
+    "switch.87": "virtual",
+    "switch.88": "virtual",
+    "switch.n3": "cabinet_or_service",
+    "switch.n4": "cabinet_or_service",
+    "switch.n5": "cabinet_or_service",
+    "switch.n6": "cabinet_or_service",
+    "switch.n7": "cabinet_or_service"
+  },
+  "picture_folders": {
+    "by-machine/williams.alien-poker.1980/photos/pinside": "ff3cc1c0fd2adcbb82bd8a488670ffeb6f4885388a887025d84ab333c1c684aa"
+  },
+  "placement_count": 100,
+  "placements": [
+    {
+      "address": 1,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.1",
+      "group": "lamp",
+      "placement_id": "lamp.1.emitter-1",
+      "position": "insert-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.454,
+      "y": 0.855
+    },
+    {
+      "address": 2,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.2",
+      "group": "lamp",
+      "placement_id": "lamp.2.emitter-1",
+      "position": "insert-2",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.075,
+      "y": 0.785
+    },
+    {
+      "address": 3,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.3",
+      "group": "lamp",
+      "placement_id": "lamp.3.emitter-1",
+      "position": "insert-3",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.869,
+      "y": 0.78
+    },
+    {
+      "address": 4,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.4",
+      "group": "lamp",
+      "placement_id": "lamp.4.emitter-1",
+      "position": "insert-4",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.356,
+      "y": 0.522
+    },
+    {
+      "address": 5,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.5",
+      "group": "lamp",
+      "placement_id": "lamp.5.emitter-1",
+      "position": "insert-5",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.333,
+      "y": 0.557
+    },
+    {
+      "address": 6,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.6",
+      "group": "lamp",
+      "placement_id": "lamp.6.emitter-1",
+      "position": "insert-6",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.311,
+      "y": 0.59
+    },
+    {
+      "address": 7,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.7",
+      "group": "lamp",
+      "placement_id": "lamp.7.emitter-1",
+      "position": "insert-7",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.29,
+      "y": 0.624
+    },
+    {
+      "address": 8,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.8",
+      "group": "lamp",
+      "placement_id": "lamp.8.emitter-1",
+      "position": "insert-8",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.266,
+      "y": 0.658
+    },
+    {
+      "address": 9,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.9",
+      "group": "lamp",
+      "placement_id": "lamp.9.emitter-1",
+      "position": "insert-9",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.341,
+      "y": 0.805
+    },
+    {
+      "address": 10,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.10",
+      "group": "lamp",
+      "placement_id": "lamp.10.emitter-1",
+      "position": "insert-10",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.416,
+      "y": 0.805
+    },
+    {
+      "address": 11,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.11",
+      "group": "lamp",
+      "placement_id": "lamp.11.emitter-1",
+      "position": "insert-11",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.49,
+      "y": 0.805
+    },
+    {
+      "address": 12,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.12",
+      "group": "lamp",
+      "placement_id": "lamp.12.emitter-1",
+      "position": "insert-12",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.566,
+      "y": 0.805
+    },
+    {
+      "address": 13,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.13",
+      "group": "lamp",
+      "placement_id": "lamp.13.emitter-1",
+      "position": "insert-13",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.373,
+      "y": 0.077
+    },
+    {
+      "address": 14,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.14",
+      "group": "lamp",
+      "placement_id": "lamp.14.emitter-1",
+      "position": "insert-14",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.486,
+      "y": 0.073
+    },
+    {
+      "address": 15,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.15",
+      "group": "lamp",
+      "placement_id": "lamp.15.emitter-1",
+      "position": "insert-15",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.596,
+      "y": 0.07
+    },
+    {
+      "address": 16,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.16",
+      "group": "lamp",
+      "placement_id": "lamp.16.emitter-1",
+      "position": "insert-16",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.707,
+      "y": 0.065
+    },
+    {
+      "address": 17,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.17",
+      "group": "lamp",
+      "placement_id": "lamp.17.emitter-1",
+      "position": "insert-17",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.627,
+      "y": 0.526
+    },
+    {
+      "address": 18,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.18",
+      "group": "lamp",
+      "placement_id": "lamp.18.emitter-1",
+      "position": "insert-18",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.669,
+      "y": 0.496
+    },
+    {
+      "address": 18,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.18",
+      "group": "lamp",
+      "placement_id": "lamp.18.emitter-2",
+      "position": "insert-18-spinner",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.123,
+      "y": 0.335
+    },
+    {
+      "address": 19,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.19",
+      "group": "lamp",
+      "placement_id": "lamp.19.emitter-1",
+      "position": "insert-19",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.712,
+      "y": 0.465
+    },
+    {
+      "address": 20,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.20",
+      "group": "lamp",
+      "placement_id": "lamp.20.emitter-1",
+      "position": "insert-20",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.508,
+      "y": 0.489
+    },
+    {
+      "address": 21,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.21",
+      "group": "lamp",
+      "placement_id": "lamp.21.emitter-1",
+      "position": "insert-21",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.457,
+      "y": 0.474
+    },
+    {
+      "address": 22,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.22",
+      "group": "lamp",
+      "placement_id": "lamp.22.emitter-1",
+      "position": "insert-22",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.404,
+      "y": 0.457
+    },
+    {
+      "address": 23,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.23",
+      "group": "lamp",
+      "placement_id": "lamp.23.emitter-1",
+      "position": "insert-23",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.354,
+      "y": 0.44
+    },
+    {
+      "address": 24,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.24",
+      "group": "lamp",
+      "placement_id": "lamp.24.emitter-1",
+      "position": "insert-24",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.302,
+      "y": 0.424
+    },
+    {
+      "address": 25,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.25",
+      "group": "lamp",
+      "placement_id": "lamp.25.emitter-1",
+      "position": "insert-25",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.873,
+      "y": 0.476
+    },
+    {
+      "address": 26,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.26",
+      "group": "lamp",
+      "placement_id": "lamp.26.emitter-1",
+      "position": "insert-26",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.155,
+      "y": 0.519
+    },
+    {
+      "address": 27,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.27",
+      "group": "lamp",
+      "placement_id": "lamp.27.emitter-1",
+      "position": "club-ace-lamp",
+      "projection": "the round hole inside the outlined octagon beside the Club Ace saucer; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.158,
+      "y": 0.04
+    },
+    {
+      "address": 28,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.28",
+      "group": "lamp",
+      "placement_id": "lamp.28.emitter-1",
+      "position": "insert-28",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.22,
+      "y": 0.563
+    },
+    {
+      "address": 29,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "lamp.29",
+      "group": "lamp",
+      "placement_id": "lamp.29.emitter-1",
+      "position": "Bumper1",
+      "projection": "the jet bumper's centre",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.349816,
+      "y": 0.253372
+    },
+    {
+      "address": 30,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "lamp.30",
+      "group": "lamp",
+      "placement_id": "lamp.30.emitter-1",
+      "position": "Bumper2",
+      "projection": "the jet bumper's centre",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.54972,
+      "y": 0.22128
+    },
+    {
+      "address": 31,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "lamp.31",
+      "group": "lamp",
+      "placement_id": "lamp.31.emitter-1",
+      "position": "Bumper4",
+      "projection": "the jet bumper's centre",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.661571,
+      "y": 0.322358
+    },
+    {
+      "address": 32,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "lamp.32",
+      "group": "lamp",
+      "placement_id": "lamp.32.emitter-1",
+      "position": "Bumper3",
+      "projection": "the jet bumper's centre",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.76312,
+      "y": 0.231166
+    },
+    {
+      "address": 33,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.33",
+      "group": "lamp",
+      "placement_id": "lamp.33.emitter-1",
+      "position": "insert-33",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.171,
+      "y": 0.608
+    },
+    {
+      "address": 34,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.34",
+      "group": "lamp",
+      "placement_id": "lamp.34.emitter-1",
+      "position": "insert-34",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.232,
+      "y": 0.486
+    },
+    {
+      "address": 35,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.35",
+      "group": "lamp",
+      "placement_id": "lamp.35.emitter-1",
+      "position": "insert-35",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.221,
+      "y": 0.225
+    },
+    {
+      "address": 36,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.36",
+      "group": "lamp",
+      "placement_id": "lamp.36.emitter-1",
+      "position": "insert-36",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.802,
+      "y": 0.442
+    },
+    {
+      "address": 37,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.37",
+      "group": "lamp",
+      "placement_id": "lamp.37.emitter-1",
+      "position": "insert-37",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.817,
+      "y": 0.52
+    },
+    {
+      "address": 37,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.37",
+      "group": "lamp",
+      "placement_id": "lamp.37.emitter-2",
+      "position": "insert-37-rear",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.536,
+      "y": 0.036
+    },
+    {
+      "address": 38,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.38",
+      "group": "lamp",
+      "placement_id": "lamp.38.emitter-1",
+      "position": "insert-38",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.738,
+      "y": 0.698
+    },
+    {
+      "address": 39,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.39",
+      "group": "lamp",
+      "placement_id": "lamp.39.emitter-1",
+      "position": "insert-39",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.757,
+      "y": 0.67
+    },
+    {
+      "address": 40,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.40",
+      "group": "lamp",
+      "placement_id": "lamp.40.emitter-1",
+      "position": "insert-40",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.629,
+      "y": 0.766
+    },
+    {
+      "address": 41,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.41",
+      "group": "lamp",
+      "placement_id": "lamp.41.emitter-1",
+      "position": "insert-41",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.644,
+      "y": 0.743
+    },
+    {
+      "address": 42,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.42",
+      "group": "lamp",
+      "placement_id": "lamp.42.emitter-1",
+      "position": "insert-42",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.659,
+      "y": 0.72
+    },
+    {
+      "address": 43,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.43",
+      "group": "lamp",
+      "placement_id": "lamp.43.emitter-1",
+      "position": "insert-43",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.673,
+      "y": 0.698
+    },
+    {
+      "address": 44,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.44",
+      "group": "lamp",
+      "placement_id": "lamp.44.emitter-1",
+      "position": "insert-44",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.687,
+      "y": 0.674
+    },
+    {
+      "address": 45,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.45",
+      "group": "lamp",
+      "placement_id": "lamp.45.emitter-1",
+      "position": "insert-45",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.702,
+      "y": 0.652
+    },
+    {
+      "address": 46,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.46",
+      "group": "lamp",
+      "placement_id": "lamp.46.emitter-1",
+      "position": "insert-46",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.717,
+      "y": 0.629
+    },
+    {
+      "address": 47,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.47",
+      "group": "lamp",
+      "placement_id": "lamp.47.emitter-1",
+      "position": "insert-47",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.733,
+      "y": 0.606
+    },
+    {
+      "address": 48,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.48",
+      "group": "lamp",
+      "placement_id": "lamp.48.emitter-1",
+      "position": "insert-48",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.745,
+      "y": 0.583
+    },
+    {
+      "address": 56,
+      "basis": "measured in the photo register",
+      "device_id": "lamp.56",
+      "extrapolation": {
+        "disagreement": 0.002,
+        "pages": {
+          "bare-board-a-front": {
+            "beyond_hull": 0.0481,
+            "held_out": 12,
+            "hold_out_distance": 0.1014,
+            "worst_held_out_error": 0.0051
+          },
+          "bare-board-b": {
+            "beyond_hull": 0.0507,
+            "held_out": 12,
+            "hold_out_distance": 0.1029,
+            "worst_held_out_error": 0.0037
+          }
+        }
+      },
+      "group": "lamp",
+      "placement_id": "lamp.56.emitter-1",
+      "position": "credits-lamp",
+      "projection": "the round hole in the bare wood under the apron, left of the ball path; the apron has a window above it and the lamp's socket hangs below it",
+      "role": "emitter",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.096,
+      "y": 0.865
+    },
+    {
+      "address": 1,
+      "basis": "measured in the photo register",
+      "device_id": "solenoid.1",
+      "extrapolation": {
+        "disagreement": 0.0029,
+        "pages": {
+          "bare-board-a-front": {
+            "beyond_hull": 0.0463,
+            "held_out": 15,
+            "hold_out_distance": 0.1038,
+            "worst_held_out_error": 0.0055
+          },
+          "bare-board-b": {
+            "beyond_hull": 0.0599,
+            "held_out": 19,
+            "hold_out_distance": 0.1199,
+            "worst_held_out_error": 0.0046
+          }
+        }
+      },
+      "group": "solenoid",
+      "placement_id": "solenoid.1.effect-1",
+      "position": "outhole",
+      "projection": "the outhole, where the kicker strikes the ball; the coil stands beside it",
+      "role": "effect",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.563,
+      "y": 0.939
+    },
+    {
+      "address": 2,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "solenoid.2",
+      "group": "solenoid",
+      "placement_id": "solenoid.2.effect-1",
+      "position": "sw15",
+      "projection": "the saucer that it empties; the coil hangs below the board",
+      "role": "effect",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.068354,
+      "y": 0.456531
+    },
+    {
+      "address": 3,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "solenoid.3",
+      "group": "solenoid",
+      "placement_id": "solenoid.3.effect-1",
+      "position": "sw29",
+      "projection": "the saucer that it empties; the coil hangs below the board",
+      "role": "effect",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.948992,
+      "y": 0.375198
+    },
+    {
+      "address": 4,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "solenoid.4",
+      "group": "solenoid",
+      "placement_id": "solenoid.4.effect-1",
+      "position": "sw42",
+      "projection": "the target that it raises; the coil hangs below the board",
+      "role": "effect",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.574571,
+      "y": 0.430961
+    },
+    {
+      "address": 5,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "solenoid.5",
+      "group": "solenoid",
+      "placement_id": "solenoid.5.effect-1",
+      "position": "sw34",
+      "projection": "the target that it raises; the coil hangs below the board",
+      "role": "effect",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.523948,
+      "y": 0.416002
+    },
+    {
+      "address": 6,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "solenoid.6",
+      "group": "solenoid",
+      "placement_id": "solenoid.6.effect-1",
+      "position": "sw26",
+      "projection": "the target that it raises; the coil hangs below the board",
+      "role": "effect",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.472765,
+      "y": 0.400727
+    },
+    {
+      "address": 7,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "solenoid.7",
+      "group": "solenoid",
+      "placement_id": "solenoid.7.effect-1",
+      "position": "sw18",
+      "projection": "the target that it raises; the coil hangs below the board",
+      "role": "effect",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.42297,
+      "y": 0.385685
+    },
+    {
+      "address": 8,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "solenoid.8",
+      "group": "solenoid",
+      "placement_id": "solenoid.8.effect-1",
+      "position": "sw10",
+      "projection": "the target that it raises; the coil hangs below the board",
+      "role": "effect",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.375952,
+      "y": 0.371206
+    },
+    {
+      "address": 15,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "solenoid.15",
+      "group": "solenoid",
+      "placement_id": "solenoid.15.effect-1",
+      "position": "sw22",
+      "projection": "the saucer that it empties; the coil hangs below the board",
+      "role": "effect",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.31901,
+      "y": 0.031689
+    },
+    {
+      "address": 17,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "solenoid.17",
+      "group": "solenoid",
+      "placement_id": "solenoid.17.effect-1",
+      "position": "Bumper2",
+      "projection": "the jet bumper's centre",
+      "role": "effect",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.54972,
+      "y": 0.22128
+    },
+    {
+      "address": 18,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "solenoid.18",
+      "group": "solenoid",
+      "placement_id": "solenoid.18.effect-1",
+      "position": "Bumper3",
+      "projection": "the jet bumper's centre",
+      "role": "effect",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.76312,
+      "y": 0.231166
+    },
+    {
+      "address": 19,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "solenoid.19",
+      "group": "solenoid",
+      "placement_id": "solenoid.19.effect-1",
+      "position": "Bumper1",
+      "projection": "the jet bumper's centre",
+      "role": "effect",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.349816,
+      "y": 0.253372
+    },
+    {
+      "address": 20,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "solenoid.20",
+      "group": "solenoid",
+      "placement_id": "solenoid.20.effect-1",
+      "position": "Bumper4",
+      "projection": "the jet bumper's centre",
+      "role": "effect",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.661571,
+      "y": 0.322358
+    },
+    {
+      "address": 21,
+      "basis": "measured in the photo register",
+      "device_id": "solenoid.21",
+      "group": "solenoid",
+      "placement_id": "solenoid.21.effect-1",
+      "position": "drop-bank",
+      "projection": "the middle of the slot of the bank that it drops; the coil hangs below the board",
+      "role": "effect",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.476,
+      "y": 0.4
+    },
+    {
+      "address": 22,
+      "basis": "measured in the photo register",
+      "device_id": "solenoid.22",
+      "group": "solenoid",
+      "placement_id": "solenoid.22.effect-1",
+      "position": "left-kicker",
+      "projection": "the slot of the kicker arm in the board",
+      "role": "effect",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.188,
+      "y": 0.715
+    },
+    {
+      "address": 9,
+      "basis": "measured in the photo register",
+      "device_id": "switch.9",
+      "extrapolation": {
+        "disagreement": 0.0029,
+        "pages": {
+          "bare-board-a-front": {
+            "beyond_hull": 0.0463,
+            "held_out": 15,
+            "hold_out_distance": 0.1038,
+            "worst_held_out_error": 0.0055
+          },
+          "bare-board-b": {
+            "beyond_hull": 0.0599,
+            "held_out": 19,
+            "hold_out_distance": 0.1199,
+            "worst_held_out_error": 0.0046
+          }
+        }
+      },
+      "group": "switch",
+      "placement_id": "switch.9.sensor-1",
+      "position": "outhole",
+      "projection": "the outhole, the opening below the apron where the drained ball rests; the blade of the leaf switch reaches into it",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.563,
+      "y": 0.939
+    },
+    {
+      "address": 10,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.10",
+      "group": "switch",
+      "placement_id": "switch.10.sensor-1",
+      "position": "sw10",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.375952,
+      "y": 0.371206
+    },
+    {
+      "address": 11,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.11",
+      "group": "switch",
+      "placement_id": "switch.11.sensor-1",
+      "position": "sw11",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.040306,
+      "y": 0.707984
+    },
+    {
+      "address": 12,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.12",
+      "group": "switch",
+      "placement_id": "switch.12.sensor-1",
+      "position": "sw12",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.102724,
+      "y": 0.708322
+    },
+    {
+      "address": 13,
+      "basis": "measured in the photo register",
+      "device_id": "switch.13",
+      "group": "switch",
+      "placement_id": "switch.13.sensor-1",
+      "position": "left-kicker",
+      "projection": "the slot of the kicker arm in the board; its leaf contacts stand in the round holes beside the slot",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.188,
+      "y": 0.715
+    },
+    {
+      "address": 14,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.14",
+      "group": "switch",
+      "placement_id": "switch.14.sensor-1",
+      "position": "sw14",
+      "projection": "the slot of the standup target in the board",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.111395,
+      "y": 0.592267
+    },
+    {
+      "address": 15,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.15",
+      "group": "switch",
+      "placement_id": "switch.15.sensor-1",
+      "position": "sw15",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.068354,
+      "y": 0.456531
+    },
+    {
+      "address": 16,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.16",
+      "group": "switch",
+      "placement_id": "switch.16.sensor-1",
+      "position": "sw16",
+      "projection": "the slot of the standup target in the board",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.155022,
+      "y": 0.469749
+    },
+    {
+      "address": 17,
+      "basis": "measured in the photo register",
+      "device_id": "switch.17",
+      "group": "switch",
+      "placement_id": "switch.17.sensor-1",
+      "position": "spinner-crank",
+      "projection": "the hole through which the spinner's crank works its switch below the board, not the blade above it, which the table draws 0.035 to its left",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.135,
+      "y": 0.296
+    },
+    {
+      "address": 18,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.18",
+      "group": "switch",
+      "placement_id": "switch.18.sensor-1",
+      "position": "sw18",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.42297,
+      "y": 0.385685
+    },
+    {
+      "address": 19,
+      "basis": "measured in the photo register",
+      "device_id": "switch.19",
+      "group": "switch",
+      "placement_id": "switch.19.sensor-1",
+      "position": "leaf-19",
+      "projection": "the hole in the board behind the rubber, where the leaf switch stands",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.167,
+      "y": 0.251
+    },
+    {
+      "address": 20,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.20",
+      "group": "switch",
+      "placement_id": "switch.20.sensor-1",
+      "position": "sw20",
+      "projection": "the slot of the standup target in the board",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.201137,
+      "y": 0.192259
+    },
+    {
+      "address": 21,
+      "basis": "measured in the photo register",
+      "device_id": "switch.21",
+      "group": "switch",
+      "placement_id": "switch.21.sensor-1",
+      "position": "leaf-21",
+      "projection": "the hole in the board behind the rubber, where the leaf switch stands",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.277,
+      "y": 0.158
+    },
+    {
+      "address": 22,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.22",
+      "group": "switch",
+      "placement_id": "switch.22.sensor-1",
+      "position": "sw22",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.31901,
+      "y": 0.031689
+    },
+    {
+      "address": 23,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.23",
+      "group": "switch",
+      "placement_id": "switch.23.sensor-1",
+      "position": "sw23",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.378811,
+      "y": 0.121132
+    },
+    {
+      "address": 24,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.24",
+      "group": "switch",
+      "placement_id": "switch.24.sensor-1",
+      "position": "sw24",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.492812,
+      "y": 0.117929
+    },
+    {
+      "address": 25,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.25",
+      "group": "switch",
+      "placement_id": "switch.25.sensor-1",
+      "position": "sw25",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.602719,
+      "y": 0.111634
+    },
+    {
+      "address": 26,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.26",
+      "group": "switch",
+      "placement_id": "switch.26.sensor-1",
+      "position": "sw26",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.472765,
+      "y": 0.400727
+    },
+    {
+      "address": 27,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.27",
+      "group": "switch",
+      "placement_id": "switch.27.sensor-1",
+      "position": "sw27",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.713912,
+      "y": 0.107811
+    },
+    {
+      "address": 28,
+      "basis": "measured in the photo register",
+      "device_id": "switch.28",
+      "group": "switch",
+      "placement_id": "switch.28.sensor-1",
+      "position": "leaf-28",
+      "projection": "the hole in the board behind the rubber, where the leaf switch stands",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.942,
+      "y": 0.251
+    },
+    {
+      "address": 29,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.29",
+      "group": "switch",
+      "placement_id": "switch.29.sensor-1",
+      "position": "sw29",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.948992,
+      "y": 0.375198
+    },
+    {
+      "address": 30,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.30",
+      "group": "switch",
+      "placement_id": "switch.30.sensor-1",
+      "position": "sw30",
+      "projection": "the slot of the standup target in the board",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.849364,
+      "y": 0.412346
+    },
+    {
+      "address": 31,
+      "basis": "measured in the photo register",
+      "device_id": "switch.31",
+      "extrapolation": {
+        "disagreement": 0.0047,
+        "pages": {
+          "underside-1": {
+            "beyond_hull": 0.0431,
+            "held_out": 7,
+            "hold_out_distance": 0.1154,
+            "worst_held_out_error": 0.0114
+          },
+          "underside-2": {
+            "beyond_hull": 0.0178,
+            "held_out": 2,
+            "hold_out_distance": 0.2912,
+            "worst_held_out_error": 0.0037
+          }
+        }
+      },
+      "group": "switch",
+      "placement_id": "switch.31.sensor-1",
+      "position": "playfield-tilt",
+      "projection": "the foot of the weighted leaf switch below the board, between its two screws; the blade points to the rear",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.502,
+      "y": 0.903
+    },
+    {
+      "address": 32,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.32",
+      "group": "switch",
+      "placement_id": "switch.32.sensor-1",
+      "position": "sw32",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.878636,
+      "y": 0.726616
+    },
+    {
+      "address": 33,
+      "basis": "measured in the photo register",
+      "device_id": "switch.33",
+      "group": "switch",
+      "placement_id": "switch.33.sensor-1",
+      "position": "leaf-33",
+      "projection": "the hole in the board behind the rubber, where the leaf switch stands",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.803,
+      "y": 0.736
+    },
+    {
+      "address": 34,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.34",
+      "group": "switch",
+      "placement_id": "switch.34.sensor-1",
+      "position": "sw34",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.523948,
+      "y": 0.416002
+    },
+    {
+      "address": 35,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.35",
+      "group": "switch",
+      "placement_id": "switch.35.sensor-1",
+      "position": "Bumper2",
+      "projection": "the jet bumper's centre",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.54972,
+      "y": 0.22128
+    },
+    {
+      "address": 36,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.36",
+      "group": "switch",
+      "placement_id": "switch.36.sensor-1",
+      "position": "Bumper1",
+      "projection": "the jet bumper's centre",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.349816,
+      "y": 0.253372
+    },
+    {
+      "address": 37,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.37",
+      "group": "switch",
+      "placement_id": "switch.37.sensor-1",
+      "position": "Bumper3",
+      "projection": "the jet bumper's centre",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.76312,
+      "y": 0.231166
+    },
+    {
+      "address": 38,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.38",
+      "group": "switch",
+      "placement_id": "switch.38.sensor-1",
+      "position": "Bumper4",
+      "projection": "the jet bumper's centre",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.661571,
+      "y": 0.322358
+    },
+    {
+      "address": 39,
+      "basis": "measured in the photo register",
+      "device_id": "switch.39",
+      "group": "switch",
+      "placement_id": "switch.39.sensor-1",
+      "position": "leaf-39",
+      "projection": "the hole in the board behind the rubber, where the leaf switch stands",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.433,
+      "y": 0.356
+    },
+    {
+      "address": 40,
+      "basis": "measured in the photo register",
+      "device_id": "switch.40",
+      "group": "switch",
+      "placement_id": "switch.40.sensor-1",
+      "position": "leaf-40",
+      "projection": "the hole in the board behind the rubber, where the leaf switch stands",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.583,
+      "y": 0.404
+    },
+    {
+      "address": 41,
+      "basis": "measured in the photo register",
+      "device_id": "switch.41",
+      "group": "switch",
+      "placement_id": "switch.41.sensor-1",
+      "position": "bank-standup",
+      "projection": "the notch behind the middle of the drop targets' slot, where the bank's standup contact stands",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.497,
+      "y": 0.388
+    },
+    {
+      "address": 42,
+      "basis": "table object, confirmed by the photo register",
+      "device_id": "switch.42",
+      "group": "switch",
+      "placement_id": "switch.42.sensor-1",
+      "position": "sw42",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board",
+      "role": "sensor",
+      "source_refs": [
+        "vpx-table.alien-poker.jpsalas",
+        "photos.alien-poker-boards",
+        "vpx-script.alien-poker.jpsalas",
+        "manual.alien-poker.booklet"
+      ],
+      "status": "validated",
+      "x": 0.574571,
+      "y": 0.430961
+    }
+  ],
+  "positions": {
     "Bumper1": {
-      "name": "Bumper1",
-      "type": "Bumper",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "Bumper1",
+          "offset": 0.0011
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.349,
+        "y": 0.253
+      },
+      "status": "validated",
       "x": 0.349816,
       "y": 0.253372
     },
     "Bumper2": {
-      "name": "Bumper2",
-      "type": "Bumper",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "Bumper2",
+          "offset": 0.0006
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.55,
+        "y": 0.221
+      },
+      "status": "validated",
       "x": 0.54972,
       "y": 0.22128
     },
     "Bumper3": {
-      "name": "Bumper3",
-      "type": "Bumper",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "Bumper3",
+          "offset": 0.0005
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.763,
+        "y": 0.231
+      },
+      "status": "validated",
       "x": 0.76312,
       "y": 0.231166
     },
     "Bumper4": {
-      "name": "Bumper4",
-      "type": "Bumper",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0029,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0027,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "Bumper4",
+          "offset": 0.0003
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.661,
+        "y": 0.322
+      },
+      "status": "validated",
       "x": 0.661571,
       "y": 0.322358
     },
-    "LeftSlingshot": {
-      "center_method": "drag_point_centroid",
-      "name": "LeftSlingshot",
-      "source_path": "gameitems/Wall.LeftSlingshot.json",
-      "type": "Wall",
-      "x": 0.203535,
-      "y": 0.714273
+    "bank-standup": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0056,
+          "page": "bare-board-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0122,
+          "page": "underside-1"
+        },
+        {
+          "object": "sw41",
+          "offset": 0.0069
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.497,
+        "y": 0.388
+      },
+      "status": "validated",
+      "x": 0.497,
+      "y": 0.388
     },
-    "Spinner": {
-      "name": "Spinner",
-      "type": "Spinner",
-      "x": 0.100743,
-      "y": 0.30203
+    "club-ace-lamp": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0033,
+          "page": "underside-4"
+        },
+        {
+          "object": "l27",
+          "offset": 0.0098
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.158,
+        "y": 0.04
+      },
+      "status": "validated",
+      "x": 0.158,
+      "y": 0.04
     },
-    "l1": {
-      "name": "l1",
-      "type": "Light",
-      "x": 0.455206,
-      "y": 0.858466
+    "credits-lamp": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.002,
+          "page": "bare-board-b"
+        }
+      ],
+      "extrapolation": {
+        "disagreement": 0.002,
+        "pages": {
+          "bare-board-a-front": {
+            "beyond_hull": 0.0481,
+            "held_out": 12,
+            "hold_out_distance": 0.1014,
+            "worst_held_out_error": 0.0051
+          },
+          "bare-board-b": {
+            "beyond_hull": 0.0507,
+            "held_out": 12,
+            "hold_out_distance": 0.1029,
+            "worst_held_out_error": 0.0037
+          }
+        }
+      },
+      "measured": {
+        "page": "bare-board-a-front",
+        "x": 0.096,
+        "y": 0.865
+      },
+      "status": "validated",
+      "x": 0.096,
+      "y": 0.865
     },
-    "l10": {
-      "name": "l10",
-      "type": "Light",
-      "x": 0.416512,
-      "y": 0.808582
+    "drop-bank": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0049,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0069,
+          "page": "bare-board-b"
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.476,
+        "y": 0.4
+      },
+      "status": "validated",
+      "x": 0.476,
+      "y": 0.4
     },
-    "l11": {
-      "name": "l11",
-      "type": "Light",
-      "x": 0.490175,
-      "y": 0.80774
+    "insert-1": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l1",
+          "offset": 0.0039
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.454,
+        "y": 0.855
+      },
+      "status": "validated",
+      "x": 0.454,
+      "y": 0.855
     },
-    "l12": {
-      "name": "l12",
-      "type": "Light",
-      "x": 0.565267,
-      "y": 0.808251
+    "insert-10": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l10",
+          "offset": 0.0032
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.416,
+        "y": 0.805
+      },
+      "status": "validated",
+      "x": 0.416,
+      "y": 0.805
     },
-    "l13": {
-      "name": "l13",
-      "type": "Light",
-      "x": 0.37407,
-      "y": 0.080664
+    "insert-11": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0033,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l11",
+          "offset": 0.0023
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.49,
+        "y": 0.805
+      },
+      "status": "validated",
+      "x": 0.49,
+      "y": 0.805
     },
-    "l14": {
-      "name": "l14",
-      "type": "Light",
-      "x": 0.485331,
-      "y": 0.076468
+    "insert-12": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l12",
+          "offset": 0.0028
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.566,
+        "y": 0.805
+      },
+      "status": "validated",
+      "x": 0.566,
+      "y": 0.805
     },
-    "l15": {
-      "name": "l15",
-      "type": "Light",
-      "x": 0.595604,
-      "y": 0.071791
+    "insert-13": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.003,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l13",
+          "offset": 0.0034
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.373,
+        "y": 0.077
+      },
+      "status": "validated",
+      "x": 0.373,
+      "y": 0.077
     },
-    "l16": {
-      "name": "l16",
-      "type": "Light",
-      "x": 0.706934,
-      "y": 0.068599
+    "insert-14": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0041,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l14",
+          "offset": 0.0032
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.486,
+        "y": 0.073
+      },
+      "status": "validated",
+      "x": 0.486,
+      "y": 0.073
     },
-    "l17": {
-      "name": "l17",
-      "type": "Light",
-      "x": 0.627719,
-      "y": 0.528458
+    "insert-15": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l15",
+          "offset": 0.0022
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.596,
+        "y": 0.07
+      },
+      "status": "validated",
+      "x": 0.596,
+      "y": 0.07
     },
-    "l18": {
-      "name": "l18",
-      "type": "Light",
-      "x": 0.669406,
-      "y": 0.499816
+    "insert-16": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l16",
+          "offset": 0.0037
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.707,
+        "y": 0.065
+      },
+      "status": "validated",
+      "x": 0.707,
+      "y": 0.065
     },
-    "l18a": {
-      "name": "l18a",
-      "type": "Light",
-      "x": 0.127468,
-      "y": 0.340671
+    "insert-17": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0039,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l17",
+          "offset": 0.0024
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.627,
+        "y": 0.526
+      },
+      "status": "validated",
+      "x": 0.627,
+      "y": 0.526
     },
-    "l19": {
-      "name": "l19",
-      "type": "Light",
-      "x": 0.710726,
-      "y": 0.467944
+    "insert-18": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l18",
+          "offset": 0.004
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.669,
+        "y": 0.496
+      },
+      "status": "validated",
+      "x": 0.669,
+      "y": 0.496
     },
-    "l2": {
-      "name": "l2",
-      "type": "Light",
-      "x": 0.075716,
-      "y": 0.790041
+    "insert-18-spinner": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l18a",
+          "offset": 0.0075
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.123,
+        "y": 0.335
+      },
+      "status": "validated",
+      "x": 0.123,
+      "y": 0.335
     },
-    "l20": {
-      "name": "l20",
-      "type": "Light",
-      "x": 0.508665,
-      "y": 0.493434
+    "insert-19": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0036,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l19",
+          "offset": 0.0031
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.712,
+        "y": 0.465
+      },
+      "status": "validated",
+      "x": 0.712,
+      "y": 0.465
     },
-    "l21": {
-      "name": "l21",
-      "type": "Light",
-      "x": 0.457117,
-      "y": 0.477185
+    "insert-2": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l2",
+          "offset": 0.0049
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.075,
+        "y": 0.785
+      },
+      "status": "validated",
+      "x": 0.075,
+      "y": 0.785
     },
-    "l22": {
-      "name": "l22",
-      "type": "Light",
-      "x": 0.403387,
-      "y": 0.46036
+    "insert-20": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0029,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l20",
+          "offset": 0.0043
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.508,
+        "y": 0.489
+      },
+      "status": "validated",
+      "x": 0.508,
+      "y": 0.489
     },
-    "l23": {
-      "name": "l23",
-      "type": "Light",
-      "x": 0.353083,
-      "y": 0.44275
+    "insert-21": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0044,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l21",
+          "offset": 0.0031
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.457,
+        "y": 0.474
+      },
+      "status": "validated",
+      "x": 0.457,
+      "y": 0.474
     },
-    "l24": {
-      "name": "l24",
-      "type": "Light",
-      "x": 0.302259,
-      "y": 0.426875
+    "insert-22": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0041,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0051,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l22",
+          "offset": 0.0034
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.404,
+        "y": 0.457
+      },
+      "status": "validated",
+      "x": 0.404,
+      "y": 0.457
     },
-    "l25": {
-      "name": "l25",
-      "type": "Light",
-      "x": 0.873847,
-      "y": 0.479181
+    "insert-23": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0051,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l23",
+          "offset": 0.0025
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.354,
+        "y": 0.44
+      },
+      "status": "validated",
+      "x": 0.354,
+      "y": 0.44
     },
-    "l26": {
-      "name": "l26",
-      "type": "Light",
-      "x": 0.155485,
-      "y": 0.522353
+    "insert-24": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0058,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l24",
+          "offset": 0.0031
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.302,
+        "y": 0.424
+      },
+      "status": "validated",
+      "x": 0.302,
+      "y": 0.424
     },
-    "l27": {
-      "name": "l27",
-      "type": "Light",
-      "x": 0.152716,
-      "y": 0.048267
+    "insert-25": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0002,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.004,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l25",
+          "offset": 0.0036
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.873,
+        "y": 0.476
+      },
+      "status": "validated",
+      "x": 0.873,
+      "y": 0.476
     },
-    "l28": {
-      "name": "l28",
-      "type": "Light",
-      "x": 0.228121,
-      "y": 0.568127
+    "insert-26": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0057,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l26",
+          "offset": 0.0036
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.155,
+        "y": 0.519
+      },
+      "status": "validated",
+      "x": 0.155,
+      "y": 0.519
     },
-    "l3": {
-      "name": "l3",
-      "type": "Light",
-      "x": 0.869806,
-      "y": 0.784003
+    "insert-28": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0032,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l28",
+          "offset": 0.0091
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.22,
+        "y": 0.563
+      },
+      "status": "validated",
+      "x": 0.22,
+      "y": 0.563
     },
-    "l33": {
-      "name": "l33",
-      "type": "Light",
-      "x": 0.171347,
-      "y": 0.611676
+    "insert-3": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l3",
+          "offset": 0.0041
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.869,
+        "y": 0.78
+      },
+      "status": "validated",
+      "x": 0.869,
+      "y": 0.78
     },
-    "l34": {
-      "name": "l34",
-      "type": "Light",
-      "x": 0.23424,
-      "y": 0.489872
+    "insert-33": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l33",
+          "offset": 0.0033
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.171,
+        "y": 0.608
+      },
+      "status": "validated",
+      "x": 0.171,
+      "y": 0.608
     },
-    "l35": {
-      "name": "l35",
-      "type": "Light",
-      "x": 0.221135,
-      "y": 0.227949
+    "insert-34": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0051,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l34",
+          "offset": 0.0044
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.232,
+        "y": 0.486
+      },
+      "status": "validated",
+      "x": 0.232,
+      "y": 0.486
     },
-    "l36": {
-      "name": "l36",
-      "type": "Light",
-      "x": 0.802148,
-      "y": 0.445793
+    "insert-35": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l35",
+          "offset": 0.0026
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.221,
+        "y": 0.225
+      },
+      "status": "validated",
+      "x": 0.221,
+      "y": 0.225
     },
-    "l37": {
-      "name": "l37",
-      "type": "Light",
-      "x": 0.811858,
-      "y": 0.525319
+    "insert-36": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l36",
+          "offset": 0.0034
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.802,
+        "y": 0.442
+      },
+      "status": "validated",
+      "x": 0.802,
+      "y": 0.442
     },
-    "l37a": {
-      "name": "l37a",
-      "type": "Light",
-      "x": 0.544254,
-      "y": 0.035678
+    "insert-37": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0031,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l37",
+          "offset": 0.0076
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.817,
+        "y": 0.52
+      },
+      "status": "validated",
+      "x": 0.817,
+      "y": 0.52
     },
-    "l38": {
-      "name": "l38",
-      "type": "Light",
-      "x": 0.739689,
-      "y": 0.700847
+    "insert-37-rear": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l37a",
+          "offset": 0.0086
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.536,
+        "y": 0.036
+      },
+      "status": "validated",
+      "x": 0.536,
+      "y": 0.036
     },
-    "l39": {
-      "name": "l39",
-      "type": "Light",
-      "x": 0.756326,
-      "y": 0.674733
+    "insert-38": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0006,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l38",
+          "offset": 0.0035
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.738,
+        "y": 0.698
+      },
+      "status": "validated",
+      "x": 0.738,
+      "y": 0.698
     },
-    "l4": {
-      "name": "l4",
-      "type": "Light",
-      "x": 0.356169,
-      "y": 0.52703
+    "insert-39": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l39",
+          "offset": 0.0052
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.757,
+        "y": 0.67
+      },
+      "status": "validated",
+      "x": 0.757,
+      "y": 0.67
     },
-    "l40": {
-      "name": "l40",
-      "type": "Light",
-      "x": 0.629321,
-      "y": 0.768292
+    "insert-4": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0041,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l4",
+          "offset": 0.0046
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.356,
+        "y": 0.522
+      },
+      "status": "validated",
+      "x": 0.356,
+      "y": 0.522
     },
-    "l41": {
-      "name": "l41",
-      "type": "Light",
-      "x": 0.643977,
-      "y": 0.746792
+    "insert-40": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l40",
+          "offset": 0.0027
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.629,
+        "y": 0.766
+      },
+      "status": "validated",
+      "x": 0.629,
+      "y": 0.766
     },
-    "l42": {
-      "name": "l42",
-      "type": "Light",
-      "x": 0.659223,
-      "y": 0.722666
+    "insert-41": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l41",
+          "offset": 0.0041
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.644,
+        "y": 0.743
+      },
+      "status": "validated",
+      "x": 0.644,
+      "y": 0.743
     },
-    "l43": {
-      "name": "l43",
-      "type": "Light",
-      "x": 0.673499,
-      "y": 0.700877
+    "insert-42": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l42",
+          "offset": 0.0025
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.659,
+        "y": 0.72
+      },
+      "status": "validated",
+      "x": 0.659,
+      "y": 0.72
     },
-    "l44": {
-      "name": "l44",
-      "type": "Light",
-      "x": 0.688065,
-      "y": 0.67757
+    "insert-43": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l43",
+          "offset": 0.0034
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.673,
+        "y": 0.698
+      },
+      "status": "validated",
+      "x": 0.673,
+      "y": 0.698
     },
-    "l45": {
-      "name": "l45",
-      "type": "Light",
-      "x": 0.701328,
-      "y": 0.654631
+    "insert-44": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0002,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l44",
+          "offset": 0.0034
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.687,
+        "y": 0.674
+      },
+      "status": "validated",
+      "x": 0.687,
+      "y": 0.674
     },
-    "l46": {
-      "name": "l46",
-      "type": "Light",
-      "x": 0.716373,
-      "y": 0.631575
+    "insert-45": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l45",
+          "offset": 0.0031
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.702,
+        "y": 0.652
+      },
+      "status": "validated",
+      "x": 0.702,
+      "y": 0.652
     },
-    "l47": {
-      "name": "l47",
-      "type": "Light",
-      "x": 0.730998,
-      "y": 0.60936
+    "insert-46": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0027,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l46",
+          "offset": 0.003
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.717,
+        "y": 0.629
+      },
+      "status": "validated",
+      "x": 0.717,
+      "y": 0.629
     },
-    "l48": {
-      "name": "l48",
-      "type": "Light",
-      "x": 0.746132,
-      "y": 0.585968
+    "insert-47": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0026,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0009,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l47",
+          "offset": 0.0034
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.733,
+        "y": 0.606
+      },
+      "status": "validated",
+      "x": 0.733,
+      "y": 0.606
     },
-    "l5": {
-      "name": "l5",
-      "type": "Light",
-      "x": 0.333627,
-      "y": 0.560325
+    "insert-48": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l48",
+          "offset": 0.0026
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.745,
+        "y": 0.583
+      },
+      "status": "validated",
+      "x": 0.745,
+      "y": 0.583
     },
-    "l6": {
-      "name": "l6",
-      "type": "Light",
-      "x": 0.311874,
-      "y": 0.5944
+    "insert-5": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l5",
+          "offset": 0.0037
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.333,
+        "y": 0.557
+      },
+      "status": "validated",
+      "x": 0.333,
+      "y": 0.557
     },
-    "l7": {
-      "name": "l7",
-      "type": "Light",
-      "x": 0.290781,
-      "y": 0.628696
+    "insert-6": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0035,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l6",
+          "offset": 0.0046
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.311,
+        "y": 0.59
+      },
+      "status": "validated",
+      "x": 0.311,
+      "y": 0.59
     },
-    "l8": {
-      "name": "l8",
-      "type": "Light",
-      "x": 0.267972,
-      "y": 0.663025
+    "insert-7": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0013,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0001,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0033,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l7",
+          "offset": 0.0048
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.29,
+        "y": 0.624
+      },
+      "status": "validated",
+      "x": 0.29,
+      "y": 0.624
     },
-    "l9": {
-      "name": "l9",
-      "type": "Light",
-      "x": 0.341753,
-      "y": 0.808352
+    "insert-8": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0091,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0036,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0035,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l8",
+          "offset": 0.0057
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.266,
+        "y": 0.658
+      },
+      "status": "validated",
+      "x": 0.266,
+      "y": 0.658
+    },
+    "insert-9": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0004,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0031,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "l9",
+          "offset": 0.0031
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.341,
+        "y": 0.805
+      },
+      "status": "validated",
+      "x": 0.341,
+      "y": 0.805
+    },
+    "leaf-19": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0026,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0032,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "sw19",
+          "offset": 0.0108
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.167,
+        "y": 0.251
+      },
+      "status": "validated",
+      "x": 0.167,
+      "y": 0.251
+    },
+    "leaf-21": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0021,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0007,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "sw21",
+          "offset": 0.0095
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.277,
+        "y": 0.158
+      },
+      "status": "validated",
+      "x": 0.277,
+      "y": 0.158
+    },
+    "leaf-28": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "sw28",
+          "offset": 0.0082
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.942,
+        "y": 0.251
+      },
+      "status": "validated",
+      "x": 0.942,
+      "y": 0.251
+    },
+    "leaf-33": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0036,
+          "page": "bare-board-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.003,
+          "page": "underside-1"
+        },
+        {
+          "object": "sw33",
+          "offset": 0.0057
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.803,
+        "y": 0.736
+      },
+      "status": "validated",
+      "x": 0.803,
+      "y": 0.736
+    },
+    "leaf-39": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "bare-board-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0092,
+          "page": "underside-1"
+        },
+        {
+          "object": "sw39",
+          "offset": 0.0189
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.433,
+        "y": 0.356
+      },
+      "status": "validated",
+      "x": 0.433,
+      "y": 0.356
+    },
+    "leaf-40": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0029,
+          "page": "bare-board-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0033,
+          "page": "underside-1"
+        },
+        {
+          "object": "sw40",
+          "offset": 0.0112
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.583,
+        "y": 0.404
+      },
+      "status": "validated",
+      "x": 0.583,
+      "y": 0.404
+    },
+    "left-kicker": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0043,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "LeftSlingshot",
+          "offset": 0.0152
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.188,
+        "y": 0.715
+      },
+      "status": "validated",
+      "x": 0.188,
+      "y": 0.715
+    },
+    "outhole": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0029,
+          "page": "bare-board-b"
+        }
+      ],
+      "extrapolation": {
+        "disagreement": 0.0029,
+        "pages": {
+          "bare-board-a-front": {
+            "beyond_hull": 0.0463,
+            "held_out": 15,
+            "hold_out_distance": 0.1038,
+            "worst_held_out_error": 0.0055
+          },
+          "bare-board-b": {
+            "beyond_hull": 0.0599,
+            "held_out": 19,
+            "hold_out_distance": 0.1199,
+            "worst_held_out_error": 0.0046
+          }
+        }
+      },
+      "measured": {
+        "page": "bare-board-a-front",
+        "x": 0.563,
+        "y": 0.939
+      },
+      "status": "validated",
+      "x": 0.563,
+      "y": 0.939
+    },
+    "playfield-tilt": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": false,
+          "offset": 0.0047,
+          "page": "underside-1"
+        }
+      ],
+      "extrapolation": {
+        "disagreement": 0.0047,
+        "pages": {
+          "underside-1": {
+            "beyond_hull": 0.0431,
+            "held_out": 7,
+            "hold_out_distance": 0.1154,
+            "worst_held_out_error": 0.0114
+          },
+          "underside-2": {
+            "beyond_hull": 0.0178,
+            "held_out": 2,
+            "hold_out_distance": 0.2912,
+            "worst_held_out_error": 0.0037
+          }
+        }
+      },
+      "measured": {
+        "page": "underside-2",
+        "x": 0.502,
+        "y": 0.903
+      },
+      "status": "validated",
+      "x": 0.502,
+      "y": 0.903
+    },
+    "spinner-crank": {
+      "basis": "measured in the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0019,
+          "page": "bare-board-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "underside-4"
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.135,
+        "y": 0.296
+      },
+      "status": "validated",
+      "x": 0.135,
+      "y": 0.296
     },
     "sw10": {
-      "name": "sw10",
-      "type": "HitTarget",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "targets-down"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0051,
+          "page": "targets-mixed"
+        },
+        {
+          "object": "sw10",
+          "offset": 0.0022
+        }
+      ],
+      "measured": {
+        "page": "targets-up",
+        "x": 0.378,
+        "y": 0.373
+      },
+      "status": "validated",
       "x": 0.375952,
       "y": 0.371206
     },
     "sw11": {
-      "name": "sw11",
-      "type": "Trigger",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "sw11",
+          "offset": 0.0028
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.039,
+        "y": 0.711
+      },
+      "status": "validated",
       "x": 0.040306,
       "y": 0.707984
     },
     "sw12": {
-      "name": "sw12",
-      "type": "Trigger",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "bare-board-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0058,
+          "page": "underside-1"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0044,
+          "page": "underside-2"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0008,
+          "page": "underside-3"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "underside-4"
+        },
+        {
+          "object": "sw12",
+          "offset": 0.0033
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.105,
+        "y": 0.711
+      },
+      "status": "validated",
       "x": 0.102724,
       "y": 0.708322
     },
     "sw14": {
-      "name": "sw14",
-      "type": "HitTarget",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0041,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "sw14",
+          "offset": 0.0045
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.107,
+        "y": 0.59
+      },
+      "status": "validated",
       "x": 0.111395,
       "y": 0.592267
     },
     "sw15": {
-      "name": "sw15",
-      "type": "Kicker",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0003,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.001,
+          "page": "bare-board-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "underside-4"
+        },
+        {
+          "object": "sw15",
+          "offset": 0.0006
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.068,
+        "y": 0.457
+      },
+      "status": "validated",
       "x": 0.068354,
       "y": 0.456531
     },
     "sw16": {
-      "name": "sw16",
-      "type": "HitTarget",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0072,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "sw16",
+          "offset": 0.0059
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.15,
+        "y": 0.467
+      },
+      "status": "validated",
       "x": 0.155022,
       "y": 0.469749
     },
     "sw18": {
-      "name": "sw18",
-      "type": "HitTarget",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0032,
+          "page": "targets-down"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0053,
+          "page": "targets-mixed"
+        },
+        {
+          "object": "sw18",
+          "offset": 0.0065
+        }
+      ],
+      "measured": {
+        "page": "targets-up",
+        "x": 0.429,
+        "y": 0.388
+      },
+      "status": "validated",
       "x": 0.42297,
       "y": 0.385685
     },
-    "sw19": {
-      "center_method": "drag_point_centroid",
-      "name": "sw19",
-      "source_path": "gameitems/Wall.sw19.json",
-      "type": "Wall",
-      "x": 0.177113,
-      "y": 0.248617
-    },
     "sw20": {
-      "name": "sw20",
-      "type": "HitTarget",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.002,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "sw20",
+          "offset": 0.0053
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.197,
+        "y": 0.189
+      },
+      "status": "validated",
       "x": 0.201137,
       "y": 0.192259
     },
-    "sw21": {
-      "center_method": "drag_point_centroid",
-      "name": "sw21",
-      "source_path": "gameitems/Wall.sw21.json",
-      "type": "Wall",
-      "x": 0.286192,
-      "y": 0.161842
-    },
     "sw22": {
-      "name": "sw22",
-      "type": "Kicker",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.003,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "sw22",
+          "offset": 0.0006
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.318,
+        "y": 0.032
+      },
+      "status": "validated",
       "x": 0.31901,
       "y": 0.031689
     },
     "sw23": {
-      "name": "sw23",
-      "type": "Trigger",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0026,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0028,
+          "page": "bare-board-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "underside-1"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "underside-3"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0058,
+          "page": "underside-4"
+        },
+        {
+          "object": "sw23",
+          "offset": 0.0015
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.379,
+        "y": 0.123
+      },
+      "status": "validated",
       "x": 0.378811,
       "y": 0.121132
     },
     "sw24": {
-      "name": "sw24",
-      "type": "Trigger",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0016,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0029,
+          "page": "bare-board-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0002,
+          "page": "underside-1"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0039,
+          "page": "underside-2"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0004,
+          "page": "underside-3"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.003,
+          "page": "underside-4"
+        },
+        {
+          "object": "sw24",
+          "offset": 0.0008
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.492,
+        "y": 0.118
+      },
+      "status": "validated",
       "x": 0.492812,
       "y": 0.117929
     },
     "sw25": {
-      "name": "sw25",
-      "type": "Trigger",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0023,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0024,
+          "page": "bare-board-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "underside-1"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0029,
+          "page": "underside-2"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0014,
+          "page": "underside-3"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0012,
+          "page": "underside-4"
+        },
+        {
+          "object": "sw25",
+          "offset": 0.0019
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.603,
+        "y": 0.114
+      },
+      "status": "validated",
       "x": 0.602719,
       "y": 0.111634
     },
     "sw26": {
-      "name": "sw26",
-      "type": "HitTarget",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "targets-down"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.003,
+          "page": "targets-mixed"
+        },
+        {
+          "object": "sw26",
+          "offset": 0.0081
+        }
+      ],
+      "measured": {
+        "page": "targets-up",
+        "x": 0.48,
+        "y": 0.405
+      },
+      "status": "validated",
       "x": 0.472765,
       "y": 0.400727
     },
     "sw27": {
-      "name": "sw27",
-      "type": "Trigger",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0022,
+          "page": "bare-board-a-rear"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0017,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "sw27",
+          "offset": 0.0012
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.713,
+        "y": 0.109
+      },
+      "status": "validated",
       "x": 0.713912,
       "y": 0.107811
     },
-    "sw28": {
-      "center_method": "drag_point_centroid",
-      "name": "sw28",
-      "source_path": "gameitems/Wall.sw28.json",
-      "type": "Wall",
-      "x": 0.934182,
-      "y": 0.252661
-    },
     "sw29": {
-      "name": "sw29",
-      "type": "Kicker",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0038,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0025,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "sw29",
+          "offset": 0.0007
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.949,
+        "y": 0.375
+      },
+      "status": "validated",
       "x": 0.948992,
       "y": 0.375198
     },
     "sw30": {
-      "name": "sw30",
-      "type": "HitTarget",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0026,
+          "page": "bare-board-a-middle"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0004,
+          "page": "bare-board-b"
+        },
+        {
+          "object": "sw30",
+          "offset": 0.0056
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.854,
+        "y": 0.409
+      },
+      "status": "validated",
       "x": 0.849364,
       "y": 0.412346
     },
     "sw32": {
-      "name": "sw32",
-      "type": "Trigger",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0026,
+          "page": "bare-board-a-front"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0018,
+          "page": "bare-board-b"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0015,
+          "page": "underside-1"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "underside-3"
+        },
+        {
+          "object": "sw32",
+          "offset": 0.0025
+        }
+      ],
+      "measured": {
+        "page": "table-playfield",
+        "x": 0.879,
+        "y": 0.729
+      },
+      "status": "validated",
       "x": 0.878636,
       "y": 0.726616
     },
-    "sw33": {
-      "center_method": "drag_point_centroid",
-      "name": "sw33",
-      "source_path": "gameitems/Wall.sw33.json",
-      "type": "Wall",
-      "x": 0.797976,
-      "y": 0.732927
-    },
     "sw34": {
-      "name": "sw34",
-      "type": "HitTarget",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0037,
+          "page": "targets-down"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0011,
+          "page": "targets-mixed"
+        },
+        {
+          "object": "sw34",
+          "offset": 0.0083
+        }
+      ],
+      "measured": {
+        "page": "targets-up",
+        "x": 0.531,
+        "y": 0.421
+      },
+      "status": "validated",
       "x": 0.523948,
       "y": 0.416002
     },
-    "sw39": {
-      "center_method": "drag_point_centroid",
-      "name": "sw39",
-      "source_path": "gameitems/Wall.sw39.json",
-      "type": "Wall",
-      "x": 0.452345,
-      "y": 0.355603
-    },
-    "sw40": {
-      "center_method": "drag_point_centroid",
-      "name": "sw40",
-      "source_path": "gameitems/Wall.sw40.json",
-      "type": "Wall",
-      "x": 0.576953,
-      "y": 0.394545
-    },
-    "sw41": {
-      "center_method": "drag_point_centroid",
-      "name": "sw41",
-      "source_path": "gameitems/Wall.sw41.json",
-      "type": "Wall",
-      "x": 0.492039,
-      "y": 0.39331
-    },
     "sw42": {
-      "name": "sw42",
-      "type": "HitTarget",
+      "basis": "table object, confirmed by the photo register",
+      "checks": [
+        {
+          "enclosed": true,
+          "offset": 0.0034,
+          "page": "targets-down"
+        },
+        {
+          "enclosed": true,
+          "offset": 0.0004,
+          "page": "targets-mixed"
+        },
+        {
+          "object": "sw42",
+          "offset": 0.0082
+        }
+      ],
+      "measured": {
+        "page": "targets-up",
+        "x": 0.581,
+        "y": 0.436
+      },
+      "status": "validated",
       "x": 0.574571,
       "y": 0.430961
     }
   },
-  "projections": {
-    "coil 21": "middle Q target of the same bank; physical release actuator is perpendicular",
-    "coil_effects": {
-      "15": "switch 22 assembly object",
-      "17": "switch 35 assembly object",
-      "18": "switch 37 assembly object",
-      "19": "switch 36 assembly object",
-      "2": "switch 15 assembly object",
-      "20": "switch 38 assembly object",
-      "22": "switch 13 assembly object",
-      "3": "switch 29 assembly object",
-      "4": "switch 42 assembly object",
-      "5": "switch 34 assembly object",
-      "6": "switch 26 assembly object",
-      "7": "switch 18 assembly object",
-      "8": "switch 10 assembly object"
+  "projections": [
+    {
+      "placement_id": "lamp.1.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
     },
-    "insert_lamps": "script-bound insert/feature centres are observed projections, not measured underside sockets",
-    "lamp 29-32": "one emitter projection per physical bumper; light layers are rendering doubles"
-  },
-  "promotion_decision": "Remain partial; observed feature projections and unresolved physical sockets do not meet author readiness.",
-  "rejected_objects": {
-    "Drain/BallRelease": "ball-transfer proxies do not locate production switch 9/coil 1",
-    "GI": "local visual effects do not establish physical sockets/string wiring",
-    "lamp 2a-3a-13a-16a-37b": "Flasher glow helpers",
-    "lamp 50-53": "backbox proxies placed along table edge",
-    "lamp 56": "l56 on bare wood outside painted field; cannot locate factory CREDITS(PLAYFIELD)",
-    "switch 31": "factory dashed annotation is remote; actual position unmeasured"
-  },
-  "related_conversion": "Separate partial williams-oliver.alien-poker.1980; production geometry does not validate its relocated hardware.",
-  "switch_object_bindings": {
-    "10": "sw10",
-    "11": "sw11",
-    "12": "sw12",
-    "13": "LeftSlingshot",
-    "14": "sw14",
-    "15": "sw15",
-    "16": "sw16",
-    "17": "Spinner",
-    "18": "sw18",
-    "19": "sw19",
-    "20": "sw20",
-    "21": "sw21",
-    "22": "sw22",
-    "23": "sw23",
-    "24": "sw24",
-    "25": "sw25",
-    "26": "sw26",
-    "27": "sw27",
-    "28": "sw28",
-    "29": "sw29",
-    "30": "sw30",
-    "32": "sw32",
-    "33": "sw33",
-    "34": "sw34",
-    "35": "Bumper2",
-    "36": "Bumper1",
-    "37": "Bumper3",
-    "38": "Bumper4",
-    "39": "sw39",
-    "40": "sw40",
-    "41": "sw41",
-    "42": "sw42"
-  },
-  "unplaced": [
-    "switch.9",
-    "switch.31",
-    "solenoid.1",
-    "lamp.56"
+    {
+      "placement_id": "lamp.2.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.3.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.4.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.5.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.6.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.7.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.8.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.9.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.10.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.11.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.12.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.13.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.14.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.15.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.16.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.17.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.18.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.18.emitter-2",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.19.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.20.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.21.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.22.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.23.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.24.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.25.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.26.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.27.emitter-1",
+      "projection": "the round hole inside the outlined octagon beside the Club Ace saucer; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.28.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.29.emitter-1",
+      "projection": "the jet bumper's centre"
+    },
+    {
+      "placement_id": "lamp.30.emitter-1",
+      "projection": "the jet bumper's centre"
+    },
+    {
+      "placement_id": "lamp.31.emitter-1",
+      "projection": "the jet bumper's centre"
+    },
+    {
+      "placement_id": "lamp.32.emitter-1",
+      "projection": "the jet bumper's centre"
+    },
+    {
+      "placement_id": "lamp.33.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.34.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.35.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.36.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.37.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.37.emitter-2",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.38.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.39.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.40.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.41.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.42.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.43.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.44.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.45.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.46.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.47.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.48.emitter-1",
+      "projection": "the opening in the board under the insert; the bulb stands in a socket below it"
+    },
+    {
+      "placement_id": "lamp.56.emitter-1",
+      "projection": "the round hole in the bare wood under the apron, left of the ball path; the apron has a window above it and the lamp's socket hangs below it"
+    },
+    {
+      "placement_id": "solenoid.1.effect-1",
+      "projection": "the outhole, where the kicker strikes the ball; the coil stands beside it"
+    },
+    {
+      "placement_id": "solenoid.2.effect-1",
+      "projection": "the saucer that it empties; the coil hangs below the board"
+    },
+    {
+      "placement_id": "solenoid.3.effect-1",
+      "projection": "the saucer that it empties; the coil hangs below the board"
+    },
+    {
+      "placement_id": "solenoid.4.effect-1",
+      "projection": "the target that it raises; the coil hangs below the board"
+    },
+    {
+      "placement_id": "solenoid.5.effect-1",
+      "projection": "the target that it raises; the coil hangs below the board"
+    },
+    {
+      "placement_id": "solenoid.6.effect-1",
+      "projection": "the target that it raises; the coil hangs below the board"
+    },
+    {
+      "placement_id": "solenoid.7.effect-1",
+      "projection": "the target that it raises; the coil hangs below the board"
+    },
+    {
+      "placement_id": "solenoid.8.effect-1",
+      "projection": "the target that it raises; the coil hangs below the board"
+    },
+    {
+      "placement_id": "solenoid.15.effect-1",
+      "projection": "the saucer that it empties; the coil hangs below the board"
+    },
+    {
+      "placement_id": "solenoid.17.effect-1",
+      "projection": "the jet bumper's centre"
+    },
+    {
+      "placement_id": "solenoid.18.effect-1",
+      "projection": "the jet bumper's centre"
+    },
+    {
+      "placement_id": "solenoid.19.effect-1",
+      "projection": "the jet bumper's centre"
+    },
+    {
+      "placement_id": "solenoid.20.effect-1",
+      "projection": "the jet bumper's centre"
+    },
+    {
+      "placement_id": "solenoid.21.effect-1",
+      "projection": "the middle of the slot of the bank that it drops; the coil hangs below the board"
+    },
+    {
+      "placement_id": "solenoid.22.effect-1",
+      "projection": "the slot of the kicker arm in the board"
+    },
+    {
+      "placement_id": "switch.9.sensor-1",
+      "projection": "the outhole, the opening below the apron where the drained ball rests; the blade of the leaf switch reaches into it"
+    },
+    {
+      "placement_id": "switch.10.sensor-1",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board"
+    },
+    {
+      "placement_id": "switch.13.sensor-1",
+      "projection": "the slot of the kicker arm in the board; its leaf contacts stand in the round holes beside the slot"
+    },
+    {
+      "placement_id": "switch.14.sensor-1",
+      "projection": "the slot of the standup target in the board"
+    },
+    {
+      "placement_id": "switch.16.sensor-1",
+      "projection": "the slot of the standup target in the board"
+    },
+    {
+      "placement_id": "switch.17.sensor-1",
+      "projection": "the hole through which the spinner's crank works its switch below the board, not the blade above it, which the table draws 0.035 to its left"
+    },
+    {
+      "placement_id": "switch.18.sensor-1",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board"
+    },
+    {
+      "placement_id": "switch.19.sensor-1",
+      "projection": "the hole in the board behind the rubber, where the leaf switch stands"
+    },
+    {
+      "placement_id": "switch.20.sensor-1",
+      "projection": "the slot of the standup target in the board"
+    },
+    {
+      "placement_id": "switch.21.sensor-1",
+      "projection": "the hole in the board behind the rubber, where the leaf switch stands"
+    },
+    {
+      "placement_id": "switch.26.sensor-1",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board"
+    },
+    {
+      "placement_id": "switch.28.sensor-1",
+      "projection": "the hole in the board behind the rubber, where the leaf switch stands"
+    },
+    {
+      "placement_id": "switch.30.sensor-1",
+      "projection": "the slot of the standup target in the board"
+    },
+    {
+      "placement_id": "switch.31.sensor-1",
+      "projection": "the foot of the weighted leaf switch below the board, between its two screws; the blade points to the rear"
+    },
+    {
+      "placement_id": "switch.33.sensor-1",
+      "projection": "the hole in the board behind the rubber, where the leaf switch stands"
+    },
+    {
+      "placement_id": "switch.34.sensor-1",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board"
+    },
+    {
+      "placement_id": "switch.35.sensor-1",
+      "projection": "the jet bumper's centre"
+    },
+    {
+      "placement_id": "switch.36.sensor-1",
+      "projection": "the jet bumper's centre"
+    },
+    {
+      "placement_id": "switch.37.sensor-1",
+      "projection": "the jet bumper's centre"
+    },
+    {
+      "placement_id": "switch.38.sensor-1",
+      "projection": "the jet bumper's centre"
+    },
+    {
+      "placement_id": "switch.39.sensor-1",
+      "projection": "the hole in the board behind the rubber, where the leaf switch stands"
+    },
+    {
+      "placement_id": "switch.40.sensor-1",
+      "projection": "the hole in the board behind the rubber, where the leaf switch stands"
+    },
+    {
+      "placement_id": "switch.41.sensor-1",
+      "projection": "the notch behind the middle of the drop targets' slot, where the bank's standup contact stands"
+    },
+    {
+      "placement_id": "switch.42.sensor-1",
+      "projection": "the drop target in its slot; the contact that reads it is on the target bank below the board"
+    }
   ],
-  "unplaced_physical_counterparts": [
-    "switch.43"
-  ],
+  "read_by": {
+    "method": "Pixel reads by two independent readers who were given the pictures and a list of parts to look for, and saw no table or definition data. One read the playfield picture and the two bare boards; the other read the four wired undersides, turned over so that left and right match the top view, and four assembled views, of which three are used here. In a second short round the first reader added corners of the printed border and small holes, and the second re-read the round openings behind the lamp sockets, the guide-wire holes and the feet of the tilt switches. For that round the second reader had three pictures of a bare board as a guide and used its layout to number the guide-wire holes and the holes of the rear left island, so those numbers are not independent of the bare board; the pixels are read from the undersides.",
+    "verification": "The curator fitted every page, projected each read onto the table's playfield picture and looked at the pictures wherever two reads disagreed, and at every read of the outhole, the credits hole, the tilt switch and the leaf-switch holes. A read that was taken for the wrong part was dropped, not moved."
+  },
+  "register": {
+    "limit": 0.035,
+    "pages": {
+      "bare-board-a-front": {
+        "controls": 52,
+        "image": "by-machine/williams.alien-poker.1980/photos/pinside/pinside_market_107064_1_c14e5e787311.jpg",
+        "leave_one_out_max": 0.0059,
+        "locator": "Pinside topic alien-poker-playfield-with-pf-protector: bare board, player's end",
+        "residual_max": 0.0053,
+        "sha256": "9018692a91390043e0ce183de054ff7592b62f31e1f81c48cf4b1a194e16bba2"
+      },
+      "bare-board-a-middle": {
+        "controls": 59,
+        "image": "by-machine/williams.alien-poker.1980/photos/pinside/pinside_market_107064_2_d294d1e74663.jpg",
+        "leave_one_out_max": 0.0091,
+        "locator": "Pinside topic alien-poker-playfield-with-pf-protector: bare board, middle",
+        "residual_max": 0.0085,
+        "sha256": "46c6de1790da9cced4462ab46bfe52a9fc836967fb64bb87c93045eb8721d2bf"
+      },
+      "bare-board-a-rear": {
+        "controls": 44,
+        "image": "by-machine/williams.alien-poker.1980/photos/pinside/pinside_market_107064_4_6886b2cb525f.jpg",
+        "leave_one_out_max": 0.005,
+        "locator": "Pinside topic alien-poker-playfield-with-pf-protector: bare board, rear part",
+        "residual_max": 0.0038,
+        "sha256": "3b2f11d3a954169c784f7785bf813352978aabb70ec3e544fa55b9c2c4c06f3f"
+      },
+      "bare-board-b": {
+        "controls": 120,
+        "image": "by-machine/williams.alien-poker.1980/photos/pinside/pinside_market_222664_e0767a4d34ec.jpg",
+        "leave_one_out_max": 0.0115,
+        "locator": "Pinside topic for-sale-alien-poker-project-expo: another bare board, whole",
+        "residual_max": 0.0114,
+        "sha256": "3e90cce4470f417b6ee6c69fcc273c123e57d88fcbf6b9e074b519f40020e27f"
+      },
+      "table-playfield": {
+        "controls": 0,
+        "image": "williams/alien-poker-1980/extracted/images/pf.png",
+        "locator": "Playfield picture of the retained 1.0.1 table, drawn edge to edge",
+        "sha256": "1cadc6695f49bbf0e75c5fd539c2960761f28699ba0404a010c0318fbfb8a17d"
+      },
+      "targets-down": {
+        "controls": 24,
+        "image": "by-machine/williams.alien-poker.1980/photos/pinside/pinside_market_36932_72b67ffa583a.jpg",
+        "leave_one_out_max": 0.0082,
+        "locator": "Pinside topic for-sale-alien-poker-project-williams-1980: middle of the playfield, four drop targets down",
+        "residual_max": 0.0069,
+        "sha256": "3502deba24567cc30832e58d836ee389ee56499460fdbfd52f2c10359c38d8ab"
+      },
+      "targets-mixed": {
+        "controls": 27,
+        "image": "by-machine/williams.alien-poker.1980/photos/pinside/pinside_market_164458_d08728858f72.jpg",
+        "leave_one_out_max": 0.0105,
+        "locator": "Pinside topic for-sale-alien-poker-fully-working-in-nice-condition: middle of the playfield, two drop targets up",
+        "residual_max": 0.006,
+        "sha256": "7246f9c109204f1dbc455f0df9835841af573c12963ce1637a2c4331b6337418"
+      },
+      "targets-up": {
+        "controls": 27,
+        "image": "by-machine/williams.alien-poker.1980/photos/pinside/pinside_forum_3091623_b06f7215559d.jpg",
+        "leave_one_out_max": 0.0116,
+        "locator": "Pinside topic for-sale-alien-poker-williams-1980-1981: middle of the playfield, all five drop targets up",
+        "residual_max": 0.0071,
+        "sha256": "81d824e7ebd48ee56e5dcf8651c736d4b602bc0699e9afd693e57561e07e545c"
+      },
+      "underside-1": {
+        "controls": 18,
+        "image": "by-machine/williams.alien-poker.1980/photos/pinside/pinside_market_164458_c08433138949.jpg",
+        "leave_one_out_max": 0.0066,
+        "locator": "Pinside topic for-sale-alien-poker-fully-working-in-nice-condition: wired underside, a mirror view",
+        "residual_max": 0.0055,
+        "sha256": "0cb9a49f83a8f571feb5a03960c416c9c0f1a161994b0f678a85b7120d25eedf"
+      },
+      "underside-2": {
+        "controls": 16,
+        "image": "by-machine/williams.alien-poker.1980/photos/pinside/pinside_market_140668_446da7ecb9d3.jpg",
+        "leave_one_out_max": 0.011,
+        "locator": "Pinside topic for-sale-restored-alien-poker: wired underside, a mirror view",
+        "residual_max": 0.0071,
+        "sha256": "bc38681a734a3d416b23a77b5af59d1978b5d6416e4a36cae5527574b651e6cf"
+      },
+      "underside-3": {
+        "controls": 16,
+        "image": "by-machine/williams.alien-poker.1980/photos/pinside/pinside_market_53776_eab6e4a4c15c.jpg",
+        "leave_one_out_max": 0.0039,
+        "locator": "Pinside topic for-sale-alien-poker-p-roc-project: wired underside, a mirror view",
+        "residual_max": 0.0025,
+        "sha256": "c468db80841b160d97a2ad8fe6e6bb1083b6f63c8bfd949085cad2cf84bbe678"
+      },
+      "underside-4": {
+        "controls": 15,
+        "image": "by-machine/williams.alien-poker.1980/photos/pinside/pinside_forum_4965068_4164bb33a31e.jpg",
+        "leave_one_out_max": 0.0139,
+        "locator": "Pinside topic alien-poker-because-i-have-aproblem-with-projects: wired underside, a mirror view",
+        "residual_max": 0.01,
+        "sha256": "102e2c7259af311496cde548bad2b92b38fdd7ca12983ea127e5ae2f94798ba8"
+      }
+    }
+  },
+  "retained_reads": {
+    "directory": "williams.alien-poker.1980/photo-reads",
+    "manifest_sha256": "61a7e3ad3b4079768db2268a29f07a8f865a1489e8a42066e63a5d674bfca16c"
+  },
+  "seeds": {
+    "tools/seeds/williams/alien-poker-1980-photo-register.json": "07fb73bf17d6433622b74559b89006bdf0314f330f274566d8efa3f642bf78ed",
+    "tools/seeds/williams/alien-poker-1980-spatial.json": "5d0773f10cc65f8a88c76c97785860620a3c439ec0c8cd0d6a324e6b57dd725e"
+  },
+  "status": "validated and promoted to machines/author-ready/williams/alien-poker-1980.json",
+  "table": {
+    "path": "williams/alien-poker-1980/Alien Poker (Williams 1980).vpx",
+    "sha256": "0d3d61ba86415cd68b97e03bc6f52038a96906fae106bb3315f43f19577361e2",
+    "size": 16093184,
+    "transformation": "x = raw_x / 952, y = raw_y / 1974, rounded to six places. raw_x and raw_y are the point pinmame_game_defs.spatial._item_point returns for the object."
+  },
+  "unresolved": [],
   "version": 1
 }

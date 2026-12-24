@@ -1,9 +1,10 @@
 # Alien Poker (Williams 1980)
 
-Coverage: **partial — complete production controller inventory and recreation contract; physical
-socket/contact placement, service-contact construction and factory lane-change contact 43 remain incomplete.** The spatial
-report lists unplaced devices, the unresolved physical counterpart of virtual switch 43 and all observed projections. The six production drivers are separated from Oliver Kaegi's physical
-multiball conversion. No completion score overrides these gaps.
+Coverage is **author-ready**. Addresses, names, wiring and mechanisms come from the Williams
+booklet, the pinned PinMAME source, retained runs of the `alpok_l6` ROM and the known-working
+script. The placements are measured on the retained table's playfield picture, which photographs of
+two bare boards confirm, or on photographs fitted to it. The six production drivers are separated
+from Oliver Kaegi's physical multiball conversion, which has its own record.
 
 ## Identity, variants and source roles
 
@@ -37,9 +38,11 @@ ball-roll and slam inputs; playfield tilt 31 is a separate assembly.
 
 Right cabinet input 82 is copied into matrix 43 on every core update; a consumer drives 82.
 A single-write held probe proves the copy and synthetic 45/46 pair. Left 84 drives 47/48 without 43.
-The factory matrix names contact 43 and Figure 4 draws it beside the upper right flipper, but its
-mounting and construction are unresolved. Its virtual public record has no physical location or
-normally-closed claim. The emulator's cabinet-button copy proves neither physical fact.
+The factory contact behind 43 is a second leaf pair on the base plate of the lower right flipper,
+beside the end-of-stroke pair. Photographs of four machines show it with its own diode and the
+matrix wires WHT-ORN and GRN-BLU. Its blades stand apart while the flipper rests, so it is normally
+open. Two owners also describe it on that flipper. Figure 4 draws a dashed 43 beside the *upper*
+right flipper, which has no such pair in any of the photographs; the photographs are followed.
 The other flipper-column positions have no fitted function in this driver. The table redundantly
 writes 43 before s6.vbs writes 82; that is a table defect with no separate effect, not a conflict
 about the physical machine. Hardware EOS switches act locally on the cabinet-wired flipper coils;
@@ -51,10 +54,8 @@ Manual-Down/Advance enters diagnostics; Auto-Up advances tests, Manual-Down step
 The manual's Master Command 8/7/6 are public DIP 17/18/19: zero audits, restore defaults, auto-cycle.
 The lower CPU function bank is explicitly unused; unassigned positions gain no invented function.
 Sound options 1/2 are the two modeled sound-board command bits. The booklet does not name their
-game-specific settings, so none is invented. Exact coin-door/board service-contact construction
-is not established by the retained game booklet and stays within the polarity blocker alongside
-factory contact 43; ROM
-behavior for the ordinary fitted matrix contacts is established separately.
+game-specific settings, so none is invented. The service pushbuttons read 1 only while pressed, so
+their contacts are open at rest.
 
 ## Outputs and display roles
 
@@ -80,8 +81,9 @@ assemblies: the two one-digit pairs together form the four-digit credit/ball win
 
 The production game uses one ball. It drains under the apron, closes switch 9 and is kicked by coil 1 into
 the feed path to the shooter lane. The manual plunger launches it. BallRelease in the VPX is
-the final shooter-lane proxy; Drain is a virtual ball-transfer object. Neither locates the physical
-outhole coil or contact. Oliver's before-conversion photo confirms the original single coil.
+the final shooter-lane proxy; Drain is a virtual ball-transfer object. The real outhole is a
+slanted opening under the apron, a little right of the middle. The blade of switch 9 reaches into it, and coil 1
+stands beside it. Oliver's before-conversion photo confirms the original single coil.
 Startup/new-game ROM activity releases/drops the bank and resets targets; held contacts after
 an attempted reset can provoke retries. No measured mechanical timings are claimed.
 
@@ -110,28 +112,31 @@ retained gameplay isolates these address pairs. Its first bumper step overlaps s
 those extra resets are not attributed to the bumper.
 
 Left button 84 operates the left flipper; right 82 operates both right flippers and lane change.
-The spinner is passive and pulses 17; lamp 18 shares its spinner award with Royal Flush 3X.
+The spinner is passive and pulses 17; lamp 18 shares its spinner award with Royal Flush 3X. Its
+crank reaches the switch through a hole beside the blade.
+The playfield tilt 31 is a leaf switch with a long weighted blade, screwed to the underside between
+the lower flippers.
 Open-field returns, fixed rebound surfaces, the four King lanes and the manual shooter complete
 the ball path. The recreation owns geometry, rubber response, spring strength and coil tuning.
 
-## Lamps, GI and spatial limits
+## Lamps, general illumination and positions
 
-The eight-by-eight factory lamp matrix supplies all identities/wires. Lamp 37 explicitly feeds two
-extra-ball arrows, at the upper Club and right Heart saucers. Lamp 18 feeds Royal Flush 3X and the
-spinner. They retain two placements each. Bumper 29–32 have two light-render layers per assembly;
-the report records one projected emitter on each physical bumper. Flash helpers, reflections,
-GI glows and insert overlays never create additional sockets.
+The eight-by-eight factory lamp matrix supplies all identities and wires. Lamp 37 feeds two
+extra-ball arrows, at the Heart Ace saucer on the right and the Club Ace saucer at the rear. Lamp 18
+feeds the Royal Flush 3X insert and the spinner's 1000 when lit insert. Both have two placements.
+Every other cell has one lamp. The table's second bumper lights, flash helpers, reflections and
+insert overlays are not extra sockets.
 
-Backbox lamps 50–55/57–64 and cabinet/service devices are spatially not applicable to the playfield.
-The physical playfield credit circuit 56 is fitted, but the table's l56 sits on bare wood outside
-the painted field. Its socket remains unplaced. Switch 9, tilt 31 and coil 1 also lack defensible
-physical positions. Factory dashed location bubbles are remote annotations, not sensor centres.
-Other accepted insert/mechanism positions are observed feature projections from exact VPX
-objects, checked for count/side/order against factory drawings and production photographs.
-Hidden/raised socket centres and the uncontrolled GI socket inventory/wiring remain incomplete.
-The printed lane-change contact 43 also lacks established mounting/construction despite its virtual
-emulator representation. That is why the record remains partial even though the production runtime contract is documented.
+Lamp 56 lights the credits window in the apron: a single socket below a round hole in the bare wood,
+near the left end of the apron. The table's `l56` stands in another place.
+
+An insert lamp is placed at the insert's opening in the board. The bulb stands in a socket below it.
+Coils are placed at the part that they move, and each leaf switch at its hole in the board.
+
+General illumination is not switched. The booklet's solenoid table has no relay for it, and System 6
+publishes no channel for it, so the record has no G.I. device and does not place its bulbs. The bare
+boards show their holes, most of them under the plastics.
 
 See the machine's spatial JSON for exact hashes, object names, transformations, projections and
-unplaced IDs; the committed compact runtime evidence is recomputed from retained raw traces by
+checks; the committed compact runtime evidence is recomputed from retained raw traces by
 tools/alien_poker_runtime.py. The original source and extraction manifests use distinct roots.

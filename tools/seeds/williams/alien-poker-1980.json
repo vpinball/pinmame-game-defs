@@ -10,17 +10,14 @@
       "address_enumeration": "validated",
       "catalog_identity": "validated",
       "mechanisms": "validated",
-      "physical_wiring": "observed",
+      "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "observed",
+      "spatial_placement": "validated",
       "variant_coverage": "validated"
     },
-    "missing": [
-      "polarity",
-      "spatial_placement"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -334,17 +331,23 @@
       "id": "switch.n7",
       "kind": "switch",
       "label": "Advance",
+      "normally_closed": false,
       "physical": {
-        "location": "cabinet/service",
+        "location": "coin door",
+        "notes": "Pushbutton. PinMAME samples it uninverted into the display PIA's CA1. It reads 1 only while pressed, and each press steps the retained diagnostic runs, so its contact is open at rest.",
         "switch_type": "button"
       },
       "provenance": {
         "source_refs": [
           "pinmame.core.alien-poker",
-          "manual.alien-poker.booklet"
+          "manual.alien-poker.booklet",
+          "runtime.alien-poker.production"
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.advance"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -372,17 +375,23 @@
       "id": "switch.n6",
       "kind": "switch",
       "label": "Auto-Up / Manual-Down",
+      "normally_closed": false,
       "physical": {
-        "location": "cabinet/service",
+        "location": "coin door",
+        "notes": "Two-position switch. PinMAME samples it uninverted into the display PIA's CB1; 1 is Auto-Up, as the retained diagnostic runs require. It has no rest state; normally_closed follows that public convention.",
         "switch_type": "other"
       },
       "provenance": {
         "source_refs": [
           "pinmame.core.alien-poker",
-          "manual.alien-poker.booklet"
+          "manual.alien-poker.booklet",
+          "runtime.alien-poker.production"
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.auto-manual"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -410,8 +419,10 @@
       "id": "switch.n5",
       "kind": "switch",
       "label": "CPU Diagnostic",
+      "normally_closed": false,
       "physical": {
-        "location": "cabinet/service",
+        "location": "backbox, CPU board",
+        "notes": "DIAGNOSTIC pushbutton of the CPU board. s6.c asserts the CPU's NMI line while this input is 1; the button is open at rest.",
         "switch_type": "button"
       },
       "provenance": {
@@ -421,6 +432,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.cpu-diagnostic"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -448,8 +462,10 @@
       "id": "switch.n4",
       "kind": "switch",
       "label": "Sound Diagnostic",
+      "normally_closed": false,
       "physical": {
-        "location": "cabinet/service",
+        "location": "backbox, sound board",
+        "notes": "Diagnostic pushbutton of the sound board. s6.c passes this input to the sound board's diagnostic line; it reads 1 only while pressed.",
         "switch_type": "button"
       },
       "provenance": {
@@ -459,6 +475,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.sound-diagnostic"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -486,8 +505,10 @@
       "id": "switch.n3",
       "kind": "switch",
       "label": "Master Command Enter",
+      "normally_closed": false,
       "physical": {
-        "location": "cabinet/service",
+        "location": "backbox, CPU board",
+        "notes": "Master Command ENTER pushbutton beside the function switches. s6_dips_r returns the function switches only while this input is 1; the button is open at rest.",
         "switch_type": "button"
       },
       "provenance": {
@@ -497,6 +518,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.master-command-enter"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -545,6 +569,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -599,6 +626,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -653,6 +683,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.start"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -707,6 +740,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -761,6 +797,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -815,6 +854,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -869,6 +911,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.slam-tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -923,6 +968,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.high-score-reset"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -967,13 +1015,34 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. Physical position unresolved; Drain/BallRelease or the factory remote dashed label must not be treated as the fitted device centre."
+        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. The undersides show a leaf switch whose blade reaches into the outhole. Position: the outhole, the opening below the apron where the drained ball rests; the blade of the leaf switch reaches into it. Position extrapolated from photographs of two boards that agree within 0.0029 (bare-board-a-front: 0.0463 beyond its controls, 15 controls held out over 0.1038, worst error 0.0055; bare-board-b: 0.0599 beyond its controls, 19 controls held out over 0.1199, worst error 0.0046).",
+        "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.alien-poker.booklet",
           "pinmame.core.alien-poker",
           "runtime.alien-poker.production"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.9.sensor-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
+                "manual.alien-poker.booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.563,
+            "y": 0.939
+          }
         ],
         "status": "validated"
       },
@@ -1006,7 +1075,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Original horseshoe PCB and mechanical slider; full-down contact closes and stays closed until this target rises. Factory table, original CUJO photos, raw read path and ROM Test 03 agree. Replacement magnetic/opto boards are not factory construction.",
+        "notes": "Original horseshoe PCB and mechanical slider; full-down contact closes and stays closed until this target rises. Factory table, original CUJO photos, raw read path and ROM Test 03 agree. Replacement magnetic/opto boards are not factory construction. Position: the drop target in its slot; the contact that reads it is on the target bank below the board.",
         "part_number": "1B-2001-124-4",
         "switch_type": "other"
       },
@@ -1027,11 +1096,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1039,7 +1108,7 @@
             "y": 0.371206
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-8",
@@ -1087,11 +1156,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1099,7 +1168,7 @@
             "y": 0.707984
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-8",
@@ -1147,11 +1216,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1159,7 +1228,7 @@
             "y": 0.708322
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-8",
@@ -1190,7 +1259,8 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. Position projects the scoring contact assembly onto its own LeftSlingshot rubber wall centroid; it is not a measured leaf-contact location."
+        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. Position: the slot of the kicker arm in the board; its leaf contacts stand in the round holes beside the slot.",
+        "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
@@ -1207,19 +1277,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.203535,
-            "y": 0.714273
+            "x": 0.188,
+            "y": 0.715
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-8",
@@ -1250,7 +1320,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied."
+        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. Position: the slot of the standup target in the board."
       },
       "provenance": {
         "source_refs": [
@@ -1267,11 +1337,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1279,7 +1349,7 @@
             "y": 0.592267
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-8",
@@ -1327,11 +1397,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1339,7 +1409,7 @@
             "y": 0.456531
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-8",
@@ -1370,7 +1440,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied."
+        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. Position: the slot of the standup target in the board."
       },
       "provenance": {
         "source_refs": [
@@ -1387,11 +1457,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1399,7 +1469,7 @@
             "y": 0.469749
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-8",
@@ -1430,7 +1500,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied."
+        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. Position: the hole through which the spinner's crank works its switch below the board, not the blade above it, which the table draws 0.035 to its left."
       },
       "provenance": {
         "source_refs": [
@@ -1447,19 +1517,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.100743,
-            "y": 0.30203
+            "x": 0.135,
+            "y": 0.296
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-7",
@@ -1490,7 +1560,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Original horseshoe PCB and mechanical slider; full-down contact closes and stays closed until this target rises. Factory table, original CUJO photos, raw read path and ROM Test 03 agree. Replacement magnetic/opto boards are not factory construction.",
+        "notes": "Original horseshoe PCB and mechanical slider; full-down contact closes and stays closed until this target rises. Factory table, original CUJO photos, raw read path and ROM Test 03 agree. Replacement magnetic/opto boards are not factory construction. Position: the drop target in its slot; the contact that reads it is on the target bank below the board.",
         "part_number": "1B-2001-124-4",
         "switch_type": "other"
       },
@@ -1511,11 +1581,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1523,7 +1593,7 @@
             "y": 0.385685
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-7",
@@ -1554,7 +1624,8 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied."
+        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. Position: the hole in the board behind the rubber, where the leaf switch stands.",
+        "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
@@ -1571,19 +1642,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.177113,
-            "y": 0.248617
+            "x": 0.167,
+            "y": 0.251
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-7",
@@ -1614,7 +1685,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied."
+        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. Position: the slot of the standup target in the board."
       },
       "provenance": {
         "source_refs": [
@@ -1631,11 +1702,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1643,7 +1714,7 @@
             "y": 0.192259
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-7",
@@ -1674,7 +1745,8 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied."
+        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. Position: the hole in the board behind the rubber, where the leaf switch stands.",
+        "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
@@ -1691,19 +1763,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.286192,
-            "y": 0.161842
+            "x": 0.277,
+            "y": 0.158
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-7",
@@ -1751,11 +1823,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1763,7 +1835,7 @@
             "y": 0.031689
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-7",
@@ -1811,11 +1883,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1823,7 +1895,7 @@
             "y": 0.121132
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-7",
@@ -1871,11 +1943,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1883,7 +1955,7 @@
             "y": 0.117929
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-7",
@@ -1931,11 +2003,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1943,7 +2015,7 @@
             "y": 0.111634
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-6",
@@ -1974,7 +2046,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Original horseshoe PCB and mechanical slider; full-down contact closes and stays closed until this target rises. Factory table, original CUJO photos, raw read path and ROM Test 03 agree. Replacement magnetic/opto boards are not factory construction.",
+        "notes": "Original horseshoe PCB and mechanical slider; full-down contact closes and stays closed until this target rises. Factory table, original CUJO photos, raw read path and ROM Test 03 agree. Replacement magnetic/opto boards are not factory construction. Position: the drop target in its slot; the contact that reads it is on the target bank below the board.",
         "part_number": "1B-2001-124-4",
         "switch_type": "other"
       },
@@ -1995,11 +2067,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2007,7 +2079,7 @@
             "y": 0.400727
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-6",
@@ -2055,11 +2127,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2067,7 +2139,7 @@
             "y": 0.107811
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-6",
@@ -2098,7 +2170,8 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied."
+        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. Position: the hole in the board behind the rubber, where the leaf switch stands.",
+        "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
@@ -2115,19 +2188,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.934182,
-            "y": 0.252661
+            "x": 0.942,
+            "y": 0.251
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-6",
@@ -2175,11 +2248,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2187,7 +2260,7 @@
             "y": 0.375198
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-6",
@@ -2218,7 +2291,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied."
+        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. Position: the slot of the standup target in the board."
       },
       "provenance": {
         "source_refs": [
@@ -2235,11 +2308,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2247,7 +2320,7 @@
             "y": 0.412346
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-6",
@@ -2278,13 +2351,34 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. Physical position unresolved; Drain/BallRelease or the factory remote dashed label must not be treated as the fitted device centre."
+        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. Four undersides show a leaf switch with a long weighted blade; on two of them a sticker beside it reads TILT SWITCH. On the fourth machine the switch lies elsewhere and looks loose, so that machine is not used. Figure 4's dashed 31 is a remote label. Position: the foot of the weighted leaf switch below the board, between its two screws; the blade points to the rear. Position extrapolated from photographs of two boards that agree within 0.0047 (underside-1: 0.0431 beyond its controls, 7 controls held out over 0.1154, worst error 0.0114; underside-2: 0.0178 beyond its controls, 2 controls held out over 0.2912, worst error 0.0037).",
+        "switch_type": "tilt"
       },
       "provenance": {
         "source_refs": [
           "manual.alien-poker.booklet",
           "pinmame.core.alien-poker",
           "runtime.alien-poker.production"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.31.sensor-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
+                "manual.alien-poker.booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.502,
+            "y": 0.903
+          }
         ],
         "status": "validated"
       },
@@ -2334,11 +2428,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2346,7 +2440,7 @@
             "y": 0.726616
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-6",
@@ -2377,7 +2471,8 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied."
+        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. Position: the hole in the board behind the rubber, where the leaf switch stands.",
+        "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
@@ -2394,19 +2489,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.797976,
-            "y": 0.732927
+            "x": 0.803,
+            "y": 0.736
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-5",
@@ -2437,7 +2532,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Original horseshoe PCB and mechanical slider; full-down contact closes and stays closed until this target rises. Factory table, original CUJO photos, raw read path and ROM Test 03 agree. Replacement magnetic/opto boards are not factory construction.",
+        "notes": "Original horseshoe PCB and mechanical slider; full-down contact closes and stays closed until this target rises. Factory table, original CUJO photos, raw read path and ROM Test 03 agree. Replacement magnetic/opto boards are not factory construction. Position: the drop target in its slot; the contact that reads it is on the target bank below the board.",
         "part_number": "1B-2001-124-4",
         "switch_type": "other"
       },
@@ -2458,11 +2553,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2470,7 +2565,7 @@
             "y": 0.416002
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-5",
@@ -2501,7 +2596,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied."
+        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. Position: the jet bumper's centre."
       },
       "provenance": {
         "source_refs": [
@@ -2518,11 +2613,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2530,7 +2625,7 @@
             "y": 0.22128
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-5",
@@ -2561,7 +2656,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied."
+        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. Position: the jet bumper's centre."
       },
       "provenance": {
         "source_refs": [
@@ -2578,11 +2673,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2590,7 +2685,7 @@
             "y": 0.253372
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-5",
@@ -2621,7 +2716,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied."
+        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. Position: the jet bumper's centre."
       },
       "provenance": {
         "source_refs": [
@@ -2638,11 +2733,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2650,7 +2745,7 @@
             "y": 0.231166
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-5",
@@ -2681,7 +2776,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied."
+        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. Position: the jet bumper's centre."
       },
       "provenance": {
         "source_refs": [
@@ -2698,11 +2793,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2710,7 +2805,7 @@
             "y": 0.322358
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-5",
@@ -2741,7 +2836,8 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied."
+        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. Position: the hole in the board behind the rubber, where the leaf switch stands.",
+        "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
@@ -2758,19 +2854,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.452345,
-            "y": 0.355603
+            "x": 0.433,
+            "y": 0.356
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-5",
@@ -2801,7 +2897,8 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied."
+        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. Position: the hole in the board behind the rubber, where the leaf switch stands.",
+        "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
@@ -2818,19 +2915,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.576953,
-            "y": 0.394545
+            "x": 0.583,
+            "y": 0.404
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-5",
@@ -2861,7 +2958,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied."
+        "notes": "Unmasked System 6 row read and ROM Test 03 active 1 establish a normally-open matrix contact; no controller-wide inversion is reapplied. Position: the notch behind the middle of the drop targets' slot, where the bank's standup contact stands."
       },
       "provenance": {
         "source_refs": [
@@ -2878,19 +2975,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.492039,
-            "y": 0.39331
+            "x": 0.497,
+            "y": 0.388
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-3",
@@ -2921,7 +3018,7 @@
       "normally_closed": false,
       "physical": {
         "location": "playfield",
-        "notes": "Original horseshoe PCB and mechanical slider; full-down contact closes and stays closed until this target rises. Factory table, original CUJO photos, raw read path and ROM Test 03 agree. Replacement magnetic/opto boards are not factory construction.",
+        "notes": "Original horseshoe PCB and mechanical slider; full-down contact closes and stays closed until this target rises. Factory table, original CUJO photos, raw read path and ROM Test 03 agree. Replacement magnetic/opto boards are not factory construction. Position: the drop target in its slot; the contact that reads it is on the target bank below the board.",
         "part_number": "1B-2001-124-4",
         "switch_type": "other"
       },
@@ -2942,11 +3039,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2954,7 +3051,7 @@
             "y": 0.430961
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J2-3",
@@ -2983,13 +3080,14 @@
       "kind": "virtual",
       "label": "Right Flipper Lane Change Switch",
       "physical": {
-        "notes": "The factory matrix prints 43 RIGHT FLIPPER LANE CHANGE SWITCH; Figure 4 draws it in a dashed circle beside the upper right flipper. The contact's mounting and construction are unresolved. In PinMAME core_updateSw copies public 82 into 43 every update. Drive 82; direct 43 is overwritten. The single-write button probe proves the emulator copy, not the factory contact's location or polarity. The script's redundant 43 write has no independent effect."
+        "notes": "In PinMAME core_updateSw copies public 82 into 43 on every update. Drive 82; a direct write to 43 is overwritten. The factory contact behind the address is a second leaf pair on the base plate of the lower right flipper, beside the end-of-stroke pair: on four machines it carries its own diode and the matrix wires WHT-ORN and GRN-BLU, and its blades stand apart with the flipper at rest, so it is normally open. Two owners' posts place it on that flipper too. Figure 4 draws 43 in a dashed circle beside the upper right flipper, which has a single pair on all four."
       },
       "provenance": {
         "source_refs": [
           "manual.alien-poker.booklet",
           "pinmame.core.alien-poker",
-          "runtime.alien-poker.production"
+          "runtime.alien-poker.production",
+          "photos.alien-poker-boards"
         ],
         "status": "validated"
       },
@@ -3046,7 +3144,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -3091,7 +3189,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -3136,7 +3234,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -3181,7 +3279,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -3226,7 +3324,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -3271,7 +3369,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -3316,7 +3414,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -3361,7 +3459,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -3406,7 +3504,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -3451,7 +3549,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -3496,7 +3594,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -3541,7 +3639,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -3586,7 +3684,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -3631,7 +3729,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -3676,7 +3774,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -3721,7 +3819,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -3766,7 +3864,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -3811,7 +3909,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -3856,7 +3954,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -3901,7 +3999,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -3946,7 +4044,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -3991,7 +4089,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -4026,6 +4124,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.lower.right.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4034,7 +4135,7 @@
           ],
           "status": "validated"
         },
-        "reason": "cabinet_or_service",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -4073,7 +4174,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -4108,6 +4209,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.lower.left.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4116,7 +4220,7 @@
           ],
           "status": "validated"
         },
-        "reason": "cabinet_or_service",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -4155,7 +4259,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -4194,7 +4298,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -4233,7 +4337,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -4272,7 +4376,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       }
     },
@@ -4970,7 +5074,7 @@
   ],
   "knowledge": {
     "path": "knowledge/williams/alien-poker-1980.md",
-    "status": "partial"
+    "status": "complete"
   },
   "machine": {
     "id": "williams.alien-poker.1980",
@@ -4981,7 +5085,7 @@
     "name": "Alien Poker",
     "opdb_id": "G4yen-MD12Y",
     "playfield": {
-      "height": 1974,
+      "height": 1974.0,
       "provenance": {
         "source_refs": [
           "vpx-table.alien-poker.jpsalas"
@@ -4989,7 +5093,7 @@
         "status": "validated"
       },
       "units": "vpx",
-      "width": 952
+      "width": 952.0
     },
     "year": 1980
   },
@@ -5273,7 +5377,7 @@
       "label": "Ball Release",
       "physical": {
         "location": "playfield",
-        "notes": "Single production outhole coil; shooter-lane BallRelease is a scripted serve proxy and does not locate this coil.",
+        "notes": "The only coil of the outhole; it kicks the drained ball to the shooter lane. The table's BallRelease is a scripted serve in that lane. Position: the outhole, where the kicker strikes the ball; the coil stands beside it. Position extrapolated from photographs of two boards that agree within 0.0029 (bare-board-a-front: 0.0463 beyond its controls, 15 controls held out over 0.1038, worst error 0.0055; bare-board-b: 0.0599 beyond its controls, 19 controls held out over 0.1199, worst error 0.0046).",
         "part_number": "SA-23-850-DC"
       },
       "provenance": {
@@ -5281,7 +5385,28 @@
           "manual.alien-poker.booklet",
           "pinmame.core.alien-poker",
           "vpx-script.alien-poker.jpsalas",
-          "runtime.alien-poker.production"
+          "runtime.alien-poker.production",
+          "photos.alien-poker-boards"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "solenoid.1.effect-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
+                "manual.alien-poker.booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.563,
+            "y": 0.939
+          }
         ],
         "status": "validated"
       },
@@ -5308,7 +5433,7 @@
       "label": "Spade Ace Eject Hole",
       "physical": {
         "location": "playfield",
-        "notes": "Effect projection onto this mechanism's own bound target/saucer/bumper/sling object, not the under-playfield coil centre.",
+        "notes": "Position: the saucer that it empties; the coil hangs below the board.",
         "part_number": "SG3-23-850-DC"
       },
       "provenance": {
@@ -5327,11 +5452,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5339,7 +5464,7 @@
             "y": 0.456531
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2P11-5, 8P3-18",
@@ -5364,7 +5489,7 @@
       "label": "Heart Ace Eject Hole",
       "physical": {
         "location": "playfield",
-        "notes": "Effect projection onto this mechanism's own bound target/saucer/bumper/sling object, not the under-playfield coil centre.",
+        "notes": "Position: the saucer that it empties; the coil hangs below the board.",
         "part_number": "SG3-23-850-DC"
       },
       "provenance": {
@@ -5383,11 +5508,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5395,7 +5520,7 @@
             "y": 0.375198
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2P11-7, 8P3-19",
@@ -5420,7 +5545,7 @@
       "label": "10 Drop Target Reset",
       "physical": {
         "location": "playfield",
-        "notes": "Effect projection onto this mechanism's own bound target/saucer/bumper/sling object, not the under-playfield coil centre.",
+        "notes": "Position: the target that it raises; the coil hangs below the board.",
         "part_number": "SA3-24-750-DC"
       },
       "provenance": {
@@ -5439,11 +5564,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5451,7 +5576,7 @@
             "y": 0.430961
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2P11-8, 8P3-20",
@@ -5476,7 +5601,7 @@
       "label": "J Drop Target Reset",
       "physical": {
         "location": "playfield",
-        "notes": "Effect projection onto this mechanism's own bound target/saucer/bumper/sling object, not the under-playfield coil centre.",
+        "notes": "Position: the target that it raises; the coil hangs below the board.",
         "part_number": "SA3-24-750-DC"
       },
       "provenance": {
@@ -5495,11 +5620,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5507,7 +5632,7 @@
             "y": 0.416002
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2P11-9, 8P3-21",
@@ -5532,7 +5657,7 @@
       "label": "Q Drop Target Reset",
       "physical": {
         "location": "playfield",
-        "notes": "Effect projection onto this mechanism's own bound target/saucer/bumper/sling object, not the under-playfield coil centre.",
+        "notes": "Position: the target that it raises; the coil hangs below the board.",
         "part_number": "SA3-24-750-DC"
       },
       "provenance": {
@@ -5551,11 +5676,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5563,7 +5688,7 @@
             "y": 0.400727
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2P11-3, 8P3-22",
@@ -5588,7 +5713,7 @@
       "label": "K Drop Target Reset",
       "physical": {
         "location": "playfield",
-        "notes": "Effect projection onto this mechanism's own bound target/saucer/bumper/sling object, not the under-playfield coil centre.",
+        "notes": "Position: the target that it raises; the coil hangs below the board.",
         "part_number": "SA3-24-750-DC"
       },
       "provenance": {
@@ -5607,11 +5732,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5619,7 +5744,7 @@
             "y": 0.385685
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2P11-2, 8P3-23",
@@ -5644,7 +5769,7 @@
       "label": "A Drop Target Reset",
       "physical": {
         "location": "playfield",
-        "notes": "Effect projection onto this mechanism's own bound target/saucer/bumper/sling object, not the under-playfield coil centre.",
+        "notes": "Position: the target that it raises; the coil hangs below the board.",
         "part_number": "SA3-24-750-DC"
       },
       "provenance": {
@@ -5663,11 +5788,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5675,7 +5800,7 @@
             "y": 0.371206
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2P11-1, 8P3-24",
@@ -5931,6 +6056,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5965,7 +6093,7 @@
       "label": "Club Ace Eject Hole",
       "physical": {
         "location": "playfield",
-        "notes": "Effect projection onto this mechanism's own bound target/saucer/bumper/sling object, not the under-playfield coil centre.",
+        "notes": "Position: the saucer that it empties; the coil hangs below the board.",
         "part_number": "SG-23-850-DC"
       },
       "provenance": {
@@ -5984,11 +6112,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5996,7 +6124,7 @@
             "y": 0.031689
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2P9-5, 8P3-1",
@@ -6017,7 +6145,7 @@
         "group": "pinmame.output.solenoid"
       },
       "id": "solenoid.16",
-      "kind": "relay",
+      "kind": "coil",
       "label": "Coin Lockout",
       "physical": {
         "location": "cabinet/service",
@@ -6033,6 +6161,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin-lockout"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -6067,7 +6198,7 @@
       "label": "Center Jet Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "Effect projection onto this mechanism's own bound target/saucer/bumper/sling object, not the under-playfield coil centre.",
+        "notes": "Position: the jet bumper's centre.",
         "part_number": "SG-23-850-DC"
       },
       "provenance": {
@@ -6086,11 +6217,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6098,7 +6229,7 @@
             "y": 0.22128
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2P12-7, 8P3-11",
@@ -6123,7 +6254,7 @@
       "label": "Right Jet Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "Effect projection onto this mechanism's own bound target/saucer/bumper/sling object, not the under-playfield coil centre. Figure 3 reverses 18/19; Table 3, the game-data slots and gameplay show 18 right/19 left.",
+        "notes": "Figure 3 reverses 18/19; Table 3, the game-data slots and gameplay show 18 right/19 left. Position: the jet bumper's centre.",
         "part_number": "SG-23-850-DC"
       },
       "provenance": {
@@ -6142,11 +6273,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6154,7 +6285,7 @@
             "y": 0.231166
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2P12-4, 8P3-12",
@@ -6179,7 +6310,7 @@
       "label": "Left Jet Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "Effect projection onto this mechanism's own bound target/saucer/bumper/sling object, not the under-playfield coil centre. Figure 3 reverses 18/19; Table 3, the game-data slots and gameplay show 18 right/19 left.",
+        "notes": "Figure 3 reverses 18/19; Table 3, the game-data slots and gameplay show 18 right/19 left. Position: the jet bumper's centre.",
         "part_number": "SG-23-850-DC"
       },
       "provenance": {
@@ -6198,11 +6329,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6210,7 +6341,7 @@
             "y": 0.253372
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2P12-3, 8P3-13",
@@ -6235,7 +6366,7 @@
       "label": "Bottom Jet Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "Effect projection onto this mechanism's own bound target/saucer/bumper/sling object, not the under-playfield coil centre.",
+        "notes": "Position: the jet bumper's centre.",
         "part_number": "SG-23-850-DC"
       },
       "provenance": {
@@ -6254,11 +6385,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6266,7 +6397,7 @@
             "y": 0.322358
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2P12-6, 8P3-14",
@@ -6291,7 +6422,7 @@
       "label": "Drop Target Release",
       "physical": {
         "location": "playfield",
-        "notes": "Common release effect projected onto middle Q target of this five-target assembly; physical coil is separate/perpendicular, as shown by original bank photos.",
+        "notes": "Position: the middle of the slot of the bank that it drops; the coil hangs below the board.",
         "part_number": "SA3-24-750-DC"
       },
       "provenance": {
@@ -6310,19 +6441,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.472765,
-            "y": 0.400727
+            "x": 0.476,
+            "y": 0.4
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2P12-8, 8P3-15",
@@ -6347,7 +6478,7 @@
       "label": "Left Kicker",
       "physical": {
         "location": "playfield",
-        "notes": "Effect projection onto this mechanism's own bound target/saucer/bumper/sling object, not the under-playfield coil centre.",
+        "notes": "Position: the slot of the kicker arm in the board.",
         "part_number": "SG-23-800-DC"
       },
       "provenance": {
@@ -6366,19 +6497,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.203535,
-            "y": 0.714273
+            "x": 0.188,
+            "y": 0.715
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2P12-9, 8P3-16",
@@ -6414,6 +6545,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.flipper-enable-relay"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -6591,7 +6725,7 @@
       "label": "Same Player Shoots Again",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6609,19 +6743,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.455206,
-            "y": 0.858466
+            "x": 0.454,
+            "y": 0.855
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-8",
@@ -6647,7 +6781,7 @@
       "label": "Left Special",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6665,19 +6799,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.075716,
-            "y": 0.790041
+            "x": 0.075,
+            "y": 0.785
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-8",
@@ -6703,7 +6837,7 @@
       "label": "Right Special",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6721,19 +6855,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.869806,
-            "y": 0.784003
+            "x": 0.869,
+            "y": 0.78
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-8",
@@ -6759,7 +6893,7 @@
       "label": "P",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6777,19 +6911,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.356169,
-            "y": 0.52703
+            "x": 0.356,
+            "y": 0.522
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-8",
@@ -6815,7 +6949,7 @@
       "label": "O",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6833,19 +6967,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.333627,
-            "y": 0.560325
+            "x": 0.333,
+            "y": 0.557
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-8",
@@ -6871,7 +7005,7 @@
       "label": "K",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6889,19 +7023,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.311874,
-            "y": 0.5944
+            "x": 0.311,
+            "y": 0.59
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-8",
@@ -6927,7 +7061,7 @@
       "label": "E",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -6945,19 +7079,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.290781,
-            "y": 0.628696
+            "x": 0.29,
+            "y": 0.624
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-8",
@@ -6983,7 +7117,7 @@
       "label": "R",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7001,19 +7135,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.267972,
-            "y": 0.663025
+            "x": 0.266,
+            "y": 0.658
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-8",
@@ -7039,7 +7173,7 @@
       "label": "2X",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7057,19 +7191,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.341753,
-            "y": 0.808352
+            "x": 0.341,
+            "y": 0.805
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-9",
@@ -7095,7 +7229,7 @@
       "label": "3X",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7113,19 +7247,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.416512,
-            "y": 0.808582
+            "x": 0.416,
+            "y": 0.805
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-9",
@@ -7151,7 +7285,7 @@
       "label": "4X",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7169,19 +7303,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.490175,
-            "y": 0.80774
+            "x": 0.49,
+            "y": 0.805
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-9",
@@ -7207,7 +7341,7 @@
       "label": "5X",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7225,19 +7359,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.565267,
-            "y": 0.808251
+            "x": 0.566,
+            "y": 0.805
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-9",
@@ -7263,7 +7397,7 @@
       "label": "Heart King",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7281,19 +7415,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.37407,
-            "y": 0.080664
+            "x": 0.373,
+            "y": 0.077
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-9",
@@ -7319,7 +7453,7 @@
       "label": "Club King",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7337,19 +7471,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.485331,
-            "y": 0.076468
+            "x": 0.486,
+            "y": 0.073
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-9",
@@ -7375,7 +7509,7 @@
       "label": "Diamond King",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7393,19 +7527,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.595604,
-            "y": 0.071791
+            "x": 0.596,
+            "y": 0.07
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-9",
@@ -7431,7 +7565,7 @@
       "label": "King",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7449,19 +7583,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.706934,
-            "y": 0.068599
+            "x": 0.707,
+            "y": 0.065
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-9",
@@ -7487,7 +7621,7 @@
       "label": "Royal Flush 2X",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7505,19 +7639,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.627719,
-            "y": 0.528458
+            "x": 0.627,
+            "y": 0.526
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-6",
@@ -7543,7 +7677,7 @@
       "label": "Royal Flush 3X and Left Spin 1000",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured. Royal Flush 3X and spinner are two distinct emitters sharing 18.",
+        "notes": "The factory matrix names two lamps on this cell: the Royal Flush 3X insert (first placement) and the spinner's 1000 when lit insert (second). Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 2
       },
       "provenance": {
@@ -7561,35 +7695,35 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.669406,
-            "y": 0.499816
+            "x": 0.669,
+            "y": 0.496
           },
           {
             "id": "lamp.18.emitter-2",
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.127468,
-            "y": 0.340671
+            "x": 0.123,
+            "y": 0.335
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-6",
@@ -7615,7 +7749,7 @@
       "label": "Royal Flush 4X",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7633,19 +7767,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.710726,
-            "y": 0.467944
+            "x": 0.712,
+            "y": 0.465
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-6",
@@ -7671,7 +7805,7 @@
       "label": "Royal Flush 20,000",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7689,19 +7823,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.508665,
-            "y": 0.493434
+            "x": 0.508,
+            "y": 0.489
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-6",
@@ -7727,7 +7861,7 @@
       "label": "Royal Flush 40,000",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7745,19 +7879,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.457117,
-            "y": 0.477185
+            "x": 0.457,
+            "y": 0.474
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-6",
@@ -7783,7 +7917,7 @@
       "label": "Royal Flush 60,000",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7801,19 +7935,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.403387,
-            "y": 0.46036
+            "x": 0.404,
+            "y": 0.457
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-6",
@@ -7839,7 +7973,7 @@
       "label": "Royal Flush 80,000",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7857,19 +7991,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.353083,
-            "y": 0.44275
+            "x": 0.354,
+            "y": 0.44
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-6",
@@ -7895,7 +8029,7 @@
       "label": "Royal Flush 100,000",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7913,19 +8047,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.302259,
-            "y": 0.426875
+            "x": 0.302,
+            "y": 0.424
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-6",
@@ -7951,7 +8085,7 @@
       "label": "Ace of Hearts",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -7969,19 +8103,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.873847,
-            "y": 0.479181
+            "x": 0.873,
+            "y": 0.476
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-7",
@@ -8007,7 +8141,7 @@
       "label": "Ace of Spades",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8025,19 +8159,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.155485,
-            "y": 0.522353
+            "x": 0.155,
+            "y": 0.519
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-7",
@@ -8063,7 +8197,7 @@
       "label": "Ace of Clubs",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the round hole inside the outlined octagon beside the Club Ace saucer; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8081,19 +8215,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.152716,
-            "y": 0.048267
+            "x": 0.158,
+            "y": 0.04
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-7",
@@ -8119,7 +8253,7 @@
       "label": "Advance Royal Flush",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8137,19 +8271,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.228121,
-            "y": 0.568127
+            "x": 0.22,
+            "y": 0.563
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-7",
@@ -8175,7 +8309,8 @@
       "label": "Left Jet Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured. Both Light layers are excluded as separate sockets; one effect is projected onto the corresponding physical bumper centre. Hidden bulb quantity is unverified."
+        "notes": "The lamp in the jet bumper. The factory matrix marks a second bulb only at 37, so the table's two light layers are one lamp. Position: the jet bumper's centre.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -8192,11 +8327,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8204,7 +8339,7 @@
             "y": 0.253372
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-7",
@@ -8230,7 +8365,8 @@
       "label": "Center Jet Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured. Both Light layers are excluded as separate sockets; one effect is projected onto the corresponding physical bumper centre. Hidden bulb quantity is unverified."
+        "notes": "The lamp in the jet bumper. The factory matrix marks a second bulb only at 37, so the table's two light layers are one lamp. Position: the jet bumper's centre.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -8247,11 +8383,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8259,7 +8395,7 @@
             "y": 0.22128
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-7",
@@ -8285,7 +8421,8 @@
       "label": "Bottom Jet Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured. Both Light layers are excluded as separate sockets; one effect is projected onto the corresponding physical bumper centre. Hidden bulb quantity is unverified."
+        "notes": "The lamp in the jet bumper. The factory matrix marks a second bulb only at 37, so the table's two light layers are one lamp. Position: the jet bumper's centre.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -8302,11 +8439,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8314,7 +8451,7 @@
             "y": 0.322358
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-7",
@@ -8340,7 +8477,8 @@
       "label": "Right Jet Bumper",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured. Both Light layers are excluded as separate sockets; one effect is projected onto the corresponding physical bumper centre. Hidden bulb quantity is unverified."
+        "notes": "The lamp in the jet bumper. The factory matrix marks a second bulb only at 37, so the table's two light layers are one lamp. Position: the jet bumper's centre.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -8357,11 +8495,11 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8369,7 +8507,7 @@
             "y": 0.231166
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-7",
@@ -8395,7 +8533,7 @@
       "label": "Lower Left Joker",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8413,19 +8551,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.171347,
-            "y": 0.611676
+            "x": 0.171,
+            "y": 0.608
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-3",
@@ -8451,7 +8589,7 @@
       "label": "Middle Left Joker",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8469,19 +8607,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.23424,
-            "y": 0.489872
+            "x": 0.232,
+            "y": 0.486
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-3",
@@ -8507,7 +8645,7 @@
       "label": "Top Left Joker",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8525,19 +8663,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.221135,
-            "y": 0.227949
+            "x": 0.221,
+            "y": 0.225
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-3",
@@ -8563,7 +8701,7 @@
       "label": "Right Joker",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8581,19 +8719,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.802148,
-            "y": 0.445793
+            "x": 0.802,
+            "y": 0.442
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-3",
@@ -8619,7 +8757,7 @@
       "label": "Extra Ball When Lit",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured. Factory(X2): upper Club and right Heart extra-ball arrows share 37; l37b is only a glow.",
+        "notes": "The factory matrix prints (X2): the extra-ball arrow at the Heart Ace saucer on the right (first placement) and the one at the Club Ace saucer at the rear (second). The table's l37b is only a glow. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 2
       },
       "provenance": {
@@ -8637,35 +8775,35 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.811858,
-            "y": 0.525319
+            "x": 0.817,
+            "y": 0.52
           },
           {
             "id": "lamp.37.emitter-2",
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.544254,
-            "y": 0.035678
+            "x": 0.536,
+            "y": 0.036
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-3",
@@ -8691,7 +8829,7 @@
       "label": "20,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8709,19 +8847,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.739689,
-            "y": 0.700847
+            "x": 0.738,
+            "y": 0.698
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-3",
@@ -8747,7 +8885,7 @@
       "label": "40,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8765,19 +8903,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.756326,
-            "y": 0.674733
+            "x": 0.757,
+            "y": 0.67
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-3",
@@ -8803,7 +8941,7 @@
       "label": "2,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8821,19 +8959,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.629321,
-            "y": 0.768292
+            "x": 0.629,
+            "y": 0.766
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-3",
@@ -8859,7 +8997,7 @@
       "label": "4,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8877,19 +9015,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.643977,
-            "y": 0.746792
+            "x": 0.644,
+            "y": 0.743
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-5",
@@ -8915,7 +9053,7 @@
       "label": "6,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8933,19 +9071,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.659223,
-            "y": 0.722666
+            "x": 0.659,
+            "y": 0.72
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-5",
@@ -8971,7 +9109,7 @@
       "label": "8,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -8989,19 +9127,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.673499,
-            "y": 0.700877
+            "x": 0.673,
+            "y": 0.698
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-5",
@@ -9027,7 +9165,7 @@
       "label": "10,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -9045,19 +9183,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.688065,
-            "y": 0.67757
+            "x": 0.687,
+            "y": 0.674
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-5",
@@ -9083,7 +9221,7 @@
       "label": "12,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -9101,19 +9239,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.701328,
-            "y": 0.654631
+            "x": 0.702,
+            "y": 0.652
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-5",
@@ -9139,7 +9277,7 @@
       "label": "14,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -9157,19 +9295,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.716373,
-            "y": 0.631575
+            "x": 0.717,
+            "y": 0.629
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-5",
@@ -9195,7 +9333,7 @@
       "label": "16,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -9213,19 +9351,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.730998,
-            "y": 0.60936
+            "x": 0.733,
+            "y": 0.606
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-5",
@@ -9251,7 +9389,7 @@
       "label": "18,000 Bonus",
       "physical": {
         "location": "playfield",
-        "notes": "Observed insert/feature projection from actual runtime binding, checked for side/order against production photographs; socket centre beneath artwork/plastics is not independently measured.",
+        "notes": "One lamp on this matrix cell: the factory matrix prints a second one only at 18 and 37. Position: the opening in the board under the insert; the bulb stands in a socket below it.",
         "quantity": 1
       },
       "provenance": {
@@ -9269,19 +9407,19 @@
             "provenance": {
               "source_refs": [
                 "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
                 "vpx-script.alien-poker.jpsalas",
-                "manual.alien-poker.booklet",
-                "human-review.alien-poker.physical"
+                "manual.alien-poker.booklet"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.746132,
-            "y": 0.585968
+            "x": 0.745,
+            "y": 0.583
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "drive_connection": "2J5-5",
@@ -9321,7 +9459,7 @@
           ],
           "status": "validated"
         },
-        "reason": "unused",
+        "reason": "virtual",
         "status": "not_applicable"
       },
       "wiring": {
@@ -9358,6 +9496,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9403,6 +9544,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9448,6 +9592,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9493,6 +9640,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9538,6 +9688,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9583,6 +9736,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9618,13 +9774,35 @@
       "label": "Credits (Playfield)",
       "physical": {
         "location": "playfield",
-        "notes": "Factory matrix says CREDITS(PLAYFIELD). l56 is on bare wood outside the painted field; it is not accepted as a physical socket. The conversion author reuses this real circuit, corroborating fitment but not a production position."
+        "notes": "The factory matrix says CREDITS (PLAYFIELD). A round hole goes through the bare wood under the apron there; three undersides show a single lamp socket there on red wires, one of them with its diode in view, and the aprons have a round white window above it. The table's light l56 stands elsewhere and is not used. Position: the round hole in the bare wood under the apron, left of the ball path; the apron has a window above it and the lamp's socket hangs below it. Position extrapolated from photographs of two boards that agree within 0.002 (bare-board-a-front: 0.0481 beyond its controls, 12 controls held out over 0.1014, worst error 0.0051; bare-board-b: 0.0507 beyond its controls, 12 controls held out over 0.1029, worst error 0.0037).",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.alien-poker.booklet",
           "vpx-script.alien-poker.jpsalas",
-          "human-review.alien-poker.physical"
+          "human-review.alien-poker.physical",
+          "photos.alien-poker-boards"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.56.emitter-1",
+            "provenance": {
+              "source_refs": [
+                "vpx-table.alien-poker.jpsalas",
+                "photos.alien-poker-boards",
+                "manual.alien-poker.booklet"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.096,
+            "y": 0.865
+          }
         ],
         "status": "validated"
       },
@@ -9662,6 +9840,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9707,6 +9888,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9752,6 +9936,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9797,6 +9984,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9842,6 +10032,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9887,6 +10080,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9932,6 +10128,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9977,6 +10176,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.backglass"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -10110,7 +10312,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/williams.alien-poker.1980/switch-locations.md",
           "reviewed": true,
-          "sha256": "5e1785261f4f84ed4dbf4ea5c7149d37d511b0040b9d80cfa6a04edf0c7e1378",
+          "sha256": "c934c470d8ddedfca5422ce94313a228365fa61bb01c502b0a8309a03a8fe11f",
           "transcribed_by": "Game-definition curators; visually checked and corrected against retained source renders"
         }
       ],
@@ -10150,7 +10352,7 @@
       "id": "vpx-table.alien-poker.jpsalas",
       "kind": "vpx_table",
       "license": "NOASSERTION",
-      "locator": "Exact local JPSalas 1.0.1 table; vpxtool git:v0.33.3; extracted bounds(0,0)-(952,1974); complete extraction manifest and object register in spatial report",
+      "locator": "Exact local JPSalas 1.0.1 table; vpxtool git:v0.33.3; extracted bounds (0,0)-(952,1974). Its playfield picture images/pf.png is the frame of the placements; the extraction manifest and the photo register are in the spatial report",
       "sha256": "0d3d61ba86415cd68b97e03bc6f52038a96906fae106bb3315f43f19577361e2",
       "uri": "external:pinmame-vpx-sources/williams/alien-poker-1980/Alien Poker (Williams 1980).vpx"
     },
@@ -10201,9 +10403,40 @@
       "id": "human-review.alien-poker.physical",
       "kind": "human_review",
       "license": "NOASSERTION",
-      "locator": "Verified IPDB 48 capture https://web.archive.org/web/20250108064548id_/https://www.ipdb.org/machine.cgi?id=48; image 19 Jean-Pierre Renault, images 21/23/24 Mark Steinman; direct image URLs and immutable hashes in report. Pinside CUJO original bank post 1 and dated 2024-10-23 removed-PCB photographs, rebuild post 5. Generic factory D8362 drawing inspected and rejected as fitment evidence.",
+      "locator": "Verified IPDB 48 capture https://web.archive.org/web/20250108064548id_/https://www.ipdb.org/machine.cgi?id=48; image 19 Jean-Pierre Renault, images 21/23/24 Mark Steinman; direct image URLs and immutable hashes in tools/seeds/williams/alien-poker-1980-evidence.json. Pinside CUJO original bank post 1 and dated 2024-10-23 removed-PCB photographs, rebuild post 5. Generic factory D8362 drawing inspected and rejected as fitment evidence.",
       "sha256": "6f044600e7b8d6148783471c1e32a0b0c1f69ed12e70485e2a3cb31a1b661bed",
       "uri": "https://www.ipdb.org/machine.cgi?id=48"
+    },
+    {
+      "acquired_at": "2026-12-24T18:01:09Z",
+      "attribution": "Pinside members; each advertisement or post number is in its file name",
+      "excerpts": [
+        {
+          "id": "owner-photographs",
+          "locator": "The pictures and posts, and what each shows",
+          "method": "mixed",
+          "path": "evidence/excerpts/williams.alien-poker.1980/owner-photographs.md",
+          "reviewed": true,
+          "sha256": "0eb6b5ff5acb64a98112952fb45dc974899edaeea1d5fb6d48dd78f64d320cc7",
+          "transcribed_by": "Game-definition curators; visually checked and corrected against retained source renders"
+        },
+        {
+          "id": "spatial-method",
+          "locator": "How the placements were measured",
+          "method": "mixed",
+          "path": "evidence/excerpts/williams.alien-poker.1980/spatial-method.md",
+          "reviewed": true,
+          "sha256": "0d9eb03ebe56a28bc2bd1949328e1fc18fb7ce60fcae16ba1e7c7c76b718dafb",
+          "transcribed_by": "Game-definition curators; visually checked and corrected against retained source renders"
+        }
+      ],
+      "id": "photos.alien-poker-boards",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Owners' photographs and two posts from Pinside: two bare boards, four wired undersides, three assembled playfields and the right flipper's lane-change contact on four machines. Retained at external:pinmame-manuals/by-machine/williams.alien-poker.1980/photos/pinside; this digest is the folder's manifest. sources.json there gives every picture's topic, address, time and digest. The photo register names the pictures it measures.",
+      "rights": "NOASSERTION; retained for local research, not redistributed",
+      "sha256": "ff3cc1c0fd2adcbb82bd8a488670ffeb6f4885388a887025d84ab333c1c684aa",
+      "uri": "https://pinside.com/pinball/forum/topic/alien-poker-playfield-with-pf-protector"
     },
     {
       "acquired_at": "2026-11-06T08:39:06.516447+00:00",
