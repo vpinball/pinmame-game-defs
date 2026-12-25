@@ -6,19 +6,21 @@ Bounds: `left=0 top=0 right=952 bottom=2180`. Every canonical coordinate is x/95
 
 ## Placement status
 
-- `validated`: 158 devices
+- `validated`: 156 devices
 - `observed`: 0 devices
 - `candidate`: 0 devices
 - controlled `not_applicable` records: 56
-- used/optional devices with no placement record: 1
+- used/optional devices with no placement record: 3
 
+  - `device.aux1-uk-left-up-down-post-left-outlane-ball-deflector`
   - `device.aux2-uk-center-up-down-post`
+  - `device.aux3-uk-right-up-down-post-right-outlane-ball-deflector`
 
 ## Projection classes
 
 - **switch:** The centre of the VPX object the embedded script binds to each switch (trigger, gate, spinner, wall target, kicker, slingshot wall, bumper), validated by its callout, unless the register below places the switch. The register puts the microswitches 11-13 at their rollers, the trough optos 14 and 15 at the hole over the up-kicker, the end-of-stroke contacts at the contact points, and three switches inside a mechanism on that mechanism: 20 on the windmill wheel, 30 on the popper and 39 on the test car.
 - **lamp:** The centre of the insert Light each lamp's NFadeL call drives (all 80 playfield bulb placements across lamps 1-78, including l8a/l8b and l60a/l60b).
-- **solenoid:** The object the script binds, validated by its callout, unless the register below places the coil. A coil that moves a part takes the place of that part: Q4 the wheel, Q5 and Q14 the test car, Q12 the middle drop target, Q13 the flap on the ramp, Q21 and Q22 the diverters' shafts, Q29 the sign, Q15 and Q16 the flippers' shafts. The three coils that strike a resting ball (Q1, Q2 and Q3) take the place of that ball. The magnets, the popper Q7 and the two UK outlane deflectors stand at their own openings in the board.
+- **solenoid:** The object the script binds, validated by its callout, unless the register below places the coil. A coil that moves a part takes the place of that part: Q4 the wheel, Q5 and Q14 the test car, Q12 the middle drop target, Q13 the flap on the ramp, Q21 and Q22 the diverters' shafts, Q29 the sign, Q15 and Q16 the flippers' shafts. The three coils that strike a resting ball (Q1, Q2 and Q3) take the place of that ball. The magnets and the popper Q7 stand at their own openings in the board.
 - **gi:** 31 of the 33 bulbs of an American machine: the 21 sockets of Page 109 at the holes drilled for them, and the ten bulbs of the back panel. The other two light the coin door.
 
 ## Drawing callout check
@@ -71,8 +73,6 @@ Parts measured on the bare board and found on a drawing, whose controls enclose 
 - `right-middle-insert` (0.51, 0.627): `wiring` 0.0027.
 - `switch-35` (0.096, 0.809): `switch-map` 0.0034.
 - `switch-47` (0.916, 0.211): `switch-map` 0.0034.
-- `left-uk-deflector` (0.1, 0.635): `underside` 0.0052.
-- `right-uk-deflector` (0.89, 0.642): `underside` 0.0040.
 - `switch-37` (0.069, 0.801): `underside` 0.0068, `switch-map` 0.0014.
 - `switch-48` (0.922, 0.225): `underside` 0.0010, `switch-map` 0.0032.
 - `switch-34` (0.214, 0.846): `underside` 0.0045, `switch-map` 0.0014.
@@ -141,8 +141,10 @@ The controls lie on the board, in front of the panel and below the bulbs. They r
 
 ## Without a place
 
-- `device.aux2-uk-center-up-down-post`: The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list the post. The scanned board has the two slots of the UK outlane deflectors but no hole between the flippers, where the drain opening leaves no wood in front of the flipper tips, and the bottom view (PDF 136) draws none either. The small picture on PDF 131 shows the post in front of the drain opening, but puts the two outlane deflectors 0.04 to 0.07 from their slots, so its place cannot be used. A British dealer's stock picture of a Grand Prix shows no post there, but does not say whether that machine had the kit. Resolution path: a photograph of the drain area or of the underside of a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit.
+- `device.aux1-uk-left-up-down-post-left-outlane-ball-deflector`: The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list it, but neither the coil map (PDF 9) nor the bottom view (PDF 136) draws it. The small board outline on PDF 131 cannot place it: that outline puts AUX 2 below the drain opening, where the bare board has the rail and the exit channel of the race track, and AUX 3 on the two holes of the lane guide between the right return lane and the outlane. The short slot before the outlane is not its opening: it belongs to the adjustable outlane post, a fixed post with a rubber that every machine has; photograph c004 shows the right one standing there on an ordinary NASCAR. Resolution path: a photograph of this area, from above or below, on a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit.
+- `device.aux2-uk-center-up-down-post`: The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list it, but neither the coil map (PDF 9) nor the bottom view (PDF 136) draws it. The small board outline on PDF 131 cannot place it: that outline puts AUX 2 below the drain opening, where the bare board has the rail and the exit channel of the race track, and AUX 3 on the two holes of the lane guide between the right return lane and the outlane. The scanned board has no hole for it between the flippers, where the drain opening leaves no wood in front of the flipper tips. A British dealer's stock picture of a Grand Prix shows no post there, but does not say whether that machine had the kit. Resolution path: a photograph of this area, from above or below, on a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit.
+- `device.aux3-uk-right-up-down-post-right-outlane-ball-deflector`: The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list it, but neither the coil map (PDF 9) nor the bottom view (PDF 136) draws it. The small board outline on PDF 131 cannot place it: that outline puts AUX 2 below the drain opening, where the bare board has the rail and the exit channel of the race track, and AUX 3 on the two holes of the lane guide between the right return lane and the outlane. The short slot before the outlane is not its opening: it belongs to the adjustable outlane post, a fixed post with a rubber that every machine has; photograph c004 shows the right one standing there on an ordinary NASCAR. Resolution path: a photograph of this area, from above or below, on a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit.
 
 ## Promotion decision
 
-Partial. Every device of the standard machine has a validated placement or a controlled not-applicable record. The centre post of the optional UK kit has no place that a drawing, a board or a photograph supports, so spatial_placement stays in coverage.missing.
+Partial. Every device of the standard machine has a validated placement or a controlled not-applicable record. The three posts of the optional UK kit have no place that a drawing, a board or a photograph supports, so spatial_placement stays in coverage.missing.

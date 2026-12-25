@@ -99,8 +99,6 @@
     "candidate": [],
     "observed": [],
     "validated": [
-      "device.aux1-uk-left-up-down-post-left-outlane-ball-deflector",
-      "device.aux3-uk-right-up-down-post-right-outlane-ball-deflector",
       "device.q1-trough-up-kicker",
       "device.q10-right-bumper",
       "device.q11-bottom-bumper",
@@ -262,10 +260,10 @@
   "projection_classes": {
     "gi": "31 of the 33 bulbs of an American machine: the 21 sockets of Page 109 at the holes drilled for them, and the ten bulbs of the back panel. The other two light the coin door.",
     "lamp": "The centre of the insert Light each lamp's NFadeL call drives (all 80 playfield bulb placements across lamps 1-78, including l8a/l8b and l60a/l60b).",
-    "solenoid": "The object the script binds, validated by its callout, unless the register below places the coil. A coil that moves a part takes the place of that part: Q4 the wheel, Q5 and Q14 the test car, Q12 the middle drop target, Q13 the flap on the ramp, Q21 and Q22 the diverters' shafts, Q29 the sign, Q15 and Q16 the flippers' shafts. The three coils that strike a resting ball (Q1, Q2 and Q3) take the place of that ball. The magnets, the popper Q7 and the two UK outlane deflectors stand at their own openings in the board.",
+    "solenoid": "The object the script binds, validated by its callout, unless the register below places the coil. A coil that moves a part takes the place of that part: Q4 the wheel, Q5 and Q14 the test car, Q12 the middle drop target, Q13 the flap on the ramp, Q21 and Q22 the diverters' shafts, Q29 the sign, Q15 and Q16 the flippers' shafts. The three coils that strike a resting ball (Q1, Q2 and Q3) take the place of that ball. The magnets and the popper Q7 stand at their own openings in the board.",
     "switch": "The centre of the VPX object the embedded script binds to each switch (trigger, gate, spinner, wall target, kicker, slingshot wall, bumper), validated by its callout, unless the register below places the switch. The register puts the microswitches 11-13 at their rollers, the trough optos 14 and 15 at the hole over the up-kicker, the end-of-stroke contacts at the contact points, and three switches inside a mechanism on that mechanism: 20 on the windmill wheel, 30 on the popper and 39 on the test car."
   },
-  "promotion_decision": "Partial. Every device of the standard machine has a validated placement or a controlled not-applicable record. The centre post of the optional UK kit has no place that a drawing, a board or a photograph supports, so spatial_placement stays in coverage.missing.",
+  "promotion_decision": "Partial. Every device of the standard machine has a validated placement or a controlled not-applicable record. The three posts of the optional UK kit have no place that a drawing, a board or a photograph supports, so spatial_placement stays in coverage.missing.",
   "register": {
     "camera_seed": "tools/seeds/stern/nascar-2005-cameras.json",
     "camera_seed_sha256": "63c029d7e3f6574007004a0c5a76a5d9d659f8707f16ceb6955aad0a87cb3b43",
@@ -1222,20 +1220,6 @@
         "x": 0.173,
         "y": 0.297
       },
-      "left-uk-deflector": {
-        "checks": [
-          {
-            "enclosed": true,
-            "offset": 0.0052,
-            "page": "underside"
-          }
-        ],
-        "enclosed": true,
-        "page": "board",
-        "read": "left-uk-slot",
-        "x": 0.1,
-        "y": 0.635
-      },
       "lower-magnet-left": {
         "checks": [
           {
@@ -1315,20 +1299,6 @@
         "read": "right-spinner-insert",
         "x": 0.695,
         "y": 0.218
-      },
-      "right-uk-deflector": {
-        "checks": [
-          {
-            "enclosed": true,
-            "offset": 0.004,
-            "page": "underside"
-          }
-        ],
-        "enclosed": true,
-        "page": "board",
-        "read": "right-uk-slot",
-        "x": 0.89,
-        "y": 0.642
       },
       "switch-34": {
         "checks": [
@@ -1468,7 +1438,7 @@
       "manifest_sha256": "2ac9facf001922a214ba3f2df05f095e2a4567be5c3ab0e017b56b6fcf180104"
     },
     "seed": "tools/seeds/stern/nascar-2005-register.json",
-    "seed_sha256": "0921043085477695456c83f462a9c8cd34e917de8ea745a4736421951dca2f40",
+    "seed_sha256": "406a56439b1c0782f558cf064fb86343f4ad1b9419ec4251149d87c3ea8047c4",
     "trough": {
       "image": {
         "height": 1430,
@@ -1501,7 +1471,9 @@
       }
     },
     "unplaced": {
-      "device.aux2-uk-center-up-down-post": "The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list the post. The scanned board has the two slots of the UK outlane deflectors but no hole between the flippers, where the drain opening leaves no wood in front of the flipper tips, and the bottom view (PDF 136) draws none either. The small picture on PDF 131 shows the post in front of the drain opening, but puts the two outlane deflectors 0.04 to 0.07 from their slots, so its place cannot be used. A British dealer's stock picture of a Grand Prix shows no post there, but does not say whether that machine had the kit. Resolution path: a photograph of the drain area or of the underside of a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit."
+      "device.aux1-uk-left-up-down-post-left-outlane-ball-deflector": "The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list it, but neither the coil map (PDF 9) nor the bottom view (PDF 136) draws it. The small board outline on PDF 131 cannot place it: that outline puts AUX 2 below the drain opening, where the bare board has the rail and the exit channel of the race track, and AUX 3 on the two holes of the lane guide between the right return lane and the outlane. The short slot before the outlane is not its opening: it belongs to the adjustable outlane post, a fixed post with a rubber that every machine has; photograph c004 shows the right one standing there on an ordinary NASCAR. Resolution path: a photograph of this area, from above or below, on a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit.",
+      "device.aux2-uk-center-up-down-post": "The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list it, but neither the coil map (PDF 9) nor the bottom view (PDF 136) draws it. The small board outline on PDF 131 cannot place it: that outline puts AUX 2 below the drain opening, where the bare board has the rail and the exit channel of the race track, and AUX 3 on the two holes of the lane guide between the right return lane and the outlane. The scanned board has no hole for it between the flippers, where the drain opening leaves no wood in front of the flipper tips. A British dealer's stock picture of a Grand Prix shows no post there, but does not say whether that machine had the kit. Resolution path: a photograph of this area, from above or below, on a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit.",
+      "device.aux3-uk-right-up-down-post-right-outlane-ball-deflector": "The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list it, but neither the coil map (PDF 9) nor the bottom view (PDF 136) draws it. The small board outline on PDF 131 cannot place it: that outline puts AUX 2 below the drain opening, where the bare board has the rail and the exit channel of the race track, and AUX 3 on the two holes of the lane guide between the right return lane and the outlane. The short slot before the outlane is not its opening: it belongs to the adjustable outlane post, a fixed post with a rubber that every machine has; photograph c004 shows the right one standing there on an ordinary NASCAR. Resolution path: a photograph of this area, from above or below, on a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit."
     }
   },
   "source_hashes": {
@@ -1509,17 +1481,21 @@
     "camera_seed_sha256": "63c029d7e3f6574007004a0c5a76a5d9d659f8707f16ceb6955aad0a87cb3b43",
     "embedded_script_sha256": "e78c4ee663dcfaf65bf4324193f6178097a0b396402a5d394474b5bd7f3aad59",
     "manual_sha256": "fdde9eedbd684f972413c14e724dc39a96107e205c737bc68594561988fa8c30",
-    "register_seed_sha256": "0921043085477695456c83f462a9c8cd34e917de8ea745a4736421951dca2f40",
+    "register_seed_sha256": "406a56439b1c0782f558cf064fb86343f4ad1b9419ec4251149d87c3ea8047c4",
     "spatial_seed_sha256": "e3bec4c84e600f64fe6ad2452da9f1964190ada51725cb9df12e066750b57c2b",
     "table_sha256": "1bb18772126a5a64fc5e67eaca9d33a09c465485323271ecbde9ac802d8d41d3",
     "world_obj_sha256": "751b57e7b646add77d62fc182391eead4b55a622819f7c0542d418d38060ddbb"
   },
   "unresolved_geometry": [
-    "device.aux2-uk-center-up-down-post: The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list the post. The scanned board has the two slots of the UK outlane deflectors but no hole between the flippers, where the drain opening leaves no wood in front of the flipper tips, and the bottom view (PDF 136) draws none either. The small picture on PDF 131 shows the post in front of the drain opening, but puts the two outlane deflectors 0.04 to 0.07 from their slots, so its place cannot be used. A British dealer's stock picture of a Grand Prix shows no post there, but does not say whether that machine had the kit. Resolution path: a photograph of the drain area or of the underside of a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit."
+    "device.aux1-uk-left-up-down-post-left-outlane-ball-deflector: The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list it, but neither the coil map (PDF 9) nor the bottom view (PDF 136) draws it. The small board outline on PDF 131 cannot place it: that outline puts AUX 2 below the drain opening, where the bare board has the rail and the exit channel of the race track, and AUX 3 on the two holes of the lane guide between the right return lane and the outlane. The short slot before the outlane is not its opening: it belongs to the adjustable outlane post, a fixed post with a rubber that every machine has; photograph c004 shows the right one standing there on an ordinary NASCAR. Resolution path: a photograph of this area, from above or below, on a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit.",
+    "device.aux2-uk-center-up-down-post: The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list it, but neither the coil map (PDF 9) nor the bottom view (PDF 136) draws it. The small board outline on PDF 131 cannot place it: that outline puts AUX 2 below the drain opening, where the bare board has the rail and the exit channel of the race track, and AUX 3 on the two holes of the lane guide between the right return lane and the outlane. The scanned board has no hole for it between the flippers, where the drain opening leaves no wood in front of the flipper tips. A British dealer's stock picture of a Grand Prix shows no post there, but does not say whether that machine had the kit. Resolution path: a photograph of this area, from above or below, on a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit.",
+    "device.aux3-uk-right-up-down-post-right-outlane-ball-deflector: The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list it, but neither the coil map (PDF 9) nor the bottom view (PDF 136) draws it. The small board outline on PDF 131 cannot place it: that outline puts AUX 2 below the drain opening, where the bare board has the rail and the exit channel of the race track, and AUX 3 on the two holes of the lane guide between the right return lane and the outlane. The short slot before the outlane is not its opening: it belongs to the adjustable outlane post, a fixed post with a rubber that every machine has; photograph c004 shows the right one standing there on an ordinary NASCAR. Resolution path: a photograph of this area, from above or below, on a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit."
   ],
   "version": 1,
   "without_placements": [
-    "device.aux2-uk-center-up-down-post"
+    "device.aux1-uk-left-up-down-post-left-outlane-ball-deflector",
+    "device.aux2-uk-center-up-down-post",
+    "device.aux3-uk-right-up-down-post-right-outlane-ball-deflector"
   ],
   "world_obj_export": {
     "control_cross_check": [

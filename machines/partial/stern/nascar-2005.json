@@ -7778,7 +7778,7 @@
       "label": "UK Left Up/Down Post (Left Outlane Ball Deflector)",
       "physical": {
         "location": "UK Left Up/Down Post (Left Outlane Ball Deflector)",
-        "notes": "Coils Detailed Chart Table row \"AUX 1: LEFT UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board (520-5068-01) transistor Q1, cell \"26-1200 / 090-5044-00T\". segames.c registers SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35; nascar-single-coil-test step 33 confirmed the ROM fires public 33. Page 104 lists Ball Deflector Assemblies 500-5788-02 (Qty 2, AUX 1/3) and Up/Down Post Assembly 500-6293-00 (AUX 2). Standard machines omit all three, and neither the retained tables nor DR. 7 show them. The place is the slot in the board through which the post moves; the scanned board has it although it carries no UK part. Placement: measured on the scan of a bare board; the bottom view (PDF 136) puts it 0.005 away.",
+        "notes": "Coils Detailed Chart Table row \"AUX 1: LEFT UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board (520-5068-01) transistor Q1, cell \"26-1200 / 090-5044-00T\". segames.c registers SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35; nascar-single-coil-test step 33 confirmed the ROM fires public 33. Page 104 lists Ball Deflector Assemblies 500-5788-02 (Qty 2, AUX 1/3) and Up/Down Post Assembly 500-6293-00 (AUX 2). Standard machines omit all three, and neither the retained tables nor DR. 7 show them. It has no coordinate. The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list it, but neither the coil map (PDF 9) nor the bottom view (PDF 136) draws it. The small board outline on PDF 131 cannot place it: that outline puts AUX 2 below the drain opening, where the bare board has the rail and the exit channel of the race track, and AUX 3 on the two holes of the lane guide between the right return lane and the outlane. The short slot before the outlane is not its opening: it belongs to the adjustable outlane post, a fixed post with a rubber that every machine has; photograph c004 shows the right one standing there on an ordinary NASCAR. Resolution path: a photograph of this area, from above or below, on a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
@@ -7788,27 +7788,8 @@
           "controller-profile.pinmame-whitestar",
           "runtime.nascar.service-tests-and-gameplay",
           "scan.nascar.bare-playfield",
-          "register.nascar.2026-12-24"
-        ],
-        "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "device.aux1-uk-left-up-down-post-left-outlane-ball-deflector.effect",
-            "provenance": {
-              "source_refs": [
-                "scan.nascar.bare-playfield",
-                "manual.stern.nascar.2005",
-                "register.nascar.2026-12-24"
-              ],
-              "status": "validated"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.1,
-            "y": 0.635
-          }
+          "photos.nascar.pinside",
+          "photo.grand-prix.uk-dealer"
         ],
         "status": "validated"
       },
@@ -7844,7 +7825,7 @@
       "label": "UK Center Up/Down Post",
       "physical": {
         "location": "UK Center Up/Down Post",
-        "notes": "Coils Detailed Chart Table row \"AUX 2: CENTER UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board (520-5068-01) transistor Q2, cell \"23-1100 / 090-5030-00T\". segames.c registers SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35; nascar-single-coil-test step 34 confirmed the ROM fires public 34. Page 104 lists Ball Deflector Assemblies 500-5788-02 (Qty 2, AUX 1/3) and Up/Down Post Assembly 500-6293-00 (AUX 2). Standard machines omit all three, and neither the retained tables nor DR. 7 show them. It has no coordinate. The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list the post. The scanned board has the two slots of the UK outlane deflectors but no hole between the flippers, where the drain opening leaves no wood in front of the flipper tips, and the bottom view (PDF 136) draws none either. The small picture on PDF 131 shows the post in front of the drain opening, but puts the two outlane deflectors 0.04 to 0.07 from their slots, so its place cannot be used. A British dealer's stock picture of a Grand Prix shows no post there, but does not say whether that machine had the kit. Resolution path: a photograph of the drain area or of the underside of a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit.",
+        "notes": "Coils Detailed Chart Table row \"AUX 2: CENTER UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board (520-5068-01) transistor Q2, cell \"23-1100 / 090-5030-00T\". segames.c registers SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35; nascar-single-coil-test step 34 confirmed the ROM fires public 34. Page 104 lists Ball Deflector Assemblies 500-5788-02 (Qty 2, AUX 1/3) and Up/Down Post Assembly 500-6293-00 (AUX 2). Standard machines omit all three, and neither the retained tables nor DR. 7 show them. It has no coordinate. The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list it, but neither the coil map (PDF 9) nor the bottom view (PDF 136) draws it. The small board outline on PDF 131 cannot place it: that outline puts AUX 2 below the drain opening, where the bare board has the rail and the exit channel of the race track, and AUX 3 on the two holes of the lane guide between the right return lane and the outlane. The scanned board has no hole for it between the flippers, where the drain opening leaves no wood in front of the flipper tips. A British dealer's stock picture of a Grand Prix shows no post there, but does not say whether that machine had the kit. Resolution path: a photograph of this area, from above or below, on a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit.",
         "part_number": "090-5030-00T"
       },
       "provenance": {
@@ -7854,6 +7835,7 @@
           "controller-profile.pinmame-whitestar",
           "runtime.nascar.service-tests-and-gameplay",
           "scan.nascar.bare-playfield",
+          "photos.nascar.pinside",
           "photo.grand-prix.uk-dealer"
         ],
         "status": "validated"
@@ -7890,7 +7872,7 @@
       "label": "UK Right Up/Down Post (Right Outlane Ball Deflector)",
       "physical": {
         "location": "UK Right Up/Down Post (Right Outlane Ball Deflector)",
-        "notes": "Coils Detailed Chart Table row \"AUX 3: RIGHT UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board (520-5068-01) transistor Q3, cell \"26-1200 / 090-5044-00T\". segames.c registers SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35; nascar-single-coil-test step 35 confirmed the ROM fires public 35. Page 104 lists Ball Deflector Assemblies 500-5788-02 (Qty 2, AUX 1/3) and Up/Down Post Assembly 500-6293-00 (AUX 2). Standard machines omit all three, and neither the retained tables nor DR. 7 show them. The place is the slot in the board through which the post moves; the scanned board has it although it carries no UK part. Placement: measured on the scan of a bare board; the bottom view (PDF 136) puts it 0.004 away.",
+        "notes": "Coils Detailed Chart Table row \"AUX 3: RIGHT UP/DOWN POST\" under \"Auxiliary (UK ONLY)\": UK 3X Trans. Driver Board (520-5068-01) transistor Q3, cell \"26-1200 / 090-5044-00T\". segames.c registers SE_BOARDID_520_5068_01, whose ESTB strobe se.c latches into public 33-35; nascar-single-coil-test step 35 confirmed the ROM fires public 35. Page 104 lists Ball Deflector Assemblies 500-5788-02 (Qty 2, AUX 1/3) and Up/Down Post Assembly 500-6293-00 (AUX 2). Standard machines omit all three, and neither the retained tables nor DR. 7 show them. It has no coordinate. The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list it, but neither the coil map (PDF 9) nor the bottom view (PDF 136) draws it. The small board outline on PDF 131 cannot place it: that outline puts AUX 2 below the drain opening, where the bare board has the rail and the exit channel of the race track, and AUX 3 on the two holes of the lane guide between the right return lane and the outlane. The short slot before the outlane is not its opening: it belongs to the adjustable outlane post, a fixed post with a rubber that every machine has; photograph c004 shows the right one standing there on an ordinary NASCAR. Resolution path: a photograph of this area, from above or below, on a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit.",
         "part_number": "090-5044-00T"
       },
       "provenance": {
@@ -7900,27 +7882,8 @@
           "controller-profile.pinmame-whitestar",
           "runtime.nascar.service-tests-and-gameplay",
           "scan.nascar.bare-playfield",
-          "register.nascar.2026-12-24"
-        ],
-        "status": "validated"
-      },
-      "spatial": {
-        "placements": [
-          {
-            "id": "device.aux3-uk-right-up-down-post-right-outlane-ball-deflector.effect",
-            "provenance": {
-              "source_refs": [
-                "scan.nascar.bare-playfield",
-                "manual.stern.nascar.2005",
-                "register.nascar.2026-12-24"
-              ],
-              "status": "validated"
-            },
-            "role": "effect",
-            "space": "playfield",
-            "x": 0.89,
-            "y": 0.642
-          }
+          "photos.nascar.pinside",
+          "photo.grand-prix.uk-dealer"
         ],
         "status": "validated"
       },
@@ -14608,7 +14571,7 @@
       "kind": "human_review",
       "license": "NOASSERTION",
       "locator": "2026-12-24 register of the playfield: the scan of a bare board, the circles of the wiring drawing on PDF 136 computed from its paths (tools/wiring_drawing.py), a render of the same page, the images of the location drawings on PDF 9 and 85, the trough's side view on PDF 102 and a photograph of the garage. tools/nascar_register.py fits every page and refuses a position whose reads differ by more than 0.025. tools/seeds/stern/nascar-2005-cameras.json (SHA-256 63c029d7e3f6574007004a0c5a76a5d9d659f8707f16ceb6955aad0a87cb3b43) holds the photographs that place the bulbs of the back panel. The pictures are retained under external:pinmame-review-artifacts/nascar-2005-positions-2026-12-24 with a pinned manifest.",
-      "sha256": "0921043085477695456c83f462a9c8cd34e917de8ea745a4736421951dca2f40",
+      "sha256": "406a56439b1c0782f558cf064fb86343f4ad1b9419ec4251149d87c3ea8047c4",
       "uri": "internal:tools/seeds/stern/nascar-2005-register.json"
     }
   ]

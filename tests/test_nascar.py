@@ -234,9 +234,10 @@ class NascarTests(unittest.TestCase):
 				placement_ids.append(placement["id"])
 				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
 		self.assertEqual(len(placement_ids), len(set(placement_ids)))
-		# Nothing shows where the centre post of the optional UK kit stands.
+		# Nothing shows where the three posts of the optional UK kit stand. The slots before the outlanes hold the adjustable rubber posts.
 		missing = {item["id"] for item in self.definition["inputs"] + self.definition["outputs"] if item.get("availability") in {"used", "optional"} and "spatial" not in item}
-		self.assertEqual({"device.aux2-uk-center-up-down-post"}, missing)
+		self.assertEqual(set(register.UNPLACED), missing)
+		self.assertEqual({33, 34, 35}, {item["binding"]["device"] for item in self.definition["outputs"] if item["id"] in missing})
 		self.assertEqual(3, self.device("output.solenoid", 30)["physical"]["quantity"])
 		self.assertEqual(3, self.device("output.solenoid", 31)["physical"]["quantity"])
 		self.assertEqual(2, self.device("output.solenoid", 32)["physical"]["quantity"])

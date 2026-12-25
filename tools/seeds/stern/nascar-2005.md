@@ -2,8 +2,8 @@
 
 Coverage: **partial - every I/O address, controller binding, polarity, wiring detail, mechanism, variant and
 recreation note is source-reconciled, and every device of the standard machine has a validated place;
-`spatial_placement` remains in `coverage.missing` because nothing shows where the centre post of the optional UK kit
-stands**
+`spatial_placement` remains in `coverage.missing` because nothing shows where the three posts of the optional UK
+kit stand**
 
 ## Identity and evidence precedence
 
@@ -177,8 +177,9 @@ Documented manual misprints and library/table quirks (none of which are open con
 - **UK Post Save (optional):** Board `520-5068-01` drives AUX 1 (`33`, left outlane deflector `500-5788-02`), AUX 2
   (`34`, center up/down post `500-6293-00`) and AUX 3 (`35`, right outlane deflector `500-5788-02`), controlled by UK
   cabinet buttons `1` and `8`: the left button works the left deflector, the right button the right one, and both together
-  the center post (Page 114). A bare production board already has the slots of both outlane deflectors at their places, but no
-  hole for the center post. Optional `Q24` is the 5v DC coin meter (pulsed by coins on `sw5` in gameplay).
+  the center post (Page 114). Do not confuse the deflectors with the **adjustable outlane posts**: those are fixed posts
+  with a rubber, which every machine has in the short slot before each outlane; a deflector's plunger comes up through an
+  opening of its own, which the bare production board does not have. Optional `Q24` is the 5v DC coin meter (pulsed by coins on `sw5` in gameplay).
 
 ## Lamps, flashers and general illumination
 
@@ -207,8 +208,8 @@ lamps. All other devices are measured on a flat scan of a bare production board 
 (`tools/nascar_register.py`; every position and difference is in `reports/spatial/stern/nascar-2005.md`):
 
 - **On the bare board:** the 21 G.I. sockets of the playfield, the six flasher bulbs that the table does not model, the
-  three accelerator magnets, optos 34, 35, 37, 47 and 48, the Track Exit Popper (30, Q7) and the slots of the UK outlane
-  deflectors (33, 35). The wiring diagram on Page 109 or a location drawing shows each at the same place.
+  three accelerator magnets, optos 34, 35, 37, 47 and 48, and the Track Exit Popper (30, Q7). The wiring diagram on
+  Page 109 or a location drawing shows each at the same place.
 - **Table objects that hold:** the flippers, slingshots, two bumpers, race-track diverters, drop-target bank, test car, garage targets,
   windmill wheel, Hot Dog Sign and the two Mini-Mars domes stand where the board, a drawing or a photograph puts them.
 - **On one drawing alone:** trough switches 11-15 and up-kicker Q1, the Right Ramp Diverter Q13 and the end-of-stroke
@@ -219,12 +220,14 @@ lamps. All other devices are measured on a flat scan of a bare production board 
   place along the panel within 0.015, and no other lens or read moves a bulb along it by more than 0.02.
 - **Two bulbs** of the 33 light the coin door and have no place on the playfield.
 
-The record remains `partial` with `missing: ["spatial_placement"]` because of the **center post of the UK kit** (AUX 2,
-public 34). DR. 6, Page 104 and Page 114 list it. The bare board has no hole for it, the bottom view on Page 109 draws none,
-and the drain opening takes the room in front of the flipper tips. The small picture on Page 104 shows it there, but it puts
-the outlane deflectors 0.04 to 0.07 from their slots. UK boards may have been drilled differently, so the post stays
-`optional` without a coordinate. A photograph of the drain area or the underside of a NASCAR or Grand Prix sold in the
-United Kingdom, or Stern's installation sheet for the kit, would settle it.
+The record remains `partial` with `missing: ["spatial_placement"]` because of the **three posts of the UK kit** (AUX 1-3,
+public 33-35). DR. 6, Page 104 and Page 114 list them, but neither the coil map (DR. 7) nor the bottom view on Page 109 draws
+them, and the bare board has no opening for them. The short slots before the outlanes hold the adjustable rubber posts of
+every machine, not the deflectors. The small picture on Page 104 cannot place the kit: it puts the center post below the
+drain opening, where the board has the rail and the exit channel, and the right deflector on the two holes of the lane guide.
+UK boards may have been drilled differently, so the posts stay `optional` without a coordinate. A photograph of the outlanes
+and the drain area, or of the underside, of a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet
+for the kit, would settle it.
 
 ## Author construction checklist
 

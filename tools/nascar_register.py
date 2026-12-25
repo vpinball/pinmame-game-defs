@@ -54,7 +54,6 @@ TROUGH = "The place is the roller of the microswitch under the ball channel."
 SCOOP = "The place is the test car that the coil moves."
 SLINGSHOT = "The place is the rubber that the kicker arm strikes."
 MAGNET = "The place is the coil under the race track."
-DEFLECTOR = "The place is the slot in the board through which the post moves; the scanned board has it although it carries no UK part."
 HOLE = "The place is the hole over the up-kicker, in which the ball stands. The table's BallRelease, about 0.03 away, only marks where its script releases the ball."
 # (category, public address) -> (role, [(placement suffix, position)], what the positions are).
 PLAN: dict[tuple[str, int], tuple[str, list[tuple[str, str]], str]] = {
@@ -97,8 +96,6 @@ PLAN: dict[tuple[str, int], tuple[str, list[tuple[str, str]], str]] = {
 	("solenoid", 30): ("emitter", [("", "left-dome"), (".2", "left-spinner-insert"), (".3", "left-middle-insert")], "The dome above the slingshot first, then the insert at the left spinner and the left one of the two yellow inserts in the middle."),
 	("solenoid", 31): ("emitter", [("", "right-dome"), (".2", "right-spinner-insert"), (".3", "right-middle-insert")], "The dome above the slingshot first, then the insert at the right spinner and the right one of the two yellow inserts in the middle."),
 	("solenoid", 32): ("emitter", [(".1", "upper-test-car-flasher"), (".2", "lower-test-car-flasher")], "The socket behind the left bumper first, then the insert below the test car."),
-	("solenoid", 33): ("effect", [("", "left-uk-deflector")], DEFLECTOR),
-	("solenoid", 35): ("effect", [("", "right-uk-deflector")], DEFLECTOR),
 	("solenoid", 46): ("effect", [("", "right-flipper")], FLIPPER),
 	("solenoid", 48): ("effect", [("", "left-flipper")], FLIPPER),
 }
@@ -110,14 +107,22 @@ GI = {
 	}.items()},
 	**{number + 22: f"bulb-{number}" for number in range(1, 11)},
 }
+UK_KIT = (
+	"The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list it, but neither the coil map (PDF 9) nor the bottom view (PDF 136) draws it. The small board outline on "
+	"PDF 131 cannot place it: that outline puts AUX 2 below the drain opening, where the bare board has the rail and the exit channel of the race track, and AUX 3 on the two holes of the lane guide between the "
+	"right return lane and the outlane. "
+)
+UK_PATH = " Resolution path: a photograph of this area, from above or below, on a NASCAR or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit."
+UK_DEFLECTOR = UK_KIT + (
+	"The short slot before the outlane is not its opening: it belongs to the adjustable outlane post, a fixed post with a rubber that every machine has; photograph c004 shows the right one standing there on an ordinary NASCAR."
+) + UK_PATH
 UNPLACED = {
-	"device.aux2-uk-center-up-down-post": (
-		"The coil chart (PDF 8), the UK assembly page (PDF 131) and the cabinet diagram (PDF 141) list the post. The scanned board has the two slots of the UK outlane deflectors but no hole between "
-		"the flippers, where the drain opening leaves no wood in front of the flipper tips, and the bottom view (PDF 136) draws none either. The small picture on PDF 131 shows the post in front of the "
-		"drain opening, but puts the two outlane deflectors 0.04 to 0.07 from their slots, so its place cannot be used. A British dealer's stock picture of a Grand Prix shows no post there, but does not say "
-		"whether that machine had the kit. Resolution path: a photograph of the drain area or of the underside of a NASCAR "
-		"or Grand Prix sold in the United Kingdom, or Stern's installation sheet for the UK post kit."
-	),
+	"device.aux1-uk-left-up-down-post-left-outlane-ball-deflector": UK_DEFLECTOR,
+	"device.aux2-uk-center-up-down-post": UK_KIT + (
+		"The scanned board has no hole for it between the flippers, where the drain opening leaves no wood in front of the flipper tips. A British dealer's stock picture of a Grand Prix shows no post there, but does "
+		"not say whether that machine had the kit."
+	) + UK_PATH,
+	"device.aux3-uk-right-up-down-post-right-outlane-ball-deflector": UK_DEFLECTOR,
 }
 # What the record says about the bulbs of the three playfield flashers.
 FLASHERS = {
@@ -129,7 +134,7 @@ FLASHERS = {
 SHARED_KICKER = ("solenoid", 3)
 KICKER_SWITCH = ("switch", 23)
 # The sources that ``UNPLACED`` weighs.
-UNPLACED_SOURCES = (BOARD_SOURCE, DEALER_SOURCE)
+UNPLACED_SOURCES = (BOARD_SOURCE, PHOTO_SOURCE, DEALER_SOURCE)
 # The lenses the back panel is measured with again: a share of the fitted focal length, with or without distortion.
 LENSES = [(share, distorted) for share in (0.95, 1.0, 1.05) for distorted in (True, False)]
 # The least error of a read, in pixels.
