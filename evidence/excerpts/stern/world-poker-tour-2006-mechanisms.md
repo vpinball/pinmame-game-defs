@@ -64,7 +64,7 @@ All images are in `terra-renders/assemblies/`, include source PDF one-based page
 
 The curator visually checked PDF p98 / printed p74 and p101 / printed p77 on 2026-09-30. The p98 10-point assembly drawing shows the exposed stacked leaf blades of slingshot switch 180-5054-00, fitted at SW14/SW41. The p6 chart identifies the same exact part at SW26/SW27, two contacts per slingshot; the leaf classification follows the part's drawn construction, not the slingshot label alone.
 
-The p101 shooter-tube parts table explicitly calls 180-5010-01 a micro switch with a 1-5/8-inch flat actuator. The p6 chart identifies that same part at SW9/SW51/SW53, so all three share this construction. In contrast, p6 gives only 180-5015-04 for bumper switches SW30–32; no retained WPT assembly drawing establishes their contact construction, which stays unknown.
+The p101 shooter-tube parts table explicitly calls 180-5010-01 a micro switch with a 1-5/8-inch flat actuator. The p6 chart identifies that same part at SW9/SW51/SW53, so all three share this construction. The parts page of the playfield switches, PDF p74 / printed Section 4 Chapter 1 p.50, names the remaining constructions, among them the blade switch of the bumpers; `world-poker-tour-2006-switch-parts-and-opto-wiring.md` transcribes it.
 
 ## Whole parts-table transcriptions
 
@@ -203,7 +203,7 @@ These are verbatim/near-verbatim source topology statements, deliberately not co
 
 ## Questions for the high-tier curator (no resolution made)
 
-1. **SW.54 conflict / possible shared labeling:** DR. 4 names SW.54 “LEFT RAMP MADE,” but the p105 left-ramp diagram and p119 transfer-trough diagram both label SW.54 around 500-6775-00 opto material. Trace wiring/physical fitment before selecting a canonical device mapping.
+1. **SW.54 on two drawings (settled 2026-12-25):** the p105 left-ramp diagram and the p119 transfer-trough diagram both print SW.54. The wiring of the opto amplifier boards (PDF p113 and p164), the switch parts page (p74) and the ROM's switch test put the transfer trough's pair on SW.59, so p119 carries a misprint. See `world-poker-tour-2006-switch-parts-and-opto-wiring.md`.
 2. **SW.53 scope:** DR. 4 names SW.53 “UPF EXIT,” while p102 labels SW.53 on the Upper Playfield & Right Wire Ramp drawing. The language may be compatible, but the exact physical trigger needs curation.
 3. **Coil #21 wiring glyph:** DR. 8 prints the control-line cell as “WHITE [printed directional/slash glyph] VIO-GRN.” The Q21 step-up board schematic (PDF p168 / printed Section 5 Ch.4 p142) documents VIO-GRN at J1-P1, WHT at J1-P4, and YEL-VIO to J10-P9/10 at J1-P5; preserve the original glyph until a curator resolves how to normalize it.
 4. **Optional Q24:** The exact printed power connection is visually “J16-P4>8”; source also calls it OPTIONAL COIL / Opt. 5v. Do not create a mandatory device without corroboration.

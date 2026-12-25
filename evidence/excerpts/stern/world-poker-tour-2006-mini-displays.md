@@ -23,4 +23,4 @@ The retained 2018 VPX script lines 1318–1389 maps `LED(0..69)` to seven pixel 
 | 13 | 60–64 | D438 | 551.75, 1378.7798 | 0.579569, 0.612791 |
 | 14 | 65–69 | D473 | 614.25, 1378.7798 | 0.645221, 0.612791 |
 
-Normalization uses the exact table bounds 0..952 x 0..2250, rounded once to six places. Each spatial placement is `observed`: the table models the physical display pattern, and the manual confirms count and playfield topology. This does not assert that the model's millimetre geometry matches every original cabinet or that every LED pixel is an independent canonical lamp.
+Normalization uses the exact table bounds 0..952 x 0..2250, rounded once to six places. The table models the physical display pattern, and the manual confirms count and playfield topology. A photograph of a stripped board shows the fourteen windows, and every table centre lies within 0.008 of its own window's centre (`tools/world_poker_tour_register.py`). This does not assert that every LED pixel is an independent canonical lamp.

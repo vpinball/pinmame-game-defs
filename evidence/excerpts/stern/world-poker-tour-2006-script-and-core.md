@@ -9,9 +9,9 @@ Retained known-working script: `World Poker Tour (Stern 2006) v.2.3.1.vbs`, pinn
 | 550–562 | Q12 jail-up; Q13/Q14 upper flippers active; Q15/Q16 lower flippers; Q17/Q18 slings; Q19 jail latch; Q20 left-ramp post; Q21 scoop eject; Q32 right-ramp down-post. |
 | 566–574 | Q22/Q23 and Q25–Q31 are flasher callbacks; Q26–Q30 are five separate backpanel calls. |
 | 735–767 | Trough SW18–SW21 hold occupancy and release bookkeeping moves balls between seats. |
-| 910–911, 1094 | `ScoopTrigger` asserts/relinquishes SW54; a separate `sw54` handler also asserts SW54 and is commented "left ramp opto". This is a script conflict, not proof of two factory sensors on one wire. |
+| 910–911, 1094 | `ScoopTrigger` asserts/relinquishes SW54; a separate `sw54` handler also asserts SW54 and is commented "left ramp opto". Neither retained table has an object named `sw54`, so that handler never runs there; `Trigger.ScoopTrigger` stands on `Ramp5`, the left ramp. Both handlers therefore mean the left ramp. |
 | 2649–2664 | Individual drop target objects map SW4–7, SW10–13, SW33–40. |
 
 Pinned PinMAME source: revision `8371478a7640f1896dcdf565aed340dc5df989ba`; `src/wpc/sam.c` lines 2351–2353 select SAM game data, line 2448 registers WPT with `sammini1_dmd128x32`, two extra lamp columns, and `SAM_GAME_WPT`. Lines 1373–1377 initialise fourteen 7×5 mini DMD blocks. Lines 1388–1398 set GI count one, lamp count `64 + lampcol*8` (80 for WPT), physical solenoid 1–32 and a synthetic game-on 33, with auxiliary capacity 51–66. WPT's game-specific flag activates the mini LED matrix board, not an auxiliary solenoid board. `src/wpc/core.c` lines 2117–2163 apply the switch inversion mask inside the controller read/write path.
 
-Curator review: 2026-09-30. These locators were checked against the retained files. Public I/O activity and script handlers do not by themselves establish installed sockets, sensor polarity, or the two SW54 physical sites.
+Curator review: 2026-09-30. These locators were checked against the retained files. Public I/O activity and script handlers do not by themselves establish installed sockets, or sensor polarity.

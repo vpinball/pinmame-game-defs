@@ -15,12 +15,16 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import drawing_callouts  # noqa: E402
+import photo_cameras  # noqa: E402
+import wiring_drawing  # noqa: E402
+import world_poker_tour_register as register  # noqa: E402
 
 NAME = "world-poker-tour-2006"
-MACHINE = ROOT / "machines/partial/stern" / f"{NAME}.json"
+MACHINE = ROOT / "machines/author-ready/stern" / f"{NAME}.json"
 AUDIT = ROOT / "reports/spatial/stern" / f"{NAME}.json"
 SCRIPT = ROOT / "tools/curate_world_poker_tour.py"
 SEED = ROOT / "tools/seeds/stern" / f"{NAME}.json"
+SWEEP = ROOT / "tools/seeds/stern" / f"{NAME}-switch-sweep.json"
 SPATIAL = ROOT / "tools/seeds/stern" / f"{NAME}-spatial.json"
 CALLOUTS = ROOT / "tools/seeds/stern" / f"{NAME}-callouts.json"
 
@@ -31,6 +35,14 @@ def load(path: Path) -> dict:
 
 def address_map(records: list[dict], group: str) -> dict[int, dict]:
     return {item["binding"]["device"]: item for item in records if item["binding"]["group"] == group}
+
+
+# Switches 21 and 22 share the place of coil 1.
+SHARED = {("pinmame.input.switch", number) for number in register.SERVE_SWITCHES}
+
+
+def number_of(device: dict) -> tuple | None:
+    return (device["binding"]["group"], device["binding"]["device"]) if "binding" in device else None
 
 
 class WorldPokerTourDefinitionTests(unittest.TestCase):
@@ -44,7 +56,7 @@ class WorldPokerTourDefinitionTests(unittest.TestCase):
         definition = self.definition
         self.assertEqual(("stern.world-poker-tour.2006", 5134, "G5poe-MQrb5"), (
             definition["machine"]["id"], definition["machine"]["ipdb_id"], definition["machine"]["opdb_id"]))
-        self.assertEqual("partial", definition["coverage"]["status"])
+        self.assertEqual("author_ready", definition["coverage"]["status"])
         self.assertEqual(46, len(definition["drivers"]))
         self.assertEqual({d["id"] for d in definition["drivers"]},
                          {d["id"] for d in load(ROOT / "catalog/pinmame.json")["drivers"] if d["id"].startswith("wpt_")})
@@ -53,7 +65,7 @@ class WorldPokerTourDefinitionTests(unittest.TestCase):
         self.assertIn("immediate auto-launch", variants["wpt_103a"]["variant_notes"])
         self.assertIn("without auto-launch", variants["wpt_111a"]["variant_notes"])
         self.assertIn("without auto-launch", variants["wpt_140l"]["variant_notes"])
-        self.assertFalse((ROOT / "machines/author-ready/stern" / f"{NAME}.json").exists())
+        self.assertFalse((ROOT / "machines/partial/stern" / f"{NAME}.json").exists())
 
     def test_full_public_address_disposition(self) -> None:
         switches = address_map(self.definition["inputs"], "pinmame.input.switch")
@@ -63,22 +75,28 @@ class WorldPokerTourDefinitionTests(unittest.TestCase):
         self.assertEqual("used", switches[21]["availability"])
         self.assertEqual("optional", switches[15]["availability"])
         self.assertEqual("opto", switches[21]["physical"]["switch_type"])
-        self.assertEqual("conflicted", switches[54]["provenance"]["status"])
-        self.assertNotIn("quantity", switches[54]["physical"])
+        # The transfer trough's page prints SW. 54; its harness, the parts page and the ROM say 59.
+        self.assertEqual(("Left ramp made", "WHT-BLU"), (switches[54]["label"], switches[54]["wiring"]["return_wire"]))
+        self.assertEqual(("switch.59-transfer-tube-1-left", "Transfer tube", "TAN-ORG"), (switches[59]["id"], switches[59]["label"], switches[59]["wiring"]["return_wire"]))
+        for number in (54, 59):
+            self.assertEqual("validated", switches[number]["provenance"]["status"])
+            self.assertIn("misprint", switches[number]["physical"]["notes"])
+            self.assertEqual("500-6775-00", switches[number]["physical"]["part_number"])
+        self.assertEqual(["515-7498-08-01", "515-7497-08-01", "515-7497-08-00"], [switches[number]["physical"]["part_number"] for number in (60, 61, 62)])
         self.assertEqual("validated", switches[56]["provenance"]["status"])
         self.assertEqual("opto", switches[56]["physical"]["switch_type"])
-        self.assertEqual("cabinet_or_service", switches[56]["spatial"]["reason"])
-        self.assertEqual({"unknown"}, {switches[i]["physical"]["switch_type"] for i in (30, 31, 32)})
-        self.assertEqual({"leaf"}, {switches[i]["physical"]["switch_type"] for i in (14, 26, 27, 41)})
-        self.assertEqual({"microswitch"}, {switches[i]["physical"]["switch_type"] for i in (9, 51, 53)})
+        self.assertEqual("validated", switches[56]["spatial"]["status"])
+        self.assertEqual({"unknown"}, {switches[i]["physical"]["switch_type"] for i in (24, 25, 28, 29)})
+        self.assertEqual({"leaf"}, {switches[i]["physical"]["switch_type"] for i in (14, 26, 27, 30, 31, 32, 41, 42, 45, 46, 47, 48, 60, 61, 62)})
+        self.assertEqual({"microswitch"}, {switches[i]["physical"]["switch_type"] for i in (3, 8, 9, 18, 19, 20, 23, 43, 44, 49, 50, 51, 53, 55, -5)})
         self.assertEqual("J2-P2", switches[65]["wiring"]["drive_connection"])
         self.assertEqual("J2-P6", switches[68]["wiring"]["drive_connection"])
         self.assertEqual("J2-P1/11 and J3-P10", switches[65]["wiring"]["return_connection"])
         self.assertEqual({"J2-P1/11 and J3-P10"},
                          {switches[i]["wiring"]["return_connection"] for i in (*range(65, 73), *range(81, 89))})
-        self.assertEqual({"unknown"}, {switches[i]["physical"]["switch_type"] for i in (65, 66, 67, 68, 69, -5)})
+        self.assertEqual({"unknown"}, {switches[i]["physical"]["switch_type"] for i in (65, 66, 67, 68, 69)})
         self.assertTrue(all(switches[i]["normally_closed"] for i in (83, 81, 87, 85)))
-        self.assertTrue(all(not switches[i]["normally_closed"] for i in (84, 82, 88, 86)))
+        self.assertEqual({83, 81, 87, 85}, {i for i, item in switches.items() if item["availability"] != "unused" and item["normally_closed"]})
         for i in (83, 81, 87, 85):
             self.assertEqual("flipper assembly", switches[i]["physical"]["location"])
             self.assertEqual(("not_applicable", "internal_nonvisual"),
@@ -93,9 +111,10 @@ class WorldPokerTourDefinitionTests(unittest.TestCase):
         self.assertEqual("unused", lamps[77]["availability"])
         self.assertEqual("Queen of spades", lamps[42]["label"])
         self.assertEqual("optional", solenoids[24]["availability"])
-        self.assertNotIn("spatial", solenoids[24])
-        self.assertEqual("conflicted", solenoids[32]["provenance"]["status"])
-        self.assertNotIn("part_number", solenoids[32]["physical"])
+        self.assertEqual("cabinet_or_service", solenoids[24]["spatial"]["reason"])
+        self.assertEqual("validated", solenoids[32]["provenance"]["status"])
+        [conflict] = self.definition["conflicts"]
+        self.assertEqual(("conflict.q32-coil", "ignored"), (conflict["id"], conflict["status"]))
         self.assertIn("090-5034-ND", solenoids[32]["physical"]["notes"])
         self.assertIn("090-5044-ND", solenoids[32]["physical"]["notes"])
         self.assertEqual(("ORG", "J6-P10", "BLK-GRY", "J6-P8"),
@@ -110,7 +129,7 @@ class WorldPokerTourDefinitionTests(unittest.TestCase):
         self.assertEqual({(5, 7)}, {(d["width"], d["height"]) for d in displays[1:]})
         self.assertEqual("cabinet_or_service", displays[0]["spatial"]["reason"])
         self.assertEqual("playfield", {d["physical_location"] for d in displays[1:]}.pop())
-        self.assertTrue(all(d["spatial"]["status"] == "observed" for d in displays[1:]))
+        self.assertTrue(all(d["spatial"]["status"] == "validated" for d in displays[1:]))
         self.assertEqual(["display"] * 14, [d["spatial"]["placements"][0]["role"] for d in displays[1:]])
         self.assertEqual([(0.255515, 0.577235), (0.645221, 0.612791)],
                          [(displays[i]["spatial"]["placements"][0]["x"], displays[i]["spatial"]["placements"][0]["y"]) for i in (1, 14)])
@@ -123,20 +142,100 @@ class WorldPokerTourDefinitionTests(unittest.TestCase):
         lamps = address_map(self.definition["outputs"], "pinmame.output.lamp")
         self.assertEqual(("validated", 0.448267, 0.525167),
                          (lamps[9]["spatial"]["status"], lamps[9]["spatial"]["placements"][0]["x"], lamps[9]["spatial"]["placements"][0]["y"]))
-        for number in (1, 2, 67, 68, 75, 76, 77):
+        for number in (1, 2, 77):
             self.assertEqual("not_applicable", lamps[number]["spatial"]["status"])
-        self.assertNotIn("spatial", lamps[3])  # Apron lamp has no proved socket coordinate.
         audit = load(AUDIT)
-        self.assertEqual("pinmame-spatial-blockers", audit["format"])
+        self.assertEqual("pinmame-spatial-audit", audit["format"])
         self.assertEqual(self.spatial["table_manifest_sha256"], audit["extraction_manifest_sha256"])
-        self.assertEqual(["switch.14-lower-right-10-point", "switch.18-trough-4-left", "switch.19-trough-3",
-                          "switch.20-trough-2", "switch.21-trough-1-right", "switch.22-trough-stacking-opto",
-                          "switch.41-lower-left-10-point", "switch.54-left-ramp-made", "coil.24-optional-coil",
-                          "lamp.3-deal-again", "gi.aggregate"], audit["missing_spatial_ids"])
-        self.assertEqual({"conflict.sw54-fitment", "conflict.q32-coil"},
-                         set(audit["unresolved_conflict_ids"]))
+        self.assertEqual(["conflict.q32-coil"], audit["ignored_conflict_ids"])
+        devices = self.definition["inputs"] + self.definition["outputs"] + displays
+        self.assertEqual({"validated", "not_applicable"}, {item["spatial"]["status"] for item in devices})
+        self.assertEqual({"validated"}, {item["provenance"]["status"] for item in [*devices, *mechanisms.values()]})
         self.assertEqual(5, len(audit["drawing_reconciliation"]["controls"]))
         self.assertTrue(all(c["residual_vpu"] <= 12 for c in audit["drawing_reconciliation"]["controls"]))
+
+    def test_measured_places(self) -> None:
+        measured = register.measure()
+        positions = measured["positions"]
+        inputs, outputs = self.definition["inputs"], self.definition["outputs"]
+        by_category = {"switch": address_map(inputs, "pinmame.input.switch"), "solenoid": address_map(outputs, "pinmame.output.solenoid"),
+                       "lamp": address_map(outputs, "pinmame.output.lamp")}
+        for (category, address), (role, name, _) in register.PLAN.items():
+            [placement] = by_category[category][address]["spatial"]["placements"]
+            self.assertEqual((role, positions[name]["x"], positions[name]["y"]), (placement["role"], placement["x"], placement["y"]), (category, address))
+        expected = {"trough-18": (.702, .91), "trough-20": (.787, .892), "left-ramp-opto": (.199, .162), "transfer-trough-opto": (.68, .057), "lamp-67": (.374, .057),
+                    "dome-30": (.859, .057), "jail-bars": (.503, .057), "down-post": (.711, .057), "deal-again": (.45, .86)}
+        for name, place in expected.items():
+            self.assertEqual(place, (round(positions[name]["x"], 3), round(positions[name]["y"], 3)), name)
+        coil = by_category["solenoid"][1]["spatial"]["placements"][0]
+        for number in register.SERVE_SWITCHES:
+            [placement] = by_category["switch"][number]["spatial"]["placements"]
+            self.assertEqual((coil["x"], coil["y"], "validated"), (placement["x"], placement["y"], placement["provenance"]["status"]))
+        lamps = address_map(outputs, "pinmame.output.gi")[0]["spatial"]["placements"]
+        self.assertEqual([f"placement.gi-{number}.emitter" for number in range(1, 32)], [item["id"] for item in lamps])
+        # From left to right along the panel, and two rows of cards.
+        self.assertEqual(sorted(item["x"] for item in lamps[24:]), [item["x"] for item in lamps[24:]])
+        figures = measured["figures"]
+        self.assertLessEqual(max(item["apart_worst"] for item in figures["panel"].values()), .02)
+        self.assertEqual(14, len(figures["displays"]))
+        report = json.loads(json.dumps(register.report(measured)))
+        self.assertEqual(report, load(AUDIT)["register"])
+
+    def test_register_refuses_a_part_that_moved(self) -> None:
+        seed, views = load(ROOT / register.REGISTER_SEED), load(ROOT / register.CAMERA_SEED)
+        objects = register.table_objects(self.spatial, seed)
+        register.trough(seed, objects)
+        moved = json.loads(json.dumps(seed))
+        moved["pages"]["stripped"]["reads"]["trough lever 18"]["pixel"][0] += 60
+        with self.assertRaisesRegex(ValueError, "trough switch 18"):
+            register.trough(moved, objects)
+        moved = json.loads(json.dumps(seed))
+        moved["displays"]["1"], moved["displays"]["2"] = moved["displays"]["2"], moved["displays"]["1"]
+        with self.assertRaisesRegex(ValueError, "display 1"):
+            register.displays(moved, self.spatial, objects)
+        moved = json.loads(json.dumps(seed))
+        moved["panel"]["elevation"]["reads"]["target-60"] += 40
+        with self.assertRaisesRegex(ValueError, "target-60"):
+            register.from_above(moved, views, objects)
+        # No measured part is a control of its own page.
+        self.assertFalse({"l67", "l68", "l75", "l76"} & {control.get("object") for page in seed["pages"].values() for control in page.get("controls", [])})
+        for photo in views["photos"].values():
+            self.assertGreaterEqual(len(photo["controls"]), photo_cameras.MIN_CONTROLS)
+
+    def test_switch_sweep_names_every_switch(self) -> None:
+        sweep = load(SWEEP)
+        self.assertEqual(sweep["scenario_sha256"], hashlib.sha256((ROOT / sweep["scenario"]).read_bytes()).hexdigest())
+        readings = sweep["switches"]
+        self.assertEqual({str(number) for number in range(1, 64)} - {"1", "2", "17"}, set(readings))
+        self.assertEqual(("LEFT RAMP MADE", "GRN-YEL / WHT-BLU"), (readings["54"]["name"], readings["54"]["wires"]))
+        self.assertEqual(("TRANSFER TUBE", "GRN-YEL / TAN-ORG"), (readings["59"]["name"], readings["59"]["wires"]))
+        self.assertEqual(60, len({item["pixel_sha256"] for item in readings.values()}))
+        spec = importlib.util.spec_from_file_location("wpt_curator_sweep", SCRIPT)
+        curator = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(curator)
+        curator.check_sweep(self.definition)
+        swapped = json.loads(json.dumps(self.definition))
+        switches = address_map(swapped["inputs"], "pinmame.input.switch")
+        switches[54]["wiring"], switches[59]["wiring"] = switches[59]["wiring"], switches[54]["wiring"]
+        with self.assertRaisesRegex(ValueError, "switch 54"):
+            curator.check_sweep(swapped)
+
+    @unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT") and os.environ.get("PINMAME_VPX_SOURCES_ROOT"), "retained evidence roots not configured")
+    def test_register_pages_are_retained(self) -> None:
+        register.verify_external()
+        spec = importlib.util.spec_from_file_location("wpt_curator_retained", SCRIPT)
+        curator = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(curator)
+        curator.verify_sweep(Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]))
+
+    @unittest.skipUnless(os.environ.get("PINMAME_MANUALS_ROOT"), "retained manual root not configured")
+    def test_underside_drawing_reads(self) -> None:
+        try:
+            import fitz  # noqa: F401
+        except ImportError:
+            self.skipTest("PyMuPDF not installed")
+        page = load(ROOT / register.REGISTER_SEED)["pages"]["wiring"]
+        wiring_drawing.verify(page, Path(os.environ["PINMAME_MANUALS_ROOT"]) / "by-machine/stern.world-poker-tour.2006/World_Poker_Tour_Manual.pdf")
 
     def test_script_bound_mechanism_anchors(self) -> None:
         objects = self.spatial["objects"]
@@ -162,8 +261,6 @@ class WorldPokerTourDefinitionTests(unittest.TestCase):
             self.assertEqual((round(sum(objects[f"sw{t}"][0] for t in targets) / 4, 6),
                               round(sum(objects[f"sw{t}"][1] for t in targets) / 4, 6)),
                              (placement["x"], placement["y"]))
-        for number in (4, 12, 19, 26, 27, 28, 29, 30, 32):
-            self.assertEqual("not_applicable", coils[number]["spatial"]["status"])
         ids = [p["id"] for group in ("inputs", "outputs", "displays") for item in self.definition[group]
                for p in item.get("spatial", {}).get("placements", [])]
         self.assertEqual(len(ids), len(set(ids)))
@@ -192,7 +289,9 @@ class WorldPokerTourDefinitionTests(unittest.TestCase):
                 decision = decisions["placements"].get(placement["id"])
                 status = placement["provenance"]["status"]
                 if decision is None:
-                    self.assertEqual("observed", status, placement["id"])
+                    # The register measures or confirms every place that no location box can check.
+                    if number_of(device) not in SHARED:
+                        self.assertIn(register.REGISTER_SOURCE, placement["provenance"]["source_refs"], placement["id"])
                     continue
                 checked += 1
                 self.assertEqual("validated" if decision["agrees"] else "observed", status, placement["id"])
@@ -202,7 +301,11 @@ class WorldPokerTourDefinitionTests(unittest.TestCase):
         self.assertEqual(len(seed["checks"]), checked)
         self.assertEqual(drawing_callouts.summary(seed, decisions, f"tools/seeds/stern/{NAME}-callouts.json",
                                                   hashlib.sha256(CALLOUTS.read_bytes()).hexdigest()),
-                         load(AUDIT)["drawing_callout_check"])
+                         {key: value for key, value in load(AUDIT)["drawing_callout_check"].items() if key != "excluded"})
+        self.assertEqual({"placement.bumper1b", "placement.sw43s", "placement.sw44", "placement.coil-14.uprightflipper", "placement.coil-15.leftflipper",
+                          "placement.coil-16.rightflipper"}, set(seed["excluded_checks"]))
+        self.assertFalse(set(seed["excluded_checks"]) & set(seed["checks"]))
+        self.assertLessEqual(set(seed["excluded_checks"]), set(register.CONFIRMED))
         # Every page is fitted on independently read controls, never on borrowed ones.
         for page in seed["pages"].values():
             self.assertGreaterEqual(len(page["controls"]), 5)
@@ -231,8 +334,7 @@ class WorldPokerTourDefinitionTests(unittest.TestCase):
         coil_scenario = load(ROOT / "tools/harness-scenarios/stern" / f"{NAME}-coil-sweep.json")
         self.assertEqual(31, sum(a.get("label", "").startswith("advance coil diagnostic") for a in coil_scenario["actions"]))
         self.assertIn("skips Q24", coil_scenario["notes"])
-        self.assertEqual("partial", self.definition["coverage"]["status"])
-        self.assertIn("unresolved_conflicts", self.definition["coverage"]["missing"])
+        self.assertEqual(("author_ready", []), (self.definition["coverage"]["status"], self.definition["coverage"]["missing"]))
 
     def test_deterministic_curator_and_fail_closed_wrong_root(self) -> None:
         env = os.environ.copy()
@@ -355,7 +457,8 @@ class WorldPokerTourDefinitionTests(unittest.TestCase):
             spatial["drawing_reconciliation"]["retained_artifacts"]["manifest_sha256"] = manifest_module.write_manifest(drawing_dir, "wpt_140a")
             with patch.dict(os.environ, {"PINMAME_REVIEW_ARTIFACTS_ROOT": str(review_root)}, clear=True), \
                     patch.multiple(curator, ROOT=checkout, PINNED_LIBRARY_SHA256=native_hash,
-                                   PINNED_SWITCH_TRACE_SHA256=trace_hashes[0], PINNED_COIL_TRACE_SHA256=trace_hashes[1]),                     patch.object(curator.drawing_callouts, "verify_retained", lambda *args: 0):
+                                   PINNED_SWITCH_TRACE_SHA256=trace_hashes[0], PINNED_COIL_TRACE_SHA256=trace_hashes[1]),                     patch.object(curator.drawing_callouts, "verify_retained", lambda *args: 0), \
+                    patch.object(curator.register, "verify_external", lambda *args: None), patch.object(curator, "verify_sweep", lambda *args: None):
                 curator.verify_external(self.seed, spatial)
                 missing_frame = session / "coil-sweep-frames/39.pgm"
                 missing_frame.unlink()

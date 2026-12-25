@@ -124,12 +124,14 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Flash moved from partial to author_ready.
 		self.assertEqual(
 			{
-				"author_ready_count": 93,
+				# World Poker Tour's promotion moves one more.
+				"author_ready_count": 94,
 				"driver_count": 2981,
 				"game_count": 822,
 				"machine_count": 845,
 				"non_game_count": 23,
-				"partial_count": 726,
+				# World Poker Tour's likewise.
+				"partial_count": 725,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

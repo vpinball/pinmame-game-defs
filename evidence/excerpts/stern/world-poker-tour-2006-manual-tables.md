@@ -53,28 +53,28 @@ The source presents row-drive fields as merged ranges, not as newly printed text
 
 | # | Literal switch name | Printed switch/type note | Part number / printed component | Printed location |
 | ---: | --- | --- | --- | --- |
-| 1 | NOT USED | — (printed blank) | 180-0000-00 | On Assembly |
-| 2 | NOT USED | — (printed blank) | 180-0000-00 | On Assembly |
-| 3 | SHOOTER LANE VUK | D.O.T.S. | 180-5209-00 | On Assembly |
+| 1 | NOT USED | — (printed blank) | — (printed blank) | — (printed blank) |
+| 2 | NOT USED | — (printed blank) | — (printed blank) | — (printed blank) |
+| 3 | SHOOTER LANE VUK | « D.O.T.S. » | 180-5209-00 | On Assembly |
 | 4 | RIGHT DROP #1 (BOT) | OPTO 'U' | 520-5252-04 | On Assembly |
 | 5 | RIGHT DROP #2 | OPTO 'U' | 520-5252-04 | On Assembly |
 | 6 | RIGHT DROP #3 | OPTO 'U' | 520-5252-04 | On Assembly |
 | 7 | RIGHT DROP #4 (TOP) | OPTO 'U' | 520-5252-04 | On Assembly |
-| 8 | RIGHT ORBIT SPINNER | D.O.T.S. | 180-5010-04 | Above P/F |
+| 8 | RIGHT ORBIT SPINNER | — (printed blank) | 180-5010-04 | Above P/F |
 | 9 | RIGHT RAMP ENTER | GATE SW. | 180-5010-01 | Above P/F |
-| 10 | MIDDLE DROP #1 | OPTO 'U' | 520-5252-04 | On Assembly |
+| 10 | MIDDLE DROP #1 (L) | OPTO 'U' | 520-5252-04 | On Assembly |
 | 11 | MIDDLE DROP #2 | OPTO 'U' | 520-5252-04 | On Assembly |
 | 12 | MIDDLE DROP #3 | OPTO 'U' | 520-5252-04 | On Assembly |
-| 13 | MIDDLE DROP #4 | OPTO 'U' | 520-5252-04 | On Assembly |
-| 14 | LOWER RIGHT 10 PT | D.O.T.S. | 180-5054-00 | Below P/F |
+| 13 | MIDDLE DROP #4 (R) | OPTO 'U' | 520-5252-04 | On Assembly |
+| 14 | LOWER RIGHT 10 PT | — (printed blank) | 180-5054-00 | Below P/F |
 | 15 | TOURNAMENT START | CABINET | 180-5119-03 | Front Molding |
 | 16 | START BUTTON | CABINET | 180-5174-00 | In Cabinet |
-| 17 | NOT USED | — (printed blank) | 180-5119-02 | Below P/F |
+| 17 | NOT USED | — (printed blank) | — (printed blank) | — (printed blank) |
 | 18 | 4-BALL TROUGH #4 (L) | — (printed blank) | 180-5119-02 | On Assembly |
 | 19 | 4-BALL TROUGH #3 | — (printed blank) | 180-5119-02 | On Assembly |
 | 20 | 4-BALL TROUGH #2 | — (printed blank) | 180-5119-02 | On Assembly |
-| 21 | 4-BALL TROUGH #1 (R) | OPTO PAIR | TX 515-0173-00; RX 515-0174-00 | On Assembly |
-| 22 | 4-BALL STACKING OPTO | OPTO PAIR | TX 515-0173-00; RX 515-0174-00 | On Assembly |
+| 21 | VUK OPTO TROUGH #1 (R) | TRANS. / REC. | TX 515-0173-00; RX 515-0174-00 | — (printed blank) |
+| 22 | 4-BALL STACKING OPTO | TRANS. / REC. | TX 515-0173-00; RX 515-0174-00 | — (printed blank) |
 | 23 | SHOOTER LANE | — (printed blank) | 180-5157-00 | Below P/F |
 | 24 | LEFT OUTLANE | — (printed blank) | 500-6227-04 | Below P/F |
 | 25 | LEFT RETURN LANE | — (printed blank) | 500-6227-04 | Below P/F |
@@ -96,31 +96,33 @@ The source presents row-drive fields as merged ranges, not as newly printed text
 | 41 | LOWER LEFT 10 PT | — (printed blank) | 180-5054-00 | Below P/F |
 | 42 | LOWER LEFT TARGET | — (printed blank) | 500-5232-08 | Below P/F |
 | 43 | LEFT ORBIT SPINNER | — (printed blank) | 180-5010-04 | Above P/F |
-| 44 | LEFT ORBIT HI | GATE SW. | 180-5087-00 | Above P/F |
+| 44 | LEFT ORBIT HI | — (printed blank) | 180-5087-00 | Above P/F |
 | 45 | POP STANDUP #1 (L) | RED SQ. | 500-6983-02 | Below P/F |
 | 46 | POP STANDUP #2 | RED SQ. | 500-6983-02 | Below P/F |
 | 47 | POP STANDUP #3 | RED SQ. | 500-6983-02 | Below P/F |
 | 48 | POP STANDUP #4 (R) | RED SQ. | 500-6983-02 | Below P/F |
-| 49 | POP EJECT | D.O.T.S. | 180-5209-00 | On Assembly |
+| 49 | POP EJECT | « D.O.T.S. » | 180-5209-00 | On Assembly |
 | 50 | RIGHT ORBIT HI | GATE SW. | 180-5087-00 | Above P/F |
 | 51 | SHOOTER VUK EXIT | GATE SW. | 180-5010-01 | Above P/F |
 | 52 | RIGHT RAMP MADE | OPTO PAIR | 500-6775-00 | On Assembly |
 | 53 | UPF EXIT | GATE SW. | 180-5010-01 | Above P/F |
 | 54 | LEFT RAMP MADE | OPTO PAIR | 500-6775-00 | On Assembly |
-| 55 | LEFT VUK | D.O.T.S. | 180-5209-00 | On Back Panel |
+| 55 | LEFT VUK | « D.O.T.S. » | 180-5209-00 | on Back Panel |
 | 56 | UPF ABOVE LEFT VUK | OPTO PAIR | 500-6775-00 | On Assembly |
 | 57 | JAIL BARS BASH | TRANS. / REC. | TX 520-5247-00; RX 520-5248-00 | — (printed blank) |
 | 58 | JAIL BARS REST | TRANS. / REC. | TX 520-5247-00; RX 520-5248-00 | — (printed blank) |
-| 59 | TRANSFER TUBE #1 (L) | OPTO PAIR | 515-7498-08-01 | on Back Panel |
-| 60 | UPF STANDUP #1 (L) | WHITE SQ. | 515-7497-08-01 | on Back Panel |
+| 59 | TRANSFER TUBE | OPTO PAIR | 500-6775-00 | On Assembly |
+| 60 | UPF STANDUP #1 (L) | WHT RECT. | 515-7498-08-01 | on Back Panel |
 | 61 | UPF STANDUP #2 | WHITE SQ. | 515-7497-08-01 | on Back Panel |
-| 62 | UPF STANDUP #3 | WHITE SQ. | 515-7497-08-01 | on Back Panel |
+| 62 | UPF STANDUP #3 | WHITE SQ. | 515-7497-08-00 | on Back Panel |
 | 63 | JAIL BARS UP | OPTO 'U' | 520-5251-00 | On Assembly |
 | 64 | NOT USED | — (printed blank) | — (printed blank) | — (printed blank) |
 
+Every cell of this table was read again on 2026-12-25 from a 230 dpi render of the original page. The chart prints `« D.O.T.S. »` on switches 3, 49 and 55 only; the page's text layer holds further marks that lie hidden under other cells and are not printed. The part numbers and locations of 55 and 60-62 are printed in grey.
+
 PDF page 7 / printed DR.5 **Switch Part Notes** footnote, checked on the full vector render and a four-times zoom crop: “¥ Yen Coin Switch is 180-5091-00. Part Numbers which start with 515- or 500- include the bracket, target, and/or housing. Sw. 56 Part Note: The Switch is comprised of a Hanger Bracket (535-5319-00) and Contact Wire (535-7563-01) located in the Cabinet. Some Switch Diodes may be located under the playfield, in the Cabinet or Backbox on Terminal Strips or Diode Boards and not on the assemblies.” The same page prints “DOTS: Diode On Terminal Strip, see Sec. 5, Chp.2, Playfield Wiring.” The SW56 statement is stale plumb-bob template text, resolved by the specific WPT optical assembly and retained Ripley's/Batman tilt notes; see `world-poker-tour-2006-manual-errata.md`. The page-7 backpanel drawing marks SW56 outside playfield space. The footer's generic Section 4/Chapter 1/page 63 reference does not identify this particular switch assembly.
 
-PDF page 126 / printed Sec.5 Ch.2 p.100 **Playfield Switch Wiring**, visually checked on the full vector render, independently labels switch 54 `LEFT RAMP MADE` in the switch matrix. This supports the page-6 chart and page-7 left-ramp location, while the distinct transfer-trough assembly on PDF p.119 also prints `SW.54` beside its paired optical transmitter/receiver boards. Each transmitter/receiver pair is one beam; neither drawing proves that the two installed beams are independent public switch addresses. The discrepancy stays open pending harness continuity or a discriminating installed-machine ROM switch test.
+PDF page 126 / printed Sec.5 Ch.2 p.100 **Playfield Switch Wiring**, visually checked on the full vector render, independently labels switch 54 `LEFT RAMP MADE` in the switch matrix, as do the page-6 chart and the page-7 location drawing. The transfer-trough assembly on PDF p.119 also prints `SW. 54`; `world-poker-tour-2006-switch-parts-and-opto-wiring.md` quotes that page beside the wiring of the two opto boards, which shows the trough's pair on switch 59.
 
 ## Dedicated switches (D1–D24) and CPU/Sound SW1
 
@@ -158,11 +160,11 @@ Primary curator correction, visually checked on the original PDF p.6: a single p
 | # | Literal dedicated switch name | Printed note | Part number / printed component | Printed location |
 | ---: | --- | --- | --- | --- |
 | D1 | LEFT COIN SLOT | — (printed blank) | 180-5204-00 | Coin Door |
-| D2 | CENTER COIN SLOT | — (printed blank) | 180-5204-00 | Coin Door |
+| D2 | CENTER COIN SLOT/DBA | — (printed blank) | 180-5204-00 | Coin Door |
 | D3 | RIGHT COIN SLOT | — (printed blank) | 180-5204-00 | Coin Door |
 | D4 | 4TH COIN SLOT | — (printed blank) | 180-5204-00 | Coin Door |
-| D5 | 5TH COIN SLOT | IF USED | 180-5204-00 | Coin Door |
-| D6 | NOT USED | — (printed blank) | 180-0000-00 | — (printed blank) |
+| D5 | 5TH COIN SLOT | IF USED | — (printed blank) | — (printed blank) |
+| D6 | NOT USED | — (printed blank) | — (printed blank) | — (printed blank) |
 | D7 | LT POST SAVE (UK ONLY) | — (printed blank) | 180-5160-01 | Cabinet Side |
 | D8 | RT POST SAVE (UK ONLY) | — (printed blank) | 180-5160-01 | Cabinet Side |
 | D9 | LEFT FLIPPER BUTTON | — (printed blank) | 180-5160-01 | Cabinet Side |
@@ -174,9 +176,9 @@ Primary curator correction, visually checked on the original PDF p.6: a single p
 | D15 | UPR. RT. FLIPPER BUTTON | — (printed blank) | 180-5160-01 | Cabinet Side |
 | D16 | UPR. RT. FLIPPER E.O.S. | — (printed blank) | 180-5149-00 | Flipper Asm. |
 | D17 | TILT PENDULUM (PLUMB BOB) | See Sec. 4 Chp. 1, Pg. 63 for cab. parts | — (printed blank) | — (printed blank) |
-| D18 | SLAM TILT (OPT.) | Optional Kit | 502-5032-00 | — (printed blank) |
-| D19 | TICKET NOTCH IF USED | — (printed blank) | 180-5119-02 | Below P/F |
-| D20 | NOT USED | — (printed blank) | 180-0000-00 | — (printed blank) |
+| D18 | SLAM TILT (OPT) | OPTIONAL | 502-5032-00 | Optional Kit |
+| D19 | TICKET NOTCH | IF USED | 180-5119-02 | Below P/F |
+| D20 | NOT USED | — (printed blank) | — (printed blank) | — (printed blank) |
 | D21 | BACK BUTTON (GREEN) | — (printed blank) | 180-5192-04 | Coin Door |
 | D22 | < / - BUTTON (RED) | — (printed blank) | 180-5192-02 | Coin Door |
 | D23 | + / > BUTTON (RED) | — (printed blank) | 180-5192-02 | Coin Door |

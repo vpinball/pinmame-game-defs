@@ -1,51 +1,32 @@
 {
   "coordinates": "x=(raw_x-0)/952, y=(raw_y-0)/2250; six-decimal repository helper values; player view, y rear to apron",
+  "disclosures": [
+    "The switch, lamp and coil location drawings, the drawing of the underside and the panel's front view are pages of one manual and count as one drawing.",
+    "The worst cases use the lenses that the photographs' controls allow. With the lens 5 % off, which the controls do not allow, these parts would pass their limit (0.02 along the panel, 0.03 elsewhere): transfer-trough-opto 0.020, panel-gi-1 0.022, panel-gi-7 0.023, left-orbit-gate 0.032. The other parts stay within it with either lens. The coil location plan also draws the gate of switch 44, 0.010 from the table's object.",
+    "Switch 18 lies 0.01 outside the controls of the drawing of the underside. The stripped board's controls enclose it, and there it is read.",
+    "Switch 59's place is the right one of its two boards. The other stands about 0.08 to the left, and the retained tables put their trigger between them, at x 0.646.",
+    "Switch 54's place comes from the photographs alone, four views of one machine. The retained tables' ScoopTrigger, the only object that sets 54, stands 0.05 away on the same ramp.",
+    "The table's RightPost, which Q32 moves in the script, stands 0.03 in front of the measured tip of the post.",
+    "The switch and coil location boxes of six placements stand away from the part they name; drawing_callout_check lists them as excluded with the page or photograph that confirms each.",
+    "The two coin-door bulbs of the third illumination circuit are counted in the manual and not placed."
+  ],
   "drawing_callout_check": {
-    "checked": 135,
-    "limit": 0.07,
-    "not_validated": {
-      "placement.bumper1b": {
-        "callout_offset": 0.0683,
-        "control_offset": 0.0837,
-        "label": "30",
-        "page": "pdf-7"
-      },
-      "placement.coil-14.uprightflipper": {
-        "callout_offset": 0.0981,
-        "control_offset": 0.0825,
-        "label": "14",
-        "page": "pdf-11"
-      },
-      "placement.coil-15.leftflipper": {
-        "callout_offset": 0.1647,
-        "control_offset": 0.1366,
-        "label": "15",
-        "page": "pdf-11"
-      },
-      "placement.coil-16.rightflipper": {
-        "callout_offset": 0.0781,
-        "control_offset": 0.0753,
-        "label": "16",
-        "page": "pdf-11"
-      },
-      "placement.sw43s": {
-        "callout_offset": 0.0885,
-        "control_offset": 0.0454,
-        "label": "43",
-        "page": "pdf-7"
-      },
-      "placement.sw44": {
-        "callout_offset": 0.0745,
-        "control_offset": 0.0203,
-        "label": "44",
-        "page": "pdf-7"
-      }
+    "checked": 129,
+    "excluded": {
+      "placement.bumper1b": "the drawing prints the number away from the part; the drawing of the underside shows the bumper itself",
+      "placement.coil-14.uprightflipper": "the box marks the coil body under the board; the drawing of the underside shows the flipper's shaft",
+      "placement.coil-15.leftflipper": "the box marks the coil body under the board; the stripped board shows the flipper's hole",
+      "placement.coil-16.rightflipper": "the box marks the coil body under the board; the drawing of the underside and the stripped board show the flipper's hole",
+      "placement.sw43s": "the drawing prints the number away from the part; the lamp location plan draws the spinner's rod",
+      "placement.sw44": "the drawing prints the number away from the part; the coil location plan draws the gate, and the photographs show it"
     },
+    "limit": 0.07,
+    "not_validated": {},
     "pages": {
       "pdf-11": {
         "callout_fit_pairs": 19,
         "callout_loo_max": 0.0669,
-        "callout_pairs": 22,
+        "callout_pairs": 19,
         "control_loo_max": 0.0106,
         "control_rms": 0.0023,
         "controls": 7,
@@ -61,9 +42,9 @@
         "locator": "World_Poker_Tour_Manual.pdf PDF 11, printed DR.9: Coil & Flash Lamp Locations drawing"
       },
       "pdf-7": {
-        "callout_fit_pairs": 39,
-        "callout_loo_max": 0.0683,
-        "callout_pairs": 41,
+        "callout_fit_pairs": 38,
+        "callout_loo_max": 0.0559,
+        "callout_pairs": 38,
         "control_loo_max": 0.0252,
         "control_rms": 0.0015,
         "controls": 5,
@@ -108,7 +89,7 @@
     },
     "rule": "A placement is validated when its own callout on the factory location drawing (each callout paired with at most one placement of its label, nearest first) lands within 0.07 normalized of it under two least-squares fits of that page: one on independently read controls (jet-bumper caps and flipper pivots, or another crisp mechanism feature where balloons hide a pivot), and one, measured leave-one-out, on the page's other callout reads, from which any read beyond the limit is dropped. Placements without such a read keep their table status. Placements measured on a drawing are never checked against it.",
     "seed": "tools/seeds/stern/world-poker-tour-2006-callouts.json",
-    "seed_sha256": "ab5abc336d2719243c69bc315de13661485a58a62d5d332e0f41d87a596c833c",
+    "seed_sha256": "c3f2545ff8adcd59df3fa7805e6ae3724a2de2c8acfb8deffec4fb87ca539b0d",
     "validated": 129
   },
   "drawing_reconciliation": {
@@ -223,39 +204,1301 @@
   },
   "embedded_script_sha256": "1b5b833d6dd2657a52eeed69ad556a7bfa066171cabf2526f1e1aa33daa77f0c",
   "extraction_manifest_sha256": "e15aefc9e7a736528882c6e6b89cf051103d4edbbcf73f7ce7c0a21d9c7dccfd",
-  "format": "pinmame-spatial-blockers",
-  "located_observations": 149,
-  "machine_id": "stern.world-poker-tour.2006",
-  "manual_sha256": "4cf31702805e75d37aef1c0c1624426000fec6cabf71a47e27691f5d5f8b6d01",
-  "missing_spatial_ids": [
-    "switch.14-lower-right-10-point",
-    "switch.18-trough-4-left",
-    "switch.19-trough-3",
-    "switch.20-trough-2",
-    "switch.21-trough-1-right",
-    "switch.22-trough-stacking-opto",
-    "switch.41-lower-left-10-point",
-    "switch.54-left-ramp-made",
-    "coil.24-optional-coil",
-    "lamp.3-deal-again",
-    "gi.aggregate"
-  ],
-  "projection_classes": {
-    "cabinet_or_service": "not applicable",
-    "coil_mechanism_anchor": "observed effect anchor on the mechanism object: the object the coil callback drives (flipper pivots, BallRelease, LaneKicker, sw49, LeftPost), or for Q9-Q11/Q17/Q18, whose callbacks the embedded script comments out, the bumper/sling object whose hit event reports the matching switch; Q2 shares the SW23 shooter-lane trigger because PlungerIM has no object; not a winding or coil-body centre",
-    "drop_bank_midpoint_projection": "Q5-Q8 effect anchor at the mean of the bank's four target faces; the reset coil body is not modelled",
-    "exact_named_vpx_object_center": "observed, and validated where drawing_callout_check agrees: lN/swN objects, plus the embedded-script-bound Spinner (SW8, SW43), Bumper (SW30-32), sling Wall drag-point centroid (SW26/27) and shooter-VUK LaneKicker (SW3) objects",
-    "flasher_bulb_light": "observed emitter on the bulb-size script light f22b/f23b/F25a/f31b at the factory DR.9 flasher; larger-falloff glow lights and Flasher sprites are excluded",
-    "manual_drawing_projection": "not used for coordinates; factory DR.5/7/9 boxes validate table placements (drawing_callout_check) and the earlier five-control overlay remains an identity cross-check (drawing_reconciliation)",
-    "virtual_or_unused": "not applicable"
-  },
-  "promotion": "partial",
-  "reason": "Unresolved SW54/SW56 and Q32 fitment; GI, trough sensors 18-22, Deal Again lamp 3 and SW14/SW41 have no retained table object; coil anchors are mechanism projections, not coil bodies; fourteen card-display block centres are located as observed.",
-  "source_seed_sha256": "247355c0313417b0afff34747c727b0ccfbd70d76409481473833720509bb781",
-  "table_sha256": "baa4e6e2ec618ed667afc397dea2ee6cdc5c444f811395b42dd537cfec98c443",
-  "unresolved_conflict_ids": [
-    "conflict.sw54-fitment",
+  "format": "pinmame-spatial-audit",
+  "ignored_conflict_ids": [
     "conflict.q32-coil"
   ],
+  "machine_id": "stern.world-poker-tour.2006",
+  "manual_sha256": "4cf31702805e75d37aef1c0c1624426000fec6cabf71a47e27691f5d5f8b6d01",
+  "not_applicable_device_count": 336,
+  "placed_device_count": 181,
+  "placement_count": 211,
+  "projection_classes": {
+    "back_panel": "at the panel's face on the plan, y 0.057, whatever stands behind it (the left VUK, the transfer trough) or in front of it (domes, bars, the tip of Q32's post)",
+    "coil_mechanism_anchor": "effect anchor on the mechanism object: the object the coil callback drives (flipper pivots, BallRelease, LaneKicker, sw49, LeftPost), or for Q9-Q11/Q17/Q18, whose callbacks the embedded script comments out, the bumper/sling object whose hit event reports the matching switch; Q2 shares the SW23 shooter-lane trigger because PlungerIM has no object; not a winding or coil-body centre",
+    "drop_bank_midpoint_projection": "Q5-Q8 effect anchor at the mean of the bank's four target faces; the reset coil body is not modelled",
+    "exact_named_vpx_object_center": "lN/swN objects, plus the embedded-script-bound Spinner (SW8, SW43), Bumper (SW30-32), sling Wall drag-point centroid (SW26/27) and shooter-VUK LaneKicker (SW3) objects",
+    "flasher_bulb_light": "emitter on the bulb-size script light f22b/f23b/F25a/f31b at the factory DR.9 flasher; larger-falloff glow lights and Flasher sprites are excluded",
+    "shared_assembly_place": "Q4, SW55 and SW56 at the left VUK's opening; Q12, Q19, SW57, SW58 and SW63 at the middle of the jail bars; SW21 and SW22 at Q1's place, where the served ball rests between their boards"
+  },
+  "promotion_decision": "author_ready: every used or optional device has a validated place or a controlled reason for having none.",
+  "register": {
+    "camera_limit": 0.03,
+    "camera_seed": "tools/seeds/stern/world-poker-tour-2006-cameras.json",
+    "camera_seed_sha256": "9aaa11818b9b8e35d1229cdf59fa8028e9978e22a77c45bb41b6cd6fe8fb8d9c",
+    "confirmed": {
+      "bumper 30": {
+        "checks": [
+          {
+            "offset": 0.0031,
+            "page": "wiring",
+            "read": "bumper 30"
+          }
+        ],
+        "object": "Bumper1b",
+        "x": 0.467923,
+        "y": 0.123584
+      },
+      "flipper 14": {
+        "checks": [
+          {
+            "offset": 0.0026,
+            "page": "wiring",
+            "read": "flipper 14"
+          }
+        ],
+        "object": "UpRightFlipper",
+        "x": 0.687763,
+        "y": 0.232111
+      },
+      "flipper 15": {
+        "checks": [
+          {
+            "offset": 0.006,
+            "page": "stripped",
+            "read": "flipper 15"
+          }
+        ],
+        "object": "LeftFlipper",
+        "x": 0.289337,
+        "y": 0.85172
+      },
+      "flipper 16": {
+        "checks": [
+          {
+            "offset": 0.0018,
+            "page": "wiring",
+            "read": "flipper 16"
+          },
+          {
+            "offset": 0.0028,
+            "page": "stripped",
+            "read": "flipper 16"
+          }
+        ],
+        "object": "RightFlipper",
+        "x": 0.61628,
+        "y": 0.85172
+      },
+      "spinner 43": {
+        "checks": [
+          {
+            "offset": 0.0046,
+            "page": "lamps",
+            "read": "spinner 43 rod"
+          }
+        ],
+        "object": "sw43s",
+        "x": 0.132484,
+        "y": 0.25925
+      }
+    },
+    "displays": {
+      "display 1": {
+        "offset": 0.0053,
+        "page": "stripped",
+        "x": 0.255515,
+        "y": 0.577235
+      },
+      "display 10": {
+        "offset": 0.0031,
+        "page": "stripped",
+        "x": 0.385242,
+        "y": 0.612791
+      },
+      "display 11": {
+        "offset": 0.0033,
+        "page": "stripped",
+        "x": 0.450893,
+        "y": 0.612791
+      },
+      "display 12": {
+        "offset": 0.0038,
+        "page": "stripped",
+        "x": 0.514443,
+        "y": 0.612791
+      },
+      "display 13": {
+        "offset": 0.004,
+        "page": "stripped",
+        "x": 0.579569,
+        "y": 0.612791
+      },
+      "display 14": {
+        "offset": 0.0053,
+        "page": "stripped",
+        "x": 0.645221,
+        "y": 0.612791
+      },
+      "display 2": {
+        "offset": 0.0052,
+        "page": "stripped",
+        "x": 0.319065,
+        "y": 0.577235
+      },
+      "display 3": {
+        "offset": 0.0056,
+        "page": "stripped",
+        "x": 0.385242,
+        "y": 0.577235
+      },
+      "display 4": {
+        "offset": 0.0055,
+        "page": "stripped",
+        "x": 0.450893,
+        "y": 0.577235
+      },
+      "display 5": {
+        "offset": 0.0059,
+        "page": "stripped",
+        "x": 0.514443,
+        "y": 0.577235
+      },
+      "display 6": {
+        "offset": 0.0056,
+        "page": "stripped",
+        "x": 0.579569,
+        "y": 0.577235
+      },
+      "display 7": {
+        "offset": 0.0071,
+        "page": "stripped",
+        "x": 0.645221,
+        "y": 0.577235
+      },
+      "display 8": {
+        "offset": 0.0048,
+        "page": "stripped",
+        "x": 0.255515,
+        "y": 0.612791
+      },
+      "display 9": {
+        "offset": 0.0043,
+        "page": "stripped",
+        "x": 0.319065,
+        "y": 0.612791
+      }
+    },
+    "emitters": {
+      "1": "gi-1",
+      "10": "gi-10",
+      "11": "gi-11",
+      "12": "gi-12",
+      "13": "gi-13",
+      "14": "gi-14",
+      "15": "gi-15",
+      "16": "gi-16",
+      "17": "gi-17",
+      "18": "gi-18",
+      "19": "gi-19",
+      "2": "gi-2",
+      "20": "gi-20",
+      "21": "gi-21",
+      "22": "gi-22",
+      "23": "gi-23",
+      "24": "gi-24",
+      "25": "panel-gi-1",
+      "26": "panel-gi-2",
+      "27": "panel-gi-3",
+      "28": "panel-gi-4",
+      "29": "panel-gi-5",
+      "3": "gi-3",
+      "30": "panel-gi-6",
+      "31": "panel-gi-7",
+      "4": "gi-4",
+      "5": "gi-5",
+      "6": "gi-6",
+      "7": "gi-7",
+      "8": "gi-8",
+      "9": "gi-9"
+    },
+    "lens_ranges": "The four photographs come from one phone and share one lens. worst and mixed move the lens as far as the controls allow, about 2 % in focal length, with and without distortion; the figures with_changed_lens move the focal length by 5 %. worst moves every read by the larger of one pixel and the distance between its two readings, all in the worst direction at once; mixed takes every mixture of the two readings. For a part of the back panel the figures are those along the panel.",
+    "limit": 0.015,
+    "pages": {
+      "board": {
+        "art": "the table's picture of the drilled playfield",
+        "controls": 0,
+        "image": {
+          "height": 4345,
+          "path": "stern/world-poker-tour-2006/world-poker-tour-stern-2006/extract-vpxtool-v1/images/wptpf_old.png",
+          "root": "vpx-sources",
+          "sha256": "ce90617b43aff8b083d42824d9ecb2c8962f419fa81caf53084eb9db1322e98d",
+          "width": 2048
+        },
+        "locator": "wptpf_old.png of the archived table; bare board with every routed hole"
+      },
+      "lamps": {
+        "art": "manual location map",
+        "controls": 10,
+        "image": {
+          "height": 2200,
+          "path": "stern.world-poker-tour.2006/session-20261001/drawing-reconciliation/wpt200_lamp-009.png",
+          "root": "review-artifacts",
+          "sha256": "2785bc1bd8db3fc3f9990d8726cc09726b087e5d2b8026cf5fefcbe93be36086",
+          "width": 1700
+        },
+        "leave_one_out_max": 0.0073,
+        "locator": "PDF 9, 200 dpi",
+        "residual_max": 0.0026
+      },
+      "plan": {
+        "art": "manual location map",
+        "controls": 33,
+        "image": {
+          "height": 2200,
+          "path": "stern.world-poker-tour.2006/session-20261001/drawing-reconciliation/wpt200_coil-011.png",
+          "root": "review-artifacts",
+          "sha256": "06a102fdffe391f9e3b46849d4ea5d653c4f8a76f2f72f88e965e62ccdc45a28",
+          "width": 1700
+        },
+        "leave_one_out_max": 0.004,
+        "locator": "PDF 11 (DR.9), 200 dpi: the back panel in plan along the rear edge",
+        "residual_max": 0.0034
+      },
+      "stripped": {
+        "art": "photograph of a bare board",
+        "controls": 27,
+        "image": {
+          "height": 2048,
+          "path": "stern.world-poker-tour.2006/session-20261225/pictures/pinside_forum_4346443_cdaea06c4035.jpg",
+          "root": "review-artifacts",
+          "sha256": "3172eec1a92c0cdf143fe6dc5ae835a5a9044888735ee2dd1308942859463f6a",
+          "width": 1536
+        },
+        "leave_one_out_max": 0.0064,
+        "locator": "Pinside post 4346443: a stripped World Poker Tour playfield, with the ball trough and the card displays still on it",
+        "residual_max": 0.0044
+      },
+      "wiring": {
+        "art": "manual underside drawing",
+        "controls": 31,
+        "image": {
+          "path": "by-machine/stern.world-poker-tour.2006/World_Poker_Tour_Manual.pdf",
+          "root": "manuals",
+          "sha256": "4cf31702805e75d37aef1c0c1624426000fec6cabf71a47e27691f5d5f8b6d01"
+        },
+        "leave_one_out_max": 0.004,
+        "locator": "PDF 125, General Illumination Circuit, vector drawing of the underside, front edge at the top",
+        "residual_max": 0.0033
+      }
+    },
+    "panel": {
+      "dome-26": {
+        "apart": 0.0006,
+        "apart_worst": 0.0096,
+        "depth": [
+          0.061,
+          0.092
+        ],
+        "drawn_x": 0.1354,
+        "height": 312,
+        "mixed": 0.007,
+        "mixed_with_changed_lens": 0.012,
+        "page": "plan",
+        "photos": 2,
+        "read_error_pixels": 1.0,
+        "seen_y": 0.074,
+        "worst": 0.009,
+        "worst_with_changed_lens": 0.014,
+        "x": 0.136,
+        "y": 0.057
+      },
+      "dome-27": {
+        "apart": 0.0013,
+        "apart_worst": 0.0163,
+        "depth": [
+          0.014,
+          0.125
+        ],
+        "drawn_x": 0.2917,
+        "height": 305,
+        "mixed": 0.006,
+        "mixed_with_changed_lens": 0.009,
+        "page": "plan",
+        "photos": 2,
+        "read_error_pixels": 3.5,
+        "seen_y": 0.068,
+        "worst": 0.015,
+        "worst_with_changed_lens": 0.017,
+        "x": 0.293,
+        "y": 0.057
+      },
+      "dome-28": {
+        "apart": 0.0005,
+        "apart_worst": 0.0035,
+        "depth": [
+          0.045,
+          0.093
+        ],
+        "drawn_x": 0.3905,
+        "height": 307,
+        "mixed": 0.002,
+        "mixed_with_changed_lens": 0.003,
+        "page": "plan",
+        "photos": 3,
+        "read_error_pixels": 1.0,
+        "seen_y": 0.071,
+        "worst": 0.003,
+        "worst_with_changed_lens": 0.004,
+        "x": 0.391,
+        "y": 0.057
+      },
+      "dome-29": {
+        "apart": 0.0017,
+        "apart_worst": 0.0137,
+        "depth": [
+          0.036,
+          0.096
+        ],
+        "drawn_x": 0.6353,
+        "height": 267,
+        "mixed": 0.004,
+        "mixed_with_changed_lens": 0.006,
+        "page": "plan",
+        "photos": 3,
+        "read_error_pixels": 2.1,
+        "seen_y": 0.067,
+        "worst": 0.012,
+        "worst_with_changed_lens": 0.016,
+        "x": 0.637,
+        "y": 0.057
+      },
+      "dome-30": {
+        "apart": 0.0008,
+        "apart_worst": 0.0108,
+        "depth": [
+          0.055,
+          0.077
+        ],
+        "drawn_x": 0.8582,
+        "height": 303,
+        "mixed": 0.006,
+        "mixed_with_changed_lens": 0.013,
+        "page": "plan",
+        "photos": 3,
+        "read_error_pixels": 1.0,
+        "seen_y": 0.066,
+        "worst": 0.01,
+        "worst_with_changed_lens": 0.017,
+        "x": 0.859,
+        "y": 0.057
+      },
+      "down-post": {
+        "apart": 0.0067,
+        "apart_worst": 0.0157,
+        "depth": [
+          0.078,
+          0.11
+        ],
+        "drawn_x": 0.7177,
+        "drawn_y": 0.0867,
+        "height": 196,
+        "mixed": 0.003,
+        "mixed_with_changed_lens": 0.006,
+        "page": "plan",
+        "photos": 3,
+        "read_error_pixels": 1.6,
+        "seen_y": 0.094,
+        "worst": 0.009,
+        "worst_with_changed_lens": 0.013,
+        "x": 0.711,
+        "y": 0.057
+      },
+      "jail-bars": {
+        "apart": 0.0013,
+        "apart_worst": 0.0033,
+        "depth": [
+          0.04,
+          0.059
+        ],
+        "drawn_x": 0.5017,
+        "height": 150,
+        "mixed": 0.002,
+        "mixed_with_changed_lens": 0.003,
+        "page": "plan",
+        "photos": 4,
+        "read_error_pixels": 1.0,
+        "seen_y": 0.05,
+        "worst": 0.002,
+        "worst_with_changed_lens": 0.004,
+        "x": 0.503,
+        "y": 0.057
+      },
+      "lamp-67": {
+        "apart": 0.0008,
+        "apart_worst": 0.0028,
+        "depth": [
+          0.048,
+          0.06
+        ],
+        "drawn_x": 0.3732,
+        "height": 79,
+        "mixed": 0.001,
+        "mixed_with_changed_lens": 0.001,
+        "page": "plan",
+        "photos": 4,
+        "read_error_pixels": 1.0,
+        "seen_y": 0.054,
+        "worst": 0.002,
+        "worst_with_changed_lens": 0.003,
+        "x": 0.374,
+        "y": 0.057
+      },
+      "lamp-68": {
+        "apart": 0.0009,
+        "apart_worst": 0.0029,
+        "depth": [
+          0.045,
+          0.06
+        ],
+        "drawn_x": 0.4381,
+        "height": 78,
+        "mixed": 0.001,
+        "mixed_with_changed_lens": 0.001,
+        "page": "plan",
+        "photos": 4,
+        "read_error_pixels": 1.0,
+        "seen_y": 0.053,
+        "worst": 0.002,
+        "worst_with_changed_lens": 0.002,
+        "x": 0.439,
+        "y": 0.057
+      },
+      "lamp-75": {
+        "apart": 0.0019,
+        "apart_worst": 0.0049,
+        "depth": [
+          0.04,
+          0.065
+        ],
+        "drawn_x": 0.5031,
+        "height": 76,
+        "mixed": 0.001,
+        "mixed_with_changed_lens": 0.003,
+        "page": "plan",
+        "photos": 3,
+        "read_error_pixels": 1.5,
+        "seen_y": 0.052,
+        "worst": 0.003,
+        "worst_with_changed_lens": 0.004,
+        "x": 0.505,
+        "y": 0.057
+      },
+      "lamp-76": {
+        "apart": 0.0016,
+        "apart_worst": 0.0056,
+        "depth": [
+          0.042,
+          0.072
+        ],
+        "drawn_x": 0.5674,
+        "height": 83,
+        "mixed": 0.003,
+        "mixed_with_changed_lens": 0.006,
+        "page": "plan",
+        "photos": 4,
+        "read_error_pixels": 1.8,
+        "seen_y": 0.057,
+        "worst": 0.004,
+        "worst_with_changed_lens": 0.007,
+        "x": 0.569,
+        "y": 0.057
+      },
+      "panel-gi-1": {
+        "apart": 0.0046,
+        "apart_worst": 0.0156,
+        "depth": [
+          0.042,
+          0.069
+        ],
+        "drawn_x": 0.0916,
+        "height": 345,
+        "mixed": 0.008,
+        "mixed_with_changed_lens": 0.014,
+        "page": "plan",
+        "photos": 3,
+        "read_error_pixels": 1.0,
+        "seen_y": 0.056,
+        "worst": 0.011,
+        "worst_with_changed_lens": 0.017,
+        "x": 0.087,
+        "y": 0.057
+      },
+      "panel-gi-2": {
+        "apart": 0.0005,
+        "apart_worst": 0.0105,
+        "depth": [
+          0.045,
+          0.083
+        ],
+        "drawn_x": 0.1815,
+        "height": 353,
+        "mixed": 0.007,
+        "mixed_with_changed_lens": 0.012,
+        "page": "plan",
+        "photos": 3,
+        "read_error_pixels": 1.1,
+        "seen_y": 0.064,
+        "worst": 0.01,
+        "worst_with_changed_lens": 0.016,
+        "x": 0.182,
+        "y": 0.057
+      },
+      "panel-gi-3": {
+        "apart": 0.0016,
+        "apart_worst": 0.0096,
+        "depth": [
+          0.038,
+          0.082
+        ],
+        "drawn_x": 0.2716,
+        "height": 350,
+        "mixed": 0.004,
+        "mixed_with_changed_lens": 0.009,
+        "page": "plan",
+        "photos": 3,
+        "read_error_pixels": 1.0,
+        "seen_y": 0.061,
+        "worst": 0.008,
+        "worst_with_changed_lens": 0.013,
+        "x": 0.27,
+        "y": 0.057
+      },
+      "panel-gi-4": {
+        "apart": 0.0021,
+        "apart_worst": 0.0071,
+        "depth": [
+          0.041,
+          0.095
+        ],
+        "drawn_x": 0.3609,
+        "height": 358,
+        "mixed": 0.003,
+        "mixed_with_changed_lens": 0.005,
+        "page": "plan",
+        "photos": 3,
+        "read_error_pixels": 1.0,
+        "seen_y": 0.07,
+        "worst": 0.005,
+        "worst_with_changed_lens": 0.007,
+        "x": 0.363,
+        "y": 0.057
+      },
+      "panel-gi-5": {
+        "apart": 0.001,
+        "apart_worst": 0.009,
+        "depth": [
+          0.054,
+          0.091
+        ],
+        "drawn_x": 0.631,
+        "height": 360,
+        "mixed": 0.004,
+        "mixed_with_changed_lens": 0.009,
+        "page": "plan",
+        "photos": 3,
+        "read_error_pixels": 1.0,
+        "seen_y": 0.073,
+        "worst": 0.008,
+        "worst_with_changed_lens": 0.012,
+        "x": 0.63,
+        "y": 0.057
+      },
+      "panel-gi-6": {
+        "apart": 0.0009,
+        "apart_worst": 0.0109,
+        "depth": [
+          0.056,
+          0.081
+        ],
+        "drawn_x": 0.8119,
+        "height": 356,
+        "mixed": 0.006,
+        "mixed_with_changed_lens": 0.012,
+        "page": "plan",
+        "photos": 3,
+        "read_error_pixels": 1.0,
+        "seen_y": 0.069,
+        "worst": 0.01,
+        "worst_with_changed_lens": 0.016,
+        "x": 0.811,
+        "y": 0.057
+      },
+      "panel-gi-7": {
+        "apart": 0.0003,
+        "apart_worst": 0.0163,
+        "depth": [
+          0.05,
+          0.082
+        ],
+        "drawn_x": 0.9017,
+        "height": 352,
+        "mixed": 0.007,
+        "mixed_with_changed_lens": 0.014,
+        "page": "plan",
+        "photos": 3,
+        "read_error_pixels": 2.0,
+        "seen_y": 0.066,
+        "worst": 0.016,
+        "worst_with_changed_lens": 0.023,
+        "x": 0.902,
+        "y": 0.057
+      },
+      "target-60": {
+        "apart": 0.0003,
+        "apart_worst": 0.0033,
+        "depth": [
+          0.035,
+          0.049
+        ],
+        "drawn_x": 0.3597,
+        "height": 146,
+        "mixed": 0.001,
+        "mixed_with_changed_lens": 0.002,
+        "page": "elevation",
+        "photos": 4,
+        "read_error_pixels": 1.0,
+        "seen_y": 0.042,
+        "worst": 0.003,
+        "worst_with_changed_lens": 0.003,
+        "x": 0.36,
+        "y": 0.057
+      },
+      "target-61": {
+        "apart": 0.0062,
+        "apart_worst": 0.0082,
+        "depth": [
+          0.036,
+          0.052
+        ],
+        "drawn_x": 0.4332,
+        "height": 148,
+        "mixed": 0.001,
+        "mixed_with_changed_lens": 0.001,
+        "page": "elevation",
+        "photos": 4,
+        "read_error_pixels": 1.0,
+        "seen_y": 0.044,
+        "worst": 0.002,
+        "worst_with_changed_lens": 0.002,
+        "x": 0.427,
+        "y": 0.057
+      },
+      "target-62": {
+        "apart": 0.0004,
+        "apart_worst": 0.0044,
+        "depth": [
+          0.031,
+          0.058
+        ],
+        "drawn_x": 0.5714,
+        "height": 147,
+        "mixed": 0.003,
+        "mixed_with_changed_lens": 0.006,
+        "page": "elevation",
+        "photos": 4,
+        "read_error_pixels": 1.4,
+        "seen_y": 0.045,
+        "worst": 0.004,
+        "worst_with_changed_lens": 0.007,
+        "x": 0.571,
+        "y": 0.057
+      },
+      "transfer-trough-opto": {
+        "apart": 0.0042,
+        "apart_worst": 0.0122,
+        "depth": [
+          0.003,
+          0.033
+        ],
+        "drawn_x": 0.6758,
+        "height": 130,
+        "mixed": 0.006,
+        "mixed_with_changed_lens": 0.013,
+        "page": "plan",
+        "photos": 3,
+        "read_error_pixels": 1.0,
+        "seen_y": 0.018,
+        "worst": 0.008,
+        "worst_with_changed_lens": 0.016,
+        "x": 0.68,
+        "y": 0.057
+      },
+      "vuk-opening": {
+        "apart": 0.0043,
+        "apart_worst": 0.0103,
+        "depth": [
+          0.016,
+          0.068
+        ],
+        "drawn_x": 0.2917,
+        "height": 145,
+        "mixed": 0.002,
+        "mixed_with_changed_lens": 0.004,
+        "page": "plan",
+        "photos": 3,
+        "read_error_pixels": 1.0,
+        "seen_y": 0.041,
+        "worst": 0.006,
+        "worst_with_changed_lens": 0.007,
+        "x": 0.296,
+        "y": 0.057
+      }
+    },
+    "panel_elevation": {
+      "image": {
+        "height": 2200,
+        "path": "stern.world-poker-tour.2006/session-20261001/drawing-reconciliation/wpt200_sw-007.png",
+        "root": "review-artifacts",
+        "sha256": "e68de9ffbef019bac632f196989d4aa69cac43a8174970899a40c0d8b3fa7266",
+        "width": 1700
+      },
+      "locator": "PDF 7 (DR.5), 200 dpi: the back panel from the front"
+    },
+    "panel_limit": 0.02,
+    "panel_rule": "A part of the back panel stands along the panel where the photographs of one machine put it, on the panel's face as the plan draws it. The factory drawing of the panel is the separate source; apart_worst adds the worst case of the photographs to the distance between the two.",
+    "photographs": {
+      "a1": {
+        "controls": 32,
+        "largest_pixels": 4.0
+      },
+      "a2": {
+        "controls": 32,
+        "largest_pixels": 3.6
+      },
+      "a4": {
+        "controls": 32,
+        "largest_pixels": 3.5
+      },
+      "a5": {
+        "controls": 32,
+        "largest_pixels": 3.8
+      }
+    },
+    "positions": {
+      "deal-again": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "wiring"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "stripped"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "deal-again",
+        "x": 0.45,
+        "y": 0.86
+      },
+      "gi-1": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0016,
+            "page": "wiring"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0028,
+            "page": "stripped"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-1",
+        "x": 0.05,
+        "y": 0.077
+      },
+      "gi-10": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0004,
+            "page": "wiring"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "stripped"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-10",
+        "x": 0.038,
+        "y": 0.453
+      },
+      "gi-11": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0005,
+            "page": "wiring"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "stripped"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-11",
+        "x": 0.033,
+        "y": 0.633
+      },
+      "gi-12": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-12",
+        "x": 0.184,
+        "y": 0.732
+      },
+      "gi-13": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.001,
+            "page": "wiring"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0019,
+            "page": "stripped"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-13",
+        "x": 0.207,
+        "y": 0.767
+      },
+      "gi-14": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0017,
+            "page": "wiring"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.003,
+            "page": "stripped"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-14",
+        "x": 0.15,
+        "y": 0.81
+      },
+      "gi-15": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0025,
+            "page": "wiring"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0035,
+            "page": "stripped"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-15",
+        "x": 0.217,
+        "y": 0.83
+      },
+      "gi-16": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0005,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-16",
+        "x": 0.696,
+        "y": 0.768
+      },
+      "gi-17": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-17",
+        "x": 0.689,
+        "y": 0.831
+      },
+      "gi-18": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-18",
+        "x": 0.755,
+        "y": 0.811
+      },
+      "gi-19": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0004,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-19",
+        "x": 0.894,
+        "y": 0.687
+      },
+      "gi-2": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0049,
+            "page": "wiring"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0057,
+            "page": "stripped"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-2",
+        "x": 0.892,
+        "y": 0.065
+      },
+      "gi-20": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0011,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-20",
+        "x": 0.893,
+        "y": 0.715
+      },
+      "gi-21": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-21",
+        "x": 0.893,
+        "y": 0.743
+      },
+      "gi-22": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-22",
+        "x": 0.893,
+        "y": 0.772
+      },
+      "gi-23": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0012,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-23",
+        "x": 0.895,
+        "y": 0.8
+      },
+      "gi-24": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0001,
+            "page": "wiring"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-24",
+        "x": 0.718,
+        "y": 0.733
+      },
+      "gi-3": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0018,
+            "page": "wiring"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0017,
+            "page": "stripped"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-3",
+        "x": 0.766,
+        "y": 0.11
+      },
+      "gi-4": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "wiring"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0021,
+            "page": "stripped"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-4",
+        "x": 0.504,
+        "y": 0.254
+      },
+      "gi-5": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.001,
+            "page": "wiring"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.002,
+            "page": "stripped"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-5",
+        "x": 0.611,
+        "y": 0.26
+      },
+      "gi-6": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0009,
+            "page": "wiring"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "stripped"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-6",
+        "x": 0.622,
+        "y": 0.23
+      },
+      "gi-7": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0006,
+            "page": "wiring"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0025,
+            "page": "stripped"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-7",
+        "x": 0.049,
+        "y": 0.208
+      },
+      "gi-8": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0008,
+            "page": "wiring"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0016,
+            "page": "stripped"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-8",
+        "x": 0.089,
+        "y": 0.299
+      },
+      "gi-9": {
+        "checks": [
+          {
+            "enclosed": false,
+            "offset": 0.0011,
+            "page": "wiring"
+          },
+          {
+            "enclosed": true,
+            "offset": 0.0024,
+            "page": "stripped"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "gi-9",
+        "x": 0.038,
+        "y": 0.374
+      },
+      "switch-14 opening": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0029,
+            "page": "stripped"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "switch-14 opening",
+        "x": 0.876,
+        "y": 0.614
+      },
+      "switch-41 slot": {
+        "checks": [
+          {
+            "enclosed": true,
+            "offset": 0.0015,
+            "page": "stripped"
+          }
+        ],
+        "enclosed": true,
+        "page": "board",
+        "read": "switch-41 slot",
+        "x": 0.04,
+        "y": 0.621
+      }
+    },
+    "raised": {
+      "left-orbit-gate": {
+        "drawn": [
+          0.0887,
+          0.1112
+        ],
+        "drawn_offset": 0.0102,
+        "height": 96,
+        "mixed": 0.01,
+        "mixed_with_changed_lens": 0.013,
+        "object": "sw44",
+        "offset": 0.006,
+        "photos": 3,
+        "read_error_pixels": 1.8,
+        "worst": 0.027,
+        "worst_with_changed_lens": 0.032,
+        "x": 0.098608,
+        "y": 0.108861
+      },
+      "left-ramp-opto": {
+        "height": 120,
+        "mixed": 0.002,
+        "mixed_with_changed_lens": 0.005,
+        "photos": 4,
+        "read_error_pixels": 1.0,
+        "worst": 0.01,
+        "worst_with_changed_lens": 0.013,
+        "x": 0.199,
+        "y": 0.162
+      }
+    },
+    "read_by": "The curator read the pictures; the circles, openings and shafts of the drawing on PDF 125 come from its vector paths. Every read on the photographs of the machine was repeated in a separate pass on gridded crops, without the first reads and results; second_reads holds that pass.",
+    "retained_artifacts": {
+      "directory": "stern.world-poker-tour.2006/session-20261225",
+      "manifest_sha256": "0e2c39db11082ad9044d1b10dc2ca0448c8a9f6aae10e9ebff034dad66f2b76d"
+    },
+    "seed": "tools/seeds/stern/world-poker-tour-2006-register.json",
+    "seed_sha256": "8e82be61c9d0014cb1c789ff88828e154ba8895357b7c99249b55714c48c6f58",
+    "trough": {
+      "controls": 27,
+      "depth": 120,
+      "depth_from": "trough-20",
+      "largest_pixels": 5.9,
+      "levers": {
+        "trough-18": {
+          "drawing_encloses": false,
+          "offset": 0.0047,
+          "second_read": 0.0029,
+          "x": 0.702,
+          "y": 0.91
+        },
+        "trough-19": {
+          "drawing_encloses": true,
+          "offset": 0.0036,
+          "second_read": 0.0008,
+          "x": 0.744,
+          "y": 0.901
+        },
+        "trough-20": {
+          "drawing_encloses": true,
+          "offset": 0.0014,
+          "second_read": 0.0005,
+          "x": 0.787,
+          "y": 0.892
+        }
+      }
+    }
+  },
+  "source_seed_sha256": "247355c0313417b0afff34747c727b0ccfbd70d76409481473833720509bb781",
+  "table_sha256": "baa4e6e2ec618ed667afc397dea2ee6cdc5c444f811395b42dd537cfec98c443",
   "version": 1
 }

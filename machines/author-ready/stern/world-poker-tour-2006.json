@@ -1,24 +1,16 @@
 {
   "conflicts": [
     {
-      "description": "Factory grid, switch wiring schematic and left ramp assembly identify SW54 as Left Ramp Made, while the separate transfer trough assembly also labels its paired transmitter/receiver beam SW54; two table handlers assert switch 54 for ramp and scoop. Each transmitter/receiver pair forms one beam, not two switches. Exact electrical sharing/fitment is unknown. Resolution path: inspect both installed opto harnesses and trace each signal to its switch-matrix return, then trigger each beam separately in the ROM Switch Test.",
-      "id": "conflict.sw54-fitment",
-      "path": "inputs.switch.54",
-      "source_refs": [
-        "manual.stern-wpt-2006",
-        "vpx.script.wpt-known-working",
-        "vpx.table.wpt-062018a"
-      ]
-    },
-    {
-      "description": "Factory coil chart p.10 and board diagram p.123 print Q32 26-1200 / 090-5044-ND while the specific down-post assembly sheet p.118 prints 25-1240 / 090-5034-ND. The p.10 brown feed is separately resolved as a chart error by p.123 and the ROM's orange board feed. Physical coil fitment remains open. Resolution path: read the installed Q32 coil's sleeve marking or a revision-controlled Stern bill of materials for the down-post assembly.",
+      "description": "Factory coil chart p.10 and board diagram p.123 print Q32 26-1200 / 090-5044-ND while the specific down-post assembly sheet p.118 prints 25-1240 / 090-5034-ND. The p.10 brown feed is separately resolved as a chart error by p.123 and the ROM's orange board feed. Resolution path: read the installed Q32 coil's sleeve marking or a revision-controlled Stern bill of materials for the down-post assembly.",
       "id": "conflict.q32-coil",
       "path": "outputs.coil.32",
+      "rationale": "Only the winding of one coil is open. Every source names the same output, supply, post and place, so either coil gives the same recreation.",
       "source_refs": [
         "manual.stern-wpt-2006",
         "manual.stern-wpt-2006-assembly",
         "runtime.wpt-140a-coil-test"
-      ]
+      ],
+      "status": "ignored"
     }
   ],
   "controller": {
@@ -29,20 +21,15 @@
     "dimensions": {
       "address_enumeration": "validated",
       "catalog_identity": "validated",
-      "mechanisms": "observed",
-      "physical_wiring": "conflicted",
-      "recreation_knowledge": "observed",
-      "semantic_naming": "observed",
-      "spatial_placement": "conflicted",
-      "variant_coverage": "observed"
+      "mechanisms": "validated",
+      "physical_wiring": "validated",
+      "recreation_knowledge": "validated",
+      "semantic_naming": "validated",
+      "spatial_placement": "validated",
+      "variant_coverage": "validated"
     },
-    "missing": [
-      "mechanism_behavior",
-      "polarity",
-      "spatial_placement",
-      "unresolved_conflicts"
-    ],
-    "status": "partial"
+    "missing": [],
+    "status": "author_ready"
   },
   "displays": [
     {
@@ -87,7 +74,7 @@
           "vpx.table.wpt-062018a",
           "runtime.wpt-140a-switch-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "placements": [
@@ -97,9 +84,11 @@
               "source_refs": [
                 "manual.stern-wpt-2006",
                 "pinmame.core.8371478a7640",
-                "vpx.table.wpt-062018a"
+                "vpx.table.wpt-062018a",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "display",
             "space": "playfield",
@@ -107,7 +96,7 @@
             "y": 0.577235
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "width": 5
     },
@@ -125,7 +114,7 @@
           "vpx.table.wpt-062018a",
           "runtime.wpt-140a-switch-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "placements": [
@@ -135,9 +124,11 @@
               "source_refs": [
                 "manual.stern-wpt-2006",
                 "pinmame.core.8371478a7640",
-                "vpx.table.wpt-062018a"
+                "vpx.table.wpt-062018a",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "display",
             "space": "playfield",
@@ -145,7 +136,7 @@
             "y": 0.577235
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "width": 5
     },
@@ -163,7 +154,7 @@
           "vpx.table.wpt-062018a",
           "runtime.wpt-140a-switch-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "placements": [
@@ -173,9 +164,11 @@
               "source_refs": [
                 "manual.stern-wpt-2006",
                 "pinmame.core.8371478a7640",
-                "vpx.table.wpt-062018a"
+                "vpx.table.wpt-062018a",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "display",
             "space": "playfield",
@@ -183,7 +176,7 @@
             "y": 0.577235
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "width": 5
     },
@@ -201,7 +194,7 @@
           "vpx.table.wpt-062018a",
           "runtime.wpt-140a-switch-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "placements": [
@@ -211,9 +204,11 @@
               "source_refs": [
                 "manual.stern-wpt-2006",
                 "pinmame.core.8371478a7640",
-                "vpx.table.wpt-062018a"
+                "vpx.table.wpt-062018a",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "display",
             "space": "playfield",
@@ -221,7 +216,7 @@
             "y": 0.577235
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "width": 5
     },
@@ -239,7 +234,7 @@
           "vpx.table.wpt-062018a",
           "runtime.wpt-140a-switch-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "placements": [
@@ -249,9 +244,11 @@
               "source_refs": [
                 "manual.stern-wpt-2006",
                 "pinmame.core.8371478a7640",
-                "vpx.table.wpt-062018a"
+                "vpx.table.wpt-062018a",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "display",
             "space": "playfield",
@@ -259,7 +256,7 @@
             "y": 0.577235
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "width": 5
     },
@@ -277,7 +274,7 @@
           "vpx.table.wpt-062018a",
           "runtime.wpt-140a-switch-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "placements": [
@@ -287,9 +284,11 @@
               "source_refs": [
                 "manual.stern-wpt-2006",
                 "pinmame.core.8371478a7640",
-                "vpx.table.wpt-062018a"
+                "vpx.table.wpt-062018a",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "display",
             "space": "playfield",
@@ -297,7 +296,7 @@
             "y": 0.577235
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "width": 5
     },
@@ -315,7 +314,7 @@
           "vpx.table.wpt-062018a",
           "runtime.wpt-140a-switch-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "placements": [
@@ -325,9 +324,11 @@
               "source_refs": [
                 "manual.stern-wpt-2006",
                 "pinmame.core.8371478a7640",
-                "vpx.table.wpt-062018a"
+                "vpx.table.wpt-062018a",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "display",
             "space": "playfield",
@@ -335,7 +336,7 @@
             "y": 0.577235
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "width": 5
     },
@@ -353,7 +354,7 @@
           "vpx.table.wpt-062018a",
           "runtime.wpt-140a-switch-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "placements": [
@@ -363,9 +364,11 @@
               "source_refs": [
                 "manual.stern-wpt-2006",
                 "pinmame.core.8371478a7640",
-                "vpx.table.wpt-062018a"
+                "vpx.table.wpt-062018a",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "display",
             "space": "playfield",
@@ -373,7 +376,7 @@
             "y": 0.612791
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "width": 5
     },
@@ -391,7 +394,7 @@
           "vpx.table.wpt-062018a",
           "runtime.wpt-140a-switch-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "placements": [
@@ -401,9 +404,11 @@
               "source_refs": [
                 "manual.stern-wpt-2006",
                 "pinmame.core.8371478a7640",
-                "vpx.table.wpt-062018a"
+                "vpx.table.wpt-062018a",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "display",
             "space": "playfield",
@@ -411,7 +416,7 @@
             "y": 0.612791
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "width": 5
     },
@@ -429,7 +434,7 @@
           "vpx.table.wpt-062018a",
           "runtime.wpt-140a-switch-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "placements": [
@@ -439,9 +444,11 @@
               "source_refs": [
                 "manual.stern-wpt-2006",
                 "pinmame.core.8371478a7640",
-                "vpx.table.wpt-062018a"
+                "vpx.table.wpt-062018a",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "display",
             "space": "playfield",
@@ -449,7 +456,7 @@
             "y": 0.612791
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "width": 5
     },
@@ -467,7 +474,7 @@
           "vpx.table.wpt-062018a",
           "runtime.wpt-140a-switch-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "placements": [
@@ -477,9 +484,11 @@
               "source_refs": [
                 "manual.stern-wpt-2006",
                 "pinmame.core.8371478a7640",
-                "vpx.table.wpt-062018a"
+                "vpx.table.wpt-062018a",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "display",
             "space": "playfield",
@@ -487,7 +496,7 @@
             "y": 0.612791
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "width": 5
     },
@@ -505,7 +514,7 @@
           "vpx.table.wpt-062018a",
           "runtime.wpt-140a-switch-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "placements": [
@@ -515,9 +524,11 @@
               "source_refs": [
                 "manual.stern-wpt-2006",
                 "pinmame.core.8371478a7640",
-                "vpx.table.wpt-062018a"
+                "vpx.table.wpt-062018a",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "display",
             "space": "playfield",
@@ -525,7 +536,7 @@
             "y": 0.612791
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "width": 5
     },
@@ -543,7 +554,7 @@
           "vpx.table.wpt-062018a",
           "runtime.wpt-140a-switch-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "placements": [
@@ -553,9 +564,11 @@
               "source_refs": [
                 "manual.stern-wpt-2006",
                 "pinmame.core.8371478a7640",
-                "vpx.table.wpt-062018a"
+                "vpx.table.wpt-062018a",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "display",
             "space": "playfield",
@@ -563,7 +576,7 @@
             "y": 0.612791
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "width": 5
     },
@@ -581,7 +594,7 @@
           "vpx.table.wpt-062018a",
           "runtime.wpt-140a-switch-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "spatial": {
         "placements": [
@@ -591,9 +604,11 @@
               "source_refs": [
                 "manual.stern-wpt-2006",
                 "pinmame.core.8371478a7640",
-                "vpx.table.wpt-062018a"
+                "vpx.table.wpt-062018a",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "display",
             "space": "playfield",
@@ -601,7 +616,7 @@
             "y": 0.612791
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "width": 5
     }
@@ -1174,6 +1189,7 @@
       "id": "switch.3-shooter-lane-vuk",
       "kind": "switch",
       "label": "Shooter lane VUK",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
         "part_number": "180-5209-00",
@@ -1185,7 +1201,8 @@
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
           "manual.stern-wpt-2006-assembly",
-          "runtime.wpt-140a-switch-test"
+          "runtime.wpt-140a-switch-test",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -1233,6 +1250,7 @@
       "id": "switch.4-right-drop-1-bottom",
       "kind": "switch",
       "label": "Right drop 1 bottom",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
         "part_number": "520-5252-04",
@@ -1242,7 +1260,8 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -1290,6 +1309,7 @@
       "id": "switch.5-right-drop-2",
       "kind": "switch",
       "label": "Right drop 2",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
         "part_number": "520-5252-04",
@@ -1299,7 +1319,8 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -1347,6 +1368,7 @@
       "id": "switch.6-right-drop-3",
       "kind": "switch",
       "label": "Right drop 3",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
         "part_number": "520-5252-04",
@@ -1356,7 +1378,8 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -1404,6 +1427,7 @@
       "id": "switch.7-right-drop-4-top",
       "kind": "switch",
       "label": "Right drop 4 top",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
         "part_number": "520-5252-04",
@@ -1413,7 +1437,8 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -1461,17 +1486,19 @@
       "id": "switch.8-right-orbit-spinner",
       "kind": "switch",
       "label": "Right orbit spinner",
+      "normally_closed": false,
       "physical": {
         "location": "Above P/F",
-        "notes": "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection.",
         "part_number": "180-5010-04",
         "quantity": 1,
-        "switch_type": "unknown"
+        "switch_type": "microswitch"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -1519,6 +1546,7 @@
       "id": "switch.9-right-ramp-enter",
       "kind": "switch",
       "label": "Right ramp enter",
+      "normally_closed": false,
       "physical": {
         "location": "Above P/F",
         "part_number": "180-5010-01",
@@ -1529,7 +1557,8 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "manual.stern-wpt-2006-assembly"
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -1577,6 +1606,7 @@
       "id": "switch.10-middle-drop-1",
       "kind": "switch",
       "label": "Middle drop 1",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
         "part_number": "520-5252-04",
@@ -1586,7 +1616,8 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -1634,6 +1665,7 @@
       "id": "switch.11-middle-drop-2",
       "kind": "switch",
       "label": "Middle drop 2",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
         "part_number": "520-5252-04",
@@ -1643,7 +1675,8 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -1691,6 +1724,7 @@
       "id": "switch.12-middle-drop-3",
       "kind": "switch",
       "label": "Middle drop 3",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
         "part_number": "520-5252-04",
@@ -1700,7 +1734,8 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -1748,6 +1783,7 @@
       "id": "switch.13-middle-drop-4",
       "kind": "switch",
       "label": "Middle drop 4",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
         "part_number": "520-5252-04",
@@ -1757,7 +1793,8 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -1805,8 +1842,10 @@
       "id": "switch.14-lower-right-10-point",
       "kind": "switch",
       "label": "Lower right 10-point",
+      "normally_closed": false,
       "physical": {
         "location": "Below P/F",
+        "notes": "The switch stands below the board; the place is the opening through which its leaf reaches the rubber or the ball. Placement: measured on the archived table's picture of the drilled playfield; a photograph of a stripped board puts it 0.003 away.",
         "part_number": "180-5054-00",
         "quantity": 1,
         "switch_type": "leaf"
@@ -1815,11 +1854,35 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "manual.stern-wpt-2006-assembly"
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep",
+          "vpx.table.wpt-archive",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "pulse": true,
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-14.sensor",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.876,
+            "y": 0.614
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "SAM CPU/Sound switch matrix",
         "drive_connection": "J1-P1",
@@ -1843,9 +1906,10 @@
       "id": "switch.15-tournament-start",
       "kind": "switch",
       "label": "Tournament Start",
+      "normally_closed": false,
       "physical": {
         "location": "Front Molding",
-        "notes": "Factory switch-location drawing on PDF page 7 requires the optional Tournament Kit for this button.",
+        "notes": "Factory switch-location drawing on PDF page 7 requires the optional Tournament Kit for this button. The retained scripts pulse this address with every served ball; the ROM names it TOURNAMENT START, so do not copy that.",
         "part_number": "180-5119-03",
         "quantity": 1,
         "switch_type": "button"
@@ -1853,11 +1917,15 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
       "pulse": false,
+      "roles": [
+        "cabinet.tournament-start"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -1891,6 +1959,7 @@
       "id": "switch.16-start-button",
       "kind": "switch",
       "label": "Start button",
+      "normally_closed": false,
       "physical": {
         "location": "In Cabinet",
         "part_number": "180-5174-00",
@@ -1900,11 +1969,15 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
       "pulse": false,
+      "roles": [
+        "cabinet.start"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -1983,21 +2056,49 @@
       "id": "switch.18-trough-4-left",
       "kind": "switch",
       "label": "Trough 4 left",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
-        "notes": "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection.",
+        "notes": "The place is the switch's lever on the ball trough under the apron, in the player's view of the machine. Placement: the lever on a photograph of a stripped board, 120 table units below the playfield, the depth that puts switch 20 on the drawing; the drawing of the underside (PDF 125) puts this switch 0.005 away.",
         "part_number": "180-5119-02",
         "quantity": 1,
-        "switch_type": "unknown"
+        "switch_type": "microswitch"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "pulse": false,
+      "roles": [
+        "ball.position"
+      ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-18.sensor",
+            "provenance": {
+              "source_refs": [
+                "photos.wpt.2026-12-25",
+                "manual.stern-wpt-2006",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.702,
+            "y": 0.91
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "SAM CPU/Sound switch matrix",
         "drive_connection": "J1-P3",
@@ -2021,21 +2122,49 @@
       "id": "switch.19-trough-3",
       "kind": "switch",
       "label": "Trough 3",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
-        "notes": "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection.",
+        "notes": "The place is the switch's lever on the ball trough under the apron, in the player's view of the machine. Placement: the lever on a photograph of a stripped board, 120 table units below the playfield, the depth that puts switch 20 on the drawing; the drawing of the underside (PDF 125) puts this switch 0.004 away.",
         "part_number": "180-5119-02",
         "quantity": 1,
-        "switch_type": "unknown"
+        "switch_type": "microswitch"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "pulse": false,
+      "roles": [
+        "ball.position"
+      ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-19.sensor",
+            "provenance": {
+              "source_refs": [
+                "photos.wpt.2026-12-25",
+                "manual.stern-wpt-2006",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.744,
+            "y": 0.901
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "SAM CPU/Sound switch matrix",
         "drive_connection": "J1-P3",
@@ -2059,21 +2188,49 @@
       "id": "switch.20-trough-2",
       "kind": "switch",
       "label": "Trough 2",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
-        "notes": "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection.",
+        "notes": "The place is the switch's lever on the ball trough under the apron, in the player's view of the machine. Placement: the lever on a photograph of a stripped board, 120 table units below the playfield, the depth that puts switch 20 on the drawing; the drawing of the underside (PDF 125) puts this switch 0.001 away.",
         "part_number": "180-5119-02",
         "quantity": 1,
-        "switch_type": "unknown"
+        "switch_type": "microswitch"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "pulse": false,
+      "roles": [
+        "ball.position"
+      ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-20.sensor",
+            "provenance": {
+              "source_refs": [
+                "photos.wpt.2026-12-25",
+                "manual.stern-wpt-2006",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.787,
+            "y": 0.892
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "SAM CPU/Sound switch matrix",
         "drive_connection": "J1-P3",
@@ -2097,9 +2254,10 @@
       "id": "switch.21-trough-1-right",
       "kind": "switch",
       "label": "Trough 1 right",
+      "normally_closed": false,
       "physical": {
-        "location": "On Assembly",
-        "part_number": "TX 515-0173-00",
+        "notes": "The opto boards face each other across the ball that rests at the trough's up-kicker, so the switch shares coil Q1's validated place.",
+        "part_number": "TX 515-0173-00; RX 515-0174-00",
         "quantity": 1,
         "switch_type": "opto"
       },
@@ -2107,11 +2265,37 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "runtime.wpt-140a-switch-test"
+          "runtime.wpt-140a-switch-test",
+          "runtime.wpt-140a-switch-sweep",
+          "vpx.table.wpt-062018a",
+          "review.wpt-drawing-callouts-2026-10-01"
         ],
         "status": "validated"
       },
       "pulse": false,
+      "roles": [
+        "ball.position"
+      ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-21.sensor",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-062018a",
+                "manual.stern-wpt-2006",
+                "review.wpt-drawing-callouts-2026-10-01"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.82458,
+            "y": 0.877361
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "SAM CPU/Sound switch matrix",
         "drive_connection": "J1-P3",
@@ -2135,20 +2319,47 @@
       "id": "switch.22-trough-stacking-opto",
       "kind": "switch",
       "label": "Trough stacking opto",
+      "normally_closed": false,
       "physical": {
-        "location": "On Assembly",
-        "part_number": "TX 515-0173-00",
+        "notes": "The opto boards face each other across the ball that rests at the trough's up-kicker, so the switch shares coil Q1's validated place.",
+        "part_number": "TX 515-0173-00; RX 515-0174-00",
         "quantity": 1,
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep",
+          "vpx.table.wpt-062018a",
+          "review.wpt-drawing-callouts-2026-10-01"
         ],
         "status": "validated"
       },
       "pulse": false,
+      "roles": [
+        "ball.position"
+      ],
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-22.sensor",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-062018a",
+                "manual.stern-wpt-2006",
+                "review.wpt-drawing-callouts-2026-10-01"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.82458,
+            "y": 0.877361
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "SAM CPU/Sound switch matrix",
         "drive_connection": "J1-P3",
@@ -2172,21 +2383,26 @@
       "id": "switch.23-shooter-lane",
       "kind": "switch",
       "label": "Shooter lane",
+      "normally_closed": false,
       "physical": {
         "location": "Below P/F",
-        "notes": "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection.",
         "part_number": "180-5157-00",
         "quantity": 1,
-        "switch_type": "unknown"
+        "switch_type": "microswitch"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
       "pulse": false,
+      "roles": [
+        "ball.position"
+      ],
       "spatial": {
         "placements": [
           {
@@ -2230,9 +2446,10 @@
       "id": "switch.24-left-outlane",
       "kind": "switch",
       "label": "Left outlane",
+      "normally_closed": false,
       "physical": {
         "location": "Below P/F",
-        "notes": "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection.",
+        "notes": "The manual names this assembly Roll-Over Lite Force and does not say how its contact is built.",
         "part_number": "500-6227-04",
         "quantity": 1,
         "switch_type": "unknown"
@@ -2240,7 +2457,8 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -2288,9 +2506,10 @@
       "id": "switch.25-left-return-lane",
       "kind": "switch",
       "label": "Left return lane",
+      "normally_closed": false,
       "physical": {
         "location": "Below P/F",
-        "notes": "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection.",
+        "notes": "The manual names this assembly Roll-Over Lite Force and does not say how its contact is built.",
         "part_number": "500-6227-04",
         "quantity": 1,
         "switch_type": "unknown"
@@ -2298,7 +2517,8 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -2346,6 +2566,7 @@
       "id": "switch.26-left-slingshot",
       "kind": "switch",
       "label": "Left slingshot",
+      "normally_closed": false,
       "physical": {
         "location": "2 per Asm.",
         "part_number": "180-5054-00",
@@ -2356,7 +2577,8 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "manual.stern-wpt-2006-assembly"
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -2404,6 +2626,7 @@
       "id": "switch.27-right-slingshot",
       "kind": "switch",
       "label": "Right slingshot",
+      "normally_closed": false,
       "physical": {
         "location": "2 per Asm.",
         "part_number": "180-5054-00",
@@ -2414,7 +2637,8 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "manual.stern-wpt-2006-assembly"
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -2462,9 +2686,10 @@
       "id": "switch.28-right-return-lane",
       "kind": "switch",
       "label": "Right return lane",
+      "normally_closed": false,
       "physical": {
         "location": "Below P/F",
-        "notes": "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection.",
+        "notes": "The manual names this assembly Roll-Over Lite Force and does not say how its contact is built.",
         "part_number": "500-6227-04",
         "quantity": 1,
         "switch_type": "unknown"
@@ -2472,7 +2697,8 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -2520,9 +2746,10 @@
       "id": "switch.29-right-outlane",
       "kind": "switch",
       "label": "Right outlane",
+      "normally_closed": false,
       "physical": {
         "location": "Below P/F",
-        "notes": "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection.",
+        "notes": "The manual names this assembly Roll-Over Lite Force and does not say how its contact is built.",
         "part_number": "500-6227-04",
         "quantity": 1,
         "switch_type": "unknown"
@@ -2530,7 +2757,8 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -2578,17 +2806,22 @@
       "id": "switch.30-left-bumper",
       "kind": "switch",
       "label": "Left bumper",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
-        "notes": "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection. The factory drawing (World_Poker_Tour_Manual.pdf PDF 7, printed DR.5) draws callout 30 without a leader, its label 0.084 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Placement: the centre of the retained table's Bumper1b; the drawing of the underside (PDF 125) puts it 0.003 away.",
         "part_number": "180-5015-04",
         "quantity": 1,
-        "switch_type": "unknown"
+        "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep",
+          "vpx.table.wpt-062018a",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
@@ -2600,9 +2833,10 @@
             "provenance": {
               "source_refs": [
                 "vpx.table.wpt-062018a",
-                "manual.stern-wpt-2006"
+                "manual.stern-wpt-2006",
+                "register.wpt.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2610,7 +2844,7 @@
             "y": 0.123584
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM CPU/Sound switch matrix",
@@ -2635,17 +2869,19 @@
       "id": "switch.31-right-bumper",
       "kind": "switch",
       "label": "Right bumper",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
-        "notes": "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection.",
         "part_number": "180-5015-04",
         "quantity": 1,
-        "switch_type": "unknown"
+        "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -2693,17 +2929,19 @@
       "id": "switch.32-bottom-bumper",
       "kind": "switch",
       "label": "Bottom bumper",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
-        "notes": "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection.",
         "part_number": "180-5015-04",
         "quantity": 1,
-        "switch_type": "unknown"
+        "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -2751,6 +2989,7 @@
       "id": "switch.33-left-drop-1-bottom",
       "kind": "switch",
       "label": "Left drop 1 bottom",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
         "part_number": "520-5252-04",
@@ -2760,7 +2999,8 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -2808,6 +3048,7 @@
       "id": "switch.34-left-drop-2",
       "kind": "switch",
       "label": "Left drop 2",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
         "part_number": "520-5252-04",
@@ -2817,7 +3058,8 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -2865,6 +3107,7 @@
       "id": "switch.35-left-drop-3",
       "kind": "switch",
       "label": "Left drop 3",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
         "part_number": "520-5252-04",
@@ -2874,7 +3117,8 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -2922,6 +3166,7 @@
       "id": "switch.36-left-drop-4",
       "kind": "switch",
       "label": "Left drop 4",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
         "part_number": "520-5252-04",
@@ -2931,7 +3176,8 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -2979,6 +3225,7 @@
       "id": "switch.37-left-drop-5",
       "kind": "switch",
       "label": "Left drop 5",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
         "part_number": "520-5252-04",
@@ -2988,7 +3235,8 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -3036,6 +3284,7 @@
       "id": "switch.38-left-drop-6",
       "kind": "switch",
       "label": "Left drop 6",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
         "part_number": "520-5252-04",
@@ -3045,7 +3294,8 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -3093,6 +3343,7 @@
       "id": "switch.39-left-drop-7",
       "kind": "switch",
       "label": "Left drop 7",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
         "part_number": "520-5252-04",
@@ -3102,7 +3353,8 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -3150,6 +3402,7 @@
       "id": "switch.40-left-drop-8-top",
       "kind": "switch",
       "label": "Left drop 8 top",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
         "part_number": "520-5252-04",
@@ -3159,7 +3412,8 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -3207,8 +3461,10 @@
       "id": "switch.41-lower-left-10-point",
       "kind": "switch",
       "label": "Lower left 10-point",
+      "normally_closed": false,
       "physical": {
         "location": "Below P/F",
+        "notes": "The switch stands below the board; the place is the opening through which its leaf reaches the rubber or the ball. Placement: measured on the archived table's picture of the drilled playfield; a photograph of a stripped board puts it 0.002 away.",
         "part_number": "180-5054-00",
         "quantity": 1,
         "switch_type": "leaf"
@@ -3217,11 +3473,35 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "manual.stern-wpt-2006-assembly"
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep",
+          "vpx.table.wpt-archive",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "pulse": true,
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-41.sensor",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.04,
+            "y": 0.621
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "SAM CPU/Sound switch matrix",
         "drive_connection": "J1-P4",
@@ -3245,17 +3525,19 @@
       "id": "switch.42-lower-left-target",
       "kind": "switch",
       "label": "Lower left target",
+      "normally_closed": false,
       "physical": {
         "location": "Below P/F",
-        "notes": "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection.",
         "part_number": "500-5232-08",
         "quantity": 1,
-        "switch_type": "unknown"
+        "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -3303,17 +3585,22 @@
       "id": "switch.43-left-orbit-spinner",
       "kind": "switch",
       "label": "Left orbit spinner",
+      "normally_closed": false,
       "physical": {
         "location": "Above P/F",
-        "notes": "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection. The factory drawing (World_Poker_Tour_Manual.pdf PDF 7, printed DR.5) draws callout 43 without a leader beside a part 0.088 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Placement: the centre of the retained table's sw43s; the plan of the lamp location page (PDF 9) puts it 0.005 away.",
         "part_number": "180-5010-04",
         "quantity": 1,
-        "switch_type": "unknown"
+        "switch_type": "microswitch"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep",
+          "vpx.table.wpt-062018a",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
@@ -3325,9 +3612,10 @@
             "provenance": {
               "source_refs": [
                 "vpx.table.wpt-062018a",
-                "manual.stern-wpt-2006"
+                "manual.stern-wpt-2006",
+                "register.wpt.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3335,7 +3623,7 @@
             "y": 0.25925
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM CPU/Sound switch matrix",
@@ -3360,9 +3648,10 @@
       "id": "switch.44-left-orbit-high",
       "kind": "switch",
       "label": "Left orbit high",
+      "normally_closed": false,
       "physical": {
         "location": "Above P/F",
-        "notes": "The factory drawing (World_Poker_Tour_Manual.pdf PDF 7, printed DR.5) draws callout 44 without a leader beside a part 0.074 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Placement: the centre of the retained table's sw44; the sight lines of 3 photographs of one machine meet 0.006 away, and with every read and lens at its worst within 0.027; the plan of the coil location page (PDF 11) puts it 0.010 away.",
         "part_number": "180-5087-00",
         "quantity": 1,
         "switch_type": "microswitch"
@@ -3371,7 +3660,11 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "manual.stern-wpt-2006-assembly"
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep",
+          "vpx.table.wpt-062018a",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
@@ -3383,9 +3676,11 @@
             "provenance": {
               "source_refs": [
                 "vpx.table.wpt-062018a",
-                "manual.stern-wpt-2006"
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3393,7 +3688,7 @@
             "y": 0.108861
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM CPU/Sound switch matrix",
@@ -3418,17 +3713,19 @@
       "id": "switch.45-pop-standup-1-left",
       "kind": "switch",
       "label": "Pop standup 1 left",
+      "normally_closed": false,
       "physical": {
         "location": "Below P/F",
-        "notes": "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection.",
         "part_number": "500-6983-02",
         "quantity": 1,
-        "switch_type": "unknown"
+        "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -3476,17 +3773,19 @@
       "id": "switch.46-pop-standup-2",
       "kind": "switch",
       "label": "Pop standup 2",
+      "normally_closed": false,
       "physical": {
         "location": "Below P/F",
-        "notes": "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection.",
         "part_number": "500-6983-02",
         "quantity": 1,
-        "switch_type": "unknown"
+        "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -3534,17 +3833,19 @@
       "id": "switch.47-pop-standup-3",
       "kind": "switch",
       "label": "Pop standup 3",
+      "normally_closed": false,
       "physical": {
         "location": "Below P/F",
-        "notes": "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection.",
         "part_number": "500-6983-02",
         "quantity": 1,
-        "switch_type": "unknown"
+        "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -3592,17 +3893,19 @@
       "id": "switch.48-pop-standup-4-right",
       "kind": "switch",
       "label": "Pop standup 4 right",
+      "normally_closed": false,
       "physical": {
         "location": "Below P/F",
-        "notes": "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection.",
         "part_number": "500-6983-02",
         "quantity": 1,
-        "switch_type": "unknown"
+        "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -3650,6 +3953,7 @@
       "id": "switch.49-pop-eject",
       "kind": "switch",
       "label": "Pop eject",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
         "part_number": "180-5209-00",
@@ -3660,7 +3964,8 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "manual.stern-wpt-2006-assembly"
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -3708,6 +4013,7 @@
       "id": "switch.50-right-orbit-high",
       "kind": "switch",
       "label": "Right orbit high",
+      "normally_closed": false,
       "physical": {
         "location": "Above P/F",
         "part_number": "180-5087-00",
@@ -3718,7 +4024,8 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "manual.stern-wpt-2006-assembly"
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -3766,6 +4073,7 @@
       "id": "switch.51-shooter-vuk-exit",
       "kind": "switch",
       "label": "Shooter VUK exit",
+      "normally_closed": false,
       "physical": {
         "location": "Above P/F",
         "part_number": "180-5010-01",
@@ -3776,7 +4084,8 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "manual.stern-wpt-2006-assembly"
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -3824,6 +4133,7 @@
       "id": "switch.52-right-ramp-made",
       "kind": "switch",
       "label": "Right ramp made",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
         "part_number": "500-6775-00",
@@ -3833,7 +4143,8 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -3881,6 +4192,7 @@
       "id": "switch.53-upper-playfield-exit",
       "kind": "switch",
       "label": "Upper playfield exit",
+      "normally_closed": false,
       "physical": {
         "location": "Above P/F",
         "part_number": "180-5010-01",
@@ -3891,7 +4203,8 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "manual.stern-wpt-2006-assembly"
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep"
         ],
         "status": "validated"
       },
@@ -3939,18 +4252,45 @@
       "id": "switch.54-left-ramp-made",
       "kind": "switch",
       "label": "Left ramp made",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
-        "notes": "Factory grid says LEFT RAMP MADE; two separate assembly drawings label an opto SW54, and the VPX script asserts 54 from both the left ramp and ScoopTrigger. Fitment remains conflicted.",
+        "notes": "The ball breaks the beam between the two boards on the left ramp's hood. The transfer trough's assembly page (PDF p.119) prints SW. 54 as well: a misprint for SW. 59, as the wiring of the opto amplifier boards (PDF p.164), the switch parts page (PDF p.74) and the ROM's switch test show. In the retained tables ScoopTrigger on the left ramp sets this address; it stands 0.05 away. The place is the middle between the two opto boards on the sides of the left ramp's hood. Placement: where the sight lines of 4 photographs of one machine meet; with every read and lens at its worst it moves 0.010.",
         "part_number": "500-6775-00",
+        "quantity": 1,
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep",
+          "vpx.script.wpt-known-working",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
-        "status": "conflicted"
+        "status": "validated"
+      },
+      "pulse": false,
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.switch-54.sensor",
+            "provenance": {
+              "source_refs": [
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.199,
+            "y": 0.162
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM CPU/Sound switch matrix",
@@ -3975,8 +4315,10 @@
       "id": "switch.55-left-vuk",
       "kind": "switch",
       "label": "Left VUK",
+      "normally_closed": false,
       "physical": {
-        "location": "On Back Panel",
+        "location": "on Back Panel",
+        "notes": "The place is the up-kicker's opening in the back panel, where the ball rests above the coil and leaves the tube; coil Q4 and switches 55 and 56 belong to this one assembly. Placement: along the panel where the sight lines of 3 photographs of one machine meet, on the panel's face as the plan draws it; the plan of the coil location page (PDF 11) puts it 0.004 away along the panel, and with every read and lens at its worst they stay within 0.010.",
         "part_number": "180-5209-00",
         "quantity": 1,
         "switch_type": "microswitch"
@@ -3985,20 +4327,33 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "manual.stern-wpt-2006-assembly"
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "pulse": false,
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.switch-55.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.296,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM CPU/Sound switch matrix",
@@ -4023,9 +4378,10 @@
       "id": "switch.56-upper-playfield-above-left-vuk",
       "kind": "switch",
       "label": "Upper playfield above left VUK",
+      "normally_closed": false,
       "physical": {
-        "location": "backpanel left VUK tube",
-        "notes": "Factory p.116-117 identifies the SW56 optical beam on the backpanel VUK tube. The p.7 cabinet hanger/contact-wire footnote is stale plumb-bob template text: Ripley's p.6 assigns that note to its tilt SW56, and Batman p.7 correctly assigns it to dedicated D17.",
+        "location": "On Assembly",
+        "notes": "Factory p.116-117 identifies the SW56 optical beam on the backpanel VUK tube. The p.7 cabinet hanger/contact-wire footnote is stale plumb-bob template text: Ripley's p.6 assigns that note to its tilt SW56, and Batman p.7 correctly assigns it to dedicated D17. The place is the up-kicker's opening in the back panel, where the ball rests above the coil and leaves the tube; coil Q4 and switches 55 and 56 belong to this one assembly. Placement: along the panel where the sight lines of 3 photographs of one machine meet, on the panel's face as the plan draws it; the plan of the coil location page (PDF 11) puts it 0.004 away along the panel, and with every read and lens at its worst they stay within 0.010.",
         "part_number": "500-6775-00",
         "quantity": 1,
         "switch_type": "opto"
@@ -4036,21 +4392,33 @@
           "pinmame.core.8371478a7640",
           "manual.stern-wpt-2006-assembly",
           "manual.stern-ripley-2004-reference",
-          "manual.stern-batman-2008-reference"
+          "manual.stern-batman-2008-reference",
+          "runtime.wpt-140a-switch-sweep",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "pulse": false,
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006",
-            "manual.stern-wpt-2006-assembly"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.switch-56.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.296,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM CPU/Sound switch matrix",
@@ -4075,28 +4443,45 @@
       "id": "switch.57-jail-bars-bash",
       "kind": "switch",
       "label": "Jail bars bash",
+      "normally_closed": false,
       "physical": {
-        "part_number": "TX 520-5247-00",
+        "notes": "Pulses when a ball strikes the closed bars from the front. The place is the middle of the two bars; the assembly's coils and its three opto switches share it. Placement: along the panel where the sight lines of 4 photographs of one machine meet, on the panel's face as the plan draws it; the plan of the coil location page (PDF 11) puts it 0.001 away along the panel, and with every read and lens at its worst they stay within 0.003.",
+        "part_number": "TX 520-5247-00; RX 520-5248-00",
         "quantity": 1,
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep",
+          "vpx.script.wpt-known-working",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
-      "pulse": false,
+      "pulse": true,
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.switch-57.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.503,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM CPU/Sound switch matrix",
@@ -4121,28 +4506,45 @@
       "id": "switch.58-jail-bars-rest",
       "kind": "switch",
       "label": "Jail bars rest",
+      "normally_closed": false,
       "physical": {
-        "part_number": "TX 520-5247-00",
+        "notes": "The working script holds this switch at 1 while a ball rests behind the closed bars and lets go of it for a moment when another ball strikes them. The place is the middle of the two bars; the assembly's coils and its three opto switches share it. Placement: along the panel where the sight lines of 4 photographs of one machine meet, on the panel's face as the plan draws it; the plan of the coil location page (PDF 11) puts it 0.001 away along the panel, and with every read and lens at its worst they stay within 0.003.",
+        "part_number": "TX 520-5247-00; RX 520-5248-00",
         "quantity": 1,
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep",
+          "vpx.script.wpt-known-working",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "pulse": false,
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.switch-58.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.503,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM CPU/Sound switch matrix",
@@ -4166,30 +4568,47 @@
       },
       "id": "switch.59-transfer-tube-1-left",
       "kind": "switch",
-      "label": "Transfer tube 1 left",
+      "label": "Transfer tube",
+      "normally_closed": false,
       "physical": {
-        "location": "on Back Panel",
-        "part_number": "515-7498-08-01",
+        "location": "On Assembly",
+        "notes": "The ball breaks this beam inside the transfer trough behind the back panel. The assembly page of the trough (PDF p.119) prints SW. 54 beside the boards: a misprint, see switch 54. The harness of this pair carries the printed label SW.59 on a photographed machine. The place is the opto board on the right end of the transfer trough, whose light the photographs show; the ball crosses the beam between this board and its partner on the trough's left side. Placement: along the panel where the sight lines of 3 photographs of one machine meet, on the panel's face as the plan draws it; the plan of the coil location page (PDF 11) puts it 0.004 away along the panel, and with every read and lens at its worst they stay within 0.012.",
+        "part_number": "500-6775-00",
         "quantity": 1,
         "switch_type": "opto"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep",
+          "vpx.script.wpt-known-working",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
-      "pulse": false,
+      "pulse": true,
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.switch-59.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.68,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM CPU/Sound switch matrix",
@@ -4214,30 +4633,45 @@
       "id": "switch.60-upper-playfield-standup-1-left",
       "kind": "switch",
       "label": "Upper playfield standup 1 left",
+      "normally_closed": false,
       "physical": {
         "location": "on Back Panel",
-        "notes": "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection.",
-        "part_number": "515-7497-08-01",
+        "notes": "The place is the target on the back panel. Placement: along the panel where the sight lines of 4 photographs of one machine meet, on the panel's face as the plan draws it; the front view of the back panel (PDF 7) puts it 0.000 away along the panel, and with every read and lens at its worst they stay within 0.003.",
+        "part_number": "515-7498-08-01",
         "quantity": 1,
-        "switch_type": "unknown"
+        "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "pulse": true,
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.switch-60.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.36,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM CPU/Sound switch matrix",
@@ -4262,30 +4696,45 @@
       "id": "switch.61-upper-playfield-standup-2",
       "kind": "switch",
       "label": "Upper playfield standup 2",
+      "normally_closed": false,
       "physical": {
         "location": "on Back Panel",
-        "notes": "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection.",
+        "notes": "The place is the target on the back panel. Placement: along the panel where the sight lines of 4 photographs of one machine meet, on the panel's face as the plan draws it; the front view of the back panel (PDF 7) puts it 0.006 away along the panel, and with every read and lens at its worst they stay within 0.008.",
         "part_number": "515-7497-08-01",
         "quantity": 1,
-        "switch_type": "unknown"
+        "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "pulse": true,
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.switch-61.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.427,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM CPU/Sound switch matrix",
@@ -4310,30 +4759,45 @@
       "id": "switch.62-upper-playfield-standup-3",
       "kind": "switch",
       "label": "Upper playfield standup 3",
+      "normally_closed": false,
       "physical": {
         "location": "on Back Panel",
-        "notes": "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection.",
-        "part_number": "515-7497-08-01",
+        "notes": "The place is the target on the back panel. Placement: along the panel where the sight lines of 4 photographs of one machine meet, on the panel's face as the plan draws it; the front view of the back panel (PDF 7) puts it 0.000 away along the panel, and with every read and lens at its worst they stay within 0.004.",
+        "part_number": "515-7497-08-00",
         "quantity": 1,
-        "switch_type": "unknown"
+        "switch_type": "leaf"
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "manual.stern-wpt-2006-assembly",
+          "runtime.wpt-140a-switch-sweep",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "pulse": true,
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.switch-62.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.571,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM CPU/Sound switch matrix",
@@ -4358,8 +4822,10 @@
       "id": "switch.63-jail-bars-up",
       "kind": "switch",
       "label": "Jail bars up",
+      "normally_closed": false,
       "physical": {
         "location": "On Assembly",
+        "notes": "Reads 1 while the bars are up. The place is the middle of the two bars; the assembly's coils and its three opto switches share it. Placement: along the panel where the sight lines of 4 photographs of one machine meet, on the panel's face as the plan draws it; the plan of the coil location page (PDF 11) puts it 0.001 away along the panel, and with every read and lens at its worst they stay within 0.003.",
         "part_number": "520-5251-00",
         "quantity": 1,
         "switch_type": "opto"
@@ -4368,20 +4834,34 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "runtime.wpt-140a-switch-test"
+          "runtime.wpt-140a-switch-test",
+          "runtime.wpt-140a-switch-sweep",
+          "vpx.script.wpt-known-working",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "pulse": false,
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.switch-63.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.503,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM CPU/Sound switch matrix",
@@ -4451,9 +4931,10 @@
       "id": "switch.d1-left-coin-slot",
       "kind": "switch",
       "label": "Left coin slot",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet or backbox",
-        "notes": "Factory dedicated chart names a coin or ticket sensing circuit; it does not establish its contact construction as a cabinet pushbutton.",
+        "notes": "Factory dedicated chart names a coin sensing circuit; it does not establish its contact construction as a cabinet pushbutton.",
         "quantity": 1,
         "switch_type": "unknown"
       },
@@ -4464,6 +4945,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin.left"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4497,9 +4981,10 @@
       "id": "switch.d2-center-coin-slot-or-dba",
       "kind": "switch",
       "label": "Center coin slot or DBA",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet or backbox",
-        "notes": "Factory dedicated chart names a coin or ticket sensing circuit; it does not establish its contact construction as a cabinet pushbutton.",
+        "notes": "Factory dedicated chart names a coin sensing circuit; it does not establish its contact construction as a cabinet pushbutton.",
         "quantity": 1,
         "switch_type": "unknown"
       },
@@ -4510,6 +4995,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin.center"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4543,9 +5031,10 @@
       "id": "switch.d3-right-coin-slot",
       "kind": "switch",
       "label": "Right coin slot",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet or backbox",
-        "notes": "Factory dedicated chart names a coin or ticket sensing circuit; it does not establish its contact construction as a cabinet pushbutton.",
+        "notes": "Factory dedicated chart names a coin sensing circuit; it does not establish its contact construction as a cabinet pushbutton.",
         "quantity": 1,
         "switch_type": "unknown"
       },
@@ -4556,6 +5045,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin.right"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4589,9 +5081,10 @@
       "id": "switch.d4-fourth-coin-slot",
       "kind": "switch",
       "label": "Fourth coin slot",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet or backbox",
-        "notes": "Factory dedicated chart names a coin or ticket sensing circuit; it does not establish its contact construction as a cabinet pushbutton.",
+        "notes": "Factory dedicated chart names a coin sensing circuit; it does not establish its contact construction as a cabinet pushbutton.",
         "quantity": 1,
         "switch_type": "unknown"
       },
@@ -4602,6 +5095,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin.fourth"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4635,9 +5131,10 @@
       "id": "switch.d5-fifth-coin-slot",
       "kind": "switch",
       "label": "Fifth coin slot",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet or backbox",
-        "notes": "Factory dedicated chart names a coin or ticket sensing circuit; it does not establish its contact construction as a cabinet pushbutton.",
+        "notes": "Factory dedicated chart names a coin sensing circuit; it does not establish its contact construction as a cabinet pushbutton.",
         "quantity": 1,
         "switch_type": "unknown"
       },
@@ -4648,6 +5145,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.coin.fifth"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4725,8 +5225,10 @@
       "id": "switch.d7-left-post-save-uk-only",
       "kind": "switch",
       "label": "Left post save, UK only",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet or backbox",
+        "notes": "For the outlane posts of United Kingdom machines only. The chart prints the part of the flipper buttons' contacts, 180-5160-01, Cabinet Side.",
         "quantity": 1,
         "switch_type": "button"
       },
@@ -4737,6 +5239,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.post-button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4770,8 +5275,10 @@
       "id": "switch.d8-right-post-save-uk-only",
       "kind": "switch",
       "label": "Right post save, UK only",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet or backbox",
+        "notes": "For the outlane posts of United Kingdom machines only. The chart prints the part of the flipper buttons' contacts, 180-5160-01, Cabinet Side.",
         "quantity": 1,
         "switch_type": "button"
       },
@@ -4782,6 +5289,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.post-button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4829,6 +5339,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.lower.left.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4876,6 +5389,10 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.lower.left.eos",
+        "internal.flipper-eos"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4923,6 +5440,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.lower.right.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -4970,6 +5490,10 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.lower.right.eos",
+        "internal.flipper-eos"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5017,6 +5541,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.upper.left.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5064,6 +5591,10 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.upper.left.eos",
+        "internal.flipper-eos"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5111,6 +5642,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.upper.right.button"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5158,6 +5692,10 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "flipper.upper.right.eos",
+        "internal.flipper-eos"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5191,6 +5729,7 @@
       "id": "switch.d17-pendulum-tilt",
       "kind": "switch",
       "label": "Pendulum tilt",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet or backbox",
         "quantity": 1,
@@ -5203,6 +5742,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5236,6 +5778,7 @@
       "id": "switch.d18-slam-tilt",
       "kind": "switch",
       "label": "Slam tilt",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet or backbox",
         "quantity": 1,
@@ -5248,6 +5791,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.slam-tilt"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5281,11 +5827,12 @@
       "id": "switch.d19-ticket-notch",
       "kind": "switch",
       "label": "Ticket notch",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet or backbox",
-        "notes": "Factory dedicated chart names a coin or ticket sensing circuit; it does not establish its contact construction as a cabinet pushbutton.",
+        "notes": "The chart prints 180-5119-02, Below P/F, IF USED. That part is the roller micro switch of the trough; no drawing of this manual shows a ticket switch on the playfield.",
         "quantity": 1,
-        "switch_type": "unknown"
+        "switch_type": "microswitch"
       },
       "provenance": {
         "source_refs": [
@@ -5294,6 +5841,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.ticket-notch"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5371,6 +5921,7 @@
       "id": "switch.d21-back-service-button",
       "kind": "switch",
       "label": "Back service button",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet or backbox",
         "quantity": 1,
@@ -5383,6 +5934,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.back"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5416,6 +5970,7 @@
       "id": "switch.d22-minus-service-button",
       "kind": "switch",
       "label": "Minus service button",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet or backbox",
         "quantity": 1,
@@ -5428,6 +5983,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.down"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5461,6 +6019,7 @@
       "id": "switch.d23-plus-service-button",
       "kind": "switch",
       "label": "Plus service button",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet or backbox",
         "quantity": 1,
@@ -5473,6 +6032,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.up"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5506,6 +6068,7 @@
       "id": "switch.d24-select-service-button",
       "kind": "switch",
       "label": "Select service button",
+      "normally_closed": false,
       "physical": {
         "location": "cabinet or backbox",
         "quantity": 1,
@@ -5518,6 +6081,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "service.enter"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5835,7 +6401,7 @@
   ],
   "knowledge": {
     "path": "knowledge/stern/world-poker-tour-2006.md",
-    "status": "partial"
+    "status": "complete"
   },
   "machine": {
     "id": "stern.world-poker-tour.2006",
@@ -5862,16 +6428,18 @@
       "actuators": [
         "coil.1-trough-up-kicker"
       ],
-      "behavior": "Four ordered ball seats feed Q1 to the shooter lane; SW21 and SW22 are paired optos. Occupied seats persist; Q1 pulses one ball into the shooter. Jam/stacking optical clearance gates additional feed. Initialise actual four-ball occupancy before boot and recover trapped balls through the trough, never by directly asserting an unrelated cabinet button.",
+      "behavior": "The trough under the apron slopes down to the right. Drained balls enter at the left and roll past SW18, SW19 and SW20 to the up-kicker, where the last ball rests between the optos of SW21. Each switch reads 1 while its seat is occupied, so four balls at rest hold SW18-SW21. Q1 lifts the ball at SW21 into the shooter lane (SW23) and the others roll one seat on. SW22 is a second beam above SW21: it sees a ball stacked on the one at the up-kicker, a jam. Start with four balls in the trough.",
       "id": "mechanism.four-ball-trough",
       "kind": "other",
       "label": "Four-ball trough and stacking opto",
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "vpx.script.wpt-known-working"
+          "manual.stern-wpt-2006-assembly",
+          "vpx.script.wpt-known-working",
+          "runtime.wpt-140a-switch-sweep"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.18-trough-4-left",
@@ -5887,16 +6455,18 @@
         "coil.2-auto-launch",
         "coil.3-shooter-lane-vuk"
       ],
-      "behavior": "SW23 holds a staged shooter ball; player plunge or Q2 launches it. The routed ball may enter the shooter-lane vertical up-kicker, where SW3 senses capture and Q3 ejects into its wire ramp; SW51 senses its exit gate. A stuck SW3 with no Q3 discharge is a VUK jam.",
+      "behavior": "SW23 holds the served ball in the shooter lane; the plunger or Q2 launches it. A ball that drops into the vertical up-kicker holds SW3; Q3 kicks it up into the shooter tube, and it passes the gate SW51 on the shooter wire ramp and lands on the upper playfield. SW3 still at 1 after Q3 is a jam.",
       "id": "mechanism.shooter-and-vuk",
       "kind": "kicker",
       "label": "Shooter, auto-launch and shooter VUK",
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "vpx.script.wpt-known-working"
+          "manual.stern-wpt-2006-assembly",
+          "vpx.script.wpt-known-working",
+          "runtime.wpt-140a-switch-sweep"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.3-shooter-lane-vuk",
@@ -5908,17 +6478,18 @@
       "actuators": [
         "coil.4-left-vuk"
       ],
-      "behavior": "The backpanel left VUK lifts a ball from SW55 through a tube toward the upper playfield; SW56 is the optical beam at the upper tube exit and SW59 watches the transfer tube's first/left position. Retain separate tube occupancy and avoid inventing a coil for gravity transfer. The specific VUK assembly resolves the stale SW56 plumb-bob footnote.",
+      "behavior": "A ball that enters the left up-kicker behind the back panel holds SW55. Q4 kicks it up through the tube, where it breaks the beam SW56, onto the upper playfield. The transfer trough is a separate way out: a ball that leaves the upper playfield through the back panel enters the trough behind it at the top, breaks the beam SW59, and the trough's curved floor guides it out at the bottom onto the lower playfield. No coil moves it there.",
       "id": "mechanism.left-vuk-transfer",
       "kind": "kicker",
       "label": "Left VUK and transfer trough",
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
+          "manual.stern-wpt-2006-assembly",
           "vpx.script.wpt-known-working",
-          "manual.stern-wpt-2006-assembly"
+          "runtime.wpt-140a-switch-sweep"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.55-left-vuk",
@@ -5931,16 +6502,18 @@
         "coil.5-lower-left-drop-reset",
         "coil.6-upper-left-drop-reset"
       ],
-      "behavior": "Eight latched targets each interrupt a slotted opto. The assembly has two four-target reset mechanisms driven by Q5 and Q6, so either half may reset independently. A raised target becomes down when struck, remains down until its half-bank reset lifts it, and can jam down if spring or lift bracket fails.",
+      "behavior": "Eight latched targets, SW33 at the bottom to SW40 at the top, each interrupt a slotted opto. A struck target stays down and holds its switch at 1. Two reset mechanisms of four targets each lift them again: Q5 the lower half SW33-SW36, Q6 the upper half SW37-SW40, independently of each other.",
       "id": "mechanism.left-eight-bank",
       "kind": "drop_target_bank",
       "label": "Eight-bank left drops",
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "vpx.script.wpt-known-working"
+          "manual.stern-wpt-2006-assembly",
+          "vpx.script.wpt-known-working",
+          "runtime.wpt-140a-switch-sweep"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.33-left-drop-1-bottom",
@@ -5957,16 +6530,18 @@
       "actuators": [
         "coil.7-middle-drop-reset"
       ],
-      "behavior": "Four slotted optos detect four latching drop blades. Q7 raises the bank through a common lift bracket and springs. Preserve individual down states and the simultaneous mechanical reset; a failed lift or opto leaves a false down target.",
+      "behavior": "Four latched targets, SW10 to SW13 from left to right, each interrupt a slotted opto. A struck target stays down and holds its switch at 1 until Q7 lifts the whole bank through one bracket.",
       "id": "mechanism.middle-four-bank",
       "kind": "drop_target_bank",
       "label": "Four-bank middle drops",
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "vpx.script.wpt-known-working"
+          "manual.stern-wpt-2006-assembly",
+          "vpx.script.wpt-known-working",
+          "runtime.wpt-140a-switch-sweep"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.10-middle-drop-1",
@@ -5979,16 +6554,18 @@
       "actuators": [
         "coil.8-right-drop-reset"
       ],
-      "behavior": "Four slotted optos detect four latching drop blades, numbered bottom-to-top. Q8 raises the whole bank; each target remains down until reset. Keep Q8 separate from Q7 and respect partial-bank scores before reset.",
+      "behavior": "Four latched targets, SW4 at the bottom to SW7 at the top, each interrupt a slotted opto. A struck target stays down and holds its switch at 1 until Q8 lifts the whole bank through one bracket.",
       "id": "mechanism.right-four-bank",
       "kind": "drop_target_bank",
       "label": "Four-bank right drops",
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "vpx.script.wpt-known-working"
+          "manual.stern-wpt-2006-assembly",
+          "vpx.script.wpt-known-working",
+          "runtime.wpt-140a-switch-sweep"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.4-right-drop-1-bottom",
@@ -6003,16 +6580,18 @@
         "coil.10-right-bumper",
         "coil.11-bottom-bumper"
       ],
-      "behavior": "Each skirt switch fires its matching independent high-current bumper coil; the cap lamp is a separate matrix output. A lodged or bouncing skirt can repeat actuation and needs ordinary debounce.",
+      "behavior": "Each skirt closes its own blade switch, and the ROM fires that bumper's coil: SW30 and Q9 left, SW31 and Q10 right, SW32 and Q11 bottom. The cap lamps are separate matrix outputs.",
       "id": "mechanism.three-pops",
       "kind": "other",
       "label": "Three pop bumpers",
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "vpx.script.wpt-known-working"
+          "manual.stern-wpt-2006-assembly",
+          "vpx.script.wpt-known-working",
+          "runtime.wpt-140a-switch-sweep"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.30-left-bumper",
@@ -6025,16 +6604,18 @@
         "coil.12-jail-up",
         "coil.19-jail-latch"
       ],
-      "behavior": "Q12 raises the jail-bar/mouse-trap assembly and Q19 operates its mini-coil latch. Optical transmitter/receiver pairs monitor bash and rest; SW63 is the raised-end slotted opto. A ball can strike the bars and change SW57 before the assembly returns to rest SW58. Recreate moving collision and latch state; never collapse all three sensors into a single animation flag.",
+      "behavior": "Two bars hang in front of the hole in the middle of the back panel. Q12 raises them; a latch keeps them up and SW63 reads 1. Q19 releases the latch, the bars fall closed and SW63 returns to 0. A ball that strikes the closed bars from the front pulses SW57. With the bars up a ball can enter the hole; once they fall it is locked behind them and holds SW58 at 1, and a hit on the bars lets go of SW58 for a moment. Raising the bars frees the ball.",
       "id": "mechanism.jail-bars",
       "kind": "toy",
       "label": "Ace-in-the-Hole jail bars and latch",
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "vpx.script.wpt-known-working"
+          "manual.stern-wpt-2006-assembly",
+          "vpx.script.wpt-known-working",
+          "runtime.wpt-140a-switch-sweep"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.57-jail-bars-bash",
@@ -6046,16 +6627,18 @@
       "actuators": [
         "coil.20-left-ramp-up-post"
       ],
-      "behavior": "Q20 raises a post on the left steel ramp to affect ball routing. The left-ramp made opto is designated SW54 in the grid and ramp drawing, but a separate transfer-trough drawing and two script handlers also claim 54. The exact number and sensing point need physical continuity or ROM diagnostic/firmware proof before final wiring.",
+      "behavior": "A ball shot up the left ramp passes the beam SW54 on the ramp's hood, turns round and returns on the left wire ramp. While Q20 is driven its post stands in the wire ramp and stops the ball there; when the drive ends the post drops and the ball rolls on.",
       "id": "mechanism.left-ramp",
       "kind": "diverter",
       "label": "Reverse-O-Matic left ramp and up post",
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "vpx.script.wpt-known-working"
+          "manual.stern-wpt-2006-assembly",
+          "vpx.script.wpt-known-working",
+          "runtime.wpt-140a-switch-sweep"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "sensors": [
         "switch.54-left-ramp-made"
@@ -6065,20 +6648,23 @@
       "actuators": [
         "coil.32-right-ramp-down-post"
       ],
-      "behavior": "A ball enters past SW9 and clears the right-ramp made opto SW52. Q32 operates the down-post ball stop; the post must actually alter ball containment and return to its default state after the drive ends.",
+      "behavior": "A ball enters the right steel ramp through the gate SW9, breaks the beam SW52 and reaches the upper playfield. While Q32 is driven its post, which hangs from the back panel, stands in the ramp and holds the ball before the upper playfield; when the drive ends the post lifts and the ball rolls on. A ball that leaves the upper playfield by the right wire ramp passes the gate SW53.",
       "id": "mechanism.right-ramp",
       "kind": "gate",
       "label": "Right ramp down post",
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "vpx.script.wpt-known-working"
+          "manual.stern-wpt-2006-assembly",
+          "vpx.script.wpt-known-working",
+          "runtime.wpt-140a-switch-sweep"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.9-right-ramp-enter",
-        "switch.52-right-ramp-made"
+        "switch.52-right-ramp-made",
+        "switch.53-upper-playfield-exit"
       ]
     },
     {
@@ -6095,9 +6681,10 @@
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
+          "manual.stern-wpt-2006-assembly",
           "vpx.script.wpt-known-working"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": []
     },
@@ -6107,16 +6694,18 @@
         "coil.18-right-slingshot",
         "coil.21-bumper-eject"
       ],
-      "behavior": "Each slingshot has two physical leaf contacts feeding one matrix address and its own Q17/Q18 coil. The separate eject popper captures a ball on SW49 then fires Q21 through the step-up board; its high-side feed is 50 V, unlike neighboring low-power drivers.",
+      "behavior": "Each slingshot has two blade switches on one matrix address, SW26 left and SW27 right, and the ROM fires Q17 or Q18. The eject hole at the bumpers is separate: a ball in it holds SW49, and Q21, fed with 50 V through a step-up board, kicks it out.",
       "id": "mechanism.slings-and-eject",
       "kind": "kicker",
       "label": "Slingshots and eject popper",
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "vpx.script.wpt-known-working"
+          "manual.stern-wpt-2006-assembly",
+          "vpx.script.wpt-known-working",
+          "runtime.wpt-140a-switch-sweep"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.26-left-slingshot",
@@ -6321,6 +6910,7 @@
       "label": "Left VUK",
       "physical": {
         "location": "backpanel",
+        "notes": "The place is the up-kicker's opening in the back panel, where the ball rests above the coil and leaves the tube; coil Q4 and switches 55 and 56 belong to this one assembly. Placement: along the panel where the sight lines of 3 photographs of one machine meet, on the panel's face as the plan draws it; the plan of the coil location page (PDF 11) puts it 0.004 away along the panel, and with every read and lens at its worst they stay within 0.010.",
         "part_number": "090-5044-ND",
         "quantity": 1
       },
@@ -6328,19 +6918,31 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "runtime.wpt-140a-coil-test"
+          "runtime.wpt-140a-coil-test",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.coil-4.effect",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.296,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM I/O Power Driver",
@@ -6790,6 +7392,7 @@
       "label": "Jail up",
       "physical": {
         "location": "backpanel",
+        "notes": "Raises the bars; they stay up on their latch. The place is the middle of the two bars; the assembly's coils and its three opto switches share it. Placement: along the panel where the sight lines of 4 photographs of one machine meet, on the panel's face as the plan draws it; the plan of the coil location page (PDF 11) puts it 0.001 away along the panel, and with every read and lens at its worst they stay within 0.003.",
         "part_number": "090-5044-ND",
         "quantity": 1
       },
@@ -6797,19 +7400,33 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "runtime.wpt-140a-coil-test"
+          "runtime.wpt-140a-coil-test",
+          "manual.stern-wpt-2006-assembly",
+          "vpx.script.wpt-known-working",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.coil-12.effect",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.503,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM I/O Power Driver",
@@ -6898,7 +7515,7 @@
       "label": "Upper playfield right flipper",
       "physical": {
         "location": "playfield",
-        "notes": "The factory drawing (World_Poker_Tour_Manual.pdf PDF 11, printed DR.9) draws callout 14 without a leader, its label 0.098 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Placement: the centre of the retained table's UpRightFlipper; the drawing of the underside (PDF 125) puts it 0.003 away.",
         "part_number": "090-5030-ND",
         "quantity": 1
       },
@@ -6906,7 +7523,9 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "runtime.wpt-140a-coil-test"
+          "runtime.wpt-140a-coil-test",
+          "vpx.table.wpt-062018a",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
@@ -6917,9 +7536,10 @@
             "provenance": {
               "source_refs": [
                 "vpx.table.wpt-062018a",
-                "manual.stern-wpt-2006"
+                "manual.stern-wpt-2006",
+                "register.wpt.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6927,7 +7547,7 @@
             "y": 0.232111
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM I/O Power Driver",
@@ -6957,7 +7577,7 @@
       "label": "Left flipper",
       "physical": {
         "location": "playfield",
-        "notes": "The factory drawing (World_Poker_Tour_Manual.pdf PDF 11, printed DR.9) draws callout 15 without a leader, its label 0.165 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Placement: the centre of the retained table's LeftFlipper; a photograph of a stripped board puts it 0.006 away.",
         "part_number": "090-5032-ND",
         "quantity": 1
       },
@@ -6965,7 +7585,10 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "runtime.wpt-140a-coil-test"
+          "runtime.wpt-140a-coil-test",
+          "photos.wpt.2026-12-25",
+          "vpx.table.wpt-062018a",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
@@ -6976,9 +7599,11 @@
             "provenance": {
               "source_refs": [
                 "vpx.table.wpt-062018a",
-                "manual.stern-wpt-2006"
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6986,7 +7611,7 @@
             "y": 0.85172
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM I/O Power Driver",
@@ -7016,7 +7641,7 @@
       "label": "Right flipper",
       "physical": {
         "location": "playfield",
-        "notes": "The factory drawing (World_Poker_Tour_Manual.pdf PDF 11, printed DR.9) draws callout 16 without a leader, its label 0.078 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Placement: the centre of the retained table's RightFlipper; the drawing of the underside (PDF 125) puts it 0.002 away and a photograph of a stripped board puts it 0.003 away.",
         "part_number": "090-5032-ND",
         "quantity": 1
       },
@@ -7024,7 +7649,10 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "runtime.wpt-140a-coil-test"
+          "runtime.wpt-140a-coil-test",
+          "photos.wpt.2026-12-25",
+          "vpx.table.wpt-062018a",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
@@ -7035,9 +7663,11 @@
             "provenance": {
               "source_refs": [
                 "vpx.table.wpt-062018a",
-                "manual.stern-wpt-2006"
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -7045,7 +7675,7 @@
             "y": 0.85172
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM I/O Power Driver",
@@ -7195,6 +7825,7 @@
       "label": "Jail latch",
       "physical": {
         "location": "backpanel",
+        "notes": "Releases the latch, and the bars fall closed. The place is the middle of the two bars; the assembly's coils and its three opto switches share it. Placement: along the panel where the sight lines of 4 photographs of one machine meet, on the panel's face as the plan draws it; the plan of the coil location page (PDF 11) puts it 0.001 away along the panel, and with every read and lens at its worst they stay within 0.003.",
         "part_number": "090-5072-05",
         "quantity": 1
       },
@@ -7202,19 +7833,33 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "runtime.wpt-140a-coil-test"
+          "runtime.wpt-140a-coil-test",
+          "manual.stern-wpt-2006-assembly",
+          "vpx.script.wpt-known-working",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.coil-19.effect",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.503,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM I/O Power Driver",
@@ -7244,6 +7889,7 @@
       "label": "Left ramp up post",
       "physical": {
         "location": "playfield",
+        "notes": "Raises the post into the left wire ramp while it is driven and drops it when the drive ends.",
         "part_number": "090-5034-ND",
         "quantity": 1
       },
@@ -7251,7 +7897,8 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "runtime.wpt-140a-coil-test"
+          "runtime.wpt-140a-coil-test",
+          "vpx.script.wpt-known-working"
         ],
         "status": "validated"
       },
@@ -7480,7 +8127,7 @@
       "kind": "coil",
       "label": "Optional coil",
       "physical": {
-        "notes": "Factory chart calls Q24 an optional 5 V coil channel; no fitted device is established."
+        "notes": "The factory chart calls Q24 an optional 5 V coil. Other S.A.M. manuals name the same channel a coin meter; no playfield device of this machine uses it, and the ROM's coil test skips it."
       },
       "provenance": {
         "source_refs": [
@@ -7488,6 +8135,20 @@
           "pinmame.core.8371478a7640"
         ],
         "status": "validated"
+      },
+      "roles": [
+        "cabinet.coin-meter"
+      ],
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.stern-wpt-2006",
+            "runtime.wpt-140a-coil-test"
+          ],
+          "status": "validated"
+        },
+        "reason": "cabinet_or_service",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "SAM I/O Power Driver",
@@ -7576,6 +8237,7 @@
       "label": "Backpanel flasher 1 left",
       "physical": {
         "location": "backpanel",
+        "notes": "The place is the dome on the back panel. Placement: along the panel where the sight lines of 2 photographs of one machine meet, on the panel's face as the plan draws it; the plan of the coil location page (PDF 11) puts it 0.001 away along the panel, and with every read and lens at its worst they stay within 0.010.",
         "part_number": "165-5000-89",
         "quantity": 1
       },
@@ -7583,19 +8245,31 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "runtime.wpt-140a-coil-test"
+          "runtime.wpt-140a-coil-test",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.coil-26.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.136,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM I/O Power Driver",
@@ -7625,6 +8299,7 @@
       "label": "Backpanel flasher 2",
       "physical": {
         "location": "backpanel",
+        "notes": "The place is the dome on the back panel. Placement: along the panel where the sight lines of 2 photographs of one machine meet, on the panel's face as the plan draws it; the plan of the coil location page (PDF 11) puts it 0.001 away along the panel, and with every read and lens at its worst they stay within 0.016.",
         "part_number": "165-5000-89",
         "quantity": 1
       },
@@ -7632,19 +8307,31 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "runtime.wpt-140a-coil-test"
+          "runtime.wpt-140a-coil-test",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.coil-27.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.293,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM I/O Power Driver",
@@ -7674,6 +8361,7 @@
       "label": "Backpanel flasher 3",
       "physical": {
         "location": "backpanel",
+        "notes": "The place is the dome on the back panel. Placement: along the panel where the sight lines of 3 photographs of one machine meet, on the panel's face as the plan draws it; the plan of the coil location page (PDF 11) puts it 0.001 away along the panel, and with every read and lens at its worst they stay within 0.004.",
         "part_number": "165-5000-89",
         "quantity": 1
       },
@@ -7681,19 +8369,31 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "runtime.wpt-140a-coil-test"
+          "runtime.wpt-140a-coil-test",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.coil-28.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.391,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM I/O Power Driver",
@@ -7723,6 +8423,7 @@
       "label": "Backpanel flasher 4",
       "physical": {
         "location": "backpanel",
+        "notes": "The place is the dome on the back panel. Placement: along the panel where the sight lines of 3 photographs of one machine meet, on the panel's face as the plan draws it; the plan of the coil location page (PDF 11) puts it 0.002 away along the panel, and with every read and lens at its worst they stay within 0.014.",
         "part_number": "165-5000-89",
         "quantity": 1
       },
@@ -7730,19 +8431,31 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "runtime.wpt-140a-coil-test"
+          "runtime.wpt-140a-coil-test",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.coil-29.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.637,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM I/O Power Driver",
@@ -7772,6 +8485,7 @@
       "label": "Backpanel flasher 5 right",
       "physical": {
         "location": "backpanel",
+        "notes": "The place is the dome on the back panel. Placement: along the panel where the sight lines of 3 photographs of one machine meet, on the panel's face as the plan draws it; the plan of the coil location page (PDF 11) puts it 0.001 away along the panel, and with every read and lens at its worst they stay within 0.011.",
         "part_number": "165-5000-89",
         "quantity": 1
       },
@@ -7779,19 +8493,31 @@
         "source_refs": [
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
-          "runtime.wpt-140a-coil-test"
+          "runtime.wpt-140a-coil-test",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.coil-30.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.859,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM I/O Power Driver",
@@ -7880,7 +8606,8 @@
       "label": "Right ramp down post",
       "physical": {
         "location": "backpanel",
-        "notes": "Assembly sheet p.118 names a 25-1240 coil / 090-5034-ND, but the coil chart p.10 and board diagram p.123 print 26-1200 / 090-5044-ND. Physical coil fitment is unresolved. Board p.123 and ROM diagnostic independently show orange 20 V feed; p.10's brown feed is a chart error.",
+        "notes": "Assembly sheet p.118 names a 25-1240 coil / 090-5034-ND, but the coil chart p.10 and board diagram p.123 print 26-1200 / 090-5044-ND, the part number kept here. Either coil moves the same post from the same output. Board p.123 and ROM diagnostic independently show orange 20 V feed; p.10's brown feed is a chart error. The coil stands under the grey cover on the back panel. The place is its assembly on the panel's face; the tip of its post drops into the right ramp in front of it, at y 0.094 on the photographs and 0.087 on the plan. Placement: along the panel where the sight lines of 3 photographs of one machine meet, on the panel's face as the plan draws it; the plan of the coil location page (PDF 11) puts it 0.007 away along the panel, and with every read and lens at its worst they stay within 0.016.",
+        "part_number": "090-5044-ND",
         "quantity": 1
       },
       "provenance": {
@@ -7888,19 +8615,31 @@
           "manual.stern-wpt-2006",
           "pinmame.core.8371478a7640",
           "runtime.wpt-140a-coil-test",
-          "manual.stern-wpt-2006-assembly"
+          "manual.stern-wpt-2006-assembly",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
-        "status": "conflicted"
+        "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.coil-32.effect",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "effect",
+            "space": "playfield",
+            "x": 0.711,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM I/O Power Driver",
@@ -9027,6 +9766,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.start"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9074,6 +9816,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.tournament-start"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -9111,13 +9856,38 @@
       "kind": "lamp",
       "label": "Deal again",
       "physical": {
+        "notes": "The place is the round Deal Again insert in front of the flippers. Placement: measured on the archived table's picture of the drilled playfield; the drawing of the underside (PDF 125) puts it 0.001 away and a photograph of a stripped board puts it 0.001 away.",
         "part_number": "165-5002-00",
         "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "vpx.table.wpt-archive",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.lamp-3.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.45,
+            "y": 0.86
+          }
         ],
         "status": "validated"
       },
@@ -12739,25 +13509,38 @@
       "kind": "lamp",
       "label": "Pop standup 1",
       "physical": {
+        "notes": "The place is the bulb on the back panel. Placement: along the panel where the sight lines of 4 photographs of one machine meet, on the panel's face as the plan draws it; the plan of the coil location page (PDF 11) puts it 0.001 away along the panel, and with every read and lens at its worst they stay within 0.003.",
         "part_number": "165-503-05-HF",
         "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.lamp-67.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.374,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM I/O Power Driver lamp matrix",
@@ -12786,25 +13569,38 @@
       "kind": "lamp",
       "label": "Pop standup 2",
       "physical": {
+        "notes": "The place is the bulb on the back panel. Placement: along the panel where the sight lines of 4 photographs of one machine meet, on the panel's face as the plan draws it; the plan of the coil location page (PDF 11) puts it 0.001 away along the panel, and with every read and lens at its worst they stay within 0.003.",
         "part_number": "165-503-05-HF",
         "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.lamp-68.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.439,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM I/O Power Driver lamp matrix",
@@ -13175,25 +13971,38 @@
       "kind": "lamp",
       "label": "Pop standup 3",
       "physical": {
+        "notes": "The place is the bulb on the back panel. Placement: along the panel where the sight lines of 3 photographs of one machine meet, on the panel's face as the plan draws it; the plan of the coil location page (PDF 11) puts it 0.002 away along the panel, and with every read and lens at its worst they stay within 0.005.",
         "part_number": "165-503-05-HF",
         "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.lamp-75.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.505,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM I/O Power Driver lamp matrix",
@@ -13222,25 +14031,38 @@
       "kind": "lamp",
       "label": "Pop standup 4",
       "physical": {
+        "notes": "The place is the bulb on the back panel. Placement: along the panel where the sight lines of 4 photographs of one machine meet, on the panel's face as the plan draws it; the plan of the coil location page (PDF 11) puts it 0.002 away along the panel, and with every read and lens at its worst they stay within 0.006.",
         "part_number": "165-503-05-HF",
         "quantity": 1
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
         ],
         "status": "validated"
       },
       "spatial": {
-        "provenance": {
-          "source_refs": [
-            "manual.stern-wpt-2006"
-          ],
-          "status": "validated"
-        },
-        "reason": "cabinet_or_service",
-        "status": "not_applicable"
+        "placements": [
+          {
+            "id": "placement.lamp-76.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.569,
+            "y": 0.057
+          }
+        ],
+        "status": "validated"
       },
       "wiring": {
         "board": "SAM I/O Power Driver lamp matrix",
@@ -21774,12 +22596,501 @@
       "kind": "gi",
       "label": "Aggregate general illumination",
       "physical": {
-        "notes": "Factory manual has four separately wired GI circuits and variable production bulb quantity; LibPinMAME exposes one aggregate address only."
+        "notes": "One public address stands for all four circuits of the manual (PDF p.125): J15-P6 to P1, upper playfield, emitters 1-6; J15-P7 to P2, left edge and lower right flipper, emitters 7-18; J15-P9 to P4, lower right playfield, emitters 19-24; J15-P8 to P3, back panel, emitters 25-31 from left to right. The last circuit also feeds two bulbs in a United States coin door (three in a European one), which are not placed. The manual says that the quantities may change during production.",
+        "part_number": "#44",
+        "quantity": 31
       },
       "provenance": {
         "source_refs": [
           "manual.stern-wpt-2006",
-          "pinmame.core.8371478a7640"
+          "pinmame.core.8371478a7640",
+          "vpx.table.wpt-archive",
+          "photos.wpt.2026-12-25",
+          "register.wpt.2026-12-25"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "placement.gi-1.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.05,
+            "y": 0.077
+          },
+          {
+            "id": "placement.gi-2.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.892,
+            "y": 0.065
+          },
+          {
+            "id": "placement.gi-3.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.766,
+            "y": 0.11
+          },
+          {
+            "id": "placement.gi-4.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.504,
+            "y": 0.254
+          },
+          {
+            "id": "placement.gi-5.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.611,
+            "y": 0.26
+          },
+          {
+            "id": "placement.gi-6.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.622,
+            "y": 0.23
+          },
+          {
+            "id": "placement.gi-7.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.049,
+            "y": 0.208
+          },
+          {
+            "id": "placement.gi-8.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.089,
+            "y": 0.299
+          },
+          {
+            "id": "placement.gi-9.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.038,
+            "y": 0.374
+          },
+          {
+            "id": "placement.gi-10.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.038,
+            "y": 0.453
+          },
+          {
+            "id": "placement.gi-11.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.033,
+            "y": 0.633
+          },
+          {
+            "id": "placement.gi-12.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.184,
+            "y": 0.732
+          },
+          {
+            "id": "placement.gi-13.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.207,
+            "y": 0.767
+          },
+          {
+            "id": "placement.gi-14.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.15,
+            "y": 0.81
+          },
+          {
+            "id": "placement.gi-15.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.217,
+            "y": 0.83
+          },
+          {
+            "id": "placement.gi-16.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.696,
+            "y": 0.768
+          },
+          {
+            "id": "placement.gi-17.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.689,
+            "y": 0.831
+          },
+          {
+            "id": "placement.gi-18.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.755,
+            "y": 0.811
+          },
+          {
+            "id": "placement.gi-19.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.894,
+            "y": 0.687
+          },
+          {
+            "id": "placement.gi-20.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.893,
+            "y": 0.715
+          },
+          {
+            "id": "placement.gi-21.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.893,
+            "y": 0.743
+          },
+          {
+            "id": "placement.gi-22.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.893,
+            "y": 0.772
+          },
+          {
+            "id": "placement.gi-23.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.895,
+            "y": 0.8
+          },
+          {
+            "id": "placement.gi-24.emitter",
+            "provenance": {
+              "source_refs": [
+                "vpx.table.wpt-archive",
+                "manual.stern-wpt-2006",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.718,
+            "y": 0.733
+          },
+          {
+            "id": "placement.gi-25.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.087,
+            "y": 0.057
+          },
+          {
+            "id": "placement.gi-26.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.182,
+            "y": 0.057
+          },
+          {
+            "id": "placement.gi-27.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.27,
+            "y": 0.057
+          },
+          {
+            "id": "placement.gi-28.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.363,
+            "y": 0.057
+          },
+          {
+            "id": "placement.gi-29.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.63,
+            "y": 0.057
+          },
+          {
+            "id": "placement.gi-30.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.811,
+            "y": 0.057
+          },
+          {
+            "id": "placement.gi-31.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.stern-wpt-2006",
+                "photos.wpt.2026-12-25",
+                "register.wpt.2026-12-25"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.902,
+            "y": 0.057
+          }
         ],
         "status": "validated"
       }
@@ -21797,7 +23108,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/stern/world-poker-tour-2006-manual-tables.md",
           "reviewed": false,
-          "sha256": "d8af5287f1a2ac0a848d4c684183be6dca1529364261678ffc417f3a47234211",
+          "sha256": "4dff00e707a24e86edebceec936effbcf91f4d9b6f59e2b70c224027a63f60c0",
           "transcribed_by": "candidate pass; curator correction"
         },
         {
@@ -21806,7 +23117,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/stern/world-poker-tour-2006-coil-diagnostic.md",
           "reviewed": true,
-          "sha256": "e261171c45cc215ed4e7aa6eec4913971f1bee0d90a819a96f6d97380380e77d",
+          "sha256": "35a5483f4998f9ca59d3c335d10635f12c5e31abd68bc03bbbec53f6740235a9",
           "transcribed_by": "curator"
         },
         {
@@ -21815,7 +23126,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/stern/world-poker-tour-2006-mini-displays.md",
           "reviewed": true,
-          "sha256": "99aa27927df226e13938f7e79f49ac75cda4a2c55142ef5f8f6bf072932bef1a",
+          "sha256": "c9ca52ddb112d1fc7df68d0ecbb642a6eeea6c328b0637aa57d7dd1f7d2abbed",
           "transcribed_by": "curator"
         },
         {
@@ -21824,14 +23135,14 @@
           "method": "mixed",
           "path": "evidence/excerpts/stern/world-poker-tour-2006-manual-errata.md",
           "reviewed": true,
-          "sha256": "0116202175f73c1efdd87c9e6ce1881ad0293cb5119783f0c0abf8e396712f75",
+          "sha256": "d5901a402aab892ba5b0380b2c27913db7014ca45440bfa00d4e0e78154b515d",
           "transcribed_by": "curator"
         }
       ],
       "id": "manual.stern-wpt-2006",
       "kind": "manual",
       "license": "NOASSERTION",
-      "locator": "PDF pp. 6-11, 123, 125-126, 129, 166-167 and 179; printed DR.4-9 and Sec.5 Ch.1-4",
+      "locator": "PDF pp. 6-11, 113, 123, 125-126, 129, 164, 166-167 and 179; printed DR.4-9 and Sec.5 Ch.1-4",
       "sha256": "4cf31702805e75d37aef1c0c1624426000fec6cabf71a47e27691f5d5f8b6d01",
       "uri": "https://sternpinball.com/wp-content/uploads/2018/11/World_Poker_Tour_Manual.pdf"
     },
@@ -21844,14 +23155,23 @@
           "method": "mixed",
           "path": "evidence/excerpts/stern/world-poker-tour-2006-mechanisms.md",
           "reviewed": false,
-          "sha256": "1e862a0fec667ba517b05a5e6b1ce5d22afdd897e9fc09bcddfbb3edf730ca35",
+          "sha256": "fd24168763f2f631d89d404e895238f2420ff303fde72db12ef2bec9a6d4e787",
           "transcribed_by": "candidate pass; curator correction"
+        },
+        {
+          "id": "wpt-switch-parts-and-opto-wiring",
+          "locator": "PDF pp.74, 90-91, 104-105, 113-119 and 164",
+          "method": "mixed",
+          "path": "evidence/excerpts/stern/world-poker-tour-2006-switch-parts-and-opto-wiring.md",
+          "reviewed": true,
+          "sha256": "8529a32ff064df86472db353cbee9ba0e336cd1fbefcd790d32b5ee8eb7cdcf2",
+          "transcribed_by": "curator"
         }
       ],
       "id": "manual.stern-wpt-2006-assembly",
       "kind": "manual",
       "license": "NOASSERTION",
-      "locator": "PDF pp.98-119, printed Sec.4 Ch.2 pp.74-93",
+      "locator": "PDF pp.74 and 90-119, printed Sec.4 Ch.1 p.50 and Ch.2 pp.66-93",
       "sha256": "4cf31702805e75d37aef1c0c1624426000fec6cabf71a47e27691f5d5f8b6d01",
       "uri": "https://sternpinball.com/wp-content/uploads/2018/11/World_Poker_Tour_Manual.pdf"
     },
@@ -21863,7 +23183,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/stern/world-poker-tour-2006-script-and-core.md",
           "reviewed": true,
-          "sha256": "cc7488c8bab68c6be26b9acc5eca8ab89342cc5a8a337ae0c07543d048f5dfa7",
+          "sha256": "cfab757a0291a34f956938e4de0df6e28b634b6e1b7ec4b06a0155f98c7b82f7",
           "transcribed_by": "curator"
         },
         {
@@ -21872,7 +23192,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/stern/world-poker-tour-2006-mini-displays.md",
           "reviewed": true,
-          "sha256": "99aa27927df226e13938f7e79f49ac75cda4a2c55142ef5f8f6bf072932bef1a",
+          "sha256": "c9ca52ddb112d1fc7df68d0ecbb642a6eeea6c328b0637aa57d7dd1f7d2abbed",
           "transcribed_by": "curator"
         }
       ],
@@ -21898,7 +23218,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/stern/world-poker-tour-2006-script-and-core.md",
           "reviewed": true,
-          "sha256": "cc7488c8bab68c6be26b9acc5eca8ab89342cc5a8a337ae0c07543d048f5dfa7",
+          "sha256": "cfab757a0291a34f956938e4de0df6e28b634b6e1b7ec4b06a0155f98c7b82f7",
           "transcribed_by": "curator"
         }
       ],
@@ -21929,7 +23249,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/stern/world-poker-tour-2006-mini-displays.md",
           "reviewed": true,
-          "sha256": "99aa27927df226e13938f7e79f49ac75cda4a2c55142ef5f8f6bf072932bef1a",
+          "sha256": "c9ca52ddb112d1fc7df68d0ecbb642a6eeea6c328b0637aa57d7dd1f7d2abbed",
           "transcribed_by": "curator"
         }
       ],
@@ -21949,7 +23269,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/stern/world-poker-tour-2006-script-and-core.md",
           "reviewed": true,
-          "sha256": "cc7488c8bab68c6be26b9acc5eca8ab89342cc5a8a337ae0c07543d048f5dfa7",
+          "sha256": "cfab757a0291a34f956938e4de0df6e28b634b6e1b7ec4b06a0155f98c7b82f7",
           "transcribed_by": "curator"
         }
       ],
@@ -21976,7 +23296,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/stern/world-poker-tour-2006-coil-diagnostic.md",
           "reviewed": true,
-          "sha256": "e261171c45cc215ed4e7aa6eec4913971f1bee0d90a819a96f6d97380380e77d",
+          "sha256": "35a5483f4998f9ca59d3c335d10635f12c5e31abd68bc03bbbec53f6740235a9",
           "transcribed_by": "curator"
         }
       ],
@@ -21986,6 +23306,43 @@
       "revision": "8371478a7640f1896dcdf565aed340dc5df989ba",
       "sha256": "1b31464a14146bdb93f0afa7999cd42e61a3ee725f8a72d260e1ca458489800a",
       "uri": "external:review-artifacts/stern.world-poker-tour.2006/session-20260930/wpt-coil-diagnostic-pinned-frames-run.json"
+    },
+    {
+      "excerpts": [
+        {
+          "id": "wpt-switch-sweep-readings",
+          "locator": "the reading and the digest of each cited frame",
+          "method": "manual",
+          "path": "tools/seeds/stern/world-poker-tour-2006-switch-sweep.json",
+          "reviewed": true,
+          "sha256": "bf134c28abd38104cae7869d000fb8ebb20a2fde8cfc28ac5abe1cb1d0f68d39",
+          "transcribed_by": "curator"
+        }
+      ],
+      "id": "runtime.wpt-140a-switch-sweep",
+      "kind": "service_diagnostic",
+      "locator": "Fresh wpt_140a ROM Switch Test on the pinned native DLL SHA-256 ddee814f9dd321d03f7e6978f93096fe830e029e61d0399846e7e44428b7ce4e: each of the 60 matrix switches in use held at public level 1 while the DMD prints its name, number and wires; committed scenario SHA-256 54a492c4e656a5712a104465be675aa518d9c54e02ec192c065bdd23327260db",
+      "revision": "8371478a7640f1896dcdf565aed340dc5df989ba",
+      "sha256": "ca1c44f2f70bbb30c5970b2bdb34f5900ff066c76ad41c1eda197548e28b6eab",
+      "uri": "external:review-artifacts/stern.world-poker-tour.2006/session-20261225/runs/wpt-switch-sweep-run.json"
+    },
+    {
+      "attribution": "Pinside forum members, the photographs' owners",
+      "id": "photos.wpt.2026-12-25",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Four photographs of one machine from above with its glass off (Pinside post 2148929), a stripped board (post 4346443) and a back panel from behind (post 7445566), each with its URL, time and digest in pictures/index.json; the crops and both blind readings of every part are retained beside them.",
+      "sha256": "0e2c39db11082ad9044d1b10dc2ca0448c8a9f6aae10e9ebff034dad66f2b76d",
+      "uri": "external:review-artifacts/stern.world-poker-tour.2006/session-20261225"
+    },
+    {
+      "attribution": "PinMAME game definitions contributors",
+      "id": "register.wpt.2026-12-25",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Playfield register of the archived table's board picture, the manual's drawings (PDF pp.7, 9, 11, 125) and the photographs (tools/world_poker_tour_register.py; camera seed tools/seeds/stern/world-poker-tour-2006-cameras.json, SHA-256 9aaa11818b9b8e35d1229cdf59fa8028e9978e22a77c45bb41b6cd6fe8fb8d9c)",
+      "sha256": "8e82be61c9d0014cb1c789ff88828e154ba8895357b7c99249b55714c48c6f58",
+      "uri": "internal:tools/seeds/stern/world-poker-tour-2006-register.json"
     },
     {
       "attribution": "Stern Pinball",
@@ -22033,7 +23390,7 @@
       "kind": "human_review",
       "license": "NOASSERTION",
       "locator": "2026-10-01 factory location-drawing callout check of DR.5/DR.7/DR.9 (PDF pp.7, 9, 11): every numbered box transcribed independently on the retained 200 dpi renders, verifier corrections recorded with their reasons, per-page control and callout fits; a table placement whose own box lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). Reads, overlays and generator are retained under review-artifacts with a pinned manifest.",
-      "sha256": "ab5abc336d2719243c69bc315de13661485a58a62d5d332e0f41d87a596c833c",
+      "sha256": "c3f2545ff8adcd59df3fa7805e6ae3724a2de2c8acfb8deffec4fb87ca539b0d",
       "uri": "internal:tools/seeds/stern/world-poker-tour-2006-callouts.json"
     },
     {
@@ -22065,7 +23422,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/stern/world-poker-tour-2006-manual-errata.md",
           "reviewed": true,
-          "sha256": "0116202175f73c1efdd87c9e6ce1881ad0293cb5119783f0c0abf8e396712f75",
+          "sha256": "d5901a402aab892ba5b0380b2c27913db7014ca45440bfa00d4e0e78154b515d",
           "transcribed_by": "curator"
         }
       ],
@@ -22085,7 +23442,7 @@
           "method": "mixed",
           "path": "evidence/excerpts/stern/world-poker-tour-2006-manual-errata.md",
           "reviewed": true,
-          "sha256": "0116202175f73c1efdd87c9e6ce1881ad0293cb5119783f0c0abf8e396712f75",
+          "sha256": "d5901a402aab892ba5b0380b2c27913db7014ca45440bfa00d4e0e78154b515d",
           "transcribed_by": "curator"
         }
       ],

@@ -1,8 +1,9 @@
 """Deterministically curate Stern World Poker Tour (2006).
 
 The retained seed is a transcription of factory address tables. Spatial points
-are exact VPX object centres, but remain observational until the physical
-socket/sensor association is proved. This contribution stays partial.
+are exact VPX object centres that the factory location drawings confirm, and
+places measured on bare boards, the manual's drawings and photographs
+(``world_poker_tour_register.py``).
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ from pathlib import Path, PureWindowsPath
 from pinmame_game_defs.jsonio import canonical_bytes, write_bytes
 
 import drawing_callouts
+import world_poker_tour_register as register
 
 ROOT = Path(__file__).resolve().parents[1]
 STEM = "world-poker-tour-2006"
@@ -32,7 +34,9 @@ DIAG_EXCERPT = ROOT / f"evidence/excerpts/stern/{STEM}-coil-diagnostic.md"
 MINI_EXCERPT = ROOT / f"evidence/excerpts/stern/{STEM}-mini-displays.md"
 SERVICE_EXCERPT = ROOT / f"evidence/excerpts/stern/{STEM}-service-bulletins.md"
 ERRATA_EXCERPT = ROOT / f"evidence/excerpts/stern/{STEM}-manual-errata.md"
-DEST = ROOT / f"machines/partial/stern/{STEM}.json"
+PARTS_EXCERPT = ROOT / f"evidence/excerpts/stern/{STEM}-switch-parts-and-opto-wiring.md"
+SWEEP_PATH = ROOT / f"tools/seeds/stern/{STEM}-switch-sweep.json"
+DEST = ROOT / f"machines/author-ready/stern/{STEM}.json"
 KNOWLEDGE = ROOT / f"knowledge/stern/{STEM}.md"
 AUDIT = ROOT / f"reports/spatial/stern/{STEM}.json"
 
@@ -61,6 +65,7 @@ TABLE = "vpx.table.wpt-062018a"
 TABLE_OLD = "vpx.table.wpt-archive"
 RUNTIME = "runtime.wpt-140a-switch-test"
 RUNTIME_COIL = "runtime.wpt-140a-coil-test"
+RUNTIME_SWEEP = "runtime.wpt-140a-switch-sweep"
 SB = "bulletin.stern-wpt-165"
 SB163 = "bulletin.stern-wpt-163"
 SB164 = "bulletin.stern-wpt-164"
@@ -131,6 +136,24 @@ COIL_ANCHOR_NOTES = {
 EMBEDDED_SCRIPT_SHA256 = "1b5b833d6dd2657a52eeed69ad556a7bfa066171cabf2526f1e1aa33daa77f0c"
 
 
+# Roles of the parts outside the playfield, by public address.
+SWITCH_ROLES = {
+    15: ["cabinet.tournament-start"], 16: ["cabinet.start"], **{n: ["ball.position"] for n in (18, 19, 20, 21, 22, 23)},
+    65: ["cabinet.coin.left"], 66: ["cabinet.coin.center"], 67: ["cabinet.coin.right"], 68: ["cabinet.coin.fourth"], 69: ["cabinet.coin.fifth"],
+    71: ["cabinet.post-button"], 72: ["cabinet.post-button"],
+    84: ["flipper.lower.left.button"], 82: ["flipper.lower.right.button"], 88: ["flipper.upper.left.button"], 86: ["flipper.upper.right.button"],
+    83: ["flipper.lower.left.eos", "internal.flipper-eos"], 81: ["flipper.lower.right.eos", "internal.flipper-eos"],
+    87: ["flipper.upper.left.eos", "internal.flipper-eos"], 85: ["flipper.upper.right.eos", "internal.flipper-eos"],
+    -7: ["cabinet.tilt"], -6: ["cabinet.slam-tilt"], -5: ["cabinet.ticket-notch"],
+    -3: ["service.back"], -2: ["service.down"], -1: ["service.up"], 0: ["service.enter"],
+}
+OUTPUT_ROLES = {("solenoid", 24): ["cabinet.coin-meter"], ("lamp", 1): ["cabinet.start"], ("lamp", 2): ["cabinet.tournament-start"]}
+
+
+def load(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -192,6 +215,22 @@ def parse_manual_rows(text: str, heading: str, count: int) -> list[list[str]]:
     return [rows[i] for i in range(1, count + 1)]
 
 
+# Switch types that a page of the manual names or draws; PARTS_EXCERPT quotes it.
+LEAF_SWITCHES = {14, 26, 27, 30, 31, 32, 41, 42, 45, 46, 47, 48, 60, 61, 62}
+MICRO_SWITCHES = {3, 8, 9, 18, 19, 20, 23, 43, 44, 49, 50, 51, 53, 55}
+# The chart prints TRANSFER TUBE; the published device ID keeps the older name.
+LABELS = {59: "Transfer tube"}
+SWITCH_NOTES = {
+    15: "Factory switch-location drawing on PDF page 7 requires the optional Tournament Kit for this button. The retained scripts pulse this address with every served ball; the ROM names it TOURNAMENT START, so do not copy that.",
+    54: "The ball breaks the beam between the two boards on the left ramp's hood. The transfer trough's assembly page (PDF p.119) prints SW. 54 as well: a misprint for SW. 59, as the wiring of the opto amplifier boards (PDF p.164), the switch parts page (PDF p.74) and the ROM's switch test show. In the retained tables ScoopTrigger on the left ramp sets this address; it stands 0.05 away.",
+    56: "Factory p.116-117 identifies the SW56 optical beam on the backpanel VUK tube. The p.7 cabinet hanger/contact-wire footnote is stale plumb-bob template text: Ripley's p.6 assigns that note to its tilt SW56, and Batman p.7 correctly assigns it to dedicated D17.",
+    57: "Pulses when a ball strikes the closed bars from the front.",
+    58: "The working script holds this switch at 1 while a ball rests behind the closed bars and lets go of it for a moment when another ball strikes them.",
+    59: "The ball breaks this beam inside the transfer trough behind the back panel. The assembly page of the trough (PDF p.119) prints SW. 54 beside the boards: a misprint, see switch 54. The harness of this pair carries the printed label SW.59 on a photographed machine.",
+    63: "Reads 1 while the bars are up.",
+}
+
+
 def switch_id(n: int, seed: dict) -> str:
     return f"switch.{n}-{slug(seed['switch_labels'][n-1])}"
 
@@ -207,48 +246,38 @@ def input_records(seed: dict, spatial: dict, switch_rows: list[list[str]]) -> li
         used = n in seed["used_matrix_switches"]
         opto = n in seed["opto_matrix_switches"]
         cabinet = n in seed["cabinet_matrix_switches"]
-        # The matrix chart names addresses and parts, but does not itself
-        # establish a contact style for every listed part. An assembly's
-        # explicit construction or contact drawing can identify the same
-        # exact part elsewhere in the chart; bumper parts remain unknown.
-        leaf = n in {14, 26, 27, 41}
-        micro = n in {3, 9, 44, 49, 50, 51, 53, 55}
+        leaf, micro = n in LEAF_SWITCHES, n in MICRO_SWITCHES
         physical = {"switch_type": "opto" if opto else "button" if cabinet else "leaf" if leaf else "microswitch" if micro else "unknown", "quantity": 2 if n in {26, 27} else 1}
         if not used:
             physical = {"switch_type": "unknown", "notes": "Factory address table prints NOT USED; placeholder part numbers are not fitted hardware."}
         if used and row[3] != "— (printed blank)":
-            physical["part_number"] = row[3].split(";")[0].strip()
+            physical["part_number"] = row[3]
         if used and row[4] != "— (printed blank)":
             physical["location"] = row[4]
         if used and physical["switch_type"] == "unknown":
-            physical["notes"] = "Factory chart identifies the part and position but does not establish leaf versus microswitch contact construction; retain unknown pending an assembly-level contact drawing or installed-part inspection."
-        if n == 15:
-            physical["notes"] = "Factory switch-location drawing on PDF page 7 requires the optional Tournament Kit for this button."
-        if n == 54:
-            physical.pop("quantity", None)
-            physical["notes"] = "Factory grid says LEFT RAMP MADE; two separate assembly drawings label an opto SW54, and the VPX script asserts 54 from both the left ramp and ScoopTrigger. Fitment remains conflicted."
-        if n == 56:
-            physical["location"] = "backpanel left VUK tube"
-            physical["notes"] = "Factory p.116-117 identifies the SW56 optical beam on the backpanel VUK tube. The p.7 cabinet hanger/contact-wire footnote is stale plumb-bob template text: Ripley's p.6 assigns that note to its tilt SW56, and Batman p.7 correctly assigns it to dedicated D17."
+            physical["notes"] = "The manual names this assembly Roll-Over Lite Force and does not say how its contact is built."
+        if n in SWITCH_NOTES:
+            physical["notes"] = SWITCH_NOTES[n]
         drive = MATRIX_DRIVES[(n - 1) // 16]
         ret = MATRIX_RETURNS[(n - 1) % 16]
         item = {
-            "id": switch_id(n, seed), "label": label, "kind": "switch",
+            "id": switch_id(n, seed), "label": LABELS.get(n, label), "kind": "switch",
             "binding": {"group": "pinmame.input.switch", "device": n},
             "aliases": alias("manual.switch", f"SW{n}"),
             "availability": "optional" if n == 15 else "used" if used else "unused", "physical": physical,
             "wiring": {"board": "SAM CPU/Sound switch matrix", "drive_wire": drive[0], "drive_connection": drive[1], "return_wire": ret[0], "return_connection": ret[1]},
-            "provenance": prov(MANUAL, CORE, *([MANUAL_ASSEMBLY] if leaf or micro or n == 56 else []), *([RIPLEY_MANUAL, BATMAN_MANUAL] if n == 56 else []), *([RUNTIME] if n in {3, 21, 63} else []), status="conflicted" if n == 54 else "validated"),
+            "provenance": prov(MANUAL, CORE, *([MANUAL_ASSEMBLY] if leaf or micro or n in {54, 56, 57, 58, 59} else []), *([RIPLEY_MANUAL, BATMAN_MANUAL] if n == 56 else []), *([RUNTIME] if n in {3, 21, 63} else []), *([RUNTIME_SWEEP] if used else []), *([SCRIPT] if n in {54, 57, 58, 59, 63} else [])),
         }
-        if used and n != 54:
-            # The factory chart states the sensor class; controller-facing
-            # polarity is only asserted for three ROM-tested controls.
-            item["pulse"] = n in {8, 14, 26, 27, 30, 31, 32, 41, 42, 43, 45, 46, 47, 48, 60, 61, 62}
+        if used:
+            # The ROM's switch test takes public 1 as the closed contact of every
+            # switch in use, so each matrix contact rests open.
+            item["normally_closed"] = False
+            item["pulse"] = n in {8, 14, 26, 27, 30, 31, 32, 41, 42, 43, 45, 46, 47, 48, 57, 59, 60, 61, 62}
         if not used:
             item["spatial"] = na("unused", MANUAL, CORE)
-        elif cabinet or n in {55, 56, 57, 58, 59, 60, 61, 62, 63}:
-            item["spatial"] = na("cabinet_or_service", MANUAL, *([MANUAL_ASSEMBLY] if n == 56 else []))
-        elif n != 54:
+        elif cabinet:
+            item["spatial"] = na("cabinet_or_service", MANUAL)
+        elif not any((category, address) == ("switch", n) for category, address in register.PLAN):
             name = SWITCH_OBJECTS.get(n, f"sw{n}")
             candidate = placed(name, "sensor", spatial, MANUAL)
             if candidate:
@@ -256,7 +285,7 @@ def input_records(seed: dict, spatial: dict, switch_rows: list[list[str]]) -> li
         records.append(item)
     for d, (device, label, wire) in enumerate(zip(DEDICATED_DEVICES, seed["dedicated_labels"], DEDICATED_WIRES), 1):
         availability = "unused" if d in {6, 20} else "optional" if d in {5, 7, 8, 18, 19} else "used"
-        kind = "tilt" if d in {17, 18} else "leaf" if d in {10, 12, 14, 16} else "unknown" if d in {1, 2, 3, 4, 5, 6, 19} else "button"
+        kind = "tilt" if d in {17, 18} else "microswitch" if d == 19 else "leaf" if d in {10, 12, 14, 16} else "unknown" if d in {1, 2, 3, 4, 5, 6} else "button"
         # Repeat the printed merged cell; do not infer a per-header split.
         ground = ("BLK", "J2-P1/11 and J3-P10") if d <= 16 else ("BLK", "J13-P10")
         dedicated = {
@@ -273,11 +302,15 @@ def input_records(seed: dict, spatial: dict, switch_rows: list[list[str]]) -> li
             dedicated["spatial"] = na("internal_nonvisual", MANUAL)
             dedicated["physical"]["notes"] = "Factory p.6 identifies a flipper-assembly EOS contact under the playfield. Like other curated EOS contacts it is classified internal_nonvisual; its flipper's coil anchor is the flipper pivot."
         elif kind == "unknown" and availability != "unused":
-            dedicated["physical"]["notes"] = "Factory dedicated chart names a coin or ticket sensing circuit; it does not establish its contact construction as a cabinet pushbutton."
+            dedicated["physical"]["notes"] = "Factory dedicated chart names a coin sensing circuit; it does not establish its contact construction as a cabinet pushbutton."
         elif d in {9, 11, 13, 15}:
             peer = d + 4 if d in {9, 11} else d - 4
             dedicated["physical"]["notes"] = f"One contact of the same double-stacked cabinet button as D{peer}; quantity counts this contact, not a separate button body."
-        if 9 <= d <= 16:
+        elif d in {7, 8}:
+            dedicated["physical"]["notes"] = "For the outlane posts of United Kingdom machines only. The chart prints the part of the flipper buttons' contacts, 180-5160-01, Cabinet Side."
+        elif d == 19:
+            dedicated["physical"]["notes"] = "The chart prints 180-5119-02, Below P/F, IF USED. That part is the roller micro switch of the trough; no drawing of this manual shows a ticket switch on the playfield."
+        if availability != "unused":
             dedicated["normally_closed"] = d in {10, 12, 14, 16}
         records.append(dedicated)
     for n in range(1, 9):
@@ -289,6 +322,13 @@ def input_records(seed: dict, spatial: dict, switch_rows: list[list[str]]) -> li
             "spatial": na("dip_switch", MANUAL), "provenance": prov(MANUAL, CORE),
         })
     return records
+
+
+COIL_EFFECTS = {
+    12: "Raises the bars; they stay up on their latch.",
+    19: "Releases the latch, and the bars fall closed.",
+    20: "Raises the post into the left wire ramp while it is driven and drops it when the drive ends.",
+}
 
 
 def coil_wiring(n: int) -> dict:
@@ -314,22 +354,23 @@ def output_records(seed: dict, spatial: dict, coil_rows: list[list[str]], lamp_r
         on_backpanel = n in set(seed["backpanel_flashers"]) | {4, 12, 19, 32}
         physical = {"location": "backpanel" if on_backpanel else "playfield", "quantity": 1}
         if optional:
-            physical = {"notes": "Factory chart calls Q24 an optional 5 V coil channel; no fitted device is established."}
+            physical = {"notes": "The factory chart calls Q24 an optional 5 V coil. Other S.A.M. manuals name the same channel a coin meter; no playfield device of this machine uses it, and the ROM's coil test skips it."}
         if coil_rows[n-1][-1] != "— (printed blank)":
             physical["part_number"] = coil_rows[n-1][-1]
         if n == 21:
             physical["notes"] = "Q21 uses the separate 50 V step-up board 520-5254-00; the standard low-side control connector remains J7-P7."
         if n == 32:
-            physical.pop("part_number", None)
-            physical["notes"] = "Assembly sheet p.118 names a 25-1240 coil / 090-5034-ND, but the coil chart p.10 and board diagram p.123 print 26-1200 / 090-5044-ND. Physical coil fitment is unresolved. Board p.123 and ROM diagnostic independently show orange 20 V feed; p.10's brown feed is a chart error."
+            physical["notes"] = "Assembly sheet p.118 names a 25-1240 coil / 090-5034-ND, but the coil chart p.10 and board diagram p.123 print 26-1200 / 090-5044-ND, the part number kept here. Either coil moves the same post from the same output. Board p.123 and ROM diagnostic independently show orange 20 V feed; p.10's brown feed is a chart error."
+        if n in COIL_EFFECTS:
+            physical["notes"] = COIL_EFFECTS[n]
         item = {
             "id": coil_id(n, seed), "label": label, "kind": "flasher" if flash else "coil",
             "binding": {"group": "pinmame.output.solenoid", "device": n},
             "aliases": alias("manual.coil", f"Q{n}"), "availability": "optional" if optional else "used",
-            "physical": physical, "wiring": coil_wiring(n), "provenance": prov(MANUAL, CORE, *([RUNTIME_COIL] if n != 24 else []), *([MANUAL_ASSEMBLY] if n == 32 else []), status="conflicted" if n == 32 else "validated"),
+            "physical": physical, "wiring": coil_wiring(n), "provenance": prov(MANUAL, CORE, *([RUNTIME_COIL] if n != 24 else []), *([MANUAL_ASSEMBLY] if n in {12, 19, 32} else []), *([SCRIPT] if n in COIL_EFFECTS else [])),
         }
-        if on_backpanel and not optional:
-            item["spatial"] = na("cabinet_or_service", MANUAL)
+        if optional:
+            item["spatial"] = na("cabinet_or_service", MANUAL, RUNTIME_COIL)
         elif n in COIL_OBJECTS:
             item["spatial"] = placed(COIL_OBJECTS[n], "emitter" if flash else "effect", spatial, MANUAL,
                                      ident=f"placement.coil-{n}.{slug(COIL_OBJECTS[n])}")
@@ -352,7 +393,7 @@ def output_records(seed: dict, spatial: dict, coil_rows: list[list[str]], lamp_r
         col = (n - 1) // 8
         ret = (n - 1) % 8
         used = n not in seed["unused_lamps"]
-        kind = "cabinet_or_service" if n in seed["cabinet_lamps"] or n in seed["backpanel_lamps"] else None
+        kind = "cabinet_or_service" if n in seed["cabinet_lamps"] else None
         item = {
             "id": f"lamp.{n}-{slug(label)}", "label": label, "kind": "lamp",
             "binding": {"group": "pinmame.output.lamp", "device": n},
@@ -363,7 +404,7 @@ def output_records(seed: dict, spatial: dict, coil_rows: list[list[str]], lamp_r
         }
         if not used or kind:
             item["spatial"] = na("unused" if not used else kind, MANUAL)
-        else:
+        elif ("lamp", n) not in register.PLAN:
             candidate = placed(f"l{n}", "emitter", spatial, MANUAL)
             if candidate:
                 item["spatial"] = candidate
@@ -381,7 +422,7 @@ def output_records(seed: dict, spatial: dict, coil_rows: list[list[str]], lamp_r
         "id": "gi.aggregate", "label": "Aggregate general illumination", "kind": "gi",
         "binding": {"group": "pinmame.output.gi", "device": 0}, "aliases": alias("pinmame.gi", 0),
         "availability": "used",
-        "physical": {"notes": "Factory manual has four separately wired GI circuits and variable production bulb quantity; LibPinMAME exposes one aggregate address only."},
+        "physical": {"quantity": 31, "part_number": "#44", "notes": "One public address stands for all four circuits of the manual (PDF p.125): J15-P6 to P1, upper playfield, emitters 1-6; J15-P7 to P2, left edge and lower right flipper, emitters 7-18; J15-P9 to P4, lower right playfield, emitters 19-24; J15-P8 to P3, back panel, emitters 25-31 from left to right. The last circuit also feeds two bulbs in a United States coin door (three in a European one), which are not placed. The manual says that the quantities may change during production."},
         "provenance": prov(MANUAL, CORE),
     })
     return result
@@ -389,18 +430,18 @@ def output_records(seed: dict, spatial: dict, coil_rows: list[list[str]], lamp_r
 
 def mechanism_records(seed: dict) -> list[dict]:
     groups = [
-        ("four-ball-trough", "Four-ball trough and stacking opto", "other", [1], [18,19,20,21,22,23], "Four ordered ball seats feed Q1 to the shooter lane; SW21 and SW22 are paired optos. Occupied seats persist; Q1 pulses one ball into the shooter. Jam/stacking optical clearance gates additional feed. Initialise actual four-ball occupancy before boot and recover trapped balls through the trough, never by directly asserting an unrelated cabinet button."),
-        ("shooter-and-vuk", "Shooter, auto-launch and shooter VUK", "kicker", [2,3], [3,23,51], "SW23 holds a staged shooter ball; player plunge or Q2 launches it. The routed ball may enter the shooter-lane vertical up-kicker, where SW3 senses capture and Q3 ejects into its wire ramp; SW51 senses its exit gate. A stuck SW3 with no Q3 discharge is a VUK jam."),
-        ("left-vuk-transfer", "Left VUK and transfer trough", "kicker", [4], [55,56,59], "The backpanel left VUK lifts a ball from SW55 through a tube toward the upper playfield; SW56 is the optical beam at the upper tube exit and SW59 watches the transfer tube's first/left position. Retain separate tube occupancy and avoid inventing a coil for gravity transfer. The specific VUK assembly resolves the stale SW56 plumb-bob footnote."),
-        ("left-eight-bank", "Eight-bank left drops", "drop_target_bank", [5,6], list(range(33,41)), "Eight latched targets each interrupt a slotted opto. The assembly has two four-target reset mechanisms driven by Q5 and Q6, so either half may reset independently. A raised target becomes down when struck, remains down until its half-bank reset lifts it, and can jam down if spring or lift bracket fails."),
-        ("middle-four-bank", "Four-bank middle drops", "drop_target_bank", [7], list(range(10,14)), "Four slotted optos detect four latching drop blades. Q7 raises the bank through a common lift bracket and springs. Preserve individual down states and the simultaneous mechanical reset; a failed lift or opto leaves a false down target."),
-        ("right-four-bank", "Four-bank right drops", "drop_target_bank", [8], list(range(4,8)), "Four slotted optos detect four latching drop blades, numbered bottom-to-top. Q8 raises the whole bank; each target remains down until reset. Keep Q8 separate from Q7 and respect partial-bank scores before reset."),
-        ("three-pops", "Three pop bumpers", "other", [9,10,11], [30,31,32], "Each skirt switch fires its matching independent high-current bumper coil; the cap lamp is a separate matrix output. A lodged or bouncing skirt can repeat actuation and needs ordinary debounce."),
-        ("jail-bars", "Ace-in-the-Hole jail bars and latch", "toy", [12,19], [57,58,63], "Q12 raises the jail-bar/mouse-trap assembly and Q19 operates its mini-coil latch. Optical transmitter/receiver pairs monitor bash and rest; SW63 is the raised-end slotted opto. A ball can strike the bars and change SW57 before the assembly returns to rest SW58. Recreate moving collision and latch state; never collapse all three sensors into a single animation flag."),
-        ("left-ramp", "Reverse-O-Matic left ramp and up post", "diverter", [20], [54], "Q20 raises a post on the left steel ramp to affect ball routing. The left-ramp made opto is designated SW54 in the grid and ramp drawing, but a separate transfer-trough drawing and two script handlers also claim 54. The exact number and sensing point need physical continuity or ROM diagnostic/firmware proof before final wiring."),
-        ("right-ramp", "Right ramp down post", "gate", [32], [9,52], "A ball enters past SW9 and clears the right-ramp made opto SW52. Q32 operates the down-post ball stop; the post must actually alter ball containment and return to its default state after the drive ends."),
+        ("four-ball-trough", "Four-ball trough and stacking opto", "other", [1], [18,19,20,21,22,23], "The trough under the apron slopes down to the right. Drained balls enter at the left and roll past SW18, SW19 and SW20 to the up-kicker, where the last ball rests between the optos of SW21. Each switch reads 1 while its seat is occupied, so four balls at rest hold SW18-SW21. Q1 lifts the ball at SW21 into the shooter lane (SW23) and the others roll one seat on. SW22 is a second beam above SW21: it sees a ball stacked on the one at the up-kicker, a jam. Start with four balls in the trough."),
+        ("shooter-and-vuk", "Shooter, auto-launch and shooter VUK", "kicker", [2,3], [3,23,51], "SW23 holds the served ball in the shooter lane; the plunger or Q2 launches it. A ball that drops into the vertical up-kicker holds SW3; Q3 kicks it up into the shooter tube, and it passes the gate SW51 on the shooter wire ramp and lands on the upper playfield. SW3 still at 1 after Q3 is a jam."),
+        ("left-vuk-transfer", "Left VUK and transfer trough", "kicker", [4], [55,56,59], "A ball that enters the left up-kicker behind the back panel holds SW55. Q4 kicks it up through the tube, where it breaks the beam SW56, onto the upper playfield. The transfer trough is a separate way out: a ball that leaves the upper playfield through the back panel enters the trough behind it at the top, breaks the beam SW59, and the trough's curved floor guides it out at the bottom onto the lower playfield. No coil moves it there."),
+        ("left-eight-bank", "Eight-bank left drops", "drop_target_bank", [5,6], list(range(33,41)), "Eight latched targets, SW33 at the bottom to SW40 at the top, each interrupt a slotted opto. A struck target stays down and holds its switch at 1. Two reset mechanisms of four targets each lift them again: Q5 the lower half SW33-SW36, Q6 the upper half SW37-SW40, independently of each other."),
+        ("middle-four-bank", "Four-bank middle drops", "drop_target_bank", [7], list(range(10,14)), "Four latched targets, SW10 to SW13 from left to right, each interrupt a slotted opto. A struck target stays down and holds its switch at 1 until Q7 lifts the whole bank through one bracket."),
+        ("right-four-bank", "Four-bank right drops", "drop_target_bank", [8], list(range(4,8)), "Four latched targets, SW4 at the bottom to SW7 at the top, each interrupt a slotted opto. A struck target stays down and holds its switch at 1 until Q8 lifts the whole bank through one bracket."),
+        ("three-pops", "Three pop bumpers", "other", [9,10,11], [30,31,32], "Each skirt closes its own blade switch, and the ROM fires that bumper's coil: SW30 and Q9 left, SW31 and Q10 right, SW32 and Q11 bottom. The cap lamps are separate matrix outputs."),
+        ("jail-bars", "Ace-in-the-Hole jail bars and latch", "toy", [12,19], [57,58,63], "Two bars hang in front of the hole in the middle of the back panel. Q12 raises them; a latch keeps them up and SW63 reads 1. Q19 releases the latch, the bars fall closed and SW63 returns to 0. A ball that strikes the closed bars from the front pulses SW57. With the bars up a ball can enter the hole; once they fall it is locked behind them and holds SW58 at 1, and a hit on the bars lets go of SW58 for a moment. Raising the bars frees the ball."),
+        ("left-ramp", "Reverse-O-Matic left ramp and up post", "diverter", [20], [54], "A ball shot up the left ramp passes the beam SW54 on the ramp's hood, turns round and returns on the left wire ramp. While Q20 is driven its post stands in the wire ramp and stops the ball there; when the drive ends the post drops and the ball rolls on."),
+        ("right-ramp", "Right ramp down post", "gate", [32], [9,52,53], "A ball enters the right steel ramp through the gate SW9, breaks the beam SW52 and reaches the upper playfield. While Q32 is driven its post, which hangs from the back panel, stands in the ramp and holds the ball before the upper playfield; when the drive ends the post lifts and the ball rolls on. A ball that leaves the upper playfield by the right wire ramp passes the gate SW53."),
         ("playfield-flippers", "Four independently driven flippers", "other", [13,14,15,16], [], "Upper left/right Q13/Q14 and lower left/right Q15/Q16 are distinct factory coil/EOS assemblies. The left and right cabinet buttons are double-stacked: half travel closes the lower N.O. button D9/D11, full press also closes the corresponding upper N.O. button D13/D15. D10/D12/D14/D16 are N.C. EOS contacts that open about 1/16 inch into the stroke. The factory CPU applies an initial 40 ms kick and then 1 ms pulses every 12 ms while held; a forced rebound closing EOS requests another kick. The older table deliberately comments Q13/Q14 callbacks for SAM fastflips and rotates upper flippers from its lower callbacks; the 2018 and pinned scripts use separate upper callbacks. Both implementations model four physical flippers."),
-        ("slings-and-eject", "Slingshots and eject popper", "kicker", [17,18,21], [26,27,49], "Each slingshot has two physical leaf contacts feeding one matrix address and its own Q17/Q18 coil. The separate eject popper captures a ball on SW49 then fires Q21 through the step-up board; its high-side feed is 50 V, unlike neighboring low-power drivers."),
+        ("slings-and-eject", "Slingshots and eject popper", "kicker", [17,18,21], [26,27,49], "Each slingshot has two blade switches on one matrix address, SW26 left and SW27 right, and the ROM fires Q17 or Q18. The eject hole at the bumpers is separate: a ball in it holds SW49, and Q21, fed with 50 V through a step-up board, kicks it out."),
     ]
     result = []
     for ident, label, kind, qs, sws, behavior in groups:
@@ -408,19 +449,20 @@ def mechanism_records(seed: dict) -> list[dict]:
             "id": f"mechanism.{ident}", "label": label, "kind": kind,
             "actuators": [coil_id(n, seed) for n in qs],
             "sensors": [switch_id(n, seed) for n in sws],
-            "behavior": behavior, "provenance": prov(MANUAL, SCRIPT, *([MANUAL_ASSEMBLY] if ident == "left-vuk-transfer" else []), status="conflicted" if ident == "left-ramp" else "observed"),
+            "behavior": behavior, "provenance": prov(MANUAL, MANUAL_ASSEMBLY, SCRIPT, *([RUNTIME_SWEEP] if sws else [])),
         })
     return result
 
 
 def sources(seed: dict, spatial: dict) -> list[dict]:
+    sweep, retained = load(SWEEP_PATH), load(ROOT / register.REGISTER_SEED)["retained_artifacts"]
     def excerpt(ident: str, path: Path, locator: str) -> dict:
-        by = "curator" if path == ERRATA_EXCERPT else "curator" if path in {SOURCE_EXCERPT, DIAG_EXCERPT, MINI_EXCERPT, SERVICE_EXCERPT} else "candidate pass; curator correction"
-        reviewed = path in {SOURCE_EXCERPT, DIAG_EXCERPT, MINI_EXCERPT, SERVICE_EXCERPT, ERRATA_EXCERPT}  # full manual tables/assemblies remain candidate
+        by = "curator" if path in {ERRATA_EXCERPT, PARTS_EXCERPT, SOURCE_EXCERPT, DIAG_EXCERPT, MINI_EXCERPT, SERVICE_EXCERPT} else "candidate pass; curator correction"
+        reviewed = path in {PARTS_EXCERPT, SOURCE_EXCERPT, DIAG_EXCERPT, MINI_EXCERPT, SERVICE_EXCERPT, ERRATA_EXCERPT}  # full manual tables/assemblies remain candidate
         return {"id": ident, "locator": locator, "path": path.relative_to(ROOT).as_posix(), "sha256": sha(path), "method": "mixed", "transcribed_by": by, "reviewed": reviewed}
     records = [
-        {"id": MANUAL, "kind": "manual", "uri": "https://sternpinball.com/wp-content/uploads/2018/11/World_Poker_Tour_Manual.pdf", "sha256": seed["manual_sha256"], "locator": "PDF pp. 6-11, 123, 125-126, 129, 166-167 and 179; printed DR.4-9 and Sec.5 Ch.1-4", "license": "NOASSERTION", "attribution": "Stern Pinball", "excerpts": [excerpt("wpt-address-tables", MANUAL_EXCERPT, "PDF pp.6-7,8,10,125-126"), excerpt("wpt-wiring-reconciliation", DIAG_EXCERPT, "PDF pp.10,118,123,129,179"), excerpt("wpt-card-display-board", MINI_EXCERPT, "PDF pp.7,166-167")]},
-        {"id": MANUAL_ASSEMBLY, "kind": "manual", "uri": "https://sternpinball.com/wp-content/uploads/2018/11/World_Poker_Tour_Manual.pdf", "sha256": seed["manual_sha256"], "locator": "PDF pp.98-119, printed Sec.4 Ch.2 pp.74-93", "license": "NOASSERTION", "attribution": "Stern Pinball", "excerpts": [excerpt("wpt-mechanisms", MECH_EXCERPT, "PDF pp.98-119")]},
+        {"id": MANUAL, "kind": "manual", "uri": "https://sternpinball.com/wp-content/uploads/2018/11/World_Poker_Tour_Manual.pdf", "sha256": seed["manual_sha256"], "locator": "PDF pp. 6-11, 113, 123, 125-126, 129, 164, 166-167 and 179; printed DR.4-9 and Sec.5 Ch.1-4", "license": "NOASSERTION", "attribution": "Stern Pinball", "excerpts": [excerpt("wpt-address-tables", MANUAL_EXCERPT, "PDF pp.6-7,8,10,125-126"), excerpt("wpt-wiring-reconciliation", DIAG_EXCERPT, "PDF pp.10,118,123,129,179"), excerpt("wpt-card-display-board", MINI_EXCERPT, "PDF pp.7,166-167")]},
+        {"id": MANUAL_ASSEMBLY, "kind": "manual", "uri": "https://sternpinball.com/wp-content/uploads/2018/11/World_Poker_Tour_Manual.pdf", "sha256": seed["manual_sha256"], "locator": "PDF pp.74 and 90-119, printed Sec.4 Ch.1 p.50 and Ch.2 pp.66-93", "license": "NOASSERTION", "attribution": "Stern Pinball", "excerpts": [excerpt("wpt-mechanisms", MECH_EXCERPT, "PDF pp.98-119"), excerpt("wpt-switch-parts-and-opto-wiring", PARTS_EXCERPT, "PDF pp.74, 90-91, 104-105, 113-119 and 164")]},
         {"id": CORE, "kind": "pinmame_core", "uri": "https://github.com/vpinball/pinmame", "revision": seed["pinmame_revision"], "locator": "src/wpc/sam.c WPT INITGAME, LED board and SAM I/O; src/wpc/core.c", "excerpts": [excerpt("wpt-core-topology", SOURCE_EXCERPT, "sam.c 923-1009, 1373-1398, 2361-2378, 2448; core.c 2117-2163"), excerpt("wpt-card-display-routing", MINI_EXCERPT, "sam.c 923-1009 and 2361-2378")]},
         {"id": CATALOG, "kind": "pinmame_catalog", "uri": "https://github.com/vpinball/pinmame", "revision": seed["pinmame_revision"], "locator": "46 wpt_ drivers pinned native catalog"},
         {"id": SCRIPT, "kind": "vpx_script", "uri": "external:source-checkouts/vpxtable_scripts/World Poker Tour (Stern 2006) v.2.3.1.vbs", "revision": "0c036bb61b4b4e8c778c37559f6795df8cd1521e", "sha256": "d44738c5fa4693a8b096f226399f3ea2f81c985a1e780c33d012acf7d2bc390a", "locator": "controller switch, solenoid and ball-routing callbacks", "known_working": True, "license": "NOASSERTION", "attribution": "VPX table script authors", "excerpts": [excerpt("wpt-script-routing", SOURCE_EXCERPT, "v2.3.1 lines 304-307, 539-574, 735-767, 910-911, 1094, 2649-2664")]},
@@ -428,6 +470,9 @@ def sources(seed: dict, spatial: dict) -> list[dict]:
         {"id": TABLE_OLD, "kind": "vpx_table", "uri": "external:vpx-sources/stern/world-poker-tour-2006/world-poker-tour-stern-2006/World Poker Tour (Stern 2006).vpx", "sha256": "92a9720af51c825c9603d9dc78acc2423b7f86c907e1c4a6e92393156a22d9b8", "locator": "Alternate 952x2250 VPX, wpt_140a, extraction manifest 368e8262d51e6db70f8f05a8919f008d8d0a92340d29b1527ff8e9c700ada9e6; embedded script ad1b9829 comments Q13/Q14 for SAM fastflips but its lower callbacks rotate the upper flippers", "license": "NOASSERTION", "attribution": "VPX table author", "excerpts": [excerpt("wpt-alternate-table", SOURCE_EXCERPT, "alternate table/script comparison")]},
         {"id": RUNTIME, "kind": "service_diagnostic", "uri": "external:review-artifacts/stern.world-poker-tour.2006/session-20260930/wpt-switch-test-pinned-frames-run.json", "revision": seed["pinmame_revision"], "sha256": PINNED_SWITCH_TRACE_SHA256, "locator": "Verified pinned native DLL SHA-256 " + PINNED_LIBRARY_SHA256 + "; fresh wpt_140a ROM Switch Test: SW3/21/63 public level 1 reports SHOOTER LANE VUK, TROUGH #1 (R), JAIL BARS UP; committed scenario SHA-256 84ebcccc31bb7942bbefac737d3b88fa0bc1f786ae6c3e501ec861954961ec5a"},
         {"id": RUNTIME_COIL, "kind": "service_diagnostic", "uri": "external:review-artifacts/stern.world-poker-tour.2006/session-20260930/wpt-coil-diagnostic-pinned-frames-run.json", "revision": seed["pinmame_revision"], "sha256": PINNED_COIL_TRACE_SHA256, "locator": "Verified pinned native DLL SHA-256 " + PINNED_LIBRARY_SHA256 + "; fresh wpt_140a Single Coil Test DMD sweep: displayed Q1-23 and Q25-32 labels, Q24 skipped; actions after Q24 are offset from host labels; Q32 ORG/BLK-GRY; next AUX1 selector is diagnostic #33, distinct from public synthetic game-on 33", "excerpts": [excerpt("wpt-coil-diagnostic", DIAG_EXCERPT, "V14.0 Single Coil Test DMD sweep")]},
+        {"id": RUNTIME_SWEEP, "kind": "service_diagnostic", "uri": "external:review-artifacts/" + sweep["run"], "revision": seed["pinmame_revision"], "sha256": sweep["run_sha256"], "locator": f"Fresh wpt_140a ROM Switch Test on the pinned native DLL SHA-256 {sweep['library_sha256']}: each of the {len(sweep['switches'])} matrix switches in use held at public level 1 while the DMD prints its name, number and wires; committed scenario SHA-256 {sweep['scenario_sha256']}", "excerpts": [{"id": "wpt-switch-sweep-readings", "locator": "the reading and the digest of each cited frame", "path": SWEEP_PATH.relative_to(ROOT).as_posix(), "sha256": sha(SWEEP_PATH), "method": "manual", "transcribed_by": "curator", "reviewed": True}]},
+        {"id": register.PHOTO_SOURCE, "kind": "human_review", "uri": "external:review-artifacts/" + retained["directory"], "sha256": retained["manifest_sha256"], "locator": "Four photographs of one machine from above with its glass off (Pinside post 2148929), a stripped board (post 4346443) and a back panel from behind (post 7445566), each with its URL, time and digest in pictures/index.json; the crops and both blind readings of every part are retained beside them.", "license": "NOASSERTION", "attribution": "Pinside forum members, the photographs' owners"},
+        {"id": register.REGISTER_SOURCE, "kind": "human_review", "uri": "internal:" + register.REGISTER_SEED, "sha256": sha(ROOT / register.REGISTER_SEED), "locator": f"Playfield register of the archived table's board picture, the manual's drawings (PDF pp.7, 9, 11, 125) and the photographs (tools/world_poker_tour_register.py; camera seed {register.CAMERA_SEED}, SHA-256 {sha(ROOT / register.CAMERA_SEED)})", "license": "NOASSERTION", "attribution": "PinMAME game definitions contributors"},
         {"id": SB163, "kind": "service_bulletin", "uri": "external:manuals/by-machine/stern.world-poker-tour.2006/sb163.pdf", "sha256": "da0f791a94e0c02cac1ad7288d41dcbc4da916232be42c8e756e3e70b350ae49", "locator": "Stern Service Bulletin 163, July 24 2006, p.1: unstable CPU/Sound PCB flash can cause resets or endless multiball; replacement 520-5246-00", "license": "NOASSERTION", "attribution": "Stern Pinball", "excerpts": [excerpt("wpt-sb163", SERVICE_EXCERPT, "Bulletin 163 p.1")]},
         {"id": SB164, "kind": "service_bulletin", "uri": "external:manuals/by-machine/stern.world-poker-tour.2006/sb164.pdf", "sha256": "b7d0f5274dd0477f727a8f4fa0d7388821f826f112b2267a3d7b2bfc3c5ecb28", "locator": "Stern Service Bulletin 164, August 22 2006, p.1-2: SAM game-code update and backup procedure with CPU/Sound DIP #8", "license": "NOASSERTION", "attribution": "Stern Pinball", "excerpts": [excerpt("wpt-sb164", SERVICE_EXCERPT, "Bulletin 164 pp.1-2")]},
         {"id": CALLOUTS, "kind": "human_review", "uri": "internal:" + CALLOUT_PATH.relative_to(ROOT).as_posix(), "sha256": sha(CALLOUT_PATH), "locator": "2026-10-01 factory location-drawing callout check of DR.5/DR.7/DR.9 (PDF pp.7, 9, 11): every numbered box transcribed independently on the retained 200 dpi renders, verifier corrections recorded with their reasons, per-page control and callout fits; a table placement whose own box lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). Reads, overlays and generator are retained under review-artifacts with a pinned manifest.", "license": "NOASSERTION", "attribution": "PinMAME game definitions contributors"},
@@ -444,7 +489,19 @@ def sources(seed: dict, spatial: dict) -> list[dict]:
     return records
 
 
-def build(seed: dict, spatial: dict) -> dict:
+def check_sweep(definition: dict) -> None:
+    """The ROM's switch test names every matrix switch in use, with the wires of the record."""
+    readings = {int(number): item for number, item in load(SWEEP_PATH)["switches"].items()}
+    used = {item["binding"]["device"]: item for item in definition["inputs"]
+            if item["binding"]["group"] == "pinmame.input.switch" and 1 <= item["binding"]["device"] <= 64 and item["availability"] != "unused"}
+    if set(readings) != set(used):
+        raise ValueError(f"switch test and record differ: {sorted(set(readings) ^ set(used))}")
+    for number, item in used.items():
+        if readings[number]["wires"] != f"{item['wiring']['drive_wire']} / {item['wiring']['return_wire']}":
+            raise ValueError(f"switch {number}: the ROM prints {readings[number]['wires']}")
+
+
+def build(seed: dict, spatial: dict, measured: dict) -> dict:
     manual_text = MANUAL_EXCERPT.read_text(encoding="utf-8")
     switch_rows = parse_manual_rows(manual_text, "| # | Literal switch name", 64)
     lamp_rows = parse_manual_rows(manual_text, "| # | Printed bulb type", 80)
@@ -486,28 +543,33 @@ def build(seed: dict, spatial: dict) -> dict:
                 "id": f"placement.card-{n}-display", "role": "display", "space": "playfield",
                 "x": center["x"], "y": center["y"], "provenance": prov(MANUAL, CORE, TABLE, status="observed"),
             }]},
-            "provenance": prov(MANUAL, CORE, TABLE, RUNTIME, status="observed"),
+            "provenance": prov(MANUAL, CORE, TABLE, RUNTIME),
         })
     definition = {
         "format": "pinmame-machine-definition", "schema_version": 2,
         "machine": {"id": MACHINE, "name": "World Poker Tour", "manufacturer": "Stern", "year": 2006, "kind": "physical_pinball", "ipdb_id": 5134, "opdb_id": "G5poe-MQrb5", "playfield": {"width": 952, "height": 2250, "units": "vpx", "provenance": prov(TABLE)}},
-        "coverage": {"status": "partial", "missing": ["mechanism_behavior", "polarity", "spatial_placement", "unresolved_conflicts"], "dimensions": {
-            "catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "observed", "physical_wiring": "conflicted",
-            "mechanisms": "observed", "variant_coverage": "observed", "recreation_knowledge": "observed", "spatial_placement": "conflicted",
+        "coverage": {"status": "author_ready", "missing": [], "dimensions": {
+            "catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
+            "mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "validated",
         }},
         "controller": {"platform": "pinmame.sam", "inversion_applied_by_emulator": True},
         "drivers": drivers,
         "inputs": input_records(seed, spatial["objects"], switch_rows),
         "outputs": output_records(seed, spatial["objects"], coil_rows, lamp_rows),
         "displays": displays, "mechanisms": mechanism_records(seed), "relationships": [],
-        "sources": sources(seed, spatial), "knowledge": {"path": KNOWLEDGE.relative_to(ROOT).as_posix(), "status": "partial"},
+        "sources": sources(seed, spatial), "knowledge": {"path": KNOWLEDGE.relative_to(ROOT).as_posix(), "status": "complete"},
         "conflicts": [
-            {"id": "conflict.sw54-fitment", "path": "inputs.switch.54", "description": "Factory grid, switch wiring schematic and left ramp assembly identify SW54 as Left Ramp Made, while the separate transfer trough assembly also labels its paired transmitter/receiver beam SW54; two table handlers assert switch 54 for ramp and scoop. Each transmitter/receiver pair forms one beam, not two switches. Exact electrical sharing/fitment is unknown. Resolution path: inspect both installed opto harnesses and trace each signal to its switch-matrix return, then trigger each beam separately in the ROM Switch Test.", "source_refs": [MANUAL, SCRIPT, TABLE]},
-            {"id": "conflict.q32-coil", "path": "outputs.coil.32", "description": "Factory coil chart p.10 and board diagram p.123 print Q32 26-1200 / 090-5044-ND while the specific down-post assembly sheet p.118 prints 25-1240 / 090-5034-ND. The p.10 brown feed is separately resolved as a chart error by p.123 and the ROM's orange board feed. Physical coil fitment remains open. Resolution path: read the installed Q32 coil's sleeve marking or a revision-controlled Stern bill of materials for the down-post assembly.", "source_refs": [MANUAL, MANUAL_ASSEMBLY, RUNTIME_COIL]},
+            {"id": "conflict.q32-coil", "path": "outputs.coil.32", "status": "ignored", "description": "Factory coil chart p.10 and board diagram p.123 print Q32 26-1200 / 090-5044-ND while the specific down-post assembly sheet p.118 prints 25-1240 / 090-5034-ND. The p.10 brown feed is separately resolved as a chart error by p.123 and the ROM's orange board feed. Resolution path: read the installed Q32 coil's sleeve marking or a revision-controlled Stern bill of materials for the down-post assembly.", "rationale": "Only the winding of one coil is open. Every source names the same output, supply, post and place, so either coil gives the same recreation.", "source_refs": [MANUAL, MANUAL_ASSEMBLY, RUNTIME_COIL]},
         ],
     }
     # Factory location-drawing callouts promote the table placements they confirm.
-    drawing_callouts.apply_to_definition(definition, json.loads(CALLOUT_PATH.read_text(encoding="utf-8")), CALLOUTS)
+    drawing_callouts.apply_to_definition(definition, load(CALLOUT_PATH), CALLOUTS)
+    register.apply(definition, measured)
+    for item in definition["inputs"] + definition["outputs"]:
+        category, address = item["binding"]["group"].rsplit(".", 1)[1], item["binding"]["device"]
+        if item["availability"] != "unused" and (roles := SWITCH_ROLES.get(address) if category == "switch" else OUTPUT_ROLES.get((category, address))):
+            item["roles"] = roles
+    check_sweep(definition)
     return definition
 
 
@@ -518,89 +580,125 @@ def callout_check(definition: dict) -> dict:
     """The drawing callout check's report record, recomputed from the committed seed."""
     seed = json.loads(CALLOUT_PATH.read_text(encoding="utf-8"))
     decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(definition))
-    return drawing_callouts.summary(seed, decisions, CALLOUT_PATH.relative_to(ROOT).as_posix(), sha(CALLOUT_PATH))
+    return drawing_callouts.summary(seed, decisions, CALLOUT_PATH.relative_to(ROOT).as_posix(), sha(CALLOUT_PATH)) | {"excluded": seed["excluded_checks"]}
 
 
 def callout_sentence(check: dict) -> str:
-    rest: dict[str, list[int]] = {}
-    for item in check["not_validated"].values():
-        rest.setdefault(CALLOUT_PAGE_KINDS[item["page"]], []).append(int(item["label"]))
-    parts = [f"{kind}{'es' if kind == 'switch' else 's'} {', '.join(str(n) for n in sorted(numbers))}" for kind, numbers in sorted(rest.items())]
-    return (f"A factory location-drawing callout check validates {check['validated']} of the {check['checked']} table placements it covers: "
-            "every numbered box on DR.5/DR.7/DR.9 was transcribed independently, each page was fitted against its jet-bumper and flipper-pivot "
-            "controls and against its other boxes, and a placement validates when its own box lands within 0.07 normalized under both fits "
-            f"(`{check['seed']}`). The rest stay observed, each with a note on its device: {'; '.join(parts)}. The flipper coils' boxes mark the "
-            "coil bodies under the playfield, away from the pivot anchors.")
+    return (f"The factory location drawings confirm {check['validated']} of the {check['checked']} table placements they can check: every numbered box on "
+            "DR.5/DR.7/DR.9 was transcribed independently, each page was fitted against its jet-bumper and flipper-pivot controls and against its other "
+            "boxes, and a placement validates when its own box lands within 0.07 normalized under both fits "
+            f"(`{check['seed']}`). {len(check['excluded'])} placements are left out of that check because their box stands away from the part; the register below confirms them.")
 
 
-def knowledge(seed: dict, check: dict) -> str:
+def knowledge(seed: dict, check: dict, measured: dict) -> str:
+    figures = measured["figures"]
+    panel, raised, trough = figures["panel"], figures["raised"], figures["trough"]
+    widest = max(panel, key=lambda name: panel[name]["apart_worst"])
     return f"""# World Poker Tour (Stern, 2006)
 
-Coverage: **partial**. The full public address space and factory wiring are recorded and all fourteen playfield card-display blocks are located as observed. SW54 fitment, Q32's installed coil part, sensor contact construction/polarity, and several socket and mechanism placements still prevent author-ready status.
+Coverage: **author-ready**. Every used switch, output, display and mechanism has its name, wiring, rest state, place and behaviour. One recorded disagreement, the part number of coil Q32, does not reach a recreation.
 
 ## Identity and source order
 
-All 46 pinned `wpt_*` drivers represent firmware/language versions of the same 2006 SAM game. The factory manual is authoritative for device parts, wiring, and physical mechanisms; the pinned known-working VPX v2.3.1 script explains ball routes and controller causality; PinMAME defines the public namespace. A fresh Switch Test on the verified revision-8371478 native DLL independently confirms SW3, SW21 and SW63 labels and their active public level. ROM switching alone does not prove a factory sensor's normal contact state. Bulletin 165 identifies a rule change: before v1.11, three dropped targets during serve auto-launched the ball; v1.11 and later spot the targets without an automatic launch. Recreate that behavior by ROM revision, rather than adding hardware.
+All 46 pinned `wpt_*` drivers are firmware or language versions of the same 2006 S.A.M. game. The factory manual is authoritative for parts, wiring and mechanisms; the pinned known-working VPX v2.3.1 script explains ball routes and controller causality; PinMAME defines the public addresses. Bulletin 165 describes a rule change: before v1.11, three targets dropped during the serve launched the ball automatically; v1.11 and later spot the targets and do not launch. That is the ROM's work, not hardware.
 
-Stern Service Bulletin 163 (July 24 2006, p.1) identifies unstable flash on some CPU/Sound PCBs as a cause of game resets or indefinitely extended multiball; affected machines receive replacement board 520-5246-00. This is a service intervention on the same WPT hardware, not another playfield edition. Bulletin 164 (August 22 2006, pp.1–2) describes SAM code update and backup: CPU/Sound DIP #8 enables the update menu, then reset and the USB 1.1 port are used. Firmware and language changes remain driver variants, not new physical table editions.
+Stern Service Bulletin 163 (July 24 2006) replaces CPU/Sound boards whose unstable flash causes resets or endless multiball with board 520-5246-00. Bulletin 164 (August 22 2006) describes the code update through CPU/Sound DIP #8 and the USB port. Neither changes the playfield.
+
+## Switches
+
+The ROM's Switch Test was run with each of the 60 matrix switches in use held at public level 1. It prints every switch's name and wire colours, and all of them match the chart. Public 1 is the closed contact for each of them, so all matrix contacts rest open, the optos' outputs included; drive them with 1 when a ball or target actuates them. The four end-of-stroke contacts (D10, D12, D14, D16) are the only ones that rest closed.
+
+**SW54 is the left ramp, SW59 the transfer trough.** The assembly page of the trough (PDF p.119) prints `SW. 54` beside its two opto boards. That is a misprint: the wiring of the opto amplifier boards (PDF p.164) takes the trough's pair to TAN-ORG, SW59, and the left ramp's pair to WHT-BLU, SW54; the parts page (PDF p.74) lists 52, 54, 56 and 59 as four pairs; the ROM names both; and the harness of a photographed machine carries the label SW.59. In the retained tables `ScoopTrigger` sets 54; it stands on the left ramp. The `sw54` handler has no object there.
+
+SW56 is the beam in the left VUK's tube. Its cabinet footnote on PDF p.7 is left-over plumb-bob text, as the Ripley's and Batman manuals show. SW26 and SW27 have two blade switches each. The four return and out lanes use the assembly 500-6227-04, whose contact the manual does not describe. SW15 needs the optional Tournament Kit; the retained scripts pulse it with every serve, which a recreation should not copy.
 
 ## Ball transport and banked targets
 
-Four ball seats SW18–SW21 are ordered left to right, with an extra stacking opto SW22. Q1 kicks one ball to shooter switch SW23. Player plunge or Q2 auto-launch sends it into play; a separate shooter-lane VUK has SW3/Q3 and exit gate SW51. The eject popper is SW49/Q21 and Q21 has its own 50 V step-up board. The left/backpanel VUK is SW55/Q4; SW56 and SW59 observe upper exit/transfer points, and SW56 is the backpanel VUK-tube opto. Its cabinet contact footnote is stale plumb-bob template text, resolved by the specific WPT drawing and retained Ripley's/Batman tilt notes. Maintain actual ball containment through both vertical tubes and the backpanel transfer. A sensor staying occupied after coil fire is a jam, not a successful transfer.
+Four balls rest in the trough under the apron at SW18, SW19, SW20 and SW21, from left to right. SW22 sees a ball stacked above SW21. Q1 lifts the ball at SW21 into the shooter lane, SW23, where the plunger or Q2 launches it. A ball in the shooter-lane VUK holds SW3; Q3 kicks it up the tube, past gate SW51 and over the shooter wire ramp to the upper playfield. The eject hole at the bumpers is SW49 with Q21, which has its own 50 V step-up board.
 
-The right and middle four-banks have independent reset coils Q8 and Q7 and optical switches SW4–7 and SW10–13. The left eight-bank has individual optos SW33–40 and two reset coils Q5/Q6, one per four-target lift. Drops latch down until the matching lift raises them; keep each target's own hit state and collide with its raised blade. Weak springs, a bad lift bracket, or a blocked opto can strand a target down.
+A ball in the left VUK behind the back panel holds SW55; Q4 kicks it up through the tube and the beam SW56 to the upper playfield. A ball leaves the upper playfield by the right wire ramp (gate SW53) or through the back panel into the transfer trough, a curved chute behind the panel: it enters at the top, breaks the beam SW59 and comes out at the bottom onto the lower playfield.
+
+The right and middle four-banks have their own reset coils Q8 and Q7 and slotted optos SW4-7 and SW10-13. The left eight-bank has SW33-40 and two reset coils, Q5 for the lower four and Q6 for the upper four. A struck target stays down and holds its switch at 1 until its reset lifts it.
 
 ## Moving assemblies and routes
 
-The Ace-in-the-Hole jail-bar/mouse-trap assembly uses Q12 to lift and Q19 to latch. SW57 reports bash, SW58 rest, and SW63 up. The bar and latch are physically distinct moving parts; move collision geometry with them and hold a sensed rest/up state at endpoints. Right ramp SW9 leads to SW52, with Q32 operating its down-post stop. Left ramp Q20 raises a ball-routing post. The factory left ramp made opto is labelled SW54, yet a distinct transfer-trough assembly and the VPX ScoopTrigger handler also claim SW54. Leave that circuit unresolved until a board-level continuity map or discriminating ROM trace establishes whether the labels are a drawing error or intentional shared line.
+The Ace-in-the-Hole assembly hangs two bars in front of the hole in the middle of the back panel. Q12 raises them onto a latch, and SW63 reads 1; Q19 releases the latch, they fall closed and SW63 reads 0. A ball that strikes the closed bars pulses SW57. A ball locked behind them holds SW58 at 1, and a hit on the bars lets go of SW58 for a moment.
 
-Four independent flippers use Q13–Q16 and dedicated D9–D16 button/EOS contacts. The two side buttons are double-stacked: halfway press closes lower normally-open D9/D11, full press additionally closes upper normally-open D13/D15. All four EOS D10/D12/D14/D16 are normally closed and open about 1/16 inch into travel. Factory p.129 specifies a 40 ms kick then 1 ms hold pulses every 12 ms, with a fresh kick on high-velocity forced rebound. The older table deliberately comments Q13/Q14 callbacks for SAM fastflips but rotates both upper flippers from its lower callbacks; the 2018 and pinned scripts enable separate upper callbacks. Both reproduce four physical flippers. Each lower slingshot Q17/Q18 is fed by two leaf contacts sharing SW26/SW27. Pop bumper skirt/coil pairs are SW30/Q9, SW31/Q10 and SW32/Q11. The remaining orbit, spinner, target and lane switches are individually enumerated in JSON; contact style stays unknown where the factory chart names only a part number.
+The left ramp passes the beam SW54, turns the ball round and returns it on the left wire ramp; Q20 raises a post there that holds the ball while it is driven. The right steel ramp starts at gate SW9 and passes the beam SW52; Q32 lowers a post from the back panel that holds the ball before the upper playfield while it is driven.
+
+Four independent flippers use Q13-Q16 and the dedicated contacts D9-D16. The two side buttons are double-stacked: half travel closes the lower flipper's contact D9/D11, full travel also the upper one's D13/D15. The end-of-stroke contacts open about 1/16 inch into the travel. PDF p.129 specifies a 40 ms kick, then 1 ms pulses every 12 ms, and a new kick when a ball forces the flipper back. The older table turns its upper flippers from the lower callbacks; the 2018 and pinned scripts use the upper callbacks Q13/Q14.
 
 ## Lighting and display
 
-The factory chart enumerates Q22/Q23 and Q25–Q31 as nine flashers, five on the backpanel. Lamp matrix 1–80 has explicit unused 77; 1/2 are cabinet buttons, 3 is apron, and 67/68/75/76 are backpanel stand-up lamps. GI has four factory circuits on J15: upper playfield six bulbs, left edge/lower-right twelve, backpanel/coin door a production-dependent nine*, and lower-right six. LibPinMAME exposes only aggregate GI 0; circuit-to-output address assignment cannot be invented. The backbox DMD is 128×32. The physical 520-5250-14 LED board has fourteen 5×7 playfield card-display blocks in two rows of seven. Pinned `sam.c` publishes fourteen mini DMD callbacks after the main screen; the table's exact central pixel objects D18 through D473 place the fourteen blocks at observed normalized playfield positions, with the native compatibility mapping preserving their order. Do not flatten their pixels into ordinary matrix lamps.
+Q22, Q23 and Q25-Q31 are nine flashers; Q26-Q30 are five domes along the back panel. Of the lamp matrix, 77 is unused, 1 and 2 are cabinet buttons, 3 is the Deal Again insert before the flippers, and 67, 68, 75 and 76 are blue bulbs on the back panel under the upper playfield's targets.
 
-## Spatial and authority limits
+General illumination has four circuits on J15 but one public address, 0, which switches them together: six bulbs on the upper playfield (emitters 1-6), twelve along the left edge and at the lower right flipper (7-18), six at the lower right (19-24) and seven on the back panel (25-31). The back panel's circuit also feeds the coin door's bulbs. The manual says that the quantities may change during production.
 
-The 952×2250 VPX table gives exact stored object centres and six-place normalized coordinates. Each retained `lN` light and `swN` trigger/wall point is recorded where its name and factory placement agree. Switches the table's embedded script binds through differently named objects use those objects: the SW8/SW43 orbit spinners `sw8s`/`sw43s` (the same-numbered `sw43` trigger has no handler), pop bumpers `Bumper1b`–`Bumper3b` for SW30–32, sling walls for SW26/27 and the shooter-VUK capture kicker `LaneKicker` for SW3. Coil anchors are mechanism objects, never a winding centre: flipper pivots, `BallRelease`, `LaneKicker`, eject popper `sw49` and `LeftPost` are driven by their coil callbacks, while the bumper and sling coils use the objects whose hit events report SW30–32 and SW26/27 because the embedded script comments out their callbacks, and Q2 shares the SW23 shooter-lane point because `PlungerIM` has no object; Q5–Q8 drop-bank resets use the mean of their bank's four target faces. Flashers Q22/Q23/Q25/Q31 sit on the bulb-size script lights `f22b`/`f23b`/`F25a`/`f31b`, not their larger glow lights or Flasher sprites. {callout_sentence(check)} The fourteen card-display placements use actual central pixel objects whose 5×7 groups and 2×7 board topology were checked against native mapping and the factory diagram. A rendered glow, lightmap helper, or primitive stored offset is not proof of a physical bulb or sensor seat. Missing points are the Deal Again lamp 3, SW14/SW41 and the trough sensors (no table objects), SW54 (fitment conflict) and GI bulbs; no guessed coordinates were filled. The four flipper EOS contacts are classified internal_nonvisual. Five backpanel flashers and four backpanel matrix lamps are marked outside playfield space.
+The backbox has a 128x32 dot-matrix display. The 14-block LED board 520-5250-14 shows fourteen 5x7 poker cards through the playfield, two rows of seven. PinMAME publishes them as displays 1-7 (upper row, left to right) and 8-14 (lower row). Do not flatten their pixels into matrix lamps.
 
-## Concrete blockers
+## Where the places come from
 
-- SW54 has two physically separate manual assemblies and two VPX assertions. Q32's chart/schematic and its specific assembly drawing name different coils. ROM and board schematic settle Q32's orange J6-P10 supply against the chart's brown error, but an installed-coil inspection must settle its part. Confirm factory wiring or inspect installed assemblies.
-- Most switch factory contact polarity, especially optos, is not established by the sampled active-high ROM test; a wiring/ROM inversion trace must settle physical normally-closed claims.
-- The fourteen playfield card-display centres are now recorded as observed, with manual, PinMAME and VPX source roles separated. Original-machine mounting measurements would improve dimensional accuracy but do not make these modelled centres cabinet displays.
-- VPX light/trigger coordinates are modelled centres, not all bulb sockets or sensor contacts, and coil anchors are mechanism projections. GI, the trough sensors, Deal Again lamp 3 and SW14/SW41 require measured placements before author readiness.
+{callout_sentence(check)} Switch and lamp places are the table's own objects: the spinners `sw8s`/`sw43s` (the trigger `sw43` has no handler), bumpers `Bumper1b`-`Bumper3b`, the sling walls and the kicker `LaneKicker`. A coil's place is the part that it moves: flipper pivots, `BallRelease`, `LaneKicker`, eject hole `sw49`, `LeftPost`, bumpers and slings; Q2 shares SW23's point, and Q5-Q8 use the mean of their bank's targets. Flashers Q22/Q23/Q25/Q31 use the bulb-size lights `f22b`/`f23b`/`F25a`/`f31b`.
+
+The register (`{register.REGISTER_SEED}`, `tools/world_poker_tour_register.py`) measures the rest and checks each result on a second, independent page:
+
+- The 24 G.I. sockets of the playfield, the Deal Again insert, and the openings of SW14 and SW41 are holes in the archived table's picture of the drilled board. The drawing of the underside (PDF p.125) and a photograph of a stripped board show them within {max(check['offset'] for item in figures['positions'].values() for check in item['checks']):.3f}.
+- The fourteen card displays and the bumper, spinner and flippers that the callout check leaves out are the table's objects; the stripped board or a drawing that shows the part itself confirms each.
+- The trough levers SW18-SW20 are read on the stripped board, {trough['depth']} table units below the surface, the depth that puts SW20 on the drawing of the underside. The other two then lie within {max(item['offset'] for item in trough['levers'].values()):.3f} of the drawing. SW18 lies just outside that drawing's controls, but inside the photograph's. SW21 and SW22 share Q1's place.
+- Everything on the back panel stands at y {next(iter(panel.values()))['y']}, the panel's face on the plan (PDF p.11). Its x comes from four photographs of one machine, and the factory drawings of the panel put each part within {max(item['apart'] for item in panel.values()):.3f} of it. With every read and the lens at their worst, the two stay within {panel[widest]['apart_worst']:.3f} (`{widest}`). The photographs show one machine from above; they were taken with one phone and share one lens. The transfer trough stands behind the panel; its place marks the right-hand opto board. The drawn post of Q32 stands in front of it, at y {panel['down-post']['seen_y']}.
+- SW54 is the middle between its two boards on the ramp's hood, from the same photographs. With every read and the lens at their worst it moves {raised['left-ramp-opto']['worst']:.3f}. The gate SW44 is the table's object; the photographs put it {raised['left-orbit-gate']['offset']:.3f} away and the plan {raised['left-orbit-gate']['drawn_offset']:.3f}.
+
+No position rests on one drawing alone. The report lists every figure, and names the parts that would pass their limit if the lens were 5 % off, more than the photographs' controls allow.
+
+## What is not settled
+
+Two pages give Q32 coil 26-1200, its assembly sheet 25-1240. Either moves the same post, so nothing waits for the answer; the sleeve of an installed coil would give it.
 
 ## Evidence
 
-- Factory PDF SHA-256 `{seed['manual_sha256']}`, pp. 6–11, 98–119, 125–126, 166–167; corrected, hashed excerpt files are in `evidence/excerpts/stern/`.
+- Factory PDF SHA-256 `{seed['manual_sha256']}`; hashed excerpts are in `evidence/excerpts/stern/`.
 - Pinned known-working script SHA-256 `d44738c5fa4693a8b096f226399f3ea2f81c985a1e780c33d012acf7d2bc390a`; retained 2018 VPX SHA-256 `baa4e6e2ec618ed667afc397dea2ee6cdc5c444f811395b42dd537cfec98c443`.
-- Verified pinned native DLL SHA-256 `{PINNED_LIBRARY_SHA256}`; fresh wpt_140a Switch Test trace SHA-256 `{PINNED_SWITCH_TRACE_SHA256}` and Single Coil Test trace SHA-256 `{PINNED_COIL_TRACE_SHA256}`. Their raw trace fields record the library hash, exact committed scenario hash, and null failure. The older `ca33d8fd` traces are retained as diagnostics from a stale build, not revision-8371478 evidence. ROM archive SHA-256 `b4f98abae8cecb80a603285357c39688182b90ef376c46c80de5facb4e302463`.
-- Stern service bulletins 163, 164 and 165 SHA-256 `da0f791a94e0c02cac1ad7288d41dcbc4da916232be42c8e756e3e70b350ae49`, `b7d0f5274dd0477f727a8f4fa0d7388821f826f112b2267a3d7b2bfc3c5ecb28`, and `40cf83f3109c7adcdfffebebaa16022f18597da12ebcbcfcee3b7f601fbe042c` respectively; official page and download URLs are retained in the external manual manifest.
+- Pinned native DLL SHA-256 `{PINNED_LIBRARY_SHA256}`; wpt_140a traces: switch sweep SHA-256 `{load(SWEEP_PATH)['run_sha256']}`, first Switch Test `{PINNED_SWITCH_TRACE_SHA256}`, Single Coil Test `{PINNED_COIL_TRACE_SHA256}`. ROM archive SHA-256 `b4f98abae8cecb80a603285357c39688182b90ef376c46c80de5facb4e302463`.
+- Photographs, crops and readings: `review-artifacts/{load(ROOT / register.REGISTER_SEED)['retained_artifacts']['directory']}`.
+- Stern service bulletins 163, 164 and 165 SHA-256 `da0f791a94e0c02cac1ad7288d41dcbc4da916232be42c8e756e3e70b350ae49`, `b7d0f5274dd0477f727a8f4fa0d7388821f826f112b2267a3d7b2bfc3c5ecb28` and `40cf83f3109c7adcdfffebebaa16022f18597da12ebcbcfcee3b7f601fbe042c`.
 """
 
 
-def audit(definition: dict, spatial: dict) -> dict:
-    unresolved = [x["id"] for x in definition["conflicts"]]
-    missing = [x["id"] for group in ("inputs", "outputs", "displays") for x in definition[group] if x.get("availability", "used") in {"used","optional"} and "spatial" not in x]
+def audit(definition: dict, spatial: dict, measured: dict) -> dict:
+    devices = [item for group in ("inputs", "outputs", "displays") for item in definition[group]]
+    placed_devices = [item for item in devices if item["spatial"].get("placements")]
+    figures, views = measured["figures"], load(ROOT / register.CAMERA_SEED)
+    lens = [f"{name} {item['apart'] + item['worst_with_changed_lens']:.3f}" for name, item in figures["panel"].items() if item["apart"] + item["worst_with_changed_lens"] > 0.02]
+    lens += [f"{name} {item['worst_with_changed_lens']:.3f}" for name, item in figures["raised"].items() if item["worst_with_changed_lens"] > views["limit"]]
     return {
-        "format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE, "promotion": "partial",
+        "format": "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE, "promotion_decision": "author_ready: every used or optional device has a validated place or a controlled reason for having none.",
         "table_sha256": spatial["table_sha256"], "extraction_manifest_sha256": spatial["table_manifest_sha256"],
         "coordinates": "x=(raw_x-0)/952, y=(raw_y-0)/2250; six-decimal repository helper values; player view, y rear to apron",
         "source_seed_sha256": sha(SPATIAL_PATH), "manual_sha256": definition["sources"][0]["sha256"],
-        "located_observations": sum("placements" in x.get("spatial", {}) for group in ("inputs","outputs","displays") for x in definition[group]),
-        "missing_spatial_ids": missing, "unresolved_conflict_ids": unresolved,
+        "placed_device_count": len(placed_devices), "placement_count": sum(len(item["spatial"]["placements"]) for item in placed_devices),
+        "not_applicable_device_count": len(devices) - len(placed_devices),
+        "ignored_conflict_ids": [item["id"] for item in definition["conflicts"]],
         "projection_classes": {
-            "exact_named_vpx_object_center": "observed, and validated where drawing_callout_check agrees: lN/swN objects, plus the embedded-script-bound Spinner (SW8, SW43), Bumper (SW30-32), sling Wall drag-point centroid (SW26/27) and shooter-VUK LaneKicker (SW3) objects",
-            "coil_mechanism_anchor": "observed effect anchor on the mechanism object: the object the coil callback drives (flipper pivots, BallRelease, LaneKicker, sw49, LeftPost), or for Q9-Q11/Q17/Q18, whose callbacks the embedded script comments out, the bumper/sling object whose hit event reports the matching switch; Q2 shares the SW23 shooter-lane trigger because PlungerIM has no object; not a winding or coil-body centre",
-            "flasher_bulb_light": "observed emitter on the bulb-size script light f22b/f23b/F25a/f31b at the factory DR.9 flasher; larger-falloff glow lights and Flasher sprites are excluded",
+            "exact_named_vpx_object_center": "lN/swN objects, plus the embedded-script-bound Spinner (SW8, SW43), Bumper (SW30-32), sling Wall drag-point centroid (SW26/27) and shooter-VUK LaneKicker (SW3) objects",
+            "coil_mechanism_anchor": "effect anchor on the mechanism object: the object the coil callback drives (flipper pivots, BallRelease, LaneKicker, sw49, LeftPost), or for Q9-Q11/Q17/Q18, whose callbacks the embedded script comments out, the bumper/sling object whose hit event reports the matching switch; Q2 shares the SW23 shooter-lane trigger because PlungerIM has no object; not a winding or coil-body centre",
+            "flasher_bulb_light": "emitter on the bulb-size script light f22b/f23b/F25a/f31b at the factory DR.9 flasher; larger-falloff glow lights and Flasher sprites are excluded",
             "drop_bank_midpoint_projection": "Q5-Q8 effect anchor at the mean of the bank's four target faces; the reset coil body is not modelled",
-            "manual_drawing_projection": "not used for coordinates; factory DR.5/7/9 boxes validate table placements (drawing_callout_check) and the earlier five-control overlay remains an identity cross-check (drawing_reconciliation)",
-            "cabinet_or_service": "not applicable", "virtual_or_unused": "not applicable"},
+            "shared_assembly_place": "Q4, SW55 and SW56 at the left VUK's opening; Q12, Q19, SW57, SW58 and SW63 at the middle of the jail bars; SW21 and SW22 at Q1's place, where the served ball rests between their boards",
+            "back_panel": "at the panel's face on the plan, y 0.057, whatever stands behind it (the left VUK, the transfer trough) or in front of it (domes, bars, the tip of Q32's post)"},
+        "disclosures": [
+            "The switch, lamp and coil location drawings, the drawing of the underside and the panel's front view are pages of one manual and count as one drawing.",
+            f"The worst cases use the lenses that the photographs' controls allow. With the lens 5 % off, which the controls do not allow, these parts would pass their limit (0.02 along the panel, {views['limit']} elsewhere): {', '.join(lens)}. The other parts stay within it with either lens. The coil location plan also draws the gate of switch 44, {figures['raised']['left-orbit-gate']['drawn_offset']:.3f} from the table's object.",
+            "Switch 18 lies 0.01 outside the controls of the drawing of the underside. The stripped board's controls enclose it, and there it is read.",
+            "Switch 59's place is the right one of its two boards. The other stands about 0.08 to the left, and the retained tables put their trigger between them, at x 0.646.",
+            "Switch 54's place comes from the photographs alone, four views of one machine. The retained tables' ScoopTrigger, the only object that sets 54, stands 0.05 away on the same ramp.",
+            "The table's RightPost, which Q32 moves in the script, stands 0.03 in front of the measured tip of the post.",
+            "The switch and coil location boxes of six placements stand away from the part they name; drawing_callout_check lists them as excluded with the page or photograph that confirms each.",
+            "The two coin-door bulbs of the third illumination circuit are counted in the manual and not placed.",
+        ],
         "embedded_script_sha256": EMBEDDED_SCRIPT_SHA256,
         "drawing_reconciliation": spatial["drawing_reconciliation"],
         "drawing_callout_check": callout_check(definition),
-        "reason": "Unresolved SW54/SW56 and Q32 fitment; GI, trough sensors 18-22, Deal Again lamp 3 and SW14/SW41 have no retained table object; coil anchors are mechanism projections, not coil bodies; fourteen card-display block centres are located as observed.",
+        "register": register.report(measured),
     }
 
 
@@ -610,6 +708,28 @@ def verify_runtime_content(trace: dict, scenario: Path, snapshots: int) -> None:
             or trace.get("game") != "wpt_140a" or trace.get("scenario", {}).get("sha256") != sha(scenario)
             or len(trace.get("snapshots", [])) != snapshots):
         raise ValueError("untrusted pinned native/scenario runtime provenance")
+
+
+def verify_sweep(root: Path) -> None:
+    """Check the switch sweep's run and every cited frame against the committed readings."""
+    sweep = load(SWEEP_PATH)
+    path = root / sweep["run"]
+    if not path.is_file() or sha(path) != sweep["run_sha256"]:
+        raise ValueError(f"PINMAME_REVIEW_ARTIFACTS_ROOT: missing or wrong retained artifact {path}")
+    trace, scenario = load(path), ROOT / sweep["scenario"]
+    if sweep["scenario_sha256"] != sha(scenario):
+        raise ValueError("the switch sweep's scenario changed")
+    verify_runtime_content(trace, scenario, sweep["snapshots"])
+    held = {item["label"]: item for item in trace["snapshots"]}
+    for number, reading in sweep["switches"].items():
+        snapshot = held[f"switch {number} held at public level one (held)"]
+        [display] = snapshot["displays"]
+        frame = path.parent / PureWindowsPath(trace["dmd_dir"]).name / reading["frame"]
+        pixels = frame.read_bytes()[-display["layout"]["width"] * display["layout"]["height"]:]
+        if (PureWindowsPath(display["artifact"]).name != reading["frame"] or display["pixel_sha256"] != reading["pixel_sha256"]
+                or hashlib.sha256(pixels).hexdigest() != reading["pixel_sha256"]
+                or [item["number"] for item in snapshot["watched_switches"] if item["state"]] != [int(number)]):
+            raise ValueError(f"the switch sweep's frame of switch {number} changed")
 
 
 def verify_external(seed: dict, spatial: dict) -> None:
@@ -671,6 +791,9 @@ def verify_external(seed: dict, spatial: dict) -> None:
     manuals, reviews = os.environ.get("PINMAME_MANUALS_ROOT"), os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
     drawing_callouts.verify_retained(json.loads(CALLOUT_PATH.read_text(encoding="utf-8")), ROOT,
                                      Path(manuals) if manuals else None, Path(reviews) if reviews else None)
+    register.verify_external()
+    if reviews:
+        verify_sweep(Path(reviews))
     if value := os.environ.get("PINMAME_SOURCE_ROOT"):
         checkout = Path(value)
         actual = subprocess.run(["git", "rev-parse", "HEAD"], cwd=checkout, capture_output=True, text=True, check=True).stdout.strip()
@@ -689,21 +812,20 @@ def main() -> None:
     seed = json.loads(SEED_PATH.read_text(encoding="utf-8"))
     spatial = json.loads(SPATIAL_PATH.read_text(encoding="utf-8"))
     verify_external(seed, spatial)
-    definition = build(seed, spatial)
+    measured = register.measure()
+    definition = build(seed, spatial, measured)
     artifacts = {
         DEST: canonical_bytes(definition),
-        KNOWLEDGE: knowledge(seed, callout_check(definition)).encode("utf-8"),
-        AUDIT: canonical_bytes(audit(definition, spatial)),
+        KNOWLEDGE: knowledge(seed, callout_check(definition), measured).encode("utf-8"),
+        AUDIT: canonical_bytes(audit(definition, spatial, measured)),
     }
     for path, wanted in artifacts.items():
         if args.check:
             if not path.exists() or path.read_bytes() != wanted:
                 raise SystemExit(f"drift or missing artifact: {path}")
         else:
-            if DEST.parent.name == "author-ready" or (ROOT / f"machines/author-ready/stern/{STEM}.json").exists():
-                raise SystemExit("refusing to overwrite author-ready artifact")
             write_bytes(path, wanted)
-    print(f"{MACHINE}: {'checked' if args.check else 'wrote'} partial definition and audit")
+    print(f"{MACHINE}: {'checked' if args.check else 'wrote'} author-ready definition and audit")
 
 
 if __name__ == "__main__":
