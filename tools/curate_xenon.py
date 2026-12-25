@@ -9,7 +9,10 @@ from __future__ import annotations
 
 import argparse
 import copy
+import functools
 import hashlib
+import json
+import math
 import os
 import re
 import sys
@@ -21,6 +24,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 import drawing_callouts
+import photo_camera_stability
 import photo_cameras
 import playfield_register
 from pinmame_game_defs.jsonio import canonical_bytes, file_sha256, load_json, write_bytes
@@ -66,15 +70,76 @@ def table_points(seed: dict[str, Any], bounds: dict[str, Any]) -> dict[str, tupl
 	return {name: (round(item["raw_x"] / bounds["width"], 6), round(item["raw_y"] / bounds["height"], 6)) for name, item in seed["table_objects"].items()}
 
 
-def camera_objects(register: dict[str, Any], objects: dict[str, tuple[float, float]]) -> dict[str, tuple[float, float]]:
-	"""The table objects, and the holes and prints read on the table's own playfield picture."""
+def camera_objects(register: dict[str, Any], objects: dict[str, tuple[float, float]], artwork: dict[str, Any]) -> dict[str, tuple[float, float]]:
+	"""The table objects, and the holes, prints and matched artwork on the table's own playfield picture."""
 	page = register["pages"][SCAN]
 	width, height = page["image"]["width"], page["image"]["height"]
 	points = {f"picture:{name}": (read["pixel"][0] / width, read["pixel"][1] / height) for name, read in page["reads"].items()}
 	for name, (first, second) in MIDDLES.items():
 		a, b = points[f"picture:{first}"], points[f"picture:{second}"]
 		points[name] = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+	points.update({f"artwork:{name}": (x / width, y / height) for name, (x, y) in artwork["points"].items()})
 	return {**objects, **points}
+
+
+@functools.lru_cache(maxsize=4)
+def _strip_evidence(cameras_json: str, points_json: str) -> str:
+	cameras, points = json.loads(cameras_json), json.loads(points_json)
+	parts = {name: part for name, part in cameras["parts"].items() if name.startswith("strip-")}
+	compared = {
+		f"{name}: {' and '.join(photos)}": {"reads": {photo: name for photo in photos}, "object": parts[name]["object"]}
+		for name in ("strip-1", "strip-2") for photos in cameras["strip_comparisons"]
+	}
+	used = {photo for part in (*parts.values(), *compared.values()) for photo in part["reads"]}
+	seed = {**cameras, "photos": {key: photo for key, photo in cameras["photos"].items() if key in used}, "parts": {**parts, **compared}}
+	found = photo_camera_stability.spreads(seed, points)
+	return json.dumps({
+		"lenses": found["lenses"],
+		"parts": {name: found["parts"][name] for name in parts},
+		"combinations": {name: found["parts"][name] for name in compared},
+		"single_photographs": _shift_between_photographs(cameras, points, parts),
+	})
+
+
+def strip_evidence(cameras: dict[str, Any], points: dict[str, tuple[float, float]]) -> dict[str, Any]:
+	"""How far each lamp of the light strip can lie from the table's over every lens the photographs' controls allow."""
+	for name, part in cameras["parts"].items():
+		if name.startswith("strip-") and any(name not in cameras["photos"][photo].get("second_reads", {}) for photo in part["reads"]):
+			raise ValueError(f"{name}: not every photograph is read twice")
+	return json.loads(_strip_evidence(json.dumps(cameras), json.dumps(points)))
+
+
+def _shift_between_photographs(cameras: dict[str, Any], points: dict[str, tuple[float, float]], parts: dict[str, Any]) -> list[dict[str, Any]]:
+	"""Where the second photograph of the strip puts its lamps against the first, each used alone at one height.
+
+	The offsets run along and across the strip, in table units.
+	"""
+	bounds = tuple(cameras["bounds"])
+	first, second = "h-light-strip", "i-light-strip"
+	solved, middle = {}, {}
+	for key in (first, second):
+		photo = cameras["photos"][key]
+		size = (photo["image"]["width"], photo["image"]["height"])
+		controls = [(tuple(photo["reads"][read]), [points[name][0] * bounds[0], points[name][1] * bounds[1], 0.0]) for read, name in photo["controls"].items()]
+		solved[key] = (photo_cameras.solve_camera(photo["start"], size, controls), size)
+		middle[key] = {name: tuple((a + b) / 2 for a, b in zip(photo["reads"][name], photo["second_reads"][name])) for name in parts}
+	heights = [photo_cameras.locate([(*solved[key], middle[key][name]) for key in (first, second)], bounds)[0][2] for name in parts]
+	ends = [points[parts[name]["object"]] for name in ("strip-10", "strip-1")]
+	run = [(ends[1][axis] - ends[0][axis]) * bounds[axis] for axis in (0, 1)]
+	along = [value / math.hypot(*run) for value in run]
+	result = []
+	for height in (round(sum(heights) / len(heights)), 95):
+		offsets = {}
+		for name in parts:
+			a, b = (photo_cameras.locate_level(*solved[key], middle[key][name], height, bounds) for key in (first, second))
+			offsets[name] = [(b[axis] - a[axis]) * bounds[axis] for axis in (0, 1)]
+		mean = [sum(offset[axis] for offset in offsets.values()) / len(offsets) for axis in (0, 1)]
+		result.append({
+			"height": height, "mean_shift": round(math.hypot(mean[0] / bounds[0], mean[1] / bounds[1]), 4),
+			"along": {name: round(dx * along[0] + dy * along[1], 1) for name, (dx, dy) in offsets.items()},
+			"across": {name: round(dy * along[0] - dx * along[1], 1) for name, (dx, dy) in offsets.items()},
+		})
+	return result
 
 
 def photo_source(page: str) -> str:
@@ -98,8 +163,9 @@ def locate_placements(seed: dict[str, Any], register: dict[str, Any], cameras: d
 	for name, item in measured["positions"].items():
 		if not item["enclosed"] and "extrapolation" not in item:
 			raise ValueError(f"{name}: neither enclosed by controls nor a tested extrapolation")
-	points = camera_objects(register, objects)
+	points = camera_objects(register, objects, cameras["artwork"])
 	raised = photo_cameras.evaluate(cameras, points)
+	raised["light_strip"] = strip = strip_evidence(cameras, points)
 	by_object = openings_of_objects(register)
 	places: dict[str, dict[str, Any]] = {}
 	for device, items in seed["placements"].items():
@@ -121,6 +187,8 @@ def locate_placements(seed: dict[str, Any], register: dict[str, Any], cameras: d
 				part = cameras["parts"][camera]
 				if name and part.get("object") != name:
 					raise ValueError(f"{item['id']}: {camera} is not compared with {name}")
+				if camera in strip["parts"] and not (strip["parts"][camera]["read_twice"] and strip["parts"][camera]["mixed"] <= cameras["limit"]):
+					raise ValueError(f"{item['id']}: the photographs do not hold {camera} within the limit")
 				if not name:
 					found = raised["parts"][camera]
 					xy = points[part["object"]] if "object" in part else (found["x"], found["y"])
@@ -133,6 +201,10 @@ def locate_placements(seed: dict[str, Any], register: dict[str, Any], cameras: d
 			places[item["id"]] = {"device": device, "role": item["role"], "point": (round(xy[0], 6), round(xy[1], 6)), "checks": checks, "refs": refs}
 			if "projection" in item:
 				places[item["id"]]["projection"] = item["projection"]
+			if "observed" in item:
+				if checks:
+					raise ValueError(f"{item['id']}: an observed place has a check")
+				places[item["id"]]["observed"] = item["observed"]
 	decisions = drawing_callouts.evaluate(callouts, {name: place["point"] for name, place in places.items()})
 	for name, decision in decisions["placements"].items():
 		if decision["agrees"]:
@@ -145,7 +217,7 @@ def locate_placements(seed: dict[str, Any], register: dict[str, Any], cameras: d
 				place["checks"].append(f"stands at {shared[0]}")
 				place["refs"] += places[shared[0]]["refs"]
 	for name, place in places.items():
-		if not place["checks"]:
+		if not place["checks"] and "observed" not in place:
 			raise ValueError(f"{name}: the position has no check")
 	return places, measured, raised, decisions
 
@@ -163,7 +235,10 @@ def assemble(seed: dict[str, Any], root: Path) -> dict[str, Any]:
 		if "placements" not in spatial:
 			raise ValueError(f"{place['device']} is not on the playfield")
 		x, y = place["point"]
-		spatial["placements"].append({"id": identifier, "space": "playfield", "role": place["role"], "x": x, "y": y, "provenance": {"status": "validated", "source_refs": list(dict.fromkeys(place["refs"]))}})
+		status = "observed" if "observed" in place else "validated"
+		if status == "observed":
+			spatial["status"] = status
+		spatial["placements"].append({"id": identifier, "space": "playfield", "role": place["role"], "x": x, "y": y, "provenance": {"status": status, "source_refs": list(dict.fromkeys(place["refs"]))}})
 	for source in definition["sources"]:
 		uri = source["uri"]
 		if uri == f"internal:{CALLOUTS_PATH.as_posix()}":
@@ -181,7 +256,7 @@ def compose_report(seed: dict[str, Any], register: dict[str, Any], cameras: dict
 	absent = [device["id"] for collection in ("inputs", "outputs") for device in definition[collection] if device.get("spatial", {}).get("status") == "not_applicable"]
 	extraction = seed["extraction"]
 	return {
-		"format": "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID,
+		"format": "pinmame-spatial-audit" if definition["coverage"]["status"] == "author_ready" else "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID,
 		"status": definition["coverage"]["status"], "coverage": definition["coverage"],
 		"coordinate_convention": "x 0 left, 1 right; y 0 rear (back box), 1 front (apron)",
 		"definition_sha256": hashlib.sha256(canonical_bytes(definition)).hexdigest(),
@@ -190,7 +265,7 @@ def compose_report(seed: dict[str, Any], register: dict[str, Any], cameras: dict
 		"table_objects": seed["table_objects"],
 		"counts": {"devices_on_the_playfield": len(located), "placements": len(places), "devices_elsewhere_or_unused": len(absent)},
 		"placements": [
-			{"placement_id": name, "device_id": place["device"], "x": place["point"][0], "y": place["point"][1], "checks": place["checks"], **({"projection": place["projection"]} if "projection" in place else {})}
+			{"placement_id": name, "device_id": place["device"], "x": place["point"][0], "y": place["point"][1], "checks": place["checks"], **{key: place[key] for key in ("projection", "observed") if key in place}}
 			for name, place in places.items()
 		],
 		"not_applicable": absent,
@@ -198,7 +273,7 @@ def compose_report(seed: dict[str, Any], register: dict[str, Any], cameras: dict
 		"photo_cameras": {"rule": "A part above or below the board is located from the sight lines of two or more photographs, each solved from twelve or more holes of the board. Where the part stands over holes or a table object of its own, the point must agree with them within the limit.", "read_by": cameras["read_by"], **raised},
 		"callout_decisions": decisions,
 		**seed["report_notes"],
-		"unresolved": [],
+		"unresolved": [{"placement_id": name, "reason": place["observed"]} for name, place in places.items() if "observed" in place],
 	}
 
 
@@ -219,12 +294,36 @@ def compose_markdown(report: dict[str, Any]) -> str:
 		*(f"| {name} | {photo['controls']} | {photo['rms_pixels']} | {photo['largest_pixels']} |" for name, photo in cameras["photos"].items()), "",
 		"| Part | x | y | Height | Photographs | Largest miss (pixels) | Compared with | Offset |", "| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |",
 		*(f"| {name} | {part['x']} | {part['y']} | {part['height']} | {part['photos']} | {part['largest_pixels']} | {part.get('object', '')} | {part.get('offset', '')} |" for name, part in cameras["parts"].items()), "",
+		*strip_markdown(cameras, report["unresolved"]),
 		"## Factory drawing", "", f"The numbered playfield drawing of the manual agrees with {agrees} of the {len(drawing['placements'])} placements it numbers, within {drawing['limit']}.", "",
 	]
 	for title, key in (("Projections", "projections"), ("Table objects that are not used", "excluded_objects"), ("Reads left out", "rejected_measurements"), ("What the evidence cannot show", "limits")):
 		lines += [f"## {title}", "", *(f"- {item}" for item in report[key]), ""]
 	lines += ["## Decision", "", report["promotion_decision"], ""]
 	return "\n".join(lines)
+
+
+def strip_markdown(cameras: dict[str, Any], unresolved: list[dict[str, str]]) -> list[str]:
+	strip, limit = cameras["light_strip"], cameras["limit"]
+	def row(label: str, item: dict[str, Any]) -> str:
+		verdict = "holds both" if item["worst"] <= limit else "holds the realistic figure only" if item["mixed"] <= limit else "fails both"
+		return f"| {label} | {item['worst']} | {item['mixed']} | {verdict} |"
+	return [
+		"### The lamps of the light strip", "",
+		"Two photographs show Bally's own strip on two machines: `h-light-strip` from outside the tube and `i-light-strip` through it. Each lamp's place is the table's; the figures say how far the photographs can put the lamp from it. "
+		f"The strict figure moves all reads the worst way at once by the largest difference between the two readers, or by at least one pixel. The realistic figure takes the readers' own points in every mixture. Both try every lens. The limit is {limit}, and a lamp counts here when its realistic figure stays within it.", "",
+		photo_camera_stability.describe_ranges(strip["lenses"]), "",
+		"| Lamp of the strip | Strict | Realistic | Result |", "| --- | ---: | ---: | --- |",
+		*(row(name, item) for name, item in strip["parts"].items()), "",
+		"Until now `b-rear-assembled` stood in place of `i-light-strip`. That machine carries an aftermarket strip of LEDs. Such a strip brings its own board and spacing, so it says nothing about where Bally's lamps stand, and it is left out for all ten lamps, whatever figure it gives. The choice was made after the figures of lamps 1 and 2 were known, so all four combinations are printed:", "",
+		"| Lamp and photographs | Strict | Realistic | Result |", "| --- | ---: | ---: | --- |",
+		*(row(name, item) for name, item in strip["combinations"].items()), "",
+		"The clear tube could shift what `i-light-strip` shows. Each photograph alone was projected onto one common height, and the places of `i-light-strip` were compared with those of `h-light-strip`, in table units along and across the strip:", "",
+		"| Height | Mean shift, normalized | Along, lamps 1 to 10 | Across, lamps 1 to 10 |", "| ---: | ---: | --- | --- |",
+		*(f"| {item['height']} | {item['mean_shift']} | {', '.join(map(str, item['along'].values()))} | {', '.join(map(str, item['across'].values()))} |" for item in strip["single_photographs"]), "",
+		"Lamp 7, which `i-light-strip` does not show, is missing from both lists. The first height is the mean of what the two photographs give together; at 95, near what the earlier pair gave, more of the difference shows. The mean stays within the limit at both. The shift is not constant, so refraction, camera error and a different mounting cannot be told apart, and part of a shift can hide in the height.", "",
+		*(f"- `{item['placement_id']}`: {item['reason']}" for item in unresolved), "",
+	]
 
 
 def build_definition(seed: dict[str, Any] | None = None) -> dict[str, Any]:

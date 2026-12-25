@@ -105,14 +105,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Stars's too.
 		# Shrek's promotion moves one more to author_ready.
 		# Apollo 13's likewise.
+		# Xenon went back to partial.
 		self.assertEqual(
 			{
-				"author_ready_count": 103,
+				"author_ready_count": 102,
 				"driver_count": 2981,
 				"game_count": 821,
 				"machine_count": 844,
 				"non_game_count": 23,
-				"partial_count": 715,
+				"partial_count": 716,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},

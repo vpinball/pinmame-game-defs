@@ -591,13 +591,15 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "validated",
+      "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
-    "missing": [],
-    "status": "author_ready"
+    "missing": [
+      "spatial_placement"
+    ],
+    "status": "partial"
   },
-  "definition_sha256": "c8818a5d865b0897964a9a88882285b2d0cc32b8177bfbf23684de70ff1adae4",
+  "definition_sha256": "6be0176c02388f3cca2eaefbc4a03857d09f54313d1a8153acc25c357153c47f",
   "excluded_objects": [
     "sw27: the table's trigger for the tube entrance stands in the ball's path; the switch itself is on top of the ramp.",
     "BallRelease: the table serves both release switches and the coil from one object.",
@@ -619,9 +621,10 @@
     "tool": "vpxtool git:v0.33.3",
     "total_bytes": 106093787
   },
-  "format": "pinmame-spatial-audit",
+  "format": "pinmame-spatial-blockers",
   "limits": [
-    "The second board carries an aftermarket strip of LEDs in the tube. The original strip was photographed on another machine; the sight lines of the two photographs meet at the ten positions.",
+    "Lamp 1 of the strip holds only on the realistic of the two figures; on the strict one the photographs could put it beyond the limit.",
+    "A white ring on the tube hides lamp 7 on i-light-strip, so its place is observed.",
     "The photographs do not show the slingshot blades entering the wood; which of the two openings belongs to which contact stack follows from their order along the rubber.",
     "No sheet prints the number of back box lamps for the general illumination."
   ],
@@ -761,6 +764,279 @@
     "gi.coin-door"
   ],
   "photo_cameras": {
+    "light_strip": {
+      "combinations": {
+        "strip-1: h-light-strip and b-rear-assembled": {
+          "height": 97,
+          "highest": 97,
+          "lowest": 94,
+          "mixed": 0.021,
+          "read_error_pixels": 4.4,
+          "read_twice": true,
+          "worst": 0.024,
+          "x": 0.489,
+          "y": 0.174
+        },
+        "strip-1: h-light-strip and i-light-strip": {
+          "height": 82,
+          "highest": 87,
+          "lowest": 71,
+          "mixed": 0.016,
+          "read_error_pixels": 4.4,
+          "read_twice": true,
+          "worst": 0.023,
+          "x": 0.496,
+          "y": 0.168
+        },
+        "strip-1: h-light-strip and i-light-strip and b-rear-assembled": {
+          "height": 95,
+          "highest": 96,
+          "lowest": 92,
+          "mixed": 0.021,
+          "read_error_pixels": 4.4,
+          "read_twice": true,
+          "worst": 0.024,
+          "x": 0.489,
+          "y": 0.174
+        },
+        "strip-1: i-light-strip and b-rear-assembled": {
+          "height": 87,
+          "highest": 90,
+          "lowest": 83,
+          "mixed": 0.028,
+          "read_error_pixels": 2.3,
+          "read_twice": true,
+          "worst": 0.031,
+          "x": 0.484,
+          "y": 0.176
+        },
+        "strip-2: h-light-strip and b-rear-assembled": {
+          "height": 95,
+          "highest": 95,
+          "lowest": 94,
+          "mixed": 0.02,
+          "read_error_pixels": 1.0,
+          "read_twice": true,
+          "worst": 0.021,
+          "x": 0.446,
+          "y": 0.184
+        },
+        "strip-2: h-light-strip and i-light-strip": {
+          "height": 76,
+          "highest": 82,
+          "lowest": 69,
+          "mixed": 0.014,
+          "read_error_pixels": 1.0,
+          "read_twice": true,
+          "worst": 0.015,
+          "x": 0.453,
+          "y": 0.177
+        },
+        "strip-2: h-light-strip and i-light-strip and b-rear-assembled": {
+          "height": 93,
+          "highest": 94,
+          "lowest": 92,
+          "mixed": 0.02,
+          "read_error_pixels": 1.0,
+          "read_twice": true,
+          "worst": 0.021,
+          "x": 0.446,
+          "y": 0.184
+        },
+        "strip-2: i-light-strip and b-rear-assembled": {
+          "height": 85,
+          "highest": 88,
+          "lowest": 82,
+          "mixed": 0.028,
+          "read_error_pixels": 1.0,
+          "read_twice": true,
+          "worst": 0.029,
+          "x": 0.44,
+          "y": 0.187
+        }
+      },
+      "lenses": {
+        "b-rear-assembled": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.829,
+          "shortest": 0.762
+        },
+        "h-light-strip": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 1.53,
+          "shortest": 1.327
+        },
+        "i-light-strip": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 1.238,
+          "shortest": 1.134
+        }
+      },
+      "parts": {
+        "strip-1": {
+          "height": 82,
+          "highest": 87,
+          "lowest": 71,
+          "mixed": 0.016,
+          "read_error_pixels": 4.4,
+          "read_twice": true,
+          "worst": 0.023,
+          "x": 0.496,
+          "y": 0.168
+        },
+        "strip-10": {
+          "height": 48,
+          "highest": 54,
+          "lowest": 39,
+          "mixed": 0.012,
+          "read_error_pixels": 4.2,
+          "read_twice": true,
+          "worst": 0.015,
+          "x": 0.092,
+          "y": 0.261
+        },
+        "strip-2": {
+          "height": 76,
+          "highest": 82,
+          "lowest": 69,
+          "mixed": 0.014,
+          "read_error_pixels": 1.0,
+          "read_twice": true,
+          "worst": 0.015,
+          "x": 0.453,
+          "y": 0.177
+        },
+        "strip-3": {
+          "height": 83,
+          "highest": 88,
+          "lowest": 78,
+          "mixed": 0.013,
+          "read_error_pixels": 1.0,
+          "read_twice": true,
+          "worst": 0.015,
+          "x": 0.41,
+          "y": 0.195
+        },
+        "strip-4": {
+          "height": 73,
+          "highest": 79,
+          "lowest": 68,
+          "mixed": 0.005,
+          "read_error_pixels": 1.0,
+          "read_twice": true,
+          "worst": 0.006,
+          "x": 0.367,
+          "y": 0.201
+        },
+        "strip-5": {
+          "height": 69,
+          "highest": 75,
+          "lowest": 63,
+          "mixed": 0.006,
+          "read_error_pixels": 1.0,
+          "read_twice": true,
+          "worst": 0.007,
+          "x": 0.321,
+          "y": 0.211
+        },
+        "strip-6": {
+          "height": 68,
+          "highest": 74,
+          "lowest": 61,
+          "mixed": 0.006,
+          "read_error_pixels": 1.0,
+          "read_twice": true,
+          "worst": 0.007,
+          "x": 0.276,
+          "y": 0.222
+        },
+        "strip-8": {
+          "height": 59,
+          "highest": 66,
+          "lowest": 52,
+          "mixed": 0.009,
+          "read_error_pixels": 1.0,
+          "read_twice": true,
+          "worst": 0.01,
+          "x": 0.187,
+          "y": 0.243
+        },
+        "strip-9": {
+          "height": 59,
+          "highest": 65,
+          "lowest": 52,
+          "mixed": 0.01,
+          "read_error_pixels": 1.0,
+          "read_twice": true,
+          "worst": 0.01,
+          "x": 0.142,
+          "y": 0.256
+        }
+      },
+      "single_photographs": [
+        {
+          "across": {
+            "strip-1": -0.2,
+            "strip-10": 18.2,
+            "strip-2": 2.4,
+            "strip-3": -6.0,
+            "strip-4": 0.3,
+            "strip-5": 1.8,
+            "strip-6": 1.5,
+            "strip-8": 7.6,
+            "strip-9": 7.6
+          },
+          "along": {
+            "strip-1": -14.0,
+            "strip-10": 3.3,
+            "strip-2": -14.2,
+            "strip-3": -11.6,
+            "strip-4": -9.5,
+            "strip-5": -5.9,
+            "strip-6": -3.7,
+            "strip-8": -1.2,
+            "strip-9": 0.8
+          },
+          "height": 68,
+          "mean_shift": 0.0051
+        },
+        {
+          "across": {
+            "strip-1": 21.9,
+            "strip-10": 39.9,
+            "strip-2": 24.4,
+            "strip-3": 16.4,
+            "strip-4": 22.4,
+            "strip-5": 23.9,
+            "strip-6": 23.7,
+            "strip-8": 29.6,
+            "strip-9": 29.7
+          },
+          "along": {
+            "strip-1": -12.7,
+            "strip-10": -1.7,
+            "strip-2": -13.5,
+            "strip-3": -11.7,
+            "strip-4": -10.2,
+            "strip-5": -7.4,
+            "strip-6": -6.0,
+            "strip-8": -4.8,
+            "strip-9": -3.5
+          },
+          "height": 95,
+          "mean_shift": 0.0142
+        }
+      ]
+    },
     "limit": 0.02,
     "parts": {
       "panel-tilt": {
@@ -794,94 +1070,85 @@
         "y": 0.95
       },
       "strip-1": {
-        "height": 97,
-        "largest_pixels": 0.9,
+        "height": 82,
+        "largest_pixels": 6.8,
         "object": "Primitive92",
-        "offset": 0.02,
+        "offset": 0.012,
         "photos": 2,
-        "x": 0.489,
-        "y": 0.174
+        "x": 0.496,
+        "y": 0.168
       },
       "strip-10": {
-        "height": 86,
-        "largest_pixels": 3.5,
+        "height": 48,
+        "largest_pixels": 5.0,
         "object": "Primitive1",
-        "offset": 0.005,
+        "offset": 0.008,
         "photos": 2,
-        "x": 0.096,
-        "y": 0.271
+        "x": 0.092,
+        "y": 0.261
       },
       "strip-2": {
-        "height": 95,
-        "largest_pixels": 0.9,
+        "height": 76,
+        "largest_pixels": 6.6,
         "object": "Primitive91",
-        "offset": 0.019,
+        "offset": 0.012,
         "photos": 2,
-        "x": 0.446,
-        "y": 0.184
+        "x": 0.453,
+        "y": 0.177
       },
       "strip-3": {
-        "height": 92,
-        "largest_pixels": 5.6,
+        "height": 83,
+        "largest_pixels": 6.2,
         "object": "Primitive90",
-        "offset": 0.015,
+        "offset": 0.01,
         "photos": 2,
-        "x": 0.405,
-        "y": 0.197
+        "x": 0.41,
+        "y": 0.195
       },
       "strip-4": {
-        "height": 93,
-        "largest_pixels": 2.6,
+        "height": 73,
+        "largest_pixels": 4.9,
         "object": "Primitive89",
-        "offset": 0.01,
+        "offset": 0.003,
         "photos": 2,
-        "x": 0.36,
-        "y": 0.207
+        "x": 0.367,
+        "y": 0.201
       },
       "strip-5": {
-        "height": 90,
-        "largest_pixels": 0.8,
+        "height": 69,
+        "largest_pixels": 3.2,
         "object": "Primitive88",
-        "offset": 0.01,
+        "offset": 0.004,
         "photos": 2,
-        "x": 0.315,
-        "y": 0.218
+        "x": 0.321,
+        "y": 0.211
       },
       "strip-6": {
-        "height": 89,
-        "largest_pixels": 0.5,
+        "height": 68,
+        "largest_pixels": 2.0,
         "object": "Primitive87",
-        "offset": 0.006,
+        "offset": 0.003,
         "photos": 2,
-        "x": 0.272,
-        "y": 0.229
-      },
-      "strip-7": {
-        "height": 87,
-        "largest_pixels": 2.3,
-        "object": "Primitive86",
-        "offset": 0.004,
-        "photos": 2,
-        "x": 0.229,
-        "y": 0.24
+        "x": 0.276,
+        "y": 0.222
       },
       "strip-8": {
-        "height": 87,
-        "largest_pixels": 1.8,
+        "height": 59,
+        "largest_pixels": 0.2,
         "object": "Primitive85",
-        "offset": 0.004,
+        "offset": 0.006,
         "photos": 2,
-        "x": 0.185,
-        "y": 0.251
+        "x": 0.187,
+        "y": 0.243
       },
       "strip-9": {
-        "height": 84,
-        "largest_pixels": 3.3,
+        "height": 59,
+        "largest_pixels": 1.6,
         "object": "Primitive84",
         "offset": 0.007,
         "photos": 2,
         "x": 0.142,
-        "y": 0.262
+        "y": 0.256
       },
       "trough-switch": {
         "height": 37,
@@ -947,9 +1214,14 @@
         "controls": 18,
         "largest_pixels": 6.4,
         "rms_pixels": 2.0
+      },
+      "i-light-strip": {
+        "controls": 93,
+        "largest_pixels": 2.6,
+        "rms_pixels": 0.9
       }
     },
-    "read_by": "Openings and parts were read on enlarged crops with a pixel grid, by a reader who had not seen the table data; the pairing of the reads and the fits are the curator's.",
+    "read_by": "Openings and parts were read on enlarged crops with a pixel grid, by a reader who had not seen the table data; the pairing of the reads and the fits are the curator's. The lamps of the light strip were read by two readers. Lamps 3 to 10 were read by both without knowing the table or each other's points, before any figure of the pair was final. On i-light-strip the first read of lamps 1 and 2 is the curator's, the second a blind reader's.",
     "rule": "A part above or below the board is located from the sight lines of two or more photographs, each solved from twelve or more holes of the board. Where the part stands over holes or a table object of its own, the point must agree with them within the limit."
   },
   "photo_register": {
@@ -4871,10 +5143,9 @@
       "y": 0.247758
     },
     {
-      "checks": [
-        "raised part strip-7"
-      ],
+      "checks": [],
       "device_id": "lamp.4-tube-lites",
+      "observed": "The seventh lamp of the strip from the right stands where the table models it. Of the two photographs of Bally's own strip, h-light-strip shows it and i-light-strip does not, because a white ring round the tube hides it, so no second sight line gives its place. Resolution path: a photograph of a machine with Bally's own strip in which no ring covers the seventh lamp, solved from the playfield's artwork like the other two.",
       "placement_id": "lamp-4-tube-lites-tube-4-2",
       "x": 0.229815,
       "y": 0.236434
@@ -5273,7 +5544,7 @@
     "The outhole switch 8 and its kicker 7 are placed at the table's drain object, which the factory drawing confirms; the switch sits below the apron.",
     "Tube bulbs, shooter lane bulbs, the switch at the tube entrance and the panel tilt are above or below the board; their positions are vertical projections onto it."
   ],
-  "promotion_decision": "Author ready. Every lamp, switch, coil and general illumination socket on the playfield has a position that a photograph, the factory drawing or both could have refuted. The three crossed pairs of lamp addresses were corrected from the lamp driver sheet; the program confirms them. The four addresses of the unfitted decoder output are explained by the program's own scan loop.",
+  "promotion_decision": "Partial. One lamp is open: the seventh of the tube's light strip stands where the table has it, but only one photograph of Bally's own strip shows it. Every other lamp, switch, coil and general illumination socket on the playfield has a position that photographs, the factory drawing or both could have refuted. The three crossed pairs of lamp addresses were corrected from the lamp driver sheet; the program confirms them. The four addresses of the unfitted decoder output are explained by the program's own scan loop.",
   "rejected_measurements": [
     "insert-tube-entrance on b-underside-rear: 0.0246 from the playfield picture, beyond the limit of 0.02, so it is neither a check nor a control there.",
     "insert-drop-4x on b-underside-rear: 0.0243 from the playfield picture, beyond the limit of 0.02, so it is neither a check nor a control there.",
@@ -5284,10 +5555,11 @@
     "On b-rear-assembled the nine outer inserts of the Exit Value dial were numbered one place on: each read lies within 0.004 of the next insert. They were not renumbered but left out, with a screw at the rear that matches no hole.",
     "On e-underside the shoot again insert (0.044), a print (0.024) and the shooter lane slot (18 pixels) were read off their places and are not controls.",
     "The left outlane slot is read on several pages but the controls do not surround it; switch 29 rests on the factory drawing.",
-    "gallery-12747, an assembled machine from above, puts the ten tube bulbs within 0.017 of the table, but its sight lines pass up to 35 pixels from those of the two photographs used, so it is not a check.",
-    "The body of the switch at the tube entrance was read on two gallery photographs. It comes out 0.011 from the screws of its cover, but the sight lines miss each other by 34 pixels, so the cover screws give the position."
+    "gallery-12747, an assembled machine from above, puts the ten tube bulbs within 0.017 of the table, but its sight lines pass up to 35 pixels from those of h-light-strip and b-rear-assembled, so it is not a check.",
+    "The body of the switch at the tube entrance was read on two gallery photographs. It comes out 0.011 from the screws of its cover, but the sight lines miss each other by 34 pixels, so the cover screws give the position.",
+    "b-rear-assembled shows an aftermarket strip of LEDs in the tube. Its reads of the ten lamps are kept for the comparison, but they place none of Bally's lamps."
   ],
-  "status": "author_ready",
+  "status": "partial",
   "table_objects": {
     "Bumper1": {
       "basis": "center",
@@ -5951,6 +6223,11 @@
     }
   },
   "transformation": "A table object's position is its raw x / 952 and raw y / 1974, rounded to six decimals: the centre of a trigger, kicker, bumper, light or wall. A tube bulb is the centre of the world-space bounds of its glass body. A measured opening is its pixel on the table's playfield picture divided by the picture's size, 1975 by 4096 pixels.",
-  "unresolved": [],
+  "unresolved": [
+    {
+      "placement_id": "lamp-4-tube-lites-tube-4-2",
+      "reason": "The seventh lamp of the strip from the right stands where the table models it. Of the two photographs of Bally's own strip, h-light-strip shows it and i-light-strip does not, because a white ring round the tube hides it, so no second sight line gives its place. Resolution path: a photograph of a machine with Bally's own strip in which no ring covers the seventh lamp, solved from the playfield's artwork like the other two."
+    }
+  ],
   "version": 1
 }

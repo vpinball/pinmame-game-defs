@@ -1,6 +1,6 @@
 # Xenon spatial audit
 
-Status: **author_ready**. 139 placements for 105 devices; 132 devices are elsewhere in the machine, internal or unused.
+Status: **partial**. 139 placements for 105 devices; 132 devices are elsewhere in the machine, internal or unused.
 
 A table object's position is its raw x / 952 and raw y / 1974, rounded to six decimals: the centre of a trigger, kicker, bumper, light or wall. A tube bulb is the centre of the world-space bounds of its glass body. A measured opening is its pixel on the table's playfield picture divided by the picture's size, 1975 by 4096 pixels.
 
@@ -130,6 +130,7 @@ A part above or below the board is located from the sight lines of two or more p
 | b-front-end-open-2 | 57 | 2.7 | 7.7 |
 | d-apron-right | 17 | 4.0 | 11.4 |
 | h-light-strip | 18 | 2.0 | 6.4 |
+| i-light-strip | 93 | 0.9 | 2.6 |
 | b-rear-assembled | 25 | 2.5 | 5.7 |
 | g-top-assembled | 56 | 1.5 | 4.4 |
 | b-underside | 18 | 3.7 | 6.6 |
@@ -138,22 +139,63 @@ A part above or below the board is located from the sight lines of two or more p
 
 | Part | x | y | Height | Photographs | Largest miss (pixels) | Compared with | Offset |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |
-| strip-1 | 0.489 | 0.174 | 97 | 2 | 0.9 | Primitive92 | 0.02 |
-| strip-2 | 0.446 | 0.184 | 95 | 2 | 0.9 | Primitive91 | 0.019 |
-| strip-3 | 0.405 | 0.197 | 92 | 2 | 5.6 | Primitive90 | 0.015 |
-| strip-4 | 0.36 | 0.207 | 93 | 2 | 2.6 | Primitive89 | 0.01 |
-| strip-5 | 0.315 | 0.218 | 90 | 2 | 0.8 | Primitive88 | 0.01 |
-| strip-6 | 0.272 | 0.229 | 89 | 2 | 0.5 | Primitive87 | 0.006 |
-| strip-7 | 0.229 | 0.24 | 87 | 2 | 2.3 | Primitive86 | 0.004 |
-| strip-8 | 0.185 | 0.251 | 87 | 2 | 1.8 | Primitive85 | 0.004 |
-| strip-9 | 0.142 | 0.262 | 84 | 2 | 3.3 | Primitive84 | 0.007 |
-| strip-10 | 0.096 | 0.271 | 86 | 2 | 3.5 | Primitive1 | 0.005 |
+| strip-1 | 0.496 | 0.168 | 82 | 2 | 6.8 | Primitive92 | 0.012 |
+| strip-2 | 0.453 | 0.177 | 76 | 2 | 6.6 | Primitive91 | 0.012 |
+| strip-3 | 0.41 | 0.195 | 83 | 2 | 6.2 | Primitive90 | 0.01 |
+| strip-4 | 0.367 | 0.201 | 73 | 2 | 4.9 | Primitive89 | 0.003 |
+| strip-5 | 0.321 | 0.211 | 69 | 2 | 3.2 | Primitive88 | 0.004 |
+| strip-6 | 0.276 | 0.222 | 68 | 2 | 2.0 | Primitive87 | 0.003 |
+| strip-8 | 0.187 | 0.243 | 59 | 2 | 0.2 | Primitive85 | 0.006 |
+| strip-9 | 0.142 | 0.256 | 59 | 2 | 1.6 | Primitive84 | 0.007 |
+| strip-10 | 0.092 | 0.261 | 48 | 2 | 5.0 | Primitive1 | 0.008 |
 | shooter-1 | 0.93 | 0.925 | 58 | 3 | 8.2 |  |  |
 | shooter-2 | 0.932 | 0.95 | 59 | 2 | 1.3 |  |  |
 | release-shaft | 0.832 | 0.852 | 28 | 3 | 11.3 | picture:hole-release-shaft | 0.008 |
 | trough-switch | 0.788 | 0.918 | 37 | 2 | 1.1 | middle:trough-switch | 0.001 |
 | tube-switch-cover | 0.671 | 0.132 | 103 | 2 | 0.8 | middle:tube-switch-cover | 0.007 |
 | panel-tilt | 0.767 | 0.736 | -66 | 3 | 4.1 |  |  |
+
+### The lamps of the light strip
+
+Two photographs show Bally's own strip on two machines: `h-light-strip` from outside the tube and `i-light-strip` through it. Each lamp's place is the table's; the figures say how far the photographs can put the lamp from it. The strict figure moves all reads the worst way at once by the largest difference between the two readers, or by at least one pixel. The realistic figure takes the readers' own points in every mixture. Both try every lens. The limit is 0.02, and a lamp counts here when its realistic figure stays within it.
+
+The focal lengths tried, in lengths of each photograph's long side: `h-light-strip` 1.327 to 1.53; `i-light-strip` 1.134 to 1.238; `b-rear-assembled` 0.762 to 0.829. A range ends where the residual of the controls has grown by 10 %.
+
+| Lamp of the strip | Strict | Realistic | Result |
+| --- | ---: | ---: | --- |
+| strip-1 | 0.023 | 0.016 | holds the realistic figure only |
+| strip-2 | 0.015 | 0.014 | holds both |
+| strip-3 | 0.015 | 0.013 | holds both |
+| strip-4 | 0.006 | 0.005 | holds both |
+| strip-5 | 0.007 | 0.006 | holds both |
+| strip-6 | 0.007 | 0.006 | holds both |
+| strip-8 | 0.01 | 0.009 | holds both |
+| strip-9 | 0.01 | 0.01 | holds both |
+| strip-10 | 0.015 | 0.012 | holds both |
+
+Until now `b-rear-assembled` stood in place of `i-light-strip`. That machine carries an aftermarket strip of LEDs. Such a strip brings its own board and spacing, so it says nothing about where Bally's lamps stand, and it is left out for all ten lamps, whatever figure it gives. The choice was made after the figures of lamps 1 and 2 were known, so all four combinations are printed:
+
+| Lamp and photographs | Strict | Realistic | Result |
+| --- | ---: | ---: | --- |
+| strip-1: h-light-strip and b-rear-assembled | 0.024 | 0.021 | fails both |
+| strip-1: h-light-strip and i-light-strip | 0.023 | 0.016 | holds the realistic figure only |
+| strip-1: h-light-strip and i-light-strip and b-rear-assembled | 0.024 | 0.021 | fails both |
+| strip-1: i-light-strip and b-rear-assembled | 0.031 | 0.028 | fails both |
+| strip-2: h-light-strip and b-rear-assembled | 0.021 | 0.02 | holds the realistic figure only |
+| strip-2: h-light-strip and i-light-strip | 0.015 | 0.014 | holds both |
+| strip-2: h-light-strip and i-light-strip and b-rear-assembled | 0.021 | 0.02 | holds the realistic figure only |
+| strip-2: i-light-strip and b-rear-assembled | 0.029 | 0.028 | fails both |
+
+The clear tube could shift what `i-light-strip` shows. Each photograph alone was projected onto one common height, and the places of `i-light-strip` were compared with those of `h-light-strip`, in table units along and across the strip:
+
+| Height | Mean shift, normalized | Along, lamps 1 to 10 | Across, lamps 1 to 10 |
+| ---: | ---: | --- | --- |
+| 68 | 0.0051 | -14.0, -14.2, -11.6, -9.5, -5.9, -3.7, -1.2, 0.8, 3.3 | -0.2, 2.4, -6.0, 0.3, 1.8, 1.5, 7.6, 7.6, 18.2 |
+| 95 | 0.0142 | -12.7, -13.5, -11.7, -10.2, -7.4, -6.0, -4.8, -3.5, -1.7 | 21.9, 24.4, 16.4, 22.4, 23.9, 23.7, 29.6, 29.7, 39.9 |
+
+Lamp 7, which `i-light-strip` does not show, is missing from both lists. The first height is the mean of what the two photographs give together; at 95, near what the earlier pair gave, more of the difference shows. The mean stays within the limit at both. The shift is not constant, so refraction, camera error and a different mounting cannot be told apart, and part of a shift can hide in the height.
+
+- `lamp-4-tube-lites-tube-4-2`: The seventh lamp of the strip from the right stands where the table models it. Of the two photographs of Bally's own strip, h-light-strip shows it and i-light-strip does not, because a white ring round the tube hides it, so no second sight line gives its place. Resolution path: a photograph of a machine with Bally's own strip in which no ring covers the seventh lamp, solved from the playfield's artwork like the other two.
 
 ## Factory drawing
 
@@ -187,15 +229,17 @@ The numbered playfield drawing of the manual agrees with 38 of the 39 placements
 - On b-rear-assembled the nine outer inserts of the Exit Value dial were numbered one place on: each read lies within 0.004 of the next insert. They were not renumbered but left out, with a screw at the rear that matches no hole.
 - On e-underside the shoot again insert (0.044), a print (0.024) and the shooter lane slot (18 pixels) were read off their places and are not controls.
 - The left outlane slot is read on several pages but the controls do not surround it; switch 29 rests on the factory drawing.
-- gallery-12747, an assembled machine from above, puts the ten tube bulbs within 0.017 of the table, but its sight lines pass up to 35 pixels from those of the two photographs used, so it is not a check.
+- gallery-12747, an assembled machine from above, puts the ten tube bulbs within 0.017 of the table, but its sight lines pass up to 35 pixels from those of h-light-strip and b-rear-assembled, so it is not a check.
 - The body of the switch at the tube entrance was read on two gallery photographs. It comes out 0.011 from the screws of its cover, but the sight lines miss each other by 34 pixels, so the cover screws give the position.
+- b-rear-assembled shows an aftermarket strip of LEDs in the tube. Its reads of the ten lamps are kept for the comparison, but they place none of Bally's lamps.
 
 ## What the evidence cannot show
 
-- The second board carries an aftermarket strip of LEDs in the tube. The original strip was photographed on another machine; the sight lines of the two photographs meet at the ten positions.
+- Lamp 1 of the strip holds only on the realistic of the two figures; on the strict one the photographs could put it beyond the limit.
+- A white ring on the tube hides lamp 7 on i-light-strip, so its place is observed.
 - The photographs do not show the slingshot blades entering the wood; which of the two openings belongs to which contact stack follows from their order along the rubber.
 - No sheet prints the number of back box lamps for the general illumination.
 
 ## Decision
 
-Author ready. Every lamp, switch, coil and general illumination socket on the playfield has a position that a photograph, the factory drawing or both could have refuted. The three crossed pairs of lamp addresses were corrected from the lamp driver sheet; the program confirms them. The four addresses of the unfitted decoder output are explained by the program's own scan loop.
+Partial. One lamp is open: the seventh of the tube's light strip stands where the table has it, but only one photograph of Bally's own strip shows it. Every other lamp, switch, coil and general illumination socket on the playfield has a position that photographs, the factory drawing or both could have refuted. The three crossed pairs of lamp addresses were corrected from the lamp driver sheet; the program confirms them. The four addresses of the unfitted decoder output are explained by the program's own scan loop.

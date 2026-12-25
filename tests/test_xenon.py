@@ -43,8 +43,8 @@ class XenonDefinitionTests(unittest.TestCase):
 		source_ids = {s["id"] for s in self.d["sources"]}
 		self.assertIn("pinmame.games.xenon", source_ids)
 		self.assertFalse(any(s.startswith("pinmame.driver.") for s in source_ids))
-		self.assertEqual(canonical_bytes(self.d), (ROOT / "machines/author-ready/bally/xenon-1980.json").read_bytes())
-		self.assertFalse((ROOT / "machines/partial/bally/xenon-1980.json").exists())
+		self.assertEqual(canonical_bytes(self.d), (ROOT / "machines/partial/bally/xenon-1980.json").read_bytes())
+		self.assertFalse((ROOT / "machines/author-ready/bally/xenon-1980.json").exists())
 		self.assertEqual([], validate_machine(self.d))
 		self.assertEqual([], validate_machine(self.d))
 
@@ -144,11 +144,33 @@ class XenonDefinitionTests(unittest.TestCase):
 		tube = {10,14,30,46,62}
 		maps = [m for n in tube for m in self.seed["placements"][self.lamps[n]["id"]]]
 		self.assertEqual({"Primitive1", *{f"Primitive{n}" for n in range(84,93)}}, {m["object"] for m in maps})
-		self.assertEqual(10, len({m["camera"] for m in maps}))
+		self.assertEqual({f"strip-{n}" for n in range(1, 11)} - {"strip-7"}, {m["camera"] for m in maps if "camera" in m})
+		self.assertEqual(["lamp-4-tube-lites-tube-4-2"], [m["id"] for m in maps if "observed" in m])
 		for n in tube:
 			self.assertEqual("lamp", self.lamps[n]["kind"])
 			self.assertEqual(2, self.lamps[n]["physical"]["quantity"])
-			self.assertEqual("validated", self.lamps[n]["spatial"]["status"])
+			self.assertEqual("observed" if n == 62 else "validated", self.lamps[n]["spatial"]["status"])
+
+	def test_light_strip_rests_on_ballys_own_strip(self):
+		cameras = load(ROOT / curate_xenon.CAMERAS_PATH)
+		strip = self.report["photo_cameras"]["light_strip"]
+		limit = cameras["limit"]
+		self.assertEqual({f"strip-{n}" for n in range(1, 11)} - {"strip-7"}, set(strip["parts"]))
+		for name, item in strip["parts"].items():
+			self.assertEqual({"h-light-strip", "i-light-strip"}, set(cameras["parts"][name]["reads"]))
+			self.assertTrue(item["read_twice"])
+			self.assertLessEqual(item["mixed"], limit)
+		self.assertEqual(["strip-1"], [name for name, item in strip["parts"].items() if item["worst"] > limit])
+		# With the aftermarket strip the first lamp fails both figures; the report prints that too.
+		self.assertEqual(8, len(strip["combinations"]))
+		for name, item in strip["combinations"].items():
+			own = "b-rear-assembled" not in name
+			self.assertEqual(own or name.startswith("strip-2: h-"), item["mixed"] <= limit, name)
+		self.assertTrue(all(item["mean_shift"] < limit for item in strip["single_photographs"]))
+		self.assertNotIn("strip-7", cameras["photos"]["i-light-strip"]["reads"])
+		cited = {ref for n in (10, 14, 30, 46, 62) for p in self.lamps[n]["spatial"]["placements"] for ref in p["provenance"]["source_refs"]}
+		self.assertTrue({"photo.xenon.h-light-strip", "photo.xenon.i-light-strip"} <= cited)
+		self.assertNotIn("photo.xenon.b-rear-assembled", cited)
 
 	def test_drawing_checks_recompute_and_fail_closed(self):
 		seed = load(ROOT / "tools/seeds/bally/xenon-1980-callouts.json")
@@ -181,13 +203,16 @@ class XenonDefinitionTests(unittest.TestCase):
 		self.assertNotIn("gi6", self.seed["table_objects"])
 
 	def test_every_placement_is_checked(self):
-		self.assertEqual("author_ready", self.d["coverage"]["status"])
-		self.assertEqual([], self.d["coverage"]["missing"])
+		self.assertEqual("partial", self.d["coverage"]["status"])
+		self.assertEqual(["spatial_placement"], self.d["coverage"]["missing"])
 		self.assertEqual([], self.d["conflicts"])
-		self.assertEqual("pinmame-spatial-audit", self.report["format"])
+		self.assertEqual("pinmame-spatial-blockers", self.report["format"])
 		self.assertEqual(139, len(self.report["placements"]))
 		self.assertEqual(set(callouts.placements_of(self.d)), {p["placement_id"] for p in self.report["placements"]})
-		self.assertTrue(all(p["checks"] for p in self.report["placements"]))
+		open_places = ["lamp-4-tube-lites-tube-4-2"]
+		self.assertEqual(open_places, [p["placement_id"] for p in self.report["placements"] if not p["checks"]])
+		self.assertEqual(open_places, [p["placement_id"] for p in self.report["unresolved"]])
+		self.assertEqual(open_places, [p["id"] for c in ("inputs", "outputs") for d in self.d[c] for p in d.get("spatial", {}).get("placements", []) if p["provenance"]["status"] != "validated"])
 		self.assertTrue(all(i["enclosed"] and "extrapolation" not in i for i in self.report["photo_register"]["positions"].values()))
 		tilt = self.sw[7]["spatial"]["placements"]
 		self.assertEqual(["switch-tilt-panel"], [p["id"] for p in tilt])
@@ -214,6 +239,9 @@ class XenonDefinitionTests(unittest.TestCase):
 			"a placement given twice": lambda s, r, c: s["placements"]["switch.spinner"].append(dict(s["placements"]["switch.spinner"][0])),
 			"a placement without a source": lambda s, r, c: s["placements"]["lamp.credit-indicator"][0].pop("opening"),
 			"an object paired with a foreign opening": lambda s, r, c: s["placements"]["lamp.25k-drop-target"][0].update(opening="insert-drop-extra-ball"),
+			"the aftermarket strip used again": lambda s, r, c: c["parts"]["strip-1"].update(reads={"h-light-strip": "strip-1", "b-rear-assembled": "strip-1"}),
+			"a lamp of the strip read once": lambda s, r, c: c["photos"]["i-light-strip"]["second_reads"].pop("strip-4"),
+			"an observed lamp given a camera": lambda s, r, c: s["placements"]["lamp.1-tube-lites"][0].update(observed="open"),
 			"a bulb compared with its neighbour": lambda s, r, c: s["placements"]["lamp.1-tube-lites"][0].update(camera="strip-5"),
 		}
 		locate(lambda s, r, c: None)
@@ -226,7 +254,7 @@ class XenonDefinitionTests(unittest.TestCase):
 		self.assertEqual([1,9,17,25,35,38], [d["segment_start"] for d in self.d["displays"]])
 		self.assertIn("OPDB `G42Pk-MZe2e`", self.seed["knowledge_note"])
 		self.assertIn("AS-2518-60", self.seed["knowledge_note"])
-		for text in ("author ready", "18 sockets", "72, 88, 104 and 120", "46 is the tube's third pair"):
+		for text in ("Coverage: **partial.**", "aftermarket strip of LEDs", "white ring round the tube", "18 sockets", "72, 88, 104 and 120", "46 is the tube's third pair"):
 			self.assertIn(text, self.seed["knowledge_note"])
 
 	def test_diagnostics_document_their_separate_driver_paths(self):

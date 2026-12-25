@@ -1,6 +1,6 @@
 # Xenon (Bally 1980)
 
-Coverage: **author ready.**
+Coverage: **partial.** One lamp's place is open: the seventh of the tube's light strip, counted from the right.
 
 ## Identity and public controller contract
 
@@ -76,7 +76,7 @@ The lamp driver A5 publishes 60 addresses; only 1 has no lamp. Six lamps are in 
 
 **Three pairs of addresses are easily crossed.** The lines to the connector A5J2 run side by side over most of the lamp driver sheet. Followed one by one, 46 is the tube's third pair and 62 its fourth, 47 is the 25K award and 63 the extra ball, and 11 is the back box SHOOT AGAIN while 43 is the insert on the playfield. The program agrees: the tube lights 14, 30, 46, 62 in the ball's direction, completing the drop targets pays 25,000 while 47 is lit and gives the extra ball while 63 is lit, and 11 and 43 always come on together. The retained table has the tube and the awards in this order; it lights the playfield insert from 11, which looks the same.
 
-**Tube.** The light strip AS-2518-60 has ten miniature lamps, DS1 to DS10, in five pairs: 14, 30, 46, 62 and 10 from right to left. They are ordinary lamps, not flashers.
+**Tube.** The light strip AS-2518-60 has ten miniature lamps, DS1 to DS10, in five pairs: 14, 30, 46, 62 and 10 from right to left. They are ordinary lamps, not flashers. Their places are the table's, compared with two photographs of Bally's own strip on two machines (IPDB pictures 43255 and 9697). A third photograph shows an aftermarket strip of LEDs, which says nothing about where Bally's lamps stand, so it is not used. A white ring round the tube hides the seventh lamp, the left one of address 62, on one of the two, so that lamp's place is only observed; a photograph of an original strip without a ring at that lamp would settle it. The first lamp, the right one of address 14, stays within the limit on the realistic figure but not on the strict one: moving all reads the worst way at once could put it 0.023 from its place, against a limit of 0.02.
 
 **Auxiliary lamp driver AS-2518-52.** 26 circuits: sixteen pairs in the back box door frame, seven pairs in its ring and three pairs on the playfield. SIDE SAUCER 69 is the pair at the rear and the front of the Exit Chamber saucer; END OF TUBE 85 is the pair in the lane below the tube's exit; BALL SHOOTER 101 is the pair on a bracket under the cover of the shooter lane. Five lamp sockets stand around the Exit Chamber; the fifth is the second bulb of lamp 26. The retained table drives one bulb of each of the first two pairs from 69 and has nothing for 85 and 101, so a recreation must add them. One owner photographed here rewired the five sockets to the general illumination; the factory wiring switches them.
 
@@ -110,8 +110,8 @@ The lamp driver A5 publishes 60 addresses; only 1 has no lamp. Six lamps are in 
 - `rom-static.xenon.auxiliary-lamp-loop`: internal:tools/seeds/bally/xenon-1980-auxiliary-lamp-scan.json; SHA256 `ff71da0f552c432e177bd35358b9e04dc713b74c3c5c87b2278ef615e8a4605a`. tools/by35_auxiliary_lamp_scan.py over the program ROMs of all four sets: the only loop that writes lamp data to the auxiliary board counts its selectors from 0 to 7. acquired_at is when the result was generated
 - `runtime.xenon.drop-target-awards`: internal:evidence/runtime/by35/xenon-1980-drop-target-awards.json; SHA256 `6785903509f363b8606f2be6a2cfa0ff29bd251884dee1bd554f9f21e020970b`. Two runs from empty NVRAM: the order of the tube lamps, and the award lamp lit before each completion of the drop targets with what the completion pays. acquired_at is when the second run ended
 - `drawing-callouts.xenon-1980`: tools/seeds/bally/xenon-1980-callouts.json. The numbered playfield drawing of the manual.
-- `photo.xenon.*`: thirteen photographs from two Pinside topics, one from the Pinside gallery and three from IPDB, listed in the definition's sources.
+- `photo.xenon.*`: thirteen photographs from two Pinside topics, one from the Pinside gallery and four from IPDB, listed in the definition's sources.
 
 All 54 pages of the manual with schematics and the 41 pages of the operating instructions were read by OCR; the pages that decide a mapping were checked by eye. The manual and its sheets settle the wiring, pinned PinMAME the addresses, the retained tables the runtime bindings.
 
-Every playfield position was checked. Where the table models a part, its object was compared with the insert, slot or hole on the playfield picture and on photographs of two boards; where it does not, the opening itself gives the position. Parts above and below the board were located from two or more photographs. The spatial report `reports/spatial/bally/xenon-1980.md` lists every fit, offset and rejected read.
+Every playfield position but that of the strip's seventh lamp was checked. Where the table models a part, its object was compared with the insert, slot or hole on the playfield picture and on photographs of two boards; where it does not, the opening itself gives the position. Parts above and below the board were located from two or more photographs. The spatial report `reports/spatial/bally/xenon-1980.md` lists every fit, offset and rejected read.

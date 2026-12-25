@@ -6,8 +6,10 @@
       "platform": "pinmame.by35"
     },
     "coverage": {
-      "status": "author_ready",
-      "missing": [],
+      "status": "partial",
+      "missing": [
+        "spatial_placement"
+      ],
       "dimensions": {
         "address_enumeration": "validated",
         "catalog_identity": "validated",
@@ -15,7 +17,7 @@
         "physical_wiring": "validated",
         "recreation_knowledge": "validated",
         "semantic_naming": "validated",
-        "spatial_placement": "validated",
+        "spatial_placement": "observed",
         "variant_coverage": "validated"
       }
     },
@@ -11917,7 +11919,7 @@
             "method": "mixed",
             "path": "evidence/excerpts/bally.xenon.1980/physical-photo-observations.md",
             "reviewed": true,
-            "sha256": "62c88b1a15e17c4151b9d8388df29f5984f845d1093144284b57f72170c73f7b",
+            "sha256": "accfa281b7fe2960ce24b85303e0500c29f8f6d8511f6f39be5cb966405ffa24",
             "transcribed_by": "curator"
           }
         ],
@@ -12195,7 +12197,7 @@
         "acquired_at": "2026-12-24T17:41:50Z",
         "sha256": "6742936b7e69aea7ac3dd6fae60113184029f2cf341f31f718e10c61ffa68b12",
         "original_filename": "b-rear-assembled-9223461-1.jpg",
-        "locator": "Post 9223461: the rear of the second machine with the tube, its light strip and the ramp cover. Retained as external:pinmame-manuals/by-machine/bally.xenon.1980/pinside/b-rear-assembled-9223461-1.jpg.",
+        "locator": "Post 9223461: the rear of the second machine with the tube, an aftermarket strip of LEDs in place of Bally's and the ramp cover. Retained as external:pinmame-manuals/by-machine/bally.xenon.1980/pinside/b-rear-assembled-9223461-1.jpg.",
         "license": "NOASSERTION",
         "rights": "Rights not asserted; retained locally for curation and not redistributed",
         "attribution": "Pinside contributor"
@@ -12231,10 +12233,22 @@
         "acquired_at": "2026-11-06T09:02:04.986Z",
         "sha256": "1d251c7a771dc912f65d689a45a9ae7bf00301fffdf5c2f30677640de46d1279",
         "original_filename": "ipdb-43255.jpg",
-        "locator": "IPDB picture 43255: the light strip of another machine on its tube. Retained as external:pinmame-review-artifacts/bally.xenon.1980/photos/ipdb-43255.jpg.",
+        "locator": "IPDB picture 43255: Bally's light strip on the tube of another machine. Retained as external:pinmame-review-artifacts/bally.xenon.1980/photos/ipdb-43255.jpg.",
         "license": "NOASSERTION",
         "rights": "Rights not asserted; retained locally for curation and not redistributed",
         "attribution": "Joel Iott, IPDB"
+      },
+      {
+        "id": "photo.xenon.i-light-strip",
+        "kind": "human_review",
+        "uri": "https://www.ipdb.org/showpic.pl?id=2821&picno=9697",
+        "acquired_at": "2026-11-06T09:01:58.987Z",
+        "sha256": "00d1ca208b7a45d00f6d80a4c1bc8ab213158860a6381ac0e40d3db9b150936f",
+        "original_filename": "ipdb-9697.jpg",
+        "locator": "IPDB picture 9697: Bally's light strip in the tube of a third machine, seen through the tube; a white ring hides the seventh lamp. Retained as external:pinmame-review-artifacts/bally.xenon.1980/photos/ipdb-9697.jpg.",
+        "license": "NOASSERTION",
+        "rights": "Rights not asserted; retained locally for curation and not redistributed",
+        "attribution": "Christopher Wolf, IPDB"
       },
       {
         "id": "photo.xenon.g-top-assembled",
@@ -13219,10 +13233,11 @@
         "id": "lamp-4-tube-lites-tube-4-2",
         "role": "emitter",
         "object": "Primitive86",
-        "camera": "strip-7",
         "source_refs": [
-          "manual.xenon"
-        ]
+          "manual.xenon",
+          "photo.xenon.h-light-strip"
+        ],
+        "observed": "The seventh lamp of the strip from the right stands where the table models it. Of the two photographs of Bally's own strip, h-light-strip shows it and i-light-strip does not, because a white ring round the tube hides it, so no second sight line gives its place. Resolution path: a photograph of a machine with Bally's own strip in which no ring covers the seventh lamp, solved from the playfield's artwork like the other two."
       }
     ],
     "lamp.x-ball-drop-tar": [
@@ -14557,14 +14572,16 @@
       "On b-rear-assembled the nine outer inserts of the Exit Value dial were numbered one place on: each read lies within 0.004 of the next insert. They were not renumbered but left out, with a screw at the rear that matches no hole.",
       "On e-underside the shoot again insert (0.044), a print (0.024) and the shooter lane slot (18 pixels) were read off their places and are not controls.",
       "The left outlane slot is read on several pages but the controls do not surround it; switch 29 rests on the factory drawing.",
-      "gallery-12747, an assembled machine from above, puts the ten tube bulbs within 0.017 of the table, but its sight lines pass up to 35 pixels from those of the two photographs used, so it is not a check.",
-      "The body of the switch at the tube entrance was read on two gallery photographs. It comes out 0.011 from the screws of its cover, but the sight lines miss each other by 34 pixels, so the cover screws give the position."
+      "gallery-12747, an assembled machine from above, puts the ten tube bulbs within 0.017 of the table, but its sight lines pass up to 35 pixels from those of h-light-strip and b-rear-assembled, so it is not a check.",
+      "The body of the switch at the tube entrance was read on two gallery photographs. It comes out 0.011 from the screws of its cover, but the sight lines miss each other by 34 pixels, so the cover screws give the position.",
+      "b-rear-assembled shows an aftermarket strip of LEDs in the tube. Its reads of the ten lamps are kept for the comparison, but they place none of Bally's lamps."
     ],
     "limits": [
-      "The second board carries an aftermarket strip of LEDs in the tube. The original strip was photographed on another machine; the sight lines of the two photographs meet at the ten positions.",
+      "Lamp 1 of the strip holds only on the realistic of the two figures; on the strict one the photographs could put it beyond the limit.",
+      "A white ring on the tube hides lamp 7 on i-light-strip, so its place is observed.",
       "The photographs do not show the slingshot blades entering the wood; which of the two openings belongs to which contact stack follows from their order along the rubber.",
       "No sheet prints the number of back box lamps for the general illumination."
     ],
-    "promotion_decision": "Author ready. Every lamp, switch, coil and general illumination socket on the playfield has a position that a photograph, the factory drawing or both could have refuted. The three crossed pairs of lamp addresses were corrected from the lamp driver sheet; the program confirms them. The four addresses of the unfitted decoder output are explained by the program's own scan loop."
+    "promotion_decision": "Partial. One lamp is open: the seventh of the tube's light strip stands where the table has it, but only one photograph of Bally's own strip shows it. Every other lamp, switch, coil and general illumination socket on the playfield has a position that photographs, the factory drawing or both could have refuted. The three crossed pairs of lamp addresses were corrected from the lamp driver sheet; the program confirms them. The four addresses of the unfitted decoder output are explained by the program's own scan loop."
   }
 }

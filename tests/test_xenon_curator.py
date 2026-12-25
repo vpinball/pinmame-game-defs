@@ -37,7 +37,7 @@ class XenonCuratorTests(unittest.TestCase):
 		excerpt = self.root / "evidence/excerpts/bally.xenon.1980/test.md"
 		excerpt.parent.mkdir(parents=True)
 		excerpt.write_bytes(b"transcription\n")
-		definition = load_json(curator.ROOT / "machines/author-ready/bally/xenon-1980.json")
+		definition = load_json(curator.ROOT / "machines/partial/bally/xenon-1980.json")
 		definition["coverage"].update(status="partial", missing=["spatial_placement"])
 		# This fixture tests the curator's guards, independently of the real game's
 		# expanding evidence bundle. The actual bundle has separate evidence tests.
