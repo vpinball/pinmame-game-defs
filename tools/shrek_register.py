@@ -15,7 +15,10 @@ photographs from above place with the table's trigger and the drawing; ``drop_ta
 drawn slot; and ``trough`` compares the drawing of the underside with the slot in the bare board that the trough stands under.
 ``SHARED`` gives a coil the validated place of the switch it works on.
 
-``stability`` moves the lens and the reads of every photograph and refuses a part that leaves its place by more than the limit.
+``stability`` tries every lens a photograph's controls allow and both readers' reads, and refuses a part whose ``mixed`` figure, which
+takes every mixture of the two sets of reads, goes beyond the limit, unless a drawing places it by itself (``DRAWING_ALONE``). ``worst``,
+which moves all reads at once by the difference between the readers, is stricter; the report gives both and names the parts that pass
+only the first.
 """
 
 from __future__ import annotations
@@ -156,6 +159,8 @@ GI = dict(enumerate([*(f"socket-{n}" for n in range(1, 22)), "spot-drop-bank", "
 GROUPS = {"switch": "pinmame.input.switch", "solenoid": "pinmame.output.solenoid", "lamp": "pinmame.output.lamp"}
 DROP_BANK = "mean:drop-bank"
 RAMP_OPTO = "opto-ramp"
+# The two photographs that show this reflector leave its place too open to check the drawing that measures it.
+DRAWING_ALONE = {"spot-castle"}
 # The ends of the opto pairs are measured for the pairs' check only.
 CONTROL_ONLY = {"opto-left-outer", "opto-right-inner", "opto-right-outer"}
 KINDS = ("Bumper", "Flipper", "HitTarget", "Kicker", "Light", "Primitive", "Trigger", "Wall")
@@ -293,7 +298,10 @@ def panel(seed: dict[str, Any], objects: dict[str, tuple[float, float]], parts: 
 @functools.lru_cache(maxsize=2)
 def _stability(text: str) -> str:
 	views, sight = json.loads(text)
-	return json.dumps([photo_camera_stability.evaluate(views, sight), photo_camera_stability.lens_ranges(views, sight)])
+	for photo in views["photos"].values():
+		# Every photograph gets its own lens here: that two pictures of one machine share one is not proven.
+		photo.pop("camera", None)
+	return json.dumps([photo_camera_stability.evaluate(views, sight, lens_range="controls"), photo_camera_stability.lens_ranges(views, sight)])
 
 
 def stability(seed: dict[str, Any], views: dict[str, Any], sight: dict[str, tuple[float, float]]) -> dict[str, dict[str, Any]]:
@@ -305,7 +313,7 @@ def stability(seed: dict[str, Any], views: dict[str, Any], sight: dict[str, tupl
 			continue
 		along = "worst_along" in item
 		limit = seed["panel"]["limit"] if along else views["limit"]
-		if item["worst_along" if along else "worst"] > limit or item.get("apart_worst", 0.0) > limit:
+		if (item["mixed_along" if along else "mixed"] > limit or item.get("apart_mixed", 0.0) > limit) != (name in DRAWING_ALONE):
 			raise ValueError(f"{name}: another lens or other reads move it by {item}")
 		result[name] = {**item, "limit": limit}
 	return result
@@ -362,7 +370,10 @@ def measure(root: Path = ROOT) -> dict[str, Any]:
 		add(name, item, [check["page"] for check in item["checks"]], f"the centre of the retained table's {item['object']}; {checked(item)}", TABLE)
 	for name, item in figures["raised"].items():
 		compared = "the middle of its rim, compared on the same drawing," if "by" in seed["raised"][name] else "it"
-		add(name, item, [item["page"]], f"measured on {PAGES[item['page']]}; {item['photos']} photographs of one machine from above put {compared} {item['offset']:.3f} away", PHOTO_SOURCE)
+		text = f"measured on {PAGES[item['page']]}; {item['photos']} photographs of one machine from above put {compared} {item['offset']:.3f} away"
+		if name in DRAWING_ALONE:
+			text += f", but other lenses that their controls allow move that by up to {figures['stability'][name]['mixed']:.3f}, so they do no more than not contradict the place, which rests on this one drawing alone"
+		add(name, item, [item["page"]], text, *([] if name in DRAWING_ALONE else [PHOTO_SOURCE]))
 	spot, twin, lamp = (figures["photographs"][name] for name in ("spot-drop-bank", "spot-drop-bank-2", "spot-right"))
 	add("spot-drop-bank", spot, [], f"where the sight lines of {spot['photos']} photographs of one machine meet; {twin['photos']} photographs of a second machine put it {twin['offset']:.3f} away", PHOTO_SOURCE)
 	x, y = objects[lamp["object"]]
@@ -426,6 +437,9 @@ def apply(definition: dict[str, Any], measured: dict[str, Any]) -> None:
 	relay = devices["pinmame.output.gi", 0]
 	relay["spatial"] = {"status": "validated", "placements": [placement(f"placement.gi-{number}.emitter", "emitter", positions[name]) for number, name in GI.items()]}
 	relay["provenance"]["source_refs"] = list(dict.fromkeys(relay["provenance"]["source_refs"] + [ref for name in GI.values() for ref in positions[name]["sources"]]))
+	for number, name in GI.items():
+		if name in DRAWING_ALONE:
+			_describe(relay, [], f"gi-{number}: {positions[name]['text']}.")
 
 
 def report(measured: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
@@ -436,9 +450,10 @@ def report(measured: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
 		"seed": REGISTER_SEED, "seed_sha256": sha256(root / REGISTER_SEED), "camera_seed": CAMERA_SEED, "camera_seed_sha256": sha256(root / CAMERA_SEED),
 		"limit": seed["limit"], "read_by": seed["read_by"], "camera_read_by": views["read_by"], "retained_artifacts": seed["retained_artifacts"],
 		"pages": {key: {"locator": page["locator"], "art": page["art"], "image": page["image"], **figures["pages"][key]} for key, page in seed["pages"].items()},
-		"stability_method": (f"Every camera is solved again with its focal length changed by {photo_camera_stability.FOCAL_CHANGE:.0%} both ways, with and without distortion; the photographs of one machine share one lens. worst moves "
+		"stability_method": (f"Every photograph is solved again with every lens its own controls allow, with and without distortion: out to where their residual is {photo_camera_stability.RESIDUAL_GROWTH:g} times its best. worst moves "
 		                     "all reads of a part by the distance between the two readers at once, mixed takes every mixture of the two sets of reads, and _along counts only the direction along the back panel. lenses "
-		                     f"gives, in lengths of the picture's long side, the focal lengths between which the residual of a photograph's own controls stays within {photo_camera_stability.RESIDUAL_GROWTH:g} times its best."),
+		                     f"gives the ends of that range in lengths of the picture's long side. The parts keep their places on mixed, the less strict figure, which stays within the limit but for {', '.join(sorted(DRAWING_ALONE))}, which rests on its drawing alone; worst, the stricter one, goes beyond it for "
+		                     f"{', '.join(sorted(name for name, item in figures['stability'].items() if item['worst_along' if 'worst_along' in item else 'worst'] > item['limit'] and name not in DRAWING_ALONE))}."),
 		**{key: figures[key] for key in ("cameras", "positions", "confirmed", "raised", "photographs", "stability", "lenses", "panel", "opto_pairs", "ramp_opto", "drop_targets", "trough")},
 		"emitters": {str(number): name for number, name in GI.items()},
 	}

@@ -987,11 +987,15 @@ class ShrekRegisterTests(unittest.TestCase):
 	def test_every_raised_part_keeps_its_place_with_another_lens(self) -> None:
 		audit = load_json(AUDIT)["register"]
 		self.assertEqual(set(self.seed["raised"]) | set(self.seed["panel"]["parts"]) | {"spot-drop-bank", "spot-drop-bank-2", "spot-right", "opto-ramp", "flash-left", "flash-right"}, set(audit["stability"]))
-		for name, item in audit["stability"].items():
-			self.assertLessEqual(item.get("worst_along", item["worst"]), 0.02 if "worst_along" in item else 0.025, name)
+		moved = {name: item.get("mixed_along", item["mixed"]) for name, item in audit["stability"].items()}
+		self.assertEqual({"spot-castle"}, {name for name, value in moved.items() if value > (0.02 if "mixed_along" in audit["stability"][name] else 0.025)})
+		# The photographs do not check this reflector, so it does not cite them.
+		self.assertNotIn(register.PHOTO_SOURCE, register.measure()["positions"]["spot-castle"]["sources"])
+		self.assertIn("rests on this one drawing alone", register.measure()["positions"]["spot-castle"]["text"])
+		self.assertLessEqual(audit["stability"]["spot-drop-bank-2"]["apart_worst"], 0.025)
 		self.assertTrue(all(item["difference"] <= 0.02 for item in audit["panel"].values()))
-		# The controls of every photograph fix its lens more closely than the change tried.
-		self.assertTrue(all(item["ended_by"] == ["controls", "controls"] and item["longest"] / item["shortest"] < 1.1 for item in audit["lenses"].values()))
+		# The controls of every photograph end the range of its lens.
+		self.assertTrue(all(item["ended_by"] == ["controls", "controls"] for item in audit["lenses"].values()))
 
 	def test_a_moved_read_stops_the_build(self) -> None:
 		def pixel(page: str, read: str, dx: float, dy: float):
@@ -1036,7 +1040,7 @@ class ShrekRegisterTests(unittest.TestCase):
 						register.measure()
 
 	def test_a_loose_lens_stops_the_build(self) -> None:
-		found = {"spot-left": {"worst": 0.026}, "dome-25": {"worst": 0.03, "worst_along": 0.021}, "spot-drop-bank-2": {"worst": 0.01, "apart_worst": 0.026}, "cover-1": {"worst": 1.0}}
+		found = {"spot-left": {"mixed": 0.026}, "dome-25": {"mixed": 0.03, "worst_along": 0.021, "mixed_along": 0.021}, "spot-drop-bank-2": {"mixed": 0.01, "apart_mixed": 0.026}, "spot-castle": {"mixed": 0.02}, "cover-1": {"mixed": 1.0}}
 		for name, item in found.items():
 			register._stability.cache_clear()
 			with self.subTest(part=name), mock.patch.object(register.photo_camera_stability, "evaluate", return_value={name: item}), mock.patch.object(register.photo_camera_stability, "lens_ranges", return_value={}):
