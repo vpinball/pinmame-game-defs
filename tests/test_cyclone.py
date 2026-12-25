@@ -272,6 +272,20 @@ class CycloneDefinitionTests(unittest.TestCase):
 		self.assertEqual({0.0}, {place["y"] for place in places})
 		self.assertEqual(sorted(place["x"] for place in places), [place["x"] for place in places])
 
+	def test_the_callout_holds_the_comet_switch_that_other_lenses_move(self) -> None:
+		seeds = spatial.read_seeds(ROOT)
+		name = "switch.matrix-32.sensor"
+		rows, _ = spatial.resolve(copy.deepcopy(seeds), spatial.table_points(self.definition))
+		self.assertEqual([name], [key for key, row in rows.items() if row.get("cameras", {}).get("other_lenses", 0) > seeds["cameras"]["limit"]])
+		reach = rows[name]["cameras"]["other_lenses"]
+		self.assertIn(f"the photographs put it up to {reach} from there", self.switches[32]["physical"]["notes"])
+		self.assertIn(f"it lands up to {reach} from there. That is more", REPORT_PATH.with_suffix(".md").read_text(encoding="utf-8"))
+		strict = spatial.drawing.evaluate
+		with mock.patch.object(spatial.drawing, "evaluate", lambda seed, places: strict(seed, places, 0.03)):
+			rows, _ = spatial.resolve(copy.deepcopy(seeds), spatial.table_points(self.definition))
+		self.assertFalse(rows[name]["callout"]["agrees"])
+		self.assertEqual("observed", rows[name]["status"])
+
 	def test_spatial_checks_refuse_a_moved_reading_and_a_changed_seed(self) -> None:
 		seeds = spatial.read_seeds(ROOT)
 		table = spatial.table_points(self.definition)

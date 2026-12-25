@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 import drawing_callouts as drawing
+import photo_camera_stability
 import photo_cameras as cameras
 import playfield_register as register
 from build_external_evidence_manifest import check_manifest
@@ -139,11 +140,22 @@ def order(identifier: str) -> tuple[str, int]:
 	return device, int(tail) if tail.isdigit() else 1
 
 
+def lens_reach(seed: dict[str, Any], objects: dict[str, tuple[float, float]]) -> dict[str, float]:
+	"""How far from the end of its callout each part compared with a drawing lands with any lens that fits its photographs' controls
+	as well, and with every read a pixel off."""
+	names = [name for name, part in seed["parts"].items() if part.get("object", "").startswith("drawing ")]
+	photos = {key: {**photo, "second_reads": photo["reads"]} for key, photo in seed["photos"].items()}
+	found = photo_camera_stability.measure({**seed, "photos": photos}, objects, names, lens_range="controls")
+	return {name: item["worst"] for name, item in found.items()}
+
+
 def resolve(seeds: dict[str, dict[str, Any]], table: dict[str, tuple[float, float]]) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
 	"""Every settled placement and the results of the three checks; ``table`` holds the table coordinates by placement ID."""
 	objects = object_points(seeds)
 	measured = register.evaluate(seeds["register"], objects)
 	located = cameras.evaluate(seeds["cameras"], objects)
+	for name, reach in lens_reach(seeds["cameras"], objects).items():
+		located["parts"][name]["other_lenses"] = reach
 	rows: dict[str, dict[str, Any]] = {}
 
 	def take_table(row: dict[str, Any], name: str, item: str, offset: float) -> None:
@@ -178,6 +190,9 @@ def resolve(seeds: dict[str, dict[str, Any]], table: dict[str, tuple[float, floa
 	for row in rows.values():
 		seen = row.get("measurement", {})
 		settled = seen.get("enclosed") or "extrapolation" in seen or "cameras" in row or row.get("callout", {}).get("agrees")
+		if row.get("cameras", {}).get("other_lenses", 0) > seeds["cameras"]["limit"]:
+			# The photographs alone do not hold it; the drawing's own check has to.
+			settled = row.get("callout", {}).get("agrees")
 		row["status"] = "validated" if settled else "observed"
 	return rows, {"register": measured, "callouts": decided, "cameras": located}
 
@@ -215,6 +230,11 @@ def sentence(name: str, row: dict[str, Any], seeds: dict[str, dict[str, Any]]) -
 		parts.append(f"{what}, located on {seen['photos']} photographs taken at an angle")
 		if seen.get("object", "").startswith("drawing "):
 			parts.append(f"the end of its callout lies {seen['offset']} away")
+			if seen["other_lenses"] > seeds["cameras"]["limit"]:
+				parts.append(
+					f"with other lenses that fit their controls as well, the photographs put it up to {seen['other_lenses']} from there, more than their limit of "
+					f"{seeds['cameras']['limit']}, so the callout, which has a limit of {seeds['callouts']['limit']} under both fits of the drawing, holds the position"
+				)
 	if "object" in row:
 		parts.append(f"the table's {row['object']} lies {row['object_offset']} from it and gives the coordinate")
 	if "callout" in row and "object" not in row.get("cameras", {}) or "callout" in row and "object" in row:

@@ -21,6 +21,8 @@ Three checks settle the placements. The photo register finds each hole, window o
   - switches 56: the leader merges with other lines of the drawing before it ends
   - switches 9: the ball roll tilt is a cabinet switch
 - Cameras: 13 parts on 6 photographs.
+  - COMET ramp switch wire: 0.034 from the end of its callout. With any other lens that fits the controls within a tenth of the best residual, and each read a pixel off, it lands up to 0.069 from there. That is more than the photographs' limit of 0.035, so they do not hold the position; the callout does, within 0.07.
+  - CYCLONE ramp switch wire: 0.027 from the end of its callout. With any other lens that fits the controls within a tenth of the best residual, and each read a pixel off, it lands up to 0.029 from there. That is within the photographs' limit of 0.035.
 - Retired placements: `device.playfield-g-i-relay.emitter.10` (GILight10), `device.playfield-g-i-relay.emitter.32` (GILight35): no photographed board has a socket there.
 
 ## Placed devices

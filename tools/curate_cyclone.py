@@ -1427,6 +1427,13 @@ def build_report(definition: dict[str, Any], root: Path = ROOT) -> dict[str, Any
 	}
 
 
+def _held(reach: float, measured: dict[str, Any]) -> str:
+	limit = measured["photo_cameras"]["limit"]
+	if reach <= limit:
+		return f"That is within the photographs' limit of {limit}."
+	return f"That is more than the photographs' limit of {limit}, so they do not hold the position; the callout does, within {measured['drawing_callouts']['limit']}."
+
+
 def render_report(report: dict[str, Any]) -> str:
 	lines = [
 		"# Cyclone (Williams, 1988) spatial evidence", "",
@@ -1453,6 +1460,11 @@ def render_report(report: dict[str, Any]) -> str:
 		f"- Callout check: {len(measured['drawing_callouts']['placements'])} placements against {len(measured['drawing_callouts']['pages'])} drawings, limit {measured['drawing_callouts']['limit']}; excluded callouts:",
 		*(f"  - {name}: {reason}" for name, reason in sorted(measured["drawing_callouts"]["excluded"].items())),
 		f"- Cameras: {len(measured['photo_cameras']['parts'])} parts on {len(measured['photo_cameras']['photos'])} photographs.",
+		*(
+			f"  - {name}: {item['offset']} from the end of its callout. With any other lens that fits the controls within a tenth of the best residual, and each read a "
+			f"pixel off, it lands up to {item['other_lenses']} from there. {_held(item['other_lenses'], measured)}"
+			for name, item in measured["photo_cameras"]["parts"].items() if "other_lenses" in item
+		),
 		"- Retired placements: " + ", ".join(f"`{name}` ({light})" for name, light in measured["retired_placements"].items()) + ": no photographed board has a socket there.",
 	]
 	lines += ["", "## Placed devices", "", "| Device | Binding | Placements |", "| --- | --- | --- |"]
