@@ -4,8 +4,8 @@ The load-bearing assertions are the ones that survive every schema check but wou
 wrong derivation: the public-address contract the ROM's own service tests prove (their names and
 wire colours, transcribed in the excerpt, must agree with the device tables), the matrix polarity
 rule, the firmware equivalence of the five drivers, the bumper and slingshot pairings, the
-game-on solenoid that only nba_802 publishes, and the one conflict that keeps the pop-bumper sides
-open.
+game-on solenoid that only nba_802 publishes, the pop-bumper sides that the machine's own coil page
+settles, and the guards of the measured places.
 """
 
 from __future__ import annotations
@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import nba_devices as dev  # noqa: E402
+import nba_register as register  # noqa: E402
 import nba_spatial as spatial  # noqa: E402
 
 DEFINITION_PATH = ROOT / "machines" / "partial" / "stern" / "nba-2009.json"
@@ -38,9 +39,10 @@ TABLE_SHA256 = "ae322910ad7f74f984e0216c5bf05cd0984ab727bff455f13992d5afb708eb58
 SWEEP_DRIVERS = ["nba_802", "nba_801", "nba_700", "nba_600", "nba_500"]
 
 USED_MATRIX_SWITCHES = set(range(1, 17)) | set(range(18, 38)) | {47}
-OPTO_SWITCHES = {11, 12, 13, 21, 22, 34}
+OPTO_SWITCHES = {11, 12, 13, 21, 22, 33, 34}
 UNUSED_LAMPS = {8, 11, 29, 34, 38, 53, 55, 56} | set(range(65, 81))
-CONFLICTED = {("pinmame.input.switch", 31), ("pinmame.input.switch", 32), ("pinmame.output.solenoid", 10), ("pinmame.output.solenoid", 11), ("pinmame.output.lamp", 61), ("pinmame.output.lamp", 62)}
+LEFT_BUMPER = (("pinmame.input.switch", 31), ("pinmame.output.solenoid", 10), ("pinmame.output.lamp", 61))
+RIGHT_BUMPER = (("pinmame.input.switch", 32), ("pinmame.output.solenoid", 11), ("pinmame.output.lamp", 62))
 
 
 def load_json(path: Path) -> dict:
@@ -77,10 +79,10 @@ class NbaDefinitionTests(unittest.TestCase):
 		machine = self.definition["machine"]
 		self.assertEqual((MACHINE_ID, 5442, 2009, "G5K19-MBRlz", "NBA"), (machine["id"], machine["ipdb_id"], machine["year"], machine["opdb_id"], machine["name"]))
 		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["mechanism_behavior", "spatial_placement", "unresolved_conflicts"], self.definition["coverage"]["missing"])
+		self.assertEqual(["mechanism_behavior", "spatial_placement"], self.definition["coverage"]["missing"])
 		self.assertEqual({"platform": "pinmame.sam", "inversion_applied_by_emulator": True}, self.definition["controller"])
 		self.assertFalse((ROOT / "machines" / "stubs" / "nba_802.json").exists())
-		self.assertEqual(81, next(item for item in self.catalog["machines"] if item["id"] == MACHINE_ID)["completion_score"])
+		self.assertEqual(88, next(item for item in self.catalog["machines"] if item["id"] == MACHINE_ID)["completion_score"])
 		import curate_nba
 
 		self.assertEqual(self.definition, json.loads(json.dumps(curate_nba.build())))
@@ -164,24 +166,34 @@ class NbaDefinitionTests(unittest.TestCase):
 		self.assertNotIn(dev.MANUAL, self.solenoids[23]["provenance"]["source_refs"])
 		self.assertNotIn(dev.MANUAL, self.inputs[1]["provenance"]["source_refs"])
 
-	def test_pop_bumper_sides_stay_conflicted_with_a_resolution_path(self) -> None:
-		(conflict,) = self.definition["conflicts"]
-		self.assertEqual("conflict.pop-bumper-sides", conflict["id"])
-		self.assertNotIn("status", conflict)
-		self.assertIn("Resolution path:", conflict["description"])
-		self.assertIn("61 (RIGHT) 62 (LEFT)", conflict["description"])
-		self.assertTrue({dev.ROM, dev.RT_POPS, dev.MANUAL, dev.TABLE} <= set(conflict["source_refs"]))
-		conflicted = {(item["binding"]["group"], item["binding"]["device"]) for group in ("inputs", "outputs") for item in self.definition[group] if item["provenance"]["status"] == "conflicted"}
-		self.assertEqual(CONFLICTED, conflicted)
-		self.assertEqual(("Left pop bumper", "Right pop bumper"), (self.inputs[31]["label"], self.inputs[32]["label"]))
-		self.assertEqual(("Left pop bumper", "Right pop bumper"), (self.solenoids[10]["label"], self.solenoids[11]["label"]))
-		self.assertEqual(("Left pop bumper", "Right pop bumper"), (self.lamps[61]["label"], self.lamps[62]["label"]))
-		placements = {group_device: pl for group in ("inputs", "outputs") for item in self.definition[group] for group_device in [(item["binding"]["group"], item["binding"]["device"])] for pl in (item.get("spatial") or {}).get("placements", [])}
-		for key in CONFLICTED:
-			self.assertEqual("conflicted", placements[key]["provenance"]["status"], key)
-		# The ROM's left bumper (switch 31, lamp 61) is placed left of its right bumper (switch 32, lamp 62).
-		self.assertLess(placements[("pinmame.input.switch", 31)]["x"], placements[("pinmame.input.switch", 32)]["x"])
-		self.assertLess(placements[("pinmame.output.lamp", 61)]["x"], placements[("pinmame.output.lamp", 62)]["x"])
+	def test_coil_chart_matches_the_device_table(self) -> None:
+		text = (EXCERPT_ROOT / "coil-chart.md").read_text(encoding="utf-8")
+		rows = {int(cells[0][1:]): cells[1:] for line in text.splitlines() if line.startswith("| #") for cells in [[cell.strip() for cell in line.strip("|").split("|")]]}
+		self.assertEqual(set(range(1, 33)), set(rows))
+		for number, (name, transistor, power, power_connection, volts, control, control_connection, winding) in rows.items():
+			self.assertEqual((name, power, power_connection, volts, control_connection, winding), (*dev.CHART[number][:3], f"{dev.CHART[number][3]}VDC", *dev.CHART[number][4:]), number)
+			wiring = self.solenoids[number]["wiring"]
+			self.assertEqual((transistor, power_connection, control, control_connection, float(volts[:-3])), (wiring["driver_transistor"], wiring["power_connection"], wiring["control_wire"], wiring["control_connection"], wiring["nominal_voltage_v"]), number)
+		self.assertEqual(32, len({(self.solenoids[n]["wiring"]["control_connection"]) for n in rows}))
+		# The ROM's coil test and the chart name the same supply wire everywhere but on the magnet, whose note gives both.
+		short = {"ORANGE": "ORG", "BROWN": "BRN"}
+		self.assertEqual([3], [n for n, row in sorted(rows.items()) if self.solenoids[n]["wiring"]["power_wire"] != short.get(row[2], row[2]).split("~")[0]])
+		self.assertIn("The chart prints the supply wire as VIO-YEL, the ROM as YEL-VIO.", self.solenoids[3]["physical"]["notes"])
+
+	def test_pop_bumper_sides_follow_the_coil_location_drawing(self) -> None:
+		self.assertEqual([], self.definition["conflicts"])
+		devices = {(item["binding"]["group"], item["binding"]["device"]): item for group in ("inputs", "outputs") for item in self.definition[group]}
+		self.assertEqual({"validated"}, {item["provenance"]["status"] for item in devices.values()})
+		text = (EXCERPT_ROOT / "coil-chart.md").read_text(encoding="utf-8")
+		self.assertIn("| 10 | circle | on the left bumper |", text)
+		self.assertIn("| 11 | circle | on the right bumper |", text)
+		for side, keys in (("Left", LEFT_BUMPER), ("Right", RIGHT_BUMPER)):
+			self.assertEqual({f"{side} pop bumper"}, {devices[key]["label"] for key in keys})
+			self.assertEqual(1, len({(pl["x"], pl["y"]) for key in keys for pl in devices[key]["spatial"]["placements"]}))
+			for key in keys:
+				self.assertIn(dev.OWNER_MANUAL, devices[key]["provenance"]["source_refs"], key)
+				self.assertIn("misprint", devices[key]["physical"]["notes"], key) if key[0] != "pinmame.output.solenoid" else None
+		self.assertLess(devices[LEFT_BUMPER[0]]["spatial"]["placements"][0]["x"], devices[RIGHT_BUMPER[0]]["spatial"]["placements"][0]["x"])
 		self.assertIn("61 (RIGHT) 62 (LEFT)", (EXCERPT_ROOT / "manual-blue-pages.md").read_text(encoding="utf-8"))
 
 	def test_mechanisms_reference_declared_devices(self) -> None:
@@ -189,9 +201,11 @@ class NbaDefinitionTests(unittest.TestCase):
 		mechanisms = {item["id"]: item for item in self.definition["mechanisms"]}
 		for mechanism in mechanisms.values():
 			self.assertTrue(set(mechanism["actuators"]) | set(mechanism["sensors"]) <= declared, mechanism["id"])
-		self.assertEqual("conflicted", mechanisms["mechanism.pop-bumpers"]["provenance"]["status"])
 		self.assertEqual([dev.output_id(6), dev.output_id(22)], mechanisms["mechanism.spinning-disk"]["actuators"])
-		self.assertEqual({"observed"}, {mechanisms[key]["provenance"]["status"] for key in ("mechanism.left-eject", "mechanism.magna-hoop", "mechanism.ramp-diverter", "mechanism.basket-diverter", "mechanism.orbit-post", "mechanism.spinning-disk")})
+		# Only the retained table says how the ramp diverter rests and which way the disk turns.
+		self.assertEqual({"mechanism.ramp-diverter", "mechanism.spinning-disk"}, {key for key, item in mechanisms.items() if item["provenance"]["status"] != "validated"})
+		for key in ("mechanism.ramp-diverter", "mechanism.spinning-disk"):
+			self.assertIn("no second source", mechanisms[key]["behavior"])
 
 	def test_excerpt_digests_and_sources(self) -> None:
 		sources = {source["id"]: source for source in self.definition["sources"]}
@@ -199,7 +213,7 @@ class NbaDefinitionTests(unittest.TestCase):
 		for source in sources.values():
 			for excerpt in source.get("excerpts", []):
 				self.assertEqual(hashlib.sha256((ROOT / excerpt["path"]).read_bytes()).hexdigest(), excerpt["sha256"], excerpt["id"])
-				self.assertFalse(excerpt["reviewed"])
+				self.assertEqual(excerpt["id"] == "excerpt.nba.coil-chart", excerpt["reviewed"])
 				cited.add(Path(excerpt["path"]).name)
 		self.assertEqual({path.name for path in EXCERPT_ROOT.glob("*.md")}, cited)
 		self.assertEqual("f74e8c1c8ad5c724d51b8f472b9163ee2f5de685558f99686863e35e4d268243", sources[dev.MANUAL]["sha256"])
@@ -210,7 +224,7 @@ class NbaDefinitionTests(unittest.TestCase):
 			if source["id"] in {dev.CATALOG, dev.CORE, dev.ROM}:
 				self.assertNotIn("acquired_at", source)
 			else:
-				self.assertRegex(source["acquired_at"], r"^2026-10-30T\d\d:\d\d:\d\dZ$", source["id"])
+				self.assertRegex(source["acquired_at"], r"^2026-(10-30|12-25)T\d\d:\d\d:\d\dZ$", source["id"])
 		root = os.environ.get("PINMAME_MANUALS_ROOT")
 		if root:
 			manual = Path(root) / "by-machine" / MACHINE_ID / "official-stern" / "NBA-Manual.pdf"
@@ -229,28 +243,42 @@ class NbaDefinitionTests(unittest.TestCase):
 		self.assertEqual(seed["table_manifest_sha256"], audit["extraction_manifest_sha256"])
 		placements = [pl for group in ("inputs", "outputs", "displays") for item in self.definition[group] for pl in (item.get("spatial") or {}).get("placements", [])]
 		self.assertEqual(len(placements), audit["located_placements"])
-		self.assertEqual(0, audit["validated_placements"])
-		# Insert render lights sit on no bulb, so the insert lamps are candidates only; the bumper lamps keep their bulb lights.
-		lamps = {item["binding"]["device"]: item for item in self.definition["outputs"] if item["binding"]["group"] == "pinmame.output.lamp"}
-		self.assertEqual(51, len(spatial.INSERT_LAMPS))
-		self.assertEqual({"candidate"}, {lamps[n]["spatial"]["status"] for n in spatial.INSERT_LAMPS})
-		self.assertEqual({"candidate"}, {pl["provenance"]["status"] for n in spatial.INSERT_LAMPS for pl in lamps[n]["spatial"]["placements"]})
-		self.assertEqual(51, audit["candidate_placements"])
-		self.assertEqual([lamps[n]["id"] for n in spatial.INSERT_LAMPS], audit["candidate_spatial_ids"])
-		self.assertEqual({60: "observed", 61: "conflicted", 62: "conflicted"}, {n: lamps[n]["spatial"]["status"] for n in sorted(spatial.BULB_LAMPS)})
-		self.assertEqual(["switch.18-trough-4-left", "switch.19-trough-3", "switch.20-trough-2", "switch.21-trough-1-right", "switch.22-trough-jam", dev.output_id(13), dev.output_id(19), dev.output_id(31), "gi.master"], audit["missing_spatial_ids"])
-		self.assertEqual(["conflict.pop-bumper-sides"], audit["unresolved_conflict_ids"])
-		# No placement rests on a VPX Flasher sprite.
-		self.assertFalse([pl["id"] for pl in placements if any("Flasher." in str(value) for value in pl.values())])
+		self.assertEqual((169, 134), (len(placements), audit["validated_placements"]))
+		self.assertEqual({"validated", "observed"}, {pl["provenance"]["status"] for pl in placements})
+		self.assertEqual([], audit["missing_spatial_ids"])
+		self.assertEqual([], audit["unresolved_conflict_ids"])
+		observed = {item["id"] for group in ("inputs", "outputs") for item in self.definition[group] if item["spatial"]["status"] == "observed"}
+		self.assertEqual(observed, set(audit["observed_spatial_ids"]))
+		self.assertEqual({dev.output_id(n) for n in (1, 2, 3, 5, 12, 13, 14, 19, 21, 30, 31)} | {dev.switch_id(n) for n in (18, 19, 20, 21, 22, 23, 34)} | {"gi.master"}, observed)
+		counts = {n: len(self.solenoids[n]["spatial"]["placements"]) for n in spatial.FLASHERS}
+		self.assertEqual({31}, {n for n, count in counts.items() if count != self.solenoids[n]["physical"]["quantity"]})
+		self.assertEqual({36}, {n for n in spatial.LAMPS if len(self.lamps[n]["spatial"]["placements"]) == 2})
+		(gi,) = by_binding(self.definition, "outputs", "pinmame.output.gi").values()
+		self.assertEqual(43, len(gi["spatial"]["placements"]))
+		self.assertEqual([11, 12, 13, 17, 25, *range(35, 44)], [index for index, pl in enumerate(gi["spatial"]["placements"], 1) if pl["provenance"]["status"] == "observed"])
 		self.assertEqual({"cabinet_or_service"}, {self.solenoids[n]["spatial"]["reason"] for n in (8, 24)})
 		self.assertEqual("internal_nonvisual", self.solenoids[22]["spatial"]["reason"])
 		root = os.environ.get("PINMAME_VPX_SOURCES_ROOT")
 		if root:
 			manifest = Path(root) / "stern" / "nba-2009" / "manifest.json"
 			self.assertEqual(seed["table_manifest_sha256"], hashlib.sha256(manifest.read_bytes()).hexdigest())
-			gameitems = Path(root) / "stern" / "nba-2009" / "analysis" / "vpxtool-extracted" / "gameitems"
-			bulbs = {n: load_json(gameitems / f"{name}.json")["Light"]["is_bulb_light"] for n, name in spatial.LAMP_OBJECTS.items()}
-			self.assertEqual(spatial.BULB_LAMPS, {n for n, bulb in bulbs.items() if bulb})
+
+	def test_register_figures_and_guards(self) -> None:
+		register.verify_external()
+		objects = spatial.objects(spatial.load_seed())
+		measured = register.measure(objects)
+		self.assertLessEqual(max(page.get("leave_one_out_max", 0) for page in measured["figures"]["pages"].values()), 0.018)
+		self.assertEqual({"left-rear", "left-front", "right-rear", "right-front"}, {name for name, item in measured["figures"]["positions"].items() if "extrapolation" in item})
+		# A table object that has moved is refused, whether it checks a drop target, a dome or a bumper.
+		for name in ("HitTarget.sw12", "Light.F29", "Bumper.sw30"):
+			with self.subTest(object=name), self.assertRaises(ValueError):
+				register.measure({**objects, name: (objects[name][0] + 0.04, objects[name][1])})
+		# A place may not count as validated while the list says what it lacks, nor the other way round.
+		with mock.patch.dict(register.OBSERVED, {"disk": "nothing"}), self.assertRaises(ValueError):
+			register.measure(objects)
+		with mock.patch.dict(register.OBSERVED), self.assertRaises(ValueError):
+			del register.OBSERVED["flash-30"]
+			register.measure(objects)
 
 
 class NbaRuntimeEvidenceTests(unittest.TestCase):
@@ -285,7 +313,7 @@ class NbaRuntimeEvidenceTests(unittest.TestCase):
 	def test_every_runtime_source_cites_its_summary_and_raw_run(self) -> None:
 		cited = {source["uri"] for source in self.definition["sources"] if source["kind"] == "runtime_scenario" and source["uri"].startswith("internal:")}
 		self.assertEqual({"internal:evidence/runtime/sam/" + path.name for path in RUNTIME_ROOT.glob("nba-*.json")}, cited)
-		self.assertEqual(20, len(cited))
+		self.assertEqual(22, len(cited))
 		for source in self.definition["sources"]:
 			if source["kind"] != "runtime_scenario" or not source["uri"].startswith("internal:"):
 				continue
@@ -341,6 +369,28 @@ class NbaRuntimeEvidenceTests(unittest.TestCase):
 				self.assertEqual({lamp}, lit & {60, 61, 62}, item["label"])
 		self.assertEqual(set(expected), seen)
 		self.assertEqual(10, len(actions))
+
+	def test_mechanism_probes_time_every_shot(self) -> None:
+		shots = {"left ramp": 0, "left eject": 0, "right ramp": 0}
+		for name in ("nba-nba_802-mechanism-probe.json", "nba-nba_802-diverter-probe.json"):
+			evidence = self.summary(name)
+			for item in evidence["runtime"]["observations"]["named_action_observations"]:
+				pulses = {int(n): (float(after), float(length)) for n, after, length in re.findall(r"(\d+) on after ([\d.]+) s for ([\d.]+) s", item["label"])}
+				self.assertEqual(set(pulses), set(item["transitioned_solenoid_addresses"]), item["label"])
+				self.assertNotIn(5, pulses, item["label"])
+				self.assertEqual(6 in pulses, 22 in pulses, item["label"])
+				kind = {33: "left ramp", 8: "right ramp"}.get(item["input_address"]) or ("left eject" if item["input_address"] == 35 and 4 not in pulses else None)
+				self.assertEqual(kind is not None, 3 in pulses, item["label"])
+				self.assertEqual(kind == "right ramp", 12 in pulses, item["label"])
+				if kind:
+					shots[kind] += 1
+					self.assertTrue(0.05 < pulses[3][0] < 0.2 and 0.5 < pulses[3][1] < 0.8, item["label"])
+				if 12 in pulses:
+					self.assertTrue(pulses[12][0] < 0.1 and 0.65 < pulses[12][1] < 0.8, item["label"])
+				if 2 in pulses:
+					self.assertEqual(pulses[2][0], pulses[21][0], item["label"])
+			self.retained(evidence, name)
+		self.assertEqual({"left ramp": 12, "left eject": 9, "right ramp": 40}, shots)
 
 	def test_boot_and_gameplay_probes(self) -> None:
 		boot = self.summary("nba-nba_802-boot-start.json")["runtime"]["observations"]

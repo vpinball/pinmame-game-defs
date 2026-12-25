@@ -28,8 +28,9 @@ if str(TOOLS) not in sys.path:
 	sys.path.insert(0, str(TOOLS))
 
 import nba_devices as dev  # noqa: E402
+import nba_register as register  # noqa: E402
 import nba_spatial as spatial  # noqa: E402
-from nba_devices import CATALOG, CORE, IPDB, MANUAL, ROM, RT_BOOT, RT_COIL, RT_FASTFLIP, RT_LAMP, RT_PLAY, RT_POPS, RT_SWITCH, SCRIPT, TABLE, provenance  # noqa: E402
+from nba_devices import CATALOG, CORE, IPDB, MANUAL, OWNER_MANUAL, PHOTOS, REGISTER, ROM, RT_BOOT, RT_COIL, RT_DIVERTER, RT_FASTFLIP, RT_LAMP, RT_MECHANISM, RT_PLAY, RT_POPS, RT_SWITCH, SCRIPT, TABLE, provenance  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,11 +54,13 @@ FASTFLIP_RUN_SHA256 = "23659cef818fbfb042917f94f4a188fbac7c5d1238902cd9548bf69b5
 TABLE_ACQUIRED_AT = "2026-10-30T18:44:21Z"
 SCRIPT_ACQUIRED_AT = "2026-10-30T18:44:31Z"
 IPDB_ACQUIRED_AT = "2026-10-30T19:36:18Z"
+PHOTOS_ACQUIRED_AT = "2026-12-25T03:38:05Z"
 FASTFLIP_RUN_AT = "2026-10-30T19:12:07Z"
 RUN_AT = {
 	"nba-nba_802-boot-start.json": "2026-10-30T18:57:54Z", "nba-nba_801-boot-start.json": "2026-10-30T18:57:54Z",
 	"nba-nba_802-gameplay-probe.json": "2026-10-30T19:00:57Z", "nba-nba_801-gameplay-probe.json": "2026-10-30T19:00:57Z",
 	"nba-nba_802-bumper-sling-probe.json": "2026-10-30T19:15:59Z",
+	"nba-nba_802-mechanism-probe.json": "2026-12-25T22:12:46Z", "nba-nba_802-diverter-probe.json": "2026-12-25T22:18:55Z",
 	"nba-nba_802-switch-test-sweep.json": "2026-10-30T18:47:45Z", "nba-nba_802-coil-test-sweep.json": "2026-10-30T18:47:15Z", "nba-nba_802-lamp-test-sweep.json": "2026-10-30T18:46:56Z",
 	"nba-nba_801-switch-test-sweep.json": "2026-10-30T19:01:24Z", "nba-nba_801-coil-test-sweep.json": "2026-10-30T19:00:54Z", "nba-nba_801-lamp-test-sweep.json": "2026-10-30T19:00:35Z",
 	"nba-nba_700-switch-test-sweep.json": "2026-10-30T19:04:54Z", "nba-nba_700-coil-test-sweep.json": "2026-10-30T19:04:23Z", "nba-nba_700-lamp-test-sweep.json": "2026-10-30T19:04:04Z",
@@ -117,10 +120,26 @@ def sources() -> list[dict[str, Any]]:
 				excerpt("excerpt.nba.manual-pink-pages", "manual-pink-pages.md", "PDF pages 18-33 (printed p1-p16): backbox, cabinet parts and switches, coin door, playfield parts, rubbers, sockets and bulbs"),
 			],
 		},
+		{
+			"acquired_at": PHOTOS_ACQUIRED_AT, "attribution": "Stern Pinball, Inc.; photographed by an owner who posted it on Pinside", "id": OWNER_MANUAL, "kind": "manual", "license": "NOASSERTION",
+			"locator": "Page 8 of the manual that came with an NBA, photographed by its owner: the COILS DETAILED CHART TABLE and the coil location drawing beside it. No other page of that manual was found; Stern publishes only the parts book. Retained as review-artifacts/stern/nba-2009/placement-20261226/10.jpg; sources.json there gives the page and the address.",
+			"sha256": register.load_json(ROOT / register.REGISTER_SEED)["pages"]["drawing"]["image"]["sha256"], "uri": "https://pinside.com/pinball/forum/topic/stern-nba-2009-owners-discussion",
+			"excerpts": [excerpt("excerpt.nba.coil-chart", "coil-chart.md", "Printed page 8: coil chart #1-#32 and the numbers on the coil location drawing", reviewed=True, transcribed_by="curator, 2026-12-26")],
+		},
+		{
+			"acquired_at": PHOTOS_ACQUIRED_AT, "attribution": "The sellers and members who posted the pictures on Pinside", "id": PHOTOS, "kind": "human_review", "license": "NOASSERTION",
+			"locator": "Photographs of five offered machines from the Pinside market, two of them from below. Retained under review-artifacts/stern/nba-2009/placement-20261226/; sources.json there gives the page and address of every picture and manifest.json its SHA-256.",
+			"uri": "https://pinside.com/pinball/machine/nba",
+		},
+		{
+			"attribution": "PinMAME game definitions contributors", "acquired_at": PHOTOS_ACQUIRED_AT, "id": REGISTER, "kind": "human_review", "license": "NOASSERTION",
+			"locator": f"2026-12-26 register of the playfield: the retained table's bare playfield picture, the coil location drawing, three undersides' and three playfields' photographs in one frame. {register.CAMERA_SEED} (SHA-256 {sha256_file(ROOT / register.CAMERA_SEED)}) adds the photographs that place the parts above the playfield. tools/nba_register.py fits every page and refuses a position that no page of other art, table object or photograph confirms.",
+			"sha256": sha256_file(ROOT / register.REGISTER_SEED), "uri": f"internal:{register.REGISTER_SEED}",
+		},
 		{"acquired_at": IPDB_ACQUIRED_AT, "attribution": "Internet Pinball Database", "id": IPDB, "kind": "human_review", "license": "NOASSERTION", "locator": "IPDB 5442 \"NBA\" (Stern Pinball, 2009, 4 players, Stern S.A.M. Board System): flippers (2), pop bumpers (3), slingshots (2), standup targets (9), 3-bank drop targets (1), captive ball (1), spinning disc (1), 2- and 3-ball multiball, a trajectory up-kicker that sends the ball airborne towards the hoop and a ramp-on-a-ramp that elevates to send a fast ball airborne towards the hoop; a large basketball hemisphere that glows. Designer John Borg's note: he added the free throw kicker that shoots the ball through the air at the backboard, the lift flap assembly in the plastic ramp, the spinning disc and the wire ramp / divert mechanism. Fetched as the Wayback Machine's 2024 id_ capture of https://www.ipdb.org/machine.cgi?id=5442; page SHA-256 " + IPDB_SHA256 + ", retained under the working root's review-artifacts/nba-2009/ipdb/.", "sha256": IPDB_SHA256, "uri": "https://www.ipdb.org/machine.cgi?id=5442"},
 		{
 			"acquired_at": TABLE_ACQUIRED_AT, "attribution": "Bambi Plattfuss (VPX recreation, with help of Team PP, JPJ, Chucky, DJrobx, Arngrim and Vogldiance)", "id": TABLE, "kind": "vpx_table", "license": "NOASSERTION",
-			"locator": "NBA (Stern 2009).vpx, table version 1.2 released 08.08.2020, from the user's VPX archive (55,160,832 bytes; extracted with vpxtool git:v0.33.3 into a 570-file extraction sealed by the working root's vpx-sources/stern/nba-2009/manifest.json). Script cGameName nba_802. Playfield bounds left 0, top 0, right 952, bottom 2115. The project has not verified it as known-working; it names its pop-bumper objects the other way round from the ROM (conflict.pop-bumper-sides) and models the trough in its script.",
+			"locator": "NBA (Stern 2009).vpx, table version 1.2 released 08.08.2020, from the user's VPX archive (55,160,832 bytes; extracted with vpxtool git:v0.33.3 into a 570-file extraction sealed by the working root's vpx-sources/stern/nba-2009/manifest.json). Script cGameName nba_802. Playfield bounds left 0, top 0, right 952, bottom 2115. The project has not verified it as known-working; it names its two lower pop-bumper objects the other way round from the ROM and the manual's coil drawing (object sw31 is the right bumper, sw32 the left) and models the trough in its script.",
 			"sha256": TABLE_SHA256, "uri": "external:vpx-sources/stern/nba-2009/source/NBA (Stern 2009).vpx",
 		},
 		{
@@ -140,6 +159,8 @@ def sources() -> list[dict[str, Any]]:
 	result.append(runtime_source(RT_BOOT, "nba-nba_802-boot-start.json", "nba_802 boot, four coins and Start with trough switches 18-21 closed: observes the 128x32 DMD, GI 0, the attract-mode lamps, the trough up-kicker Q1 and the optional coil Q24 pulsing once per coin."))
 	result.append(runtime_source(RT_PLAY, "nba-nba_802-gameplay-probe.json", "nba_802 gameplay probe: coins and Start, a served and plunged ball, the left orbit, both flipper buttons, a ball in each eject hole (35 and 9), the three MVP drop targets going down and back up, and the basket opto; each step lists the public solenoids that changed and the lamps that turned on."))
 	result.append(runtime_source(RT_POPS, "nba-nba_802-bumper-sling-probe.json", "nba_802 probe that hits each pop bumper switch (30, 31, 32) and slingshot switch (26, 27) twice, in two passes of opposite order: each bumper switch fires its own coil and lamp (30: Q9, lamp 60; 31: Q10, lamp 61; 32: Q11, lamp 62) and each slingshot switch its own coil (26: Q17; 27: Q18)."))
+	result.append(runtime_source(RT_MECHANISM, "nba-nba_802-mechanism-probe.json", "nba_802 probe of the basket, the ramps, the orbits and the disk, with the switches in the order a ball reaches them: when each mechanism coil fires after a switch, and for how long."))
+	result.append(runtime_source(RT_DIVERTER, "nba-nba_802-diverter-probe.json", "nba_802 probe with 36 right-ramp shots before and after the drop targets, the star targets, baskets and ejects, and in multiball: when each mechanism coil fires after a switch, and for how long. The ramp diverter Q5 never fires."))
 	result.append({
 		"id": RT_FASTFLIP, "kind": "runtime_scenario", "uri": "external:pinmame-review-artifacts/nba-2009/diagnostics/fastflip-getter-nba_802", "acquired_at": FASTFLIP_RUN_AT, "revision": PINMAME_REVISION, "sha256": FASTFLIP_RUN_SHA256,
 		"locator": "nba_802 gameplay probe re-run under a diagnostic wrapper that reads game RAM at sam.c's fast-flip address 0x010609be and PinmameGetSolenoid(33) after every output poll, with a Family Guy boot run on the same emulator build for comparison; the logs are transcribed in the excerpt.",
@@ -193,44 +214,39 @@ def mechanisms() -> list[dict[str, Any]]:
 	return [
 		mechanism("mechanism.trough", "Four-ball trough, shooter lane and autoplunger", "kicker", [o(1), o(2)], [s(n) for n in (18, 19, 20, 21, 22, 23)],
 			"Four balls rest in the trough assembly 500-6318-24-ND on micro switches 18, 19 and 20 and on the beam of the dual opto boards at position 21, the right-hand end where the up-kicker sits (the ROM names 18 TROUGH #4 (L) and 21 TROUGH #1 (R)). Q1 (26-1200) lifts the right-most ball past the jam beam 22 into the shooter lane, where it rests on switch 23 (shooter lane switch 180-5157-00). The player plunges it with the ball shooter assembly, or the autoplunger Q2 (24-940) fires it. In the retained gameplay probes the ROM pulsed Q1 at Start and did not fire Q2 for the first ball while switch 23 was closed. Keep per-position occupancy rather than a count.", script + (RT_PLAY,), assembly="500-6318-24-ND"),
-		mechanism("mechanism.left-eject", "Left eject (switch 35, Q4)", "kicker", [o(4)], [s(35)],
-			"An eject hole: a ball closes switch 35 and Q4 kicks it out. In the retained gameplay probe the ROM pulsed Q4 and energized the basket magnet Q3 while switch 35 was closed, which agrees with IPDB's trajectory up-kicker that sends the ball airborne towards the hoop; the retained table models this hole as that kicker (a 55-degree kick towards the Magna-hoop). The parts book lists a 40-degree long-throw kicker 500-7157-01 (27-1400 coil) and a 30-degree eject 500-6511-01-ND (24-940 coil) without saying which hole each one serves.", script + (RT_PLAY, IPDB), status="observed"),
+		mechanism("mechanism.left-eject", "Left eject (switch 35, Q4): the shot through the air at the hoop", "kicker", [o(4)], [s(35)],
+			"A ball in the hole closes switch 35. The ROM fires Q4 for about 0.12 s about 1.3 s later (7.3 s in one of the nine retained shots), and the kicker throws the ball through the air at the hoop. About 0.1 s after the ball has left, the ROM switches the basket magnet Q3 on for about 0.6 s. This is IPDB's trajectory up-kicker: the parts book's 40-degree long-throw kicker 500-7157-01, because its other eject, the 30-degree one, carries the 24-940 coil that the coil chart gives to the right eject. The chart prints a 26-1200 coil for Q4, the parts book a 27-1400 one.", script + (OWNER_MANUAL, RT_MECHANISM, RT_DIVERTER, RT_PLAY, IPDB), assembly="500-7157-01"),
 		mechanism("mechanism.right-eject", "Right eject (switch 9, Q20)", "kicker", [o(20)], [s(9)],
-			"An eject hole: a ball closes switch 9 and Q20 kicks it out. In the retained gameplay probe the ROM pulsed Q20 while switch 9 was closed and flashed Q19, Q27 and Q31. The retained table kicks it out flat.", script + (RT_PLAY,), status="observed"),
+			"The 30-degree eject 500-6511-01-ND: the only one in the parts book with the 24-940 coil that the coil chart prints for Q20. A ball in the hole closes the micro switch 9; the ROM shows its award first and then fires Q20 for about 0.2 s, 0.8 to 5.7 s after the ball arrived in the retained probe. The ball rolls out onto the playfield, as the retained table shows.", script + (OWNER_MANUAL, RT_DIVERTER, RT_PLAY), assembly="500-6511-01-ND"),
 		mechanism("mechanism.mvp-drop-targets", "M-V-P 3-bank drop target", "drop_target_bank", [o(7)], [s(13), s(12), s(11)],
-			"Three drop targets M, V, P, from the rear: (M)VP switch 13, M(V)P 12 and MV(P) 11, each on its own interrupter of the slotted opto PCB 520-5252-03. A target's switch reads closed while it is down; Q7 (24-940) raises the whole bank. Lamps 57-59 spell the same letters. In the retained gameplay probe the ROM fired Q7 and the shaker Q8 after the third target went down and kept pulsing Q7 for as long as the switches still read down.", script + (RT_PLAY,), [{"id": "position.up", "label": "Bank up", "sensors": []}, {"id": "position.down", "label": "Target down", "sensors": [s(13), s(12), s(11)]}], assembly="500-7029-03-00"),
+			"Three drop targets M, V, P, from the rear: (M)VP switch 13, M(V)P 12 and MV(P) 11, each on its own interrupter of the slotted opto PCB 520-5252-03. A target's switch reads closed while it is down; Q7 (24-940) raises the whole bank. Lamps 57-59 spell the same letters. The ROM fires Q7 for about 0.13 s about 0.05 s after the third target went down, runs the shaker Q8, and repeats the pulse about every 0.25 s for as long as the switches still read down.", script + (OWNER_MANUAL, RT_DIVERTER, RT_PLAY), [{"id": "position.up", "label": "Bank up", "sensors": []}, {"id": "position.down", "label": "Target down", "sensors": [s(13), s(12), s(11)]}], assembly="500-7029-03-00"),
 		mechanism("mechanism.magna-hoop", "Magna-hoop basket magnet", "other", [o(3)], [s(34)],
-			"The Magna-hoop assembly 500-7162-00 carries a magnet and connector assembly 511-5221-00 behind its backboard plastic (IPDB photo: 'Electromagnet Behind Hoop Backboard'); basket opto 34 sees a ball pass through the hoop. The ROM energized Q3 with the left eject Q4 in the retained gameplay probe. How long the magnet holds a ball and what releases it are not documented; the retained table holds the ball at the backboard until it reaches switch 34.", script + (RT_PLAY, IPDB), status="observed", assembly="500-7162-00"),
-		mechanism("mechanism.ramp-diverter", "Ramp diverter (Q5)", "diverter", [o(5)], [],
-			"The ROM names Q5 RAMP DIVERTER. The parts book lists one diverter assembly 515-6596-00-A9 on the left plastic ramp 500-7158-00, and IPDB's designer note mentions a wire ramp / divert mechanism. Which ramp exits its positions select is not documented; the retained table swaps two walls on the left side of the playfield.", script + (IPDB,), status="observed"),
-		mechanism("mechanism.basket-diverter", "Basket diverter (Q12)", "diverter", [o(12)], [],
-			"The ROM names Q12 BASKET DIVERTER. IPDB's designer note mentions a lift flap assembly in the plastic ramp (the ramp-on-a-ramp that sends a fast ball airborne towards the hoop), and the parts book lists an up-post assembly 500-7161-00 titled 'LIFT RAMP' with a 26-1200 coil; neither ties a coil number to them. The retained table rotates a flap into the ball's path near the top centre while Q12 is energized.", script + (IPDB,), status="observed"),
-		mechanism("mechanism.orbit-post", "Orbit up/down post (Q21)", "gate", [o(21)], [],
-			"The ROM names Q21 ORBIT UP/DOWN POST and drives it as a held output: in the retained probes it changes state once at a time (after the ball leaves the shooter lane, after a flipper press, at the first pop-bumper hit). The retained table raises a post across the orbit while Q21 is energized. The physical post assembly is not identified in the partial parts book.", script + (RT_PLAY, RT_POPS), status="observed"),
+			"The Magna-hoop assembly 500-7162-00 carries a magnet and connector assembly 511-5221-00 behind its backboard plastic (IPDB photo: 'Electromagnet Behind Hoop Backboard') above a hoop; opto 34 sees a ball drop through it. The ROM switches Q3 on for each of the three shots that throw a ball at the backboard: about 0.1 s after the left ramp opto 33, 0.1 s after the left eject has thrown the ball, and 0.1 s after the right ramp's entrance 8, together with the lift ramp Q12. It stays on for 0.6 to 0.8 s by its own timer, whether or not opto 34 closes, so the ball is caught at the backboard and drops through the hoop when the magnet lets go.", script + (OWNER_MANUAL, RT_MECHANISM, RT_DIVERTER, RT_PLAY, IPDB), assembly="500-7162-00"),
+		mechanism("mechanism.ramp-diverter", "Ramp diverter (Q5)", "diverter", [o(5)], [s(37), s(25), s(28)],
+			"The lever of the diverter assembly 515-6596-00-A9 at the end of the plastic ramp 500-7158-00, on the left side of the playfield behind the exit switch 37. The coil location drawing draws the lever with number 5 beside it, and the wire ramp that crosses from there to the right return lane. In the retained table a ball drops into the left return lane (switch 25) while Q5 is off and crosses to the right return lane (switch 28) while it is on; no second source says which way the lever rests. The ROM did not fire Q5 on any of the 40 right-ramp shots of the retained probes. It fired it once, for 1.56 s, in the ball search of the gameplay probe. Which game mode uses it is not known.", script + (OWNER_MANUAL, RT_MECHANISM, RT_DIVERTER, RT_PLAY, IPDB), status="observed", assembly="515-6596-00-A9"),
+		mechanism("mechanism.basket-diverter", "Basket diverter (Q12): the lift flap of the right ramp", "diverter", [o(12)], [s(8)],
+			"The up post under the lift flap of the plastic ramp, which the parts book lists as 'UP POST ASSEMBLY - LIFT RAMP - NBA' 500-7161-00; the coil location drawing draws the post with number 12 beside it, in front of the hoop. The ROM fires Q12 for about 0.75 s about 0.04 s after every ball that passes the ramp entrance 8, and the basket magnet 0.07 s later. The raised flap throws a fast ball at the hoop; a slow one stays on the ramp and leaves it past the exit switch 37 (IPDB: a ramp-on-a-ramp that elevates to send a fast ball airborne towards the hoop). The chart prints a 23-800 coil, the parts book a 26-1200 one.", script + (OWNER_MANUAL, RT_MECHANISM, RT_DIVERTER, IPDB), assembly="500-7161-00"),
+		mechanism("mechanism.orbit-post", "Orbit up/down post (Q21)", "gate", [o(21)], [s(14), s(36)],
+			"A post at the rear of the orbit, which the coil location drawing draws at the rear edge of the playfield with number 21 beside it. It stands up while Q21 is energized. The ROM raises it for about 6.2 s when the ball leaves the shooter lane, so a plunged ball stops at it and drops into the pop bumpers, for about 3.2 s together with every autoplunger shot Q2 in multiball, and for about 3.3 s on the retained probe's first left-orbit shot (switch 14), not on its later orbit shots in either direction.", script + (OWNER_MANUAL, RT_MECHANISM, RT_DIVERTER, RT_PLAY, RT_POPS)),
 		mechanism("mechanism.spinning-disk", "Spinning disk", "motorized", [o(6), o(22)], [],
-			"A motorized disk in the centre of the playfield: spinning disk assembly 500-7144-01 with motor 511-5190-00 and disk/hub weldment 515-7714-00 under an adhesive art pad. Q6 is the motor and Q22 the SPINNING DISK MOTOR RELAY: the ROM's coil test energizes Q22 together with Q6 and Q22 alone, and in the retained bumper probe the ROM switched Q6 and Q22 on and off together. What the relay switches (for example motor direction or supply) is not documented, so the disk's direction and speed control are unknown.", common + (RT_POPS, SCRIPT), status="observed", assembly="500-7144-01"),
+			"A motorized disk in the centre of the playfield: spinning disk assembly 500-7144-01 with motor 511-5190-00 and disk/hub weldment 515-7714-00 under an adhesive art pad. The coil chart lists the motor on Q6 and its relay (190-5004-00, relay and cable assembly 511-5211-00) on Q22, and the ROM switches the two on and off within 0.02 s of each other in every retained run, so they make one on/off drive without a second direction. In the retained probe the disk starts with the first pop-bumper hit and runs for about 8.2 s. The retained table turns it clockwise as the player sees it; no second source gives the direction or the speed.", common + (OWNER_MANUAL, RT_POPS, RT_MECHANISM, SCRIPT), status="observed", assembly="500-7144-01"),
 		mechanism("mechanism.captive-ball", "Captive ball", "other", [], [s(10)],
-			"IPDB lists one captive ball; switch 10 (CAPTIVE BALL) reports a hit and flash Q30 and lamp 22 (captive ball arrow) belong to it. The retained table models a captive ball striking a target in the upper left.", script + (IPDB,), status="observed"),
+			"IPDB lists one captive ball; switch 10 (CAPTIVE BALL) reports a hit and flash Q30 and lamp 22 (captive ball arrow) belong to it. It stands in its own lane on the upper left, beside the steel ramp, and a ball that hits it drives it against the stand-up target of switch 10.", script + (IPDB, PHOTOS)),
 		mechanism("mechanism.pop-bumpers", "Three pop bumpers", "other", [o(9), o(10), o(11)], [s(30), s(31), s(32)],
-			"Three pop bumpers with 26-1200 coils Q9-Q11, stack switches 180-5015-04 and white wedge-base LED modules. The retained probe pairs switch 30 with Q9 and lamp 60 (TOP), 31 with Q10 and lamp 61 and 32 with Q11 and lamp 62; every hit also runs the shaker Q8 and flashes Q31. The ROM names 31/Q10/61 LEFT and 32/Q11/62 RIGHT, the parts book the reverse (conflict.pop-bumper-sides).", common + (RT_POPS, SCRIPT), status="conflicted"),
+			"Three pop bumpers with 26-1200 coils Q9-Q11, stack switches 180-5015-04 and white wedge-base LED modules. The retained probe pairs switch 30 with Q9 and lamp 60 (TOP), 31 with Q10 and lamp 61 and 32 with Q11 and lamp 62; every hit also runs the shaker Q8 and flashes Q31. The ROM names 31/Q10/61 LEFT and 32/Q11/62 RIGHT, and the coil location drawing of the machine's own manual draws 10 on the left bumper and 11 on the right one. The parts book's bumper page prints the two the other way round, which is a misprint.", common + (OWNER_MANUAL, RT_POPS, SCRIPT)),
 		mechanism("mechanism.slingshots", "Slingshots", "other", [o(17), o(18)], [s(26), s(27)],
 			"Left slingshot Q17 with switch 26 and right slingshot Q18 with switch 27 (23-800 coils, assembly 500-5849-00-ND with two stack switches 180-5054-00 each). The retained probe shows each switch firing its own coil and the slingshot flash Q32.", common + (RT_POPS, SCRIPT), assembly="500-5849-00-ND"),
 		mechanism("mechanism.flippers", "Lower flippers", "other", [o(15), o(16)], [d(9), d(10), d(11), d(12)],
-			"Q15 (23-1500) drives the left flipper assembly 500-6543-15-ND and Q16 (23-900) the right assembly 500-6543-05-ND, each with a power (EOS) switch 180-5149-00 on dedicated D-10 / D-12. The cabinet buttons are single-stack switches on D-9 / D-11; no upper flipper is fitted. In the retained gameplay probe each held button made the ROM energize its own flipper coil.", common + (RT_PLAY,)),
+			"Q15 drives the left flipper assembly and Q16 the right one. The coil chart of the machine's own manual prints a 23-1500 coil for both; Stern's later partial parts book lists the left assembly 500-6543-15-ND with a 23-1500 coil and the right one 500-6543-05-ND with a 23-900 coil. Each has a power (EOS) switch 180-5149-00 on dedicated D-10 / D-12. The cabinet buttons are single-stack switches on D-9 / D-11; no upper flipper is fitted. In the retained gameplay probe each held button made the ROM energize its own flipper coil.", common + (OWNER_MANUAL, RT_PLAY)),
 		mechanism("mechanism.lanes-and-targets", "Lanes, orbits, ramps and stand-up targets", "other", [], [s(n) for n in (1, 2, 3, 4, 5, 6, 7, 8, 14, 24, 25, 28, 29, 33, 36, 37, 47)],
-			"The remaining playfield switches at their enumerated addresses: the left 4-bank (1-4, rear to front) and right 3-bank (5-7) stand-up targets, the pop-bumper target 47, the left and right orbits (14, 36), the right ramp entrance and exit (8, 37), the left ramp entrance (33), and the outlanes and return lanes (24, 25, 28, 29). Use the pulse flag recorded on each switch; the parts book lists ramp opto transceivers and roll-under switches without addresses.", script),
+			"The remaining playfield switches at their enumerated addresses: the left 4-bank (1-4, rear to front) and right 3-bank (5-7) stand-up targets, the pop-bumper target 47, the left and right orbits (14, 36), the right ramp entrance and exit (8, 37), the left ramp entrance (33), and the outlanes and return lanes (24, 25, 28, 29). A ball passes 8 on its way up the plastic ramp and 37 at its end, and 33 at the top of the steel left ramp. Use the pulse flag recorded on each switch.", script + (PHOTOS,)),
 		mechanism("mechanism.optional-devices", "Optional shaker motor and optional coil", "other", [o(8), o(24)], [],
-			"The ROM names Q8 SHAKER MOTOR (OPTIONAL) and drives it on every pop-bumper hit and the MVP bank reset in the retained probes; the parts book lists no shaker. Q24 OPTIONAL COIL is skipped by the coil test but pulsed for about 130 ms once per coin in the retained runs, as a coin meter or knocker would be; the parts book lists an optional +12 V meter that was not included with this machine.", common + (RT_BOOT, RT_PLAY, RT_POPS), status="observed"),
+			"The ROM and the coil chart name Q8 SHAKER MOTOR (OPTIONAL); the ROM drives it on every pop-bumper hit and the MVP bank reset in the retained probes; the parts book lists no shaker. Q24 OPTIONAL COIL is skipped by the coil test but pulsed for about 130 ms once per coin in the retained runs, as a coin meter needs, which is the example the coil chart prints; the parts book lists an optional +12 V meter that was not included with this machine.", common + (OWNER_MANUAL, RT_BOOT, RT_PLAY, RT_POPS)),
 	]
 
 
-def conflicts() -> list[dict[str, Any]]:
-	return [{
-		"id": "conflict.pop-bumper-sides",
-		"path": "inputs[binding.device=31|32]; outputs[binding.group=pinmame.output.solenoid,binding.device=10|11]; outputs[binding.group=pinmame.output.lamp,binding.device=61|62]",
-		"description": "Which of the two lower pop bumpers is switch 31, coil Q10 and lamp 61, and which is switch 32, Q11 and lamp 62. The ROM's switch, coil and lamp tests name 31, Q10 and 61 LEFT POP BUMPER and 32, Q11 and 62 RIGHT POP BUMPER, and the bumper probe shows each switch firing its own coil and lamp. The parts book's bumper page (printed b13, a page whose title, 'Left, Right & Bottom Bumper', is generic) prints 'LAMPS 60 (TOP) 61 (RIGHT) 62 (LEFT)' and the switch callout 'TOP / RIGHT / LEFT' beside 'SW. 30 / SW. 31 / SW. 32'. The retained table agrees with the ROM on the lamps (l61a on the left bumper, l62a on the right) but places its bumper objects as the parts book does (sw31 on the right, sw32 on the left) and plays its LeftJet sound on sw31. A recreation needs to know which side each address is. The definition labels and places them by the ROM's names. Resolution path: close the left lower pop bumper's switch on a physical NBA in switch test and read the number the display prints, or find Stern's NBA switch and lamp location drawings; an owner could settle it in a minute.",
-		"source_refs": [ROM, RT_SWITCH, RT_POPS, MANUAL, TABLE, SCRIPT],
-	}]
+def measured() -> dict[str, Any]:
+	return register.measure(spatial.objects(spatial.load_seed()))
 
 
 def build() -> dict[str, Any]:
@@ -239,16 +255,16 @@ def build() -> dict[str, Any]:
 		"machine": {"id": MACHINE_ID, "name": "NBA", "manufacturer": "Stern", "year": 2009, "kind": "physical_pinball", "ipdb_id": 5442, "opdb_id": "G5K19-MBRlz"},
 		"coverage": {
 			"status": "partial",
-			"missing": ["mechanism_behavior", "spatial_placement", "unresolved_conflicts"],
-			"dimensions": {"address_enumeration": "validated", "catalog_identity": "validated", "mechanisms": "observed", "physical_wiring": "observed", "recreation_knowledge": "observed", "semantic_naming": "conflicted", "spatial_placement": "observed", "variant_coverage": "validated"},
+			"missing": ["mechanism_behavior", "spatial_placement"],
+			"dimensions": {"address_enumeration": "validated", "catalog_identity": "validated", "mechanisms": "observed", "physical_wiring": "observed", "recreation_knowledge": "observed", "semantic_naming": "validated", "spatial_placement": "observed", "variant_coverage": "validated"},
 		},
 		"controller": {"platform": "pinmame.sam", "inversion_applied_by_emulator": True},
 		"drivers": driver_records(), "inputs": dev.inputs(), "outputs": dev.outputs(),
 		"displays": [{"id": "display.dmd", "label": "Dot-matrix display", "kind": "dmd", "width": 128, "height": 32, "provenance": provenance(CORE, RT_BOOT), "spatial": {"status": "not_applicable", "reason": "cabinet_or_service", "provenance": provenance(CORE, MANUAL)}}],
 		"mechanisms": mechanisms(), "relationships": [], "sources": sources(),
-		"knowledge": {"path": "knowledge/stern/nba-2009.md", "status": "partial"}, "conflicts": conflicts(),
+		"knowledge": {"path": "knowledge/stern/nba-2009.md", "status": "partial"}, "conflicts": [],
 	}
-	spatial.attach(definition, spatial.load_seed())
+	spatial.attach(definition, measured()["positions"])
 	return definition
 
 
@@ -260,22 +276,23 @@ def audit(definition: dict[str, Any]) -> dict[str, Any]:
 	return {
 		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID, "promotion": "partial",
 		"table_sha256": seed["table_sha256"], "extraction_manifest_sha256": seed["table_manifest_sha256"],
-		"coordinates": "x=raw_x/952, y=raw_y/2115; six-decimal repository helper values; player view, y rear to apron",
+		"coordinates": "x=raw_x/952, y=raw_y/2115 of the retained table; player view, y rear to apron. Every page is fitted to that frame.",
 		"source_seed_sha256": sha256_file(spatial.SEED_PATH), "manual_sha256": MANUAL_SHA256, "embedded_script_sha256": SCRIPT_SHA256,
 		"located_placements": len(placements),
 		"validated_placements": sum(pl["provenance"]["status"] == "validated" for pl in placements),
-		"candidate_placements": sum(pl["provenance"]["status"] == "candidate" for pl in placements),
+		"observed_spatial_ids": [x["id"] for group in groups for x in definition[group] if (x.get("spatial") or {}).get("status") == "observed"],
 		"missing_spatial_ids": missing,
-		"candidate_spatial_ids": [x["id"] for group in groups for x in definition[group] if (x.get("spatial") or {}).get("status") == "candidate"],
 		"unresolved_conflict_ids": [x["id"] for x in definition["conflicts"] if x.get("status", "unresolved") == "unresolved"],
+		"what_observed_places_lack": register.OBSERVED,
 		"projection_classes": {
-			"exact_named_vpx_object_center": "observed: the table's swN targets, triggers, gates, walls and kickers, and its pop bumpers (placed by the ROM's side names and conflicted)",
-			"insert_light_candidate": "candidate only: the 51 used lamps among 3-59, 63 and 64 carry the centre of the table's insert Light lN, a render light that draws the playfield image on an insert wall or ring surface and sits on no bulb (is_bulb_light and show_bulb_mesh false). Such a light never makes a socket on its own, so these lamps stay unplaced (candidate_spatial_ids) until a bulb object or a location drawing places their sockets. The bumper lamps 60-62 sit at their bulb lights, observed for 60 and conflicted for 61 and 62 with the pop-bumper sides; the start and tournament button lamps are cabinet devices",
-			"coil_mechanism_anchor": "observed effect anchor on the mechanism object the coil drives (flippers, kickers, bumpers, sling walls, the drop-target bank mean, the diverter walls' mean, the RampDiverter primitive, the ODiv wall, the turntable); the coil body is not modelled",
-			"flasher_bulb_light": "observed emitter on one bulb light per lamp at a dome primitive or under an insert (F14a/b, F23, F25a-F28a, F29, F30a, F32a/b); VPX Flasher sprites are never used",
-			"manual_drawing_projection": "not available: the partial parts book has no location drawings",
+			"flat_page": "a point of the drilled playfield or of an insert, measured on the bare playfield picture or on a fitted page and confirmed by another page or by the table's object",
+			"bank_division": "the targets of a bank stand at equal steps along the bank's slot in the bare playfield",
+			"sight_lines": "a part above the playfield, from photographs of one or more machines; validated only when the strict stability figure, the machines among themselves and the table's object all stay within the limit",
+			"coil_mechanism_anchor": "a coil is placed at the part it moves (flipper shaft, bumper, eject hole, post, lever, slingshot, disk, middle of the bank, magnet disc), not at its winding",
+			"back_panel": "along the panel from the parts book's drawing, tied to x by sight lines; depth is the rear edge",
 			"cabinet_or_service": "not applicable", "virtual_or_unused": "not applicable"},
-		"reason": "Stern's public NBA document has no location drawings, so no placement can be checked against the factory, and the retained table is the only coordinate source. It has no objects for the trough sensors 18-22, models no bulb for the back-panel flashes Q13 and Q19, for the three pop-bumper flash lamps Q31 or for the 51 insert lamps (whose coordinates are kept only as candidates), and has no per-bulb G.I. wiring to check; the pop-bumper sides are also conflicted. Location drawings, a second table or measured placements are needed before author readiness.",
+		"register": register.report(measured()),
+		"reason": "Two of the three pop-bumper flash lamps Q31 are on no photograph. The back-panel lamps, the trough, the shooter lane, the basket magnet and hoop opto, the spotlights, the posts of Q12 and Q21, the diverter lever, the rear lamp of Q14, the captive ball's flash lamp and five G.I. lamps have a place that no second source confirms. Photographs of the playfield's rear half from below and of the trough, or an owner tracing the BLK-VIO wire of Q31, would settle them.",
 	}
 
 

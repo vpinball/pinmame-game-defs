@@ -3,7 +3,8 @@
 Stern's public NBA document is a partial parts book (the Blue and Pink pages), so the game's own
 service tests are the source that names every address: each literal below was read from the
 retained ROM test frames (``evidence/excerpts/stern.nba.2009/rom-service-tests.md``), the parts
-book excerpts beside it, the retained harness summaries under ``evidence/runtime/sam/`` or the
+book excerpts beside it, the coil chart of the machine's own manual (an owner's photograph of its
+page 8, ``coil-chart.md``), the retained harness summaries under ``evidence/runtime/sam/`` or the
 pinned PinMAME ``sam.c``. The builders turn the tables into schema-shaped inputs and outputs;
 ``curate_nba.py`` owns the source records, mechanisms and artifact writes.
 """
@@ -15,6 +16,9 @@ from typing import Any
 
 
 MANUAL = "manual.stern-nba.2009-parts"
+OWNER_MANUAL = "manual.stern-nba.2009-coil-page"
+PHOTOS = "photos.nba.2026-12-26"
+REGISTER = "register.nba.2026-12-26"
 CORE = "pinmame.core.46e1a01a0f73"
 CATALOG = "pinmame.catalog.46e1a01a0f73"
 SCRIPT = "vpx.script.nba-2020-embedded"
@@ -27,13 +31,9 @@ RT_LAMP = "runtime.nba.nba-802.lamp-test-sweep"
 RT_BOOT = "runtime.nba.nba-802.boot-start"
 RT_PLAY = "runtime.nba.nba-802.gameplay-probe"
 RT_POPS = "runtime.nba.nba-802.bumper-sling-probe"
+RT_MECHANISM = "runtime.nba.nba-802.mechanism-probe"
+RT_DIVERTER = "runtime.nba.nba-802.diverter-probe"
 RT_FASTFLIP = "runtime.nba.nba-802.fast-flip-diagnostic"
-
-# The pop-bumper sides are disputed between the ROM's names and the parts book (curate_nba.py's
-# conflict.pop-bumper-sides); every device it touches carries conflicted provenance.
-BUMPER_SIDE_SWITCHES = {31, 32}
-BUMPER_SIDE_COILS = {10, 11}
-BUMPER_SIDE_LAMPS = {61, 62}
 
 
 def slug(value: str) -> str:
@@ -64,15 +64,15 @@ MATRIX_RETURN_WIRE = ["BRN-BLK", "BRN", "BRN-RED", "BRN-ORG", "BRN-YEL", "BRN-GR
 # pulse follows the retained script's controller-facing behaviour (vpmTimer.PulseSw = True,
 # Controller.Switch held, saucer, trough and drop-target objects = False).
 SWITCHES: dict[int, tuple[str, bool, tuple[str, ...], str, str, str, str, str]] = {
-	1: ("Left 4-bank target 1 (top)", True, (), "unknown", "", "Left side of the playfield", "L. 4-BANK (TOP)", "One of four stand-up targets in the left bank, numbered 1-4 from the rear."),
-	2: ("Left 4-bank target 2", True, (), "unknown", "", "Left side of the playfield", "LEFT 4-BANK #2", ""),
-	3: ("Left 4-bank target 3", True, (), "unknown", "", "Left side of the playfield", "LEFT 4-BANK #3", ""),
-	4: ("Left 4-bank target 4 (bottom)", True, (), "unknown", "", "Left side of the playfield", "L. 4-BANK (BOT)", ""),
-	5: ("Right 3-bank target (top)", True, (), "unknown", "", "Right side of the playfield", "R. 3-BANK (TOP)", "One of three stand-up targets in the right bank."),
-	6: ("Right 3-bank target (middle)", True, (), "unknown", "", "Right side of the playfield", "R. 3-BANK (MID)", ""),
-	7: ("Right 3-bank target (bottom)", True, (), "unknown", "", "Right side of the playfield", "R. 3-BANK (BOT)", ""),
-	8: ("Right ramp entrance", True, (), "unknown", "", "Right ramp", "R. RAMP ENTRANCE", "The retained table models it as a gate switch it pulses. The parts book lists two opto transceiver assemblies (500-6775-01) on the steel ramp 511-5208-00 and two roll-under switch assemblies (515-6556-04-GE) plus two opto transceivers on the left plastic ramp 500-7158-00, without saying which switch each one is, so the contact type stays unknown."),
-	9: ("Right eject", False, ("ball.position",), "unknown", "", "Right eject hole", "RIGHT EJECT", "The ball rests on it until coil Q20 kicks it out. The parts book's 30-degree eject page (500-6511-01-ND) carries a micro-switch eject switch assembly 500-6520-01, but that page's callouts (coil Q26, switch 45) are generic, so which NBA eject it is stays unsettled."),
+	1: ("Left 4-bank target 1 (top)", True, (), "leaf", "", "Left side of the playfield", "L. 4-BANK (TOP)", "One of four stand-up targets in the left bank, numbered 1-4 from the rear. A round yellow stand-up target in front of a bracket-mounted leaf switch, as photographs of the playfield and its underside show."),
+	2: ("Left 4-bank target 2", True, (), "leaf", "", "Left side of the playfield", "LEFT 4-BANK #2", "A round yellow stand-up target in front of a bracket-mounted leaf switch, as photographs of the playfield and its underside show."),
+	3: ("Left 4-bank target 3", True, (), "leaf", "", "Left side of the playfield", "LEFT 4-BANK #3", "A round yellow stand-up target in front of a bracket-mounted leaf switch, as photographs of the playfield and its underside show."),
+	4: ("Left 4-bank target 4 (bottom)", True, (), "leaf", "", "Left side of the playfield", "L. 4-BANK (BOT)", "A round yellow stand-up target in front of a bracket-mounted leaf switch, as photographs of the playfield and its underside show."),
+	5: ("Right 3-bank target (top)", True, (), "leaf", "", "Right side of the playfield", "R. 3-BANK (TOP)", "One of three stand-up targets in the right bank. A round yellow stand-up target in front of a bracket-mounted leaf switch, as photographs of the playfield and its underside show."),
+	6: ("Right 3-bank target (middle)", True, (), "leaf", "", "Right side of the playfield", "R. 3-BANK (MID)", "A round yellow stand-up target in front of a bracket-mounted leaf switch, as photographs of the playfield and its underside show."),
+	7: ("Right 3-bank target (bottom)", True, (), "leaf", "", "Right side of the playfield", "R. 3-BANK (BOT)", "A round yellow stand-up target in front of a bracket-mounted leaf switch, as photographs of the playfield and its underside show."),
+	8: ("Right ramp entrance", True, (), "microswitch", "515-6556-04-GE", "Right ramp, wire gate over the ramp's entrance", "R. RAMP ENTRANCE", "One of the two roll-under switch assemblies the parts book lists on the plastic ramp 500-7158-00: a wire gate that a ball pushes aside, with a black micro switch on its bracket (photographs of three machines). The other one is switch 37."),
+	9: ("Right eject", False, ("ball.position",), "microswitch", "500-6520-01", "Right eject hole", "RIGHT EJECT", "The ball rests on it until coil Q20 kicks it out. The coil chart gives Q20 the 24-940 coil, which in the parts book only the 30-degree eject 500-6511-01-ND carries, so that assembly and its micro-switch eject switch assembly 500-6520-01 belong here. The coil Q26 and switch 45 printed on that page are another game's numbers."),
 	10: ("Captive ball", True, (), "unknown", "", "Captive-ball lane, upper left", "CAPTIVE BALL", "The retained table models a captive ball striking a target it pulses."),
 	11: ("MV(P) drop target", False, ("position.down",), "opto", "520-5252-03", "3-bank drop target assembly 500-7029-03-00", "MV(P) DROP TARGET", "Third target of the MVP bank. The assembly carries the slotted opto PCB 520-5252-03 (one interrupter per target); the switch reads closed while the target is down."),
 	12: ("M(V)P drop target", False, ("position.down",), "opto", "520-5252-03", "3-bank drop target assembly 500-7029-03-00", "M(V)P DROP TARGET", "Second target of the MVP bank on the slotted opto PCB 520-5252-03."),
@@ -93,13 +93,13 @@ SWITCHES: dict[int, tuple[str, bool, tuple[str, ...], str, str, str, str, str]] 
 	28: ("Right return lane", False, (), "unknown", "", "Right return lane", "RIGHT RETURN LANE", ""),
 	29: ("Right outlane", False, (), "unknown", "", "Right outlane", "RIGHT OUTLANE", ""),
 	30: ("Top pop bumper", True, (), "leaf", "180-5015-04", "Top pop bumper, below playfield", "TOP POP BUMPER", "Bumper stack (blade) switch with spoon actuator (switch assembly 515-6459-09/R). The ROM pairs it with coil Q9 and lamp 60."),
-	31: ("Left pop bumper", True, (), "leaf", "180-5015-04", "Pop bumper, below playfield", "LEFT POP BUMPER", "Bumper stack (blade) switch with spoon actuator. The ROM pairs it with coil Q10 and lamp 61, and its service tests call all three LEFT POP BUMPER; the parts book's bumper page prints RIGHT SW. 31 and lamp 61 (RIGHT) instead (conflict.pop-bumper-sides)."),
-	32: ("Right pop bumper", True, (), "leaf", "180-5015-04", "Pop bumper, below playfield", "RIGHT POP BUMPER", "Bumper stack (blade) switch with spoon actuator. The ROM pairs it with coil Q11 and lamp 62, and its service tests call all three RIGHT POP BUMPER; the parts book's bumper page prints LEFT SW. 32 and lamp 62 (LEFT) instead (conflict.pop-bumper-sides)."),
-	33: ("Left ramp enter", True, (), "unknown", "", "Left ramp entrance", "LEFT RAMP ENTER", "See switch 8 for the ramp switch hardware the parts book lists without addresses."),
-	34: ("Basket opto", True, (), "opto", "", "Magna-hoop basket", "BASKET OPTO", "The ROM names it an opto. The retained table pulses it as a ball passes through the hoop and releases the ball its backboard magnet holds."),
-	35: ("Left eject", False, ("ball.position",), "unknown", "", "Left eject hole", "LEFT EJECT", "The ball rests on it until coil Q4 kicks it out; see switch 9 for the eject hardware pages."),
+	31: ("Left pop bumper", True, (), "leaf", "180-5015-04", "Left pop bumper, below playfield", "LEFT POP BUMPER", "Bumper stack (blade) switch with spoon actuator. The ROM pairs it with coil Q10 and lamp 61, and its service tests call all three LEFT POP BUMPER. The coil location drawing of the machine's own manual draws number 10 on the left bumper. The parts book's bumper page prints RIGHT SW. 31 and lamp 61 (RIGHT), which is a misprint."),
+	32: ("Right pop bumper", True, (), "leaf", "180-5015-04", "Right pop bumper, below playfield", "RIGHT POP BUMPER", "Bumper stack (blade) switch with spoon actuator. The ROM pairs it with coil Q11 and lamp 62, and its service tests call all three RIGHT POP BUMPER. The coil location drawing of the machine's own manual draws number 11 on the right bumper. The parts book's bumper page prints LEFT SW. 32 and lamp 62 (LEFT), which is a misprint."),
+	33: ("Left ramp enter", True, (), "opto", "500-6775-01", "Top of the steel left ramp", "LEFT RAMP ENTER", "An opto transceiver pair on two brackets at the top of the steel ramp 511-5208-00, whose parts-book page lists two transceiver assemblies 500-6775-01 (photographs of three machines). A ball breaks the beam after it has climbed the ramp; the ROM then switches the basket magnet Q3 on within a tenth of a second."),
+	34: ("Basket opto", True, (), "opto", "500-6775-01", "Magna-hoop basket", "BASKET OPTO", "The ROM names it an opto, and the parts book lists two transceiver assemblies 500-6775-01 with the plastic ramp that carries the hoop. The retained table pulses it as a ball passes through the hoop and releases the ball its backboard magnet holds."),
+	35: ("Left eject", False, ("ball.position",), "unknown", "", "Left eject hole", "LEFT EJECT", "The ball rests on it until coil Q4 kicks it out. By elimination (see switch 9) it is the hole of the parts book's 40-degree long-throw kicker 500-7157-01, whose page shows no switch, so the contact type is not recorded."),
 	36: ("Right orbit", True, (), "unknown", "", "Right orbit lane", "RIGHT ORBIT", ""),
-	37: ("Right ramp exit", True, (), "unknown", "", "Right ramp exit", "R. RAMP EXIT", "The retained table models it as a gate switch it pulses; see switch 8 for the ramp switch hardware."),
+	37: ("Right ramp exit", True, (), "microswitch", "515-6556-04-GE", "Left side, where the plastic ramp ends", "R. RAMP EXIT", "The second roll-under switch assembly of the plastic ramp 500-7158-00 (see switch 8), on the upper left in front of the diverter."),
 	47: ("Pop bumper target", True, (), "unknown", "", "Pop bumper area", "POP BUMPER TARGET", "The retained table models a stand-up target it pulses."),
 }
 ROM_UNUSED_SWITCH_NAME = "SWITCH #{n}"
@@ -128,8 +128,14 @@ def matrix_switch(number: int) -> dict[str, Any]:
 			sources.insert(0, MANUAL)
 		if number in SCRIPT_SWITCHES:
 			sources.append(SCRIPT)
+		if number in {1, 2, 3, 4, 5, 6, 7, 8, 33}:
+			sources.append(PHOTOS)
+		if number in {9, 31, 32}:
+			sources.append(OWNER_MANUAL)
 		if number in {26, 27, 30, 31, 32}:
 			sources.append(RT_POPS)
+		if number in {8, 9, 33, 34, 35, 37}:
+			sources.append(RT_MECHANISM)
 		if number in {9, 11, 12, 13, 14, 18, 19, 20, 21, 23, 34, 35}:
 			sources.append(RT_PLAY)
 	physical: dict[str, Any] = {"switch_type": spec[3] if spec else "unknown"}
@@ -149,7 +155,7 @@ def matrix_switch(number: int) -> dict[str, Any]:
 		"normally_closed": False, "pulse": spec[1] if spec else False,
 		"availability": "used" if spec else "unused", "physical": physical,
 		"wiring": {"board": "CPU/Sound board switch matrix", "drive_wire": drive_wire, "return_wire": return_wire},
-		"provenance": provenance(*sources, status="conflicted" if number in BUMPER_SIDE_SWITCHES else "validated"),
+		"provenance": provenance(*sources),
 	}
 	if spec and spec[2]:
 		result["roles"] = list(spec[2])
@@ -265,40 +271,60 @@ def inputs() -> list[dict[str, Any]]:
 # Coils, motors and flash lamps
 # --------------------------------------------------------------------------------------------
 
+# The coil chart on page 8 of the machine's own manual (``coil-chart.md``): (printed name, power wire, power connection,
+# volts DC, control connection, coil or bulb as printed).
+CHART: dict[int, tuple[str, str, str, int, str, str]] = {
+	1: ("TROUGH UP-KICKER", "YEL-VIO", "J10-P9/10", 50, "J8-P1", "26-1200 (090-5044-ND)"), 2: ("AUTO LAUNCH", "YEL-VIO", "J10-P9/10", 50, "J8-P3", "24-940 (090-5036-ND)"),
+	3: ("BASKETBALL MAGNET", "VIO-YEL", "J10-P8", 50, "J8-P4", "22-650 (511-5042-ND)"), 4: ("LEFT EJECT", "YEL-VIO", "J10-P9/10", 50, "J8-P5", "26-1200 (090-5044-ND)"),
+	5: ("RIGHT DIVERTER", "YEL-VIO", "J10-P9/10", 50, "J8-P6", "23-1500 (090-5062-ND)"), 6: ("SPINNING DISC MOTOR", "BROWN", "J7-P1", 20, "J8-P7", "Motor (041-5029-04)"),
+	7: ("3-BANK DROP TARGET", "YEL-VIO", "J10-P9/10", 50, "J8-P8", "24-940 (090-5036-ND)"), 8: ("SHAKER MOTOR (OPTIONAL)", "RED-WHT", "J17-P7", 50, "J8-P9", "S. Motor Kit (502-5027-00)"),
+	9: ("TOP POP BUMPER", "YEL-VIO", "J10-P9/10", 50, "J9-P1", "26-1200 (090-5044-ND)"), 10: ("LEFT POP BUMPER", "YEL-VIO", "J10-P9/10", 50, "J9-P2", "26-1200 (090-5044-ND)"),
+	11: ("RIGHT POP BUMPER", "YEL-VIO", "J10-P9/10", 50, "J9-P4", "26-1200 (090-5044-ND)"), 12: ("BASKETBALL DIVERTER )", "YEL-VIO", "J10-P9/10", 50, "J9-P5", "23-800 (090-5001-ND)"),
+	13: ("FLASH: BACKBOARD (X3)", "ORANGE", "J6-P10", 20, "J9-P6", "#89 Bulb (165-5000-89)"), 14: ("FLASH: LEFT RAMP (X2)", "ORANGE", "J6-P10", 20, "J9-P7", "#89 Bulb (165-5000-89)"),
+	15: ("LEFT FLIPPER (50v RED/YEL)", "GRY-YEL~3A Fuse~RED-YEL", "J10-P6/7", 50, "J9-P8", "23-1500 (090-5062-ND)"), 16: ("RIGHT FLIPPER (50v RED/YEL)", "BLU-YEL~3A Fuse~RED-YEL", "J10-P6/7", 50, "J9-P9", "23-1500 (090-5062-ND)"),
+	17: ("LEFT SLINGSHOT", "BROWN", "J7-P1", 20, "J7-P2", "23-800 (090-5001-ND)"), 18: ("RIGHT SLINGSHOT", "BROWN", "J7-P1", 20, "J7-P3", "23-800 (090-5001-ND)"),
+	19: ("FLASH: BASKET BALL (X3)", "ORANGE", "J6-P10", 20, "J7-P4", "#89 Bulb (165-5000-89)"), 20: ("RIGHT EJECT", "BROWN", "J7-P1", 20, "J7-P6", "24-940 (090-5036-ND)"),
+	21: ("ORBIT UP/DOWN POST)", "BROWN", "J7-P1", 20, "J7-P7", "27-1400 (090-5015-ND)"), 22: ("SPINNING DISC MOTOR RELAY", "BROWN", "J7-P1", 20, "J7-P8", "RELAY (190-5004-00)"),
+	23: ("FLASH: LEFT SIDE)", "ORANGE", "J6-P10", 20, "J7-P9", "#89 Bulb (165-5000-89)"), 24: ("OPTIONAL (e.g. COIN METER)", "RED", "J16-P4>8", 5, "J7-P10", "Optional 5VDC"),
+	25: ("FLASH: LEFT RAMP ARROW", "ORANGE", "J6-P10", 20, "J6-P1", "#89 Bulb (165-5000-89)"), 26: ("FLASH: LEFT EJECT ARROW", "ORANGE", "J6-P10", 20, "J6-P2", "#89 Bulb (165-5000-89)"),
+	27: ("FLASH: RIGHT EJECT ARROW", "ORANGE", "J6-P10", 20, "J6-P3", "#89 Bulb (165-5000-891)"), 28: ("FLASH: RIGHT RAMP ARROW", "ORANGE", "J6-P10", 20, "J6-P4", "#89 Bulb (165-5000-89)"),
+	29: ("FLASH: RIGHT SIDE", "ORANGE", "J6-P10", 20, "J6-P5", "#89 Bulb (165-5000-89)"), 30: ("FLASH: CAPTIVE BALL", "ORANGE", "J6-P10", 20, "J6-P6", "#89 Bulb (165-5000-89)"),
+	31: ("FLASH: POP BUMPER (X3)", "ORANGE", "J6-P10", 20, "J6-P7", "#89 Bulb (165-5000-89)"), 32: ("FLASH: SLINGSHOT (X2)", "ORANGE", "J6-P10", 20, "J6-P8", "#89 Bulb (165-5000-89)"),
+}
 # address: (label, kind, availability, ROM name, power wire, control wire, part number, quantity, note)
 COILS: dict[int, tuple[str, str, str, str, str, str, str, int, str]] = {
 	1: ("Trough up-kicker", "coil", "used", "TROUGH UP-KICKER", "YEL-VIO", "BRN-BLK", "26-1200 (090-5044-ND)", 1, "The parts book's trough page prints the coil as Q1. It lifts the right-most trough ball past the jam opto 22 into the shooter lane."),
-	2: ("Auto launch", "coil", "used", "AUTO LAUNCH", "YEL-VIO", "BRN-RED", "24-940 (090-5036-ND)", 1, "Autoplunger coil (parts book Q2) that fires the ball resting on shooter-lane switch 23."),
-	3: ("Basket magnet", "magnet", "used", "BASKET MAGNET", "YEL-VIO", "BRN-ORG", "511-5221-00", 1, "The magnet and connector assembly of the Magna-hoop assembly 500-7162-00 behind the basket's backboard plastic."),
-	4: ("Left eject", "coil", "used", "LEFT EJECT", "YEL-VIO", "BRN-YEL", "", 1, "Kicks the ball out of the left eject (switch 35). The parts book carries a 40-degree long-throw kicker 500-7157-01 (27-1400 coil) and a 30-degree eject 500-6511-01-ND (24-940 coil) without saying which eject each one is."),
-	5: ("Ramp diverter", "coil", "used", "RAMP DIVERTER", "YEL-VIO", "BRN-GRN", "", 1, "The parts book lists one diverter assembly (515-6596-00-A9) on the left plastic ramp; whether it is this diverter or the basket diverter Q12 is not printed."),
-	6: ("Spinning disk motor", "motor", "used", "SPINNING DISK MOTOR", "BRN", "BRN-BLU", "511-5190-00", 1, "Motor of the spinning disk assembly 500-7144-01 (disk/hub weldment 515-7714-00 under an adhesive art pad) in the centre of the playfield. The ROM's coil test energizes public 22 (the motor relay) together with it."),
+	2: ("Auto launch", "coil", "used", "AUTO LAUNCH", "YEL-VIO", "BRN-RED", "24-940 (090-5036-ND)", 1, "Autoplunger coil (parts book Q2) that fires the ball resting on shooter-lane switch 23. In multiball the ROM fires it together with the orbit post Q21."),
+	3: ("Basket magnet", "magnet", "used", "BASKET MAGNET", "YEL-VIO", "BRN-ORG", "511-5221-00", 1, "The magnet and connector assembly of the Magna-hoop assembly 500-7162-00 behind the basket's backboard plastic; the chart calls the winding 22-650 (511-5042-ND). The ROM switches it on for 0.6 to 0.8 s, about 0.1 s after the shot that throws a ball at the hoop: left ramp 33, left eject Q4 or right ramp 8 with Q12."),
+	4: ("Left eject", "coil", "used", "LEFT EJECT", "YEL-VIO", "BRN-YEL", "26-1200 (090-5044-ND)", 1, "Throws the ball out of the left eject (switch 35) through the air at the hoop. The chart settles which eject is which: the parts book's 30-degree eject has the 24-940 coil of Q20, so this is its 40-degree long-throw kicker 500-7157-01, whose page lists a 27-1400 coil instead. The recorded coil follows the chart."),
+	5: ("Ramp diverter", "coil", "used", "RAMP DIVERTER", "YEL-VIO", "BRN-GRN", "23-1500 (090-5062-ND)", 1, "The chart calls it RIGHT DIVERTER. It is the diverter assembly 515-6596-00-A9 that the parts book lists at the end of the plastic ramp; the location drawing draws number 5 beside that lever on the left side."),
+	6: ("Spinning disk motor", "motor", "used", "SPINNING DISK MOTOR", "BRN", "BRN-BLU", "511-5190-00", 1, "Motor of the spinning disk assembly 500-7144-01 (disk/hub weldment 515-7714-00 under an adhesive art pad) in the centre of the playfield; the chart names the motor 041-5029-04. The ROM energizes public 22 (the motor relay) together with it, in the coil test and in every retained run."),
 	7: ("MVP 3-bank drop target reset", "coil", "used", "3-BANK DROP TARGET", "YEL-VIO", "BRN-VIO", "24-940 (090-5036-ND)", 1, "Reset coil of the 3-bank drop target assembly 500-7029-03-00 (parts book Q7)."),
-	8: ("Shaker motor (optional)", "motor", "optional", "SHAKER MOTOR (OPTIONAL)", "RED-WHT", "BRN-GRY", "", 1, "The ROM names it optional and the parts book lists no shaker motor. The retained probes show the ROM driving it on every pop-bumper hit and on the MVP bank reset, so a fitted shaker runs then."),
+	8: ("Shaker motor (optional)", "motor", "optional", "SHAKER MOTOR (OPTIONAL)", "RED-WHT", "BRN-GRY", "502-5027-00", 1, "The ROM names it optional, the chart shades its row and names the shaker motor kit, and the parts book lists no shaker motor. The retained probes show the ROM driving it on every pop-bumper hit and on the MVP bank reset, so a fitted shaker runs then."),
 	9: ("Top pop bumper", "coil", "used", "TOP POP BUMPER", "YEL-VIO", "BLU-BRN", "26-1200 (090-5044-ND)", 1, "One of the bumper coils the parts book prints as Q9-Q11. The retained probe shows the ROM firing it when switch 30 closes."),
-	10: ("Left pop bumper", "coil", "used", "LEFT POP BUMPER", "YEL-VIO", "BLU-RED", "26-1200 (090-5044-ND)", 1, "One of the bumper coils Q9-Q11. The retained probe shows the ROM firing it when switch 31 closes; the bumper's side is disputed (conflict.pop-bumper-sides)."),
-	11: ("Right pop bumper", "coil", "used", "RIGHT POP BUMPER", "YEL-VIO", "BLU-ORG", "26-1200 (090-5044-ND)", 1, "One of the bumper coils Q9-Q11. The retained probe shows the ROM firing it when switch 32 closes; the bumper's side is disputed (conflict.pop-bumper-sides)."),
-	12: ("Basket diverter", "coil", "used", "BASKET DIVERTER", "YEL-VIO", "BLU-YEL", "", 1, "The retained table models it as a ramp flap that swings into the ball's path while energized."),
-	13: ("Flash: backboard", "flasher", "used", "FLASH: BACKBOARD (X2)", "ORG", "BLU-GRN", "", 2, "The ROM names two lamps. Its two and the basketball flash Q19's three add up to the five #89 socket and bulb assemblies 519-5101-00-HF the parts book lists on the back panel 500-7160-00, which also carries the basketball; the parts book does not tie those sockets to addresses."),
-	14: ("Flash: left ramp", "flasher", "used", "FLASH: LEFT RAMP (X2)", "ORG", "BLU-BLK", "", 2, "The ROM names two lamps."),
-	15: ("Left flipper", "coil", "used", "LEFT FLIPPER", "GRY-YEL", "ORG-GRY", "23-1500 (090-5062-ND)", 1, "Left flipper assembly 500-6543-15-ND; the parts book prints the coil as \"Left, Q15\"."),
-	16: ("Right flipper", "coil", "used", "RIGHT FLIPPER", "BLU-YEL", "ORG-VIO", "23-900 (090-5020-30)", 1, "Right flipper assembly 500-6543-05-ND; the parts book prints the coil as \"Right, Q16\"."),
+	10: ("Left pop bumper", "coil", "used", "LEFT POP BUMPER", "YEL-VIO", "BLU-RED", "26-1200 (090-5044-ND)", 1, "One of the bumper coils Q9-Q11. The retained probe shows the ROM firing it when switch 31 closes; the manual's coil location drawing draws number 10 on the left bumper."),
+	11: ("Right pop bumper", "coil", "used", "RIGHT POP BUMPER", "YEL-VIO", "BLU-ORG", "26-1200 (090-5044-ND)", 1, "One of the bumper coils Q9-Q11. The retained probe shows the ROM firing it when switch 32 closes; the manual's coil location drawing draws number 11 on the right bumper."),
+	12: ("Basket diverter", "coil", "used", "BASKET DIVERTER", "YEL-VIO", "BLU-YEL", "23-800 (090-5001-ND)", 1, "The up post under the lift flap of the plastic ramp, which the parts book lists as \"UP POST ASSEMBLY - LIFT RAMP - NBA\" 500-7161-00 with a 26-1200 coil; the recorded coil follows the chart. The ROM fires it for about 0.75 s as a ball passes the ramp entrance 8, so the lifted flap throws a fast ball at the hoop."),
+	13: ("Flash: backboard", "flasher", "used", "FLASH: BACKBOARD (X2)", "ORG", "BLU-GRN", "165-5000-89", 2, "The ROM names two lamps and the chart prints (X3). The parts book settles it: the back panel 500-7160-00 carries five #89 socket and bulb assemblies 519-5101-00-HF, two on the left behind the hoop and three around the basketball for Q19."),
+	14: ("Flash: left ramp", "flasher", "used", "FLASH: LEFT RAMP (X2)", "ORG", "BLU-BLK", "165-5000-89", 2, "The ROM and the chart name two lamps; the location drawing draws both sockets, each beside a number 14. The retained table's lights F14a and F14b stand on two G.I. holes beside the ramp instead."),
+	15: ("Left flipper", "coil", "used", "LEFT FLIPPER", "GRY-YEL", "ORG-GRY", "23-1500 (090-5062-ND)", 1, "Left flipper assembly 500-6543-15-ND; the parts book prints the coil as \"Left, Q15\". Its supply runs through a 3 A fuse from RED-YEL."),
+	16: ("Right flipper", "coil", "used", "RIGHT FLIPPER", "BLU-YEL", "ORG-VIO", "23-1500 (090-5062-ND)", 1, "Right flipper assembly, printed as \"Right, Q16\". The recorded coil follows the chart of the machine's own manual, which gives both flippers the 23-1500; Stern's later partial parts book lists the assembly 500-6543-05-ND with a 23-900 coil (090-5020-30) instead. Its supply runs through a 3 A fuse from RED-YEL."),
 	17: ("Left slingshot", "coil", "used", "LEFT SLINGSHOT", "BRN", "VIO-BRN", "23-800 (090-5001-ND)", 1, "Slingshot assembly 500-5849-00-ND; the parts book prints \"Left, 17\". The retained probe shows the ROM firing it when switch 26 closes."),
 	18: ("Right slingshot", "coil", "used", "RIGHT SLINGSHOT", "BRN", "VIO-RED", "23-800 (090-5001-ND)", 1, "The parts book prints \"Right,18\". The retained probe shows the ROM firing it when switch 27 closes."),
-	19: ("Flash: basketball", "flasher", "used", "FLASH: BASKETBALL (X3)", "ORG", "VIO-ORG", "", 3, "The ROM names three lamps; see Q13 for the back panel's five #89 sockets and its basketball 545-5734-01-A9."),
-	20: ("Right eject", "coil", "used", "RIGHT EJECT", "BRN", "VIO-WHT", "", 1, "Kicks the ball out of the right eject (switch 9); see Q4 for the eject hardware pages."),
-	21: ("Orbit up/down post", "coil", "used", "ORBIT UP/DOWN POST", "BRN", "VIO-GRN", "", 1, "The retained table raises a post across the orbit while it is energized and drops it when released. The parts book's only up-post assembly is \"UP POST ASSEMBLY - LIFT RAMP - NBA\" 500-7161-00 (26-1200 coil), which it does not tie to an address."),
-	22: ("Spinning disk motor relay", "relay", "used", "SPINNING DISK MOTOR RELAY", "BRN", "VIO-BLU", "", 1, "The ROM's coil test energizes it on its own and together with the disk motor Q6. What the relay switches is not documented."),
-	23: ("Flash: left side", "flasher", "used", "FLASH: LEFT SIDE", "ORG", "VIO-BLK", "", 1, ""),
-	24: ("Optional coil", "coil", "optional", "OPTIONAL COIL", "RED", "VIO-GRY", "", 1, "The ROM names it OPTIONAL COIL and its coil test changes no public solenoid when it is selected. In the retained probes the ROM pulses public 24 for about 130 ms once per inserted coin, as a coin meter or knocker would be driven; the parts book lists an optional meter (G-0053-013-102) that was not included with the machine, and the retained table plays a knocker sound on it."),
-	25: ("Flash: left ramp arrow", "flasher", "used", "FLASH: LEFT RAMP ARROW", "ORG", "BLK-BRN", "", 1, ""),
-	26: ("Flash: left eject arrow", "flasher", "used", "FLASH: LEFT EJECT ARROW", "ORG", "BLK-RED", "", 1, ""),
-	27: ("Flash: right eject arrow", "flasher", "used", "FLASH: RIGHT EJECT ARROW", "ORG", "BLK-ORG", "", 1, ""),
-	28: ("Flash: right ramp arrow", "flasher", "used", "FLASH: RIGHT RAMP ARROW", "ORG", "BLK-YEL", "", 1, ""),
-	29: ("Flash: right side", "flasher", "used", "FLASH: RIGHT SIDE", "ORG", "BLK-GRN", "", 1, ""),
-	30: ("Flash: captive ball", "flasher", "used", "FLASH: CAPTIVE BALL", "ORG", "BLK-BLU", "", 1, ""),
-	31: ("Flash: pop bumpers", "flasher", "used", "FLASH: POP BUMPER (X3)", "ORG", "BLK-VIO", "", 3, "The ROM names three lamps. The retained probe shows the ROM flashing it on every pop-bumper hit."),
-	32: ("Flash: slingshots", "flasher", "used", "FLASH: SLINGSHOT (X2)", "ORG", "BLK-GRY", "", 2, "The ROM names two lamps, one per slingshot. The retained probe shows the ROM flashing it on every slingshot hit."),
+	19: ("Flash: basketball", "flasher", "used", "FLASH: BASKETBALL (X3)", "ORG", "VIO-ORG", "165-5000-89", 3, "Three of the back panel's five #89 sockets (parts book page b17), behind its basketball 545-5734-01-A9."),
+	20: ("Right eject", "coil", "used", "RIGHT EJECT", "BRN", "VIO-WHT", "24-940 (090-5036-ND)", 1, "Kicks the ball out of the right eject (switch 9): the parts book's 30-degree eject 500-6511-01-ND, the only one there with this coil. The ROM pulses it for about 0.2 s."),
+	21: ("Orbit up/down post", "coil", "used", "ORBIT UP/DOWN POST", "BRN", "VIO-GRN", "27-1400 (090-5015-ND)", 1, "A post at the rear of the orbit that rises while the coil is energized. The ROM raises it as a ball is plunged or launched, so the ball stops there and drops into the pop bumpers."),
+	22: ("Spinning disk motor relay", "relay", "used", "SPINNING DISK MOTOR RELAY", "BRN", "VIO-BLU", "190-5004-00", 1, "Relay and cable assembly 511-5211-00 for the disk motor. The ROM switches it on and off within 0.02 s of the motor output Q6 in every retained run, so the two make one on/off drive."),
+	23: ("Flash: left side", "flasher", "used", "FLASH: LEFT SIDE", "ORG", "VIO-BLK", "165-5000-89", 1, "The amber dome beside the left bank of targets."),
+	24: ("Optional coil", "coil", "optional", "OPTIONAL COIL", "RED", "VIO-GRY", "", 1, "The chart shades its row and prints OPTIONAL (e.g. COIN METER). The ROM's coil test changes no public solenoid when it is selected; in the retained probes the ROM pulses public 24 for about 130 ms once per inserted coin, as a coin meter needs. The parts book lists an optional meter (G-0053-013-102) that was not included with the machine, and the retained table plays a knocker sound on it."),
+	25: ("Flash: left ramp arrow", "flasher", "used", "FLASH: LEFT RAMP ARROW", "ORG", "BLK-BRN", "165-5000-89", 1, "Shines into the insert of lamp 23."),
+	26: ("Flash: left eject arrow", "flasher", "used", "FLASH: LEFT EJECT ARROW", "ORG", "BLK-RED", "165-5000-89", 1, "Shines into the insert of lamp 26."),
+	27: ("Flash: right eject arrow", "flasher", "used", "FLASH: RIGHT EJECT ARROW", "ORG", "BLK-ORG", "165-5000-89", 1, "Shines into the insert of lamp 27. The chart misprints its bulb as 165-5000-891."),
+	28: ("Flash: right ramp arrow", "flasher", "used", "FLASH: RIGHT RAMP ARROW", "ORG", "BLK-YEL", "165-5000-89", 1, "Shines into the insert of lamp 30."),
+	29: ("Flash: right side", "flasher", "used", "FLASH: RIGHT SIDE", "ORG", "BLK-GRN", "165-5000-89", 1, "The amber dome beside the right bank of targets."),
+	30: ("Flash: captive ball", "flasher", "used", "FLASH: CAPTIVE BALL", "ORG", "BLK-BLU", "165-5000-89", 1, "Shines into the insert of lamp 33 in front of the captive ball."),
+	31: ("Flash: pop bumpers", "flasher", "used", "FLASH: POP BUMPER (X3)", "ORG", "BLK-VIO", "165-5000-89", 3, "The ROM and the chart name three lamps; photographs of two undersides show only one of them. The retained probe shows the ROM flashing it on every pop-bumper hit."),
+	32: ("Flash: slingshots", "flasher", "used", "FLASH: SLINGSHOT (X2)", "ORG", "BLK-GRY", "165-5000-89", 2, "Two red domes, one on each slingshot. The retained probe shows the ROM flashing it on every slingshot hit."),
 }
 SCRIPT_COILS = {1, 2, 3, 4, 5, 6, 7, 12, 13, 14, 15, 16, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32}
 PINMAME_BULB_TYPED = {13, 14, 19, 23, 25, 26, 27, 28, 29, 30, 31, 32}
@@ -331,22 +357,31 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		physical: dict[str, Any] = {"quantity": quantity}
 		if part:
 			physical["part_number"] = part
-		sentences = [f"The ROM's Single Coil Test shows \"{rom_name}\" with the wire colours {power} / {control}" + (" and its SELECT fires no public solenoid." if address == 24 else f" and fires public solenoid {address}" + (" and 22." if address == 6 else "."))]
+		printed, _, power_connection, volts, control_connection, winding = CHART[address]
+		sentences = [f"The coil chart prints \"{printed}\" with {winding}."]
+		sentences += [f"The ROM's Single Coil Test shows \"{rom_name}\" with the wire colours {power} / {control}" + (" and its SELECT fires no public solenoid." if address == 24 else f" and fires public solenoid {address}" + (" and 22." if address == 6 else "."))]
 		if note:
 			sentences.append(note)
 		if address in PINMAME_BULB_TYPED:
 			sentences.append("Pinned PinMAME types this output as a #89 bulb for every nba_ driver, so the values it publishes are the integrated brightness of a flash lamp.")
+		if address == 3:
+			sentences.append("The chart prints the supply wire as VIO-YEL, the ROM as YEL-VIO.")
 		physical["notes"] = " ".join(sentences)
-		sources = ((MANUAL,) if part or "parts book" in note else ()) + (RT_COIL, CORE)
+		sources = (OWNER_MANUAL,) + ((MANUAL,) if "parts book" in note else ()) + (RT_COIL, CORE)
 		if address in SCRIPT_COILS:
 			sources += (SCRIPT,)
 		if address in {8, 9, 10, 11, 17, 18, 31, 32}:
 			sources += (RT_POPS,)
 		if address in {4, 7, 20, 24}:
 			sources += (RT_PLAY,)
-		wiring = {"board": "I/O Power Driver board", "driver_transistor": f"Q{address}", "power_wire": power, "control_wire": control}
-		status = "conflicted" if address in BUMPER_SIDE_COILS else "validated"
-		items.append(make_output(address, label, kind, availability, sources, manual_address=f"Q{address}", physical=physical, wiring=wiring, stable_id=output_id(address), status=status))
+		if address in {3, 4, 6, 12, 20, 21, 22}:
+			sources += (RT_MECHANISM,)
+		if address in {2, 3, 4, 12, 20, 21}:
+			sources += (RT_DIVERTER,)
+		if address in {23, 25, 26, 27, 28, 29, 30, 31, 32}:
+			sources += (PHOTOS,)
+		wiring = {"board": "I/O Power Driver board", "driver_transistor": f"Q{address}", "power_wire": power, "power_connection": power_connection, "control_wire": control, "control_connection": control_connection, "nominal_voltage_v": float(volts), "voltage_type": "dc"}
+		items.append(make_output(address, label, kind, availability, sources, manual_address=f"Q{address}", physical=physical, wiring=wiring, stable_id=output_id(address)))
 	items.append(make_output(33, "PinMAME S.A.M. game-on state", "virtual", "used", (CORE, RT_FASTFLIP, SCRIPT), physical={"notes": GAME_ON_NOTE}, stable_id="virtual.game-on"))
 	for address in range(51, 67):
 		items.append(make_output(address, f"Unused S.A.M. auxiliary compatibility address {address}", "virtual", "unused", (CORE,), physical={"notes": "Public custom-solenoid space of the S.A.M. platform. NBA is initialized with SAM_NO_AUX, so no auxiliary write path drives it and it stays 0."}, stable_id=f"virtual.aux-{address}"))
@@ -392,7 +427,7 @@ def lamp_outputs() -> list[dict[str, Any]]:
 		wiring = {"board": "I/O Power Driver board lamp matrix", "drive_wire": first, "return_wire": second}
 		if address in LAMPS:
 			label, rom_name = LAMPS[address]
-			physical: dict[str, Any] = {"quantity": 1}
+			physical: dict[str, Any] = {"quantity": 2 if address == 36 else 1}
 			notes = [f"The ROM's Single Lamp Test prints \"{rom_name}\" with the wire colours {first} / {second}."]
 			sources: tuple[str, ...] = (RT_LAMP, CORE)
 			if address in {1, 2}:
@@ -404,13 +439,15 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				physical.update({"part_number": "112-5024-08", "location": "Pop bumper cap, above the playfield"})
 				notes.append(f"White 6.3 V wedge-base LED module in the bumper's wedge socket 077-5206-00, with its diode on a playfield terminal strip (parts book bumper page, item 1 and its DOTS note). The retained probe shows the ROM lighting it when switch {switch} closes, together with coil Q{coil}.")
 				if address != 60:
-					notes.append(f"The parts book's bumper callout prints lamp {address} ({'RIGHT' if address == 61 else 'LEFT'}) instead of the ROM's {side} (conflict.pop-bumper-sides).")
-				sources = (MANUAL,) + sources + (SCRIPT, RT_POPS)
+					notes.append(f"The parts book's bumper callout prints lamp {address} ({'RIGHT' if address == 61 else 'LEFT'}), a misprint: the lamp lights with coil Q{coil}, which the machine's own coil location drawing puts on the {side.lower()} bumper.")
+				sources = (MANUAL, OWNER_MANUAL) + sources + (SCRIPT, RT_POPS)
 			else:
 				sources = sources + (SCRIPT,)
+				if address == 36:
+					notes.append("Two sockets light this wide insert, as undersides of two machines show.")
+					sources += (PHOTOS,)
 			physical["notes"] = " ".join(notes)
-			status = "conflicted" if address in BUMPER_SIDE_LAMPS else "validated"
-			items.append(make_output(address, label, "lamp", "used", sources, group="pinmame.output.lamp", manual_address=str(address), physical=physical, wiring=wiring, stable_id=f"lamp.{address}-{slug(label)}", status=status))
+			items.append(make_output(address, label, "lamp", "used", sources, group="pinmame.output.lamp", manual_address=str(address), physical=physical, wiring=wiring, stable_id=f"lamp.{address}-{slug(label)}"))
 		else:
 			label = f"Unused lamp {address}"
 			physical = {"notes": f"The ROM's Single Lamp Test prints \"NOT USED\" for this address (wire colours {first} / {second}) and the retained table binds no light to it."}
@@ -421,9 +458,10 @@ def lamp_outputs() -> list[dict[str, Any]]:
 def gi_outputs() -> list[dict[str, Any]]:
 	notes = (
 		"PinMAME publishes one aggregate general-illumination channel (public GI 0) for every S.A.M. game; the retained boot-start run shows it on from power-up. "
-		"NBA's partial parts book prints no G.I. circuit table: it lists seven clear socket and bulb assemblies 519-5000-00-HF on the back panel 500-7160-00 beside the five #89 flash lamps, and its bulb pages list #44, #555 and LED bulbs without quantities for this game."
+		"NBA's partial parts book prints no G.I. circuit table, so which bulbs share a string is not known. Emitters 1-34 are the lamp holes of the playfield, numbered as the holes of the bare playfield picture; 35-41 are the seven clear socket and bulb assemblies 519-5000-00-HF of the back panel 500-7160-00, from the player's left; 42 and 43 are the two spotlights above the slingshots. "
+		"Emitters 11, 12, 13, 17 and 25 are observed only: the hole and the table's light agree there, but no photograph or drawing confirms a lamp."
 	)
-	return [make_output(0, "General illumination", "gi", "used", (MANUAL, CORE, RT_BOOT), group="pinmame.output.gi", manual_address="GI-0", physical={"location": "Playfield and back panel", "notes": notes}, stable_id="gi.master")]
+	return [make_output(0, "General illumination", "gi", "used", (MANUAL, CORE, RT_BOOT, PHOTOS), group="pinmame.output.gi", manual_address="GI-0", physical={"location": "Playfield and back panel", "notes": notes, "quantity": 43}, stable_id="gi.master")]
 
 
 def outputs() -> list[dict[str, Any]]:

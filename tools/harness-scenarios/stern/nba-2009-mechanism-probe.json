@@ -1,0 +1,875 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Boot an NBA S.A.M. ROM from an empty NVRAM with four balls on trough switches 18-21, start a game, model one served and plunged ball, and then work the shots that move the mechanisms: three balls in the left eject (35), whose hoop opto (34) stays open, closes while the basket magnet Q3 is on, or closes after it let go; left-ramp shots (33) with and without the hoop opto; right-ramp shots (8, 37) with their return lanes; both orbits; and four rounds of pop bumpers and slingshots, with target hits between them so that the ball search stays quiet, for the spinning disk. Every switch write is a host stimulus; the observations are the public outputs that change. The scenario names no driver.",
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 18 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 19 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 20 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 21 closed"
+    },
+    {
+      "type": "wait",
+      "seconds": 30,
+      "label": "boot stabilization"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 500,
+      "settle_s": 4,
+      "label": "Start button"
+    },
+    {
+      "type": "wait",
+      "seconds": 20,
+      "label": "team selection left to time out"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "trough: the served ball leaves, the stack rolls down and switch 18 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball in shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball plunged out of the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "left orbit switch 14 hit, ball in play"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0,
+      "label": "shot without a basket: ball in the left eject (switch 35 closed)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "shot without a basket: the ROM fires the left eject Q4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0,
+      "label": "shot without a basket: the ball leaves the eject (switch 35 open)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "shot without a basket: the ROM turns the basket magnet Q3 on"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "shot without a basket: the hoop opto 34 stays open"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0,
+      "label": "early basket: ball in the left eject (switch 35 closed)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "early basket: the ROM fires the left eject Q4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0,
+      "label": "early basket: the ball leaves the eject (switch 35 open)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "early basket: the ROM turns the basket magnet Q3 on"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.2,
+      "label": "early basket: magnet still on"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 4,
+      "label": "early basket: hoop opto 34 while the magnet is on"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0,
+      "label": "basket: ball in the left eject (switch 35 closed)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "basket: the ROM fires the left eject Q4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 0,
+      "label": "basket: the ball leaves the eject (switch 35 open)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        3
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "basket: the ROM turns the basket magnet Q3 on"
+    },
+    {
+      "type": "wait",
+      "seconds": 0.8,
+      "label": "basket: magnet off again"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 4,
+      "label": "basket: hoop opto 34 after the magnet let go"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "left ramp shot 1: ramp opto 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "left ramp shot 1: hoop opto 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "left ramp shot 2: ramp opto 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "left ramp shot 2: hoop opto 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "left ramp shot 3: ramp opto 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "left ramp shot 3: hoop opto 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "left ramp shot 4 without a basket: ramp opto 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "left ramp shot 5 without a basket: ramp opto 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "left ramp shot 6 without a basket: ramp opto 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot 1: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot 1: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "right ramp shot 1: return lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot 2: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot 2: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "right ramp shot 2: return lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot 3: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot 3: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "right ramp shot 3: return lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot 4: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot 4: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "right ramp shot 4: return lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 60,
+      "settle_s": 1,
+      "label": "left orbit shot 1: switch 14"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "left orbit shot 1: switch 36"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 60,
+      "settle_s": 1,
+      "label": "right orbit shot 1: switch 36"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "right orbit shot 1: switch 14"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 60,
+      "settle_s": 1,
+      "label": "left orbit shot 2: switch 14"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "left orbit shot 2: switch 36"
+    },
+    {
+      "type": "pulse",
+      "switch": 36,
+      "hold_ms": 60,
+      "settle_s": 1,
+      "label": "right orbit shot 2: switch 36"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "right orbit shot 2: switch 14"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "disk round 1: switch 30"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "disk round 1: switch 31"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "disk round 1: switch 32"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "disk round 1: switch 26"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "disk round 1: switch 27"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 1: wait 1.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 1: stand-up target 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 1: wait 2.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 1: stand-up target 4"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 1: wait 3.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 1: stand-up target 5"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 1: wait 4.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 1: stand-up target 6"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 1: wait 5.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 1: stand-up target 7"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 1: wait 6.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 1: stand-up target 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "disk round 2: switch 30"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "disk round 2: switch 31"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "disk round 2: switch 32"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "disk round 2: switch 26"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "disk round 2: switch 27"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 2: wait 1.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 2: stand-up target 4"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 2: wait 2.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 2: stand-up target 5"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 2: wait 3.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 2: stand-up target 6"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 2: wait 4.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 2: stand-up target 7"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 2: wait 5.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 2: stand-up target 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 2: wait 6.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 2: stand-up target 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "disk round 3: switch 30"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "disk round 3: switch 31"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "disk round 3: switch 32"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "disk round 3: switch 26"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "disk round 3: switch 27"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 3: wait 1.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 3: stand-up target 5"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 3: wait 2.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 3: stand-up target 6"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 3: wait 3.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 3: stand-up target 7"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 3: wait 4.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 3: stand-up target 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 3: wait 5.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 3: stand-up target 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 3: wait 6.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 3: stand-up target 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 30,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "disk round 4: switch 30"
+    },
+    {
+      "type": "pulse",
+      "switch": 31,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "disk round 4: switch 31"
+    },
+    {
+      "type": "pulse",
+      "switch": 32,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "disk round 4: switch 32"
+    },
+    {
+      "type": "pulse",
+      "switch": 26,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "disk round 4: switch 26"
+    },
+    {
+      "type": "pulse",
+      "switch": 27,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "disk round 4: switch 27"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 4: wait 1.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 4: stand-up target 6"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 4: wait 2.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 4: stand-up target 7"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 4: wait 3.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 4: stand-up target 1"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 4: wait 4.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 4: stand-up target 2"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 4: wait 5.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 4: stand-up target 3"
+    },
+    {
+      "type": "wait",
+      "seconds": 4,
+      "label": "disk round 4: wait 6.a"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 60,
+      "settle_s": 2,
+      "label": "disk round 4: stand-up target 4"
+    },
+    {
+      "type": "wait",
+      "seconds": 3,
+      "label": "final observation window"
+    }
+  ]
+}

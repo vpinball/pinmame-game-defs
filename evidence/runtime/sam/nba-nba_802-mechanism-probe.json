@@ -1,0 +1,417 @@
+{
+  "driver_ids": [
+    "nba_802"
+  ],
+  "extractor": {
+    "id": "tools/run_pinmame_harness.py",
+    "version": 1
+  },
+  "format": "pinmame-machine-evidence",
+  "machine_ids": [
+    "stern.nba.2009"
+  ],
+  "mechanisms": [],
+  "outputs": [],
+  "recreation_notes": [],
+  "runtime": {
+    "command_template": "python tools/run_pinmame_harness.py --library <libpinmame> --game nba_802 --rom-path <vpinmame-roms> --work-dir <new-isolated-state> --handle-mechanics 0 --ready-timeout 90 --scenario tools/harness-scenarios/stern/nba-2009-mechanism-probe.json --dmd-dir <external-dmd-dir> --output <external-run.json>. Every public switch write is a host stimulus, never a ROM observation, and the switches follow the order in which a ball reaches them. Each observation lists the pulses of the mechanism coils 1-7, 12 and 20-22 that began between this switch change and the next, timed from this change; changes that no such pulse followed are left out. Flash lamps, bumpers, slingshots, flippers, the shaker and the coin meter are not listed.",
+    "emulator": {
+      "binary": "pinmame64.dll",
+      "built_from_revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "sha256": "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
+    },
+    "game": "nba_802",
+    "observations": {
+      "named_action_observations": [
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            16
+          ],
+          "input_address": 16,
+          "input_kind": "switch",
+          "label": "Start button: 1 on after 0.58 s for 0.12 s, 1 on after 1.32 s for 0.15 s, 1 on after 2.05 s for 0.13 s, 1 on after 2.80 s for 0.15 s, 1 on after 3.56 s for 0.15 s, 1 on after 4.33 s for 0.15 s, 1 on after 5.08 s for 0.15 s, 1 on after 5.81 s for 0.13 s, 1 on after 6.53 s for 0.13 s, 1 on after 7.22 s for 0.12 s, 1 on after 7.94 s for 0.14 s, 1 on after 8.65 s for 0.13 s, 1 on after 9.36 s for 0.12 s, 1 on after 10.06 s for 0.16 s, 1 on after 10.81 s for 0.13 s, 1 on after 11.52 s for 0.14 s, 1 on after 17.59 s for 0.15 s, 1 on after 23.67 s for 0.14 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            1
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            23
+          ],
+          "input_address": 23,
+          "input_kind": "switch",
+          "label": "ball plunged out of the shooter lane: 21 on after 0.07 s for 6.24 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            21
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "shot without a basket: ball in the left eject (switch 35 closed): 4 on after 1.33 s for 0.13 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "shot without a basket: the ball leaves the eject (switch 35 open): 3 on after 0.11 s for 0.59 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "early basket: ball in the left eject (switch 35 closed): 4 on after 1.31 s for 0.14 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "early basket: the ball leaves the eject (switch 35 open): 3 on after 0.11 s for 0.60 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "basket: ball in the left eject (switch 35 closed): 4 on after 1.31 s for 0.12 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            4
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            35
+          ],
+          "input_address": 35,
+          "input_kind": "switch",
+          "label": "basket: the ball leaves the eject (switch 35 open): 3 on after 0.10 s for 0.60 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "left ramp shot 1: ramp opto 33: 3 on after 0.10 s for 0.69 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "left ramp shot 2: ramp opto 33: 3 on after 0.09 s for 0.68 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "left ramp shot 3: ramp opto 33: 3 on after 0.13 s for 0.66 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "left ramp shot 4 without a basket: ramp opto 33: 3 on after 0.09 s for 0.71 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "left ramp shot 5 without a basket: ramp opto 33: 3 on after 0.14 s for 0.68 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            33
+          ],
+          "input_address": 33,
+          "input_kind": "switch",
+          "label": "left ramp shot 6 without a basket: ramp opto 33: 3 on after 0.08 s for 0.66 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "right ramp shot 1: entrance 8: 12 on after 0.05 s for 0.72 s, 3 on after 0.11 s for 0.77 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3,
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "right ramp shot 2: entrance 8: 12 on after 0.02 s for 0.74 s, 3 on after 0.09 s for 0.76 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3,
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "right ramp shot 3: entrance 8: 12 on after 0.04 s for 0.70 s, 3 on after 0.10 s for 0.73 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3,
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            8
+          ],
+          "input_address": 8,
+          "input_kind": "switch",
+          "label": "right ramp shot 4: entrance 8: 12 on after 0.05 s for 0.71 s, 3 on after 0.11 s for 0.75 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            3,
+            12
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            14
+          ],
+          "input_address": 14,
+          "input_kind": "switch",
+          "label": "left orbit shot 1: switch 14: 21 on after 0.03 s for 3.33 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            21
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "disk round 1: switch 30: 6 on after 0.03 s for 8.20 s, 22 on after 0.03 s for 8.21 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6,
+            22
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "disk round 2: switch 30: 6 on after 0.02 s for 8.32 s, 22 on after 0.02 s for 8.32 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6,
+            22
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "disk round 3: switch 30: 6 on after 0.02 s for 8.24 s, 22 on after 0.02 s for 8.25 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6,
+            22
+          ]
+        },
+        {
+          "active_solenoid_addresses": [],
+          "host_stimulus_switch_addresses": [
+            30
+          ],
+          "input_address": 30,
+          "input_kind": "switch",
+          "label": "disk round 4: switch 30: 6 on after 0.05 s for 8.15 s, 22 on after 0.05 s for 8.17 s",
+          "observed_switch_addresses": [],
+          "result": "observed",
+          "transitioned_solenoid_addresses": [
+            6,
+            22
+          ]
+        }
+      ]
+    },
+    "raw_runs": [
+      {
+        "action_count": 130,
+        "initial_switches": [],
+        "name": "mechanism-probe-nba_802",
+        "nvram_initialization": "empty; the run created its own isolated PinMAME state directory and the ROM reached attract mode without a factory-reset message to dismiss",
+        "retained_from": "external:pinmame-review-artifacts/nba-2009/harness/mechanism-probe-nba_802/run.json",
+        "scenario_path": "tools/harness-scenarios/stern/nba-2009-mechanism-probe.json",
+        "scenario_sha256": "08766fb6fcd4778fed21c6c4533cf7134ef7aac318121efbcf170e957f852a2a",
+        "self_test_pulses": 0,
+        "sha256": "3b4d630ba9731d094a4116bb10277b8add889735e4449fe519caf60f97b5baed",
+        "snapshot_count": 131,
+        "watch_switches": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          14,
+          16,
+          18,
+          19,
+          20,
+          21,
+          23,
+          25,
+          26,
+          27,
+          28,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          65
+        ]
+      }
+    ],
+    "rom_archive_sha256": "f39325150fff424c10cbff2f40f941e67e45b14628c25defaffe4e5ed3cccf94"
+  },
+  "source": {
+    "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external. Public switch writes are host stimuli, never ROM observations. The runner can checkpoint only segment-display text, so the DMD service-menu navigation is counted key pulses; every retained DMD frame cited here was read visually and each diagnostic snapshot's interpreted_text is that reading of its pixel SHA-256. Exact external directory manifest mechanism-probe-nba_802/manifest.json SHA-256 f3567b57d1798cb17a83d8313c4dbe30e967e33aeec1ac3ff24b0f2d69e6a4c2 (built by tools/build_external_evidence_manifest.py); it lists the raw trace, the copied scenario, the DMD frames and the isolated mutable state, with no ROM bytes.",
+    "kind": "runtime_scenario",
+    "license": "NOASSERTION",
+    "path": "external:pinmame-review-artifacts/nba-2009/harness/mechanism-probe-nba_802",
+    "quality": "validated",
+    "repository": "https://github.com/vpinball/pinmame",
+    "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+    "sha256": "3b4d630ba9731d094a4116bb10277b8add889735e4449fe519caf60f97b5baed"
+  },
+  "states": [],
+  "switches": [],
+  "version": 1
+}

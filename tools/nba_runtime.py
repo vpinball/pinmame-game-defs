@@ -43,8 +43,10 @@ SCENARIOS = {
 	"lamp": ROOT / "tools/harness-scenarios/stern/nba-2009-lamp-sweep.json",
 	"gameplay": ROOT / "tools/harness-scenarios/stern/nba-2009-gameplay-probe.json",
 	"pops": ROOT / "tools/harness-scenarios/stern/nba-2009-bumper-sling-probe.json",
+	"mechanism": ROOT / "tools/harness-scenarios/stern/nba-2009-mechanism-probe.json",
+	"diverter": ROOT / "tools/harness-scenarios/stern/nba-2009-diverter-probe.json",
 }
-RUN_DIRECTORIES = {"switch": "switch-sweep", "coil": "coil-sweep", "lamp": "lamp-sweep", "gameplay": "gameplay-probe", "pops": "bumper-sling-probe"}
+RUN_DIRECTORIES = {"switch": "switch-sweep", "coil": "coil-sweep", "lamp": "lamp-sweep", "gameplay": "gameplay-probe", "pops": "bumper-sling-probe", "mechanism": "mechanism-probe", "diverter": "diverter-probe"}
 SWEEP_DRIVERS = ("nba_802", "nba_801", "nba_700", "nba_600", "nba_500")
 VERSIONS = {"nba_802": "V8.02", "nba_801": "V8.01", "nba_700": "V7.0", "nba_600": "V6.0", "nba_500": "V5.0"}
 HARNESS_RELATIVE = "nba-2009/harness"
@@ -266,8 +268,48 @@ def probe_summary(root: Path, kind: str, driver: str, first_step: int, note: str
 	return evidence_shell(f"{RUN_DIRECTORIES[kind]}-{driver}", driver, run, path, digest, command(driver, SCENARIOS[kind]) + note, {"named_action_observations": actions}, SCENARIOS[kind], {"watch_switches": run["watch_switches"]})
 
 
+MECHANISM_COILS = (1, 2, 3, 4, 5, 6, 7, 12, 20, 21, 22)
+
+
+def coil_pulses(run: dict[str, Any]) -> list[tuple[int, float, float | None]]:
+	"""(address, time on, time off) of every pulse of the mechanism coils; off is None when the trace ends first."""
+	pulses: list[tuple[int, float, float | None]] = []
+	on: dict[int, float] = {}
+	for event in run["events"]:
+		if event["event"] != "solenoid" or event["number"] not in MECHANISM_COILS:
+			continue
+		if event["state"] and event["number"] not in on:
+			on[event["number"]] = event["time_s"]
+		elif not event["state"] and event["number"] in on:
+			pulses.append((event["number"], on.pop(event["number"]), event["time_s"]))
+	return sorted(pulses + [(number, start, None) for number, start in on.items()], key=lambda item: item[1])
+
+
+def timed_summary(root: Path, kind: str, driver: str, note: str) -> dict[str, Any]:
+	"""Per host switch change, the pulses of the mechanism coils that began before the next one, timed from that change."""
+	path, run = load_run(root, kind, driver)
+	digest = seal(path.parent, driver, SCENARIOS[kind])
+	moments: dict[int, float] = {}
+	for event in run["events"]:
+		if event["event"] == "switch":
+			moments.setdefault(event["step"], event["time_s"])
+	steps = [step for step in run["steps"] if step["step"] in moments and "switch" in step]
+	pulses = coil_pulses(run)
+	actions = []
+	for step, following in zip(steps, [*steps[1:], None]):
+		begin, end = moments[step["step"]], moments[following["step"]] if following else float("inf")
+		found = [item for item in pulses if begin <= item[1] < end]
+		if not found:
+			continue
+		detail = ", ".join(f"{number} on after {start - begin:.2f} s " + (f"for {stop - start:.2f} s" if stop is not None else "until the end of the run") for number, start, stop in found)
+		actions.append(action(f"{step['label']}: {detail}", "switch", [step["switch"]], sorted({number for number, _, _ in found}), address=step["switch"]))
+	return evidence_shell(f"{RUN_DIRECTORIES[kind]}-{driver}", driver, run, path, digest, command(driver, SCENARIOS[kind]) + note, {"named_action_observations": actions}, SCENARIOS[kind], {"watch_switches": run["watch_switches"]})
+
+
 GAMEPLAY_NOTE = ". Every public switch write is a host stimulus, never a ROM observation; each observation lists the public solenoids that changed during the step and the lamps that turned on. Steps before the coins only seat the four trough balls. Public solenoid 33 (the synthetic game-on state) never appears here: the pinned LibPinMAME build does not report it through OnSolenoidUpdated (see the fast-flip diagnostic runs)."
 POPS_NOTE = ". Every public switch write is a short host pulse, never a ROM observation. Each bumper hit fires its own coil and lamp (30: Q9 and lamp 60; 31: Q10 and lamp 61; 32: Q11 and lamp 62), the shaker Q8 and the pop-bumper flash Q31; each slingshot hit fires its own coil (26: Q17; 27: Q18) and the slingshot flash Q32. The first top-bumper hit also coincides with the disk motor Q6 and relay Q22 and the orbit post Q21, which the ROM drives on its own timing."
+
+TIMED_NOTE = ". Every public switch write is a host stimulus, never a ROM observation, and the switches follow the order in which a ball reaches them. Each observation lists the pulses of the mechanism coils 1-7, 12 and 20-22 that began between this switch change and the next, timed from this change; changes that no such pulse followed are left out. Flash lamps, bumpers, slingshots, flippers, the shaker and the coin meter are not listed."
 
 
 def boot_summary(root: Path, driver: str) -> dict[str, Any]:
@@ -310,6 +352,8 @@ def build_all(root: Path) -> dict[str, dict[str, Any]]:
 		outputs[f"nba-{driver}-boot-start.json"] = boot_summary(root, driver)
 		outputs[f"nba-{driver}-gameplay-probe.json"] = probe_summary(root, "gameplay", driver, 6, GAMEPLAY_NOTE)
 	outputs["nba-nba_802-bumper-sling-probe.json"] = probe_summary(root, "pops", "nba_802", 15, POPS_NOTE)
+	outputs["nba-nba_802-mechanism-probe.json"] = timed_summary(root, "mechanism", "nba_802", TIMED_NOTE)
+	outputs["nba-nba_802-diverter-probe.json"] = timed_summary(root, "diverter", "nba_802", TIMED_NOTE)
 	for driver in SWEEP_DRIVERS:
 		outputs[f"nba-{driver}-switch-test-sweep.json"] = switch_summary(root, driver)
 		outputs[f"nba-{driver}-coil-test-sweep.json"] = coil_summary(root, driver)

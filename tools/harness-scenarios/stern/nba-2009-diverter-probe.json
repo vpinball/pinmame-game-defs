@@ -1,0 +1,1356 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "Boot an NBA S.A.M. ROM from an empty NVRAM with four balls on trough switches 18-21, start a game, model one served and plunged ball, and then shoot the right ramp (8, 37 and a return lane) again and again between the other shots: the drop targets, both stand-up banks, the left ramp with the hoop opto, and both ejects. The runs of ramp shots look for the ramp diverter Q5. Every switch write is a host stimulus; the observations are the public outputs that change. The scenario names no driver.",
+  "actions": [
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 18 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 19,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 19 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 20,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 20 closed"
+    },
+    {
+      "type": "set_switch",
+      "switch": 21,
+      "state": 1,
+      "settle_s": 0.05,
+      "label": "initial switch 21 closed"
+    },
+    {
+      "type": "wait",
+      "seconds": 30,
+      "label": "boot stabilization"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 65,
+      "hold_ms": 300,
+      "settle_s": 0.7,
+      "label": "coin 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 16,
+      "hold_ms": 500,
+      "settle_s": 4,
+      "label": "Start button"
+    },
+    {
+      "type": "wait",
+      "seconds": 20,
+      "label": "team selection left to time out"
+    },
+    {
+      "type": "set_switch",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "trough: the served ball leaves, the stack rolls down and switch 18 opens"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 1,
+      "settle_s": 3,
+      "label": "ball in shooter lane"
+    },
+    {
+      "type": "set_switch",
+      "switch": 23,
+      "state": 0,
+      "settle_s": 3,
+      "label": "ball plunged out of the shooter lane"
+    },
+    {
+      "type": "pulse",
+      "switch": 14,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "left orbit switch 14 hit, ball in play"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 1: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 1: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot 1: return lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 2: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 2: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot 2: return lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 3: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 3: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot 3: return lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 4: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 4: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot 4: return lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 5: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 5: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot 5: return lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 6: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 6: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot 6: return lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 7: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 7: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot 7: return lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 8: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 8: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot 8: return lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 9: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 9: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot 9: return lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 10: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 10: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot 10: return lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 11: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 11: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot 11: return lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 12: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 0.8,
+      "label": "right ramp shot 12: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot 12: return lane 28"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "drop target 13 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "drop target 12 down"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 1,
+      "settle_s": 0.8,
+      "label": "drop target 11 down"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        7
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "the ROM raises the drop targets with Q7"
+    },
+    {
+      "type": "set_switch",
+      "switch": 13,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "drop target 13 up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 12,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "drop target 12 up again"
+    },
+    {
+      "type": "set_switch",
+      "switch": 11,
+      "state": 0,
+      "settle_s": 0.05,
+      "label": "drop target 11 up again"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the drop targets 1: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the drop targets 1: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot after the drop targets 1: return lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the drop targets 2: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the drop targets 2: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot after the drop targets 2: return lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the drop targets 3: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the drop targets 3: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot after the drop targets 3: return lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the drop targets 4: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the drop targets 4: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot after the drop targets 4: return lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "star round 1: stand-up target 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "star round 1: stand-up target 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "star round 1: stand-up target 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "star round 1: stand-up target 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "star round 1: stand-up target 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "star round 1: stand-up target 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "star round 1: stand-up target 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 1,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "star round 2: stand-up target 1"
+    },
+    {
+      "type": "pulse",
+      "switch": 2,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "star round 2: stand-up target 2"
+    },
+    {
+      "type": "pulse",
+      "switch": 3,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "star round 2: stand-up target 3"
+    },
+    {
+      "type": "pulse",
+      "switch": 4,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "star round 2: stand-up target 4"
+    },
+    {
+      "type": "pulse",
+      "switch": 5,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "star round 2: stand-up target 5"
+    },
+    {
+      "type": "pulse",
+      "switch": 6,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "star round 2: stand-up target 6"
+    },
+    {
+      "type": "pulse",
+      "switch": 7,
+      "hold_ms": 60,
+      "settle_s": 0.6,
+      "label": "star round 2: stand-up target 7"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the star targets 1: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the star targets 1: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot after the star targets 1: return lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the star targets 2: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the star targets 2: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot after the star targets 2: return lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the star targets 3: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the star targets 3: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot after the star targets 3: return lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the star targets 4: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the star targets 4: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot after the star targets 4: return lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 60,
+      "settle_s": 1.4,
+      "label": "left ramp shot 1: ramp opto 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 1.6,
+      "label": "left ramp shot 1: hoop opto 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 60,
+      "settle_s": 1.4,
+      "label": "left ramp shot 2: ramp opto 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 1.6,
+      "label": "left ramp shot 2: hoop opto 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 60,
+      "settle_s": 1.4,
+      "label": "left ramp shot 3: ramp opto 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 1.6,
+      "label": "left ramp shot 3: hoop opto 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 60,
+      "settle_s": 1.4,
+      "label": "left ramp shot 4: ramp opto 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 1.6,
+      "label": "left ramp shot 4: hoop opto 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 60,
+      "settle_s": 1.4,
+      "label": "left ramp shot 5: ramp opto 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 1.6,
+      "label": "left ramp shot 5: hoop opto 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 33,
+      "hold_ms": 60,
+      "settle_s": 1.4,
+      "label": "left ramp shot 6: ramp opto 33"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 1.6,
+      "label": "left ramp shot 6: hoop opto 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the baskets 1: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the baskets 1: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot after the baskets 1: return lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the baskets 2: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the baskets 2: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot after the baskets 2: return lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the baskets 3: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the baskets 3: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot after the baskets 3: return lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the baskets 4: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the baskets 4: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot after the baskets 4: return lane 25"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0,
+      "label": "left eject 1: ball in the hole (switch 35 closed)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "left eject 1: the ROM fires Q4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "left eject 1: the ball leaves (switch 35 open)"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "left eject 1: hoop opto 34"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0,
+      "label": "left eject 2: ball in the hole (switch 35 closed)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "left eject 2: the ROM fires Q4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "left eject 2: the ball leaves (switch 35 open)"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "left eject 2: hoop opto 34"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0,
+      "label": "left eject 3: ball in the hole (switch 35 closed)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "left eject 3: the ROM fires Q4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "left eject 3: the ball leaves (switch 35 open)"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "left eject 3: hoop opto 34"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0,
+      "label": "left eject 4: ball in the hole (switch 35 closed)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "left eject 4: the ROM fires Q4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "left eject 4: the ball leaves (switch 35 open)"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "left eject 4: hoop opto 34"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0,
+      "label": "left eject 5: ball in the hole (switch 35 closed)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "left eject 5: the ROM fires Q4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "left eject 5: the ball leaves (switch 35 open)"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "left eject 5: hoop opto 34"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 1,
+      "settle_s": 0,
+      "label": "left eject 6: ball in the hole (switch 35 closed)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        4
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "left eject 6: the ROM fires Q4"
+    },
+    {
+      "type": "set_switch",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 1.2,
+      "label": "left eject 6: the ball leaves (switch 35 open)"
+    },
+    {
+      "type": "pulse",
+      "switch": 34,
+      "hold_ms": 60,
+      "settle_s": 3,
+      "label": "left eject 6: hoop opto 34"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the ejects 1: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the ejects 1: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot after the ejects 1: return lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the ejects 2: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the ejects 2: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot after the ejects 2: return lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the ejects 3: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the ejects 3: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot after the ejects 3: return lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the ejects 4: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "right ramp shot after the ejects 4: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "right ramp shot after the ejects 4: return lane 28"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0,
+      "label": "right eject 1: ball in the hole (switch 9 closed)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        20
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "right eject 1: the ROM fires Q20"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right eject 1: the ball leaves (switch 9 open)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0,
+      "label": "right eject 2: ball in the hole (switch 9 closed)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        20
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "right eject 2: the ROM fires Q20"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right eject 2: the ball leaves (switch 9 open)"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 1,
+      "settle_s": 0,
+      "label": "right eject 3: ball in the hole (switch 9 closed)"
+    },
+    {
+      "type": "wait_until_output",
+      "channel": "solenoid",
+      "addresses": [
+        20
+      ],
+      "active_only": true,
+      "timeout_s": 10,
+      "label": "right eject 3: the ROM fires Q20"
+    },
+    {
+      "type": "set_switch",
+      "switch": 9,
+      "state": 0,
+      "settle_s": 2,
+      "label": "right eject 3: the ball leaves (switch 9 open)"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "last right ramp shot 1: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "last right ramp shot 1: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "last right ramp shot 1: return lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "last right ramp shot 2: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "last right ramp shot 2: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "last right ramp shot 2: return lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "last right ramp shot 3: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "last right ramp shot 3: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "last right ramp shot 3: return lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "last right ramp shot 4: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "last right ramp shot 4: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "last right ramp shot 4: return lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "last right ramp shot 5: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "last right ramp shot 5: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "last right ramp shot 5: return lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "last right ramp shot 6: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "last right ramp shot 6: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "last right ramp shot 6: return lane 28"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "last right ramp shot 7: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "last right ramp shot 7: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 25,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "last right ramp shot 7: return lane 25"
+    },
+    {
+      "type": "pulse",
+      "switch": 8,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "last right ramp shot 8: entrance 8"
+    },
+    {
+      "type": "pulse",
+      "switch": 37,
+      "hold_ms": 60,
+      "settle_s": 1.2,
+      "label": "last right ramp shot 8: exit 37"
+    },
+    {
+      "type": "pulse",
+      "switch": 28,
+      "hold_ms": 60,
+      "settle_s": 1.5,
+      "label": "last right ramp shot 8: return lane 28"
+    }
+  ]
+}
