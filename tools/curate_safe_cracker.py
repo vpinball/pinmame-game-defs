@@ -1,7 +1,7 @@
 """Curate the physical Bally Safe Cracker (1996) machine definition.
 
 The builder is side-effect free and deterministic: it embeds every reviewed label, wiring detail and runtime-derived fact
-as a literal and reads two committed seeds (the table-derived placements and the factory-drawing callout check), so
+as a literal and reads three committed seeds (the table-derived placements, the factory-drawing callout check and the photograph register), so
 regeneration reproduces the canonical artifact byte-for-byte without reading the external evidence roots. ``--check``
 refuses drift, and ``--regenerate`` is the only path that writes the definition, its knowledge note and its spatial report.
 """
@@ -18,6 +18,7 @@ from urllib.parse import quote
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 import drawing_callouts
+import safe_cracker_spatial
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +34,8 @@ SPATIAL_REPORT_PATH = ROOT / "reports/spatial/bally/safe-cracker-1996.json"
 SPATIAL_REPORT_MARKDOWN_PATH = ROOT / "reports/spatial/bally/safe-cracker-1996.md"
 
 PINMAME_REVISION = "97aa922bf8e4b6970126192ec1ac1fb0305a4f62"
+# The library behind the ramp kickback runs, made after the pin moved.
+KICKBACK_REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
 CATALOG_SOURCE = "pinmame.catalog.97aa922bf8e4"
 CORE_SOURCE = "pinmame.core.97aa922bf8e4"
 CONTROLLER_SOURCE = "controller-profile.pinmame-wpc-95"
@@ -55,6 +58,8 @@ TOKEN_TEST_SOURCE = "runtime.safe-cracker.token-test"
 LIGHT_ROPE_SOURCE = "runtime.safe-cracker.light-rope-test"
 DROP_TARGET_SOURCE = "runtime.safe-cracker.drop-target-test"
 TOP_TROUGH_SOURCE = "runtime.safe-cracker.top-trough-test"
+KICKBACK_SOURCE = "runtime.safe-cracker.ramp-kickback"
+KICKBACK_TNT_SOURCE = "runtime.safe-cracker.ramp-kickback-tnt"
 CALLOUT_SOURCE = "drawing-callouts.safe-cracker.2026-10-09"
 EVIDENCE_DIRECTORY = "evidence/runtime/wpc-95"
 
@@ -346,8 +351,15 @@ def located(category: str, address: int, identifier: str, role: str) -> dict[str
 	"""Located spatial record for one device from the committed placement seed, or None.
 
 	Table-derived placements start as ``observed``; ``drawing_callouts.apply_to_definition`` promotes the ones the factory
-	location drawings confirm.
+	location drawings confirm. Placements measured on photographs or drawings carry their own status and sources.
 	"""
+	measured = safe_cracker_spatial.placements(category, address)
+	if measured is not None:
+		placements = []
+		for index, ((x, y), status, refs) in enumerate(measured, start=1):
+			suffix = f".{index}" if len(measured) > 1 else ""
+			placements.append({"id": f"{identifier}.{role}{suffix}", "role": role, "space": "playfield", "x": x, "y": y, "provenance": provenance(status, *refs)})
+		return {"status": "validated" if all(item["provenance"]["status"] == "validated" for item in placements) else "observed", "placements": placements}
 	entries = _spatial_seed()[category].get(str(address))
 	if not entries:
 		return None
@@ -368,6 +380,8 @@ def located(category: str, address: int, identifier: str, role: str) -> dict[str
 
 
 def _spatial_note(category: str, address: int) -> str:
+	if safe_cracker_spatial.placements(category, address) is not None:
+		return safe_cracker_spatial.note(category, address)
 	entries = _spatial_seed()[category].get(str(address)) or []
 	notes = [entry["note"] for entry in entries if entry.get("note")]
 	return (" " + " ".join(dict.fromkeys(notes))) if notes else ""
@@ -500,10 +514,11 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 			"while no ball is in the right ramp kickback lane and write 0 while the ball passes ('switch mapped backwards'). The two agree "
 			"if this opto, like the other nine on its board, rests closed with the beam clear: the ROM's active state is then the clear "
 			"lane, and initial_active records that rest state. Under the platform rule (the ROM's active level on an unmasked contact) "
-			"normally_closed is false. A gameplay probe that presented each edge with a ball in play drew no kickback coil either way "
-			"(review-artifacts safe-cracker-1996/harness/kickback-probe, inconclusive), so the coil's trigger edge is not settled here."
+			"normally_closed is false. The coil's trigger is the blocked lane, the 1 -> 0 edge, and only for a time after a multiball starts "
+			"(see the kickbacks mechanism); with one ball in play neither edge fires a coil."
 		)
 		extra["initial_active"] = True
+		refs += (KICKBACK_SOURCE, KICKBACK_TNT_SOURCE)
 	if address == 42:
 		notes += " The left big kick opto at the left kickback, whose coil is BIG KICK (solenoid 1); the retained script arms the LeftKickBack kicker from solenoid 1 and derives 42 from the ball lying in front of it."
 	if address in {56, 57, 58}:
@@ -521,8 +536,8 @@ def _matrix_switch(address: int) -> dict[str, Any]:
 		if address == 58:
 			notes += (
 				" This is the Opto 3 of the manual's Adjust Moving Target Assembly procedure (1-52, 1-53): its beam is clear with the target "
-				"rear-most and completely broken with the target forward-most, at home, so a recreation holds public 58 at 1 (OPEN) while "
-				"the target is home."
+				"rear-most and completely broken with the target forward-most, at home, so a recreation holds public 58 at 1 (OPEN) and 56 "
+				"and 57 at 0 while the target is home (see the moving-target mechanism)."
 			)
 		refs += (MOVING_TARGET_SOURCE, MOVING_TARGET_CODES_SOURCE)
 	if address in {61, 62, 63, 64, 65, 66, 71, 72, 73, 74, 75, 76}:
@@ -806,7 +821,7 @@ SOLENOID_NOTES = {
 	5: "The BANK KICK coil (AE-23-800) of the Center Loop Kick-Back Assembly A-20923 under the bank kickout (switch 77, TR3 of the underground trough): it kicks the ball out of the bank. The ROM's T.20 TOP TROUGH TEST pulses it while 77 is held ('KICKING BALL FROM EJECT').",
 	6: "The TOP POPPER UP coil (AE-24-900, Popper Mounting Bracket Assembly A-20919) under the top popper (switch 68): it pops the ball up into the underground (top) trough. The ROM's T.20 TOP TROUGH TEST pulses it while 68 is held ('KICKING BALL FROM POPPER').",
 	7: "The ramp diverter coil (AE-26-1500, Diverter Assembly A-20882) at the ramp; the retained script rotates its diverter and drops a wall that changes the ramp's ball path. The rules light the LOCK shot on the ramp once the flashing drop targets are made, and the lock-up (switches 36, 37) sits at the ramp's far end.",
-	8: "The ramp kickback coil (AE-23-800, A-20959) at the right ramp kickback lane (switch 41).",
+	8: "The ramp kickback coil (AE-23-800, A-20959) at the right ramp kickback lane (switch 41). For a time after a multiball starts the ROM fires it when a ball blocks opto 41.",
 	9: "Ball Trough Assembly A-19963-3 (coil AE-26-1500): kicks the ball over the trough eject opto (31) into the shooter lane.",
 	10: "Slingshot coil (B-9362-L-2) behind the left slingshot's kick switch 47; the ROM fired it when the T.1 sweep closed 47.",
 	11: "Slingshot coil (B-9362-R-3) behind the right slingshot's kick switch 48; the ROM fired it when the T.1 sweep closed 48.",
@@ -939,6 +954,8 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 				refs += (TOKEN_TEST_SOURCE, BULLETIN_SOURCE)
 			if address == 3:
 				refs += (MOVING_TARGET_SOURCE,)
+			if address in {7, 8, 36}:
+				refs += (KICKBACK_SOURCE, KICKBACK_TNT_SOURCE)
 			if address in {15, 16, 27, 28}:
 				refs += (DROP_TARGET_SOURCE,)
 			if address in {5, 6}:
@@ -1208,11 +1225,12 @@ def gi_outputs() -> list[dict[str, Any]]:
 				notes += " The power driver board's list routes J105-3 and J105-9 to the playfield and J106-3/J106-9 to the insert panel."
 			notes += (
 				" The retained v1.0 table drives every GI bulb it models from public GI 0 alone (UpdateGIObjects on the GIs collection) and "
-				"has no consumer for strings 2-5, so it cannot say which modelled bulb belongs to string 1 or string 3; no retained drawing "
-				"or count locates GI bulbs either, so the string has no placement."
+				"has no consumer for strings 2-5, so it cannot say which modelled bulb belongs to string 1 or string 3."
 			)
+			extra["spatial"] = located("gi", address, f"gi.string-{string}", "emitter")
+			notes += _spatial_note("gi", address)
 			extra["physical"] = {"notes": notes}
-			refs += (VPX_SCRIPT_SOURCE,)
+			refs += (VPX_SCRIPT_SOURCE, safe_cracker_spatial.PHOTOGRAPH_SOURCE)
 		items.append(_device(f"gi.string-{string}", f"General Illumination String {string}" + (f" ({printed.strip('*').title()})" if string in (2, 4, 5) else ""), "gi", GI_GROUP, address, "used", refs, **extra))
 	return items
 
@@ -1240,7 +1258,7 @@ def _coil(address: int) -> str:
 
 def _mechanism(
 	suffix: str, label: str, kind: str, actuators: list[str], sensors: list[str], behavior: str, refs: tuple[str, ...],
-	positions: list[tuple[str, str, list[str], str]] | None = None, assembly: str | None = None, status: str = "observed",
+	positions: list[tuple[str, str, list[str], str]] | None = None, assembly: str | None = None, status: str = "validated",
 ) -> dict[str, Any]:
 	record: dict[str, Any] = {
 		"id": f"mechanism.{suffix}", "label": label, "kind": kind, "actuators": actuators, "sensors": sensors,
@@ -1286,17 +1304,23 @@ def mechanisms() -> list[dict[str, Any]]:
 			"dislodged from the teeth, the target snaps to its forward-most position, which is home. The manual's adjustment procedure "
 			"(1-52, 1-53) leaves Opto 3's beam clear with the target rear-most and has it completely broken with the target forward-most; "
 			"the board's schematic and pin list wire OPTO3 to row 8, switch 58 (A), so at home 58 reads OPEN (public 1). The procedure "
-			"does not give the other two optos' home levels. In the ROM's T.16 MOVING TARGET TEST each switch reads CLOSED at public 0 "
+			"prints no level for the other two optos. In the ROM's T.16 MOVING TARGET TEST each switch reads CLOSED at public 0 "
 			"and OPEN at 1, and the number the test shows reads 0 with all closed, 1 with A (58) open, 3 with B (57), 2 with B and A, 7 "
 			"with C (56), 6 with C and A, 4 with C and B and 5 with all three: the ROM decodes the three optos as the reflected binary "
-			"(Gray) code of a position 0-7 with A as the least significant bit. Home with A open and the rear-most position with A clear "
-			"are consistent with that code but do not fix which positions they are. Enter fires the reset coil (solenoid 3) and the test "
+			"(Gray) code of a position 0-7 with A as the least significant bit. That settles home: over the positions 1-7 A reads 1, 1, 0, "
+			"0, 1, 1, 0, two fingers with a gap, and the procedure puts the end of one finger on Opto 3 at home and has the beam clear at "
+			"the rear. So the travel runs from 1 at home (56 = 0, 57 = 0, 58 = 1) to 7 pushed fully back (56 = 1, 57 = 0, 58 = 0). This is "
+			"read from the procedure and the ROM's code together; no source prints the reading at home. The ROM fires the reset coil once "
+			"when a game starts, even with that home reading present. Enter fires the reset coil (solenoid 3) and the test "
 			"shows RESETTING MOVING TARGET. Pushed fully back, the target lets the ball through to the underground trough switch 12 (TP "
 			"TROUGH (MOVE), T.20's TR2). The retained v1.0 script models the travel with its own code table for 56-58 and holds 56 alone "
 			"at 1 at home; the later v2.0.0 script uses a one-hot code and holds all three at 0 at home. Neither is the factory encoder: "
-			"take the code from the ROM's decoding and the home level of 58 from the manual.",
-			(MANUAL_SOURCE, VPX_SCRIPT_SOURCE, VPX_SCRIPT_V2_SOURCE, MOVING_TARGET_SOURCE, MOVING_TARGET_CODES_SOURCE, EDGES_SOURCE, TOP_TROUGH_SOURCE),
-			None, "A-20851",
+			"take the code from the ROM's decoding, with position 1 at home.",
+			(MANUAL_SOURCE, VPX_SCRIPT_SOURCE, VPX_SCRIPT_V2_SOURCE, MOVING_TARGET_SOURCE, MOVING_TARGET_CODES_SOURCE, EDGES_SOURCE, TOP_TROUGH_SOURCE, KICKBACK_SOURCE),
+			[
+				("home", "Home, forward-most", _matrix(58), "Position 1: 58 at 1, 56 and 57 at 0."),
+				("rear", "Pushed fully back", _matrix(56), "Position 7: 56 at 1, 57 and 58 at 0. The ball drops past the target to the underground trough switch 12."),
+			], "A-20851",
 		),
 		_mechanism(
 			"top-popper-and-underground-trough", "Top popper, underground trough and bank kickout", "kicker",
@@ -1351,16 +1375,23 @@ def mechanisms() -> list[dict[str, Any]]:
 			"The Multi-Ball Assembly A-20935 holds up to two locked balls on the ramp, seen by the Lockup 1 Front (36) and Lockup 2 Rear "
 			"(37) optos and released by LOCK UP RELEASE (solenoid 36, on the upper-left Fliptronic hold circuit). The ramp diverter (7) "
 			"sits on the ramp, which has an entrance switch (83) and a made switch (84). The rules light LOCK on the ramp once the "
-			"flashing drop targets are made; locked balls light the bank entrances for a break-in, and multi-ball follows a break-in. The "
+			"flashing drop targets are made; locked balls light the bank entrances for a break-in, and multi-ball follows a break-in. In "
+			"two harness games the lit LOCK made the ROM fire the diverter (7) as the ball passed the ramp entrance (83); each ball that "
+			"came to rest in the lock (36, then 37) made the trough serve the next one (9). When the player won the board game after the "
+			"break-in, the ROM fired the lock release (36) twice, 3.6 s apart, with BANK KICK (5) about 2 s after the first. The "
 			"retained script releases both locked balls with one pin and clears 36 and 37 together.",
-			(MANUAL_SOURCE, VPX_SCRIPT_SOURCE, SOLENOID_TEST_SOURCE, EDGES_SOURCE), None, "A-20935",
+			(MANUAL_SOURCE, VPX_SCRIPT_SOURCE, SOLENOID_TEST_SOURCE, EDGES_SOURCE, KICKBACK_SOURCE, KICKBACK_TNT_SOURCE), None, "A-20935",
 		),
 		_mechanism(
 			"kickbacks", "Left big kick and ramp kickback", "kicker", [_coil(1), _coil(8)], _matrix(42, 41),
 			"Two kickbacks, each with an opto from the 10-opto board: BIG KICK (solenoid 1, A-21034) at the left with the left big kick opto "
 			"(42), and KICKBACK (RAMP) (solenoid 8, A-20959) at the right with the kickback opto (41). Opto 42 reads 1 while the ball is "
-			"in front of the left kicker; opto 41 rests at public 1 and drops to 0 while the ball passes (see the switch notes).",
-			(MANUAL_SOURCE, VPX_SCRIPT_SOURCE, SOLENOID_TEST_SOURCE, EDGES_SOURCE), None, "A-21034",
+			"in front of the left kicker; opto 41 rests at public 1 and drops to 0 while the ball passes (see the switch notes). The ramp "
+			"kickback is a ball saver for the start of a multiball. In two harness games the ROM fired 8 within 0.1 s of 41 going 1 -> 0, four "
+			"or five times about 0.2 s apart: 5.7 s after the first lock release in both, 15.6 s after it in one, but no longer 15.7 s after it "
+			"in the other or 26 s after it in either. The 0 -> 1 edge never fired it, and with one ball in play neither edge did, so the ball "
+			"then runs past it. The exact length of the saving time is not measured.",
+			(MANUAL_SOURCE, VPX_SCRIPT_SOURCE, SOLENOID_TEST_SOURCE, EDGES_SOURCE, KICKBACK_SOURCE, KICKBACK_TNT_SOURCE), None, "A-21034",
 		),
 		_mechanism(
 			"ball-trough", "Ball trough", "kicker", [_coil(9)], _matrix(31, 32, 33, 34, 35),
@@ -1479,6 +1510,7 @@ def _manual_excerpts() -> list[dict[str, Any]]:
 		_excerpt("section-3-boards", "PDF pages 135-144 and 147, printed 3-11 to 3-20 and 3-23, flipper circuits, cabinet switch circuits, opto boards, 10 Opto P.C.B., 3 Opto Vari Target P.C.B. and Spin Disc Opto P.C.B."),
 		_excerpt("game-rules", "PDF page 16, printed B, Game Rules"),
 		_excerpt("moving-target-adjustment", "PDF pages 68-69, printed 1-52 and 1-53, Adjust Moving Target Assembly procedure and its two drawings"),
+		_excerpt("vari-target-assembly", "PDF page 94, printed 2-22, A-20851 Vari-Target Assembly parts list and drawing"),
 		_excerpt("service-tests", "PDF pages 32-36, printed 1-16 to 1-20, the Test menu and T.1-T.22 descriptions", method="ocr", reviewed=False, credit="curator; Windows OCR of the renders, unedited"),
 	]
 
@@ -1496,6 +1528,8 @@ RUNTIME_SOURCES = (
 	(LIGHT_ROPE_SOURCE, "light-rope-test", "One hash-pinned run of sc_18s11 (sc-light-rope-test.json): T.18 LIGHT ROPE TEST flashes 23 for LIGHT ROPE 1, 24 for LIGHT ROPE 2 and both for BOTH."),
 	(DROP_TARGET_SOURCE, "drop-target-test", "One hash-pinned run of sc_18s11 (sc-drop-target-test.json): T.19 DROP TARGET TEST names each bank's switches by position, flashes its lamps and fires its reset coil (LOWER LEFT 27, UPPER LEFT 15, UPPER RIGHT 16, LOWER RIGHT 28)."),
 	(TOP_TROUGH_SOURCE, "top-trough-test", "One hash-pinned run of sc_18s11 (sc-top-trough-test.json): T.20 TOP TROUGH TEST shows the top popper 68 and TR1-11, TR2-12, TR3-77, pulses 6 while 68 is held and 5 while 77 is held."),
+	(KICKBACK_SOURCE, "ramp-kickback-2", "One hash-pinned gameplay run of sc_18s11 (sc-ramp-kickback.json): both edges of 41 KICKBACK with one ball in play, two balls locked on the ramp (36, 37), the break-in at the bank (77), the lock release (36) and bank kick (5) that start MULTIBALL, and both edges of 41 at 5.7, 15.6 and 26.1 s after the first release. Coil 8 fires after the first two 1 -> 0 edges only."),
+	(KICKBACK_TNT_SOURCE, "ramp-kickback-4", "A second hash-pinned run of sc-ramp-kickback.json, in which the board game led to TNT MULTIBALL: coil 8 fires after the 1 -> 0 edge of 41 at 5.8 s and not at 15.7 or 26.2 s."),
 )
 
 
@@ -1530,7 +1564,7 @@ def source_records() -> list[dict[str, Any]]:
 				"(strobe, clock, data of chip 0, data of chip 3) into lamp columns 8-13, init_sc's wpc_set_fastflip_addr(0x86), the ROM set "
 				"definitions and the percentaging note; src/wpc/wpc.c WPC_FLIPPERSW95 returning ~swMatrix[CORE_FLIPPERSWCOL] and the 29-31 "
 				"state mirror; src/wpc/core.c core_getSol (37-40 mirrored at 41-44 on WPC-95) and core_updateSw (end-of-stroke synthesis). The "
-				"runtime runs used a library built from this revision."
+				"service-test runs used a library built from this revision; the two ramp kickback runs name theirs."
 			),
 			"license": "BSD-3-Clause", "attribution": "PinMAME contributors",
 		},
@@ -1614,7 +1648,7 @@ def source_records() -> list[dict[str, Any]]:
 	] + [
 		{
 			"id": source_id, "kind": "runtime_scenario", "uri": f"internal:{EVIDENCE_DIRECTORY}/safe-cracker-sc_18s11-{name}.json",
-			"revision": PINMAME_REVISION, "locator": locator, "license": "NOASSERTION",
+			"revision": KICKBACK_REVISION if source_id in (KICKBACK_SOURCE, KICKBACK_TNT_SOURCE) else PINMAME_REVISION, "locator": locator, "license": "NOASSERTION",
 			"attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
 		}
 		for source_id, name, locator in RUNTIME_SOURCES
@@ -1631,7 +1665,7 @@ def source_records() -> list[dict[str, Any]]:
 			),
 			"license": "NOASSERTION", "attribution": "PinMAME game definitions contributors",
 		},
-	]
+	] + safe_cracker_spatial.sources()
 
 
 # --- Build ---------------------------------------------------------------------------------------------
@@ -1652,13 +1686,13 @@ def build() -> dict[str, Any]:
 		},
 		"coverage": {
 			"status": "partial",
-			"missing": ["mechanism_behavior", "spatial_placement"],
+			"missing": ["spatial_placement"],
 			"dimensions": {
 				"catalog_identity": "validated",
 				"address_enumeration": "validated",
 				"semantic_naming": "validated",
 				"physical_wiring": "validated",
-				"mechanisms": "observed",
+				"mechanisms": "validated",
 				"variant_coverage": "observed",
 				"recreation_knowledge": "validated",
 				"spatial_placement": "observed",
@@ -1733,22 +1767,24 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"source_ref": VPX_EXTRACTION_SOURCE,
 		},
 		"drawing_callout_check": drawing_callouts.summary(seed, check, "tools/seeds/bally/safe-cracker-1996-callouts.json", _file_sha256(CALLOUT_SEED_PATH)),
+		"photo_register": safe_cracker_spatial.report(),
 		"placement_status": {name: sorted(items) for name, items in statuses.items()},
 		"not_applicable_device_count": not_applicable_count,
 		"without_placements": sorted(without),
 		"projection_classes": {
-			"switch": "The retained table's object for the switch (trigger, target, kicker, bumper or slingshot wall), chosen by what the script binds, observed and validated where the switch drawing's own callout agrees. The trough optos 31-35 are the trough slot kickers; the lock optos 36/37 are projected onto the hidden lock trigger that writes them; the moving-target optos 56-58 onto the target's pivot and the spin-disc optos 85/86 onto the disc centre, because the table derives those switches from the mechanism's motion.",
-			"lamp": "The script-bound Light's own centre (for 27 and 28 the crossed lights the script binds), the bumper-cap lights for 81-83 and the world-space mesh centres of the baked lamp primitives for 84-87; observed only, because the lamp drawing is a symbol diagram with no flipper or other mechanism feature a control fit can use. The 48 backbox lamps are not applicable (backbox).",
-			"solenoid": "The object the solenoid callback moves (kicker, flipper, plunger, lock pin, diverter pivot, moving target) or, for the slingshots and jet bumpers, the object that fires the coil, the middle target of each drop bank for its reset coil, and the Flupper dome base each flasher callback lights (two bulbs for 18); validated where the solenoid drawing's callout agrees.",
-			"gi": "None: the retained table drives all its GI bulbs from public GI 0 and has no consumer for the other strings, so it cannot tell string 1's bulbs from string 3's, and no retained drawing or count locates GI bulbs. Strings 2, 4 and 5 power the backbox lamps only and are not applicable.",
+			"switch": "The retained table's object for the switch (trigger, target, kicker, bumper or slingshot wall), chosen by what the script binds, validated where the switch drawing's own callout agrees. Switches 11, 12 and 77 of the trough under the board, 42 and 73 are measured on photographs and drawings instead, and 36, 37, 78 and 83 are read on the switch drawing alone. The trough optos 31-35 are the trough slot kickers; the moving-target optos 56-58 onto the target's pivot and the spin-disc optos 85/86 onto the disc centre, because the table derives those switches from the mechanism's motion.",
+			"lamp": "The middle of the insert on the bare boards for 11-78, the jet bumper's centre on the location drawings for 81-83, all validated; the world-space mesh centres of the table's baked lamp primitives for 84-87, observed only. The 48 backbox lamps are not applicable (backbox).",
+			"solenoid": "The object the solenoid callback moves (kicker, flipper, plunger, lock pin, diverter pivot, moving target) or, for the slingshots and jet bumpers, the object that fires the coil, the middle target of each drop bank for its reset coil (validated, because the coil is part of that bank under the board), and the Flupper dome base each flasher callback lights (two bulbs for 18); validated where the solenoid drawing's callout agrees. The bank kick coil (5) is measured on the undersides, the big kick (1) and popper eject (25) at the slots they work through, and the auto plunger (35) is read on the solenoid drawing alone.",
+			"gi": "The socket holes of the bare boards whose string the wires on the undersides name (evidence/excerpts/bally.safe-cracker.1996/gi-sockets-and-wires.md): five for string 1, four for string 3. The table drives all its GI bulbs from public GI 0 and cannot tell the strings apart. Strings 2, 4 and 5 power the backbox lamps only and are not applicable.",
 		},
 		"unresolved_geometry": [
-			"General illumination strings 1 and 3 (public GI 0 and 2) light #44 playfield bulbs, but neither the retained table nor any retained drawing or count says which bulb belongs to which string, so they have no placement.",
-			"The left big kick opto (switch 42) has no table object: the v1.0 script's VariTargetTimer_Timer derives it from a ball-position rectangle (raw 50,1005 to 100,1055; the v2.0.0 script uses 50,990 to 110,1055) around the LeftKickBack kicker, a script surrogate rather than the opto, so it has no placement. The switch drawing's callout 42 marks it at the left kickback lane; placing it from the drawing needs a reproducible measurement under the spatial measurement rule.",
-			"The lamp drawing (2-47) cannot validate lamp placements: it shows lamp symbols in an outline with no flippers or other mechanism feature for an independent control fit, so every lamp placement stays observed.",
+			"General illumination strings 1 and 3 (public GI 0 and 2): nine sockets are placed, four of them validated. Thirteen more holes of a socket's size stand at the rear, behind the drop targets and at the right edge, with no wire of a string's colours in view; the excerpt lists them. Resolution path: photographs of an underside with the opto boards and the lamp cable moved aside, or a machine photographed in T.6 with one string dimmed at a time.",
+			"Switches 36, 37 and 83 and the auto plunger coil (35) are read on one drawing alone. 36, 37 and 35 lie outside the holes that fit it, and the table's trigger disagrees with the reading of 83 by 0.07. Resolution path: a photograph of the ramps and the shooter lane that shows them with several board features around them.",
+			"Switch 11 is read on two undersides, but no control encloses the rear left corner there. Resolution path: a flat photograph of that corner of the underside with the edge of the board in view.",
+			"The ramp diverter coil (7), the trough eject coil (9), the trough optos (31-35), the moving target's optos (56-58) and the spin disc's optos (85, 86) stand at the table's objects for the mechanism, not at the parts. The lamps 84-87 stand at the table's modelled signs. Resolution path: photographs of the assemblies on the board.",
 			"Placements the switch and solenoid drawings do not confirm keep their observed status; the drawing callout check lists them with the distance or reason.",
 		],
-		"promotion_decision": "partial: every fitted playfield device has an observed or validated placement or a controlled not-applicable record except the general-illumination strings 1 and 3, whose bulbs no retained source assigns to a string, and the left big kick opto (switch 42), which the retained table only synthesises from a ball-position rectangle.",
+		"promotion_decision": "partial: every fitted playfield device has a placement or a controlled not-applicable record, but the placements listed under the unresolved geometry are only observed, and thirteen holes that may carry general illumination have no known string.",
 	}
 
 
@@ -1769,7 +1805,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		lines.append(f"- `{name}`: {len(items)} devices")
 	lines += [
 		f"- controlled `not_applicable` records: {report['not_applicable_device_count']}",
-		f"- used devices with no placement record: {len(report['without_placements'])} ({', '.join(f'`{item}`' for item in report['without_placements'])})",
+		f"- used devices with no placement record: {len(report['without_placements'])}" + (f" ({', '.join(f'`{item}`' for item in report['without_placements'])})" if report["without_placements"] else ""),
 		"",
 		"## Projection classes",
 		"",
@@ -1788,6 +1824,23 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 			lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}, {max(item['control_offset'], item['callout_offset']):.3f} normalized away.")
 		else:
 			lines.append(f"- `{placement_id}`: callout {item['label']} on {item['page']}, {item['reason']}.")
+	register = report["photo_register"]
+	lines += [
+		"", "## Photo register", "",
+		f"The [register](../../../{register['seed']}) fits photographs and the location drawings to the retained table's playfield picture. Largest fitted error and largest leave-one-out error of each page:", "",
+	]
+	lines += [f"- `{key}`: {page['controls']} controls, {page['residual_max']:.4f} and {page['leave_one_out_max']:.4f}" for key, page in register["pages"].items() if page["controls"]]
+	outside = [name for name, item in register["positions"].items() if not item["enclosed"]]
+	lines += [
+		"",
+		f"It places {len(register['positions'])} parts. Each has a check on another picture within {register['limit']}. The controls enclose all of them but {' and '.join(f'`{name}`' for name in outside)}.",
+		"",
+		"Five more parts are read on one drawing alone, through that drawing's own fit:",
+		"",
+	]
+	for name, item in register["read_on_one_drawing"].items():
+		decision = "validated: the controls enclose it and the table agrees" if name == "switch 78" else "observed: the table's trigger stands elsewhere" if item["enclosed"] else "observed: outside the controls"
+		lines.append(f"- {name}, {item['page']}: ({item['x']}, {item['y']}), {decision}.")
 	lines += ["", "## Unresolved physical geometry", ""]
 	lines += [f"- {item}" for item in report["unresolved_geometry"]]
 	lines += ["", "## Promotion decision", "", report["promotion_decision"], ""]
@@ -1812,6 +1865,7 @@ def check(root: Path = ROOT) -> None:
 		raise RuntimeError(f"Stale Safe Cracker author-ready artifact: {AUTHOR_READY_PATH}")
 	definition = build()
 	report = build_spatial_report(definition)
+	safe_cracker_spatial.verify_retained()
 	expected = (
 		(PARTIAL_PATH, canonical_bytes(definition)),
 		(SPATIAL_REPORT_PATH, canonical_bytes(report)),

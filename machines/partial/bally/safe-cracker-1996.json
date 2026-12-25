@@ -9,7 +9,7 @@
     "dimensions": {
       "address_enumeration": "validated",
       "catalog_identity": "validated",
-      "mechanisms": "observed",
+      "mechanisms": "validated",
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
@@ -17,7 +17,6 @@
       "variant_coverage": "observed"
     },
     "missing": [
-      "mechanism_behavior",
       "spatial_placement"
     ],
     "status": "partial"
@@ -595,7 +594,7 @@
       "label": "Top Trough (Roof)",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 1, return row 1. Switch Locations description \"Tp Trough (Roof)\". Retained script: RoofTrigger_Hit pulses it (vpmTimer.PulseSw 11), a hidden subway trigger at the roof entrance. The ROM names it \"TP TROUGH (ROOF)\" in T.1 SWITCH EDGES while the host holds public 11 at 1, and clears the name at 0. The ROM's T.20 TOP TROUGH TEST shows it as TR1-11, the first switch of the underground (top) trough that a ball dropping through the roof entrance reaches. The table's hidden subway trigger at the roof entrance writes it; the top-trough switch itself sits under the playfield.",
+        "notes": "Printed switch-matrix drive column 1, return row 1. Switch Locations description \"Tp Trough (Roof)\". Retained script: RoofTrigger_Hit pulses it (vpmTimer.PulseSw 11), a hidden subway trigger at the roof entrance. The ROM names it \"TP TROUGH (ROOF)\" in T.1 SWITCH EDGES while the host holds public 11 at 1, and clears the name at 0. The ROM's T.20 TOP TROUGH TEST shows it as TR1-11, the first switch of the underground (top) trough that a ball dropping through the roof entrance reaches. Placed at the bent tip of its wire actuator in the slot of the trough under the board, read on the undersides of two machines, 0.010 apart. No control encloses that corner of the pictures. The factory drawing (Bally_1996_Safe_Cracker_Manual.pdf PDF 115, printed 2-43) ends callout 11's leader 0.093 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
         "part_number": "5647-12693-26",
         "switch_type": "microswitch"
       },
@@ -614,18 +613,18 @@
             "id": "switch.matrix-11.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.safe-cracker-1-0",
-                "drawing-callouts.safe-cracker.2026-10-09"
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.229655,
-            "y": 0.161349
+            "x": 0.22,
+            "y": 0.11
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -653,7 +652,7 @@
       "label": "Top Trough (Vari)",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 1, return row 2. Switch Locations description \"Tp Trough (Vari)\". Retained script: variTrigger_Hit pulses it, a hidden subway trigger behind the moving target. The ROM names it \"TP TROUGH (MOVE)\" in T.1 SWITCH EDGES while the host holds public 12 at 1, and clears the name at 0. The ROM's T.20 TOP TROUGH TEST shows it as TR2-12, the underground trough switch a ball reaches through the moving target's opening when the target is pushed fully back. The table's hidden subway trigger behind the moving target writes it; the top-trough switch itself sits under the playfield. The factory drawing (Bally_1996_Safe_Cracker_Manual.pdf PDF 115, printed 2-43) ends callout 12's leader 0.112 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix drive column 1, return row 2. Switch Locations description \"Tp Trough (Vari)\". Retained script: variTrigger_Hit pulses it, a hidden subway trigger behind the moving target. The ROM names it \"TP TROUGH (MOVE)\" in T.1 SWITCH EDGES while the host holds public 12 at 1, and clears the name at 0. The ROM's T.20 TOP TROUGH TEST shows it as TR2-12, the underground trough switch a ball reaches through the moving target's opening when the target is pushed fully back. Placed at the bent tip of its wire actuator in the slot of the trough under the board, read on the undersides of three machines within 0.010 of each other.",
         "part_number": "5647-12693-26",
         "switch_type": "microswitch"
       },
@@ -672,17 +671,19 @@
             "id": "switch.matrix-12.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.safe-cracker-1-0"
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
+                "manual.bally.safe-cracker.1996"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.272989,
-            "y": 0.261794
+            "x": 0.411,
+            "y": 0.298
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -1764,7 +1765,7 @@
       "normally_closed": true,
       "physical": {
         "assembly_part_number": "A-16908 / A-16909",
-        "notes": "Printed switch-matrix drive column 3, return row 6. Switch Locations description \"Lockup 1 Front (LED) / (Trans.)\". Retained script: lockTrigger_Hit sets it for the first locked ball; the lock pin's release clears it. The ROM names it \"LOCKUP 1 FRONT *\" in T.1 SWITCH EDGES while the host holds public 36 at 1, and clears the name at 0. PinMAME's scGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is opto 6 of the 10 Opto P.C.B. A-18159 (Section 3 pin lists 3-18, 3-19), with an LED Board A-16908 transmitter and a Photo Transistor Board A-16909 receiver. A lock-up opto of the Multi-Ball Assembly A-20935 on the ramp; the lock-up release coil (solenoid 36) lets the locked balls go. The table's hidden lock trigger counts the locked balls and writes 36 for the first; both lock optos are projected onto it.",
+        "notes": "Printed switch-matrix drive column 3, return row 6. Switch Locations description \"Lockup 1 Front (LED) / (Trans.)\". Retained script: lockTrigger_Hit sets it for the first locked ball; the lock pin's release clears it. The ROM names it \"LOCKUP 1 FRONT *\" in T.1 SWITCH EDGES while the host holds public 36 at 1, and clears the name at 0. PinMAME's scGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is opto 6 of the 10 Opto P.C.B. A-18159 (Section 3 pin lists 3-18, 3-19), with an LED Board A-16908 transmitter and a Photo Transistor Board A-16909 receiver. A lock-up opto of the Multi-Ball Assembly A-20935 on the ramp; the lock-up release coil (solenoid 36) lets the locked balls go. Read where drawing 2-43 ends its callout on the lock assembly. The position rests on that one drawing and lies outside the holes that fit it, so it is only observed.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1782,14 +1783,15 @@
             "id": "switch.matrix-36.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.safe-cracker-1-0"
+                "human-review.safe-cracker.photo-register",
+                "manual.bally.safe-cracker.1996"
               ],
               "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.885235,
-            "y": 0.031238
+            "x": 0.874,
+            "y": 0.099
           }
         ],
         "status": "observed"
@@ -1821,7 +1823,7 @@
       "normally_closed": true,
       "physical": {
         "assembly_part_number": "A-16908 / A-16909",
-        "notes": "Printed switch-matrix drive column 3, return row 7. Switch Locations description \"Lockup 2 Rear (LED) / (Trans.)\". Retained script: lockTrigger_Hit sets it for the second locked ball; the lock pin's release clears it. The ROM names it \"LOCKUP 2 REAR *\" in T.1 SWITCH EDGES while the host holds public 37 at 1, and clears the name at 0. PinMAME's scGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is opto 7 of the 10 Opto P.C.B. A-18159 (Section 3 pin lists 3-18, 3-19), with an LED Board A-16908 transmitter and a Photo Transistor Board A-16909 receiver. A lock-up opto of the Multi-Ball Assembly A-20935 on the ramp; the lock-up release coil (solenoid 36) lets the locked balls go. The table's hidden lock trigger writes 37 for the second locked ball; projected onto the same trigger as 36.",
+        "notes": "Printed switch-matrix drive column 3, return row 7. Switch Locations description \"Lockup 2 Rear (LED) / (Trans.)\". Retained script: lockTrigger_Hit sets it for the second locked ball; the lock pin's release clears it. The ROM names it \"LOCKUP 2 REAR *\" in T.1 SWITCH EDGES while the host holds public 37 at 1, and clears the name at 0. PinMAME's scGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is opto 7 of the 10 Opto P.C.B. A-18159 (Section 3 pin lists 3-18, 3-19), with an LED Board A-16908 transmitter and a Photo Transistor Board A-16909 receiver. A lock-up opto of the Multi-Ball Assembly A-20935 on the ramp; the lock-up release coil (solenoid 36) lets the locked balls go. Read where drawing 2-43 ends its callout on the lock assembly. The position rests on that one drawing and lies outside the holes that fit it, so it is only observed.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1839,14 +1841,15 @@
             "id": "switch.matrix-37.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.safe-cracker-1-0"
+                "human-review.safe-cracker.photo-register",
+                "manual.bally.safe-cracker.1996"
               ],
               "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.885235,
-            "y": 0.031238
+            "x": 0.874,
+            "y": 0.077
           }
         ],
         "status": "observed"
@@ -1924,7 +1927,7 @@
       "normally_closed": false,
       "physical": {
         "assembly_part_number": "A-16908 / A-16909",
-        "notes": "Printed switch-matrix drive column 4, return row 1. Switch Locations description \"Kick Back (LED) / (Trans.)\". Retained script: Table1_Init sets it to 1 ('switch mapped backwards'); sw41_Hit writes 0 and sw41_Unhit writes 1. The ROM names it \"KICKBACK *\" in T.1 SWITCH EDGES while the host holds public 41 at 1, and clears the name at 0. The matrix page shades the cell 'Opto, Typically Closed', but PinMAME's mask does not invert it and the ROM names it at public 1, an unmasked closed contact, so under the platform rule the matrix contact rests open and normally_closed is false. The printed legend marks opto construction, not the rest state the ROM reads. It is opto 8 of the 10 Opto P.C.B. A-18159 (Section 3 pin lists 3-18, 3-19), with an LED Board A-16908 transmitter and a Photo Transistor Board A-16909 receiver. The ROM names it 'KICKBACK *' at public 1 (unmasked, so a closed matrix contact), and both retained scripts hold public 41 at 1 while no ball is in the right ramp kickback lane and write 0 while the ball passes ('switch mapped backwards'). The two agree if this opto, like the other nine on its board, rests closed with the beam clear: the ROM's active state is then the clear lane, and initial_active records that rest state. Under the platform rule (the ROM's active level on an unmasked contact) normally_closed is false. A gameplay probe that presented each edge with a ball in play drew no kickback coil either way (review-artifacts safe-cracker-1996/harness/kickback-probe, inconclusive), so the coil's trigger edge is not settled here. The table's hidden trigger at the right ramp kickback writes it (1 at rest, 0 while the ball is on it).",
+        "notes": "Printed switch-matrix drive column 4, return row 1. Switch Locations description \"Kick Back (LED) / (Trans.)\". Retained script: Table1_Init sets it to 1 ('switch mapped backwards'); sw41_Hit writes 0 and sw41_Unhit writes 1. The ROM names it \"KICKBACK *\" in T.1 SWITCH EDGES while the host holds public 41 at 1, and clears the name at 0. The matrix page shades the cell 'Opto, Typically Closed', but PinMAME's mask does not invert it and the ROM names it at public 1, an unmasked closed contact, so under the platform rule the matrix contact rests open and normally_closed is false. The printed legend marks opto construction, not the rest state the ROM reads. It is opto 8 of the 10 Opto P.C.B. A-18159 (Section 3 pin lists 3-18, 3-19), with an LED Board A-16908 transmitter and a Photo Transistor Board A-16909 receiver. The ROM names it 'KICKBACK *' at public 1 (unmasked, so a closed matrix contact), and both retained scripts hold public 41 at 1 while no ball is in the right ramp kickback lane and write 0 while the ball passes ('switch mapped backwards'). The two agree if this opto, like the other nine on its board, rests closed with the beam clear: the ROM's active state is then the clear lane, and initial_active records that rest state. Under the platform rule (the ROM's active level on an unmasked contact) normally_closed is false. The coil's trigger is the blocked lane, the 1 -> 0 edge, and only for a time after a multiball starts (see the kickbacks mechanism); with one ball in play neither edge fires a coil. The table's hidden trigger at the right ramp kickback writes it (1 at rest, 0 while the ball is on it).",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1932,7 +1935,9 @@
           "manual.bally.safe-cracker.1996",
           "pinmame.core.97aa922bf8e4",
           "runtime.safe-cracker.switch-edges-sweep",
-          "vpx-script.safe-cracker-1-0"
+          "vpx-script.safe-cracker-1-0",
+          "runtime.safe-cracker.ramp-kickback",
+          "runtime.safe-cracker.ramp-kickback-tnt"
         ],
         "status": "validated"
       },
@@ -1982,7 +1987,7 @@
       "normally_closed": true,
       "physical": {
         "assembly_part_number": "A-16908 / A-16909",
-        "notes": "Printed switch-matrix drive column 4, return row 2. Switch Locations description \"Left Big Kick (LED) / (Trans.)\". Retained script: VariTargetTimer_Timer sets it while a ball lies in the left kickback rectangle around the LeftKickBack kicker and clears it otherwise. The ROM names it \"LEFT BIG KICK *\" in T.1 SWITCH EDGES while the host holds public 42 at 1, and clears the name at 0. PinMAME's scGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is opto 9 of the 10 Opto P.C.B. A-18159 (Section 3 pin lists 3-18, 3-19), with an LED Board A-16908 transmitter and a Photo Transistor Board A-16909 receiver. The left big kick opto at the left kickback, whose coil is BIG KICK (solenoid 1); the retained script arms the LeftKickBack kicker from solenoid 1 and derives 42 from the ball lying in front of it.",
+        "notes": "Printed switch-matrix drive column 4, return row 2. Switch Locations description \"Left Big Kick (LED) / (Trans.)\". Retained script: VariTargetTimer_Timer sets it while a ball lies in the left kickback rectangle around the LeftKickBack kicker and clears it otherwise. The ROM names it \"LEFT BIG KICK *\" in T.1 SWITCH EDGES while the host holds public 42 at 1, and clears the name at 0. PinMAME's scGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. It is opto 9 of the 10 Opto P.C.B. A-18159 (Section 3 pin lists 3-18, 3-19), with an LED Board A-16908 transmitter and a Photo Transistor Board A-16909 receiver. The left big kick opto at the left kickback, whose coil is BIG KICK (solenoid 1); the retained script arms the LeftKickBack kicker from solenoid 1 and derives 42 from the ball lying in front of it. Placed at the slot through which the big kick coil works: drawing 2-43 ends callout 42 there, and the retained script reports the ball there. The LED and photo-transistor boards beside the slot are not placed one by one.",
         "switch_type": "opto"
       },
       "provenance": {
@@ -1991,6 +1996,26 @@
           "pinmame.core.97aa922bf8e4",
           "runtime.safe-cracker.switch-edges-sweep",
           "vpx-script.safe-cracker-1-0"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.matrix-42.sensor",
+            "provenance": {
+              "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
+                "manual.bally.safe-cracker.1996"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.098,
+            "y": 0.556
+          }
         ],
         "status": "validated"
       },
@@ -2771,7 +2796,7 @@
       "label": "Vari Target A",
       "normally_closed": true,
       "physical": {
-        "notes": "Printed switch-matrix drive column 5, return row 8. Switch Locations description \"Vari Target A\". Retained script: VariTargetTimer_Timer computes 56/57/58 from the moving target's travel (pVari.TransY) with its own code table. The ROM names it \"MOVNG TARGET A\" in T.1 SWITCH EDGES while the host holds public 58 at 1, and clears the name at 0. PinMAME's scGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. Opto A of the 3 Opto Vari Target P.C.B. A-20906 on the moving target (Vari-Target Assembly A-20851). The ROM's T.16 MOVING TARGET TEST shows SWITCH \"A\" (#58) CLOSED while the host holds it at 0 and OPEN at 1. The Section 3 reprint of the matrix (3-2) labels 56-58 VARI TARGET A, B, C, reversed; the primary matrix, the Switch Locations list and the ROM (T.1 and T.16) all give 56 = C and 58 = A. The board's pin list (3-20) prints its common line as Green-Blue from J206-6 (column 6) where the matrix wires column 5 (Green-Black, J206-5); the ROM's own T.1 and T.16 place the three at 56-58, so the wiring record follows the matrix. The board's schematic and pin list run OPTO3's collector to J1-7 White-Gray from J208-9, the matrix's row 8. This is the Opto 3 of the manual's Adjust Moving Target Assembly procedure (1-52, 1-53): its beam is clear with the target rear-most and completely broken with the target forward-most, at home, so a recreation holds public 58 at 1 (OPEN) while the target is home. Projected onto the moving target's pivot with 56 and 57.",
+        "notes": "Printed switch-matrix drive column 5, return row 8. Switch Locations description \"Vari Target A\". Retained script: VariTargetTimer_Timer computes 56/57/58 from the moving target's travel (pVari.TransY) with its own code table. The ROM names it \"MOVNG TARGET A\" in T.1 SWITCH EDGES while the host holds public 58 at 1, and clears the name at 0. PinMAME's scGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. Opto A of the 3 Opto Vari Target P.C.B. A-20906 on the moving target (Vari-Target Assembly A-20851). The ROM's T.16 MOVING TARGET TEST shows SWITCH \"A\" (#58) CLOSED while the host holds it at 0 and OPEN at 1. The Section 3 reprint of the matrix (3-2) labels 56-58 VARI TARGET A, B, C, reversed; the primary matrix, the Switch Locations list and the ROM (T.1 and T.16) all give 56 = C and 58 = A. The board's pin list (3-20) prints its common line as Green-Blue from J206-6 (column 6) where the matrix wires column 5 (Green-Black, J206-5); the ROM's own T.1 and T.16 place the three at 56-58, so the wiring record follows the matrix. The board's schematic and pin list run OPTO3's collector to J1-7 White-Gray from J208-9, the matrix's row 8. This is the Opto 3 of the manual's Adjust Moving Target Assembly procedure (1-52, 1-53): its beam is clear with the target rear-most and completely broken with the target forward-most, at home, so a recreation holds public 58 at 1 (OPEN) and 56 and 57 at 0 while the target is home (see the moving-target mechanism). Projected onto the moving target's pivot with 56 and 57.",
         "part_number": "A-20906",
         "switch_type": "opto"
       },
@@ -3410,7 +3435,7 @@
       "label": "Bottom Left 3-Bank Bottom",
       "normally_closed": true,
       "physical": {
-        "notes": "Printed switch-matrix drive column 7, return row 3. Switch Locations description \"Bottom Left 3-Bank Bottom\". Retained script: t73_dropped sets it to 1 and SolLowerLeftTargetsUp clears it when the bank resets. The ROM names it \"BL 3BANK BOTTOM\" in T.1 SWITCH EDGES while the host holds public 73 at 1, and clears the name at 0. PinMAME's scGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. A target of the bottom left 3-bank drop target set (switch assembly A-13609), reset by solenoid 27. The ROM's T.19 DROP TARGET TEST marks it while the host holds it at 1, i.e. while the target is down. The factory drawing (Bally_1996_Safe_Cracker_Manual.pdf PDF 115, printed 2-43) ends callout 73's leader 0.139 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix drive column 7, return row 3. Switch Locations description \"Bottom Left 3-Bank Bottom\". Retained script: t73_dropped sets it to 1 and SolLowerLeftTargetsUp clears it when the bank resets. The ROM names it \"BL 3BANK BOTTOM\" in T.1 SWITCH EDGES while the host holds public 73 at 1, and clears the name at 0. PinMAME's scGameData inverted-switch mask inverts this address, so public 1 is an open matrix contact; the ROM reads the switch as active at public 1, so its matrix contact rests closed and normally_closed is true. The matrix page shades the cell 'Opto, Typically Closed'. A target of the bottom left 3-bank drop target set (switch assembly A-13609), reset by solenoid 27. The ROM's T.19 DROP TARGET TEST marks it while the host holds it at 1, i.e. while the target is down. Placed at the front target of the bank as drawings 2-43 and 2-45 outline it; the table's target stands within 0.005 of it.",
         "part_number": "A-13609",
         "switch_type": "opto"
       },
@@ -3429,17 +3454,18 @@
             "id": "switch.matrix-73.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.safe-cracker-1-0"
+                "human-review.safe-cracker.photo-register",
+                "manual.bally.safe-cracker.1996"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.180273,
-            "y": 0.547829
+            "x": 0.185,
+            "y": 0.551
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -3641,7 +3667,7 @@
       "label": "Bank Kickout",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 7, return row 7. Switch Locations description \"Bank Kickout\". Retained script: sw77_Hit sets it; the bank kick (solenoid 5) clears it. The ROM names it \"BANK KICKOUT\" in T.1 SWITCH EDGES while the host holds public 77 at 1, and clears the name at 0. The ROM's T.20 TOP TROUGH TEST shows it as TR3-77, the end of the underground trough at the bank: while the host held 77 at 1 the ROM showed KICKING BALL FROM EJECT and pulsed the bank kick coil (solenoid 5). The factory drawing (Bally_1996_Safe_Cracker_Manual.pdf PDF 115, printed 2-43) ends callout 77's leader 0.077 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix drive column 7, return row 7. Switch Locations description \"Bank Kickout\". Retained script: sw77_Hit sets it; the bank kick (solenoid 5) clears it. The ROM names it \"BANK KICKOUT\" in T.1 SWITCH EDGES while the host holds public 77 at 1, and clears the name at 0. The ROM's T.20 TOP TROUGH TEST shows it as TR3-77, the end of the underground trough at the bank: while the host held 77 at 1 the ROM showed KICKING BALL FROM EJECT and pulsed the bank kick coil (solenoid 5). Placed at the bent tip of its wire actuator in front of the bank kick coil, read on the undersides of two machines, 0.009 apart. The table's kicker stands 0.08 farther to the rear.",
         "part_number": "5647-12693-26",
         "switch_type": "microswitch"
       },
@@ -3660,17 +3686,18 @@
             "id": "switch.matrix-77.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.safe-cracker-1-0"
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.539342,
-            "y": 0.364718
+            "x": 0.555,
+            "y": 0.448
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -3698,7 +3725,7 @@
       "label": "Top Right Lane",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 7, return row 8. Switch Locations description \"Top Right Lane\". Retained script: sw78_Hit pulses it. The ROM names it \"TOP RIGHT LANE\" in T.1 SWITCH EDGES while the host holds public 78 at 1, and clears the name at 0. The factory drawing (Bally_1996_Safe_Cracker_Manual.pdf PDF 115, printed 2-43) ends callout 78's leader 0.071 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix drive column 7, return row 8. Switch Locations description \"Top Right Lane\". Retained script: sw78_Hit pulses it. The ROM names it \"TOP RIGHT LANE\" in T.1 SWITCH EDGES while the host holds public 78 at 1, and clears the name at 0. Placed at the switch that drawing 2-43 draws beside the lane. The position rests on that one drawing: 66 holes, posts and inserts fit it within 0.011 and enclose the switch, and the table's trigger stands 0.009 from it.",
         "part_number": "20-10293",
         "switch_type": "unknown"
       },
@@ -3717,17 +3744,19 @@
             "id": "switch.matrix-78.sensor",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "manual.bally.safe-cracker.1996",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.751097,
-            "y": 0.092104
+            "x": 0.758,
+            "y": 0.088
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 CPU board",
@@ -3861,7 +3890,7 @@
       "label": "Ramp Entrance",
       "normally_closed": false,
       "physical": {
-        "notes": "Printed switch-matrix drive column 8, return row 3. Switch Locations description \"Ramp Entrance\". Retained script: sw83_Hit sets it and sw83_Unhit clears it. The ROM names it \"RAMP ENTRANCE\" in T.1 SWITCH EDGES while the host holds public 83 at 1, and clears the name at 0. The factory drawing (Bally_1996_Safe_Cracker_Manual.pdf PDF 115, printed 2-43) ends callout 83's leader 0.091 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed switch-matrix drive column 8, return row 3. Switch Locations description \"Ramp Entrance\". Retained script: sw83_Hit sets it and sw83_Unhit clears it. The ROM names it \"RAMP ENTRANCE\" in T.1 SWITCH EDGES while the host holds public 83 at 1, and clears the name at 0. Placed at the switch that drawing 2-43 draws on the ramp. The position rests on that one drawing, and the table's trigger stands 0.07 farther to the right, so it is only observed.",
         "part_number": "5647-12693-21",
         "switch_type": "microswitch"
       },
@@ -3880,14 +3909,15 @@
             "id": "switch.matrix-83.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.safe-cracker-1-0"
+                "human-review.safe-cracker.photo-register",
+                "manual.bally.safe-cracker.1996"
               ],
               "status": "observed"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.366375,
-            "y": 0.20165
+            "x": 0.293,
+            "y": 0.189
           }
         ],
         "status": "observed"
@@ -4980,7 +5010,7 @@
           "runtime.safe-cracker.switch-edges-sweep",
           "runtime.safe-cracker.solenoid-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.matrix-61",
@@ -5005,7 +5035,7 @@
           "runtime.safe-cracker.switch-edges-sweep",
           "runtime.safe-cracker.solenoid-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.matrix-66",
@@ -5030,7 +5060,7 @@
           "runtime.safe-cracker.switch-edges-sweep",
           "runtime.safe-cracker.solenoid-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.matrix-71",
@@ -5055,7 +5085,7 @@
           "runtime.safe-cracker.switch-edges-sweep",
           "runtime.safe-cracker.solenoid-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.matrix-76",
@@ -5068,10 +5098,28 @@
         "device.vari-target-reset"
       ],
       "assembly_part_number": "A-20851",
-      "behavior": "The Vari-Target Assembly A-20851 (the ROM calls it the moving target): a target the ball pushes back along a track, read by the three optos of the 3 Opto Vari Target P.C.B. A-20906 (switches 56, 57, 58, the ROM's C, B and A), whose interrupter fingers set the depth reading. The reset coil's armature bracket engages the pivot arm's teeth and holds the target back; dislodged from the teeth, the target snaps to its forward-most position, which is home. The manual's adjustment procedure (1-52, 1-53) leaves Opto 3's beam clear with the target rear-most and has it completely broken with the target forward-most; the board's schematic and pin list wire OPTO3 to row 8, switch 58 (A), so at home 58 reads OPEN (public 1). The procedure does not give the other two optos' home levels. In the ROM's T.16 MOVING TARGET TEST each switch reads CLOSED at public 0 and OPEN at 1, and the number the test shows reads 0 with all closed, 1 with A (58) open, 3 with B (57), 2 with B and A, 7 with C (56), 6 with C and A, 4 with C and B and 5 with all three: the ROM decodes the three optos as the reflected binary (Gray) code of a position 0-7 with A as the least significant bit. Home with A open and the rear-most position with A clear are consistent with that code but do not fix which positions they are. Enter fires the reset coil (solenoid 3) and the test shows RESETTING MOVING TARGET. Pushed fully back, the target lets the ball through to the underground trough switch 12 (TP TROUGH (MOVE), T.20's TR2). The retained v1.0 script models the travel with its own code table for 56-58 and holds 56 alone at 1 at home; the later v2.0.0 script uses a one-hot code and holds all three at 0 at home. Neither is the factory encoder: take the code from the ROM's decoding and the home level of 58 from the manual.",
+      "behavior": "The Vari-Target Assembly A-20851 (the ROM calls it the moving target): a target the ball pushes back along a track, read by the three optos of the 3 Opto Vari Target P.C.B. A-20906 (switches 56, 57, 58, the ROM's C, B and A), whose interrupter fingers set the depth reading. The reset coil's armature bracket engages the pivot arm's teeth and holds the target back; dislodged from the teeth, the target snaps to its forward-most position, which is home. The manual's adjustment procedure (1-52, 1-53) leaves Opto 3's beam clear with the target rear-most and has it completely broken with the target forward-most; the board's schematic and pin list wire OPTO3 to row 8, switch 58 (A), so at home 58 reads OPEN (public 1). The procedure prints no level for the other two optos. In the ROM's T.16 MOVING TARGET TEST each switch reads CLOSED at public 0 and OPEN at 1, and the number the test shows reads 0 with all closed, 1 with A (58) open, 3 with B (57), 2 with B and A, 7 with C (56), 6 with C and A, 4 with C and B and 5 with all three: the ROM decodes the three optos as the reflected binary (Gray) code of a position 0-7 with A as the least significant bit. That settles home: over the positions 1-7 A reads 1, 1, 0, 0, 1, 1, 0, two fingers with a gap, and the procedure puts the end of one finger on Opto 3 at home and has the beam clear at the rear. So the travel runs from 1 at home (56 = 0, 57 = 0, 58 = 1) to 7 pushed fully back (56 = 1, 57 = 0, 58 = 0). This is read from the procedure and the ROM's code together; no source prints the reading at home. The ROM fires the reset coil once when a game starts, even with that home reading present. Enter fires the reset coil (solenoid 3) and the test shows RESETTING MOVING TARGET. Pushed fully back, the target lets the ball through to the underground trough switch 12 (TP TROUGH (MOVE), T.20's TR2). The retained v1.0 script models the travel with its own code table for 56-58 and holds 56 alone at 1 at home; the later v2.0.0 script uses a one-hot code and holds all three at 0 at home. Neither is the factory encoder: take the code from the ROM's decoding, with position 1 at home.",
       "id": "mechanism.moving-target",
       "kind": "other",
       "label": "Moving (vari) target",
+      "positions": [
+        {
+          "description": "Position 1: 58 at 1, 56 and 57 at 0.",
+          "id": "home",
+          "label": "Home, forward-most",
+          "sensors": [
+            "switch.matrix-58"
+          ]
+        },
+        {
+          "description": "Position 7: 56 at 1, 57 and 58 at 0. The ball drops past the target to the underground trough switch 12.",
+          "id": "rear",
+          "label": "Pushed fully back",
+          "sensors": [
+            "switch.matrix-56"
+          ]
+        }
+      ],
       "provenance": {
         "source_refs": [
           "manual.bally.safe-cracker.1996",
@@ -5080,9 +5128,10 @@
           "runtime.safe-cracker.moving-target-test",
           "runtime.safe-cracker.moving-target-codes",
           "runtime.safe-cracker.switch-edges-sweep",
-          "runtime.safe-cracker.top-trough-test"
+          "runtime.safe-cracker.top-trough-test",
+          "runtime.safe-cracker.ramp-kickback"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.matrix-56",
@@ -5144,7 +5193,7 @@
           "runtime.safe-cracker.solenoid-test",
           "runtime.safe-cracker.switch-edges-sweep"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.matrix-68",
@@ -5166,7 +5215,7 @@
           "vpx-script.safe-cracker-1-0",
           "runtime.safe-cracker.switch-edges-sweep"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.matrix-85",
@@ -5193,7 +5242,7 @@
           "runtime.safe-cracker.switch-edges-sweep",
           "vpx-script.safe-cracker-1-0"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.matrix-81",
@@ -5222,7 +5271,7 @@
           "identity.bally.safe-cracker.1996",
           "vpx-script.safe-cracker-1-0"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": []
     },
@@ -5232,7 +5281,7 @@
         "device.ramp-diverter"
       ],
       "assembly_part_number": "A-20935",
-      "behavior": "The Multi-Ball Assembly A-20935 holds up to two locked balls on the ramp, seen by the Lockup 1 Front (36) and Lockup 2 Rear (37) optos and released by LOCK UP RELEASE (solenoid 36, on the upper-left Fliptronic hold circuit). The ramp diverter (7) sits on the ramp, which has an entrance switch (83) and a made switch (84). The rules light LOCK on the ramp once the flashing drop targets are made; locked balls light the bank entrances for a break-in, and multi-ball follows a break-in. The retained script releases both locked balls with one pin and clears 36 and 37 together.",
+      "behavior": "The Multi-Ball Assembly A-20935 holds up to two locked balls on the ramp, seen by the Lockup 1 Front (36) and Lockup 2 Rear (37) optos and released by LOCK UP RELEASE (solenoid 36, on the upper-left Fliptronic hold circuit). The ramp diverter (7) sits on the ramp, which has an entrance switch (83) and a made switch (84). The rules light LOCK on the ramp once the flashing drop targets are made; locked balls light the bank entrances for a break-in, and multi-ball follows a break-in. In two harness games the lit LOCK made the ROM fire the diverter (7) as the ball passed the ramp entrance (83); each ball that came to rest in the lock (36, then 37) made the trough serve the next one (9). When the player won the board game after the break-in, the ROM fired the lock release (36) twice, 3.6 s apart, with BANK KICK (5) about 2 s after the first. The retained script releases both locked balls with one pin and clears 36 and 37 together.",
       "id": "mechanism.ramp-lock",
       "kind": "kicker",
       "label": "Ramp lock-up",
@@ -5241,9 +5290,11 @@
           "manual.bally.safe-cracker.1996",
           "vpx-script.safe-cracker-1-0",
           "runtime.safe-cracker.solenoid-test",
-          "runtime.safe-cracker.switch-edges-sweep"
+          "runtime.safe-cracker.switch-edges-sweep",
+          "runtime.safe-cracker.ramp-kickback",
+          "runtime.safe-cracker.ramp-kickback-tnt"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.matrix-36",
@@ -5258,7 +5309,7 @@
         "device.kickback-ramp"
       ],
       "assembly_part_number": "A-21034",
-      "behavior": "Two kickbacks, each with an opto from the 10-opto board: BIG KICK (solenoid 1, A-21034) at the left with the left big kick opto (42), and KICKBACK (RAMP) (solenoid 8, A-20959) at the right with the kickback opto (41). Opto 42 reads 1 while the ball is in front of the left kicker; opto 41 rests at public 1 and drops to 0 while the ball passes (see the switch notes).",
+      "behavior": "Two kickbacks, each with an opto from the 10-opto board: BIG KICK (solenoid 1, A-21034) at the left with the left big kick opto (42), and KICKBACK (RAMP) (solenoid 8, A-20959) at the right with the kickback opto (41). Opto 42 reads 1 while the ball is in front of the left kicker; opto 41 rests at public 1 and drops to 0 while the ball passes (see the switch notes). The ramp kickback is a ball saver for the start of a multiball. In two harness games the ROM fired 8 within 0.1 s of 41 going 1 -> 0, four or five times about 0.2 s apart: 5.7 s after the first lock release in both, 15.6 s after it in one, but no longer 15.7 s after it in the other or 26 s after it in either. The 0 -> 1 edge never fired it, and with one ball in play neither edge did, so the ball then runs past it. The exact length of the saving time is not measured.",
       "id": "mechanism.kickbacks",
       "kind": "kicker",
       "label": "Left big kick and ramp kickback",
@@ -5267,9 +5318,11 @@
           "manual.bally.safe-cracker.1996",
           "vpx-script.safe-cracker-1-0",
           "runtime.safe-cracker.solenoid-test",
-          "runtime.safe-cracker.switch-edges-sweep"
+          "runtime.safe-cracker.switch-edges-sweep",
+          "runtime.safe-cracker.ramp-kickback",
+          "runtime.safe-cracker.ramp-kickback-tnt"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.matrix-42",
@@ -5334,7 +5387,7 @@
           "runtime.safe-cracker.solenoid-test",
           "runtime.safe-cracker.switch-edges-sweep"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.matrix-31",
@@ -5359,7 +5412,7 @@
           "vpx-script.safe-cracker-1-0",
           "runtime.safe-cracker.solenoid-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.matrix-18"
@@ -5381,7 +5434,7 @@
           "runtime.safe-cracker.switch-edges-sweep",
           "runtime.safe-cracker.solenoid-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.matrix-47",
@@ -5408,7 +5461,7 @@
           "runtime.safe-cracker.solenoid-test",
           "runtime.safe-cracker.single-lamps"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.matrix-44",
@@ -5434,7 +5487,7 @@
           "runtime.safe-cracker.switch-edges-sweep",
           "runtime.safe-cracker.flipper-coil-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.generic-111",
@@ -5459,7 +5512,7 @@
           "runtime.safe-cracker.switch-edges-sweep",
           "runtime.safe-cracker.flipper-coil-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.generic-113",
@@ -5484,7 +5537,7 @@
           "runtime.safe-cracker.switch-edges-sweep",
           "runtime.safe-cracker.flipper-coil-test"
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "sensors": [
         "switch.generic-115",
@@ -5514,7 +5567,7 @@
       "label": "Big Kick",
       "physical": {
         "assembly_part_number": "A-21034",
-        "notes": "Printed solenoid table entry 01 (High Power, driver Q72, wire Vio-Brn). The BIG KICK coil (AE-24-900, assembly A-21034) of the left kickback beside the left big kick opto (switch 42), which kicks a ball back up the left side. T.4 SOLENOID TEST: the ROM pulses public 1 and prints \"BIG KICK\" with the wires VIO-BRN RED-BRN. Retained script: SolCallBack(1) = \"SolLeftKickBack\" arms the hidden LeftKickBack kicker, which kicks the next ball that enters it. The hidden kicker the callback arms for the left big kick.",
+        "notes": "Printed solenoid table entry 01 (High Power, driver Q72, wire Vio-Brn). The BIG KICK coil (AE-24-900, assembly A-21034) of the left kickback beside the left big kick opto (switch 42), which kicks a ball back up the left side. T.4 SOLENOID TEST: the ROM pulses public 1 and prints \"BIG KICK\" with the wires VIO-BRN RED-BRN. Retained script: SolCallBack(1) = \"SolLeftKickBack\" arms the hidden LeftKickBack kicker, which kicks the next ball that enters it. Placed at the slot through which the coil's arm kicks the ball.",
         "part_number": "AE-24-900"
       },
       "provenance": {
@@ -5532,15 +5585,16 @@
             "id": "device.big-kick.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.safe-cracker-1-0",
-                "drawing-callouts.safe-cracker.2026-10-09"
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
+                "manual.bally.safe-cracker.1996"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.097013,
-            "y": 0.552793
+            "x": 0.098,
+            "y": 0.556
           }
         ],
         "status": "validated"
@@ -5749,7 +5803,7 @@
       "label": "Bank Kick",
       "physical": {
         "assembly_part_number": "A-20923",
-        "notes": "Printed solenoid table entry 05 (High Power, driver Q70, wire Vio-Grn). The BANK KICK coil (AE-23-800) of the Center Loop Kick-Back Assembly A-20923 under the bank kickout (switch 77, TR3 of the underground trough): it kicks the ball out of the bank. The ROM's T.20 TOP TROUGH TEST pulses it while 77 is held ('KICKING BALL FROM EJECT'). T.4 SOLENOID TEST: the ROM pulses public 5 and prints \"BANK KICK\" with the wires VIO-GRN RED-BRN. Retained script: SolCallback(5) = \"SolBankKick\" kicks the ball out of the bank kickout kicker sw77. The bank kickout kicker the callback fires. The factory drawing (Bally_1996_Safe_Cracker_Manual.pdf PDF 117, printed 2-45) ends callout 5's leader 0.147 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed solenoid table entry 05 (High Power, driver Q70, wire Vio-Grn). The BANK KICK coil (AE-23-800) of the Center Loop Kick-Back Assembly A-20923 under the bank kickout (switch 77, TR3 of the underground trough): it kicks the ball out of the bank. The ROM's T.20 TOP TROUGH TEST pulses it while 77 is held ('KICKING BALL FROM EJECT'). T.4 SOLENOID TEST: the ROM pulses public 5 and prints \"BANK KICK\" with the wires VIO-GRN RED-BRN. Retained script: SolCallback(5) = \"SolBankKick\" kicks the ball out of the bank kickout kicker sw77. The coil stands in front of the trough's end under the board on three wired machines, within 0.007 of one place; drawing 2-45 draws it 0.010 from there.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -5768,17 +5822,19 @@
             "id": "device.bank-kick.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.safe-cracker-1-0"
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
+                "manual.bally.safe-cracker.1996"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.539342,
-            "y": 0.364718
+            "x": 0.553,
+            "y": 0.493
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -5870,7 +5926,7 @@
       "label": "Ramp Diverter",
       "physical": {
         "assembly_part_number": "A-20882",
-        "notes": "Printed solenoid table entry 07 (High Power, driver Q69, wire Vio-Blk). The ramp diverter coil (AE-26-1500, Diverter Assembly A-20882) at the ramp; the retained script rotates its diverter and drops a wall that changes the ramp's ball path. The rules light the LOCK shot on the ramp once the flashing drop targets are made, and the lock-up (switches 36, 37) sits at the ramp's far end. T.4 SOLENOID TEST: the ROM pulses public 7 and prints \"RAMP DIVERTOR\" with the wires VIO-BLK RED-BRN. Retained script: SolCallback(7) = \"SolRampDiverter\" rotates the diverter (pDiverter) and drops diverterWall. The ramp diverter primitive's pivot, which the callback rotates. The factory drawing (Bally_1996_Safe_Cracker_Manual.pdf PDF 117, printed 2-45) ends callout 7's leader 0.080 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed solenoid table entry 07 (High Power, driver Q69, wire Vio-Blk). The ramp diverter coil (AE-26-1500, Diverter Assembly A-20882) at the ramp; the retained script rotates its diverter and drops a wall that changes the ramp's ball path. The rules light the LOCK shot on the ramp once the flashing drop targets are made, and the lock-up (switches 36, 37) sits at the ramp's far end. T.4 SOLENOID TEST: the ROM pulses public 7 and prints \"RAMP DIVERTOR\" with the wires VIO-BLK RED-BRN. Retained script: SolCallback(7) = \"SolRampDiverter\" rotates the diverter (pDiverter) and drops diverterWall. The ramp diverter primitive's pivot, which the callback rotates. The factory drawing (Bally_1996_Safe_Cracker_Manual.pdf PDF 117, printed 2-45) ends callout 7's leader 0.081 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
         "part_number": "AE-26-1500"
       },
       "provenance": {
@@ -5878,7 +5934,9 @@
           "manual.bally.safe-cracker.1996",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.safe-cracker-1-0",
-          "runtime.safe-cracker.solenoid-test"
+          "runtime.safe-cracker.solenoid-test",
+          "runtime.safe-cracker.ramp-kickback",
+          "runtime.safe-cracker.ramp-kickback-tnt"
         ],
         "status": "validated"
       },
@@ -5929,7 +5987,7 @@
       "label": "Kickback (Ramp)",
       "physical": {
         "assembly_part_number": "A-20959",
-        "notes": "Printed solenoid table entry 08 (High Power, driver Q65, wire Vio-Gry). The ramp kickback coil (AE-23-800, A-20959) at the right ramp kickback lane (switch 41). T.4 SOLENOID TEST: the ROM pulses public 8 and prints \"KICKBACK (RAMP)\" with the wires VIO-GRY RED-BRN. Retained script: SolCallBack(8) = \"SolRightKickBack\" arms the hidden RightKickBack kicker. The hidden kicker the callback arms for the ramp kickback.",
+        "notes": "Printed solenoid table entry 08 (High Power, driver Q65, wire Vio-Gry). The ramp kickback coil (AE-23-800, A-20959) at the right ramp kickback lane (switch 41). For a time after a multiball starts the ROM fires it when a ball blocks opto 41. T.4 SOLENOID TEST: the ROM pulses public 8 and prints \"KICKBACK (RAMP)\" with the wires VIO-GRY RED-BRN. Retained script: SolCallBack(8) = \"SolRightKickBack\" arms the hidden RightKickBack kicker. The hidden kicker the callback arms for the ramp kickback.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -5937,7 +5995,9 @@
           "manual.bally.safe-cracker.1996",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.safe-cracker-1-0",
-          "runtime.safe-cracker.solenoid-test"
+          "runtime.safe-cracker.solenoid-test",
+          "runtime.safe-cracker.ramp-kickback",
+          "runtime.safe-cracker.ramp-kickback-tnt"
         ],
         "status": "validated"
       },
@@ -5989,7 +6049,7 @@
       "label": "Trough Eject",
       "physical": {
         "assembly_part_number": "A-19963-3",
-        "notes": "Printed solenoid table entry 09 (Low Power, driver Q44, wire Brn-Blk). Ball Trough Assembly A-19963-3 (coil AE-26-1500): kicks the ball over the trough eject opto (31) into the shooter lane. T.4 SOLENOID TEST: the ROM pulses public 9 and prints \"TROUGH EJECT\" with the wires BRN-BLK RED-BLK. Retained script: SolCallback(9) = \"ReleaseBall\" kicks the ball out of trough slot sw32 and pulses switch 31. The trough slot kicker the callback kicks the ball from. The factory drawing (Bally_1996_Safe_Cracker_Manual.pdf PDF 117, printed 2-45) ends callout 9's leader 0.091 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed solenoid table entry 09 (Low Power, driver Q44, wire Brn-Blk). Ball Trough Assembly A-19963-3 (coil AE-26-1500): kicks the ball over the trough eject opto (31) into the shooter lane. T.4 SOLENOID TEST: the ROM pulses public 9 and prints \"TROUGH EJECT\" with the wires BRN-BLK RED-BLK. Retained script: SolCallback(9) = \"ReleaseBall\" kicks the ball out of trough slot sw32 and pulses switch 31. The trough slot kicker the callback kicks the ball from. The factory drawing (Bally_1996_Safe_Cracker_Manual.pdf PDF 117, printed 2-45) ends callout 9's leader 0.090 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
         "part_number": "AE-26-1500"
       },
       "provenance": {
@@ -6353,7 +6413,7 @@
       "label": "Top Left 3-Bank Reset",
       "physical": {
         "assembly_part_number": "A-20892",
-        "notes": "Printed solenoid table entry 15 (Low Power, driver Q41, wire Brn-Vio). The reset coil (AE-26-1200) of the top left 3-bank drop targets (switches 61-63, 3-Bank Drop Target Assembly A-20892). The ROM's T.19 DROP TARGET TEST fires it for the UPPER LEFT BANK. T.4 SOLENOID TEST: the ROM pulses public 15 and prints \"TOP. L. 3 BANK\" with the wires BRN-VIO RED-BLK. Retained script: SolCallback(15) = \"SolUpperLeftTargetsUp\" raises targets t61-t63 and clears 61-63. Projected onto the middle target of the top left bank (61-63) whose targets the callback raises.",
+        "notes": "Printed solenoid table entry 15 (Low Power, driver Q41, wire Brn-Vio). The reset coil (AE-26-1200) of the top left 3-bank drop targets (switches 61-63, 3-Bank Drop Target Assembly A-20892). The ROM's T.19 DROP TARGET TEST fires it for the UPPER LEFT BANK. T.4 SOLENOID TEST: the ROM pulses public 15 and prints \"TOP. L. 3 BANK\" with the wires BRN-VIO RED-BLK. Retained script: SolCallback(15) = \"SolUpperLeftTargetsUp\" raises targets t61-t63 and clears 61-63. The coil is part of the bank under the board; the placement is the middle target of the bank it raises.",
         "part_number": "AE-26-1200"
       },
       "provenance": {
@@ -6372,9 +6432,11 @@
             "id": "device.top-left-3-bank-reset.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.safe-cracker-1-0"
+                "vpx-table.safe-cracker-1-0",
+                "manual.bally.safe-cracker.1996",
+                "drawing-callouts.safe-cracker.2026-10-09"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6382,7 +6444,7 @@
             "y": 0.20102
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -6413,7 +6475,7 @@
       "label": "Top Right 3-Bank Reset",
       "physical": {
         "assembly_part_number": "A-20895",
-        "notes": "Printed solenoid table entry 16 (Low Power, driver Q45, wire Brn-Gry). The reset coil (AE-26-1200) of the top right 3-bank drop targets (switches 64-66, 3-Bank Target Assembly A-20895). The ROM's T.19 DROP TARGET TEST fires it for the UPPER RIGHT BANK. T.4 SOLENOID TEST: the ROM pulses public 16 and prints \"TOP. R. 3 BANK\" with the wires BRN-GRY RED-BLK. Retained script: SolCallback(16) = \"SolUpperRightTargetsUp\" raises targets t64-t66 and clears 64-66. Projected onto the middle target of the top right bank (64-66) whose targets the callback raises.",
+        "notes": "Printed solenoid table entry 16 (Low Power, driver Q45, wire Brn-Gry). The reset coil (AE-26-1200) of the top right 3-bank drop targets (switches 64-66, 3-Bank Target Assembly A-20895). The ROM's T.19 DROP TARGET TEST fires it for the UPPER RIGHT BANK. T.4 SOLENOID TEST: the ROM pulses public 16 and prints \"TOP. R. 3 BANK\" with the wires BRN-GRY RED-BLK. Retained script: SolCallback(16) = \"SolUpperRightTargetsUp\" raises targets t64-t66 and clears 64-66. The coil is part of the bank under the board; the placement is the middle target of the bank it raises.",
         "part_number": "AE-26-1200"
       },
       "provenance": {
@@ -6432,9 +6494,11 @@
             "id": "device.top-right-3-bank-reset.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.safe-cracker-1-0"
+                "vpx-table.safe-cracker-1-0",
+                "manual.bally.safe-cracker.1996",
+                "drawing-callouts.safe-cracker.2026-10-09"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6442,7 +6506,7 @@
             "y": 0.167727
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -6960,7 +7024,7 @@
       "label": "Top Popper Eject",
       "physical": {
         "assembly_part_number": "A-20920",
-        "notes": "Printed solenoid table entry 25 (Gen. Purpose, driver Q16, wire Blu-Grn). The TOP POPPER EJECT coil (AE-27-1200, A-20920) of the top popper (switch 68): it ejects the ball from the popper back onto the playfield. T.4 SOLENOID TEST: the ROM pulses public 25 and prints \"TOP POPPER EJECT\" with the wires BLU-BRN RED-ORN. The ROM's T.4 prints its wires as BLU-BRN RED-ORN where this game's solenoid table and power driver list print Blu-Grn (J109-1). The device and the public address agree, so the colour is a wiring detail; the wiring record follows the game's own two pages. Retained script: SolCallback(25) = \"SolPopperEject\" kicks the ball out of the top popper sw68 onto the playfield. The top popper kicker the callback ejects the ball from. The factory drawing (Bally_1996_Safe_Cracker_Manual.pdf PDF 117, printed 2-45) ends callout 25's leader 0.178 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed solenoid table entry 25 (Gen. Purpose, driver Q16, wire Blu-Grn). The TOP POPPER EJECT coil (AE-27-1200, A-20920) of the top popper (switch 68): it ejects the ball from the popper back onto the playfield. T.4 SOLENOID TEST: the ROM pulses public 25 and prints \"TOP POPPER EJECT\" with the wires BLU-BRN RED-ORN. The ROM's T.4 prints its wires as BLU-BRN RED-ORN where this game's solenoid table and power driver list print Blu-Grn (J109-1). The device and the public address agree, so the colour is a wiring detail; the wiring record follows the game's own two pages. Retained script: SolCallback(25) = \"SolPopperEject\" kicks the ball out of the top popper sw68 onto the playfield. Placed at the slot behind the top popper, where the eject arm reaches the ball; drawing 2-45 ends callout 25 in that slot. The coil itself is drawn 0.12 to the right of it.",
         "part_number": "AE-27-1200"
       },
       "provenance": {
@@ -6978,17 +7042,19 @@
             "id": "device.top-popper-eject.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.safe-cracker-1-0"
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
+                "manual.bally.safe-cracker.1996"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.625659,
-            "y": 0.120542
+            "x": 0.628,
+            "y": 0.099
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -7073,7 +7139,7 @@
       "label": "Bottom Left 3-Bank Reset",
       "physical": {
         "assembly_part_number": "A-20896",
-        "notes": "Printed solenoid table entry 27 (Gen. Purpose, driver Q14, wire Blu-Vio). The reset coil (AE-26-1200) of the bottom left 3-bank drop targets (switches 71-73, 3-Bank Target Assembly A-20896). The ROM's T.19 DROP TARGET TEST fires it for the LOWER LEFT BANK. T.4 SOLENOID TEST: the ROM pulses public 27 and prints \"BOT. L. 3 BANK\" with the wires BLU-ORN RED-ORN. The ROM's T.4 prints its wires as BLU-ORN RED-ORN where this game's solenoid table and power driver list print Blu-Vio (J109-3). The device and the public address agree, so the colour is a wiring detail; the wiring record follows the game's own two pages. Retained script: SolCallback(27) = \"SolLowerLeftTargetsUp\" raises targets t71-t73 and clears 71-73. Projected onto the middle target of the bottom left bank (71-73) whose targets the callback raises.",
+        "notes": "Printed solenoid table entry 27 (Gen. Purpose, driver Q14, wire Blu-Vio). The reset coil (AE-26-1200) of the bottom left 3-bank drop targets (switches 71-73, 3-Bank Target Assembly A-20896). The ROM's T.19 DROP TARGET TEST fires it for the LOWER LEFT BANK. T.4 SOLENOID TEST: the ROM pulses public 27 and prints \"BOT. L. 3 BANK\" with the wires BLU-ORN RED-ORN. The ROM's T.4 prints its wires as BLU-ORN RED-ORN where this game's solenoid table and power driver list print Blu-Vio (J109-3). The device and the public address agree, so the colour is a wiring detail; the wiring record follows the game's own two pages. Retained script: SolCallback(27) = \"SolLowerLeftTargetsUp\" raises targets t71-t73 and clears 71-73. The coil is part of the bank under the board; the placement is the middle target of the bank it raises.",
         "part_number": "AE-26-1200"
       },
       "provenance": {
@@ -7092,9 +7158,11 @@
             "id": "device.bottom-left-3-bank-reset.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.safe-cracker-1-0"
+                "vpx-table.safe-cracker-1-0",
+                "manual.bally.safe-cracker.1996",
+                "drawing-callouts.safe-cracker.2026-10-09"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -7102,7 +7170,7 @@
             "y": 0.516582
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -7133,7 +7201,7 @@
       "label": "Bottom Right 3-Bank Reset",
       "physical": {
         "assembly_part_number": "A-20892",
-        "notes": "Printed solenoid table entry 28 (Gen. Purpose, driver Q13, wire Blu-Gry). The reset coil (AE-26-1200) of the bottom right 3-bank drop targets (switches 74-76, A-20892). The ROM's T.19 DROP TARGET TEST fires it for the LOWER RIGHT BANK. T.4 SOLENOID TEST: the ROM pulses public 28 and prints \"BOT. R. 3 BANK\" with the wires BLU-YEL RED-ORN. The ROM's T.4 prints its wires as BLU-YEL RED-ORN where this game's solenoid table and power driver list print Blu-Gry (J109-4). The device and the public address agree, so the colour is a wiring detail; the wiring record follows the game's own two pages. Retained script: SolCallback(28) = \"SolLowerRightTargetsUp\" raises targets t74-t76 and clears 74-76. Projected onto the middle target of the bottom right bank (74-76) whose targets the callback raises.",
+        "notes": "Printed solenoid table entry 28 (Gen. Purpose, driver Q13, wire Blu-Gry). The reset coil (AE-26-1200) of the bottom right 3-bank drop targets (switches 74-76, A-20892). The ROM's T.19 DROP TARGET TEST fires it for the LOWER RIGHT BANK. T.4 SOLENOID TEST: the ROM pulses public 28 and prints \"BOT. R. 3 BANK\" with the wires BLU-YEL RED-ORN. The ROM's T.4 prints its wires as BLU-YEL RED-ORN where this game's solenoid table and power driver list print Blu-Gry (J109-4). The device and the public address agree, so the colour is a wiring detail; the wiring record follows the game's own two pages. Retained script: SolCallback(28) = \"SolLowerRightTargetsUp\" raises targets t74-t76 and clears 74-76. The coil is part of the bank under the board; the placement is the middle target of the bank it raises.",
         "part_number": "AE-26-1200"
       },
       "provenance": {
@@ -7152,9 +7220,11 @@
             "id": "device.bottom-right-3-bank-reset.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.safe-cracker-1-0"
+                "vpx-table.safe-cracker-1-0",
+                "manual.bally.safe-cracker.1996",
+                "drawing-callouts.safe-cracker.2026-10-09"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -7162,7 +7232,7 @@
             "y": 0.372649
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -7471,7 +7541,7 @@
       "label": "Auto Plunger",
       "physical": {
         "assembly_part_number": "A-21022",
-        "notes": "Printed solenoid table entry 35 (High Power, driver Q81, wire Yel-Gry). The AUTO PLUNGER coil (AE-23-800, Shooter Lane Kicker Assembly A-21022) in the shooter lane, on the upper-left Fliptronic power circuit (printed 'Upr. Lt. Power', Q81, J120-3): it launches the ball from the shooter-lane switch 18. The game also has a manual ball shooter (B-12445). T.4 SOLENOID TEST: the ROM pulses public 35 and prints \"AUTO PLUNGER\" with the wires YEL-GRY RED-GRY. Retained script: SolCallback(35) = \"SolPlunger\" fires the AutoPlunger. The shooter-lane plunger the auto-plunger callback fires (AutoPlunger shares its centre). The factory drawing (Bally_1996_Safe_Cracker_Manual.pdf PDF 117, printed 2-45) ends callout 35's leader 0.110 normalized from it, beyond the 0.07 limit, so this placement stays observed.",
+        "notes": "Printed solenoid table entry 35 (High Power, driver Q81, wire Yel-Gry). The AUTO PLUNGER coil (AE-23-800, Shooter Lane Kicker Assembly A-21022) in the shooter lane, on the upper-left Fliptronic power circuit (printed 'Upr. Lt. Power', Q81, J120-3): it launches the ball from the shooter-lane switch 18. The game also has a manual ball shooter (B-12445). T.4 SOLENOID TEST: the ROM pulses public 35 and prints \"AUTO PLUNGER\" with the wires YEL-GRY RED-GRY. Retained script: SolCallback(35) = \"SolPlunger\" fires the AutoPlunger. Read where drawing 2-45 draws the kicker. The position rests on that one drawing and lies outside the holes that fit it, so it is only observed.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -7489,14 +7559,15 @@
             "id": "device.auto-plunger.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.safe-cracker-1-0"
+                "human-review.safe-cracker.photo-register",
+                "manual.bally.safe-cracker.1996"
               ],
               "status": "observed"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.94032,
-            "y": 0.961134
+            "x": 0.923,
+            "y": 0.853
           }
         ],
         "status": "observed"
@@ -7538,7 +7609,9 @@
           "manual.bally.safe-cracker.1996",
           "pinmame.core.97aa922bf8e4",
           "vpx-script.safe-cracker-1-0",
-          "runtime.safe-cracker.solenoid-test"
+          "runtime.safe-cracker.solenoid-test",
+          "runtime.safe-cracker.ramp-kickback",
+          "runtime.safe-cracker.ramp-kickback-tnt"
         ],
         "status": "validated"
       },
@@ -8276,7 +8349,7 @@
       "label": "Lite Deposit",
       "physical": {
         "assembly_part_number": "A-20887",
-        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 1 (Red-Brown). Lamp Locations description \"Lite Deposit\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 11 alone and names it \"LITE DEPOSIT\" (RED-BRN YEL-BRN).",
+        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 1 (Red-Brown). Lamp Locations description \"Lite Deposit\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 11 alone and names it \"LITE DEPOSIT\" (RED-BRN YEL-BRN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -8295,17 +8368,19 @@
             "id": "lamp.matrix-11.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.513759,
-            "y": 0.618545
+            "x": 0.514,
+            "y": 0.616
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -8337,7 +8412,7 @@
       "label": "Center Timer \"10\"",
       "physical": {
         "assembly_part_number": "A-20887",
-        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 2 (Red-Black). Lamp Locations description \"Center Timer \"10\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 12 alone and names it \"CTR. TIMER \"10\"\" (RED-BLK YEL-BRN).",
+        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 2 (Red-Black). Lamp Locations description \"Center Timer \"10\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 12 alone and names it \"CTR. TIMER \"10\"\" (RED-BLK YEL-BRN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -8356,17 +8431,19 @@
             "id": "lamp.matrix-12.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.585323,
-            "y": 0.561792
+            "x": 0.585,
+            "y": 0.559
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -8398,7 +8475,7 @@
       "label": "Disable Computer",
       "physical": {
         "assembly_part_number": "A-20887",
-        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 3 (Red-Orange). Lamp Locations description \"Disable Computer\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 13 alone and names it \"DISABLE COMPUTER\" (RED-ORN YEL-BRN).",
+        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 3 (Red-Orange). Lamp Locations description \"Disable Computer\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 13 alone and names it \"DISABLE COMPUTER\" (RED-ORN YEL-BRN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -8417,17 +8494,19 @@
             "id": "lamp.matrix-13.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.511252,
-            "y": 0.571482
+            "x": 0.511,
+            "y": 0.569
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -8459,7 +8538,7 @@
       "label": "Center Timer \"5\"",
       "physical": {
         "assembly_part_number": "A-20887",
-        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 4 (Red-Yellow). Lamp Locations description \"Center Timer \"5\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 14 alone and names it \"CTR. TIMER \"5\"\" (RED-YEL YEL-BRN).",
+        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 4 (Red-Yellow). Lamp Locations description \"Center Timer \"5\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 14 alone and names it \"CTR. TIMER \"5\"\" (RED-YEL YEL-BRN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -8478,17 +8557,19 @@
             "id": "lamp.matrix-14.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.532549,
-            "y": 0.53813
+            "x": 0.533,
+            "y": 0.535
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -8520,7 +8601,7 @@
       "label": "Center Timer \"0\"",
       "physical": {
         "assembly_part_number": "A-20887",
-        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 5 (Red-Green). Lamp Locations description \"Center Timer \"0\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 15 alone and names it \"CTR. TIMER \"0\"\" (RED-GRN YEL-BRN).",
+        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 5 (Red-Green). Lamp Locations description \"Center Timer \"0\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 15 alone and names it \"CTR. TIMER \"0\"\" (RED-GRN YEL-BRN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -8539,17 +8620,19 @@
             "id": "lamp.matrix-15.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.461755,
-            "y": 0.529234
+            "x": 0.462,
+            "y": 0.527
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -8581,7 +8664,7 @@
       "label": "Lite Lock",
       "physical": {
         "assembly_part_number": "A-20887",
-        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 6 (Red-Blue). Lamp Locations description \"Lite Lock\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 16 alone and names it \"LITE LOCK\" (RED-BLU YEL-BRN).",
+        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 6 (Red-Blue). Lamp Locations description \"Lite Lock\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 16 alone and names it \"LITE LOCK\" (RED-BLU YEL-BRN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -8600,17 +8683,19 @@
             "id": "lamp.matrix-16.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.412434,
-            "y": 0.57237
+            "x": 0.412,
+            "y": 0.57
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -8642,7 +8727,7 @@
       "label": "Center Timer \"55\"",
       "physical": {
         "assembly_part_number": "A-20887",
-        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 7 (Red-Violet). Lamp Locations description \"Center Timer \"55\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 17 alone and names it \"CTR. TIMER \"55\"\" (RED-VIO YEL-BRN).",
+        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 7 (Red-Violet). Lamp Locations description \"Center Timer \"55\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 17 alone and names it \"CTR. TIMER \"55\"\" (RED-VIO YEL-BRN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -8661,17 +8746,19 @@
             "id": "lamp.matrix-17.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.390436,
-            "y": 0.537907
+            "x": 0.39,
+            "y": 0.535
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -8703,7 +8790,7 @@
       "label": "Center Timer \"50\"",
       "physical": {
         "assembly_part_number": "A-20887",
-        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 8 (Red-Gray). Lamp Locations description \"Center Timer \"50\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 18 alone and names it \"CTR. TIMER \"50\"\" (RED-GRY YEL-BRN).",
+        "notes": "Printed lamp-matrix drive column 1 (Yellow-Brown), return row 8 (Red-Gray). Lamp Locations description \"Center Timer \"50\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 18 alone and names it \"CTR. TIMER \"50\"\" (RED-GRY YEL-BRN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -8722,17 +8809,19 @@
             "id": "lamp.matrix-18.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.338653,
-            "y": 0.561824
+            "x": 0.339,
+            "y": 0.559
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -8764,7 +8853,7 @@
       "label": "Center Timer \"15\"",
       "physical": {
         "assembly_part_number": "A-20887",
-        "notes": "Printed lamp-matrix drive column 2 (Yellow-Red), return row 1 (Red-Brown). Lamp Locations description \"Center Timer \"15\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 21 alone and names it \"CTR. TIMER \"15\"\" (RED-BRN YEL-RED).",
+        "notes": "Printed lamp-matrix drive column 2 (Yellow-Red), return row 1 (Red-Brown). Lamp Locations description \"Center Timer \"15\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 21 alone and names it \"CTR. TIMER \"15\"\" (RED-BRN YEL-RED). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -8783,17 +8872,19 @@
             "id": "lamp.matrix-21.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.604087,
-            "y": 0.594732
+            "x": 0.604,
+            "y": 0.592
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -8825,7 +8916,7 @@
       "label": "Center Timer \"20\"",
       "physical": {
         "assembly_part_number": "A-20887",
-        "notes": "Printed lamp-matrix drive column 2 (Yellow-Red), return row 2 (Red-Black). Lamp Locations description \"Center Timer \"20\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 22 alone and names it \"CTR. TIMER \"20\"\" (RED-BLK YEL-RED).",
+        "notes": "Printed lamp-matrix drive column 2 (Yellow-Red), return row 2 (Red-Black). Lamp Locations description \"Center Timer \"20\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 22 alone and names it \"CTR. TIMER \"20\"\" (RED-BLK YEL-RED). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -8844,17 +8935,19 @@
             "id": "lamp.matrix-22.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.585257,
-            "y": 0.628017
+            "x": 0.585,
+            "y": 0.625
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -8886,7 +8979,7 @@
       "label": "Center Timer \"25\"",
       "physical": {
         "assembly_part_number": "A-20887",
-        "notes": "Printed lamp-matrix drive column 2 (Yellow-Red), return row 3 (Red-Orange). Lamp Locations description \"Center Timer \"25\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 23 alone and names it \"CTR. TIMER \"25\"\" (RED-ORN YEL-RED).",
+        "notes": "Printed lamp-matrix drive column 2 (Yellow-Red), return row 3 (Red-Orange). Lamp Locations description \"Center Timer \"25\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 23 alone and names it \"CTR. TIMER \"25\"\" (RED-ORN YEL-RED). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -8905,17 +8998,19 @@
             "id": "lamp.matrix-23.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.534028,
-            "y": 0.652313
+            "x": 0.534,
+            "y": 0.65
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -8947,7 +9042,7 @@
       "label": "Center Timer \"30\"",
       "physical": {
         "assembly_part_number": "A-20887",
-        "notes": "Printed lamp-matrix drive column 2 (Yellow-Red), return row 4 (Red-Yellow). Lamp Locations description \"Center Timer \"30\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 24 alone and names it \"CTR. TIMER \"30\"\" (RED-YEL YEL-RED).",
+        "notes": "Printed lamp-matrix drive column 2 (Yellow-Red), return row 4 (Red-Yellow). Lamp Locations description \"Center Timer \"30\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 24 alone and names it \"CTR. TIMER \"30\"\" (RED-YEL YEL-RED). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -8966,17 +9061,19 @@
             "id": "lamp.matrix-24.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.462956,
-            "y": 0.661048
+            "x": 0.463,
+            "y": 0.658
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -9008,7 +9105,7 @@
       "label": "Center Timer \"35\"",
       "physical": {
         "assembly_part_number": "A-20887",
-        "notes": "Printed lamp-matrix drive column 2 (Yellow-Red), return row 5 (Red-Green). Lamp Locations description \"Center Timer \"35\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 25 alone and names it \"CTR. TIMER \"35\"\" (RED-GRN YEL-RED).",
+        "notes": "Printed lamp-matrix drive column 2 (Yellow-Red), return row 5 (Red-Green). Lamp Locations description \"Center Timer \"35\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 25 alone and names it \"CTR. TIMER \"35\"\" (RED-GRN YEL-RED). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -9027,17 +9124,19 @@
             "id": "lamp.matrix-25.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.391618,
-            "y": 0.652313
+            "x": 0.392,
+            "y": 0.65
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -9069,7 +9168,7 @@
       "label": "Call Guard",
       "physical": {
         "assembly_part_number": "A-20887",
-        "notes": "Printed lamp-matrix drive column 2 (Yellow-Red), return row 6 (Red-Blue). Lamp Locations description \"Call Guard\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 26 alone and names it \"CALL GUARD\" (RED-BLU YEL-RED).",
+        "notes": "Printed lamp-matrix drive column 2 (Yellow-Red), return row 6 (Red-Blue). Lamp Locations description \"Call Guard\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 26 alone and names it \"CALL GUARD\" (RED-BLU YEL-RED). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -9088,17 +9187,19 @@
             "id": "lamp.matrix-26.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.412365,
-            "y": 0.618016
+            "x": 0.412,
+            "y": 0.615
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -9130,7 +9231,7 @@
       "label": "Center Timer \"45\"",
       "physical": {
         "assembly_part_number": "A-20887",
-        "notes": "Printed lamp-matrix drive column 2 (Yellow-Red), return row 7 (Red-Violet). Lamp Locations description \"Center Timer \"45\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 27 alone and names it \"CTR. TIMER \"45\"\" (RED-VIO YEL-RED). The retained v1.0 script binds lamp 27 to the light named l28 (NFadeL 27, l28 and NFadeL 28, l27); the later v2.0.0 script's change log says the manual picture had the inserts for 27 and 28 reversed while the written numbers were correct. The retained script binds lamp 27 to the light named l28 (NFadeL 27, l28); the placement is that light.",
+        "notes": "Printed lamp-matrix drive column 2 (Yellow-Red), return row 7 (Red-Violet). Lamp Locations description \"Center Timer \"45\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 27 alone and names it \"CTR. TIMER \"45\"\" (RED-VIO YEL-RED). The retained v1.0 script binds lamp 27 to the light named l28 (NFadeL 27, l28 and NFadeL 28, l27); the later v2.0.0 script's change log says the manual picture had the inserts for 27 and 28 reversed while the written numbers were correct. The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -9149,17 +9250,19 @@
             "id": "lamp.matrix-27.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.318736,
-            "y": 0.595021
+            "x": 0.319,
+            "y": 0.592
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -9191,7 +9294,7 @@
       "label": "Center Timer \"40\"",
       "physical": {
         "assembly_part_number": "A-20887",
-        "notes": "Printed lamp-matrix drive column 2 (Yellow-Red), return row 8 (Red-Gray). Lamp Locations description \"Center Timer \"40\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 28 alone and names it \"CTR. TIMER \"40\"\" (RED-GRY YEL-RED). The retained v1.0 script binds lamp 28 to the light named l27 (NFadeL 27, l28 and NFadeL 28, l27); the later v2.0.0 script's change log says the manual picture had the inserts for 27 and 28 reversed while the written numbers were correct. The retained script binds lamp 28 to the light named l27 (NFadeL 28, l27); the placement is that light.",
+        "notes": "Printed lamp-matrix drive column 2 (Yellow-Red), return row 8 (Red-Gray). Lamp Locations description \"Center Timer \"40\"\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 28 alone and names it \"CTR. TIMER \"40\"\" (RED-GRY YEL-RED). The retained v1.0 script binds lamp 28 to the light named l27 (NFadeL 27, l28 and NFadeL 28, l27); the later v2.0.0 script's change log says the manual picture had the inserts for 27 and 28 reversed while the written numbers were correct. The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -9210,17 +9313,19 @@
             "id": "lamp.matrix-28.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.339015,
-            "y": 0.627973
+            "x": 0.339,
+            "y": 0.625
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -9252,7 +9357,7 @@
       "label": "Armor Car-Cellar",
       "physical": {
         "assembly_part_number": "A-20886",
-        "notes": "Printed lamp-matrix drive column 3 (Yellow-Orange), return row 1 (Red-Brown). Lamp Locations description \"Armor Car-Cellar\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 31 alone and names it \"ARMOR CAR-CELLAR\" (RED-BRN YEL-ORN).",
+        "notes": "Printed lamp-matrix drive column 3 (Yellow-Orange), return row 1 (Red-Brown). Lamp Locations description \"Armor Car-Cellar\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 31 alone and names it \"ARMOR CAR-CELLAR\" (RED-BRN YEL-ORN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -9271,17 +9376,19 @@
             "id": "lamp.matrix-31.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.557435,
-            "y": 0.725631
+            "x": 0.557,
+            "y": 0.723
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -9313,7 +9420,7 @@
       "label": "Armor Car-Roof",
       "physical": {
         "assembly_part_number": "A-20886",
-        "notes": "Printed lamp-matrix drive column 3 (Yellow-Orange), return row 2 (Red-Black). Lamp Locations description \"Armor Car-Roof\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 32 alone and names it \"ARMOR CAR-ROOF\" (RED-BLK YEL-ORN).",
+        "notes": "Printed lamp-matrix drive column 3 (Yellow-Orange), return row 2 (Red-Black). Lamp Locations description \"Armor Car-Roof\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 32 alone and names it \"ARMOR CAR-ROOF\" (RED-BLK YEL-ORN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -9332,17 +9439,19 @@
             "id": "lamp.matrix-32.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.464347,
-            "y": 0.729003
+            "x": 0.464,
+            "y": 0.726
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -9374,7 +9483,7 @@
       "label": "Armor Car-Main",
       "physical": {
         "assembly_part_number": "A-20886",
-        "notes": "Printed lamp-matrix drive column 3 (Yellow-Orange), return row 3 (Red-Orange). Lamp Locations description \"Armor Car-Main\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 33 alone and names it \"ARMOR CAR-MAIN\" (RED-ORN YEL-ORN).",
+        "notes": "Printed lamp-matrix drive column 3 (Yellow-Orange), return row 3 (Red-Orange). Lamp Locations description \"Armor Car-Main\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 33 alone and names it \"ARMOR CAR-MAIN\" (RED-ORN YEL-ORN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -9393,17 +9502,19 @@
             "id": "lamp.matrix-33.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.377864,
-            "y": 0.725085
+            "x": 0.378,
+            "y": 0.722
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -9435,7 +9546,7 @@
       "label": "Bonus 2X",
       "physical": {
         "assembly_part_number": "A-20886",
-        "notes": "Printed lamp-matrix drive column 3 (Yellow-Orange), return row 4 (Red-Yellow). Lamp Locations description \"Bonus 2X\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 34 alone and names it \"BONUS 2X\" (RED-YEL YEL-ORN).",
+        "notes": "Printed lamp-matrix drive column 3 (Yellow-Orange), return row 4 (Red-Yellow). Lamp Locations description \"Bonus 2X\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 34 alone and names it \"BONUS 2X\" (RED-YEL YEL-ORN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -9454,17 +9565,19 @@
             "id": "lamp.matrix-34.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.323179,
-            "y": 0.760105
+            "x": 0.323,
+            "y": 0.757
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -9496,7 +9609,7 @@
       "label": "(A)LARM Standup",
       "physical": {
         "assembly_part_number": "A-20888",
-        "notes": "Printed lamp-matrix drive column 3 (Yellow-Orange), return row 5 (Red-Green). Lamp Locations description \"(A)LARM Standup\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 35 alone and names it \"(A)LARM STANDUP\" (RED-GRN YEL-ORN).",
+        "notes": "Printed lamp-matrix drive column 3 (Yellow-Orange), return row 5 (Red-Green). Lamp Locations description \"(A)LARM Standup\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 35 alone and names it \"(A)LARM STANDUP\" (RED-GRN YEL-ORN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -9515,17 +9628,19 @@
             "id": "lamp.matrix-35.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.193578,
-            "y": 0.340078
+            "x": 0.194,
+            "y": 0.337
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -9557,7 +9672,7 @@
       "label": "ATM Card",
       "physical": {
         "assembly_part_number": "A-20888",
-        "notes": "Printed lamp-matrix drive column 3 (Yellow-Orange), return row 6 (Red-Blue). Lamp Locations description \"ATM Card\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 36 alone and names it \"ATM CARD\" (RED-BLU YEL-ORN).",
+        "notes": "Printed lamp-matrix drive column 3 (Yellow-Orange), return row 6 (Red-Blue). Lamp Locations description \"ATM Card\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 36 alone and names it \"ATM CARD\" (RED-BLU YEL-ORN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -9576,17 +9691,19 @@
             "id": "lamp.matrix-36.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.251591,
-            "y": 0.324634
+            "x": 0.252,
+            "y": 0.322
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -9618,7 +9735,7 @@
       "label": "A(L)ARM Standup",
       "physical": {
         "assembly_part_number": "A-20888",
-        "notes": "Printed lamp-matrix drive column 3 (Yellow-Orange), return row 7 (Red-Violet). Lamp Locations description \"A(L)ARM Standup\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 37 alone and names it \"A(L)ARM STANDUP\" (RED-VIO YEL-ORN).",
+        "notes": "Printed lamp-matrix drive column 3 (Yellow-Orange), return row 7 (Red-Violet). Lamp Locations description \"A(L)ARM Standup\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 37 alone and names it \"A(L)ARM STANDUP\" (RED-VIO YEL-ORN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -9637,17 +9754,19 @@
             "id": "lamp.matrix-37.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.315036,
-            "y": 0.315441
+            "x": 0.315,
+            "y": 0.313
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -9679,7 +9798,7 @@
       "label": "Ramp Jackpot",
       "physical": {
         "assembly_part_number": "A-20888",
-        "notes": "Printed lamp-matrix drive column 3 (Yellow-Orange), return row 8 (Red-Gray). Lamp Locations description \"Ramp Jackpot\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 38 alone and names it \"RAMP JACKPOT\" (RED-GRY YEL-ORN).",
+        "notes": "Printed lamp-matrix drive column 3 (Yellow-Orange), return row 8 (Red-Gray). Lamp Locations description \"Ramp Jackpot\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 38 alone and names it \"RAMP JACKPOT\" (RED-GRY YEL-ORN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -9698,17 +9817,19 @@
             "id": "lamp.matrix-38.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.392011,
-            "y": 0.294884
+            "x": 0.392,
+            "y": 0.292
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -9740,7 +9861,7 @@
       "label": "Bonus 5X + Outlane",
       "physical": {
         "assembly_part_number": "A-20886",
-        "notes": "Printed lamp-matrix drive column 4 (Yellow-Black), return row 1 (Red-Brown). Lamp Locations description \"Bonus 5X + Outlane\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 41 alone and names it \"BONUS 5X+OUTLANE\" (RED-BRN YEL-BLK).",
+        "notes": "Printed lamp-matrix drive column 4 (Yellow-Black), return row 1 (Red-Brown). Lamp Locations description \"Bonus 5X + Outlane\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 41 alone and names it \"BONUS 5X+OUTLANE\" (RED-BRN YEL-BLK). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -9759,17 +9880,19 @@
             "id": "lamp.matrix-41.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.606694,
-            "y": 0.760498
+            "x": 0.607,
+            "y": 0.758
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -9801,7 +9924,7 @@
       "label": "Bonus 5X",
       "physical": {
         "assembly_part_number": "A-20886",
-        "notes": "Printed lamp-matrix drive column 4 (Yellow-Black), return row 2 (Red-Black). Lamp Locations description \"Bonus 5X\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 42 alone and names it \"BONUS 5X\" (RED-BLK YEL-BLK).",
+        "notes": "Printed lamp-matrix drive column 4 (Yellow-Black), return row 2 (Red-Black). Lamp Locations description \"Bonus 5X\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 42 alone and names it \"BONUS 5X\" (RED-BLK YEL-BLK). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -9820,17 +9943,19 @@
             "id": "lamp.matrix-42.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.535035,
-            "y": 0.777106
+            "x": 0.535,
+            "y": 0.774
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -9862,7 +9987,7 @@
       "label": "Bonus 4X",
       "physical": {
         "assembly_part_number": "A-20886",
-        "notes": "Printed lamp-matrix drive column 4 (Yellow-Black), return row 3 (Red-Orange). Lamp Locations description \"Bonus 4X\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 43 alone and names it \"BONUS 4X\" (RED-ORN YEL-BLK).",
+        "notes": "Printed lamp-matrix drive column 4 (Yellow-Black), return row 3 (Red-Orange). Lamp Locations description \"Bonus 4X\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 43 alone and names it \"BONUS 4X\" (RED-ORN YEL-BLK). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -9881,17 +10006,19 @@
             "id": "lamp.matrix-43.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.464567,
-            "y": 0.781123
+            "x": 0.465,
+            "y": 0.778
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -9923,7 +10050,7 @@
       "label": "Bonus 3X",
       "physical": {
         "assembly_part_number": "A-20886",
-        "notes": "Printed lamp-matrix drive column 4 (Yellow-Black), return row 4 (Red-Yellow). Lamp Locations description \"Bonus 3X\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 44 alone and names it \"BONUS 3X\" (RED-YEL YEL-BLK).",
+        "notes": "Printed lamp-matrix drive column 4 (Yellow-Black), return row 4 (Red-Yellow). Lamp Locations description \"Bonus 3X\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 44 alone and names it \"BONUS 3X\" (RED-YEL YEL-BLK). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -9942,17 +10069,19 @@
             "id": "lamp.matrix-44.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.394446,
-            "y": 0.775645
+            "x": 0.394,
+            "y": 0.773
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -9984,7 +10113,7 @@
       "label": "Ramp Lock",
       "physical": {
         "assembly_part_number": "A-17807",
-        "notes": "Printed lamp-matrix drive column 4 (Yellow-Black), return row 5 (Red-Green). Lamp Locations description \"Ramp Lock\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 45 alone and names it \"RAMP LOCK\" (RED-GRN YEL-BLK).",
+        "notes": "Printed lamp-matrix drive column 4 (Yellow-Black), return row 5 (Red-Green). Lamp Locations description \"Ramp Lock\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 45 alone and names it \"RAMP LOCK\" (RED-GRN YEL-BLK). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -10003,17 +10132,19 @@
             "id": "lamp.matrix-45.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.406906,
-            "y": 0.344188
+            "x": 0.407,
+            "y": 0.341
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -10045,7 +10176,7 @@
       "label": "AL(A)RM Standup",
       "physical": {
         "assembly_part_number": "A-17835",
-        "notes": "Printed lamp-matrix drive column 4 (Yellow-Black), return row 6 (Red-Blue). Lamp Locations description \"AL(A)RM Standup\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 46 alone and names it \"AL(A)RM STANDUP\" (RED-BLU YEL-BLK).",
+        "notes": "Printed lamp-matrix drive column 4 (Yellow-Black), return row 6 (Red-Blue). Lamp Locations description \"AL(A)RM Standup\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 46 alone and names it \"AL(A)RM STANDUP\" (RED-BLU YEL-BLK). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -10064,17 +10195,19 @@
             "id": "lamp.matrix-46.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.586012,
-            "y": 0.413823
+            "x": 0.586,
+            "y": 0.411
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -10106,7 +10239,7 @@
       "label": "ALA(R)M Standup",
       "physical": {
         "assembly_part_number": "A-17835",
-        "notes": "Printed lamp-matrix drive column 4 (Yellow-Black), return row 7 (Red-Violet). Lamp Locations description \"ALA(R)M Standup\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 47 alone and names it \"ALA(R)M STANDUP\" (RED-VIO YEL-BLK).",
+        "notes": "Printed lamp-matrix drive column 4 (Yellow-Black), return row 7 (Red-Violet). Lamp Locations description \"ALA(R)M Standup\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 47 alone and names it \"ALA(R)M STANDUP\" (RED-VIO YEL-BLK). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -10125,17 +10258,19 @@
             "id": "lamp.matrix-47.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.672131,
-            "y": 0.44968
+            "x": 0.672,
+            "y": 0.447
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -10167,7 +10302,7 @@
       "label": "ALAR(M) Standup",
       "physical": {
         "assembly_part_number": "A-17835",
-        "notes": "Printed lamp-matrix drive column 4 (Yellow-Black), return row 8 (Red-Gray). Lamp Locations description \"ALAR(M) Standup\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 48 alone and names it \"ALAR(M) STANDUP\" (RED-GRY YEL-BLK).",
+        "notes": "Printed lamp-matrix drive column 4 (Yellow-Black), return row 8 (Red-Gray). Lamp Locations description \"ALAR(M) Standup\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 48 alone and names it \"ALAR(M) STANDUP\" (RED-GRY YEL-BLK). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -10186,17 +10321,19 @@
             "id": "lamp.matrix-48.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.672102,
-            "y": 0.48372
+            "x": 0.672,
+            "y": 0.481
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -10228,7 +10365,7 @@
       "label": "Wheel Arrow",
       "physical": {
         "assembly_part_number": "A-20888",
-        "notes": "Printed lamp-matrix drive column 5 (Yellow-Green), return row 1 (Red-Brown). Lamp Locations description \"Wheel Arrow\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 51 alone and names it \"WHEEL ARROW\" (RED-BRN YEL-GRN).",
+        "notes": "Printed lamp-matrix drive column 5 (Yellow-Green), return row 1 (Red-Brown). Lamp Locations description \"Wheel Arrow\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 51 alone and names it \"WHEEL ARROW\" (RED-BRN YEL-GRN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -10247,17 +10384,19 @@
             "id": "lamp.matrix-51.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.322898,
-            "y": 0.453129
+            "x": 0.323,
+            "y": 0.45
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -10289,7 +10428,7 @@
       "label": "Lite Outlanes",
       "physical": {
         "assembly_part_number": "A-20888",
-        "notes": "Printed lamp-matrix drive column 5 (Yellow-Green), return row 2 (Red-Black). Lamp Locations description \"Lite Outlanes\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 52 alone and names it \"LITE OUTLANES\" (RED-BLK YEL-GRN).",
+        "notes": "Printed lamp-matrix drive column 5 (Yellow-Green), return row 2 (Red-Black). Lamp Locations description \"Lite Outlanes\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 52 alone and names it \"LITE OUTLANES\" (RED-BLK YEL-GRN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -10308,17 +10447,19 @@
             "id": "lamp.matrix-52.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.309959,
-            "y": 0.424742
+            "x": 0.31,
+            "y": 0.422
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -10350,7 +10491,7 @@
       "label": "Invisible Code",
       "physical": {
         "assembly_part_number": "A-20888",
-        "notes": "Printed lamp-matrix drive column 5 (Yellow-Green), return row 3 (Red-Orange). Lamp Locations description \"Invisible Code\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 53 alone and names it \"VAULT LETTER\" (RED-ORN YEL-GRN). The manual's matrix and list print INVISIBLE CODE where the 1.8 ROM names it VAULT LETTER.",
+        "notes": "Printed lamp-matrix drive column 5 (Yellow-Green), return row 3 (Red-Orange). Lamp Locations description \"Invisible Code\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 53 alone and names it \"VAULT LETTER\" (RED-ORN YEL-GRN). The manual's matrix and list print INVISIBLE CODE where the 1.8 ROM names it VAULT LETTER. The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -10369,17 +10510,19 @@
             "id": "lamp.matrix-53.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.294821,
-            "y": 0.399989
+            "x": 0.295,
+            "y": 0.397
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -10411,7 +10554,7 @@
       "label": "Explosives",
       "physical": {
         "assembly_part_number": "A-20888",
-        "notes": "Printed lamp-matrix drive column 5 (Yellow-Green), return row 4 (Red-Yellow). Lamp Locations description \"Explosives\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 54 alone and names it \"EXPLOSIVES\" (RED-YEL YEL-GRN).",
+        "notes": "Printed lamp-matrix drive column 5 (Yellow-Green), return row 4 (Red-Yellow). Lamp Locations description \"Explosives\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 54 alone and names it \"EXPLOSIVES\" (RED-YEL YEL-GRN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -10430,17 +10573,19 @@
             "id": "lamp.matrix-54.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.280346,
-            "y": 0.374182
+            "x": 0.28,
+            "y": 0.371
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -10472,7 +10617,7 @@
       "label": "Note To Teller",
       "physical": {
         "assembly_part_number": "A-20888",
-        "notes": "Printed lamp-matrix drive column 5 (Yellow-Green), return row 5 (Red-Green). Lamp Locations description \"Note to Teller\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 55 alone and names it \"NOTE TO TELLER\" (RED-GRN YEL-GRN).",
+        "notes": "Printed lamp-matrix drive column 5 (Yellow-Green), return row 5 (Red-Green). Lamp Locations description \"Note to Teller\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 55 alone and names it \"NOTE TO TELLER\" (RED-GRN YEL-GRN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -10491,17 +10636,19 @@
             "id": "lamp.matrix-55.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.265754,
-            "y": 0.349836
+            "x": 0.266,
+            "y": 0.347
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -10533,7 +10680,7 @@
       "label": "Top Left Lane",
       "physical": {
         "assembly_part_number": "A-17835",
-        "notes": "Printed lamp-matrix drive column 5 (Yellow-Green), return row 6 (Red-Blue). Lamp Locations description \"Top Left Lane\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 56 alone and names it \"TOP LEFT LANE\" (RED-BLU YEL-GRN).",
+        "notes": "Printed lamp-matrix drive column 5 (Yellow-Green), return row 6 (Red-Blue). Lamp Locations description \"Top Left Lane\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 56 alone and names it \"TOP LEFT LANE\" (RED-BLU YEL-GRN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -10552,17 +10699,19 @@
             "id": "lamp.matrix-56.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.505424,
-            "y": 0.050516
+            "x": 0.505,
+            "y": 0.048
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -10594,7 +10743,7 @@
       "label": "Top Middle Lane",
       "physical": {
         "assembly_part_number": "A-17807",
-        "notes": "Printed lamp-matrix drive column 5 (Yellow-Green), return row 7 (Red-Violet). Lamp Locations description \"Top Middle Lane\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 57 alone and names it \"TOP MIDDLE LANE\" (RED-VIO YEL-GRN).",
+        "notes": "Printed lamp-matrix drive column 5 (Yellow-Green), return row 7 (Red-Violet). Lamp Locations description \"Top Middle Lane\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 57 alone and names it \"TOP MIDDLE LANE\" (RED-VIO YEL-GRN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -10613,17 +10762,19 @@
             "id": "lamp.matrix-57.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.623475,
-            "y": 0.036919
+            "x": 0.623,
+            "y": 0.034
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -10655,7 +10806,7 @@
       "label": "Top Right Lane",
       "physical": {
         "assembly_part_number": "A-17835",
-        "notes": "Printed lamp-matrix drive column 5 (Yellow-Green), return row 8 (Red-Gray). Lamp Locations description \"Top Right Lane\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 58 alone and names it \"TOP RIGHT LANE\" (RED-GRY YEL-GRN).",
+        "notes": "Printed lamp-matrix drive column 5 (Yellow-Green), return row 8 (Red-Gray). Lamp Locations description \"Top Right Lane\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 58 alone and names it \"TOP RIGHT LANE\" (RED-GRY YEL-GRN). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -10674,17 +10825,19 @@
             "id": "lamp.matrix-58.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.745651,
-            "y": 0.051026
+            "x": 0.746,
+            "y": 0.048
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -10716,7 +10869,7 @@
       "label": "Top Right 3-Bank Top",
       "physical": {
         "assembly_part_number": "A-17835",
-        "notes": "Printed lamp-matrix drive column 6 (Yellow-Blue), return row 1 (Red-Brown). Lamp Locations description \"Top Right 3-Bank Top\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 61 alone and names it \"TR. 3BANK TOP\" (RED-BRN YEL-BLU). The ROM's T.19 DROP TARGET TEST flashes it for the UPPER RIGHT BANK, whose target switches are 64-66.",
+        "notes": "Printed lamp-matrix drive column 6 (Yellow-Blue), return row 1 (Red-Brown). Lamp Locations description \"Top Right 3-Bank Top\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 61 alone and names it \"TR. 3BANK TOP\" (RED-BRN YEL-BLU). The ROM's T.19 DROP TARGET TEST flashes it for the UPPER RIGHT BANK, whose target switches are 64-66. The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -10735,17 +10888,19 @@
             "id": "lamp.matrix-61.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.742563,
-            "y": 0.159181
+            "x": 0.743,
+            "y": 0.156
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -10777,7 +10932,7 @@
       "label": "Top Right 3-Bank Middle",
       "physical": {
         "assembly_part_number": "A-17807",
-        "notes": "Printed lamp-matrix drive column 6 (Yellow-Blue), return row 2 (Red-Black). Lamp Locations description \"Top Right 3-Bank Middle\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 62 alone and names it \"TR. 3BANK MIDDLE\" (RED-BLK YEL-BLU). The ROM's T.19 DROP TARGET TEST flashes it for the UPPER RIGHT BANK, whose target switches are 64-66.",
+        "notes": "Printed lamp-matrix drive column 6 (Yellow-Blue), return row 2 (Red-Black). Lamp Locations description \"Top Right 3-Bank Middle\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 62 alone and names it \"TR. 3BANK MIDDLE\" (RED-BLK YEL-BLU). The ROM's T.19 DROP TARGET TEST flashes it for the UPPER RIGHT BANK, whose target switches are 64-66. The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -10796,17 +10951,19 @@
             "id": "lamp.matrix-62.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.777423,
-            "y": 0.186762
+            "x": 0.777,
+            "y": 0.184
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -10838,7 +10995,7 @@
       "label": "Top Right 3-Bank Bottom",
       "physical": {
         "assembly_part_number": "A-17835",
-        "notes": "Printed lamp-matrix drive column 6 (Yellow-Blue), return row 3 (Red-Orange). Lamp Locations description \"Top Right 3-Bank Bottom\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 63 alone and names it \"TR. 3BANK BOTTOM\" (RED-ORN YEL-BLU). The ROM's T.19 DROP TARGET TEST flashes it for the UPPER RIGHT BANK, whose target switches are 64-66.",
+        "notes": "Printed lamp-matrix drive column 6 (Yellow-Blue), return row 3 (Red-Orange). Lamp Locations description \"Top Right 3-Bank Bottom\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 63 alone and names it \"TR. 3BANK BOTTOM\" (RED-ORN YEL-BLU). The ROM's T.19 DROP TARGET TEST flashes it for the UPPER RIGHT BANK, whose target switches are 64-66. The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -10857,17 +11014,19 @@
             "id": "lamp.matrix-63.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.811994,
-            "y": 0.215386
+            "x": 0.812,
+            "y": 0.213
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -10899,7 +11058,7 @@
       "label": "Top Left 3-Bank Top",
       "physical": {
         "assembly_part_number": "A-17835",
-        "notes": "Printed lamp-matrix drive column 6 (Yellow-Blue), return row 4 (Red-Yellow). Lamp Locations description \"Top Left 3-Bank Top\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 64 alone and names it \"TL. 3BANK TOP\" (RED-YEL YEL-BLU). The ROM's T.19 DROP TARGET TEST flashes it for the UPPER LEFT BANK, whose target switches are 61-63.",
+        "notes": "Printed lamp-matrix drive column 6 (Yellow-Blue), return row 4 (Red-Yellow). Lamp Locations description \"Top Left 3-Bank Top\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 64 alone and names it \"TL. 3BANK TOP\" (RED-YEL YEL-BLU). The ROM's T.19 DROP TARGET TEST flashes it for the UPPER LEFT BANK, whose target switches are 61-63. The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -10918,17 +11077,19 @@
             "id": "lamp.matrix-64.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.584775,
-            "y": 0.179192
+            "x": 0.585,
+            "y": 0.176
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -10960,7 +11121,7 @@
       "label": "Top Left 3-Bank Middle",
       "physical": {
         "assembly_part_number": "A-17807",
-        "notes": "Printed lamp-matrix drive column 6 (Yellow-Blue), return row 5 (Red-Green). Lamp Locations description \"Top Left 3-Bank Middle\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 65 alone and names it \"TL. 3BANK MIDDLE\" (RED-GRN YEL-BLU). The ROM's T.19 DROP TARGET TEST flashes it for the UPPER LEFT BANK, whose target switches are 61-63.",
+        "notes": "Printed lamp-matrix drive column 6 (Yellow-Blue), return row 5 (Red-Green). Lamp Locations description \"Top Left 3-Bank Middle\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 65 alone and names it \"TL. 3BANK MIDDLE\" (RED-GRN YEL-BLU). The ROM's T.19 DROP TARGET TEST flashes it for the UPPER LEFT BANK, whose target switches are 61-63. The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -10979,17 +11140,19 @@
             "id": "lamp.matrix-65.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.57029,
-            "y": 0.211479
+            "x": 0.57,
+            "y": 0.209
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -11021,7 +11184,7 @@
       "label": "Top Left 3-Bank Bottom",
       "physical": {
         "assembly_part_number": "A-17835",
-        "notes": "Printed lamp-matrix drive column 6 (Yellow-Blue), return row 6 (Red-Blue). Lamp Locations description \"Top Left 3-Bank Bottom\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 66 alone and names it \"TL. 3BANK BOTTOM\" (RED-BLU YEL-BLU). The ROM's T.19 DROP TARGET TEST flashes it for the UPPER LEFT BANK, whose target switches are 61-63.",
+        "notes": "Printed lamp-matrix drive column 6 (Yellow-Blue), return row 6 (Red-Blue). Lamp Locations description \"Top Left 3-Bank Bottom\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 66 alone and names it \"TL. 3BANK BOTTOM\" (RED-BLU YEL-BLU). The ROM's T.19 DROP TARGET TEST flashes it for the UPPER LEFT BANK, whose target switches are 61-63. The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -11040,17 +11203,19 @@
             "id": "lamp.matrix-66.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.554719,
-            "y": 0.241923
+            "x": 0.555,
+            "y": 0.239
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -11082,7 +11247,7 @@
       "label": "Right \"Extra Time\"",
       "physical": {
         "assembly_part_number": "A-17835",
-        "notes": "Printed lamp-matrix drive column 6 (Yellow-Blue), return row 7 (Red-Violet). Lamp Locations description \"Right \"Extra Time\"\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 67 alone and names it \"RT. \"EXTRA TIME\"\" (RED-VIO YEL-BLU).",
+        "notes": "Printed lamp-matrix drive column 6 (Yellow-Blue), return row 7 (Red-Violet). Lamp Locations description \"Right \"Extra Time\"\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 67 alone and names it \"RT. \"EXTRA TIME\"\" (RED-VIO YEL-BLU). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -11101,17 +11266,19 @@
             "id": "lamp.matrix-67.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.863028,
-            "y": 0.666752
+            "x": 0.863,
+            "y": 0.664
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -11143,7 +11310,7 @@
       "label": "Right Return",
       "physical": {
         "assembly_part_number": "A-17835",
-        "notes": "Printed lamp-matrix drive column 6 (Yellow-Blue), return row 8 (Red-Gray). Lamp Locations description \"Right Return\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 68 alone and names it \"RIGHT RETURN\" (RED-GRY YEL-BLU).",
+        "notes": "Printed lamp-matrix drive column 6 (Yellow-Blue), return row 8 (Red-Gray). Lamp Locations description \"Right Return\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 68 alone and names it \"RIGHT RETURN\" (RED-GRY YEL-BLU). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -11162,17 +11329,19 @@
             "id": "lamp.matrix-68.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.775613,
-            "y": 0.61968
+            "x": 0.776,
+            "y": 0.617
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -11204,7 +11373,7 @@
       "label": "Bottom Right 3-Bank Top",
       "physical": {
         "assembly_part_number": "A-17835",
-        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 1 (Red-Brown). Lamp Locations description \"Bottom Right 3-Bank Top\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 71 alone and names it \"BR. 3BANK TOP\" (RED-BRN YEL-VIO). The ROM's T.19 DROP TARGET TEST flashes it for the LOWER RIGHT BANK, whose target switches are 74-76.",
+        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 1 (Red-Brown). Lamp Locations description \"Bottom Right 3-Bank Top\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 71 alone and names it \"BR. 3BANK TOP\" (RED-BRN YEL-VIO). The ROM's T.19 DROP TARGET TEST flashes it for the LOWER RIGHT BANK, whose target switches are 74-76. The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -11223,17 +11392,19 @@
             "id": "lamp.matrix-71.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.683968,
-            "y": 0.343634
+            "x": 0.684,
+            "y": 0.341
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -11265,7 +11436,7 @@
       "label": "Bottom Right 3-Bank Middle",
       "physical": {
         "assembly_part_number": "A-17807",
-        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 2 (Red-Black). Lamp Locations description \"Bottom Right 3-Bank Middle\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 72 alone and names it \"BR. 3BANK MIDDLE\" (RED-BLK YEL-VIO). The ROM's T.19 DROP TARGET TEST flashes it for the LOWER RIGHT BANK, whose target switches are 74-76.",
+        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 2 (Red-Black). Lamp Locations description \"Bottom Right 3-Bank Middle\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 72 alone and names it \"BR. 3BANK MIDDLE\" (RED-BLK YEL-VIO). The ROM's T.19 DROP TARGET TEST flashes it for the LOWER RIGHT BANK, whose target switches are 74-76. The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -11284,17 +11455,19 @@
             "id": "lamp.matrix-72.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.675616,
-            "y": 0.37456
+            "x": 0.676,
+            "y": 0.372
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -11326,7 +11499,7 @@
       "label": "Bottom Right 3-Bank Bottom",
       "physical": {
         "assembly_part_number": "A-17835",
-        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 3 (Red-Orange). Lamp Locations description \"Bottom Right 3-Bank Bottom\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 73 alone and names it \"BR. 3BANK BOTTOM\" (RED-ORN YEL-VIO). The ROM's T.19 DROP TARGET TEST flashes it for the LOWER RIGHT BANK, whose target switches are 74-76.",
+        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 3 (Red-Orange). Lamp Locations description \"Bottom Right 3-Bank Bottom\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 73 alone and names it \"BR. 3BANK BOTTOM\" (RED-ORN YEL-VIO). The ROM's T.19 DROP TARGET TEST flashes it for the LOWER RIGHT BANK, whose target switches are 74-76. The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -11345,17 +11518,19 @@
             "id": "lamp.matrix-73.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.667672,
-            "y": 0.407078
+            "x": 0.668,
+            "y": 0.404
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -11387,7 +11562,7 @@
       "label": "Bottom Left 3-Bank Top",
       "physical": {
         "assembly_part_number": "A-17835",
-        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 4 (Red-Yellow). Lamp Locations description \"Bottom Left 3-Bank Top\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 74 alone and names it \"BL. 3BANK TOP\" (RED-YEL YEL-VIO). The ROM's T.19 DROP TARGET TEST flashes it for the LOWER LEFT BANK, whose target switches are 71-73.",
+        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 4 (Red-Yellow). Lamp Locations description \"Bottom Left 3-Bank Top\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 74 alone and names it \"BL. 3BANK TOP\" (RED-YEL YEL-VIO). The ROM's T.19 DROP TARGET TEST flashes it for the LOWER LEFT BANK, whose target switches are 71-73. The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -11406,17 +11581,19 @@
             "id": "lamp.matrix-74.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.266936,
-            "y": 0.492237
+            "x": 0.267,
+            "y": 0.49
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -11448,7 +11625,7 @@
       "label": "Bottom Left 3-Bank Middle",
       "physical": {
         "assembly_part_number": "A-17807",
-        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 5 (Red-Green). Lamp Locations description \"Bottom Left 3-Bank Middle\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 75 alone and names it \"BL. 3BANK MIDDLE\" (RED-GRN YEL-VIO). The matrix prints this cell BOTTOM R. 3-BANK MIDDLE, but the Lamp Locations list prints Bottom Left, the ROM names it BL. 3BANK and its T.19 DROP TARGET TEST flashes 74-76 for the LOWER LEFT BANK: the matrix cell is a misprint and the label follows the list. The ROM's T.19 DROP TARGET TEST flashes it for the LOWER LEFT BANK, whose target switches are 71-73.",
+        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 5 (Red-Green). Lamp Locations description \"Bottom Left 3-Bank Middle\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 75 alone and names it \"BL. 3BANK MIDDLE\" (RED-GRN YEL-VIO). The matrix prints this cell BOTTOM R. 3-BANK MIDDLE, but the Lamp Locations list prints Bottom Left, the ROM names it BL. 3BANK and its T.19 DROP TARGET TEST flashes 74-76 for the LOWER LEFT BANK: the matrix cell is a misprint and the label follows the list. The ROM's T.19 DROP TARGET TEST flashes it for the LOWER LEFT BANK, whose target switches are 71-73. The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -11467,17 +11644,19 @@
             "id": "lamp.matrix-75.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.257495,
-            "y": 0.524528
+            "x": 0.257,
+            "y": 0.522
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -11509,7 +11688,7 @@
       "label": "Bottom Left 3-Bank Bottom",
       "physical": {
         "assembly_part_number": "A-17835",
-        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 6 (Red-Blue). Lamp Locations description \"Bottom Left 3-Bank Bottom\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 76 alone and names it \"BL. 3BANK BOTTOM\" (RED-BLU YEL-VIO). The matrix prints this cell BOTTOM R. 3-BANK BOTTOM, but the Lamp Locations list prints Bottom Left, the ROM names it BL. 3BANK and its T.19 DROP TARGET TEST flashes 74-76 for the LOWER LEFT BANK: the matrix cell is a misprint and the label follows the list. The ROM's T.19 DROP TARGET TEST flashes it for the LOWER LEFT BANK, whose target switches are 71-73.",
+        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 6 (Red-Blue). Lamp Locations description \"Bottom Left 3-Bank Bottom\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 76 alone and names it \"BL. 3BANK BOTTOM\" (RED-BLU YEL-VIO). The matrix prints this cell BOTTOM R. 3-BANK BOTTOM, but the Lamp Locations list prints Bottom Left, the ROM names it BL. 3BANK and its T.19 DROP TARGET TEST flashes 74-76 for the LOWER LEFT BANK: the matrix cell is a misprint and the label follows the list. The ROM's T.19 DROP TARGET TEST flashes it for the LOWER LEFT BANK, whose target switches are 71-73. The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -11528,17 +11707,19 @@
             "id": "lamp.matrix-76.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.249769,
-            "y": 0.557383
+            "x": 0.25,
+            "y": 0.555
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -11570,7 +11751,7 @@
       "label": "Left Return",
       "physical": {
         "assembly_part_number": "A-17835",
-        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 7 (Red-Violet). Lamp Locations description \"Left Return\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 77 alone and names it \"LEFT RETURN\" (RED-VIO YEL-VIO).",
+        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 7 (Red-Violet). Lamp Locations description \"Left Return\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 77 alone and names it \"LEFT RETURN\" (RED-VIO YEL-VIO). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -11589,17 +11770,19 @@
             "id": "lamp.matrix-77.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.152425,
-            "y": 0.617574
+            "x": 0.152,
+            "y": 0.615
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -11631,7 +11814,7 @@
       "label": "Left \"Extra Time\"",
       "physical": {
         "assembly_part_number": "A-17835",
-        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 8 (Red-Gray). Lamp Locations description \"Left \"Extra Time\"\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 78 alone and names it \"LT. \"EXTRA TIME\"\" (RED-GRY YEL-VIO).",
+        "notes": "Printed lamp-matrix drive column 7 (Yellow-Violet), return row 8 (Red-Gray). Lamp Locations description \"Left \"Extra Time\"\", bulb 24-6549 (#44). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 78 alone and names it \"LT. \"EXTRA TIME\"\" (RED-GRY YEL-VIO). The lamp stands under the middle of its insert, read on the bare boards.",
         "part_number": "24-6549",
         "quantity": 1
       },
@@ -11650,17 +11833,19 @@
             "id": "lamp.matrix-78.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.065213,
-            "y": 0.664945
+            "x": 0.065,
+            "y": 0.662
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -11692,7 +11877,7 @@
       "label": "Top Jet (Yellow)",
       "physical": {
         "assembly_part_number": "B-9414-3",
-        "notes": "Printed lamp-matrix drive column 8 (Yellow-Gray), return row 1 (Red-Brown). Lamp Locations description \"Top Jet (Yellow)\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 81 alone and names it \"TOP JET (YELLOW)\" (RED-BRN YEL-GRY). The jet bumper cap lamp (B-9414-3) of the top jet bumper (switch 46, coil 14). The bumper-cap light l81 (bulb mesh) on Bumper2, the top jet bumper.",
+        "notes": "Printed lamp-matrix drive column 8 (Yellow-Gray), return row 1 (Red-Brown). Lamp Locations description \"Top Jet (Yellow)\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 81 alone and names it \"TOP JET (YELLOW)\" (RED-BRN YEL-GRY). The jet bumper cap lamp (B-9414-3) of the top jet bumper (switch 46, coil 14). Placed at the bumper's centre as the location drawings and the retained table agree on it.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -11711,17 +11896,19 @@
             "id": "lamp.matrix-81.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "manual.bally.safe-cracker.1996",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.678583,
-            "y": 0.200978
+            "x": 0.68,
+            "y": 0.203
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -11753,7 +11940,7 @@
       "label": "Left Jet (Clear)",
       "physical": {
         "assembly_part_number": "B-9414-3",
-        "notes": "Printed lamp-matrix drive column 8 (Yellow-Gray), return row 2 (Red-Black). Lamp Locations description \"Left Jet (Clear)\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 82 alone and names it \"LEFT JET (CLEAR)\" (RED-BLK YEL-GRY). The jet bumper cap lamp (B-9414-3) of the left jet bumper (switch 44, coil 12). The bumper-cap light l82 (bulb mesh) on Bumper1, the left jet bumper.",
+        "notes": "Printed lamp-matrix drive column 8 (Yellow-Gray), return row 2 (Red-Black). Lamp Locations description \"Left Jet (Clear)\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 82 alone and names it \"LEFT JET (CLEAR)\" (RED-BLK YEL-GRY). The jet bumper cap lamp (B-9414-3) of the left jet bumper (switch 44, coil 12). Placed at the bumper's centre as the location drawings and the retained table agree on it.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -11772,17 +11959,19 @@
             "id": "lamp.matrix-82.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "manual.bally.safe-cracker.1996",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.597004,
-            "y": 0.304431
+            "x": 0.597,
+            "y": 0.306
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -11814,7 +12003,7 @@
       "label": "Right Jet (Red)",
       "physical": {
         "assembly_part_number": "B-9414-3",
-        "notes": "Printed lamp-matrix drive column 8 (Yellow-Gray), return row 3 (Red-Orange). Lamp Locations description \"Right Jet (Red)\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 83 alone and names it \"RIGHT JET (RED)\" (RED-ORN YEL-GRY). The jet bumper cap lamp (B-9414-3) of the right jet bumper (switch 45, coil 13). The bumper-cap light l83 (bulb mesh) on Bumper3, the right jet bumper.",
+        "notes": "Printed lamp-matrix drive column 8 (Yellow-Gray), return row 3 (Red-Orange). Lamp Locations description \"Right Jet (Red)\", bulb 24-8768 (#555). The ROM's T.8 SINGLE LAMPS TEST lights public lamp 83 alone and names it \"RIGHT JET (RED)\" (RED-ORN YEL-GRY). The jet bumper cap lamp (B-9414-3) of the right jet bumper (switch 45, coil 13). Placed at the bumper's centre as the location drawings and the retained table agree on it.",
         "part_number": "24-8768",
         "quantity": 1
       },
@@ -11833,17 +12022,19 @@
             "id": "lamp.matrix-83.emitter",
             "provenance": {
               "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "manual.bally.safe-cracker.1996",
                 "vpx-table.safe-cracker-1-0"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.833033,
-            "y": 0.286311
+            "x": 0.833,
+            "y": 0.288
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -14765,16 +14956,92 @@
       "kind": "gi",
       "label": "General Illumination String 1",
       "physical": {
-        "notes": "Printed general-illumination row 01 'ILLUMINATION STRING 1': triac Q5, wire Wht-Brn, drive J105-7, J106-7, voltage J105-1, J106-1; playfield bulbs #44, backbox bulbs #555. The ROM's T.6 GENERAL ILLUMINATION TEST names it 'ILLUM. STRING 1' (WHT-BRN BRN) and steps its brightness on public GI 0 alone. The power driver board's list routes J105-1 and J105-7 to the Coin Door Interface Board (J2-5, J2-3) where the solenoid table files them under Playfield; J106-1/J106-7 feed the insert panel. The retained v1.0 table drives every GI bulb it models from public GI 0 alone (UpdateGIObjects on the GIs collection) and has no consumer for strings 2-5, so it cannot say which modelled bulb belongs to string 1 or string 3; no retained drawing or count locates GI bulbs either, so the string has no placement."
+        "notes": "Printed general-illumination row 01 'ILLUMINATION STRING 1': triac Q5, wire Wht-Brn, drive J105-7, J106-7, voltage J105-1, J106-1; playfield bulbs #44, backbox bulbs #555. The ROM's T.6 GENERAL ILLUMINATION TEST names it 'ILLUM. STRING 1' (WHT-BRN BRN) and steps its brightness on public GI 0 alone. The power driver board's list routes J105-1 and J105-7 to the Coin Door Interface Board (J2-5, J2-3) where the solenoid table files them under Playfield; J106-1/J106-7 feed the insert panel. The retained v1.0 table drives every GI bulb it models from public GI 0 alone (UpdateGIObjects on the GIs collection) and has no consumer for strings 2-5, so it cannot say which modelled bulb belongs to string 1 or string 3. Five playfield sockets are placed, at their holes in the bare boards. A socket is validated where two machines show a wire of the string's own colours at it, and observed where only one does or a plain jumper alone joins it to its neighbour. The list is not complete: thirteen more holes of a socket's size stand at the rear, behind the drop targets and at the right edge, and no picture shows which string, if any, feeds them (evidence/excerpts/bally.safe-cracker.1996/gi-sockets-and-wires.md)."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.safe-cracker.1996",
           "pinmame.core.97aa922bf8e4",
           "runtime.safe-cracker.gi-test",
-          "vpx-script.safe-cracker-1-0"
+          "vpx-script.safe-cracker-1-0",
+          "photo.pinside.safe-cracker-boards"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.string-1.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.361,
+            "y": 0.093
+          },
+          {
+            "id": "gi.string-1.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.487,
+            "y": 0.295
+          },
+          {
+            "id": "gi.string-1.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.248,
+            "y": 0.724
+          },
+          {
+            "id": "gi.string-1.emitter.4",
+            "provenance": {
+              "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.16,
+            "y": 0.766
+          },
+          {
+            "id": "gi.string-1.emitter.5",
+            "provenance": {
+              "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.198,
+            "y": 0.776
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -14855,16 +15122,78 @@
       "kind": "gi",
       "label": "General Illumination String 3",
       "physical": {
-        "notes": "Printed general-illumination row 03 'ILLUMINATION STRING 3': triac Q3, wire Wht-Yel, drive J105-9, J106-9, voltage J105-3, J106-3; playfield bulbs #44, backbox bulbs #555. The ROM's T.6 GENERAL ILLUMINATION TEST names it 'ILLUM. STRING 3' (WHT-YEL YEL) and steps its brightness on public GI 2 alone. The power driver board's list routes J105-3 and J105-9 to the playfield and J106-3/J106-9 to the insert panel. The retained v1.0 table drives every GI bulb it models from public GI 0 alone (UpdateGIObjects on the GIs collection) and has no consumer for strings 2-5, so it cannot say which modelled bulb belongs to string 1 or string 3; no retained drawing or count locates GI bulbs either, so the string has no placement."
+        "notes": "Printed general-illumination row 03 'ILLUMINATION STRING 3': triac Q3, wire Wht-Yel, drive J105-9, J106-9, voltage J105-3, J106-3; playfield bulbs #44, backbox bulbs #555. The ROM's T.6 GENERAL ILLUMINATION TEST names it 'ILLUM. STRING 3' (WHT-YEL YEL) and steps its brightness on public GI 2 alone. The power driver board's list routes J105-3 and J105-9 to the playfield and J106-3/J106-9 to the insert panel. The retained v1.0 table drives every GI bulb it models from public GI 0 alone (UpdateGIObjects on the GIs collection) and has no consumer for strings 2-5, so it cannot say which modelled bulb belongs to string 1 or string 3. Four playfield sockets are placed, at their holes in the bare boards. A socket is validated where two machines show a wire of the string's own colours at it, and observed where only one does or a plain jumper alone joins it to its neighbour. The list is not complete: thirteen more holes of a socket's size stand at the rear, behind the drop targets and at the right edge, and no picture shows which string, if any, feeds them (evidence/excerpts/bally.safe-cracker.1996/gi-sockets-and-wires.md)."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.safe-cracker.1996",
           "pinmame.core.97aa922bf8e4",
           "runtime.safe-cracker.gi-test",
-          "vpx-script.safe-cracker-1-0"
+          "vpx-script.safe-cracker-1-0",
+          "photo.pinside.safe-cracker-boards"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "gi.string-3.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.812,
+            "y": 0.415
+          },
+          {
+            "id": "gi.string-3.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.686,
+            "y": 0.724
+          },
+          {
+            "id": "gi.string-3.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.775,
+            "y": 0.767
+          },
+          {
+            "id": "gi.string-3.emitter.4",
+            "provenance": {
+              "source_refs": [
+                "human-review.safe-cracker.photo-register",
+                "photo.pinside.safe-cracker-boards"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.738,
+            "y": 0.776
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "WPC-95 power driver board",
@@ -14994,7 +15323,7 @@
       "id": "pinmame.core.97aa922bf8e4",
       "kind": "pinmame_core",
       "license": "BSD-3-Clause",
-      "locator": "src/wpc/sims/wpc/prelim/sc.c (a preliminary simulator) scGameData: GEN_WPC95, wpc_dispDMD, FLIP_SW(FLIP_L | FLIP_UR) | FLIP_SOL(FLIP_L | FLIP_UR), lampCol 6, the inverted-switch mask {0x00,0x00,0x00,0x7f,0x06,0xe0,0x3f,0x3f,0x00,0x00,0x00,0x00} (public 31-37, 42, 43, 56-58, 61-66 and 71-76 under wpc_sw2m), sc_wpc_w driving six HC4094 registers from WPC_SOLENOID1 bits 4-7 (strobe, clock, data of chip 0, data of chip 3) into lamp columns 8-13, init_sc's wpc_set_fastflip_addr(0x86), the ROM set definitions and the percentaging note; src/wpc/wpc.c WPC_FLIPPERSW95 returning ~swMatrix[CORE_FLIPPERSWCOL] and the 29-31 state mirror; src/wpc/core.c core_getSol (37-40 mirrored at 41-44 on WPC-95) and core_updateSw (end-of-stroke synthesis). The runtime runs used a library built from this revision.",
+      "locator": "src/wpc/sims/wpc/prelim/sc.c (a preliminary simulator) scGameData: GEN_WPC95, wpc_dispDMD, FLIP_SW(FLIP_L | FLIP_UR) | FLIP_SOL(FLIP_L | FLIP_UR), lampCol 6, the inverted-switch mask {0x00,0x00,0x00,0x7f,0x06,0xe0,0x3f,0x3f,0x00,0x00,0x00,0x00} (public 31-37, 42, 43, 56-58, 61-66 and 71-76 under wpc_sw2m), sc_wpc_w driving six HC4094 registers from WPC_SOLENOID1 bits 4-7 (strobe, clock, data of chip 0, data of chip 3) into lamp columns 8-13, init_sc's wpc_set_fastflip_addr(0x86), the ROM set definitions and the percentaging note; src/wpc/wpc.c WPC_FLIPPERSW95 returning ~swMatrix[CORE_FLIPPERSWCOL] and the 29-31 state mirror; src/wpc/core.c core_getSol (37-40 mirrored at 41-44 on WPC-95) and core_updateSw (end-of-stroke synthesis). The service-test runs used a library built from this revision; the two ramp kickback runs name theirs.",
       "revision": "97aa922bf8e4b6970126192ec1ac1fb0305a4f62",
       "uri": "https://github.com/vpinball/pinmame"
     },
@@ -15157,6 +15486,15 @@
           "path": "evidence/excerpts/bally.safe-cracker.1996/moving-target-adjustment.md",
           "reviewed": true,
           "sha256": "f766903fe6d5b61c0b8f7988366e10effd56a5f254a626459bd6fac622a0d90c",
+          "transcribed_by": "curator, read from the rendered page"
+        },
+        {
+          "id": "excerpt.safe-cracker.vari-target-assembly",
+          "locator": "PDF page 94, printed 2-22, A-20851 Vari-Target Assembly parts list and drawing",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.safe-cracker.1996/vari-target-assembly.md",
+          "reviewed": true,
+          "sha256": "f4e555c2899bf4240ffad6631b1a1f38035fb6b63f7f9cceba07b45b3e257f5d",
           "transcribed_by": "curator, read from the rendered page"
         },
         {
@@ -15354,13 +15692,61 @@
       "uri": "internal:evidence/runtime/wpc-95/safe-cracker-sc_18s11-top-trough-test.json"
     },
     {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.safe-cracker.ramp-kickback",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "One hash-pinned gameplay run of sc_18s11 (sc-ramp-kickback.json): both edges of 41 KICKBACK with one ball in play, two balls locked on the ramp (36, 37), the break-in at the bank (77), the lock release (36) and bank kick (5) that start MULTIBALL, and both edges of 41 at 5.7, 15.6 and 26.1 s after the first release. Coil 8 fires after the first two 1 -> 0 edges only.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "uri": "internal:evidence/runtime/wpc-95/safe-cracker-sc_18s11-ramp-kickback-2.json"
+    },
+    {
+      "attribution": "Generated locally from pinned PinMAME and the user-authorized ROM corpus; ROM bytes remain external",
+      "id": "runtime.safe-cracker.ramp-kickback-tnt",
+      "kind": "runtime_scenario",
+      "license": "NOASSERTION",
+      "locator": "A second hash-pinned run of sc-ramp-kickback.json, in which the board game led to TNT MULTIBALL: coil 8 fires after the 1 -> 0 edge of 41 at 5.8 s and not at 15.7 or 26.2 s.",
+      "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
+      "uri": "internal:evidence/runtime/wpc-95/safe-cracker-sc_18s11-ramp-kickback-4.json"
+    },
+    {
       "attribution": "PinMAME game definitions contributors",
       "id": "drawing-callouts.safe-cracker.2026-10-09",
       "kind": "human_review",
       "license": "NOASSERTION",
       "locator": "2026-10-09 factory location-drawing callout check of the manual's switch drawing 2-43 and solenoid/flasher drawing 2-45 (the committed 300 dpi excerpt crops): every callout transcribed by an independent reader working only from the page, per-page control fits from the jet bumper caps and flipper pivots, and the callout fit; a table placement whose own callout lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). Reads, overlays and generators are retained under review-artifacts with a pinned manifest.",
-      "sha256": "f823150362ca1d9ce1dfde03c834dce62386c950b03180d95ae6daa56ac0900e",
+      "sha256": "048f17dc48c9b4f1c7e57fffa91ea3298200d868bf9d2c1f250708f66c435696",
       "uri": "internal:tools/seeds/bally/safe-cracker-1996-callouts.json"
+    },
+    {
+      "attribution": "PinMAME game definitions contributors",
+      "id": "human-review.safe-cracker.photo-register",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Holes, slots and inserts read in pixels on the retained table's playfield picture, on five photographs of three bare boards and on four photographs of wired undersides, and holes, posts, inserts and parts read on location drawings 2-43, 2-45 and 2-47.",
+      "sha256": "3bc4d31689416cc0ab87a955d5c16ba237e9063093fcd2fe8dd88932dfa829b1",
+      "uri": "internal:tools/seeds/bally/safe-cracker-1996-photo-register.json"
+    },
+    {
+      "acquired_at": "2026-12-25T02:44:04Z",
+      "attribution": "the posters of the four topics and the sellers of the three advertisements (Pinside)",
+      "excerpts": [
+        {
+          "id": "excerpt.safe-cracker.gi-sockets-and-wires",
+          "locator": "One row per playfield general-illumination socket: its hole, the pictures that show it and the wires there",
+          "method": "manual",
+          "path": "evidence/excerpts/bally.safe-cracker.1996/gi-sockets-and-wires.md",
+          "reviewed": true,
+          "sha256": "c2e8d844e66ff815a708f165b5d1e7e29a8d83d2b3d7d5d7fb5bef750235af60",
+          "transcribed_by": "curator, read on the photographs"
+        }
+      ],
+      "id": "photo.pinside.safe-cracker-boards",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Topics safecracker-playfield (an unused board from both sides), beatles-black-rose-safe-cracker-playfields (a second bare board), mirco-safe-cracker-playfield (a reproduction board) and safe-cracker-restored (a wired underside), and the closed advertisements 146462, 155192 and 186655, each with its machine's wired underside. provenance.json gives each picture's page, address and time. Retained with the table's picture and the drawings as external:pinmame-review-artifacts/safe-cracker-1996/bare-boards-and-undersides, manifest SHA-256 d497cdf72a68fe87c3cbcf56f7c0aaa3efd34e6bc42d0f5f8186317679f56f35.",
+      "rights": "Rights not asserted; retained locally for curation and not redistributed",
+      "uri": "https://pinside.com/pinball/forum/topic/safecracker-playfield"
     }
   ]
 }

@@ -1,9 +1,5 @@
 {
   "checks": {
-    "device.auto-plunger.effect": {
-      "label": "35",
-      "page": "2-45"
-    },
     "device.back-left-flasher.emitter": {
       "label": "17",
       "page": "2-45"
@@ -156,6 +152,10 @@
       "label": "41",
       "page": "2-43"
     },
+    "switch.matrix-42.sensor": {
+      "label": "42",
+      "page": "2-43"
+    },
     "switch.matrix-44.sensor": {
       "label": "44",
       "page": "2-43"
@@ -236,10 +236,6 @@
       "label": "72",
       "page": "2-43"
     },
-    "switch.matrix-73.sensor": {
-      "label": "73",
-      "page": "2-43"
-    },
     "switch.matrix-74.sensor": {
       "label": "74",
       "page": "2-43"
@@ -256,20 +252,13 @@
       "label": "77",
       "page": "2-43"
     },
-    "switch.matrix-78.sensor": {
-      "label": "78",
-      "page": "2-43"
-    },
-    "switch.matrix-83.sensor": {
-      "label": "83",
-      "page": "2-43"
-    },
     "switch.matrix-84.sensor": {
       "label": "84",
       "page": "2-43"
     }
   },
   "excluded_checks": {
+    "device.auto-plunger.effect": "the placement is itself read on this drawing, so its callout is no second check",
     "device.bottom-left-3-bank-reset.effect": "the placement is a projection onto the middle target of the bank, not the coil the callout marks",
     "device.bottom-right-3-bank-reset.effect": "the placement is a projection onto the middle target of the bank, not the coil the callout marks",
     "device.top-left-3-bank-reset.effect": "the placement is a projection onto the middle target of the bank, not the coil the callout marks",
@@ -279,11 +268,14 @@
     "switch.matrix-33.sensor": "the switch drawing prints balloons 31-35 in a row below the apron without leaders, so no callout marks an individual trough opto",
     "switch.matrix-34.sensor": "the switch drawing prints balloons 31-35 in a row below the apron without leaders, so no callout marks an individual trough opto",
     "switch.matrix-35.sensor": "the switch drawing prints balloons 31-35 in a row below the apron without leaders, so no callout marks an individual trough opto",
-    "switch.matrix-36.sensor": "the placement is a projection onto the mechanism object the table derives the switch from, not the part the callout marks",
-    "switch.matrix-37.sensor": "the placement is a projection onto the mechanism object the table derives the switch from, not the part the callout marks",
+    "switch.matrix-36.sensor": "the placement is itself read on this drawing, so its callout is no second check",
+    "switch.matrix-37.sensor": "the placement is itself read on this drawing, so its callout is no second check",
     "switch.matrix-56.sensor": "the placement is a projection onto the mechanism object the table derives the switch from, not the part the callout marks",
     "switch.matrix-57.sensor": "the placement is a projection onto the mechanism object the table derives the switch from, not the part the callout marks",
     "switch.matrix-58.sensor": "the placement is a projection onto the mechanism object the table derives the switch from, not the part the callout marks",
+    "switch.matrix-73.sensor": "the placement is itself read on this drawing, so its callout is no second check",
+    "switch.matrix-78.sensor": "the placement is itself read on this drawing, so its callout is no second check",
+    "switch.matrix-83.sensor": "the placement is itself read on this drawing, so its callout is no second check",
     "switch.matrix-85.sensor": "the placement is a projection onto the mechanism object the table derives the switch from, not the part the callout marks",
     "switch.matrix-86.sensor": "the placement is a projection onto the mechanism object the table derives the switch from, not the part the callout marks"
   },
@@ -1157,11 +1149,16 @@
           "confidence": "medium",
           "label": "25",
           "pixel": [
+            787.0,
+            358.0
+          ],
+          "point": "line_end",
+          "reader_pixel": [
             932.0,
             372.0
           ],
-          "point": "line_end",
-          "region": "playfield"
+          "region": "playfield",
+          "verifier_note": "The 25 leader passes behind the popper's coil bracket and ends in the slot at the rear of the popper hole; the reader stopped at the bracket."
         },
         {
           "confidence": "medium",

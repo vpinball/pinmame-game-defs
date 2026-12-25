@@ -1,0 +1,758 @@
+{
+  "format": "pinmame-harness-scenario",
+  "version": 1,
+  "notes": "A game with moving-target code 1 at rest and 41 at 1 while the ramp kickback lane is clear. 41 goes to 0 and back to 1 with one ball in play, then two balls are locked and released from the bank, and 41 goes to 0 and back again before and after a ramp shot (83, 84). The solenoid channel shows which edge fires KICKBACK (RAMP), public 8.",
+  "initial_switches": [
+    {
+      "switch": 22,
+      "state": 0
+    },
+    {
+      "switch": 24,
+      "state": 1
+    },
+    {
+      "switch": 32,
+      "state": 1
+    },
+    {
+      "switch": 33,
+      "state": 1
+    },
+    {
+      "switch": 34,
+      "state": 1
+    },
+    {
+      "switch": 35,
+      "state": 1
+    },
+    {
+      "switch": 41,
+      "state": 1
+    },
+    {
+      "switch": 58,
+      "state": 1
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait",
+      "label": "boot",
+      "seconds": 25.0
+    },
+    {
+      "type": "pulse",
+      "label": "Escape out of the fresh-NVRAM loop",
+      "switch": 5,
+      "active_state": 1,
+      "hold_ms": 150,
+      "settle_s": 15.0
+    },
+    {
+      "type": "wait",
+      "label": "attract",
+      "seconds": 20.0
+    },
+    {
+      "type": "set_switch",
+      "label": "close the coin door (22 -> 1)",
+      "switch": 22,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "pulse",
+      "label": "coin 1",
+      "switch": 1,
+      "active_state": 1,
+      "hold_ms": 150,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "coin 2",
+      "switch": 1,
+      "active_state": 1,
+      "hold_ms": 150,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "coin 3",
+      "switch": 1,
+      "active_state": 1,
+      "hold_ms": 150,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "coin 4",
+      "switch": 1,
+      "active_state": 1,
+      "hold_ms": 150,
+      "settle_s": 1.5
+    },
+    {
+      "type": "pulse",
+      "label": "Start",
+      "switch": 13,
+      "active_state": 1,
+      "hold_ms": 150,
+      "settle_s": 4.0
+    },
+    {
+      "type": "wait",
+      "label": "serve",
+      "seconds": 4.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball leaves the trough (35 -> 0)",
+      "switch": 35,
+      "state": 0,
+      "settle_s": 1.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball in the shooter lane (18 -> 1)",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 4.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball leaves the shooter lane (18 -> 0)",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 2.0
+    },
+    {
+      "type": "pulse",
+      "label": "right orbit (15), ball in play",
+      "switch": 15,
+      "active_state": 1,
+      "hold_ms": 150,
+      "settle_s": 2.0
+    },
+    {
+      "type": "pulse",
+      "label": "ramp entrance (83), one ball in play",
+      "switch": 83,
+      "active_state": 1,
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "label": "ramp made (84), one ball in play",
+      "switch": 84,
+      "active_state": 1,
+      "hold_ms": 150,
+      "settle_s": 1.0
+    },
+    {
+      "type": "set_switch",
+      "label": "41 -> 0, one ball in play",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 5.0
+    },
+    {
+      "type": "set_switch",
+      "label": "41 -> 1, one ball in play",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 3.0
+    },
+    {
+      "type": "pulse",
+      "label": "left jet (44), one ball in play",
+      "switch": 44,
+      "active_state": 1,
+      "hold_ms": 150,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 61 down before the first lock",
+      "switch": 61,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 62 down before the first lock",
+      "switch": 62,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 63 down before the first lock",
+      "switch": 63,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 64 down before the first lock",
+      "switch": 64,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 65 down before the first lock",
+      "switch": 65,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 66 down before the first lock",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 71 down before the first lock",
+      "switch": 71,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 72 down before the first lock",
+      "switch": 72,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 73 down before the first lock",
+      "switch": 73,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 74 down before the first lock",
+      "switch": 74,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 75 down before the first lock",
+      "switch": 75,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 76 down before the first lock",
+      "switch": 76,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "wait",
+      "label": "after the targets",
+      "seconds": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 61 up before the first lock",
+      "switch": 61,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 62 up before the first lock",
+      "switch": 62,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 63 up before the first lock",
+      "switch": 63,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 64 up before the first lock",
+      "switch": 64,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 65 up before the first lock",
+      "switch": 65,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 66 up before the first lock",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 71 up before the first lock",
+      "switch": 71,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 72 up before the first lock",
+      "switch": 72,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 73 up before the first lock",
+      "switch": 73,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 74 up before the first lock",
+      "switch": 74,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 75 up before the first lock",
+      "switch": 75,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 76 up before the first lock",
+      "switch": 76,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "pulse",
+      "label": "ramp entrance (83), first lock",
+      "switch": 83,
+      "active_state": 1,
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "label": "ramp made (84), first lock",
+      "switch": 84,
+      "active_state": 1,
+      "hold_ms": 150,
+      "settle_s": 1.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball in the lock (36 -> 1)",
+      "switch": 36,
+      "state": 1,
+      "settle_s": 5.0
+    },
+    {
+      "type": "set_switch",
+      "label": "next ball leaves the trough (34 -> 0)",
+      "switch": 34,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "ball in the shooter lane (18 -> 1), first lock",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball leaves the shooter lane (18 -> 0), first lock",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 1.0
+    },
+    {
+      "type": "pulse",
+      "label": "left jet (44), first lock",
+      "switch": 44,
+      "active_state": 1,
+      "hold_ms": 150,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 61 down before the second lock",
+      "switch": 61,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 62 down before the second lock",
+      "switch": 62,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 63 down before the second lock",
+      "switch": 63,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 64 down before the second lock",
+      "switch": 64,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 65 down before the second lock",
+      "switch": 65,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 66 down before the second lock",
+      "switch": 66,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 71 down before the second lock",
+      "switch": 71,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 72 down before the second lock",
+      "switch": 72,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 73 down before the second lock",
+      "switch": 73,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 74 down before the second lock",
+      "switch": 74,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 75 down before the second lock",
+      "switch": 75,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 76 down before the second lock",
+      "switch": 76,
+      "state": 1,
+      "settle_s": 0.3
+    },
+    {
+      "type": "wait",
+      "label": "after the targets",
+      "seconds": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 61 up before the second lock",
+      "switch": 61,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 62 up before the second lock",
+      "switch": 62,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 63 up before the second lock",
+      "switch": 63,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 64 up before the second lock",
+      "switch": 64,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 65 up before the second lock",
+      "switch": 65,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 66 up before the second lock",
+      "switch": 66,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 71 up before the second lock",
+      "switch": 71,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 72 up before the second lock",
+      "switch": 72,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 73 up before the second lock",
+      "switch": 73,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 74 up before the second lock",
+      "switch": 74,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 75 up before the second lock",
+      "switch": 75,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "set_switch",
+      "label": "drop target 76 up before the second lock",
+      "switch": 76,
+      "state": 0,
+      "settle_s": 0.03
+    },
+    {
+      "type": "pulse",
+      "label": "ramp entrance (83), second lock",
+      "switch": 83,
+      "active_state": 1,
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "label": "ramp made (84), second lock",
+      "switch": 84,
+      "active_state": 1,
+      "hold_ms": 150,
+      "settle_s": 1.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball in the lock (37 -> 1)",
+      "switch": 37,
+      "state": 1,
+      "settle_s": 5.0
+    },
+    {
+      "type": "set_switch",
+      "label": "next ball leaves the trough (33 -> 0)",
+      "switch": 33,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "ball in the shooter lane (18 -> 1), second lock",
+      "switch": 18,
+      "state": 1,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "ball leaves the shooter lane (18 -> 0), second lock",
+      "switch": 18,
+      "state": 0,
+      "settle_s": 1.0
+    },
+    {
+      "type": "pulse",
+      "label": "left jet (44), second lock",
+      "switch": 44,
+      "active_state": 1,
+      "hold_ms": 150,
+      "settle_s": 0.5
+    },
+    {
+      "type": "set_switch",
+      "label": "ball in the bank (77 -> 1)",
+      "switch": 77,
+      "state": 1,
+      "settle_s": 0.5
+    },
+    {
+      "type": "wait_until_output",
+      "label": "wait for the bank kick (5)",
+      "channel": "solenoid",
+      "addresses": [
+        5
+      ],
+      "timeout_s": 240.0,
+      "active_only": true
+    },
+    {
+      "type": "set_switch",
+      "label": "ball leaves the bank (77 -> 0)",
+      "switch": 77,
+      "state": 0,
+      "settle_s": 0.5
+    },
+    {
+      "type": "wait_until_output",
+      "label": "wait for the lock release (36)",
+      "channel": "solenoid",
+      "addresses": [
+        36
+      ],
+      "timeout_s": 30.0,
+      "active_only": true
+    },
+    {
+      "type": "set_switch",
+      "label": "front ball leaves the lock (36 -> 0)",
+      "switch": 36,
+      "state": 0,
+      "settle_s": 0.05
+    },
+    {
+      "type": "set_switch",
+      "label": "rear ball leaves the lock (37 -> 0)",
+      "switch": 37,
+      "state": 0,
+      "settle_s": 2.0
+    },
+    {
+      "type": "set_switch",
+      "label": "41 -> 0, multiball without the ramp",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 5.0
+    },
+    {
+      "type": "set_switch",
+      "label": "41 -> 1, multiball without the ramp",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 3.0
+    },
+    {
+      "type": "pulse",
+      "label": "ramp entrance (83), multiball",
+      "switch": 83,
+      "active_state": 1,
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "label": "ramp made (84), multiball",
+      "switch": 84,
+      "active_state": 1,
+      "hold_ms": 150,
+      "settle_s": 1.0
+    },
+    {
+      "type": "set_switch",
+      "label": "41 -> 0, multiball",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 5.0
+    },
+    {
+      "type": "set_switch",
+      "label": "41 -> 1, multiball",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 3.0
+    },
+    {
+      "type": "pulse",
+      "label": "left jet (44), multiball",
+      "switch": 44,
+      "active_state": 1,
+      "hold_ms": 150,
+      "settle_s": 0.5
+    },
+    {
+      "type": "pulse",
+      "label": "ramp entrance (83), multiball, next ramp shot",
+      "switch": 83,
+      "active_state": 1,
+      "hold_ms": 150,
+      "settle_s": 0.6
+    },
+    {
+      "type": "pulse",
+      "label": "ramp made (84), multiball, next ramp shot",
+      "switch": 84,
+      "active_state": 1,
+      "hold_ms": 150,
+      "settle_s": 1.0
+    },
+    {
+      "type": "set_switch",
+      "label": "41 -> 0, multiball, next ramp shot",
+      "switch": 41,
+      "state": 0,
+      "settle_s": 5.0
+    },
+    {
+      "type": "set_switch",
+      "label": "41 -> 1, multiball, next ramp shot",
+      "switch": 41,
+      "state": 1,
+      "settle_s": 3.0
+    }
+  ]
+}

@@ -106,7 +106,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 100 | 1997 | Medieval Madness | Williams | author_ready | 100% |
 | 101 | 1997 | No Good Gofers | Williams | author_ready | 100% |
 | 102 | 1996 | League Champ (1.1) | Bally | partial | 13% |
-| 103 | 1996 | Safe Cracker | Bally | partial | 88% |
+| 103 | 1996 | Safe Cracker | Bally | partial | 94% |
 | 104 | 1996 | Scared Stiff | Bally | author_ready | 100% |
 | 105 | 1996 | Scared Stiff (D.01R Prototype) | Bally | partial | 19% |
 | 106 | 1996 | Airborne | Capcom | partial | 19% |

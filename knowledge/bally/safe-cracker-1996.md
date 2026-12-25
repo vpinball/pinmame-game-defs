@@ -1,10 +1,8 @@
 # Safe Cracker (Bally, 1996)
 
-Coverage: **partial - every I/O address, controller binding, polarity and wiring detail is
-source-reconciled; `mechanism_behavior` is missing because the moving target's home levels of 56 and 57
-and the ramp kickback's trigger edge on 41 are unsettled, and `spatial_placement` because no retained
-source says which playfield G.I. bulbs belong to string 1 and which to string 3, and the left big kick opto
-(42) has no table object**
+Coverage: **partial - every I/O address, controller binding, polarity, wiring detail and mechanism is
+source-reconciled; `spatial_placement` is missing because some parts stand only at the table's objects or
+on one drawing, and because thirteen holes that may carry playfield G.I. have no known string**
 
 ## Identity and evidence precedence
 
@@ -26,7 +24,8 @@ simulator) controls the controller generation and public addresses; the ROM's ow
 legal `sc_18s11` ROM, settled polarity, names and every output's identity; the retained table supplies
 coordinates and the factory location drawings check them. Every table used is transcribed under
 `evidence/excerpts/bally.safe-cracker.1996/`, and the runs are summarized under
-`evidence/runtime/wpc-95/safe-cracker-sc_18s11-*.json`.
+`evidence/runtime/wpc-95/safe-cracker-sc_18s11-*.json`. Photographs of three bare boards and of four wired
+undersides place the inserts, the trough's switches and the G.I. sockets.
 
 The manual describes an earlier ROM than 1.8: its test menu has a T.16 Wheel Test and a T.17 Vari Target
 Test that the 1.8 ROM replaces with T.16 MOVING TGT., T.17 TOKEN TEST and so on, and its Section 3 reprint of
@@ -66,9 +65,8 @@ Two of those optos behave differently, and both retained scripts agree with the 
   public 41 at 1 while the ramp kickback lane is empty and write 0 while the ball passes. Both hold if this
   opto, like its nine neighbours, rests closed with the beam clear: the ROM's "active" state is the clear
   lane. The definition sets `initial_active: true` and states the convention on the device; under the
-  platform rule its `normally_closed` is false. A gameplay probe that presented each edge with a ball in play
-  drew no kickback coil either way (a ball search began), so which edge fires the ramp kickback is not
-  settled.
+  platform rule its `normally_closed` is false. The blocked lane, the 1 -> 0 edge, is what fires the ramp kickback
+  (see Other mechanisms).
 - **43 TOKEN CHUTE JAM** (the ROM calls it TOKN CHUTE EXIT) is masked, and the ROM names it on the 1 -> 0
   edge: its active state is a closed contact, the clear chute. The scripts leave it at 0 and pulse it to 1
   as a token is dispensed.
@@ -113,12 +111,15 @@ Timer lamps from "0" to "55").
   optos of the 3 Opto Vari Target P.C.B. (56 C, 57 B, 58 A). The reset coil's armature bracket holds the
   pivot arm's teeth; freed, the target snaps forward to home. The manual's adjustment procedure (1-52, 1-53)
   has Opto 3 clear with the target rear-most and completely broken with it forward-most, and the board wires
-  OPTO3 to row 8, so 58 reads OPEN (public 1) at home; the procedure gives no home level for 56 and 57. T.16
+  OPTO3 to row 8, so 58 reads OPEN (public 1) at home. T.16
   MOVING TARGET TEST shows each switch CLOSED at public 0 and OPEN at 1 and decodes the three as the Gray code
   of a position 0-7 with A as the least significant bit: 0 none open, 1 A, 2 B+A, 3 B, 4 C+B, 5 all, 6 C+A,
-  7 C. Enter fires the reset coil (3). Pushed fully back the target lets the ball into the underground trough
+  7 C. Home is position 1 (58 at 1, 56 and 57 at 0) and fully back is 7 (56 at 1, the others at 0). Over the
+  positions 1-7 A reads 1, 1, 0, 0, 1, 1, 0, two fingers with a gap, and the procedure puts the end of one
+  finger on Opto 3 at home and has the beam clear at the rear. No source prints the home reading itself. The ROM
+  fires the reset coil once when a game starts, even with that reading present. Enter fires the reset coil (3). Pushed fully back the target lets the ball into the underground trough
   at 12. The two scripts encode the depth differently (v1.0 its own code table with 56 alone at home, v2.0.0
-  one-hot with nothing at home); take the code from the ROM's decoding and 58's home level from the manual.
+  one-hot with nothing at home); take the code from the ROM's decoding.
 - **Top popper and underground trough**: the top popper (68) pops a ball up into the underground trough with
   6 or ejects it back to the playfield with 25. The underground trough's switches are TR1 (11, from the roof
   entrance), TR2 (12, behind the moving target) and TR3 (77, at the bank), where BANK KICK (5) kicks the ball
@@ -129,9 +130,16 @@ Timer lamps from "0" to "55").
 - **Spinning disc (the wheel)**: the Spin Target Assembly A-20911, a free-spinning disc read in quadrature by
   the two optos of the Spin Disc Opto P.C.B. (85, 86); no coil.
 - **Ramp lock-up**: the Multi-Ball Assembly A-20935 holds two balls (36 front, 37 rear) and LOCK UP RELEASE
-  (36) lets them go. The ramp has an entrance switch (83), a made switch (84) and a diverter (7).
+  (36) lets them go. The ramp has an entrance switch (83), a made switch (84) and a diverter (7). In two harness
+  games the lit LOCK made the ROM fire 7 as the ball passed 83, and each ball that came to rest in the lock made
+  the trough serve the next one. When the player won the board game after the break-in, the ROM fired 36
+  twice, 3.6 s apart, with BANK KICK (5) about 2 s after the first.
 - **Kickbacks**: BIG KICK (1) at the left with the left big kick opto (42), KICKBACK (RAMP) (8) at the right
-  with opto 41.
+  with opto 41. The ramp kickback saves balls at the start of a multiball: the ROM fired it within 0.1 s of 41
+  going 1 -> 0, four or five times about 0.2 s apart. It did so 5.7 s after the first lock release in both games
+  and 15.6 s after it in one, but not 15.7 s after it in the other, nor 26 s after it in either. The 0 -> 1 edge
+  fired nothing, and with one ball in play neither edge did. The exact length of the saving time is not
+  measured.
 - **Ball trough** (31 eject, 32-35 balls 1-4, eject coil 9), **shooter lane** (switch 18, manual ball shooter
   and AUTO PLUNGER 35), **slingshots** (47/48, coils 10/11), **jet bumpers** (left 44/12, right 45/13, top
   46/14, with cap lamps 82 clear, 83 red and 81 yellow).
@@ -153,33 +161,30 @@ the devices and addresses agree, so the definition follows the game's own pages 
 
 G.I.: string 1 (public GI 0) and string 3 (GI 2) light #44 playfield and #555 backbox bulbs and dim in T.6.
 String 2 (GI 1) is AUX. LAMP 1 POWER: the manual's footnote calls it always on, but the ROM dims it in T.6.
-Strings 4 and 5 (GI 3, 4) are always on.
-
-## Open mechanism behaviour
-
-Two mechanism facts a recreation consumes are unsettled, so `mechanism_behavior` stays in
-`coverage.missing`:
-
-- The moving target's home reading. The manual fixes only Opto 3 (58) at home, broken; it gives no home level
-  for 56 and 57, so which Gray-code position is home (1 if both are clear) is not established. Resolution path:
-  a harness run that holds each candidate reading while the ROM starts a ball and records whether it keeps
-  firing the reset coil (3), or a reading of a physical machine's T.16 with the target home.
-- The ramp kickback's trigger. Whether KICKBACK (RAMP) (8) fires on 41's clear-to-blocked or blocked-to-clear
-  edge is not settled: the retained gameplay probe drew no coil either way. Resolution path: a harness run
-  with a ball in play that presents each edge of 41 under different game states, or a physical machine.
+Strings 4 and 5 (GI 3, 4) are always on. Nine playfield sockets have a known string: five on string 1 (behind the
+top left bank, left of the bank entrance, at the left slingshot and two at the left inlane) and four on string 3 (at
+the bottom right bank, the right slingshot and two at the right inlane). Brown with white-brown wires mark string
+1 and yellow with white-yellow string 3. The four inlane sockets hang on plain jumpers from their slingshot's socket.
+Thirteen more holes of a socket's size have no string's wire in view; `gi-sockets-and-wires.md` among the
+excerpts lists them. The machines differ in which holes of the rear left corner they use.
 
 ## Spatial status and why the record stays partial
 
-Placements come from the retained v1.0 table's script-bound objects; the switch and solenoid location
-drawings check them through `tools/drawing_callouts.py` (jet bumper caps and flipper pivots as controls).
-The lamp drawing is a symbol diagram with no flippers, so lamp placements stay observed. The jet bumpers
-pair as the v1.0 script binds them (Bumper1 left 44, Bumper2 top 46, Bumper3 right 45), which the bumper
-cap lamps and the drawing confirm; the v2.0.0 script swaps 44 and 46. The record stays partial because the
-table drives all its G.I. bulbs from one channel and no retained drawing or count splits the playfield G.I.
-between strings 1 and 3, and because the left big kick opto (42) has no table object: the v1.0 script derives
-it from a ball-position rectangle around the LeftKickBack kicker, which is a script surrogate, not the opto.
-The switch drawing's callout 42 marks it at the left kickback lane; placing it needs a reproducible drawing
-measurement.
+The frame is the retained table's playfield picture, a scan of a bare board. Photographs of bare boards, of wired
+undersides and the manual's three location drawings are fitted to it (`tools/safe_cracker_spatial.py`). They place
+the inserts 11-78, the jet bumper lamps, the switches 12, 42, 73 and 77, the coils 1, 5 and 25 and the G.I. sockets.
+The other parts stand at the table's script-bound objects, and the switch and solenoid drawings check them
+(`tools/drawing_callouts.py`). The jet bumpers pair as the v1.0 script binds them (Bumper1 left 44, Bumper2 top 46,
+Bumper3 right 45), which the drawings confirm; the v2.0.0 script swaps 44 and 46.
+
+Each reset coil of a drop bank is placed at the middle target of the bank it raises. Switch 78 rests on the switch
+drawing alone. These parts are only observed:
+
+- 36, 37, 83 and the auto plunger (35), each read on one drawing. The table's trigger for 83 stands 0.07 away.
+- 11, read on two undersides in a corner that no control encloses.
+- The ramp diverter (7), the trough eject (9), the trough optos (31-35), the moving target's optos (56-58) and the
+  spinning disc's optos (85, 86), which stand at the table's object for the mechanism.
+- The lamps 84-87, which stand at the table's modelled signs.
 
 ## Author construction checklist
 
@@ -187,8 +192,10 @@ measurement.
   at 1 while the ramp kickback lane is clear; write 0 to 41 and 1 to 43 while the ball or a token passes.
 - Write the right flipper button to both 112 and 116; the left button to 114.
 - Drive the backbox board game from public lamps 91-148 (L24-L1, L48-L25), not from 37-40.
-- Model the moving target with the ROM's Gray-code decoding of 56-58, with 58 at 1 while the target is home,
+- Model the moving target with the ROM's Gray-code decoding of 56-58, with 58 alone at 1 while the target is home,
   the spin disc as a quadrature pair, the drop banks with one reset coil each, and the top popper's two coils.
+- Fire the ramp kickback on 41's 1 -> 0 edge only when the ROM drives 8; outside the start of a multiball the ball runs
+  past it.
 - The token mechanism, light ropes, top light and board-game lamps are backbox devices.
 
 ## Sources
@@ -197,10 +204,11 @@ measurement.
   `evidence/excerpts/bally.safe-cracker.1996/`.
 - Service Bulletin 90 and the IPDB machine page (Wayback captures).
 - Retained table `Safe Cracker (Bally 1996) v1.0.vpx` and its extraction; the pinned corpus's v2.0.0 script.
-- Pinned PinMAME `97aa922b` and the runs under `evidence/runtime/wpc-95/safe-cracker-sc_18s11-*.json`.
+- Pinside photographs of bare boards and wired undersides, transcribed in `gi-sockets-and-wires.md`.
+- Pinned PinMAME `97aa922b` (the two ramp kickback runs used `46e1a01a`) and the runs under `evidence/runtime/wpc-95/safe-cracker-sc_18s11-*.json`.
 
 ## Procedural note
 
-The service-test runs, the exploratory runs (test-menu listings, the prototype ROM's menu and the kickback
-gameplay probe) and the drawing callout reads are retained under the working root's
+The service-test runs, the exploratory runs (test-menu listings, the prototype ROM's menu and the first
+kickback probe, which only pulsed 41 with one ball in play) and the drawing callout reads are retained under the working root's
 `review-artifacts/safe-cracker-1996/`.

@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import curate_safe_cracker as curator  # noqa: E402
 import drawing_callouts  # noqa: E402
 import safe_cracker_runtime_evidence as evidence_tool  # noqa: E402
+import safe_cracker_spatial as spatial_tool  # noqa: E402
 
 DEFINITION_PATH = ROOT / "machines" / "partial" / "bally" / "safe-cracker-1996.json"
 AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "bally" / "safe-cracker-1996.json"
@@ -33,6 +34,7 @@ UNUSED_MATRIX_ADDRESSES = {23, 38, 87, 88}
 SC_INVERTED_SWITCH_MASK = (0x00, 0x00, 0x00, 0x7F, 0x06, 0xE0, 0x3F, 0x3F, 0x00, 0x00, 0x00, 0x00)
 SCRIPT_SHA256 = "e224e815280ce8e74ec1d2dfe1562dee9e5675b3f379cb5031ff69c39007fa0a"
 LIBRARY_SHA256 = "dfcd9f9407dcb4e107d6ea066ceaccdb07333b552cd30fc1bfc491a385a4dead"
+CURRENT_LIBRARY_SHA256 = "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5"
 ROM_ARCHIVE_SHA256 = "e3a65641cb5957e11354aa7a538325849aeff672d4e80d98e7fd08b71d38ebdc"
 # Objects whose seed coordinate is the world-space mesh centre of a baked primitive (vpxtool OBJ export), not a gameitem field.
 BAKED_OBJECTS = {"bankleftlamp", "bankrightlamp", "cellarlamp", "rooflamp", "pdisc1"}
@@ -76,7 +78,7 @@ class SafeCrackerTests(unittest.TestCase):
 			if driver["id"].endswith(("n11", "ns2", "17n")):
 				self.assertIn("No Percentaging build removes that limit", driver["variant_notes"], driver["id"])
 		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["mechanism_behavior", "spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
 		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual("complete", self.definition["knowledge"]["status"])
 		self.assertFalse(AUTHOR_READY_PATH.exists())
@@ -181,7 +183,14 @@ class SafeCrackerTests(unittest.TestCase):
 		for address in (1, 3, 4):
 			self.assertEqual("not_applicable", self.gi[address]["spatial"]["status"], address)
 		for address in (0, 2):
-			self.assertNotIn("spatial", self.gi[address], address)
+			placements = self.gi[address]["spatial"]["placements"]
+			self.assertEqual([wired for _, wired in spatial_tool.GI_SOCKETS[address]].count(True), sum(item["provenance"]["status"] == "validated" for item in placements), address)
+			self.assertIn("The list is not complete", self.gi[address]["physical"]["notes"], address)
+		self.assertEqual((5, 4), (len(self.gi[0]["spatial"]["placements"]), len(self.gi[2]["spatial"]["placements"])))
+		excerpt = (ROOT / spatial_tool.SOCKET_EXCERPT).read_text(encoding="utf-8")
+		for address, sockets in spatial_tool.GI_SOCKETS.items():
+			for index, (name, _) in enumerate(sockets, start=1):
+				self.assertIn(f"| {name} | gi.string-{address + 1}.emitter.{index} |", excerpt)
 		self.assertIn("nevertheless dims", self.gi[1]["physical"]["notes"])
 
 	def test_mechanisms_reference_declared_devices(self) -> None:
@@ -257,24 +266,28 @@ class SafeCrackerTests(unittest.TestCase):
 			for placement in (item.get("spatial") or {}).get("placements", [])
 			if placement["provenance"]["status"] == "validated"
 		}
-		self.assertEqual(agreeing, validated)
+		measured = {pid for pid in validated - agreeing if self._placement(pid)["provenance"]["source_refs"][0] == spatial_tool.REGISTER_SOURCE}
+		resets = {f"{self.coils[address]['id']}.effect" for address in spatial_tool.BANK_RESETS}
+		self.assertEqual(validated, agreeing | measured | resets)
+		self.assertLessEqual(resets | {"switch.matrix-78.sensor"}, set(seed["excluded_checks"]))
 		self.assertGreaterEqual(len(validated), 50)
 		self.assertEqual({"2-43", "2-45"}, set(seed["pages"]))
 		for key, page in seed["pages"].items():
 			self.assertGreaterEqual(len(page["controls"]), 5, key)
 			self.assertLessEqual(decisions["pages"][key]["control_loo_max"], 0.02, key)
 		self.assertEqual({}, seed["measurements"])
-		self.assertEqual(set(), {pid for pid in validated if pid.startswith("lamp.")})
+		self.assertEqual({f"lamp.matrix-{address}.emitter" for address in (*spatial_tool.INSERTS, *spatial_tool.JET_LAMPS)}, {pid for pid in validated if pid.startswith("lamp.")})
 		for pid, reason in seed["excluded_checks"].items():
 			self.assertNotIn(pid, seed["checks"])
 			self.assertTrue(reason)
 		corrected = [read for page in seed["pages"].values() for read in page["reads"] if "verifier_note" in read]
-		self.assertEqual({"18", "20"}, {read["label"] for read in corrected})
+		self.assertEqual({"18", "20", "25"}, {read["label"] for read in corrected})
 
 	def test_no_artifact_names_another_machines_driver_or_record(self) -> None:
 		catalog = load(ROOT / "catalog" / "pinmame.json")
-		# Four catalog driver ids are ordinary words in this record's prose: "magic" (magic tokens), "rotation" (the disc's rotation), "real" and "v1" (table v1.0).
-		ordinary_words = {"magic", "rotation", "real", "v1"}
+		# Five catalog driver ids are ordinary words in this record's prose: "magic" (magic tokens), "rotation" (the disc's rotation), "real", "v1" (table v1.0)
+		# and "pinball" (the forum's address).
+		ordinary_words = {"magic", "rotation", "real", "v1", "pinball"}
 		forbidden = ({driver["id"] for driver in catalog["drivers"]} - DRIVER_IDS - ordinary_words) | (
 			{machine["id"] for machine in catalog["machines"]} - {"bally.safe-cracker.1996"}
 		)
@@ -282,7 +295,8 @@ class SafeCrackerTests(unittest.TestCase):
 		self.assertIn("bally.nba-fastbreak.1997", forbidden)
 		paths = [
 			DEFINITION_PATH, KNOWLEDGE_PATH, SPATIAL_REPORT_PATH, SPATIAL_REPORT_PATH.with_suffix(".md"),
-			ROOT / "tools" / "curate_safe_cracker.py", ROOT / "tools" / "safe_cracker_runtime_evidence.py",
+			ROOT / "tools" / "curate_safe_cracker.py", ROOT / "tools" / "safe_cracker_runtime_evidence.py", ROOT / "tools" / "safe_cracker_spatial.py",
+			ROOT / spatial_tool.SOCKET_EXCERPT,
 			*sorted((ROOT / "tools" / "seeds" / "bally").glob("safe-cracker-1996*")),
 			*[RUNTIME_DIRECTORY / filename for filename in evidence_tool.RUNS],
 			*sorted((ROOT / "tools" / "harness-scenarios" / "wpc-95").glob("sc-*.json")),
@@ -298,7 +312,7 @@ class SafeCrackerTests(unittest.TestCase):
 		self.assertEqual(curator.KNOWLEDGE_SEED_PATH.read_bytes(), KNOWLEDGE_PATH.read_bytes())
 		self.assertNotIn(b"\r", KNOWLEDGE_PATH.read_bytes())
 		note = KNOWLEDGE_PATH.read_text(encoding="utf-8")
-		for phrase in ("token", "board game", "moving (vari) target", "spinning disc", "spatial_placement", "mechanism_behavior", "initial_active", "TOKN CHUTE EXIT"):
+		for phrase in ("token", "board game", "moving (vari) target", "spinning disc", "spatial_placement", "initial_active", "TOKN CHUTE EXIT"):
 			self.assertIn(phrase.casefold(), note.casefold(), phrase)
 		with self.assertRaises(RuntimeError):
 			original = KNOWLEDGE_PATH.read_bytes()
@@ -309,14 +323,15 @@ class SafeCrackerTests(unittest.TestCase):
 				KNOWLEDGE_PATH.write_bytes(original)
 
 	def test_compact_runtime_evidence_is_tied_to_its_scenario_and_pinned_binary(self) -> None:
-		for filename, (_directory, scenario, mechanics, _builder) in evidence_tool.RUNS.items():
+		for filename, (directory, scenario, mechanics, _builder) in evidence_tool.RUNS.items():
 			document = load(RUNTIME_DIRECTORY / filename)
 			(raw,) = document["runtime"]["raw_runs"]
 			scenario_path = ROOT / "tools" / "harness-scenarios" / "wpc-95" / f"{scenario}.json"
 			self.assertEqual(hashlib.sha256(scenario_path.read_bytes()).hexdigest(), raw["scenario_sha256"], filename)
 			self.assertNotIn(b"\r", scenario_path.read_bytes(), filename)
-			self.assertEqual(LIBRARY_SHA256, document["runtime"]["emulator"]["sha256"], filename)
-			self.assertEqual(curator.PINMAME_REVISION, document["runtime"]["emulator"]["built_from_revision"], filename)
+			current = directory.startswith("ramp-kickback")
+			self.assertEqual(CURRENT_LIBRARY_SHA256 if current else LIBRARY_SHA256, document["runtime"]["emulator"]["sha256"], filename)
+			self.assertEqual(curator.KICKBACK_REVISION if current else curator.PINMAME_REVISION, document["runtime"]["emulator"]["built_from_revision"], filename)
 			self.assertEqual(ROM_ARCHIVE_SHA256, document["runtime"]["rom_archive_sha256"], filename)
 			self.assertEqual(["bally.safe-cracker.1996"], document["machine_ids"], filename)
 			self.assertEqual(raw["sha256"], document["source"]["sha256"], filename)
@@ -356,8 +371,55 @@ class SafeCrackerTests(unittest.TestCase):
 		mechanism = next(item for item in self.definition["mechanisms"] if item["id"] == "mechanism.moving-target")
 		self.assertIn("at home 58 reads OPEN (public 1)", mechanism["behavior"])
 		self.assertNotIn("CLOSED with the target home", mechanism["behavior"])
+		# The manual breaks Opto 3 with the end of the first finger at home and clears it fully back: positions 1 and 7.
+		a_levels = [next(bits for bits, numbers in decoded.items() if numbers == {n})[2] for n in range(1, 8)]
+		self.assertEqual([1, 1, 0, 0, 1, 1, 0], a_levels)
+		self.assertIn("1 at home (56 = 0, 57 = 0, 58 = 1) to 7 pushed fully back (56 = 1, 57 = 0, 58 = 0)", mechanism["behavior"])
+		self.assertEqual({(0, 0, 1): {1}, (1, 0, 0): {7}}, {bits: decoded[bits] for bits in ((0, 0, 1), (1, 0, 0))})
 		self.assertIn("OPTO3's collector to J1-7 White-Gray from J208-9, the matrix's row 8", self.switches[58]["physical"]["notes"])
 		self.assertIn("evidence/excerpts/bally.safe-cracker.1996/moving-target-adjustment.md", {excerpt["path"] for source in self.definition["sources"] for excerpt in source.get("excerpts", [])})
+
+	def test_the_ramp_kickback_fires_on_the_blocked_lane_early_in_a_multiball(self) -> None:
+		fired = {}
+		for number, mode in ((2, "MULTIBALL"), (4, "TNT MULTIBALL")):
+			for item in load(RUNTIME_DIRECTORY / f"safe-cracker-sc_18s11-ramp-kickback-{number}.json")["runtime"]["observations"]["named_action_observations"]:
+				match = re.match(rf"{mode}: 41 going 1 -> 0 ([\d.]+) s after the first lock release", item["label"])
+				if match:
+					fired[number, float(match.group(1))] = item["transitioned_solenoid_addresses"]
+				if item["label"].startswith("With one ball in play"):
+					self.assertEqual(([41], []), (item["host_stimulus_switch_addresses"], item["transitioned_solenoid_addresses"]))
+		self.assertEqual({(2, 5.7): [8], (2, 15.6): [8], (2, 26.1): [], (4, 5.8): [8], (4, 15.7): [], (4, 26.2): []}, fired)
+		for source_id in (curator.KICKBACK_SOURCE, curator.KICKBACK_TNT_SOURCE):
+			self.assertIn(source_id, next(item for item in self.definition["mechanisms"] if item["id"] == "mechanism.kickbacks")["provenance"]["source_refs"])
+		self.assertEqual("validated", self.definition["coverage"]["dimensions"]["mechanisms"])
+
+	def test_measured_parts_come_from_the_register(self) -> None:
+		expected = {
+			"switch.matrix-12.sensor": (0.411, 0.298, "validated"), "switch.matrix-77.sensor": (0.555, 0.448, "validated"),
+			"switch.matrix-42.sensor": (0.098, 0.556, "validated"), "device.bank-kick.effect": (0.553, 0.493, "validated"),
+			"device.top-popper-eject.effect": (0.628, 0.099, "validated"), "switch.matrix-11.sensor": (0.22, 0.11, "observed"),
+		}
+		for placement_id, values in expected.items():
+			placement = self._placement(placement_id)
+			self.assertEqual(values, (placement["x"], placement["y"], placement["provenance"]["status"]), placement_id)
+		# Only 78 may rest on one drawing: its controls enclose it, and the table's trigger agrees.
+		seed = load(curator.SPATIAL_SEED_PATH)
+		for (kind, address), (page, read) in spatial_tool.DRAWN.items():
+			((point, status, _),) = spatial_tool.placements(kind, address)
+			self.assertEqual("validated" if address == 78 else "observed", status, address)
+			self.assertEqual((point, address in (78, 83)), spatial_tool.drawn(page, read), address)
+			offset = math.dist(point, (seed[kind][str(address)][0]["x"], seed[kind][str(address)][0]["y"]))
+			self.assertEqual(address == 78, offset <= load(ROOT / spatial_tool.REGISTER_SEED)["limit"], address)
+		for address, point in spatial_tool.BANK_RESETS.items():
+			entry = seed["solenoid"][str(address)][0]
+			self.assertEqual(point, (entry["x"], entry["y"]), address)
+		notes = {address: self.switches[address]["physical"]["notes"] for address in (78, 83, 36, 37)}
+		for address, note in notes.items():
+			self.assertIn("rests on that one drawing", note, address)
+
+	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review-artifacts root is not configured")
+	def test_the_photographs_are_the_retained_ones(self) -> None:
+		spatial_tool.verify_retained()
 
 	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review-artifacts root is not configured")
 	def test_compact_runtime_evidence_matches_the_retained_raw_runs(self) -> None:
@@ -371,7 +433,10 @@ class SafeCrackerTests(unittest.TestCase):
 			run = json.loads((path / "run.json").read_bytes())
 			self.assertIsNone(run["failure"], filename)
 			self.assertEqual(mechanics, run["handle_mechanics"], filename)
-			self.assertEqual([{"state": 0, "switch": 22}], run["initial_switches"], filename)
+			initial = [{"state": 0, "switch": 22}]
+			if directory.startswith("ramp-kickback"):
+				initial += [{"state": 1, "switch": address} for address in (24, 32, 33, 34, 35, 41, 58)]
+			self.assertEqual(initial, run["initial_switches"], filename)
 
 	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review-artifacts root is not configured")
 	def test_the_retained_callout_artifacts_match_the_seed(self) -> None:

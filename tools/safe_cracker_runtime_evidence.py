@@ -23,6 +23,9 @@ MACHINE_ID = "bally.safe-cracker.1996"
 GAME = "sc_18s11"
 REVISION = "97aa922bf8e4b6970126192ec1ac1fb0305a4f62"
 LIBRARY_SHA256 = "dfcd9f9407dcb4e107d6ea066ceaccdb07333b552cd30fc1bfc491a385a4dead"
+# The kickback runs were made later, on the library built from the current pinned revision.
+CURRENT_LIBRARY = ("46e1a01a0f73dc5ce163d98db1ae435883ecc450", "8044e4dfbcd66dd2d686075f2b942d8c60c4a04899c603d2d67a9b2ff6103cd5")
+LIBRARIES = {"ramp-kickback-2": CURRENT_LIBRARY, "ramp-kickback-4": CURRENT_LIBRARY}
 ROM_ARCHIVE_SHA256 = "e3a65641cb5957e11354aa7a538325849aeff672d4e80d98e7fd08b71d38ebdc"
 HARNESS_DIRECTORY = "safe-cracker-1996/harness"
 SCENARIO_DIRECTORY = "tools/harness-scenarios/wpc-95"
@@ -165,6 +168,11 @@ AUX_LAMP_NAMES = {
 }
 
 
+def library(directory: str) -> tuple[str, str]:
+	"""The PinMAME revision a retained run used and the SHA-256 of the library built from it."""
+	return LIBRARIES.get(directory, (REVISION, LIBRARY_SHA256))
+
+
 # --- Shared helpers ------------------------------------------------------------------------------------
 def _sha256(path: Path) -> str:
 	digest = hashlib.sha256()
@@ -180,7 +188,7 @@ def _load_run(directory: Path, scenario: str, mechanics: int) -> dict[str, Any]:
 	scenario_path = ROOT / SCENARIO_DIRECTORY / f"{scenario}.json"
 	if run.get("failure") is not None or run.get("game") != GAME:
 		raise ValueError(f"not a successful Safe Cracker {GAME} run: {run_path}")
-	if run.get("library_sha256") != LIBRARY_SHA256:
+	if run.get("library_sha256") != library(directory.name)[1]:
 		raise ValueError(f"wrong pinned emulator binary: {run_path}")
 	if run["scenario"]["sha256"] != _sha256(scenario_path) or _sha256(directory / "scenario.json") != _sha256(scenario_path):
 		raise ValueError(f"scenario identity drift: {run_path}")
@@ -267,7 +275,7 @@ def _document(name: str, directory: str, scenario: str, mechanics: int, run: dic
 		"recreation_notes": [],
 		"runtime": {
 			"command_template": COMMAND.format(mech=mechanics, scenario=f"{SCENARIO_DIRECTORY}/{scenario}.json") + command,
-			"emulator": {"binary": "pinmame64.dll", "built_from_revision": REVISION, "sha256": LIBRARY_SHA256},
+			"emulator": {"binary": "pinmame64.dll", "built_from_revision": library(directory)[0], "sha256": library(directory)[1]},
 			"game": GAME,
 			"observations": observations,
 			"raw_runs": [
@@ -293,7 +301,7 @@ def _document(name: str, directory: str, scenario: str, mechanics: int, run: dic
 			"path": f"external:pinmame-review-artifacts/{HARNESS_DIRECTORY}/{directory}",
 			"quality": "validated",
 			"repository": "https://github.com/vpinball/pinmame",
-			"revision": REVISION,
+			"revision": library(directory)[0],
 		},
 		"states": [],
 		"switches": [],
@@ -611,6 +619,74 @@ def build_top_trough(run: dict[str, Any]) -> tuple[dict[str, Any], str]:
 	return observations, "Each of 68, 11, 12 and 77 is set to 1 and back; then 68 and 77 are each held at 1 for 5 s to watch the coil the ROM fires. The TR boxes latch after release (at '77 -> 1' the boxes of 11 and 12, released before, are still marked), so the boxes are not read as levels; the coils are read from the transitions."
 
 
+KICKBACK_FRAMES = {
+	"ramp-kickback-2": {
+		"wait for the lock release (36)": "MULTIBALL ! / $ 426,450 / SHOOT RAMP FOR $ 200,000",
+		"41 -> 0, multiball": "JACKPOT $200,000 / 10 MINUTES ADDED",
+		"41 -> 0, multiball, next ramp shot": "MULTIBALL ! / $ 639,230 / SPINNER LIGHTS JACKPOT",
+	},
+	"ramp-kickback-4": {
+		"wait for the lock release (36)": "20 TNT MULTIBALL / $ 251,080 / SHOOT DROP TARGETS",
+		"41 -> 0, multiball": "16 TNT MULTIBALL / SHOOT DROP TARGETS",
+		"41 -> 0, multiball, next ramp shot": "11 TNT MULTIBALL / SHOOT DROP TARGETS",
+	},
+}
+# Pulses of the kickback coil after each 1 -> 0 edge of 41, in the order of the scenario; the first edge comes with one ball in play.
+KICKBACK_PULSES = {"ramp-kickback-2": (0, 5, 4, 0), "ramp-kickback-4": (0, 5, 0, 0)}
+
+
+def kickback_edges(run: dict[str, Any]) -> list[tuple[int, float, list[float]]]:
+	"""Each host write to 41 after power-up, with its time and the times at which coil 8 turned on before the next write."""
+	writes = [(item["state"], item["time_s"]) for item in run["events"] if item["event"] == "switch" and item["number"] == 41 and not item.get("initial")]
+	pulses = _rises(run, 8)
+	ends = [time for _, time in writes[1:]] + [float("inf")]
+	return [(state, time, [pulse for pulse in pulses if time <= pulse < end]) for (state, time), end in zip(writes, ends)]
+
+
+def _rises(run: dict[str, Any], address: int) -> list[float]:
+	return [item["time_s"] for item in run["events"] if item["event"] == "solenoid" and item["number"] == address and item["state"]]
+
+
+def _kickback(name: str, mode: str) -> Builder:
+	def build_kickback(run: dict[str, Any]) -> tuple[dict[str, Any], str]:
+		readings = {"41 -> 0, one ball in play": "$ 5,740 / CREDITS 1", **KICKBACK_FRAMES[name]}
+		edges = kickback_edges(run)
+		if [state for state, _, _ in edges] != [0, 1] * 4 or any(pulses for state, _, pulses in edges if state) or len(_rises(run, 8)) != sum(KICKBACK_PULSES[name]):
+			raise ValueError("coil 8 must fire only after 1 -> 0 edges of 41")
+		blocked = [(time, pulses) for state, time, pulses in edges if not state]
+		if tuple(len(pulses) for _, pulses in blocked) != KICKBACK_PULSES[name] or any(pulses and pulses[0] - time > 0.1 for time, pulses in blocked):
+			raise ValueError(f"unexpected kicks after the edges of 41: {blocked}")
+		releases, bank = _rises(run, 36), _rises(run, 5)
+		if len(releases) != 2 or len(bank) != 1 or not releases[0] < bank[0] < releases[1] < blocked[1][0]:
+			raise ValueError("the lock release must fire twice around the bank kick, before the multiball edges of 41")
+		resets = _rises(run, 3)
+		if len(resets) != 1 or [(item["number"], item["state"]) for item in run["events"] if item["event"] == "switch" and item["number"] in (56, 57, 58)] != [(58, 1)]:
+			raise ValueError("the moving target's coil must fire once, with 58 alone held at 1")
+		delays = [round(time - releases[0], 1) for time, _ in blocked[1:]]
+		lock = {address: _step(run, f"ball in the lock ({address} -> 1)") for address in (36, 37)}
+		if any(9 not in _risen(step) for step in lock.values()):
+			raise ValueError("each locked ball must bring a new ball from the trough")
+		if any(7 not in _risen(_step(run, f"ramp entrance (83), {number} lock")) for number in ("first", "second")):
+			raise ValueError("a lit lock must fire the ramp diverter at the ramp entrance")
+		named = [
+			_observation("The Start button (13) begins the game and fires 3 VARI TARGET RESET once, while the host holds 58 at 1 and 56 and 57 at 0, the reading of the target at home", [13], {3}),
+			_observation("With one ball in play, neither edge of 41 KICKBACK fires a coil", [41], set()),
+			_observation("With LOCK lit after all twelve drop targets, the ramp entrance (83) fires 7 RAMP DIVERTER", [83], {7}),
+			_observation("Each ball that comes to rest in the lock (36, then 37) makes the trough serve the next ball (9)", [36, 37], {9}),
+			_observation(
+				f"A ball at the bank (77) starts the backbox board game; the player won it and {mode} started: 36 LOCK UP RELEASE fired, 5 BANK KICK about 2 s "
+				f"later and 36 again {releases[1] - releases[0]:.1f} s after the first time", [77], {5, 36}),
+		]
+		for (_, pulses), delay in zip(blocked[1:], delays):
+			named.append(_observation(
+				f"{mode}: 41 going 1 -> 0 {delay} s after the first lock release "
+				+ (f"fires 8 KICKBACK (RAMP) within 0.1 s, {len(pulses)} times about 0.2 s apart; the 0 -> 1 edge fires nothing" if pulses else "fires nothing, nor does the 0 -> 1 edge"),
+				[41], {8} if pulses else set()))
+		observations = {"diagnostic_snapshots": _diagnostics(run, readings), "named_action_observations": named, "solenoid_addresses_seen": _seen(run)}
+		return observations, "The host moves four balls by their switches: two into the lock, one to the bank until the ROM kicks it out. The board game's outcome is random; a run in which the player loses it stops at the wait for the lock release."
+	return build_kickback
+
+
 Builder = Callable[[dict[str, Any]], tuple[dict[str, Any], str]]
 RUNS: dict[str, tuple[str, str, int, Builder]] = {
 	"safe-cracker-sc_18s11-switch-edges-sweep.json": ("switch-edges-sweep", "sc-switch-edges-sweep", 0, build_edges),
@@ -625,6 +701,8 @@ RUNS: dict[str, tuple[str, str, int, Builder]] = {
 	"safe-cracker-sc_18s11-light-rope-test.json": ("light-rope-test", "sc-light-rope-test", 0, build_light_ropes),
 	"safe-cracker-sc_18s11-drop-target-test.json": ("drop-target-test", "sc-drop-target-test", 0, build_drop_targets),
 	"safe-cracker-sc_18s11-top-trough-test.json": ("top-trough-test", "sc-top-trough-test", 0, build_top_trough),
+	"safe-cracker-sc_18s11-ramp-kickback-2.json": ("ramp-kickback-2", "sc-ramp-kickback", 0, _kickback("ramp-kickback-2", "MULTIBALL")),
+	"safe-cracker-sc_18s11-ramp-kickback-4.json": ("ramp-kickback-4", "sc-ramp-kickback", 0, _kickback("ramp-kickback-4", "TNT MULTIBALL")),
 }
 
 
