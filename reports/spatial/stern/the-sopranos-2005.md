@@ -4,7 +4,7 @@ Retained VPX SHA-256 `9bbc98d47888c28843cf17aa7f8ce5d04671da86ee1e76ddb1f2cd330b
 
 Bounds: `left=0 top=0 right=952 bottom=2300`. Table coordinates are x/952 and y/2300 rounded to at most six places; measured ones have three.
 
-152 devices have 204 placements, 163 of them `validated` and 41 `observed`; 63 devices have a controlled `not_applicable` record.
+152 devices have 204 placements, 170 of them `validated` and 34 `observed`; 63 devices have a controlled `not_applicable` record.
 
 ## Drawing callout check
 
@@ -67,20 +67,23 @@ Parts measured on one page and found on the bare board or the photograph of the 
 - `right-dancer` (0.239, 0.075) on `board`: `map-lamps` 0.0066, `wiring` 0.0021.
 - `rip-flasher-left` (0.609, 0.026) on `board`: `wiring` 0.0007, `map-lamps` 0.0005.
 
-Parts that only drawings of the manual show, therefore only `observed`:
+Parts that rest on one drawing alone. The wiring drawing draws the part itself, its controls enclose it, and nothing else shows the part; the other pages of the manual repeat the drawing:
+
+- `trough-1` (0.707, 0.906) on `wiring`: `map-switches` 0.0093. It draws the body of the roller switch in the trough. The table models the trough without its switches, and the photograph of the underside shows a strut and a metal guard over them.
+- `trough-2` (0.747, 0.896) on `wiring`: `map-switches` 0.0122, `map-switch-parts` 0.0173. It draws the body of the roller switch in the trough, the same as switch 11's beside it; the red cable line and the label cover its middle on the page, and the outline is complete in the PDF. The table models the trough without its switches, and the photograph of the underside shows a strut and a metal guard over them.
+- `safe-limit-switch` (0.406, 0.362) on `wiring`: `map-switch-parts` 0.0018. It draws the body of the limit switch and its actuator beside the safe's coil. The table models no such switch; the photograph of the underside shows the coil's bracket there and not the switch.
+- `left-flipper-eos` (0.19, 0.875) on `wiring`: `map-switch-parts` 0.0066. It draws the stack of contact blades on the flipper assembly; the red cable line covers one end on the page, and the outline is complete in the PDF. The table models no end-of-stroke contact, and wires hide it on the photograph of the underside.
+- `centre-post` (0.454, 0.887) on `wiring`: `map-coils` 0.0011. It draws the coil assembly of the center post under the board. The retained table and its bare board are of a machine without the UK posts, and a cable connector hides the place on the photograph of the underside.
+- `right-post` (0.835, 0.658) on `wiring`: `map-lamps` 0.0001, `map-coils` 0.0048. It draws the coil of the right outlane deflector and its bracket under the board. The retained table and its bare board are of a machine without the UK posts, and the photograph of the underside shows plain wood there.
+- `left-post` (0.077, 0.657) on `wiring`: `map-lamps` 0.0014. It draws the coil of the left outlane deflector and its bracket under the board. The retained table and its bare board are of a machine without the UK posts, and the photograph of the underside shows plain wood there.
+
+Parts that only drawings of the manual show and that these cannot settle, therefore only `observed`:
 
 - `gi-23` (0.082, 0.118) on `wiring`: `map-lamps` 0.0014.
-- `trough-1` (0.707, 0.906) on `wiring`: `map-switches` 0.0093.
-- `trough-2` (0.747, 0.896) on `wiring`: `map-switches` 0.0122, `map-switch-parts` 0.0173.
 - `trough-3` (0.787, 0.886) on `wiring`: `map-switches` 0.0236.
 - `trough-optos` (0.816, 0.877) on `wiring`: `map-switch-parts` 0.0058.
-- `safe-limit-switch` (0.406, 0.362) on `wiring`: `map-switch-parts` 0.0018.
-- `left-flipper-eos` (0.19, 0.875) on `wiring`: `map-switch-parts` 0.0066.
 - `right-flipper-eos` (0.738, 0.827) on `wiring`: `map-switch-parts` 0.0144.
-- `centre-post` (0.454, 0.887) on `wiring`: `map-coils` 0.0011.
-- `right-post` (0.835, 0.658) on `wiring`: `map-lamps` 0.0001, `map-coils` 0.0048.
 - `right-control-gate` (0.871, 0.084) on `map-lamps`: `wiring` 0.0118, `map-parts` 0.0029.
-- `left-post` (0.077, 0.657) on `wiring`: `map-lamps` 0.0014.
 - `fish-eyes` (0.072, 0.403) on `map-parts`: `map-switches` 0.0019, `map-coils` 0.0125.
 - `ramp-exit-gate` (0.873, 0.306) on `map-switch-parts`: `map-switches` 0.0025.
 
@@ -156,25 +159,18 @@ Parts of the back panel, as a share of its width on two views of the manual, the
 
 ## Unresolved geometry
 
-- `switch.10-safe-limit.sensor`: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.002 away; it stays observed, because the manual's pages repeat one drawing.
-- `switch.11-4-ball-trough-1-left.sensor`: measured on the wiring drawing (PDF 128); the switch location drawing (PDF 31) puts it 0.009 away; it stays observed, because the manual's pages repeat one drawing.
-- `switch.12-4-ball-trough-2.sensor`: measured on the wiring drawing (PDF 128); the switch location drawing (PDF 31) puts it 0.012 away; the switch parts view (PDF 83) puts it 0.017 away; it stays observed, because the manual's pages repeat one drawing.
-- `switch.13-4-ball-trough-3.sensor`: measured on the wiring drawing (PDF 128); the switch location drawing (PDF 31) puts it 0.024 away; it stays observed, because the manual's pages repeat one drawing.
-- `switch.14-4-ball-trough-vuk-opto.sensor`: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away; it stays observed, because the manual's pages repeat one drawing.
-- `switch.15-4-ball-stacking-opto.sensor`: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away; it stays observed, because the manual's pages repeat one drawing.
-- `switch.29-right-ramp-exit.sensor`: measured on the switch parts view (PDF 83); the switch location drawing (PDF 31) puts it 0.003 away; it stays observed, because the manual's pages repeat one drawing.
-- `switch.81-right-flipper-end-of-stroke.sensor`: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.014 away; it stays observed, because the manual's pages repeat one drawing.
-- `switch.83-left-flipper-end-of-stroke.sensor`: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.007 away; it stays observed, because the manual's pages repeat one drawing.
-- `device.q1-trough-up-kicker.effect`: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away; it stays observed, because the manual's pages repeat one drawing.
-- `device.q6-right-control-gate.effect`: measured on the lamp location drawing (PDF 37); the wiring drawing (PDF 128) puts it 0.012 away; the assembly view (PDF 81) puts it 0.003 away; it stays observed, because the manual's pages repeat one drawing.
-- `device.q25-fish-flasher.emitter`: measured on the assembly view (PDF 81); the switch location drawing (PDF 31) puts it 0.002 away; the coil location drawing (PDF 33) puts it 0.013 away; it stays observed, because the manual's pages repeat one drawing.
+- `switch.13-4-ball-trough-3.sensor`: measured on the wiring drawing (PDF 128); the switch location drawing (PDF 31) puts it 0.024 away; it stays observed, because the manual's pages repeat one drawing and the red cable line and the label cover the switch on the wiring drawing.
+- `switch.14-4-ball-trough-vuk-opto.sensor`: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away; it stays observed, because the manual's pages repeat one drawing and the drawings show the two boards and not the beam between them, whose middle this is.
+- `switch.15-4-ball-stacking-opto.sensor`: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away; it stays observed, because the manual's pages repeat one drawing and the drawings show the two boards and not the beam between them, whose middle this is.
+- `switch.29-right-ramp-exit.sensor`: measured on the switch parts view (PDF 83); the switch location drawing (PDF 31) puts it 0.003 away; it stays observed, because the manual's pages repeat one drawing and the retained table's gate sw29 stands 0.04 away and contradicts the drawing.
+- `switch.81-right-flipper-end-of-stroke.sensor`: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.014 away; it stays observed, because the manual's pages repeat one drawing and the red cable line covers the contact on the wiring drawing.
+- `device.q1-trough-up-kicker.effect`: measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away; it stays observed, because the manual's pages repeat one drawing and the drawings show the two boards and not the beam between them, whose middle this is.
+- `device.q6-right-control-gate.effect`: measured on the lamp location drawing (PDF 37); the wiring drawing (PDF 128) puts it 0.012 away; the assembly view (PDF 81) puts it 0.003 away; it stays observed, because the manual's pages repeat one drawing and the retained table's gate sol6 stands 0.06 away and contradicts the drawing.
+- `device.q25-fish-flasher.emitter`: measured on the assembly view (PDF 81); the switch location drawing (PDF 31) puts it 0.002 away; the coil location drawing (PDF 33) puts it 0.013 away; it stays observed, because the manual's pages repeat one drawing and the drawings show the fish's head and not the lamp in it.
 - `device.q26-back-flashers-x3.emitter`: measured on the assembly view (PDF 81); the coil location drawing (PDF 33) puts it 0.004 away; it stays observed, because it lies 0.007 beyond the controls of the assembly view (PDF 81) and 0.275 beyond the controls of the coil location drawing (PDF 33).
 - `device.q26-back-flashers-x3.emitter.2`: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; it stays observed, because the panel lies 0.020 beyond the controls and the manual's pages repeat one drawing.
 - `device.q26-back-flashers-x3.emitter.3`: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.002 of the panel's width away; it stays observed, because the panel lies 0.018 beyond the controls and the manual's pages repeat one drawing.
 - `device.q32-truck-flashers-x2.emitter.1`: measured on the print of the bare playfield; the wiring drawing (PDF 128) puts it 0.001 away; it stays observed, because it lies 0.002 beyond the controls of the wiring drawing (PDF 128).
-- `device.aux1-uk-left-up-down-post-left-outlane-ball-deflector.effect`: measured on the wiring drawing (PDF 128); the lamp location drawing (PDF 37) puts it 0.001 away; it stays observed, because the manual's pages repeat one drawing.
-- `device.aux2-uk-center-up-down-post.effect`: measured on the wiring drawing (PDF 128); the coil location drawing (PDF 33) puts it 0.001 away; it stays observed, because the manual's pages repeat one drawing.
-- `device.aux3-uk-right-up-down-post-right-outlane-ball-deflector.effect`: measured on the wiring drawing (PDF 128); the lamp location drawing (PDF 37) puts it 0.000 away; the coil location drawing (PDF 33) puts it 0.005 away; it stays observed, because the manual's pages repeat one drawing.
 - `lamp.65-rip-1-top-left.emitter`: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; it stays observed, because the panel lies 0.012 beyond the controls and the manual's pages repeat one drawing.
 - `lamp.66-rip-2.emitter`: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; it stays observed, because the panel lies 0.011 beyond the controls and the manual's pages repeat one drawing.
 - `lamp.67-rip-3.emitter`: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.000 of the panel's width away; it stays observed, because the panel lies 0.016 beyond the controls and the manual's pages repeat one drawing.
@@ -183,7 +179,7 @@ Parts of the back panel, as a share of its width on two views of the manual, the
 - `lamp.70-rip-6.emitter`: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.001 of the panel's width away; it stays observed, because the panel lies 0.011 beyond the controls and the manual's pages repeat one drawing.
 - `lamp.71-rip-7.emitter`: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.000 of the panel's width away; it stays observed, because the panel lies 0.016 beyond the controls and the manual's pages repeat one drawing.
 - `lamp.72-rip-8.emitter`: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.002 of the panel's width away; it stays observed, because the panel lies 0.027 beyond the controls and the manual's pages repeat one drawing.
-- `gi.relay.emitter.15`: measured on the wiring drawing (PDF 128); the lamp location drawing (PDF 37) puts it 0.001 away; it stays observed, because the manual's pages repeat one drawing.
+- `gi.relay.emitter.15`: measured on the wiring drawing (PDF 128); the lamp location drawing (PDF 37) puts it 0.001 away; it stays observed, because the manual's pages repeat one drawing and the bare board has no hole there, the nearest is 0.03 away.
 - `gi.relay.emitter.21`: measured on the print of the bare playfield; the wiring drawing (PDF 128) puts it 0.002 away; it stays observed, because it lies 0.014 beyond the controls of the wiring drawing (PDF 128).
 - `gi.relay.emitter.34`: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.007 of the panel's width away; it stays observed, because the panel lies 0.021 beyond the controls and the manual's pages repeat one drawing.
 - `gi.relay.emitter.35`: placed along the back panel on the lamp location drawing (PDF 37); the G.I. wiring diagram (PDF 126) puts it 0.007 of the panel's width away; it stays observed, because the panel lies 0.019 beyond the controls and the manual's pages repeat one drawing.
@@ -200,4 +196,4 @@ Parts of the back panel, as a share of its width on two views of the manual, the
 
 ## Promotion decision
 
-partial: 41 placements are only observed. The location maps, the parts views and the wiring pages of the manual repeat one drawing, so their agreement checks nothing. Neither the table nor a photograph shows these parts where their place can be checked, and the bare board only shows the holes of two, at the rear edge beyond the drawing's controls. Resolution path: a sharp photograph of the underside of a production board with the trough and both flipper assemblies in view, for the trough switches, the end-of-stroke contacts, the safe's limit switch and the right control gate; photographs from above, from two sides, of the back panel, the dome, the fish and the ramp's exit, fitted with tools/photo_cameras.py; and photographs of a machine with the UK posts.
+partial: 34 placements are only observed, and 7 rest on the wiring drawing alone. The location maps, the parts views and the wiring pages of the manual repeat one drawing, so their agreement checks nothing. The observed parts lie beyond the controls of the drawings, are not drawn themselves or are covered on the page, or stand elsewhere on the table or the bare board; the bare board only shows the holes of two, at the rear edge beyond the drawing's controls. Resolution path: a sharp photograph of the underside of a production board with the trough, the right flipper assembly and the right control gate in view; and photographs from above, from two sides, of the back panel, the dome, the fish and the ramp's exit, fitted with tools/photo_cameras.py.

@@ -1,7 +1,7 @@
 # The Sopranos (Stern, 2005)
 
 Coverage: **partial - every I/O address, controller binding, polarity, wiring detail, mechanism, variant and recreation
-note is source-reconciled; 41 placements that only the manual's drawings show are observed, not validated**
+note is source-reconciled; 34 placements that only the manual's drawings show are observed, not validated**
 
 ## Identity and evidence precedence
 
@@ -146,20 +146,23 @@ several of its parts stand up to 0.06 from the drawn ones. Those places are meas
 The manual's location maps, parts views and wiring pages are one drawing in several prints. The outlines of the same
 assembly on PDF 31, 33, 83 and 128 differ by 0.0004 to 0.0028 after the best shift, against 0.003 to 0.031 between an
 outline and its mirror image. Their agreement therefore checks nothing. A part counts as placed when the bare board, a
-photograph or a table object shows it too. The slingshots show how: each of the four switch contacts stands within 0.004
+photograph or a table object shows it too, or when the wiring drawing draws the part itself within its controls and nothing
+else shows it. The slingshots show how: each of the four switch contacts stands within 0.004
 of the middle of a rectangular opening in the board.
+
+Seven places stand on the wiring drawing, and for each it rests on one drawing alone: trough switches 11 and 12, the safe's
+limit switch 10, the left end-of-stroke contact 83, and on UK machines the coils of the two outlane deflectors and the center
+post.
 
 Observed only, each at the place the drawing gives:
 
-- under the board: trough switches 11-13, the optos 14/15 with the up-kicker Q1, the safe's limit switch 10, both
-  end-of-stroke contacts 81/83 and the G.I. socket at (0.082, 0.118);
+- under the board: trough switch 13 and the right end-of-stroke contact 81, which the drawing's cable line covers, the optos
+  14/15 with the up-kicker Q1, and the G.I. socket at (0.082, 0.118), where the bare board has no hole;
 - above the board: the ramp-exit gate 29, the right control gate Q6, the fish's eyes Q25 and the stage dome Q26;
-- on UK machines: the coils of the two outlane deflectors and the center post;
 - at the rear edge: the right truck flasher Q32 and the G.I. socket behind it, both on drilled holes of the board but
   beyond the drawing's controls, and everything on the back panel: 12 G.I. bulbs, two stage flashers and the RIP lamps 65-72.
 
-A sharp photograph of the underside of a production board, photographs of the rear from two sides, and one of a machine
-with the UK posts would settle them.
+A sharp photograph of the underside of a production board and photographs of the rear from two sides would settle them.
 
 Do not take five places from the table, which stand 0.04 to 0.06 from the drawn parts: the ramp-exit gate 29, the right
 control gate Q6, the stage dome Q26, the right truck flasher Q32, and the up-kicker Q1. The table ejects balls from a point

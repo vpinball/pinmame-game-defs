@@ -174,8 +174,8 @@ class SopranosTests(unittest.TestCase):
 		missing = {item["id"] for item in self.definition["inputs"] + self.definition["outputs"] if item.get("availability") in {"used", "optional"} and "spatial" not in item}
 		self.assertEqual(set(), missing)
 		observed = {item["id"] for item in self.definition["inputs"] + self.definition["outputs"] if item["spatial"]["status"] == "observed"}
-		self.assertEqual({self.device("input.switch", address)["id"] for address in (10, 11, 12, 13, 14, 15, 29, 81, 83)} | {self.device("output.lamp", lamp)["id"] for lamp in range(65, 73)}
-			| {self.device("output.solenoid", address)["id"] for address in (1, 6, 25, 26, 32, 33, 34, 35)} | {"gi.relay"}, observed)
+		self.assertEqual({self.device("input.switch", address)["id"] for address in (13, 14, 15, 29, 81)} | {self.device("output.lamp", lamp)["id"] for lamp in range(65, 73)}
+			| {self.device("output.solenoid", address)["id"] for address in (1, 6, 25, 26, 32)} | {"gi.relay"}, observed)
 
 	def test_the_callout_check_or_the_register_decides_every_placement(self) -> None:
 		import drawing_callouts
@@ -215,14 +215,23 @@ class SopranosTests(unittest.TestCase):
 			self.assertEqual(self.device("output.lamp", lamp)["spatial"]["placements"][0]["x"], self.device("output.lamp", lamp + 4)["spatial"]["placements"][0]["x"])
 		self.assertEqual((3, 2, 2), tuple(len(self.device("output.solenoid", address)["spatial"]["placements"]) for address in (26, 31, 32)))
 
-	def test_a_place_that_only_the_manual_shows_is_never_validated(self) -> None:
+	def test_a_place_that_only_the_manual_shows_needs_the_rule_for_one_drawing(self) -> None:
 		seed, measured = load(ROOT / register.REGISTER_SEED), register.measure(ROOT)["positions"]
 		others = {key for key, page in seed["pages"].items() if page.get("frame") == "table" or page.get("photograph")}
 		self.assertEqual({"board", "underside"}, others)
 		shown = {name for name, item in seed["positions"].items() if others & {item["page"], *(check["page"] for check in item["checks"])}}
-		self.assertEqual(shown | set(seed["confirmed"]) | set(seed["raised"]), {name for name, item in measured.items() if item["status"] == "validated"})
+		alone = {"safe-limit-switch": 10, "trough-1": 11, "trough-2": 12, "left-flipper-eos": 83, "left-post": 33, "centre-post": 34, "right-post": 35}
+		self.assertEqual(set(alone), set(seed["one_drawing"]))
+		self.assertFalse(shown & (set(alone) | set(register.OPEN)))
+		for name, address in alone.items():
+			device = self.device("output.solenoid" if name.endswith("post") else "input.switch", address)
+			self.assertIn(register.wiring.ONE_DRAWING, device["physical"]["notes"], name)
+			self.assertEqual("validated", device["spatial"]["status"], name)
+		for name in register.OPEN:
+			self.assertNotIn(register.wiring.ONE_DRAWING, measured[name]["text"], name)
+		self.assertEqual(shown | set(alone) | set(seed["confirmed"]) | set(seed["raised"]), {name for name, item in measured.items() if item["status"] == "validated"})
 		placements = [item for device in self.definition["inputs"] + self.definition["outputs"] for item in device["spatial"].get("placements", [])]
-		self.assertEqual((204, 41), (len(placements), sum(item["provenance"]["status"] == "observed" for item in placements)))
+		self.assertEqual((204, 34), (len(placements), sum(item["provenance"]["status"] == "observed" for item in placements)))
 		self.assertEqual({"observed", "validated"}, {item["provenance"]["status"] for item in placements})
 		report = load(ROOT / "reports" / "spatial" / "stern" / "the-sopranos-2005.json")
 		self.assertEqual({item["id"] for item in placements if item["provenance"]["status"] == "observed"}, {item["id"] for item in report["unresolved_geometry"]})
@@ -259,6 +268,8 @@ class SopranosTests(unittest.TestCase):
 		refused("reflector-left: 0.036 from drawn", shift("map-parts", "reflector-left", 15))
 		refused("panel-gi-4: the drawings put it at", lambda seed, _: seed["panel"]["parts"]["panel-gi-4"].update(x=262))
 		refused("more than one control names l1", lambda seed, _: next(control for control in seed["pages"]["underside"]["controls"] if control.get("object") == "l2").update(object="l1"))
+		refused("ramp-exit-gate: the table shows it too, as sw29", lambda seed, _: seed["one_drawing"].update({"ramp-exit-gate": {"part": "the gate", "read": "outline", "reason": "none"}}))
+		refused("the open positions are not those reviewed", lambda seed, _: seed["one_drawing"].pop("trough-1"))
 		refused("wiring: a page of a manual is no photograph", lambda seed, _: seed["pages"]["wiring"].update(photograph=True))
 
 	@unittest.skipUnless(os.environ.get("PINMAME_MANUALS_ROOT") and os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained manual and review-artifacts roots are not configured")

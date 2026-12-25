@@ -1255,7 +1255,7 @@ def source_records() -> list[dict[str, Any]]:
 				"2026-12-24 register of the playfield: the points of the wiring drawing on PDF 128, computed from its paths by tools/wiring_drawing.py; the images of the location "
 				"drawings and assembly views on PDF 31, 33, 37, 81 and 83; the drilled holes of the table's picture of the bare board; and a photograph of the underside. "
 				f"{sopranos_register.CAMERA_SEED} (SHA-256 {_file_sha256(ROOT / sopranos_register.CAMERA_SEED)}) adds three photographs from above. "
-				"tools/sopranos_register.py fits every page and refuses a position whose reads differ by more than 0.025. A place that only the manual's drawings show stays observed, because they repeat one drawing. The images and raw reads are retained "
+				"tools/sopranos_register.py fits every page and refuses a position whose reads differ by more than 0.025. The manual's drawings repeat one drawing, so a place that only they show stays observed unless the wiring drawing draws the part itself within its controls and nothing contradicts it. The images and raw reads are retained "
 				"under external:pinmame-review-artifacts/stern/the-sopranos-2005 with a pinned manifest."
 			),
 			"license": "NOASSERTION", "attribution": "PinMAME game definitions contributors",
@@ -1399,7 +1399,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"The two coin-door G.I. bulbs are counted, not placed.",
 		],
 		"unresolved_geometry": unresolved,
-		"promotion_decision": sopranos_register.DECISION.format(count=len(unresolved)),
+		"promotion_decision": sopranos_register.DECISION.format(count=len(unresolved), alone=len(sopranos_register.one_drawing_placements(definition, measured))),
 	}
 
 

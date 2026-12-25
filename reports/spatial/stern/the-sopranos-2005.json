@@ -118,7 +118,7 @@
     "control gate (6), drop target (7, 14), safe (8, 30), slingshots (12, 13), fish jaw (17), dancers (18), flippers (46, 48)": "The part the coil moves, not the coil body below the board.",
     "switches 14 and 15, trough up-kicker (1)": "The middle between the two opto boards. The boards carry both beams, one above the other, and the up-kicker lifts the ball that rests between them."
   },
-  "promotion_decision": "partial: 41 placements are only observed. The location maps, the parts views and the wiring pages of the manual repeat one drawing, so their agreement checks nothing. Neither the table nor a photograph shows these parts where their place can be checked, and the bare board only shows the holes of two, at the rear edge beyond the drawing's controls. Resolution path: a sharp photograph of the underside of a production board with the trough and both flipper assemblies in view, for the trough switches, the end-of-stroke contacts, the safe's limit switch and the right control gate; photographs from above, from two sides, of the back panel, the dome, the fish and the ramp's exit, fitted with tools/photo_cameras.py; and photographs of a machine with the UK posts.",
+  "promotion_decision": "partial: 34 placements are only observed, and 7 rest on the wiring drawing alone. The location maps, the parts views and the wiring pages of the manual repeat one drawing, so their agreement checks nothing. The observed parts lie beyond the controls of the drawings, are not drawn themselves or are covered on the page, or stand elsewhere on the table or the bare board; the bare board only shows the holes of two, at the rear edge beyond the drawing's controls. Resolution path: a sharp photograph of the underside of a production board with the trough, the right flipper assembly and the right control gate in view; and photographs from above, from two sides, of the back panel, the dome, the fish and the ramp's exit, fitted with tools/photo_cameras.py.",
   "register": {
     "camera_read_by": {
       "date": "2026-12-24",
@@ -323,6 +323,36 @@
         "read": "stage-dome",
         "x": 0.071,
         "y": 0.124
+      }
+    },
+    "one_drawing": {
+      "centre-post": {
+        "part": "the coil assembly of the center post under the board",
+        "reason": "The retained table and its bare board are of a machine without the UK posts, and a cable connector hides the place on the photograph of the underside."
+      },
+      "left-flipper-eos": {
+        "part": "the stack of contact blades on the flipper assembly; the red cable line covers one end on the page, and the outline is complete in the PDF",
+        "reason": "The table models no end-of-stroke contact, and wires hide it on the photograph of the underside."
+      },
+      "left-post": {
+        "part": "the coil of the left outlane deflector and its bracket under the board",
+        "reason": "The retained table and its bare board are of a machine without the UK posts, and the photograph of the underside shows plain wood there."
+      },
+      "right-post": {
+        "part": "the coil of the right outlane deflector and its bracket under the board",
+        "reason": "The retained table and its bare board are of a machine without the UK posts, and the photograph of the underside shows plain wood there."
+      },
+      "safe-limit-switch": {
+        "part": "the body of the limit switch and its actuator beside the safe's coil",
+        "reason": "The table models no such switch; the photograph of the underside shows the coil's bracket there and not the switch."
+      },
+      "trough-1": {
+        "part": "the body of the roller switch in the trough",
+        "reason": "The table models the trough without its switches, and the photograph of the underside shows a strut and a metal guard over them."
+      },
+      "trough-2": {
+        "part": "the body of the roller switch in the trough, the same as switch 11's beside it; the red cable line and the label cover its middle on the page, and the outline is complete in the PDF",
+        "reason": "The table models the trough without its switches, and the photograph of the underside shows a strut and a metal guard over them."
       }
     },
     "pages": {
@@ -633,7 +663,7 @@
         "enclosed": true,
         "page": "wiring",
         "read": "AUX2",
-        "status": "observed",
+        "status": "validated",
         "x": 0.454,
         "y": 0.887
       },
@@ -1203,7 +1233,7 @@
         "enclosed": true,
         "page": "wiring",
         "read": "DS2",
-        "status": "observed",
+        "status": "validated",
         "x": 0.19,
         "y": 0.875
       },
@@ -1218,7 +1248,7 @@
         "enclosed": true,
         "page": "wiring",
         "read": "AUX1",
-        "status": "observed",
+        "status": "validated",
         "x": 0.077,
         "y": 0.657
       },
@@ -1348,7 +1378,7 @@
         "enclosed": true,
         "page": "wiring",
         "read": "AUX3",
-        "status": "observed",
+        "status": "validated",
         "x": 0.835,
         "y": 0.658
       },
@@ -1423,7 +1453,7 @@
         "enclosed": true,
         "page": "wiring",
         "read": "S10",
-        "status": "observed",
+        "status": "validated",
         "x": 0.406,
         "y": 0.362
       },
@@ -1438,7 +1468,7 @@
         "enclosed": true,
         "page": "wiring",
         "read": "S11",
-        "status": "observed",
+        "status": "validated",
         "x": 0.707,
         "y": 0.906
       },
@@ -1458,7 +1488,7 @@
         "enclosed": true,
         "page": "wiring",
         "read": "S12",
-        "status": "observed",
+        "status": "validated",
         "x": 0.747,
         "y": 0.896
       },
@@ -1529,7 +1559,7 @@
       "manifest_sha256": "0a5156ce25435c498ea7647b1a75afc126fe31dcd58181bf17a082b622ad4d3f"
     },
     "seed": "tools/seeds/stern/the-sopranos-2005-register.json",
-    "seed_sha256": "a63a184234ec811cd069341427ea4e8cf9912f4a225a4269a9bd9612bd6f18db",
+    "seed_sha256": "c245234999e33c7818d017e8e86e404e57b5afb60742cea2498e36746ac87b7c",
     "shared_drawing": {
       "directory": "stern/the-sopranos-2005-shared-drawing",
       "manifest_sha256": "4a7d583dbea1484e4dbb53a41f8436af6f6938e1654d21915dc5f3d3e794d919",
@@ -1569,52 +1599,36 @@
   },
   "unresolved_geometry": [
     {
-      "id": "switch.10-safe-limit.sensor",
-      "reason": "measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.002 away; it stays observed, because the manual's pages repeat one drawing"
-    },
-    {
-      "id": "switch.11-4-ball-trough-1-left.sensor",
-      "reason": "measured on the wiring drawing (PDF 128); the switch location drawing (PDF 31) puts it 0.009 away; it stays observed, because the manual's pages repeat one drawing"
-    },
-    {
-      "id": "switch.12-4-ball-trough-2.sensor",
-      "reason": "measured on the wiring drawing (PDF 128); the switch location drawing (PDF 31) puts it 0.012 away; the switch parts view (PDF 83) puts it 0.017 away; it stays observed, because the manual's pages repeat one drawing"
-    },
-    {
       "id": "switch.13-4-ball-trough-3.sensor",
-      "reason": "measured on the wiring drawing (PDF 128); the switch location drawing (PDF 31) puts it 0.024 away; it stays observed, because the manual's pages repeat one drawing"
+      "reason": "measured on the wiring drawing (PDF 128); the switch location drawing (PDF 31) puts it 0.024 away; it stays observed, because the manual's pages repeat one drawing and the red cable line and the label cover the switch on the wiring drawing"
     },
     {
       "id": "switch.14-4-ball-trough-vuk-opto.sensor",
-      "reason": "measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away; it stays observed, because the manual's pages repeat one drawing"
+      "reason": "measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away; it stays observed, because the manual's pages repeat one drawing and the drawings show the two boards and not the beam between them, whose middle this is"
     },
     {
       "id": "switch.15-4-ball-stacking-opto.sensor",
-      "reason": "measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away; it stays observed, because the manual's pages repeat one drawing"
+      "reason": "measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away; it stays observed, because the manual's pages repeat one drawing and the drawings show the two boards and not the beam between them, whose middle this is"
     },
     {
       "id": "switch.29-right-ramp-exit.sensor",
-      "reason": "measured on the switch parts view (PDF 83); the switch location drawing (PDF 31) puts it 0.003 away; it stays observed, because the manual's pages repeat one drawing"
+      "reason": "measured on the switch parts view (PDF 83); the switch location drawing (PDF 31) puts it 0.003 away; it stays observed, because the manual's pages repeat one drawing and the retained table's gate sw29 stands 0.04 away and contradicts the drawing"
     },
     {
       "id": "switch.81-right-flipper-end-of-stroke.sensor",
-      "reason": "measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.014 away; it stays observed, because the manual's pages repeat one drawing"
-    },
-    {
-      "id": "switch.83-left-flipper-end-of-stroke.sensor",
-      "reason": "measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.007 away; it stays observed, because the manual's pages repeat one drawing"
+      "reason": "measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.014 away; it stays observed, because the manual's pages repeat one drawing and the red cable line covers the contact on the wiring drawing"
     },
     {
       "id": "device.q1-trough-up-kicker.effect",
-      "reason": "measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away; it stays observed, because the manual's pages repeat one drawing"
+      "reason": "measured on the wiring drawing (PDF 128); the switch parts view (PDF 83) puts it 0.006 away; it stays observed, because the manual's pages repeat one drawing and the drawings show the two boards and not the beam between them, whose middle this is"
     },
     {
       "id": "device.q6-right-control-gate.effect",
-      "reason": "measured on the lamp location drawing (PDF 37); the wiring drawing (PDF 128) puts it 0.012 away; the assembly view (PDF 81) puts it 0.003 away; it stays observed, because the manual's pages repeat one drawing"
+      "reason": "measured on the lamp location drawing (PDF 37); the wiring drawing (PDF 128) puts it 0.012 away; the assembly view (PDF 81) puts it 0.003 away; it stays observed, because the manual's pages repeat one drawing and the retained table's gate sol6 stands 0.06 away and contradicts the drawing"
     },
     {
       "id": "device.q25-fish-flasher.emitter",
-      "reason": "measured on the assembly view (PDF 81); the switch location drawing (PDF 31) puts it 0.002 away; the coil location drawing (PDF 33) puts it 0.013 away; it stays observed, because the manual's pages repeat one drawing"
+      "reason": "measured on the assembly view (PDF 81); the switch location drawing (PDF 31) puts it 0.002 away; the coil location drawing (PDF 33) puts it 0.013 away; it stays observed, because the manual's pages repeat one drawing and the drawings show the fish's head and not the lamp in it"
     },
     {
       "id": "device.q26-back-flashers-x3.emitter",
@@ -1631,18 +1645,6 @@
     {
       "id": "device.q32-truck-flashers-x2.emitter.1",
       "reason": "measured on the print of the bare playfield; the wiring drawing (PDF 128) puts it 0.001 away; it stays observed, because it lies 0.002 beyond the controls of the wiring drawing (PDF 128)"
-    },
-    {
-      "id": "device.aux1-uk-left-up-down-post-left-outlane-ball-deflector.effect",
-      "reason": "measured on the wiring drawing (PDF 128); the lamp location drawing (PDF 37) puts it 0.001 away; it stays observed, because the manual's pages repeat one drawing"
-    },
-    {
-      "id": "device.aux2-uk-center-up-down-post.effect",
-      "reason": "measured on the wiring drawing (PDF 128); the coil location drawing (PDF 33) puts it 0.001 away; it stays observed, because the manual's pages repeat one drawing"
-    },
-    {
-      "id": "device.aux3-uk-right-up-down-post-right-outlane-ball-deflector.effect",
-      "reason": "measured on the wiring drawing (PDF 128); the lamp location drawing (PDF 37) puts it 0.000 away; the coil location drawing (PDF 33) puts it 0.005 away; it stays observed, because the manual's pages repeat one drawing"
     },
     {
       "id": "lamp.65-rip-1-top-left.emitter",
@@ -1678,7 +1680,7 @@
     },
     {
       "id": "gi.relay.emitter.15",
-      "reason": "measured on the wiring drawing (PDF 128); the lamp location drawing (PDF 37) puts it 0.001 away; it stays observed, because the manual's pages repeat one drawing"
+      "reason": "measured on the wiring drawing (PDF 128); the lamp location drawing (PDF 37) puts it 0.001 away; it stays observed, because the manual's pages repeat one drawing and the bare board has no hole there, the nearest is 0.03 away"
     },
     {
       "id": "gi.relay.emitter.21",
