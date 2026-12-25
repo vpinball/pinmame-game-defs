@@ -6,29 +6,21 @@
   plane is the printed surface of the mini-playfield, which lies at its place on the playfield in the table and, as
   ``artwork_in_place`` shows, in the photographed games. Two photographs of one mini-playfield place each bulb; the single
   photographs of two others are read at the height found there and have to agree.
-- ``stability`` locates every part with a second reading again, with its reads and the lenses changed together.
-  ``photo_camera_stability.py`` does the same for parts read at one point; here parts are read at both ends too, and some have
-  no second reading.
+- ``stability`` hands every part with a second reading to ``photo_camera_stability.py`` and measures it against its published point.
 - ``level_checks`` reads a part on photographs of another game at the height the first game gave it.
 - ``insert_check`` compares the cameras, which are fitted to printed corners, with the insert windows a reader found.
 """
 
 from __future__ import annotations
 
-import itertools
 import math
 from typing import Any
 
-from photo_cameras import CAMERA_STEPS, FORMAT, MIN_CONTROLS, image_of, least_squares, locate_level, solve_camera
+import photo_camera_stability
+from photo_cameras import FORMAT, MIN_CONTROLS, image_of, least_squares, locate_level, solve_camera
 
 Point = tuple[float, float]
 Camera = tuple[list[float], tuple[float, float]]
-
-# Shares of the fitted focal length, None leaving it to the fit, with and without distortion.
-LENSES = [(share, distorted) for share in (None, 0.95, 0.97, 1.03, 1.05) for distorted in (True, False)]
-# Of these, the ones each camera takes by itself, in every combination.
-OWN_LENSES = [(None, False), (0.95, True), (1.05, True)]
-READ_ERROR = 1.0
 
 
 def _size(photo: dict[str, Any]) -> tuple[float, float]:
@@ -39,22 +31,6 @@ def _controls(photo: dict[str, Any], objects: dict[str, Point], bounds: Point) -
 	if len(photo["controls"]) < MIN_CONTROLS:
 		raise ValueError(f"a camera needs at least {MIN_CONTROLS} controls")
 	return [(tuple(photo["reads"][read]), [objects[name][0] * bounds[0], objects[name][1] * bounds[1], 0.0]) for read, name in photo["controls"].items()]
-
-
-def _with_lens(camera: list[float], size: tuple[float, float], controls: list[tuple[Point, list[float]]], share: float | None, distorted: bool) -> list[float]:
-	"""Fit a solved camera again with a share of its focal length, or without distortion."""
-	fixed = {**({} if share is None else {0: camera[0] * share}), **({} if distorted else {1: 0.0})}
-	free = [i for i in range(len(camera)) if i not in fixed]
-
-	def whole(values: list[float]) -> list[float]:
-		given = dict(zip(free, values))
-		return [fixed.get(i, given.get(i, 0.0)) for i in range(len(camera))]
-
-	def offsets(values: list[float]) -> list[float]:
-		trial = whole(values)
-		return [seen - read for pixel, point in controls for seen, read in zip(image_of(trial, size, point), pixel)]
-
-	return whole(least_squares(offsets, [camera[i] for i in free], [CAMERA_STEPS[i] for i in free])) if fixed else camera
 
 
 def _locate(views: list[tuple[list[float], tuple[float, float], Point]], bounds: Point, start: list[float]) -> tuple[list[float], float]:
@@ -111,24 +87,6 @@ def mini_playfield(seed: dict[str, Any], objects: dict[str, Point]) -> dict[str,
 	return result
 
 
-def focal_trials(seed: dict[str, Any], objects: dict[str, Point], parts: dict[str, dict[str, Any]]) -> dict[str, float]:
-	"""How far each bulb moves at most when every photograph gets another of the seed's ``focal_trials``.
-
-	These views are nearly square on to the print and do not fix the focal length, so the seed gives one.
-	"""
-	moves = dict.fromkeys(parts, 0.0)
-	for focal in seed["focal_trials"]:
-		tried = {**seed, "pixel_limit": math.inf}
-		for group in ("photos", "other_machines"):
-			tried[group] = {
-				key: {**photo, "focal": focal, "start": [value * (focal / photo["focal"] if i in (0, 7) else 1) for i, value in enumerate(photo["start"])]}
-				for key, photo in seed[group].items()
-			}
-		for name, part in mini_playfield(tried, objects)["parts"].items():
-			moves[name] = max(moves[name], math.dist((part["x"], part["y"]), (parts[name]["x"], parts[name]["y"])))
-	return {name: round(move, 3) for name, move in moves.items()}
-
-
 def artwork_in_place(seed: dict[str, Any], points: dict[str, Any], objects: dict[str, Point]) -> dict[str, Any]:
 	"""Locate printed points of the mini-playfield on the assembled games and compare them with the table's."""
 	bounds, result = tuple(seed["bounds"]), {}
@@ -172,80 +130,38 @@ def level_checks(seed: dict[str, Any], objects: dict[str, Point], parts: dict[st
 	return result
 
 
-def _pixels(part: dict[str, Any], photos: dict[str, Any]) -> tuple[list[dict[str, Point]], list[dict[str, Point]]]:
-	"""The first and the second reads of a part, each a list with one set or, for a part read at both ends, two."""
-	first = [{key: tuple(photos[key]["reads"][read]) for key, read in reads.items()} for reads in part.get("ends", [part.get("reads")])]
-	second = [{key: tuple(pixel) for key, pixel in reads.items()} for reads in part.get("second_ends", [part.get("second_reads")])]
-	if [set(reads) for reads in first] != [set(reads) for reads in second]:
-		raise ValueError("a second reading covers other photographs than the first")
-	return first, second
+def _twice_read(seed: dict[str, Any]) -> dict[str, Any]:
+	"""The seed's parts with a second reading, in the form ``photo_camera_stability`` takes, and every photograph with a lens of its own."""
+	photos = {key: {**{field: value for field, value in photo.items() if field != "camera"}, "second_reads": {}} for key, photo in seed["photos"].items()}
+	parts = {}
+	for name, part in seed["parts"].items():
+		if "second_reads" not in part and "second_ends" not in part:
+			continue
+		first, second = part.get("ends", [part.get("reads")]), part.get("second_ends", [part.get("second_reads")])
+		if [set(reads) for reads in first] != [set(reads) for reads in second]:
+			raise ValueError("a second reading covers other photographs than the first")
+		for reads, pixels in zip(first, second):
+			for key, read in reads.items():
+				if photos[key]["second_reads"].setdefault(read, pixels[key]) != pixels[key]:
+					raise ValueError(f"{read} on {key} has two second readings")
+		parts[name] = {**{field: part[field] for field in ("ends", "reads") if field in part}, "object": f"published.{name}"}
+	return {**seed, "photos": photos, "parts": parts}
 
 
-def stability(seed: dict[str, Any], objects: dict[str, Point], against: dict[str, Point]) -> dict[str, dict[str, Any]]:
-	"""How far each part with a second reading moves when its reads and the lenses are changed together.
+def stability(seed: dict[str, Any], objects: dict[str, Point], against: dict[str, Point]) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+	"""How far each part with a second reading can lie from its point in ``against``, over every lens its photographs' controls allow, and these lenses.
 
-	Every read moves by the part's read error, the largest distance between its two readings on one photograph and at least
-	``READ_ERROR`` pixels, in the worst directions. ``one_lens`` gives every photograph the same change of ``LENSES``;
-	``own_lens`` takes every combination of ``OWN_LENSES`` over the cameras, all photographs of one ``camera`` alike;
-	``mixed_reads`` takes every mixture of the two readings with the fitted lenses. ``farthest`` is the largest distance to
-	the point of ``against`` in any of them, and a part ``holds`` when that stays within the seed's limit.
+	A part ``holds`` when that stays within the seed's limit with all its reads moved in the worst directions.
 	"""
-	bounds, limit = tuple(seed["bounds"]), seed["limit"]
-	parts = {name: part for name, part in seed["parts"].items() if "second_reads" in part or "second_ends" in part}
-	views: dict[str, dict[tuple[float | None, bool], Camera]] = {}
-	for key in {key for part in parts.values() for reads in part.get("ends", [part.get("reads")]) for key in reads}:
-		photo = seed["photos"][key]
-		size, controls = _size(photo), _controls(photo, objects, bounds)
-		camera = solve_camera(photo["start"], size, controls, photo.get("focal"))
-		views[key] = {lens: (_with_lens(camera, size, controls, *lens), size) for lens in LENSES}
-	result = {}
-	for name, part in parts.items():
-		first, second = _pixels(part, seed["photos"])
-		keys = list(first[0])
-		error = max(READ_ERROR, *(math.dist(one[key], two[key]) for one, two in zip(first, second) for key in keys))
-		starts = [[*against[name], 100.0]] * len(first)
-		starts = [_locate([(*views[key][LENSES[0]], reads[key]) for key in keys], bounds, start)[0] for reads, start in zip(first, starts)]
-		heights: list[float] = []
-
-		def place(lenses: dict[str, Any], sets: list[dict[str, Point]]) -> list[float]:
-			ends = [_locate([(*views[key][lenses[key]], reads[key]) for key in keys], bounds, start)[0] for reads, start in zip(sets, starts)]
-			return [sum(values) / len(ends) for values in zip(*ends)]
-
-		def reached(lenses: dict[str, Any]) -> list[Point]:
-			"""The farthest places in 72 directions when all reads move by the error, each read's effect taken as linear."""
-			middle = place(lenses, first)
-			heights.append(middle[2])
-			slopes = []
-			for index, reads in enumerate(first):
-				for key in keys:
-					x, y = reads[key]
-					across, down = (place(lenses, [{**r, key: moved} if i == index else r for i, r in enumerate(first)]) for moved in ((x + error, y), (x, y + error)))
-					slopes.append([(across[k] - middle[k], down[k] - middle[k]) for k in (0, 1)])
-			found = []
-			for ux, uy in ((math.cos(k * math.pi / 36), math.sin(k * math.pi / 36)) for k in range(72)):
-				at = [middle[0], middle[1]]
-				for slope in slopes:
-					pull = [ux * slope[0][k] + uy * slope[1][k] for k in (0, 1)]
-					length = math.hypot(*pull) or 1.0
-					at = [at[k] + (slope[k][0] * pull[0] + slope[k][1] * pull[1]) / length for k in (0, 1)]
-				found.append((at[0], at[1]))
-			return found
-
-		here = place(dict.fromkeys(keys, LENSES[0]), first)
-		cameras_used = sorted({seed["photos"][key]["camera"] for key in keys})
-		tried = {
-			"one_lens": [point for lens in LENSES for point in reached(dict.fromkeys(keys, lens))],
-			"own_lens": [point for lenses in itertools.product(OWN_LENSES, repeat=len(cameras_used)) for point in reached({key: lenses[cameras_used.index(seed["photos"][key]["camera"])] for key in keys})],
-			"mixed_reads": [
-				tuple(place(dict.fromkeys(keys, LENSES[0]), [{key: (one, two)[choice][key] for key, choice in zip(keys, choices)} for one, two in zip(first, second)])[:2])
-				for choices in itertools.product((0, 1), repeat=len(keys))
-			],
+	twice = _twice_read(seed)
+	places = {**objects, **{f"published.{name}": tuple(against[name]) for name in twice["parts"]}}
+	result = photo_camera_stability.measure(twice, places, twice["parts"], lens_range="controls")
+	used = {key for part in twice["parts"].values() for reads in part.get("ends", [part.get("reads")]) for key in reads}
+	ranges = photo_camera_stability.lens_ranges({**twice, "photos": {key: photo for key, photo in twice["photos"].items() if key in used}}, places)
+	return {
+		name: {
+			"read_error": item["read_error_pixels"], "worst": item["worst"], "mixed_reads": item["mixed"], "heights": [item["lowest"], item["highest"]],
+			"holds": item["worst"] <= seed["limit"],
 		}
-		result[name] = {
-			"read_error": round(error, 1), "cameras": len(cameras_used),
-			**{kind: round(max(math.dist(point, here[:2]) for point in points), 3) for kind, points in tried.items()},
-			"heights": [round(min(heights)), round(max(heights))],
-			"farthest": round(max(math.dist(point, against[name]) for points in tried.values() for point in points), 3),
-		}
-		result[name]["holds"] = result[name]["farthest"] <= limit
-	return result
+		for name, item in result.items()
+	}, ranges

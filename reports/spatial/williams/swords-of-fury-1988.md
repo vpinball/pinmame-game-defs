@@ -1,7 +1,7 @@
 # Spatial report — williams.swords-of-fury.1988
 
 Format: `pinmame-spatial-audit` v1
-Definition SHA-256: `b11b215ae3c736216533ebb09aede6d969e48e7df38eb388c7d70b3857818268`
+Definition SHA-256: `d97dda60a2e8573622856966b7d4aaa6f219a1ddd0e8cd14ba723782f560852d`
 
 ## Coordinate convention
 
@@ -288,11 +288,11 @@ Definition SHA-256: `b11b215ae3c736216533ebb09aede6d969e48e7df38eb388c7d70b38578
 - `runtime.swords-of-fury.loop-order` (runtime_scenario): `cf1c24f415c65e9d77f51ba89a121c2b96fd59e8b20d61ff364b53919fedbb83`
   - external:pinmame-review-artifacts/williams.swords-of-fury.1988/runtime-research/runs/l2-loop-order.json — swrds_l2, raw run of the loop-order scenario: which direction of the top loop collects the lit right award
   - `loop-order` — `evidence/excerpts/williams.swords-of-fury.1988/loop-order.md` SHA-256 `50831d2b5ff985c971923f5676f81b78cdb2a54475a39705da24d7601b251b8f`
-- `evidence.swords-of-fury.mini-cameras` (human_review): `818a0610bfa990c326b6dd86412d00606c7b2cb97eca0e3cadf8ce6808b0a314`
+- `evidence.swords-of-fury.mini-cameras` (human_review): `dee19d28cc1d126a7b332c19ca0841472c2b2a396f31fa0c76769affba3d3a38`
   - tools/seeds/williams/swords-of-fury-1988-mini-cameras.json — Pixel reads of the three G.I. bulbs and of the print on photographs of four mini-playfields, and the cameras that place them (tools/swords_of_fury_cameras.py)
 - `evidence.swords-of-fury.playfield-photographs-2` (human_review): `df07af919a87e658621f3dabc61c251aacf5e99cdb3a5d912d3ed6e385564d5c`
   - external:pinmame-review-artifacts/williams.swords-of-fury.1988/playfield-photos-2/manifest.json — Photographs of assembled Swords of Fury games, of loose mini-playfields and of playfield undersides, pinned by the folder's canonical manifest
-  - `playfield-photographs-2` — `evidence/excerpts/williams.swords-of-fury.1988/playfield-photographs-2.md` SHA-256 `478478646402f77c13ed6b51dbe1cc29485f152bfcbca634692026de2055f7ec`
+  - `playfield-photographs-2` — `evidence/excerpts/williams.swords-of-fury.1988/playfield-photographs-2.md` SHA-256 `adbcc7039ce76af8ecc8c9ea97c0e0450c2d59441fd904404eceec0d84e3c51a`
 - `runtime.swords-of-fury.loop-single-closures` (runtime_scenario): `7a1742d527dd9aa8c853a670fe86231ee4187f729f3b3a97f1d251cf4eda7ad4`
   - external:pinmame-review-artifacts/williams.swords-of-fury.1988/loop-single-closures/l2-loop-single-closures.json — swrds_l2, raw run of the loop-single-closures scenario: whether one closure is enough to tell the direction of a loop pass
   - `loop-single-closures` — `evidence/excerpts/williams.swords-of-fury.1988/loop-single-closures.md` SHA-256 `f02e51e227534af62a0f06903c2c55bde26a0774bb5b497fd192bcfd2f6ab5d7`
@@ -408,9 +408,9 @@ Definition SHA-256: `b11b215ae3c736216533ebb09aede6d969e48e7df38eb388c7d70b38578
   - `solenoid-10.gi-16` — emitter at (0.213, 0.741), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
   - `solenoid-10.gi-17` — emitter at (0.761, 0.788), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
   - `solenoid-10.gi-18` — emitter at (0.137, 0.792), validated; sources `evidence.swords-of-fury.photo-register, evidence.swords-of-fury.playfield-photographs`
-  - `solenoid-10.gi_016` — emitter at (0.005, 0.066), validated; sources `evidence.swords-of-fury.mini-cameras, evidence.swords-of-fury.playfield-photographs, evidence.swords-of-fury.playfield-photographs-2`
-  - `solenoid-10.gi_017` — emitter at (0.025, 0.2), validated; sources `evidence.swords-of-fury.mini-cameras, evidence.swords-of-fury.playfield-photographs, evidence.swords-of-fury.playfield-photographs-2`
-  - `solenoid-10.gi_018` — emitter at (0.005, 0.248), validated; sources `evidence.swords-of-fury.mini-cameras, evidence.swords-of-fury.playfield-photographs, evidence.swords-of-fury.playfield-photographs-2`
+  - `solenoid-10.gi_016` — emitter at (0.007, 0.067), validated; sources `evidence.swords-of-fury.mini-cameras, evidence.swords-of-fury.playfield-photographs, evidence.swords-of-fury.playfield-photographs-2`
+  - `solenoid-10.gi_017` — emitter at (0.024, 0.199), validated; sources `evidence.swords-of-fury.mini-cameras, evidence.swords-of-fury.playfield-photographs, evidence.swords-of-fury.playfield-photographs-2`
+  - `solenoid-10.gi_018` — emitter at (0.006, 0.249), validated; sources `evidence.swords-of-fury.mini-cameras, evidence.swords-of-fury.playfield-photographs, evidence.swords-of-fury.playfield-photographs-2`
 - `outputs:coil.sol-kickback` (pinmame.output.solenoid 14): `validated`
   - `solenoid-14.sw57` — effect at (0.056278, 0.786747), validated; sources `vpx-table.swords-of-fury.bord-vr, vpx-script.swords-of-fury.bord-vr, manual.swords-of-fury.operations`
 - `outputs:coil.dt1up` (pinmame.output.solenoid 15): `validated`
@@ -921,33 +921,32 @@ Seeds `tools/seeds/williams/swords-of-fury-1988-photo-register.json`, SHA-256 `2
 
 ### Mini-playfield
 
-Seed `tools/seeds/williams/swords-of-fury-1988-mini-cameras.json`, SHA-256 `818a0610bfa990c326b6dd86412d00606c7b2cb97eca0e3cadf8ce6808b0a314`.
+Seed `tools/seeds/williams/swords-of-fury-1988-mini-cameras.json`, SHA-256 `dee19d28cc1d126a7b332c19ca0841472c2b2a396f31fa0c76769affba3d3a38`.
 
-- bulb front: (0.005, 0.248), 14 above the print, largest error 4.6 pixels; 0.05 from table-gi.gi_018; 0.007 from the bulb on fourth-game.
-- bulb middle: (0.025, 0.2), -5 above the print, largest error 9.5 pixels; 0.021 from table-gi.gi_017; 0.011 from the bulb on fourth-game.
-- bulb rear: (0.005, 0.066), 16 above the print, largest error 0.1 pixels; 0.037 from table-gi.gi_016; 0.018 from the bulb on third-game.
-- The photographs of the loose mini-playfields do not fix the focal length, which is set to one long side. With 0.65 to 1.5 the bulbs move by at most 0.005 (bulb front), 0.009 (bulb middle), 0.015 (bulb rear).
+- bulb front: (0.006, 0.249), 15 above the print, largest error 3.9 pixels; 0.049 from table-gi.gi_018; 0.009 from the bulb on fourth-game.
+- bulb middle: (0.024, 0.199), -7 above the print, largest error 8.9 pixels; 0.021 from table-gi.gi_017; 0.012 from the bulb on fourth-game.
+- bulb rear: (0.007, 0.067), 14 above the print, largest error 1.1 pixels; 0.035 from table-gi.gi_016; 0.019 from the bulb on third-game.
 - 9 points of its print on the assembled games lie within 0.0098 of the table's, 81 to 97 above the playfield.
 
 ### How far a raised part can move
 
-Every read moves in the worst direction by the largest distance between its two readings, at least one pixel, while the lenses change: the focal length as fitted and 3 and 5 percent shorter and longer, each with and without distortion, one change for all photographs (one lens), or as fitted without distortion and 5 percent shorter and longer with it, in every combination over the cameras (own lenses). Mixed reads takes every mixture of the two readings. A part holds when none of this takes it farther than the seed's limit of 0.07 from its published point.
+Every read moves in the worst direction by the largest distance between its two readings, at least one pixel, while each photograph's lens gets as short and as long as its own controls allow, with and without distortion, in every combination. Mixed reads takes every mixture of the two readings instead. Both columns give the largest distance from the published point. A part holds when the worst move stays within the seed's limit of 0.07. The focal lengths tried, in lengths of each photograph's long side: `advertised-139678` 0.731 to 0.75; `advertised-176061` 0.71 to 0.727; `assembled-first` 0.944 to 1.183; `assembled-second` 0.697 to 0.756; `clear-ramps-overhead` 0.818 to 0.946; `clear-ramps-right` 0.846 to 0.92; `cleared-front` 1.024 to 1.079; `open-ramps-front` 0.864 to 0.87; `open-ramps-side` 0.846 to 0.875; `loose-first` 0.898 to 0.994; `loose-second` 0.883 to 1.173. A range ends where the residual of the controls has grown by 10 %.
 
-| Part | Read error in pixels | Cameras | One lens | Own lenses | Mixed reads | Heights | Farthest from the published point | Holds |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| bulb front | 7.3 | 1 | 0.008 | 0.008 | 0.002 | 12 to 17 | 0.008 | yes |
-| bulb middle | 2.2 | 1 | 0.003 | 0.003 | 0.002 | -7 to -3 | 0.004 | yes |
-| bulb rear | 2.2 | 1 | 0.007 | 0.007 | 0.002 | 14 to 19 | 0.007 | yes |
-| centre ramp wire | 1.0 | 2 | 0.005 | 0.005 | 0.0 | 102 to 112 | 0.005 | yes |
-| front rail plate | 2.2 | 3 | 0.003 | 0.003 | 0.0 | 147 to 156 | 0.003 | yes |
-| hanging sign | 2.2 | 2 | 0.016 | 0.016 | 0.001 | 96 to 120 | 0.027 | yes |
-| rear rail plate | 3.0 | 2 | 0.006 | 0.004 | 0.0 | 142 to 166 | 0.006 | yes |
-| red lamp front | 2.8 | 3 | 0.004 | 0.005 | 0.0 | 182 to 191 | 0.006 | yes |
-| red lamp middle | 1.0 | 3 | 0.005 | 0.004 | 0.0 | 190 to 204 | 0.007 | yes |
-| red lamp rear | 2.8 | 3 | 0.008 | 0.007 | 0.001 | 182 to 208 | 0.014 | yes |
-| tunnel flash bulb | 3.2 | 2 | 0.003 | 0.003 | 0.001 | 130 to 139 | 0.003 | yes |
-| tunnel gate | 2.0 | 3 | 0.005 | 0.004 | 0.001 | 15 to 17 | 0.014 | yes |
-| tunnel lamp | 3.2 | 1 | 0.004 | 0.002 | 0.001 | 81 to 85 | 0.004 | yes |
+| Part | Read error in pixels | Worst move | Mixed reads | Heights | Holds |
+| --- | --- | --- | --- | --- | --- |
+| bulb front | 7.3 | 0.009 | 0.004 | 9 to 31 | yes |
+| bulb middle | 2.2 | 0.004 | 0.003 | -15 to -1 | yes |
+| bulb rear | 2.2 | 0.012 | 0.009 | 2 to 29 | yes |
+| centre ramp wire | 1.0 | 0.003 | 0.002 | 104 to 107 | yes |
+| front rail plate | 2.2 | 0.004 | 0.003 | 148 to 151 | yes |
+| hanging sign | 2.2 | 0.032 | 0.024 | 96 to 124 | yes |
+| rear rail plate | 3.0 | 0.005 | 0.003 | 148 to 157 | yes |
+| red lamp front | 2.8 | 0.007 | 0.006 | 181 to 188 | yes |
+| red lamp middle | 1.0 | 0.006 | 0.005 | 190 to 196 | yes |
+| red lamp rear | 2.8 | 0.012 | 0.011 | 187 to 200 | yes |
+| tunnel flash bulb | 3.2 | 0.003 | 0.002 | 130 to 140 | yes |
+| tunnel gate | 2.0 | 0.014 | 0.012 | 15 to 17 | yes |
+| tunnel lamp | 3.2 | 0.003 | 0.002 | 84 to 85 | yes |
 
 No second reading exists of face 1, face 2, face 3, face 4, face 5, loop gate, rear flash socket; the cameras confirm none of them, the drawing's callouts do.
 

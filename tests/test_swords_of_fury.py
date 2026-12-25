@@ -382,7 +382,7 @@ class SwordsOfFurySeededDefinitionTests(unittest.TestCase):
 			"red lamp rear", "red lamp middle", "red lamp front", "rear rail plate", "front rail plate", "centre ramp wire", "tunnel gate",
 			"hanging sign", "tunnel flash bulb", "tunnel lamp", "bulb rear", "bulb middle", "bulb front",
 		}, set(photo["stability"]))
-		self.assertTrue(all(item["holds"] and item["farthest"] <= 0.03 for item in photo["stability"].values()))
+		self.assertTrue(all(item["holds"] and item["worst"] <= 0.032 for item in photo["stability"].values()))
 		self.assertEqual({f"face {number}" for number in range(1, 6)} | {"loop gate", "rear flash socket"}, set(photo["cameras"]["parts"]) - set(photo["stability"]))
 		cameras = _load_json(ROOT / curator.CAMERA_SEED_RELATIVE_PATH)
 		cameras["parts"]["tunnel flash bulb"]["second_reads"]["open-ramps-side"][0] += 250

@@ -35,30 +35,30 @@ confirmed by the factory drawing alone.
 
 | Part | Placement | x, y | Height | Photographs | Games | Farthest |
 | --- | --- | --- | --- | --- | --- | --- |
-| centre ramp wire | `switch-46.sw46` | 0.521, 0.088 | 105 | 2 | 2 | 0.005 |
+| centre ramp wire | `switch-46.sw46` | 0.521, 0.088 | 105 | 2 | 2 | 0.003 |
 | face 1 | `lamp-17.droplamp1` | 0.097, 0.077 | 182 | 3 | 1 | - |
 | face 2 | `lamp-18.droplamp2` | 0.154, 0.086 | 183 | 3 | 1 | - |
 | face 3 | `lamp-19.droplamp3` | 0.213, 0.095 | 186 | 3 | 1 | - |
 | face 4 | `lamp-20.droplamp4` | 0.271, 0.105 | 188 | 3 | 1 | - |
 | face 5 | `lamp-21.droplamp5` | 0.326, 0.112 | 188 | 3 | 1 | - |
-| front rail plate | `switch-16.sw16` | 0.773, 0.25 | 149 | 3 | 3 | 0.003 |
-| hanging sign | `switch-39.sw39` | 0.118, 0.54 | 110 | 3 | 1 | 0.027 |
+| front rail plate | `switch-16.sw16` | 0.773, 0.25 | 149 | 3 | 3 | 0.004 |
+| hanging sign | `switch-39.sw39` | 0.118, 0.54 | 110 | 3 | 1 | 0.032 |
 | loop gate | `switch-62.sw61` | 0.635, 0.187 | 73 | 4 | 2 | - |
 | rear flash socket | `solenoid-9.socket` | 0.543, 0.067 | 71 | 2 | 1 | - |
-| rear rail plate | `switch-15.sw15` | 0.78, 0.135 | 152 | 2 | 2 | 0.006 |
-| red lamp front | `lamp-48.ramplamp003` | 0.869, 0.323 | 186 | 3 | 3 | 0.006 |
-| red lamp middle | `lamp-47.ramplamp002` | 0.867, 0.229 | 194 | 3 | 3 | 0.007 |
-| red lamp rear | `lamp-46.ramplamp001` | 0.867, 0.124 | 193 | 3 | 3 | 0.014 |
+| rear rail plate | `switch-15.sw15` | 0.78, 0.135 | 152 | 2 | 2 | 0.005 |
+| red lamp front | `lamp-48.ramplamp003` | 0.869, 0.323 | 186 | 3 | 3 | 0.007 |
+| red lamp middle | `lamp-47.ramplamp002` | 0.867, 0.229 | 194 | 3 | 3 | 0.006 |
+| red lamp rear | `lamp-46.ramplamp001` | 0.867, 0.124 | 193 | 3 | 3 | 0.012 |
 | tunnel flash bulb | `solenoid-32.baked-glow` | 0.812, 0.376 | 135 | 2 | 2 | 0.003 |
 | tunnel gate | `switch-38.sw38` | 0.78, 0.414 | 16 | 3 | 3 | 0.014 |
-| tunnel lamp | `lamp-37.bulb` | 0.822, 0.387 | 84 | 2 | 1 | 0.004 |
-| mini-playfield, bulb front | `solenoid-10.gi_018` | 0.005, 0.248 | 14 | 2 | 1 | 0.008 |
-| mini-playfield, bulb middle | `solenoid-10.gi_017` | 0.025, 0.2 | -5 | 2 | 1 | 0.004 |
-| mini-playfield, bulb rear | `solenoid-10.gi_016` | 0.005, 0.066 | 16 | 2 | 1 | 0.007 |
+| tunnel lamp | `lamp-37.bulb` | 0.822, 0.387 | 84 | 2 | 1 | 0.003 |
+| mini-playfield, bulb front | `solenoid-10.gi_018` | 0.006, 0.249 | 15 | 2 | 1 | 0.009 |
+| mini-playfield, bulb middle | `solenoid-10.gi_017` | 0.024, 0.199 | -7 | 2 | 1 | 0.004 |
+| mini-playfield, bulb rear | `solenoid-10.gi_016` | 0.007, 0.067 | 14 | 2 | 1 | 0.012 |
 
 **Lamp 37.** Read at the height that one game gives, the bulb of another complete game lies 0.023 and 0.024 away.
 
-**Mini-playfield.** The front bulb lies 0.007 and the middle one 0.011 from the same bulb on a fourth game, the rear one 0.018
+**Mini-playfield.** The front bulb lies 0.009 and the middle one 0.012 from the same bulb on a fourth game, the rear one 0.019
 from the same bulb on a third game. The print of the fitted mini-playfield lies within 0.010
 of the table's on photographs of three games.
 

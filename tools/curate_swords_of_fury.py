@@ -19,6 +19,7 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any, Mapping
 
 import drawing_callouts
+import photo_camera_stability
 import photo_cameras
 import playfield_register
 import swords_of_fury_cameras
@@ -72,10 +73,9 @@ PUBLISHED_AS_MEASURED = {
 # Placements that share the place of another device: two effects projected onto a switch, and the second switch of the loop's gate.
 PLACED_WITH = {"solenoid-1.drain": "switch-10.drain", "solenoid-14.sw57": "switch-57.sw57", "switch-61.sw62": "switch-62.sw61"}
 STABILITY_TERMS = (
-	"Every read moves in the worst direction by the largest distance between its two readings, at least one pixel, while the lenses change: "
-	"the focal length as fitted and 3 and 5 percent shorter and longer, each with and without distortion, one change for all photographs (one lens), or as fitted without distortion "
-	"and 5 percent shorter and longer with it, in every combination over the cameras (own lenses). Mixed reads takes every mixture of the two readings. "
-	"A part holds when none of this takes it farther than the seed's limit of 0.07 from its published point."
+	"Every read moves in the worst direction by the largest distance between its two readings, at least one pixel, while each photograph's lens gets as short and as long as its own controls allow, "
+	"with and without distortion, in every combination. Mixed reads takes every mixture of the two readings instead. Both columns give the largest distance from the published point. "
+	"A part holds when the worst move stays within the seed's limit of 0.07."
 )
 EXTERNAL_ROOT_TAGS = frozenset({"vpx", "manuals", "review"})
 SHA256_PATTERN = re.compile(r"[0-9a-f]{64}\Z")
@@ -481,17 +481,19 @@ def _raised_parts(camera_text: str, mini_text: str, object_text: str, placement_
 	objects, placements = ({name: tuple(point) for name, point in json.loads(text).items()} for text in (object_text, placement_text))
 	cameras = photo_cameras.evaluate(camera_seed, objects)
 	mini = swords_of_fury_cameras.mini_playfield(mini_seed, objects)
-	stability = {}
+	stability, ranges = {}, {}
 	for seed in (camera_seed, mini_seed):
 		against = {name: placements[part["placement"]] for name, part in seed["parts"].items() if "placement" in part}
-		stability.update(swords_of_fury_cameras.stability(seed, objects, against))
+		moves, lenses = swords_of_fury_cameras.stability(seed, objects, against)
+		stability.update(moves)
+		ranges.update(lenses)
 	return json.dumps({
 		"cameras": cameras, "offsets": photo_cameras.check_placements(camera_seed, cameras, placements),
 		"level_checks": swords_of_fury_cameras.level_checks(camera_seed, objects, cameras["parts"]),
 		"insert_check": swords_of_fury_cameras.insert_check(camera_seed, objects),
-		"mini_playfield": {**mini, "focal_trials": mini_seed["focal_trials"], "focal_moves": swords_of_fury_cameras.focal_trials(mini_seed, objects, mini["parts"])},
+		"mini_playfield": mini,
 		"mini_playfield_print": swords_of_fury_cameras.artwork_in_place(camera_seed, mini_seed["artwork_in_place"], objects),
-		"stability": stability,
+		"stability": stability, "lens_ranges": ranges,
 	})
 
 
@@ -564,7 +566,7 @@ def measure(definition: Mapping[str, Any], root: Path = ROOT) -> dict[str, Any]:
 			"camera_seed": CAMERA_SEED_RELATIVE_PATH.as_posix(), "camera_seed_sha256": _sha256_file(camera_path), "cameras": raised["cameras"],
 			"mini_camera_seed": MINI_CAMERA_SEED_RELATIVE_PATH.as_posix(), "mini_camera_seed_sha256": _sha256_file(mini_path),
 			"camera_placement_offsets": raised["offsets"],
-			**{key: raised[key] for key in ("level_checks", "insert_check", "mini_playfield", "mini_playfield_print", "stability")},
+			**{key: raised[key] for key in ("level_checks", "insert_check", "mini_playfield", "mini_playfield_print", "stability", "lens_ranges")},
 		},
 	}
 
@@ -817,19 +819,14 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		+ ", ".join(f"{offset} from the bulb on {key}" for key, offset in part["other_machines"].items()) + "."
 		for name, part in photo["mini_playfield"]["parts"].items()
 	)
-	trials, moves = photo["mini_playfield"]["focal_trials"], photo["mini_playfield"]["focal_moves"]
-	lines.append(
-		f"- The photographs of the loose mini-playfields do not fix the focal length, which is set to one long side. With {min(trials)} to {max(trials)} the bulbs move by at most "
-		+ ", ".join(f"{move} ({name})" for name, move in moves.items()) + "."
-	)
 	printed = photo["mini_playfield_print"].values()
 	lines.append(
 		f"- {len(printed)} points of its print on the assembled games lie within {max(item['offset'] for item in printed)} of the table's, "
 		f"{min(item['height'] for item in printed)} to {max(item['height'] for item in printed)} above the playfield."
 	)
-	lines.extend(["", "### How far a raised part can move", "", STABILITY_TERMS, "", "| Part | Read error in pixels | Cameras | One lens | Own lenses | Mixed reads | Heights | Farthest from the published point | Holds |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"])
+	lines.extend(["", "### How far a raised part can move", "", STABILITY_TERMS + " " + photo_camera_stability.describe_ranges(photo["lens_ranges"]), "", "| Part | Read error in pixels | Worst move | Mixed reads | Heights | Holds |", "| --- | --- | --- | --- | --- | --- |"])
 	lines.extend(
-		f"| {name} | {item['read_error']} | {item['cameras']} | {item['one_lens']} | {item['own_lens']} | {item['mixed_reads']} | {item['heights'][0]} to {item['heights'][1]} | {item['farthest']} | {'yes' if item['holds'] else 'no'} |"
+		f"| {name} | {item['read_error']} | {item['worst']} | {item['mixed_reads']} | {item['heights'][0]} to {item['heights'][1]} | {'yes' if item['holds'] else 'no'} |"
 		for name, item in sorted(photo["stability"].items())
 	)
 	unread = sorted(set(photo["cameras"]["parts"]) - set(photo["stability"]))
