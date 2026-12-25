@@ -7,8 +7,10 @@ Bumper. Preserve both literal names and drawn positions; a name alone cannot
 transpose an address. Both retained tables assert49/50/51 from Bumper1/2/3 at
 these drawn positions.
 
-This is a switch map, while PDF 35's lamp drawing puts 62 front/bottom and 63
-rear/right. It does not prove which lamp wire pair reaches either bulb socket.
-The lamp discrepancy is therefore not resolved by matching bumper names.
+This drawing has 50 and 51 exchanged. The coil and lamp drawings, the names of the
+matrix and of the ROM's tests, and the ROM's own reaction all put 50, 18 and 62 at
+the front bumper and 51, 19 and 63 at the rear right one. An owner's photograph of
+the underside (picture 131743_2799568) shows WHT-RED, the return wire of switch 50,
+at the front bumper.
 
 ![Manual bumper switch location balloons](bumper-switch-location.webp)

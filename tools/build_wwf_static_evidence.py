@@ -2,19 +2,26 @@
 
 The original archive stays immutable. This does not execute a ROM, claim complete
 control-flow coverage, or export opcode bytes. Mnemonics, addresses, values and
-digests are factual derived evidence; physical construction remains unknown.
+digests are factual derived evidence. The list of stores to the printer port is
+read from the CPU images themselves and covers every byte offset.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RELATIVE = Path("data-east.wwf-royal-rumble.1994/session-20261106/parent-configuration-input")
 OUTPUT = ROOT / "tools/wwf_static_evidence.json"
 MEMBERS = {"wwfcpua.106": "wwfr_106", "wfcpuc5.512": "wwfr_103", "wwfcpuf.103": "wwfr_103f"}
+
+PORT_B = 0x2802
+# Opcodes of the 6800 family that store to, or modify, an extended address.
+STORES = {0xB7: "sta", 0xF7: "stb", 0xFF: "stx", 0xBF: "sts", 0x7F: "clr", 0x73: "com", 0x7C: "inc", 0x7A: "dec",
+          0x70: "neg", 0x74: "lsr", 0x76: "ror", 0x77: "asr", 0x78: "asl", 0x79: "rol"}
 
 
 def sha(path):
@@ -53,6 +60,19 @@ def instructions(record, low, high):
     return rows
 
 
+def port_b_access(row):
+    """Every place in one CPU image that can write PIA2 port B, taken from each byte offset and not only from decoded code."""
+    with zipfile.ZipFile(row["archive"]) as bundle:
+        data = bundle.read(row["member"])
+    if hashlib.sha256(data).hexdigest() != row["sha256"]:
+        raise ValueError(f"WWF CPU image drift: {row['member']}")
+    target = PORT_B.to_bytes(2, "big")
+    return {"stores": [{"pc": at, "op": STORES[data[at]]} for at in range(len(data) - 2) if data[at] in STORES and data[at + 1:at + 3] == target],
+            # An index register loaded with one of these could reach the port with an indexed store.
+            "index_loads_in_reach": [{"pc": at, "value": value} for at in range(len(data) - 2)
+                                     if data[at] == 0xCE and PORT_B - 0xFF <= (value := int.from_bytes(data[at + 1:at + 3], "big")) <= PORT_B]}
+
+
 def build(review_root):
     base = Path(review_root) / RELATIVE
     manifest = verify_archive(base)
@@ -73,13 +93,14 @@ def build(review_root):
         delta = 0 if member == "wwfcpua.106" else -0x85
         printers[game] = {"caller": instructions(code[member], 0xAEC5 + delta, 0xAED8 + delta),
                           "buffer_and_send": instructions(code[member], 0xB068 + delta, 0xB0CC + delta)}
+    inputs = [{"driver": MEMBERS[row["member"]], **row} for row in read(base / "rom-inputs.json")]
     return {
         "machine_id": "data-east.wwf-royal-rumble.1994",
         "authority": "bounded static inference; no execution or physical jumper proof",
         "generator": "tools/build_wwf_static_evidence.py",
         "retained": {"relative_path": RELATIVE.as_posix(), "manifest_sha256": sha(base / "SHA256SUMS.json"),
                      "files": manifest},
-        "inputs": [{"driver": MEMBERS[row["member"]], **row} for row in read(base / "rom-inputs.json")],
+        "inputs": inputs, "port_b_access": {row["driver"]: port_b_access(row) for row in inputs},
         "source_files": [{"path": row["relative_path"], "sha256": row["sha256"]}
                          for row in read(base / "source-evidence.json")["files"]],
         "shared_region_digests": shared[0], "shared_instructions": shared_rows,
@@ -88,11 +109,12 @@ def build(review_root):
             "Verified normal setup selects DDRA and writes 255, then selects PA; the 6821 direction mask removes external PA7.",
             "Reviewed IRQ PA read is overwritten; fatal blink setup uses DDRA 16 and only output bit4 survives the mask.",
             "The actual printer helper reads buffer 0A00 and writes PB only after CRA IRQ2 signals input CA2 readiness.",
-            "Stock s11 PIA2 supplies CA1/CB1 service inputs but no CA2 ready transition. This explains timeout in the reviewed send path, not a whole-program unused-output claim.",
+            "Stock s11 PIA2 supplies CA1/CB1 service inputs but no CA2 ready transition. The reviewed send path therefore times out.",
+            "Each CPU image holds two stores to port B: the setup write to its direction register and the guarded one in the printer helper. No index register is loaded with an address in reach of the port. The published byte stays 0.",
         ],
         "limitations": [
             "Direct-flow decoding assumes ordinary call returns; inline arguments, indexed transfers and the scheduler leave coverage gaps.",
-            "No whole-program indexed-memory alias proof, printer protocol reconstruction, physical configuration identity or runtime printer transaction.",
+            "No printer protocol reconstruction, physical configuration identity or runtime printer transaction. An index register computed at run time is not followed.",
             "REA verified ZIP inventory; raw M6808 was unsupported. The incompatible Ghidra 6809 alias was not used. Decoding uses the pinned M6808 opcode table.",
         ],
     }

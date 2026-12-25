@@ -813,7 +813,8 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Judge Dredd's settled G.I. order and left-ramp opto remove one.
 		# Pirates of the Caribbean's settled conflicts remove one.
 		# 24 is no longer blocked by a conflict.
-		self.assertEqual(30, report["missing_requirement_counts"]["unresolved_conflicts"])
+		# WWF Royal Rumble's settled bumpers remove one.
+		self.assertEqual(29, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.

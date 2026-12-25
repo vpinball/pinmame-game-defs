@@ -19,4 +19,4 @@ Curator. Literal cells below, including the manual's unfinished description.
 Interpretation: the retained US display calls adjustment 52 RESET PRINTER rather
 than the printed title above. Adjustment 53 is present and was reached before
 pressing Start in isolated 1.03 and 1.06 runs. Those bounded probes observed no
-public 37–44 transitions; they do not establish that the printer byte is unused.
+public 37–44 transitions. `pia2-static.md` explains why.

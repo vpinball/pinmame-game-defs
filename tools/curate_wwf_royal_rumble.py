@@ -14,6 +14,7 @@ import re
 from pathlib import Path
 
 import wwf_manual as manual
+import wwf_royal_rumble_spatial as spatial
 from pinmame_flipper_column import flipper_column_inputs, flipper_column_relationships
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,6 +24,7 @@ DEFINITION = f"machines/partial/data-east/{SLUG}.json"
 SEED = f"tools/seeds/data-east/{SLUG}.json"
 KNOWLEDGE = f"knowledge/data-east/{SLUG}.md"
 REPORT = f"reports/spatial/data-east/{SLUG}.json"
+REPORT_TEXT = f"reports/spatial/data-east/{SLUG}.md"
 MANUAL = "manual.wwf"
 CORE = "pinmame.wwf"
 S11 = "pinmame.wwf-s11"
@@ -30,6 +32,8 @@ CORE_C = "pinmame.wwf-core"
 SCRIPT = "vpx-script.wwf-local"
 TABLE = "vpx-table.wwf-local"
 RUNTIME = "runtime.wwf"
+PHOTOGRAPHED = ", and a photograph of an underside shows its WHT-RED wire there"
+STATIC = "rom-static.wwf-pia2"
 CORE_REFS = [CORE, S11, CORE_C, "pinmame.wwf-core-h"]
 
 
@@ -54,6 +58,18 @@ def device(prefix, label, group, address, kind, refs, availability="used"):
             "binding": {"group": group, "device": address}, "aliases": alias(
                 "pinmame.switch" if group.endswith("switch") else "pinmame.lamp" if group.endswith("lamp") else "pinmame.solenoid", address),
             "availability": availability, "provenance": prov(*refs)}
+
+
+def printer_note(bit):
+    wire = {0:"ORG-BRN",1:"ORG-RED",2:"ORG-BLK"}.get(bit)
+    note = f"Bit {bit} of the CPU board's printer port, PIA 2 port B, which PinMAME publishes here because the driver sets S11_PRINTERLINE (s11.c). "
+    if wire:
+        note += (f"The Backbox Wiring Diagram names its wire, {wire} at CN3-{9-bit}, DATA LINE TO PRINTER & MAGNET. Early test games had three magnets under the lower playfield; IPDB quotes one of the game's programmers that they were removed. "
+                 "The production coil list has no magnet. Of four undersides on photographs three show plain wood there, and the fourth three empty round recesses and two unplugged connectors. ")
+    else:
+        note += "The Backbox Wiring Diagram names its wire DATA LINE TO PRINTER, and no printer belongs to the game. "
+    return note + ("Each of the three CPU ROMs writes the port in two places only: once at power-up, where the write sets the direction register, and in the routine that prints audits. That routine sends a character only after the "
+                   "printer's signal has come in on CA2, and PinMAME gives PIA 2 no CA2 input. The line therefore stays 0.")
 
 
 def _load(root, path):
@@ -90,14 +106,6 @@ def build(root=ROOT):
     lc, lr = manual.lamp_column_headings(root), manual.lamp_row_headings(root)
     inputs, outputs, relationships = [], [], []
 
-    def locate(d, key, role):
-        records = places["devices"].get(key, [])
-        if records:
-            d["spatial"] = {"status": "observed", "placements": [
-                {"id": d["id"] + f".{role}.{i+1}", "role": role, "space": "playfield",
-                 "x": p["x"], "y": p["y"], "provenance": prov(*p.get("source_refs", [TABLE,SCRIPT,MANUAL]), status="observed")}
-                for i, p in enumerate(records)]}
-
     for n, row in switches.items():
         label = row["Parts-list description (p29)"]
         unused = label == "Not Used"
@@ -119,12 +127,12 @@ def build(root=ROOT):
                 d["physical"]["part_number"] = row["Part No."]
             if n <= 8 or n >= 62:
                 d["spatial"] = na("cabinet_or_service", MANUAL)
-            else:
-                locate(d, f"switch.{n}", "sensor")
         if n in (63, 64):
             d["physical"]["notes"] += f" This is a synthesized cabinet-button matrix copy: core_updateSw overwrites direct host writes on each update. Drive public {84 if n==63 else 82}. The exact table's extra direct writes to {n} are ineffective."
         if n == 20:
             d["physical"]["notes"] += " The right VUK assembly page 55 lists 180-5116-00 instead of this chart's 180-5054-00. The binding and ball path agree."
+        if n in (50, 51):
+            d["physical"]["notes"] += f" It is the {'front' if n == 50 else 'rear right'} bumper: the coil test and the lamp and coil drawings agree{PHOTOGRAPHED if n == 50 else ''}. The manual's switch drawing on page 29 has 50 and 51 the other way round, and so do both retained tables."
         if n == 62:
             d["physical"]["notes"] += " The retained 2017 table drives TAG active-high from plunger and both MagnaSave keys. The retained VPU2.0.3 VR script reverses only its plunger path, after key-handler early-return guards; its MagnaSave paths remain active-high. This consumed-script inconsistency is not a hardware polarity claim."
             d["provenance"]["source_refs"].append("vpx-script.wwf-vpu203")
@@ -138,10 +146,10 @@ def build(root=ROOT):
         d=device("switch",label,"pinmame.input.switch",n,"switch",[S11,MANUAL])
         d["physical"]={"location":"coin door service panel","switch_type":"button"}
         d["spatial"]=na("cabinet_or_service",MANUAL);inputs.append(d)
-    inputs.append({"id":"dip.pia2-port-a-bit7","label":"PIA2 Port A Bit 7 Configuration Input","kind":"dip_switch",
-        "binding":{"group":"pinmame.input.dip","device":0},"availability":"unknown","aliases":[],
-        "physical":{"notes":"The shared driver exposes one DIP bank and pia2a_r supplies core_getDip(0)<<7 under a shared Jumper W7 comment. DE_COMPORTS declares no Country DIP. Bounded static analysis of all three CPUs verifies normal DDRA=$FF, which masks external PA7; reviewed IRQ reads discard it and the fatal blink loop masks output to bit4. Indexed/scheduler coverage gaps prevent a whole-program unused claim. Raw DIP0=1 probes are separate stimuli. No WWF physical jumper or country setting is established."},
-        "spatial":na("dip_switch",S11),"provenance":prov(S11,"pinmame.wwf-s11-h",CORE_C,"rom-static.wwf-pia2","pinmame.wwf-pia6821",status="observed")})
+    inputs.append({"id":"dip.pia2-port-a-bit7","label":"Jumper W7 (J8 on the CPU board)","kind":"dip_switch",
+        "binding":{"group":"pinmame.input.dip","device":0},"availability":"used","aliases":[],
+        "physical":{"notes":"One jumper bit, not an operator DIP bank. s11.c declares MDRV_DIPS(1), commented '(actually a jumper)', and pia2a_r reads it as core_getDip(0) << 7 on PIA2 PA7 under the shared Williams comment 'PA7 (I) Jumper W7'. On this machine's CPU board the jumper on PIA 11B PA7 is J8, which joins the line to ground against a 4.7K pull-up to +5, and the manual's CPU Jumper Table lists J8 as installed for game 23, WWF Royal Rumble. A fitted J8 reads 0, which is PinMAME's default. DE_COMPORTS declares no Country DIP. In all three CPU ROMs the normal setup makes the whole port an output, so the firmware does not see the bit in play: leave it at 0."},
+        "spatial":na("dip_switch",S11),"provenance":prov(S11,"pinmame.wwf-s11-h",MANUAL,STATIC,"pinmame.wwf-pia6821")})
 
     for n,row in lamps.items():
         label=row["Location-table description (p31)"]
@@ -152,15 +160,14 @@ def build(root=ROOT):
                      "driver_transistor":c["Transistor"],"return_wire":r["GND return wire"],"return_connection":r["Connection"],"return_component":r["Transistor"]}
         d["physical"]={"quantity":2 if n==28 else 1,"notes":"Printed matrix label: "+row["Matrix label (p30)"]+". "}
         if n in (15,16,27):d["spatial"]=na("cabinet_or_service",MANUAL)
-        else:locate(d,f"lamp.{n}","emitter")
         if n in (15,16,27,59):d["physical"]["notes"] += "The local script omits this lamp binding; the manual and ROM establish its fitment."
         if n==15:
             d["physical"]["notes"] += " The newer VPU2.0.3 table adds its cabinet/VR lamp binding; this supplies no playfield socket."
             d["provenance"]["source_refs"].append("vpx-script.wwf-vpu203")
         if n in (62,63):
-            d["physical"]["notes"] += " Physical bulb placement withheld: the manual lamp-location drawing places 62 at the front/bottom bumper and 63 at the rear/right bumper, while both related tables bind L62 to the rear/right body and L63 to the front/bottom body. The separate manual switch-location drawing agrees with the table's 50/51 sensor positions; matching names do not resolve lamp wiring. Verify actual lamp-test addresses or socket wires on a production machine."
-            d["provenance"]["status"]="conflicted"
-            d["provenance"]["source_refs"] += [SCRIPT,"vpx-script.wwf-vpu203"]
+            d["physical"]["notes"] += f" It is the {'front' if n==62 else 'rear right'} bumper's bulb. The manual's lamp drawing puts it there, and in the harness runs of all three ROMs a hit on switch {n-12} fires coil {n-44} and blinks this lamp. Both retained tables light the other bumper: a fault of the tables."
+        if n==28:d["physical"]["notes"] += " One bulb stands under each outlane's SPECIAL window."
+        if n in (14,46):d["physical"]["notes"] += f" It is the {'middle' if n==14 else 'left'} START MODE window. The ROM's lamp test names it START MODE ({'SCOOP' if n==14 else 'TROUGH'}), and the lamp drawing and both retained tables place it there; only the names in the manual's lamp matrix, Mode Start Left for 14 and Mode Start Mid for 46, are the other way round."
         outputs.append(d)
 
     for printed,row in coils.items():
@@ -177,14 +184,14 @@ def build(root=ROOT):
             d["wiring"]={k:row[f] for k,f in [("board","Board"),("driver_transistor","Drive transistor"),("control_wire","D.T. control line"),("control_connection","Control connect"),("power_wire","Power line"),("power_connection","Power connection")] if row[f]!="---"}
         if printed.endswith("R"):
             q=4
-            d["physical"].update(quantity=q,notes=d["physical"]["notes"]+row["Description p33"].split(";",1)[1].strip()+" as printed; quantity counts playfield and backbox insert bulbs together. Table effect lights do not prove every socket.")
+            d["physical"].update(quantity=q,notes=d["physical"]["notes"]+row["Description p33"].split(";",1)[1].strip()+" as printed; quantity counts playfield and backbox insert bulbs together. The backbox bulbs have no place on the playfield.")
             if n==32:d["physical"]["notes"] += " Page33 prints X1 P/F, Insert X2, but the game's schematic draws four bulbs and labels two playfield/two insert; its 32-bulb parts inventory and ROM's 2-INS 2-R/UPPER label corroborate four. Follow the schematic's fitted load and preserve the chart misprint."
-            locate(d,f"solenoid.{n}","emitter")
+            if n==27:d["physical"]["notes"] += " The Backbox Wiring Diagram and the ROM's coil test count one playfield bulb and three backbox bulbs; photographs show two sockets on the playfield."
         elif unused:d["spatial"]=na("unused",MANUAL)
         elif n in (8,10,16):d["spatial"]=na("cabinet_or_service",MANUAL)
         elif n==11:
-            d["physical"]["notes"] += "Relay is on the power supply; its G.I. bulbs span the machine. PFGI inverts the callback: energized 11 darkens its collection. No dedicated GI callback exists. No total G.I. socket count or complete socket map is established."
-        else:locate(d,f"solenoid.{n}","effect")
+            d["physical"]["notes"] += "Relay is on the power supply; its G.I. bulbs span the machine. The relay is off in play, and energizing it darkens them. No dedicated GI callback exists. The playfield has two of its strings, YEL/WHT-YEL and VIO/WHT-VIO; photographs show the feed wire at only some sockets, so the sockets are placed without naming their string."
+        if n==22:d["physical"]["notes"] += "The ROM holds it on for seconds at a time; it is not a pulse that toggles the paddle. "
         if n in (5,6):d["physical"]["notes"] += "The assembly pages 54/55 specify 24-940 coils, unlike the 23-800 coil chart; retain the chart's part without treating the part-number disagreement as a binding conflict."
         if n==9:d["physical"]["notes"] += "Chart calls Q30 PPB; schematic page 34 draws it on the CPU board."
         if n>=17 and n<=22:d["physical"]["notes"] += "WWF's own Cycling Coils test pairs the printed name with this public output. The Data East PIA slot permutation is {3,4,5,1,0,2}; no sequential SP alias is invented."
@@ -192,7 +199,7 @@ def build(root=ROOT):
 
     for n in [23,24,*range(33,51)]:
         if n==23:label,kind,availability,notes="Game On / Switched Solenoid Enable","control_signal","used","PIA0 CB2 enables switched coils and synthetic flippers; no separate playfield load."
-        elif 37<=n<=44:label,kind,availability,notes=f"Printer Data Bit {n-37}","virtual","unknown","S11_PRINTERLINE exposes PIA2 port B here; no physical playfield load is fitted. Verified static printer code reads the $0A00 character buffer and writes PB after CRA IRQ2/CA2-ready. Stock s11 supplies no CA2 ready input, so the reviewed helper times out before its write. This explains bounded silent probes, not a whole-program unused claim or a reconstructed physical printer protocol."
+        elif 37<=n<=44:label,kind,availability,notes=f"CPU CN3 Printer Data Line {n-37}","virtual","unused",printer_note(n-37)
         elif 45<=n<=48:
             side="Right" if n<47 else "Left";phase="Power" if n%2 else "Hold"
             label,kind,availability,notes=f"{side} Flipper {phase} State","virtual","used","core_updateSw synthesizes both same-side states together from the cabinet button and game-on enable. These are not two measured winding phases. The table reads 46/48 and moves both lower and upper same-side flippers together; the physical four-flipper inventory and separate SSFB supplies are retained in the mechanism note."
@@ -200,8 +207,8 @@ def build(root=ROOT):
         d=device("control" if n==23 else "virtual",label,"pinmame.output.solenoid",n,kind,CORE_REFS,availability)
         d["physical"]={"notes":notes};d["spatial"]=na("virtual",*CORE_REFS)
         if 37<=n<=44:
-            d["provenance"]["status"]="observed"
-            d["provenance"]["source_refs"] += ["rom-static.wwf-pia2","pinmame.wwf-pia6821"]
+            d["id"]=f"virtual.printer-data-bit-{n-37}"
+            d["provenance"]["source_refs"] += [MANUAL,STATIC,"pinmame.wwf-pia6821",*(["ipdb.wwf","posts.wwf-owners",spatial.PHOTOS] if n<40 else [])]
         outputs.append(d)
 
     imap={d["binding"]["device"]:d["id"] for d in inputs}
@@ -216,38 +223,29 @@ def build(root=ROOT):
         raise ValueError("Incomplete or duplicate WWF mechanism inventory")
     for m in spec:
         m=copy.deepcopy(m);m["actuators"]=[smap[n] for n in m["actuators"]];m["sensors"]=[imap[n] for n in m["sensors"]]
-        m["provenance"]=prov(MANUAL,SCRIPT,CORE,status="observed" if m["id"]=="mechanism.right-diverter" else "validated");mechanisms.append(m)
+        m["provenance"]=prov(MANUAL,SCRIPT,CORE,*([RUNTIME,"runtime.wwf-103","runtime.wwf-103f",spatial.PHOTOS,"posts.wwf-owners"] if m["id"]=="mechanism.right-diverter" else []));mechanisms.append(m)
     drivers=copy.deepcopy(evidence["drivers"])
     for d in drivers:
         d["physical_compatibility"]="identical"
         d["variant_notes"]="Production widebody WWF: shared GEN_DEDMD32, FLIP6364, S11_PRINTERLINE, 128x32 DMD and DE2S hardware. CPU/display revision and language differ; no hardware override. All three variants were probed with source-matching ROM members. The French CPU/display archive was obtained from archived IPDB and assembled with unchanged shared sound members. Prototype magnet test games and the narrowbody whitewood are not represented by these drivers."
     result={"format":"pinmame-machine-definition","schema_version":2,
-        "machine":{"id":KEY,"name":"WWF Royal Rumble","manufacturer":"Data East","year":1994,"kind":"physical_pinball","model_number":"500-5523-01","ipdb_id":2820,"opdb_id":"G57y6-MLej6","playfield":{"width":1093,"height":2162,"units":"vpx","provenance":prov(TABLE)}},
+        "machine":{"id":KEY,"name":"WWF Royal Rumble","manufacturer":"Data East","year":1994,"kind":"physical_pinball","model_number":"500-5523-01","ipdb_id":2820,"opdb_id":"G57y6-MLej6","playfield":{"width":1093,"height":2162,"units":"vpx","provenance":prov(spatial.TABLE)}},
         "controller":{"platform":"pinmame.dataeast","hardware_generation":"0x4000","inversion_applied_by_emulator":True},
-        "coverage":{"status":"partial","missing":["input_semantics","output_semantics","mechanism_behavior","spatial_placement","unresolved_conflicts"],"dimensions":{"catalog_identity":"validated","address_enumeration":"validated","semantic_naming":"observed","physical_wiring":"observed","mechanisms":"observed","variant_coverage":"validated","recreation_knowledge":"validated","spatial_placement":"conflicted","runtime_observation":"observed"}},
+        "coverage":{"status":"partial","missing":["spatial_placement"],"dimensions":{"catalog_identity":"validated","address_enumeration":"validated","semantic_naming":"validated","physical_wiring":"validated","mechanisms":"validated","variant_coverage":"validated","recreation_knowledge":"validated","spatial_placement":"observed","runtime_observation":"observed"}},
         "drivers":drivers,"inputs":inputs,"outputs":outputs,
         "displays":[{"id":"display.dmd","label":"Backbox Dot Matrix Display","kind":"dmd","controller_index":0,"width":128,"height":32,"physical_location":"cabinet_or_service","spatial":na("cabinet_or_service",MANUAL,CORE),"provenance":prov(MANUAL,CORE,RUNTIME)}],
         "mechanisms":mechanisms,"relationships":relationships,"sources":evidence["sources"],
-        "conflicts":[{"id":f"wwf.lamp-{n}-physical-position","path":f"outputs.{'lamp.bottom-turbo-bumper' if n==62 else 'lamp.right-turbo-bumper'}.spatial",
-            "description":f"Lamp {n}: the printed page 31 lamp drawing places 62 at the front/bottom bumper and 63 at the rear/right bumper. Both related VPX scripts bind 62 to the rear/right bulb body and 63 to the front/bottom body. The printed page 29 switch drawing separately places 50 rear/right and 51 front/bottom, matching the consumed sensor bindings despite their Bottom/Right labels. No independent socket wire trace or production lamp-test observation settles which lamp mapping is physical. Retain fitment and runtime bindings, and withhold the disputed physical coordinate. Resolution path: a production-machine owner or service technician can observe which bumper bulb lights for lamps 62 and 63 in the machine's lamp test, or trace each socket's lamp-matrix wire pair.",
-            "source_refs":[MANUAL,SCRIPT,"vpx-script.wwf-vpu203"],"status":"unresolved"} for n in (62,63)],
+        "conflicts":[],
         "knowledge":{"path":KNOWLEDGE,"status":"complete"}}
-    return result
+    for d in inputs + outputs:
+        if d.get("physical", {}).get("notes"):
+            d["physical"]["notes"] = " ".join(d["physical"]["notes"].split())
+    return spatial.apply(result, root)
 
 
 def artifacts(root=ROOT):
     d=build(root)
-    places=_load(Path(root),"tools/wwf_places.json")
-    report={"format":"pinmame-spatial-blockers","version":1,"machine_id":KEY,
-        "coordinate_convention":"x left to right; y rear to front; (x/1093,y/2162), rounded to six decimals with repository helper",
-        "placement_count":sum(len(x.get("spatial",{}).get("placements",[])) for c in ("inputs","outputs") for x in d[c]),
-        "retained_evidence":_load(Path(root),"tools/wwf_evidence.json")["retained"],
-        "lighting_audit":_load(Path(root),"tools/wwf_lighting_audit.json"),
-        "objects":places,"blockers":["Complete physical bulb/socket map, especially G.I. count, wiring membership and all mixed playfield/backbox flash circuits; insert polygons and glow helpers are excluded.","Right upper diverter: table alternates position on each enabled pulse; physical startup orientation and correspondence to the coil/plunger/crank assembly need an operating-machine observation.","Meaningful WWF PIA2 printer-byte semantics at 37–44 remain unknown; absence in existing runs does not establish unused."],
-        "promotion_decision":"Remain partial. No author-ready claim; physical placement is not manufactured from visual proxies."}
-    report["blockers"].append("PIA2 port A bit 7 reads shared-core DIP bank 0; the WWF-specific physical configuration meaning is not established. DE_COMPORTS does not declare the System 11 Country DIP. A raw DIP=1 probe supplies no physical jumper identity.")
-    report["blockers"].append("Lamps 62/63: manual lamp-location drawing versus related-table bulb bindings exchange the rear/right and front/bottom assemblies. Physical lamp-test or socket-wire evidence is needed; sensor 50/51 names do not settle it.")
-    report["static_evidence_scope"] = "All three reviewed normal setups use DDRA=$FF. Reviewed printer-send code waits for CA2-ready IRQ2 absent from stock s11 input wiring. These bounded source/static explanations do not settle the physical jumper/printer protocol or exhaust indexed/scheduled code paths."
+    report=spatial.report(d,Path(root))
     return d,report,(Path(root)/"tools/wwf_knowledge.md").read_bytes()
 
 
@@ -256,7 +254,7 @@ def main():
     mode.add_argument("--check",action="store_true");mode.add_argument("--regenerate",action="store_true");p.add_argument("--repository-root",type=Path,default=ROOT);a=p.parse_args();root=a.repository_root.resolve()
     if (root/f"machines/author-ready/data-east/{SLUG}.json").exists():raise ValueError("Refusing to overwrite/demote an author-ready artifact")
     d,r,k=artifacts(root)
-    payloads={DEFINITION:(json.dumps(d,indent="\t",sort_keys=True,ensure_ascii=False)+"\n").encode(),SEED:(json.dumps(d,indent="\t",sort_keys=True,ensure_ascii=False)+"\n").encode(),REPORT:(json.dumps(r,indent="\t",sort_keys=True,ensure_ascii=False)+"\n").encode(),KNOWLEDGE:k}
+    payloads={DEFINITION:(json.dumps(d,indent="\t",sort_keys=True,ensure_ascii=False)+"\n").encode(),SEED:(json.dumps(d,indent="\t",sort_keys=True,ensure_ascii=False)+"\n").encode(),REPORT:(json.dumps(r,indent="\t",sort_keys=True,ensure_ascii=False)+"\n").encode(),REPORT_TEXT:spatial.report_markdown(r).encode(),KNOWLEDGE:k}
     for path,payload in payloads.items():
         target=root/path
         if a.check:

@@ -4,7 +4,8 @@
     "Verified normal setup selects DDRA and writes 255, then selects PA; the 6821 direction mask removes external PA7.",
     "Reviewed IRQ PA read is overwritten; fatal blink setup uses DDRA 16 and only output bit4 survives the mask.",
     "The actual printer helper reads buffer 0A00 and writes PB only after CRA IRQ2 signals input CA2 readiness.",
-    "Stock s11 PIA2 supplies CA1/CB1 service inputs but no CA2 ready transition. This explains timeout in the reviewed send path, not a whole-program unused-output claim."
+    "Stock s11 PIA2 supplies CA1/CB1 service inputs but no CA2 ready transition. The reviewed send path therefore times out.",
+    "Each CPU image holds two stores to port B: the setup write to its direction register and the guarded one in the printer helper. No index register is loaded with an address in reach of the port. The published byte stays 0."
   ],
   "generator": "tools/build_wwf_static_evidence.py",
   "inputs": [
@@ -38,10 +39,51 @@
   ],
   "limitations": [
     "Direct-flow decoding assumes ordinary call returns; inline arguments, indexed transfers and the scheduler leave coverage gaps.",
-    "No whole-program indexed-memory alias proof, printer protocol reconstruction, physical configuration identity or runtime printer transaction.",
+    "No printer protocol reconstruction, physical configuration identity or runtime printer transaction. An index register computed at run time is not followed.",
     "REA verified ZIP inventory; raw M6808 was unsupported. The incompatible Ghidra 6809 alias was not used. Decoding uses the pinned M6808 opcode table."
   ],
   "machine_id": "data-east.wwf-royal-rumble.1994",
+  "port_b_access": {
+    "wwfr_103": {
+      "index_loads_in_reach": [],
+      "stores": [
+        {
+          "op": "stb",
+          "pc": 17817
+        },
+        {
+          "op": "sta",
+          "pc": 45097
+        }
+      ]
+    },
+    "wwfr_103f": {
+      "index_loads_in_reach": [],
+      "stores": [
+        {
+          "op": "stb",
+          "pc": 17817
+        },
+        {
+          "op": "sta",
+          "pc": 45097
+        }
+      ]
+    },
+    "wwfr_106": {
+      "index_loads_in_reach": [],
+      "stores": [
+        {
+          "op": "stb",
+          "pc": 17817
+        },
+        {
+          "op": "sta",
+          "pc": 45230
+        }
+      ]
+    }
+  },
   "printer_instructions": {
     "wwfr_103": {
       "buffer_and_send": [

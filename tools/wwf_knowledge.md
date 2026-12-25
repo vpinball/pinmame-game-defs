@@ -3,10 +3,9 @@
 Coverage: **partial**. Production widebody game, model 500-5523-01, IPDB 2820,
 OPDB G57y6-MLej6. All 64 matrix inputs, service controls, eight flipper-column
 positions, 64 matrix lamps, 50 exposed solenoid slots, backbox display and the
-mechanisms below are enumerated. The remaining blockers are physical bulb/socket
-placement, the right diverter's physical motion contract, the configuration input
-at PIA2 port A bit 7, and meaningful printer byte semantics. This is not an
-author-ready definition.
+mechanisms below are enumerated. What is missing is the confirmed place of 23
+devices on raised parts, in the ball trough and on the back panel, and of a few
+bulbs. The last section lists them.
 
 ## Identity and variants
 
@@ -23,9 +22,16 @@ All three variants completed isolated switch, lamp and coil sweeps.
 No physical hardware override is established for those firmware revisions.
 
 IPDB documents early art/plastic variations, a test game with three lower-playfield
-magnets, and an earlier narrowbody whitewood. Those are not silently folded into
-the production inventory. Its recollection about possible Japanese cabinet magnets
-is explicitly uncertain and supplies no production device or emulator binding.
+magnets, and an earlier narrowbody whitewood. Those are not folded into the
+production inventory. The magnets left traces in production: the Backbox Wiring
+Diagram still names the wires of CPU outputs 37–39 "DATA LINE TO PRINTER &
+MAGNET", the schematic calls the flash lamps of drive 1R "(MAGNETS)", and some
+playfields have the three round recesses underneath and two unused connectors in
+the harness. One of the game's programmers says that the magnets were removed. The
+coil list, the ROM's coil test and three photographed undersides show none, and no
+catalogued ROM drives the lines. `printer-connector.md` and `owner-photographs.md`
+have the details. IPDB's recollection about possible Japanese cabinet magnets is
+uncertain and supplies no production device or emulator binding.
 
 ## Evidence and authority
 
@@ -93,8 +99,10 @@ aliases are introduced. 23 is game-on/auxiliary enable, 24 and 33–36 are gaps,
 slots on a game with no simulator. WWF declares no custom outputs at 51 and up.
 
 General illumination is the relay-controlled circuit at 11, not a GI callback.
-The exact script darkens its GI collection while 11 is energized. The relay is on
-the power supply; the emitters span the game and their complete quantity is unknown.
+The relay is off in play and darkens the lamps when it is energized. It is on the
+power supply. The playfield has two of the strings, YEL/WHT-YEL and VIO/WHT-VIO.
+Photographs show the feed wire at only some of the sockets, so the 33
+sockets in the board are placed without naming their string.
 The complete physical chart identifies 14 and 15 as unfitted even though a coil
 test may sweep their drivers. A pulse is not fitment evidence.
 
@@ -111,21 +119,19 @@ ROM service descriptions are functional labels, not a physical socket survey:
 for example output 27 says 3-INS/1-MACHOMAD while the manual schematic and chart
 specify two playfield/two insert. The total agrees; the manual controls fitment.
 
-Bounded static evidence improves the configuration/printer explanation without
-settling their physical semantics. All three CPU members have identical reviewed
-reset, normal PIA setup, IRQ and fatal-blink regions. Normal setup writes
-DDRA=$FF, so the 6821 direction mask removes external PA7. Reviewed IRQ reads
-discard PA; the fault blink loop uses DDRA=$10 and only bit4 survives its output
-mask. Indexed calls, the scheduler and indexed-memory aliases remain gaps, so
-this is not a whole-program unused-input proof or a WWF jumper identity.
+PinMAME's DIP bank 0 is one jumper, W7 in its source and J8 on this CPU board. The
+manual lists it as installed, so the line is grounded and reads 0. All three CPU
+members have identical reviewed reset, PIA setup, IRQ and fatal-blink regions. The
+normal setup writes DDRA=$FF, so the 6821 direction mask removes the jumper's line
+from every read. Leave the bit at 0.
 
-Actual buffered printer code reads $0A00 and writes PIA2 PB only after CRA IRQ2
-reports input CA2 ready. Stock s11 supplies CA1/CB1 service inputs but no CA2 ready
-transition. The reviewed helper therefore times out before its PB write from
-fresh reset, explaining the silent adjustment53 probes. PA7 does not supply that
-separate handshake. No runtime printer transaction, complete protocol or global
-absence claim follows. `pia2-static.md` and `tools/wwf_static_evidence.json` retain
-the compact facts; the original 23-file analysis stays external and immutable.
+Public 37–44 are the CPU board's printer port, PIA2 port B, on connector CN3. Only
+an external printer hangs on it. Each of the three CPU images holds two stores to
+the port: the start-up write to its direction register, and the printer helper's
+write, which waits until the printer has raised CA2. Stock s11 supplies no CA2
+input, so the helper times out and the lines stay 0. `pia2-static.md` and
+`tools/wwf_static_evidence.json` keep the compact facts; the original 23-file
+analysis stays external and immutable.
 
 ## Ball paths, mechanisms and physical behavior
 
@@ -150,12 +156,16 @@ contact is 47. The manual's generic two-target-bank parts are shaded as not fitt
 
 There are three diverters: rear panel 12, upper left 13, upper right 22. Each has
 a coil, plunger/linkage, paddle and spring, and no enumerated position sensor.
-The table uses level-following rear/left callbacks and a timer-driven alternating
-right paddle with two collision walls. The physical right paddle's home and whether
-the real action is held or toggled are not established by a drawing of the parts.
-The script's initial divstate=false, dropped TRDiv2, angles and animation speed are
-table-owned facts. Observe an operating production assembly synchronized with 22
-before replacing this uncertainty with a physical state machine.
+The table follows the output's level at the rear and the left one.
+
+The right paddle closes the gap between the ring and the outer lane at rest: it
+continues the ring's rear guide to the right. Photographs of two machines show it
+so, one of them without power. The coil swings it into the ring and opens the gap,
+so that a ball coming up the EXIT lane leaves the ring for the outer lane. The ROM
+holds output 22 on: from the completion of the upper drop bank until just after
+ramp switch 42, and again after switch 28. The retained tables ignore the output's
+end and flip the paddle on every new pulse instead. Follow the output. The angle of
+45 degrees and the speed are the table's.
 
 The shaker is a cabinet motor at 16 with no position sensor; the script comments
 out its callback, while the manual and coil test establish it. The cabinet knocker
@@ -167,67 +177,48 @@ jam or failed transfer; no unsourced universal timeout or mechanical speed is im
 
 ## Spatial audit and remaining work
 
-The report and `tools/wwf_places.json` disclose each raw object, transformation,
-projection, excluded proxy and unplaced address. Table-bound target, gate, bumper,
-trigger and kicker objects support observed sensor locations. An actuator may
-project onto its own mechanism's ball seat or target-bank midpoint with that role
-stated. The rear collision flipper lies outside the playfield and is excluded;
-primitive positions are not trusted without their world-space mesh bounds.
+The positions come from photographs of bare boards, of assembled playfields and of
+undersides, fitted to the table's picture of a real bare board. A position counts
+as confirmed when a second picture agrees. `spatial-method.md` describes the
+method, and the report under `reports/spatial/data-east/` lists every position,
+its check and the open ones.
 
-One additional observed placement is the actual L61 bulb mesh at the left turbo
-bumper, matching the manual's physical location drawing and fitment. L62/L63 are
-actual modeled bulb bodies too, but their script addresses exchange the manual's
-lamp-location drawing: printed 31 places62 front/bottom and 63 rear/right, whereas
-both related tables bind 62 rear/right and 63 front/bottom. Printed page 29 separately
-places switch 50 rear/right and 51 front/bottom, matching the table despite the
-Bottom/Right switch labels. Do not force lamp wiring to match those names or
-sensor addresses. The two explicit spatial conflicts need production lamp 62/63
-test illumination or socket matrix wire pairs. Their raw bulb geometry remains
-in the lighting audit; disputed physical coordinates are withheld. The compact
-lamp/switch drawing excerpts make this distinction reviewable. There are 65
-observed placements; coverage remains partial with unresolved_conflicts added
-to the other four missing dimensions. The generated score is 69%, not progress
-credit for uncertain coordinates.
+The bumpers: the front one is switch 50, coil 18 and lamp 62, the rear right one
+switch 51, coil 19 and lamp 63. The coil and lamp drawings, the ROM's tests and its
+reaction in play agree, and an underside shows the wire of switch 50 at the front
+bumper. The manual's switch drawing on printed page 29 and both tables have the two
+exchanged.
 
-`tools/wwf_lighting_audit.json` separately records the newer GI collection's 77
-members and 38 own meshes, versus 36/36 in the older table, including added
-GI_034/GI_036. Neither the collection nor a generic bulb flag establishes a
-physical socket and electrical membership. The seven old flash mesh objects at
-29/30/32 overlap or lie near GI render bulbs, and the newer table removes their
-bulb meshes during its lighting overhaul. No socket-specific reconciliation
-settles those bodies. They remain explicit candidates; no bulb is counted twice
-or discarded from physical fitment merely because the newer model hides it.
-The newer table adds cabinet lamp 15, keeps the same alternating right-diverter
-implementation, and reverses just its plunger TAG path after key-handler guards.
-These are source-specific notes, not new physical devices or polarity evidence.
+Lamp 17 is the triangle under the coffin, and the round IN THE RING window belongs
+to flash drive 2R. Both tables have those two exchanged. Lamp 14 is the middle
+START MODE window and lamp 46 the left one, as the ROM's lamp test says; the names
+in the manual's lamp matrix are the wrong way round.
 
-IPDB identity/manual and Pinside's full 29-image archive were checked. Pinside
-includes upper-ring, underside, cabinet and backbox views, some with aftermarket
-lighting. They corroborate layout and assembly presence but do not expose every
-production socket or establish all G.I. wiring membership. No whole manual or
-community table is committed. Their copyright remains with the original owners.
+`tools/wwf_lighting_audit.json` and `tools/wwf_places.json` keep the first audit of
+the two tables' light objects. Neither the tables' illumination collections nor
+their flash lights stand for sockets, and only places that the photographs do not
+settle still come from them.
 
-Four concrete blockers remain:
+IPDB identity/manual and Pinside's full 29-image archive were checked. No whole
+manual, photograph or community table is committed. Their copyright remains with
+the original owners.
 
-- Complete physical emitter count and locations, especially G.I., all mixed
-  flash circuits and matrix lamps represented only by insert polygons/glow. A
-  calibrated underside/upper-ring socket survey with wire colours, or a complete
-  factory socket layout, can settle them. The available partial photos cannot.
-- An operating production right diverter observed against output 22, including
-  home/startup and successive commands, to settle its physical behavior.
-- WWF printer-interface observations or ROM analysis establishing meaningful
-  data at 37–44. The initializer exposes the byte. US 1.03 and 1.06 reached
-  adjustment 53 and pressed Start, as printed on manual page 24, without a
-  printer-byte transition. The DIP=1 successor probe was also silent. This
-  bounded absence cannot make the addresses unused or establish a fitted load.
-  The verified CA2-ready guard now explains silence in the reviewed send helper;
-  it does not exhaust all indexed/scheduled firmware paths or reconstruct the
-  physical printer protocol.
-- The WWF-specific meaning of the shared core's DIP bank 0, read into PIA2
-  port A bit 7. DE_COMPORTS does not declare System 11's Country DIP. A raw
-  DIP=1 probe neither identifies a physical jumper nor proves a country setting.
-  Verified normal DDRA=$FF and the reviewed discarded/masked reads narrow the
-  uncertainty, while indexed/scheduler gaps prevent an exhaustive unused claim.
+Concrete blockers remain:
+
+- Trough switches 9–15 and coils 1 and 2 hang below the board, so photographs of
+  the underside show them shifted. A photograph from straight below with the
+  board's front edge, or the removed trough beside a ruler, would settle them.
+- Ramp gates 41, 42, 43, 44 and 58 and the captive ball's switch 47 are placed by
+  the table alone. Two sharp photographs from different sides, of two machines,
+  would settle them.
+- Coil 12's paddle stands on the back panel, and coil 13's shaft in the ring's
+  board. Photographs of the back panel from straight ahead, and of the ring from
+  below with the diverter fitted, would settle them.
+- Raised lamps 13, 45, 48, 52, 53 and 54 stand on signs, on brackets and at the
+  ring. Their places rest on the table, on one photograph or on one machine.
+- The third bulb of flash drive 6R was not found, the three bulbs of drive 7R share
+  one window, and the illumination bulbs on plastics, on the ring and in the
+  spotlights are not placed.
 
 Normal-play probes must wait for the start presentation before transferring the
 exit-most trough contact 14 to release contact 15 and shooter contact 16. Earlier

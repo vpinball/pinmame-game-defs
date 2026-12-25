@@ -64,7 +64,7 @@
           "id": "wwf.printer",
           "locator": "PDF 28 printed 24, adjustment46�53 and 99 complete bottom region",
           "path": "evidence/excerpts/data-east.wwf-royal-rumble.1994/printer.md",
-          "sha256": "aa4113e849f9cfde742e2ed4ee114f0e81033da6e030094d31babad45e7c8cc8",
+          "sha256": "20d6949d3b3f413f4538ed99ec2f0eea599ccd8763c08c538da1c522bdd4dab6",
           "method": "manual",
           "transcribed_by": "Project curator",
           "reviewed": true
@@ -73,7 +73,7 @@
           "id": "wwf.bumper-lamp-location",
           "locator": "PDF 35 printed 31, tightly cropped bumper location drawing",
           "path": "evidence/excerpts/data-east.wwf-royal-rumble.1994/bumper-lamp-location.md",
-          "sha256": "c8bbce467382a273e167e373045cf5fbb1c025b390130407e3b841aed8ed9428",
+          "sha256": "58b327ce46511802a4205768473e538228acde263a3cee793739b467f9a7df90",
           "method": "manual",
           "transcribed_by": "Project curator",
           "reviewed": true,
@@ -85,13 +85,31 @@
           "id": "wwf.bumper-switch-location",
           "locator": "PDF 33 printed 29, tightly cropped bumper location drawing",
           "path": "evidence/excerpts/data-east.wwf-royal-rumble.1994/bumper-switch-location.md",
-          "sha256": "e21a8613a3f5116a9300da746507b941992b36fc33a41abf1b2946a96f6d026d",
+          "sha256": "b90533a650214fd40b018ebe5276f07ff112e86e792705f5c1b8480bbf446905",
           "method": "manual",
           "transcribed_by": "Project curator",
           "reviewed": true,
           "image": "evidence/excerpts/data-east.wwf-royal-rumble.1994/bumper-switch-location.webp",
           "image_sha256": "c3938755a26cc7cab20d0882dbcc8754b1b82490c78e4a3496e051d3870b6a5d",
           "image_derivation": "WWF_Royal_Rumble.pdf page 33, crop box 0.195,0.36,0.34,0.455, scanned page rendered at its native resolution (embedded image xref 327, 2464px across 8.23in), rendered at 299 dpi, grayscale, 359x309 WebP quality 80"
+        },
+        {
+          "id": "wwf.cpu-jumper-j8",
+          "locator": "PDF 2, CPU Jumper Table; PDF 74 / printed 70, CPU Board Logic Diagram sheet 2.",
+          "path": "evidence/excerpts/data-east.wwf-royal-rumble.1994/cpu-jumper-j8.md",
+          "sha256": "80d9c74b3337bd237d7db0d37b9b88e0bb4f3689c58dc58a84903be6b16866ce",
+          "method": "manual",
+          "transcribed_by": "Project curator",
+          "reviewed": true
+        },
+        {
+          "id": "wwf.printer-connector",
+          "locator": "PDF 67 / printed 63, Backbox Wiring Diagram, CN3; PDF 74 / printed 70, port B; PDF 38 / printed 34 and PDF 35 / printed 31, the magnets' flash lamps.",
+          "path": "evidence/excerpts/data-east.wwf-royal-rumble.1994/printer-connector.md",
+          "sha256": "34defc5e8b8215a3e9f5109400fa28d800e8dbe5332eb13898ca859ecb8b71fe",
+          "method": "manual",
+          "transcribed_by": "Project curator",
+          "reviewed": true
         }
       ]
     },
@@ -247,7 +265,7 @@
           "id": "wwf.photo-audit",
           "locator": "29-image archive captured and all 29 linked2048px resources retained; primary reviewed contact sheet and selected upper-ring/underside/cabinet details. Layout corroboration only; no calibrated socket survey.",
           "path": "evidence/excerpts/data-east.wwf-royal-rumble.1994/photo-audit.md",
-          "sha256": "3f6818afe3903b675114fadc277e22d940f83752799a3bc4a429df414e2c29bd",
+          "sha256": "11d5771ab87b8b18fbdb61c2138e0d0b5a74a67b7eb92e0914fe23896b69391b",
           "method": "manual",
           "transcribed_by": "Project curator",
           "reviewed": true
@@ -307,6 +325,15 @@
           "method": "manual",
           "transcribed_by": "Project curator",
           "reviewed": true
+        },
+        {
+          "id": "wwf.spatial-method",
+          "locator": "Frame, method, what marks each device and what stays open.",
+          "path": "evidence/excerpts/data-east.wwf-royal-rumble.1994/spatial-method.md",
+          "sha256": "a1430b732b3aa5d6d362c13397abe4e1f6902f0d5484bc9dd1fc4c80aeb59019",
+          "method": "manual",
+          "transcribed_by": "Project curator",
+          "reviewed": true
         }
       ],
       "id": "vpx-table.wwf-vpu203",
@@ -363,15 +390,15 @@
       "uri": "external:pinmame-review-artifacts/data-east.wwf-royal-rumble.1994/session-20261106/parent-configuration-input/REPORT.md",
       "sha256": "b7f3d8135be483717fee89d70c84362f4bef5f54cb5a72bd783843478fb63837",
       "revision": "46e1a01a0f73dc5ce163d98db1ae435883ecc450",
-      "locator": "Bounded verified reset/PIA direction/IRQ/fatal-blink and actual guarded printer-send paths in all three source-matching M6808 CPUs. Static inference only; indexed/scheduler gaps remain. Original23-file manifest and compact instruction facts are pinned by tools/wwf_static_evidence.json.",
+      "locator": "Verified reset, PIA direction, IRQ, fatal-blink and guarded printer-send paths in all three source-matching M6808 CPUs, and every store to the printer port at any byte offset. Static inference only; indexed calls and the scheduler are not followed. Original 23-file manifest and compact instruction facts are pinned by tools/wwf_static_evidence.json.",
       "license": "MIT",
       "attribution": "Independent static analysis; curator verification. ROMs and full analysis remain external.",
       "excerpts": [
         {
           "id": "wwf.pia2-static",
-          "locator": "Reviewed normal direction mask, discarded reads and CA2-ready gated PB writes; explicit coverage limits.",
+          "locator": "Normal direction mask, discarded reads, every store to the printer port and the CA2-ready gate; explicit limits.",
           "path": "evidence/excerpts/data-east.wwf-royal-rumble.1994/pia2-static.md",
-          "sha256": "176cd96454c8a4dfd262da56c2cdfc1cebbcd6a5d1b71f0266eb9604bea4bbdd",
+          "sha256": "750781fdea9e2a3c0fa4e2349c3b8fad0558dc067ef944960d9165d9111f806e",
           "method": "manual",
           "transcribed_by": "Project curator, independently checked against source and reproduced retained artifacts",
           "reviewed": true
@@ -397,6 +424,48 @@
       "locator": "PIA input/output direction masking, CRA read-only IRQ2 and input CA2 transition; M6808 opcode table subtype invalid mask, respectively.",
       "license": "BSD-3-Clause",
       "attribution": "PinMAME and MAME contributors"
+    },
+    {
+      "id": "photos.wwf-owners",
+      "kind": "human_review",
+      "uri": "https://pinside.com/pinball/forum/topic/wwf-royal-rumble-nos-clearcoated-playfiekd",
+      "sha256": "e0424ddd2d98ff92711b17238d440ca03787c17fdea051e7207966532f9cc7c4",
+      "locator": "external:pinmame-review-artifacts/data-east.wwf-royal-rumble.1994/photos-20261225 (digest of the folder's manifest.json; sources.json gives every picture's address): bare boards, assembled playfields, the ring and three undersides.",
+      "license": "NOASSERTION",
+      "attribution": "Pinside members; the post or picture number is in each file name.",
+      "acquired_at": "2026-12-25T00:00:00Z",
+      "excerpts": [
+        {
+          "id": "wwf.owner-photographs",
+          "locator": "What the photographs show.",
+          "path": "evidence/excerpts/data-east.wwf-royal-rumble.1994/owner-photographs.md",
+          "sha256": "7d0cd9a1c7be21227e93bf26aedeae281ccc6498c49f310b21367bd611731488",
+          "method": "manual",
+          "transcribed_by": "Project curator",
+          "reviewed": true
+        }
+      ]
+    },
+    {
+      "id": "posts.wwf-owners",
+      "kind": "human_review",
+      "uri": "https://pinside.com/pinball/forum/topic/wwf-royal-rumble-early-production-playfield-magnets",
+      "sha256": "f636f7b251681053b45df748c5432bf5c64405fc3fc6a741cfc89b99ad6b1e1d",
+      "locator": "external:pinmame-review-artifacts/data-east.wwf-royal-rumble.1994/owner-posts-20261225 (digest of the folder's manifest.json; posts.json holds the posts' text and addresses): magnets, ring diverter and back-panel diverter.",
+      "license": "NOASSERTION",
+      "attribution": "Pinside members; the author of each post is named in posts.json.",
+      "acquired_at": "2026-12-25T00:00:00Z",
+      "excerpts": [
+        {
+          "id": "wwf.owner-posts",
+          "locator": "What the posts say.",
+          "path": "evidence/excerpts/data-east.wwf-royal-rumble.1994/owner-photographs.md",
+          "sha256": "7d0cd9a1c7be21227e93bf26aedeae281ccc6498c49f310b21367bd611731488",
+          "method": "manual",
+          "transcribed_by": "Project curator",
+          "reviewed": true
+        }
+      ]
     }
   ],
   "drivers": [
@@ -546,7 +615,7 @@
     }
   },
   "portable_inputs": {
-    "tools/wwf_static_evidence.json": "76c35d06ee338611e122ac2b3040160f3898abe83cbc6e52060d3f7d20adeea1",
+    "tools/wwf_static_evidence.json": "05875e0132e53dad32089a9de43526f481b82f86d56d82b070187576b985199a",
     "tools/wwf_lighting_audit.json": "6d12c1b86a6205835a4a6c3ab1c505fe7e2aeaacd0dfc16630fd230e7266ac17"
   }
 }

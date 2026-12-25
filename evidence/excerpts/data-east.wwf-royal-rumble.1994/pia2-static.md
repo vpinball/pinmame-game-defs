@@ -40,15 +40,30 @@ input callback or setter; service updates supply CA1/CB1. The 6821 core raises
 IRQ2 from an input CA2 transition, while CRA writes discard bits6/7. From fresh
 reset, that interface cannot supply this send helper's ready condition. It times
 out before its PB write. PA7's DIP value does not supply the separate CA2 handshake.
-This explains the bounded silent printer probes without identifying the physical
-printer protocol or declaring public 37–44 globally unused.
+That explains the silent printer probes.
+
+## Every store to the printer port
+
+Each byte offset of the three CPU images was tested for an instruction that stores
+to or changes $2802, and for a load of the index register with an address from
+which an indexed store could reach the port.
+
+| | wwfr_106 | wwfr_103 / wwfr_103f |
+| --- | --- | --- |
+| Setup write to the direction register | $4599 `stb` | $4599 `stb` |
+| Guarded write in the send helper | $B0AE `sta` | $B029 `sta` |
+| Further stores | none | none |
+| Index loads in reach of the port | none | none |
+
+So the only write that could change the port's data waits for CA2, which stock
+`s11.c` never raises, and public 37–44 stay 0. An index register computed at run
+time is not followed.
 
 The reviewed initialization/IRQ/fault regions are identical across the three
-source-matching CPUs. The direct-flow index still has unresolved indexed calls
-and the scheduler, assumes ordinary call returns despite inline-argument helpers,
-and does not prove all indexed memory accesses. Thus it cannot establish a
-whole-program unused PA7 claim, physical jumper identity, or exhaustion of every
-printer-output path. DIP bank0 and printer data slots retain unknown semantics.
+source-matching CPUs. The direct-flow index has unresolved indexed calls and the
+scheduler and assumes ordinary call returns despite inline-argument helpers, so it
+does not by itself prove that no routine reads PA7. The normal setup makes the
+whole of port A an output, and the reads found discard or mask the bit.
 
 REA supplied archive inventories; raw M6808 was unsupported. The installed
 Ghidra alias selected an incompatible 6809 language and was not used. The focused

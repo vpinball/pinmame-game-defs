@@ -19,7 +19,8 @@ upper three-target bank, raised ring, right wire-ramp path, cabinet shaker and
 backbox display agree with the manual's production assembly inventory. The
 available underside views do not reveal every lamp socket/wire, and their
 perspective is not calibrated to the VPX plane. No point or bulb quantity is
-measured from these photos. A complete GI wiring/socket map cannot be asserted.
+measured from these photos. The positions come from the pictures in
+`owner-photographs.md`.
 
 The verified IPDB2820 page supplied the English manual and identity. After a
 later browser encountered Cloudflare, the exact image resources were acquired

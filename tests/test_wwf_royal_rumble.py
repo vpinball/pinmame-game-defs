@@ -25,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import curate_wwf_royal_rumble as curator
+import wwf_royal_rumble_spatial as spatial
 import build_wwf_runtime_evidence as runtime_builder
 import wwf_harness
 import build_wwf_static_evidence as static_builder
@@ -74,8 +75,8 @@ class WWFDefinitionTests(unittest.TestCase):
         self.assertEqual(set(range(1,65)), set(self.lamps))
         self.assertEqual(set(range(1,51)), set(self.coils))
         self.assertEqual({48,57,59,60,61}, {n for n in range(1,65) if self.inputs[n]["availability"] == "unused"})
-        self.assertEqual({14,15,24,33,34,35,36,49,50}, {n for n,d in self.coils.items() if d["availability"] == "unused"})
-        self.assertEqual(set(range(37,45)), {n for n,d in self.coils.items() if d["availability"] == "unknown"})
+        self.assertEqual({14,15,24,*range(33,45),49,50}, {n for n,d in self.coils.items() if d["availability"] == "unused"})
+        self.assertFalse([d["id"] for d in self.definition["inputs"] + self.definition["outputs"] if d["availability"] == "unknown"])
         for n in range(1,65):
             if self.inputs[n]["availability"] == "used":
                 self.assertFalse(self.inputs[n]["normally_closed"], n)
@@ -98,11 +99,14 @@ class WWFDefinitionTests(unittest.TestCase):
         self.assertEqual(2, self.lamps[28]["physical"]["quantity"])
         for n in range(25,33):
             self.assertEqual(4, self.coils[n]["physical"]["quantity"])
-            self.assertFalse(self.coils[n].get("spatial", {}).get("placements"))
+        # Sockets that photographs show on the playfield. The manual counts three for 30 and 31.
+        self.assertEqual({25:3,26:3,27:2,28:1,29:2,30:2,31:1,32:2}, {n:len(self.coils[n]["spatial"]["placements"]) for n in range(25,33)})
         self.assertIn("misprint", self.coils[32]["physical"]["notes"])
         self.assertEqual("gi", self.coils[11]["kind"])
         self.assertNotIn("quantity", self.coils[11]["physical"])
-        self.assertEqual({61},{n for n,d in self.lamps.items() if d.get("spatial", {}).get("placements")})
+        self.assertEqual(33, len(self.coils[11]["spatial"]["placements"]))
+        self.assertEqual({15,16,27},{n for n,d in self.lamps.items() if not d["spatial"].get("placements")})
+        self.assertEqual(2, len(self.lamps[28]["spatial"]["placements"]))
 
     def test_flippers_configuration_and_printer_are_not_invented_hardware(self):
         for n in range(45,49):
@@ -111,11 +115,13 @@ class WWFDefinitionTests(unittest.TestCase):
             self.assertIn("together", self.coils[n]["physical"]["notes"])
         dips = [d for d in self.definition["inputs"] if d["binding"]["group"] == "pinmame.input.dip"]
         self.assertEqual(1, len(dips))
-        self.assertEqual("unknown", dips[0]["availability"])
-        self.assertIn("no Country DIP", dips[0]["physical"]["notes"])
+        self.assertEqual(("dip.pia2-port-a-bit7","used","validated"), (dips[0]["id"],dips[0]["availability"],dips[0]["provenance"]["status"]))
+        for phrase in ("J8","no Country DIP","leave it at 0"):
+            self.assertIn(phrase, dips[0]["physical"]["notes"])
         for n in range(37,45):
-            self.assertEqual("observed", self.coils[n]["provenance"]["status"])
+            self.assertEqual("validated", self.coils[n]["provenance"]["status"])
             self.assertEqual("virtual", self.coils[n]["kind"])
+            self.assertEqual(n < 40, "& MAGNET" in self.coils[n]["physical"]["notes"])
 
     def test_mechanism_topology_without_fake_coil_sensor_relations(self):
         mechanisms = {m["id"]:m for m in self.definition["mechanisms"]}
@@ -125,16 +131,19 @@ class WWFDefinitionTests(unittest.TestCase):
         right = mechanisms["mechanism.right-diverter"]
         self.assertEqual([self.coils[22]["id"]], right["actuators"])
         self.assertEqual([], right["sensors"])
-        self.assertIn("does not establish physical home", right["behavior"])
-        self.assertEqual("observed", right["provenance"]["status"])
+        for phrase in ("At rest the curved paddle","held level","just after ramp switch 42"):
+            self.assertIn(phrase, right["behavior"])
+        self.assertEqual("validated", right["provenance"]["status"])
 
     def test_partial_gate_and_byte_reproduction(self):
         self.assertEqual("partial", self.definition["coverage"]["status"])
-        self.assertEqual({"input_semantics","output_semantics","mechanism_behavior","spatial_placement","unresolved_conflicts"}, set(self.definition["coverage"]["missing"]))
+        self.assertEqual({"spatial_placement"}, set(self.definition["coverage"]["missing"]))
         self.assertEqual(self.definition, curator.build(ROOT))
         self.assertEqual((ROOT/curator.DEFINITION).read_bytes(), (ROOT/curator.SEED).read_bytes())
         self.assertEqual((ROOT/curator.KNOWLEDGE).read_bytes(), (ROOT/"tools/wwf_knowledge.md").read_bytes())
-        self.assertEqual(5, len(read(ROOT/curator.REPORT)["blockers"]))
+        report = spatial.report(self.definition, ROOT)
+        self.assertEqual(read(ROOT/curator.REPORT), json.loads(json.dumps(report)))
+        self.assertEqual((ROOT/curator.REPORT_TEXT).read_text(encoding="utf-8"), spatial.report_markdown(report))
         self.assertFalse((ROOT/f"machines/author-ready/data-east/{SLUG}.json").exists())
 
     def test_source_excerpts_are_complete_and_hashed(self):
@@ -155,21 +164,16 @@ class WWFDefinitionTests(unittest.TestCase):
         self.assertEqual((36,36),(audit["gi"]["old"]["collection_member_count"],audit["gi"]["old"]["own_mesh_count"]))
         self.assertEqual((77,38),(audit["gi"]["new"]["collection_member_count"],audit["gi"]["new"]["own_mesh_count"]))
         self.assertEqual(2,audit["manual_flash_playfield_counts"]["32"])
-        self.assertEqual("observed",self.lamps[61]["spatial"]["status"])
-        self.assertEqual(1,len(self.lamps[61]["spatial"]["placements"]))
-        for n in (62,63):
-            self.assertFalse(self.lamps[n].get("spatial",{}).get("placements"))
-            self.assertEqual("conflicted",self.lamps[n]["provenance"]["status"])
-        self.assertFalse(self.coils[11].get("spatial",{}).get("placements"))
         static=read(ROOT/"tools/wwf_static_evidence.json")
         self.assertEqual(GAMES,{row["driver"] for row in static["inputs"]})
         self.assertTrue(all("bytes" not in row for rows in static["shared_instructions"].values() for row in rows))
         setup={row["pc"]:row for row in static["shared_instructions"]["normal_pia_setup"]}
         self.assertEqual(("ldb",255),(setup[0x4585]["op"],setup[0x4585]["arg"]))
         self.assertEqual(("stb",0x2800),(setup[0x458c]["op"],setup[0x458c]["arg"]))
-        self.assertIn("Indexed/scheduler",next(x for x in self.definition["inputs"] if x["kind"]=="dip_switch")["physical"]["notes"])
+        # Two stores to the printer port and no other way to it: the start-up write and the one that waits for CA2.
+        self.assertEqual({"wwfr_106":[0x4599,0xb0ae],"wwfr_103":[0x4599,0xb029],"wwfr_103f":[0x4599,0xb029]},{game:[row["pc"] for row in access["stores"]] for game,access in static["port_b_access"].items()})
+        self.assertTrue(all(access["index_loads_in_reach"]==[] for access in static["port_b_access"].values()))
         for n in range(37,45):
-            self.assertEqual("unknown",self.coils[n]["availability"])
             self.assertIn("CA2",self.coils[n]["physical"]["notes"])
 
     def test_bumper_lamp_drawing_is_not_the_switch_map(self):
@@ -179,19 +183,40 @@ class WWFDefinitionTests(unittest.TestCase):
         self.assertEqual({"61":"rear/left","62":"front/bottom","63":"rear/right"},audit["manual_bumper_locations"]["lamps_printed31"])
         self.assertEqual({"49":"rear/left","50":"rear/right","51":"front/bottom"},audit["manual_bumper_locations"]["switches_printed29"])
         self.assertLess(audit["matrix_bulbs"]["62"]["new"]["y"],audit["matrix_bulbs"]["63"]["new"]["y"])
-        self.assertLess(self.inputs[50]["spatial"]["placements"][0]["y"],self.inputs[51]["spatial"]["placements"][0]["y"])
-        conflicts=self.definition["conflicts"]
-        self.assertEqual({"wwf.lamp-62-physical-position","wwf.lamp-63-physical-position"},{row["id"] for row in conflicts})
-        self.assertTrue(all(row["status"]=="unresolved" and "socket" in row["description"] for row in conflicts))
-        for row in conflicts:
-            self.assertIn("Resolution path: a production-machine owner or service technician",row["description"])
-            self.assertTrue(row["description"].endswith("socket's lamp-matrix wire pair."))
-            self.assertNotRegex(row["description"],r"\b(?:printed|puts|bind|lamp)\d")
+        # Switch, coil and lamp of a bumper stand together: 50/18/62 in front, 51/19/63 at the rear right.
+        at=lambda d:(d["spatial"]["placements"][0]["x"],d["spatial"]["placements"][0]["y"])
+        for n in (49,50,51):
+            self.assertEqual(1,len({at(self.inputs[n]),at(self.coils[n-32]),at(self.lamps[n+12])}))
+        self.assertGreater(at(self.inputs[50])[1],at(self.inputs[51])[1])
+        self.assertGreater(at(self.inputs[51])[0],at(self.inputs[49])[0])
+        self.assertEqual([],self.definition["conflicts"])
+
+    def test_open_places_are_observed_and_the_rest_validated(self):
+        devices={("switch",n):d for n,d in self.inputs.items()}|{("lamp",n):d for n,d in self.lamps.items()}|{("solenoid",n):d for n,d in self.coils.items()}
+        observed={key for key,d in devices.items() if d["spatial"]["status"]=="observed"}
+        self.assertEqual({*(("switch",n) for n in (*range(9,16),41,42,43,44,47,58)),*(("solenoid",n) for n in (1,2,12,13)),*(("lamp",n) for n in (13,45,48,52,53,54))},observed)
+        self.assertEqual(set(spatial.OPEN),observed)
+        for key in observed:
+            self.assertIn("Resolution path:",devices[key]["physical"]["notes"])
+        report=spatial.report(self.definition,ROOT)
+        self.assertEqual(175,report["placement_count"])
+        self.assertEqual(len(observed),len(report["unresolved"]))
+        self.assertEqual({self.coils[n]["id"] for n in (11,30,31)},{row["device_id"] for row in report["unplaced"]})
+
+    def test_raised_lamps_need_the_table_and_every_lens(self):
+        self.assertEqual({"cap-47","cap-57","cap-58"},{part for part in spatial.RAISED.values() if spatial.settled(ROOT,part)})
+        spread=spatial.measured(ROOT)["stability"]["parts"]["cap-52"]
+        self.assertGreater(spread["worst"],spatial.camera_seed(ROOT)["limit"])
+        broken={**spatial.OPEN}
+        del broken["lamp",52]
+        definition=curator.build(ROOT)
+        with patch.object(spatial,"OPEN",broken), self.assertRaisesRegex(RuntimeError,"no longer settle"):
+            spatial.further_rows(definition,ROOT)
 
     def test_guards_reject_missing_changed_inputs_and_promotion(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            for path in ["tools/wwf_evidence.json", "tools/wwf_places.json", "tools/wwf_mechanisms.json", "tools/wwf_static_evidence.json", "tools/wwf_lighting_audit.json"]:
+            for path in ["tools/wwf_evidence.json", "tools/wwf_places.json", "tools/wwf_mechanisms.json", "tools/wwf_static_evidence.json", "tools/wwf_lighting_audit.json", *map(str, spatial.SEEDS)]:
                 (root/path).parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(ROOT/path,root/path)
             shutil.copytree(ROOT/"evidence/excerpts"/KEY,root/"evidence/excerpts"/KEY)
@@ -206,6 +231,12 @@ class WWFDefinitionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"portable input"):
                 curator.build(root)
             static.write_bytes(original_static)
+            cameras=root/spatial.CAMERAS
+            original_cameras=cameras.read_bytes()
+            cameras.write_bytes(original_cameras+b" ")
+            with self.assertRaisesRegex(RuntimeError,"spatial evidence"):
+                curator.build(root)
+            cameras.write_bytes(original_cameras)
             excerpt = root/"evidence/excerpts"/KEY/"switches.md"
             original = excerpt.read_bytes()
             excerpt.write_bytes(original.replace(b"Plumb", b"Wrong", 1))
@@ -264,6 +295,24 @@ class WWFExternalEvidenceTests(unittest.TestCase):
         cls.manual = Path(os.environ["PINMAME_MANUALS_ROOT"])/cls.facts["manual"]["relative_path"]
         cls.review_root = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])
         cls.session = cls.review_root/runtime_builder.SESSION
+
+    def test_pictures_and_table_of_the_positions(self):
+        roots={k:Path(os.environ[k]) for k in ("PINMAME_VPX_SOURCES_ROOT","PINMAME_MANUALS_ROOT","PINMAME_REVIEW_ARTIFACTS_ROOT")}
+        spatial.verify_external(ROOT,roots.get)
+        source=next(s for s in read(ROOT/"tools/wwf_evidence.json")["sources"] if s["id"]=="posts.wwf-owners")
+        folder=self.review_root/KEY/"owner-posts-20261225"
+        self.assertEqual(source["sha256"],sha(folder/"manifest.json"))
+        for row in read(folder/"manifest.json")["files"]:
+            self.assertEqual(row["sha256"],sha(folder/row["path"]))
+
+    def test_right_diverter_is_held_on(self):
+        for name in ("106-gameplay-v3","103-gameplay-v3","french-gameplay-v4"):
+            raw=read(self.session/"harness"/(name+".json"))
+            changes=[(e["time_s"],e["number"],e["state"]) for e in raw["events"] if e["event"]=="solenoid" and e["number"] in (12,22)]
+            on,off=[t for t,n,s in changes if n==22 and s],[t for t,n,s in changes if n==22 and not s]
+            ramp=[t for t,n,s in changes if n==12 and s]
+            # It goes off just after the ramp switch has fired the back panel's diverter, seconds after it came on.
+            self.assertTrue(any(5<b-a<9 and any(0<b-t<.2 for t in ramp) for a in on for b in off),(name,changes))
 
     def test_table_and_full_extraction_manifest(self):
         f = self.facts["vpx"]
