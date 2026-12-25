@@ -69,4 +69,4 @@ The eight boxed branches in the Playfield Coil / Flashlamp Wiring Diagram each d
 | 7R | (3)TURBO BUMPERS(1)INSERT | (4) 89 | BLK/VIO |
 | 8R | (1)LOW RT RAMP(1)LOW RT PLFD(2)INSERT | (3) 89 (1) 906 | BLK/GRY |
 
-The general chart's `Bulb #89` cells cannot settle these six mixed branches. The detailed drawing also retains older location wording (most visibly the 1R drop-target allocation), so its bulb mix is not silently promoted over the production chart. Four physical sockets per circuit is consistent throughout. Exact #89/#906 composition on 1R/3R/4R/5R/6R/8R remains `conflict.flasher-bulb-composition`; the six devices omit a settled bulb part number. The two all-#89 branches agree. PinMAME's uniform #89 brightness model is emulator metadata, not a physical socket survey.
+The general chart prints `Bulb #89` for all eight circuits. `flasher-bulbs.md` settles the mix from the parts list and the two ramp assemblies: 3R, 4R, 6R and 8R have the #906 bulbs that this drawing prints, 1R and 5R have none. The drawing also keeps older location wording, most visibly the drop-target lamp on 1R. Four sockets per circuit is consistent throughout.

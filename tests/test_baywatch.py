@@ -61,10 +61,11 @@ class BaywatchDefinitionTests(unittest.TestCase):
         self.assertEqual(set(range(1, 65)), set(self.coils))
         self.assertEqual(set(range(1, 65)), set(self.lamps))
         self.assertEqual({27, 29, 34, 35, 51}, {n for n in range(1, 65) if self.switches[n]["availability"] == "unused"})
-        self.assertEqual({15, *range(37, 45)}, {n for n, d in self.coils.items() if d["availability"] == "unknown"})
-        self.assertEqual({24, *range(33, 37), *range(49, 65)}, {n for n, d in self.coils.items() if d["availability"] == "unused"})
+        self.assertEqual(set(), {d["id"] for k in ("inputs", "outputs") for d in self.definition[k] if d["availability"] == "unknown"})
+        self.assertEqual({15, 24, *range(33, 45), *range(49, 65)}, {n for n, d in self.coils.items() if d["availability"] == "unused"})
         self.assertIn("Unassigned", self.coils[15]["label"])
-        self.assertIn("gameplay", self.coils[15]["physical"]["notes"])
+        for proof in ("CN12-8 has no wire", "coil table has an entry"):
+            self.assertIn(proof, self.coils[15]["physical"]["notes"])
         self.assertIn(curator.RUNTIME, self.coils[15]["provenance"]["source_refs"])
         self.assertTrue(all(d["availability"] == "used" for d in self.lamps.values()))
 
@@ -78,7 +79,8 @@ class BaywatchDefinitionTests(unittest.TestCase):
             self.assertTrue(self.switches[n]["pulse"])
             self.assertIn(curator.BULLETIN, self.switches[n]["provenance"]["source_refs"])
         country = devices(self.definition, "inputs", "pinmame.input.dip")[0]
-        self.assertEqual("unknown", country["availability"])
+        self.assertEqual(("used", "validated"), (country["availability"], country["provenance"]["status"]))
+        self.assertIn("J8", country["physical"]["notes"])
         self.assertNotIn("polarity", self.definition["coverage"]["missing"])
 
     def test_cabinet_buttons_drive_the_copy_and_synthetic_pairs(self):
@@ -151,20 +153,17 @@ class BaywatchDefinitionTests(unittest.TestCase):
         self.assertIn("Output 3 fires Plunger1", launch)
         self.assertIn("feeding the elevated shooter wire ramp", launch)
 
-    def test_printer_comment_does_not_supply_elided_connector_pins(self):
-        for address, pin in {37: 9, 38: 8, 39: 7, 44: 1}.items():
-            self.assertIn(f"explicitly names CN3 pin {pin}", self.coils[address]["physical"]["notes"])
-        for address in range(37, 45):
-            self.assertEqual("unknown", self.coils[address]["availability"])
-            self.assertIn(f"PIA2:B bit {address - 37}", self.coils[address]["physical"]["notes"])
-        for address in range(40, 44):
-            notes = self.coils[address]["physical"]["notes"]
-            self.assertNotRegex(notes, r"(?i)CN3[- ](?:pin[- ]*)?\d")
-            self.assertNotIn("wiring", self.coils[address])
-            self.assertIn("elides bits 3-6", notes)
-        excerpt = (curator.EXCERPTS / "controller.md").read_text(encoding="utf-8")
-        self.assertNotIn("pin 2 is skipped", excerpt)
-        self.assertIn("literal `....` elides bits 3-6", excerpt)
+    def test_printer_lines_have_their_own_pins_no_load_and_an_explained_state(self):
+        for address, pin in {37: 9, 38: 8, 39: 7, 40: 5, 41: 4, 42: 3, 43: 2, 44: 1}.items():
+            device = self.coils[address]
+            self.assertEqual(("unused", "validated"), (device["availability"], device["provenance"]["status"]))
+            for part in (f"Bit {address - 37} of the CPU board's printer port", f"CN3 pin {pin} ", "Adjustment 55", "The state stays 0", "CA2"):
+                self.assertIn(part, device["physical"]["notes"], address)
+        port = (curator.EXCERPTS / "printer-port.md").read_text(encoding="utf-8")
+        self.assertIn("DATA LINE TO PRINTER", port)
+        self.assertNotIn("pin 2 is skipped", (curator.EXCERPTS / "controller.md").read_text(encoding="utf-8"))
+        # The comment in the emulator names only some pins; the others come from the game's own diagram.
+        self.assertIn("literal `....` elides bits 3-6", (curator.EXCERPTS / "controller.md").read_text(encoding="utf-8"))
 
     def test_public_artifacts_use_neutral_provenance(self):
         for source in self.sources.values():
@@ -178,10 +177,8 @@ class BaywatchDefinitionTests(unittest.TestCase):
         receipt = re.search(r"`(photo-receipts\.[a-z]+)`", photos)[1]
         self.assertTrue((curator.EXCERPTS / receipt).is_file())
 
-    def test_elevated_lamp_discrepancy_is_explicit_without_replacing_observed_points(self):
-        report = load_json(curator.SPATIAL_REPORT_PATH)
-        comparison = report["drawing_table_comparison"]
-        self.assertEqual(curator.drawing_comparison(self.places), comparison)
+    def test_lamp_drawing_moves_the_raised_lamps_and_photographs_place_them(self):
+        comparison = curator.drawing_comparison(self.places)
         self.assertEqual({"left": 335.5, "right": 1594.5, "rear": 140.5, "front": 3001.5},
                          comparison["comparison_rectangle_px"])
         # Independent arithmetic: drawing pixels, not a fit to the table controls.
@@ -192,19 +189,17 @@ class BaywatchDefinitionTests(unittest.TestCase):
         floor_delta = max(abs(v) for p in comparison["floor_controls"] for v in p["table_minus_drawing"])
         self.assertLess(floor_delta, .006)
         self.assertEqual({12, 33, 34, 35}, {p["address"] for p in comparison["elevated_lamps"]})
-        self.assertIn("elevated-lamp-drawing-table-difference", {b["id"] for b in report["blockers"]})
         for point in comparison["elevated_lamps"]:
             n = point["address"]
             self.assertGreater(abs(point["table_minus_drawing"][1]), .09)
             lamp = self.lamps[n]
-            self.assertIn("Unreconciled drawing/table position", lamp["physical"]["notes"])
-            self.assertIn("unquantified projection uncertainty", lamp["physical"]["notes"])
+            self.assertIn("farther to the front than it stands", lamp["physical"]["notes"])
             self.assertIn(curator.DRAWING_COMPARISON, lamp["provenance"]["source_refs"])
-            self.assertEqual("observed", lamp["spatial"]["status"])
+            self.assertEqual("validated", lamp["spatial"]["status"])
             placement = lamp["spatial"]["placements"][0]
-            self.assertEqual(point["table_normalized"], [placement["x"], placement["y"]])
-            self.assertIn(curator.DRAWING_COMPARISON, placement["provenance"]["source_refs"])
-        self.assertEqual(["conflict.flasher-bulb-composition"], [c["id"] for c in self.definition["conflicts"]])
+            self.assertLess(max(abs(a - b) for a, b in zip(point["table_normalized"], (placement["x"], placement["y"]))), .03)
+            self.assertGreater(placement["y"] - point["table_normalized"][1], -.01)
+        self.assertEqual([], self.definition["conflicts"])
         self.assertEqual(digest(ROOT / "tools/baywatch_lamp_drawing.json"),
                          self.sources[curator.DRAWING_COMPARISON]["sha256"])
 
@@ -213,25 +208,21 @@ class BaywatchDefinitionTests(unittest.TestCase):
         self.assertEqual({"lL25", "lR25"}, {p["object"] for p in self.places["placements"]["lamp.25"]})
         for n in range(25, 33):
             self.assertEqual(4, self.coils[n]["physical"]["quantity"])
-            if n in (26,31):
-                self.assertEqual("Bulb #89", self.coils[n]["physical"]["part_number"])
-            else:
-                self.assertNotIn("part_number", self.coils[n]["physical"])
-                self.assertEqual("conflicted", self.coils[n]["provenance"]["status"])
-                self.assertIn("conflict.flasher-bulb-composition", self.coils[n]["physical"]["notes"])
+            ramp = {27: 1, 28: 2, 30: 1, 32: 1}.get(n, 0)  # domes on the wire ramps, PDF 80 and 81
+            self.assertEqual(f"Bulb #89 ({4 - ramp}), Bulb #906 ({ramp})" if ramp else "Bulb #89", self.coils[n]["physical"]["part_number"])
+            self.assertEqual("validated", self.coils[n]["provenance"]["status"])
         for n in (6, 11, 12, 13, 33, 34, 35):
             self.assertEqual([f"BulboF{n}"], [p["object"] for p in self.places["placements"][f"lamp.{n}"]])
         for n in (7, 8, 64):
             self.assertEqual("cabinet_or_service", self.lamps[n]["spatial"]["reason"])
         gi = self.coils[11]
         self.assertEqual("gi", gi["kind"])
-        self.assertNotIn("quantity", gi["physical"])
-        self.assertEqual(35, len(gi["spatial"]["placements"]))
+        self.assertEqual((37, 37), (gi["physical"]["quantity"], len(gi["spatial"]["placements"])))
         self.assertNotIn("solenoid.29", self.places["placements"])
         self.assertEqual(1, len(self.places["placements"]["solenoid.30"]))
         self.assertEqual({"DomeBW191", "DomeBW191a"}, {p["object"] for p in self.places["placements"]["solenoid.25"]})
 
-    def test_placements_are_observed_world_positions_with_explicit_omissions(self):
+    def test_table_candidates_are_world_positions(self):
         for key, points in self.places["placements"].items():
             for p in points:
                 self.assertNotEqual("Flasher", p["type"], key)
@@ -240,14 +231,61 @@ class BaywatchDefinitionTests(unittest.TestCase):
                 self.assertTrue(0 <= p["x"] <= 1 and 0 <= p["y"] <= 1, key)
                 if p["type"] == "Primitive":
                     self.assertIn("world_mesh_bounds", p)
-        for n in range(10, 15):
-            self.assertNotIn("spatial", self.switches[n])
-        self.assertNotIn("spatial", self.coils[1])
         self.assertEqual({"Bumper1", "Bumper2", "Bumper3"}, {c["anchor"] for c in self.places["mesh_controls"]})
         self.assertTrue(all(abs(c[axis]) <= 2 for c in self.places["mesh_controls"] for axis in ("dx", "dy")))
+
+    def test_every_used_part_is_placed_and_only_the_lamp_that_turns_is_open(self):
+        every = [(d, p) for k in ("inputs", "outputs") for d in self.definition[k] for p in d["spatial"].get("placements", [])]
+        self.assertEqual(184, len(every))
+        self.assertEqual(184, len({p["id"] for _, p in every}))
+        self.assertNotIn("flasher.upper-left-flipper-and-ramp-flashers.emitter.1", {p["id"] for _, p in every})  # retired: a glow
+        self.assertEqual([self.lamps[11]["id"]], [d["id"] for d, p in every if p["provenance"]["status"] != "validated"])
+        for n in range(10, 15):
+            self.assertEqual("validated", self.switches[n]["spatial"]["status"])
+        trough = [self.switches[n]["spatial"]["placements"][0]["x"] for n in range(10, 15)]
+        self.assertEqual(trough, sorted(trough))
+        self.assertEqual({1: 1, 13: 2, 25: 2, 26: 2, 27: 2, 28: 3, 29: 2, 30: 2, 31: 3, 32: 2},
+                         {n: len(self.coils[n]["spatial"]["placements"]) for n in (1, 13, *range(25, 33))})
         report = load_json(curator.SPATIAL_REPORT_PATH)
-        self.assertEqual(self.places["mechanical_anchors"], report["mechanical_anchors"])
-        self.assertEqual("partial", report["status"])
+        self.assertEqual(("pinmame-spatial-blockers", 184), (report["format"], report["placement_count"]))
+        [blocker] = report["unresolved"]
+        self.assertEqual(self.lamps[11]["spatial"]["placements"][0]["id"], blocker["placement_id"])
+        self.assertTrue(blocker["resolution_path"])
+        for row in report["raised"]["placements"]:
+            self.assertTrue(row["checks"])
+            self.assertLessEqual(max(c["apart_at_most"] for c in row["checks"]), report["raised"]["limit"])
+
+    def test_lamp_eleven_turns_farther_than_the_limit_and_its_mounting_is_on_record(self):
+        turned = load_json(curator.SPATIAL_REPORT_PATH)["raised"]["turned"]
+        self.assertEqual({"bulb": .04, "sleeve": .019}, turned["apart"])
+        front, rear = turned["measured"]["bulb"]
+        self.assertGreater(front["y"], rear["y"])  # one bulb points to the player, the other to the rear
+        for point in (turned["drawn_bulb"], turned["table_bulb"]):
+            self.assertLess(abs(point[1] - rear["y"]), abs(point[1] - front["y"]))
+        self.assertEqual(["second"], [r["machine"] for r in turned["measured"]["rivet"]])
+        self.assertEqual("observed", self.lamps[11]["spatial"]["status"])
+        self.assertIn("Position not confirmed", self.lamps[11]["physical"]["notes"])
+        self.assertEqual(round(turned["table_bulb"][1], 6), self.lamps[11]["spatial"]["placements"][0]["y"])
+
+    def test_the_moved_gate_left_its_hole_where_the_drawing_has_the_screw(self):
+        raised = load_json(curator.SPATIAL_REPORT_PATH)["raised"]
+        found, drawn = raised["above"]["stability"], raised["gate"]["drawn_screw"]
+        for part in ("gate-screw", "gate-hole"):
+            self.assertLess(max(abs(found[part]["x"] - drawn[0]), abs(found[part]["y"] - drawn[1])), .01, part)
+        self.assertLessEqual(found["gate-hole"]["apart_worst"], raised["limit"])
+        sign = self.lamps[12]["spatial"]["placements"][0]
+        self.assertGreater(found["lamp-12-moved"]["y"] - sign["y"], .1)
+        self.assertLess(abs(sign["y"] - self.switches[28]["spatial"]["placements"][0]["y"]), .02)
+
+    def test_spatial_module_refuses_wrong_seeds_and_a_machine_that_is_not_partial(self):
+        spatial = curator.baywatch_spatial
+        with patch.object(spatial, "CAMERAS_SHA", ""), patch.dict(spatial.SEEDS, {spatial.CAMERAS: ""}):
+            with self.assertRaisesRegex(RuntimeError, "absent or changed"):
+                spatial.camera_seed(ROOT)
+        promoted = json.loads(json.dumps(self.definition))
+        promoted["coverage"]["status"] = "author_ready"
+        with self.assertRaisesRegex(RuntimeError, "keeps this machine partial"):
+            spatial.report(promoted, ROOT)
 
     def test_complete_reviewed_regions_and_drawing_crops_are_hash_bound(self):
         self.assertEqual(set(range(1, 65)), {int(r[0]) for r in curator.rows("switches.md", 5)})
@@ -285,10 +323,7 @@ class BaywatchDefinitionTests(unittest.TestCase):
                            (curator.DEFINITION_PATH, curator.KNOWLEDGE_PATH, curator.SPATIAL_REPORT_PATH))
         # These real English terms are also other driver IDs; no sibling curator was used.
         self.assertEqual(set(), {t.lower() for t in re.findall(r"[A-Za-z0-9_]+", content)} & foreign - {"pinball", "real", "shark"})
-        self.assertEqual({"input_semantics", "output_semantics", "spatial_placement", "unresolved_conflicts"},
-                         set(self.definition["coverage"]["missing"]))
-        self.assertEqual("conflict.flasher-bulb-composition", self.definition["conflicts"][0]["id"])
-        self.assertIn("Resolution path:", self.definition["conflicts"][0]["description"])
+        self.assertEqual(["spatial_placement"], self.definition["coverage"]["missing"])
         self.assertEqual("partial", self.definition["coverage"]["status"])
 
     def test_curator_seed_and_all_generated_artifacts_are_deterministic(self):
@@ -322,6 +357,13 @@ class BaywatchDefinitionTests(unittest.TestCase):
         with patch.object(curator, "rows", return_value=[]):
             with self.assertRaisesRegex(ValueError, "incomplete"):
                 curator.build()
+
+    def test_every_link_of_the_knowledge_note_opens(self) -> None:
+        note = ROOT / "knowledge/sega/baywatch-1995.md"
+        links = re.findall(r"\]\((\.\.[^)#]+)\)", note.read_text(encoding="utf-8"))
+        self.assertTrue(links)
+        for link in links:
+            self.assertTrue((note.parent / link).is_file(), link)
 
 
 class BaywatchExternalRootGuardTests(unittest.TestCase):

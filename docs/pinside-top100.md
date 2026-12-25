@@ -107,7 +107,7 @@ This is the standing curation priority list: work it highest rank first (see `do
 | 154 | Batman (The Dark Knight) | `stern.batman-the-dark-knight-standard-home-edition.2010` | 94% |
 | 155 | Stargate | `gottlieb.stargate.1995` | 100% |
 | 156 | Corvette | `bally.corvette.1994` | 88% |
-| 156 | Baywatch | `sega.baywatch.1995` | 75% |
+| 156 | Baywatch | `sega.baywatch.1995` | 94% |
 | 158 | The Sopranos | `stern.the-sopranos.2005` | 94% |
 | 159 | Viking | `bally.viking.1979` | 100% |
 | 160 | TX-Sector | `gottlieb.tx-sector.1988` | 100% |

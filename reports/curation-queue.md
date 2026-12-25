@@ -143,7 +143,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 137 | 1995 | MAC Jungle (New version) | MAC S.A. | partial | 6% |
 | 138 | 1995 | Apollo 13 | Sega | partial | 94% |
 | 139 | 1995 | Batman Forever | Sega | partial | 81% |
-| 140 | 1995 | Baywatch | Sega | partial | 75% |
+| 140 | 1995 | Baywatch | Sega | partial | 94% |
 | 141 | 1995 | Mary Shelley's Frankenstein | Sega | partial | 75% |
 | 142 | 1995 | Jolly Park | Spinball (Spain) | partial | 13% |
 | 143 | 1995 | Congo | Williams | author_ready | 100% |
