@@ -298,6 +298,21 @@ class StabilityTests(unittest.TestCase):
 		for kind in ("lowest", "highest"):
 			self.assertAlmostEqual(exact[kind], added[kind], delta=2)
 
+	def test_parts_read_once_move_by_a_pixel(self) -> None:
+		seed, objects = self.seed({"post": {"reads": self.on("abc", "post")}, "wire": {"ends": [self.on("ab", "left"), self.on("ab", "right")]}}, shift=4.0)
+		twice = photo_camera_stability.spreads(seed, objects)
+		self.assertEqual(set(seed["photos"]), set(twice["lenses"]))
+		self.assertEqual({"post": True, "wire": True}, {name: part["read_twice"] for name, part in twice["parts"].items()})
+		del seed["photos"]["a"]["second_reads"]["post"]
+		once = photo_camera_stability.spreads(seed, objects)["parts"]
+		self.assertEqual({"post": False, "wire": True}, {name: part["read_twice"] for name, part in once.items()})
+		self.assertEqual(twice["parts"]["wire"], once["wire"])
+		for photo in seed["photos"].values():
+			photo["second_reads"].pop("post", None)
+		alone = photo_camera_stability.spreads(seed, objects)["parts"]["post"]
+		self.assertEqual(1, alone["read_error_pixels"])
+		self.assertLess(alone["worst"], twice["parts"]["post"]["worst"])
+
 	def test_a_part_that_photo_cameras_refuses_can_still_be_measured(self) -> None:
 		seed, objects = self.seed({"dome": {"reads": self.on("abc", "low"), "panel": True}})
 		with self.assertRaisesRegex(ValueError, "does not lie on the back panel"):

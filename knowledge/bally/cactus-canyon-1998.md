@@ -1,6 +1,6 @@
 # Cactus Canyon (Bally, 1998)
 
-Coverage: **partial - `spatial_placement` is missing: three flashers, nine back-panel bulbs, five rear G.I. bulbs, the mine motor with its opto board and one leaf switch lack a proven place. Everything else is validated**
+Coverage: **partial - `spatial_placement` is missing: three flashers, nine back-panel bulbs, five rear G.I. bulbs, the mine motor with its opto board, the auto plunger's coil and one leaf switch lack a proven place. Everything else is validated**
 
 ## Identity and evidence precedence
 
@@ -23,7 +23,7 @@ Two numbering facts must not be lost. First, the printed solenoid table numbers 
 
 ## Ball path, trough, and shooter
 
-Four balls rest on trough optos 32 (Trough Ball 1, nearest the eject coil) through 35 (Trough Ball 4, drain entrance). Solenoid 9 (`ReleaseBall` callback) ejects the resting ball; the retained script's trough handling manages the shift, and `sw31_Hit` pulses trough-eject opto 31 as the ejected ball leaves. The ejected ball rests on shooter-lane switch 18, and auto-plunger coil 1 (`AutoPlunger` callback) launches it -- there is no manual plunger. The coil hangs under the right front corner of the playfield at about (0.959, 0.861).
+Four balls rest on trough optos 32 (Trough Ball 1, nearest the eject coil) through 35 (Trough Ball 4, drain entrance). Solenoid 9 (`ReleaseBall` callback) ejects the resting ball; the retained script's trough handling manages the shift, and `sw31_Hit` pulses trough-eject opto 31 as the ejected ball leaves. The ejected ball rests on shooter-lane switch 18, and auto-plunger coil 1 (`AutoPlunger` callback) launches it -- there is no manual plunger. The coil hangs under the right front corner of the playfield at about (0.947, 0.849); that place is only observed, because the photographs from below can put it 0.05 off.
 
 ## Train: motorized figure on tracks
 
@@ -31,7 +31,7 @@ Solenoids 37 (reverse) and 38 (forward) drive the train along its track through 
 
 ## Mine: motorized entrance sign, entrance switch, and mine popper
 
-Solenoid 17 raises and lowers the Mine sign (retained Primitive `MineSign`); `MineTimer_Timer` also drops or raises the Mine Entrance wall (switch 15's `IsDropped` flag) as the sign passes a threshold. Mine Home (77) and Mine Encoder (78) are the printed position/step optos on the A-22443 Mine Dual Opto PCB. On the physical-ROM path the retained script registers a VPinMAME `cvpmMech` (script.vbs lines 176-187): `Sol1 = 17`, `vpmMechOneSol + vpmMechReverse + vpmMechLinear`, `Length 100`, `Steps 49`, `.AddSw 77, 0, 1` and `.AddPulseSw 78, 8, 2`, so PinMAME asserts Mine Home at mech steps 0-1 and Mine Encoder for 2 of every 8 steps. The motor and the board hang far below the wood, left of the mine at about (0.096, 0.317) and (0.23, 0.326), each good to 0.03.
+Solenoid 17 raises and lowers the Mine sign (retained Primitive `MineSign`); `MineTimer_Timer` also drops or raises the Mine Entrance wall (switch 15's `IsDropped` flag) as the sign passes a threshold. Mine Home (77) and Mine Encoder (78) are the printed position/step optos on the A-22443 Mine Dual Opto PCB. On the physical-ROM path the retained script registers a VPinMAME `cvpmMech` (script.vbs lines 176-187): `Sol1 = 17`, `vpmMechOneSol + vpmMechReverse + vpmMechLinear`, `Length 100`, `Steps 49`, `.AddSw 77, 0, 1` and `.AddPulseSw 78, 8, 2`, so PinMAME asserts Mine Home at mech steps 0-1 and Mine Encoder for 2 of every 8 steps. The motor and the board hang far below the wood, left of the mine at about (0.118, 0.329) and (0.246, 0.337). Those places are only observed: the photographs from below can put them 0.075 and 0.067 off.
 
 Mine Entrance (15) is a pair of reed switches (`20-10293 (2)`) in a plate under the playfield just in front of the mine's mouth, at (0.373, 0.311) and (0.372, 0.328). They sense the ball itself, whether the door is up or down; the table uses the wall in the mouth instead, 0.05 further back.
 

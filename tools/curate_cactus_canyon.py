@@ -19,6 +19,7 @@ from typing import Any
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 
 import cactus_canyon_spatial as places
+import photo_camera_stability
 
 ROOT = Path(__file__).resolve().parents[1]
 PARTIAL_PATH = ROOT / "machines/partial/bally/cactus-canyon-1998.json"
@@ -1791,6 +1792,8 @@ BLOCKERS = [
 	"film of the ROM's General Illumination test, which lights one string after the other.",
 	"The mine motor and its opto board (switches 77 and 78) hang far below the wood and were measured on undersides that look in nearly the "
 	"same direction. Resolution path: a picture of the mine mechanism from the side, or from below at a clearly different angle.",
+	"The auto plunger's coil hangs below the wood too and was measured on the same undersides. The solenoid drawing (printed 2-37) ends leader 01 in "
+	"the open shooter lane and does not draw the coil. Resolution path: a picture of the lower right underside from a clearly different angle.",
 	"The bottom jet bumper's second leaf switch is hidden behind its coil; only the bare board's hole places it. Resolution path: a picture of "
 	"that assembly from the other side.",
 ]
@@ -1885,6 +1888,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"photos": cameras["photos"],
 			"parts": cameras["parts"],
 			"placement_offsets": checks["photographs"],
+			"spreads": checks["spreads"],
 		},
 		"drawing_callouts": checks["drawings"] | {"not_checked": load_json(ROOT / places.CALLOUT_SEED)["not_checked"]},
 		"visual_review_cache": {
@@ -1938,12 +1942,21 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	for name, page in register["pages"].items():
 		if page["controls"]:
 			lines.append(f"| {name} | {page['controls']} | {page['residual_max']} | {page['leave_one_out_max']} |")
-	lines += ["", "| Part located by cameras | x | y | Height | Photographs | Offset from the placement |", "| --- | ---: | ---: | ---: | ---: | ---: |"]
+	moves = cameras["spreads"]["parts"]
+	loose = [name for name, part in cameras["parts"].items() if moves[name]["worst"] > cameras["limit"] and "offset" in part]
+	lines += ["", "| Part located by cameras | x | y | Height | Photographs | Offset from the placement | " + photo_camera_stability.SPREAD_COLUMNS + " |", "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
 	for name, part in cameras["parts"].items():
-		lines.append(f"| {name} | {part['x']} | {part['y']} | {part['height']} | {part['photos']} | {cameras['placement_offsets'].get(name, '-')} |")
+		lines.append(f"| {name} | {part['x']} | {part['y']} | {part['height']} | {part['photos']} | {cameras['placement_offsets'].get(name, '-')} | {moves[name]['worst']} | {moves[name]['mixed']} |")
 	lines += [
 		"",
 		"A place that the cameras gave has no offset of its own: it is the placement. Heights are in table units above the wood.",
+		"",
+		photo_camera_stability.describe_spreads() + " "
+		f"The limit is {cameras['limit']}; a place that comes from the "
+		"photographs and can be farther off stays `observed`. "
+		f"{' and '.join(f'`{name}`' for name in loose)} can be farther off as well: the photographs alone do not settle them, and they keep the table's places, which the drawings' callouts confirm.",
+		"",
+		photo_camera_stability.describe_ranges(cameras["spreads"]["lenses"]),
 		"",
 		"## Decisions",
 		"",
@@ -1952,7 +1965,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"- G.I. strings 1 and 2 follow the wires at the sockets, not the table: string 1 (white-brown) is the right half and string 2 (white-orange) the left. "
 		"Two table lights under the apron stand for no bulb and were dropped, and a socket the table lacks was added at (0.955, 0.476).",
 		"- Lamp 23 has two bulbs on one board, and switches 15, 51, 52 and 55 have two contacts each.",
-		"- The train's motor, home switch and encoder board and the auto plunger's coil sit where photographs show them. The table has only the moving train "
+		"- The train's motor, home switch and encoder board and, less precisely, the auto plunger's coil sit where photographs show them. The table has only the moving train "
 		"and a launcher object under the apron.",
 		"- Switch 15 is a pair of reed switches in front of the mine; the table's wall in the mouth is 0.05 away.",
 		"- Flasher emitters use the bulb's own table object: the smallest-radius bulb Light of the script-bound collection, the base of the three domes "

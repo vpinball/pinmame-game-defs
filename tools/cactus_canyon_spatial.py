@@ -18,6 +18,7 @@ from pinmame_game_defs.jsonio import file_sha256, load_json
 
 from build_external_evidence_manifest import check_manifest
 import drawing_callouts
+import photo_camera_stability
 import photo_cameras
 import playfield_register
 
@@ -81,9 +82,9 @@ CONTACTS = {
 }
 UNSEEN_CONTACTS = {"hole bottom jet right"}
 # Parts that the cameras locate. The mine's motor and opto board hang far below the wood, where the three undersides look in nearly
-# the same direction, so their places stay observed.
+# the same direction, and the auto plunger's coil hangs almost as far below, so their places stay observed.
 CAMERA_SWITCHES = {67: ("skill bowl", "switch 67", "validated"), 71: ("train", "train encoder board", "validated"), 72: ("train", "train home switch", "validated"), 77: ("mine", "mine opto board", "observed"), 78: ("mine", "mine opto board", "observed")}
-CAMERA_SOLENOIDS = {1: ("auto-plunger", "auto plunger coil lug", "validated"), 17: ("mine", "mine motor", "observed"), 37: ("train", "train gear motor", "validated"), 38: ("train", "train gear motor", "validated")}
+CAMERA_SOLENOIDS = {1: ("auto-plunger", "auto plunger coil lug", "observed"), 17: ("mine", "mine motor", "observed"), 37: ("train", "train gear motor", "validated"), 38: ("train", "train gear motor", "validated")}
 # Flashers whose bulb no photograph shows. The table's own light stays.
 UNSEEN_FLASHERS = {18, 19, 20}
 # The two sockets on the upright back panel. Only the table places them.
@@ -104,6 +105,12 @@ def measurements() -> tuple[dict[str, Any], dict[str, Any]]:
 	cameras = _seed(CAMERA_SEED)
 	points = {name: tuple(point) for name, point in cameras["frame_points"].items()}
 	return playfield_register.evaluate(_seed(REGISTER_SEED), TABLE_OBJECTS), photo_cameras.evaluate(cameras, {**points, **TABLE_OBJECTS})
+
+
+def camera_spreads() -> dict[str, Any]:
+	"""How far every part that the cameras locate can lie from its recorded place over the lenses that their controls allow."""
+	cameras = _seed(CAMERA_SEED)
+	return photo_camera_stability.spreads(cameras, {**{name: tuple(point) for name, point in cameras["frame_points"].items()}, **TABLE_OBJECTS})
 
 
 def _hole(name: str) -> Point:
@@ -191,6 +198,10 @@ def checked(placements: dict[str, Point]) -> dict[str, Any]:
 	apart = sorted(name for name, item in drawings["placements"].items() if not item["agrees"])
 	if apart:
 		raise RuntimeError(f"Callouts of the location drawings contradict their placements: {apart}")
+	spreads = camera_spreads()
+	loose = sorted(name for _, name, status in (*CAMERA_SWITCHES.values(), *CAMERA_SOLENOIDS.values()) if status == "validated" and spreads["parts"][name]["worst"] > cameras["limit"])
+	if loose:
+		raise RuntimeError(f"The photographs do not hold these places within the limit: {loose}")
 	inserts = {}
 	for name in scan["reads"]:
 		kind, _, number = name.partition(" ")
@@ -203,6 +214,7 @@ def checked(placements: dict[str, Point]) -> dict[str, Any]:
 	return {
 		"register": register,
 		"cameras": cameras,
+		"spreads": spreads,
 		"drawings": drawing_callouts.summary(callouts, drawings, CALLOUT_SEED.as_posix(), file_sha256(ROOT / CALLOUT_SEED)),
 		"photographs": photo_cameras.check_placements(_seed(CAMERA_SEED), cameras, placements),
 		"inserts": inserts,

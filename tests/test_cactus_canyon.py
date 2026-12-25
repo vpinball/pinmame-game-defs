@@ -5,6 +5,7 @@ import os
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -273,7 +274,7 @@ class CactusCanyonDefinitionTests(unittest.TestCase):
 		}
 		self.assertEqual(
 			{
-				"device.front-left-flasher.emitter", "device.front-right-flasher.emitter", "device.mine-flasher.emitter", "device.mine-motor.effect",
+				"device.front-left-flasher.emitter", "device.front-right-flasher.emitter", "device.mine-flasher.emitter", "device.mine-motor.effect", "device.auto-plunger.effect",
 				"switch.matrix-55.sensor.2", "switch.matrix-77.sensor", "switch.matrix-78.sensor", "lamp.matrix-17.emitter", "lamp.matrix-18.emitter",
 				*(f"gi.string-3.emitter.{index}" for index in (3, 5, 8, 9, 11)),
 			},
@@ -326,7 +327,7 @@ class CactusCanyonDefinitionTests(unittest.TestCase):
 		self.assertEqual((0.881, 0.308), _placement_xy(self.switches[72]["spatial"]))
 		for address in (37, 38):
 			self.assertEqual((0.786, 0.231), _placement_xy(self.solenoids[address]["spatial"]))
-		self.assertEqual((0.959, 0.861), _placement_xy(self.solenoids[1]["spatial"]))
+		self.assertEqual((0.947, 0.849), _placement_xy(self.solenoids[1]["spatial"]))
 		self.assertEqual(_placement_xy(self.switches[77]["spatial"]), _placement_xy(self.switches[78]["spatial"]))
 
 	def test_dip_switches_are_cabinet_service_devices(self) -> None:
@@ -395,6 +396,20 @@ class CactusCanyonMeasurementTests(unittest.TestCase):
 			x, y = self.placements[identifier]
 			with self.assertRaisesRegex((RuntimeError, ValueError), message, msg=identifier):
 				self.places.checked(self.placements | {identifier: (x + 0.1, y)})
+
+	def test_a_place_that_the_photographs_do_not_hold_cannot_be_validated(self) -> None:
+		solenoids = {key: (identifier, name, "validated" if name == "auto plunger coil lug" else status) for key, (identifier, name, status) in self.places.CAMERA_SOLENOIDS.items()}
+		self.assertNotEqual(solenoids, self.places.CAMERA_SOLENOIDS)
+		with mock.patch.object(self.places, "CAMERA_SOLENOIDS", solenoids), self.assertRaisesRegex(RuntimeError, "do not hold these places within the limit: .'auto plunger coil lug'"):
+			self.places.checked(self.placements)
+
+	def test_the_note_gives_the_published_places_and_their_spread(self) -> None:
+		note, spreads = (ROOT / self.definition["knowledge"]["path"]).read_text(encoding="utf-8"), self.places.camera_spreads()["parts"]
+		for name in ("auto plunger coil lug", "mine motor", "mine opto board"):
+			x, y = self.places._camera_place("", name, "observed")[1]
+			before, found, after = note.partition(f"({x:g}, {y:g})")
+			self.assertTrue(found, f"the note does not give {name} at ({x:g}, {y:g})")
+			self.assertIn(f" {spreads[name]['worst']:g} ", after[:200], name)
 
 	def test_every_playfield_part_of_the_drawings_is_checked_or_explained(self) -> None:
 		seed = load_json(ROOT / self.places.CALLOUT_SEED)

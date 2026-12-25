@@ -4,6 +4,7 @@
     "Seven bulbs behind the back panel (A-22301, sockets A-17826) have no known place, and their string is unknown. The panel's two bonus X lamps 17 and 18 rest on the table alone. Resolution path: a picture of the back of the back panel with its sockets and wires, and pictures of the panel's front from two sides on one machine.",
     "Three rear bulb holes (6, 13 and 14) show no socket on any underside, and the two round jet bumpers' bulbs show no wires; string 3 follows the table for these five. Resolution path: a picture of the rear underside with the harness and the gate coils moved aside, or a film of the ROM's General Illumination test, which lights one string after the other.",
     "The mine motor and its opto board (switches 77 and 78) hang far below the wood and were measured on undersides that look in nearly the same direction. Resolution path: a picture of the mine mechanism from the side, or from below at a clearly different angle.",
+    "The auto plunger's coil hangs below the wood too and was measured on the same undersides. The solenoid drawing (printed 2-37) ends leader 01 in the open shooter lane and does not draw the coil. Resolution path: a picture of the lower right underside from a clearly different angle.",
     "The bottom jet bumper's second leaf switch is hidden behind its coil; only the bare board's hole places it. Resolution path: a picture of that assembly from the other side."
   ],
   "coordinate_convention": {
@@ -43,7 +44,7 @@
     "pages": {
       "solenoids": {
         "callout_fit_pairs": 26,
-        "callout_loo_max": 0.0591,
+        "callout_loo_max": 0.0594,
         "callout_pairs": 26,
         "control_loo_max": 0.0029,
         "control_rms": 0.0008,
@@ -309,6 +310,7 @@
     ]
   },
   "observed_placements": [
+    "device.auto-plunger.effect",
     "device.front-left-flasher.emitter",
     "device.front-right-flasher.emitter",
     "device.mine-flasher.emitter",
@@ -328,11 +330,11 @@
     "limit": 0.03,
     "parts": {
       "auto plunger coil lug": {
-        "height": -179,
-        "largest_pixels": 14.7,
+        "height": -205,
+        "largest_pixels": 11.2,
         "photos": 3,
-        "x": 0.959,
-        "y": 0.861
+        "x": 0.947,
+        "y": 0.849
       },
       "back left dome": {
         "height": 193,
@@ -362,18 +364,18 @@
         "y": 0.368
       },
       "mine motor": {
-        "height": -197,
-        "largest_pixels": 20.0,
+        "height": -257,
+        "largest_pixels": 16.2,
         "photos": 3,
-        "x": 0.096,
-        "y": 0.317
+        "x": 0.118,
+        "y": 0.329
       },
       "mine opto board": {
-        "height": -241,
-        "largest_pixels": 20.4,
+        "height": -299,
+        "largest_pixels": 18.0,
         "photos": 3,
-        "x": 0.23,
-        "y": 0.326
+        "x": 0.246,
+        "y": 0.337
       },
       "saloon flasher neck": {
         "height": 218,
@@ -517,18 +519,18 @@
       },
       "U1": {
         "controls": 27,
-        "largest_pixels": 10.5,
-        "rms_pixels": 4.7
+        "largest_pixels": 8.3,
+        "rms_pixels": 3.4
       },
       "U2": {
         "controls": 27,
-        "largest_pixels": 9.6,
-        "rms_pixels": 4.9
+        "largest_pixels": 8.2,
+        "rms_pixels": 2.7
       },
       "U3": {
         "controls": 17,
-        "largest_pixels": 15.9,
-        "rms_pixels": 7.2
+        "largest_pixels": 17.8,
+        "rms_pixels": 6.5
       }
     },
     "placement_offsets": {
@@ -548,7 +550,306 @@
       "train gear motor": 0.0,
       "train home switch": 0.0
     },
-    "seed": "tools/seeds/bally/cactus-canyon-1998-cameras.json"
+    "seed": "tools/seeds/bally/cactus-canyon-1998-cameras.json",
+    "spreads": {
+      "lenses": {
+        "A": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.813,
+          "shortest": 0.786
+        },
+        "B": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.806,
+          "shortest": 0.78
+        },
+        "C": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.81,
+          "shortest": 0.786
+        },
+        "D": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.869,
+          "shortest": 0.836
+        },
+        "E": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.867,
+          "shortest": 0.845
+        },
+        "F": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.874,
+          "shortest": 0.841
+        },
+        "G": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.818,
+          "shortest": 0.797
+        },
+        "H": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.762,
+          "shortest": 0.748
+        },
+        "L": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.832,
+          "shortest": 0.803
+        },
+        "M": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.809,
+          "shortest": 0.788
+        },
+        "O": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.822,
+          "shortest": 0.8
+        },
+        "P": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.869,
+          "shortest": 0.851
+        },
+        "Q": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.771,
+          "shortest": 0.738
+        },
+        "U1": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 0.925,
+          "shortest": 0.693
+        },
+        "U2": {
+          "ended_by": [
+            "controls",
+            "controls"
+          ],
+          "longest": 1.02,
+          "shortest": 0.737
+        },
+        "U3": {
+          "ended_by": [
+            "edge",
+            "controls"
+          ],
+          "longest": 1.05,
+          "shortest": 0.5
+        }
+      },
+      "parts": {
+        "auto plunger coil lug": {
+          "height": -205,
+          "highest": -11,
+          "lowest": -314,
+          "mixed": 0.049,
+          "read_error_pixels": 1.0,
+          "read_twice": false,
+          "worst": 0.05,
+          "x": 0.947,
+          "y": 0.849
+        },
+        "back left dome": {
+          "height": 193,
+          "highest": 195,
+          "lowest": 191,
+          "mixed": 0.007,
+          "read_error_pixels": 1.0,
+          "read_twice": false,
+          "worst": 0.008,
+          "x": 0.115,
+          "y": 0.163
+        },
+        "back right dome": {
+          "height": 273,
+          "highest": 279,
+          "lowest": 265,
+          "mixed": 0.03,
+          "read_error_pixels": 1.0,
+          "read_twice": false,
+          "worst": 0.031,
+          "x": 0.937,
+          "y": 0.055
+        },
+        "middle right dome": {
+          "height": 281,
+          "highest": 283,
+          "lowest": 278,
+          "mixed": 0.012,
+          "read_error_pixels": 1.0,
+          "read_twice": false,
+          "worst": 0.013,
+          "x": 0.942,
+          "y": 0.368
+        },
+        "mine motor": {
+          "height": -257,
+          "highest": -29,
+          "lowest": -330,
+          "mixed": 0.072,
+          "read_error_pixels": 1.0,
+          "read_twice": false,
+          "worst": 0.075,
+          "x": 0.118,
+          "y": 0.329
+        },
+        "mine opto board": {
+          "height": -299,
+          "highest": -50,
+          "lowest": -347,
+          "mixed": 0.064,
+          "read_error_pixels": 1.0,
+          "read_twice": false,
+          "worst": 0.067,
+          "x": 0.246,
+          "y": 0.337
+        },
+        "saloon flasher neck": {
+          "height": 218,
+          "highest": 220,
+          "lowest": 215,
+          "mixed": 0.006,
+          "read_error_pixels": 1.0,
+          "read_twice": false,
+          "worst": 0.007,
+          "x": 0.797,
+          "y": 0.217
+        },
+        "switch 65": {
+          "height": 177,
+          "highest": 180,
+          "lowest": 173,
+          "mixed": 0.015,
+          "read_error_pixels": 1.0,
+          "read_twice": false,
+          "worst": 0.017,
+          "x": 0.855,
+          "y": 0.124
+        },
+        "switch 67": {
+          "height": 163,
+          "highest": 165,
+          "lowest": 163,
+          "mixed": 0.001,
+          "read_error_pixels": 1.0,
+          "read_twice": false,
+          "worst": 0.003,
+          "x": 0.844,
+          "y": 0.482
+        },
+        "switch 68": {
+          "height": 127,
+          "highest": 130,
+          "lowest": 125,
+          "mixed": 0.024,
+          "read_error_pixels": 1.0,
+          "read_twice": false,
+          "worst": 0.025,
+          "x": 0.859,
+          "y": 0.518
+        },
+        "switch 83": {
+          "height": 110,
+          "highest": 112,
+          "lowest": 108,
+          "mixed": 0.013,
+          "read_error_pixels": 1.0,
+          "read_twice": false,
+          "worst": 0.013,
+          "x": 0.056,
+          "y": 0.616
+        },
+        "switch 84": {
+          "height": 236,
+          "highest": 244,
+          "lowest": 220,
+          "mixed": 0.021,
+          "read_error_pixels": 16.8,
+          "read_twice": true,
+          "worst": 0.041,
+          "x": 0.833,
+          "y": 0.043
+        },
+        "train encoder board": {
+          "height": 179,
+          "highest": 180,
+          "lowest": 177,
+          "mixed": 0.002,
+          "read_error_pixels": 1.0,
+          "read_twice": false,
+          "worst": 0.003,
+          "x": 0.069,
+          "y": 0.533
+        },
+        "train gear motor": {
+          "height": 179,
+          "highest": 181,
+          "lowest": 177,
+          "mixed": 0.002,
+          "read_error_pixels": 1.0,
+          "read_twice": false,
+          "worst": 0.003,
+          "x": 0.786,
+          "y": 0.231
+        },
+        "train home switch": {
+          "height": 150,
+          "highest": 153,
+          "lowest": 148,
+          "mixed": 0.002,
+          "read_error_pixels": 1.0,
+          "read_twice": false,
+          "worst": 0.003,
+          "x": 0.881,
+          "y": 0.308
+        }
+      }
+    }
   },
   "photo_register": {
     "insert_lamps_checked": 19,
@@ -1282,6 +1583,7 @@
     "Seven bulbs behind the back panel (A-22301, sockets A-17826) have no known place, and their string is unknown. The panel's two bonus X lamps 17 and 18 rest on the table alone. Resolution path: a picture of the back of the back panel with its sockets and wires, and pictures of the panel's front from two sides on one machine.",
     "Three rear bulb holes (6, 13 and 14) show no socket on any underside, and the two round jet bumpers' bulbs show no wires; string 3 follows the table for these five. Resolution path: a picture of the rear underside with the harness and the gate coils moved aside, or a film of the ROM's General Illumination test, which lights one string after the other.",
     "The mine motor and its opto board (switches 77 and 78) hang far below the wood and were measured on undersides that look in nearly the same direction. Resolution path: a picture of the mine mechanism from the side, or from below at a clearly different angle.",
+    "The auto plunger's coil hangs below the wood too and was measured on the same undersides. The solenoid drawing (printed 2-37) ends leader 01 in the open shooter lane and does not draw the coil. Resolution path: a picture of the lower right underside from a clearly different angle.",
     "The bottom jet bumper's second leaf switch is hidden behind its coil; only the bare board's hole places it. Resolution path: a picture of that assembly from the other side."
   ],
   "version": 1,

@@ -43,7 +43,10 @@ A part whose place depends on such a choice is no evidence, however well its rea
 
 from __future__ import annotations
 
+import copy
+import functools
 import itertools
+import json
 import math
 from typing import Any, Callable, Iterable
 
@@ -545,6 +548,42 @@ def lens_ranges(seed: dict[str, Any], objects: Objects, lens_range: str = "contr
 	for key in seed["photos"]:
 		work.states(work.unit(key))
 	return {key: work.ranges[key] for key in seed["photos"]}
+
+
+@functools.lru_cache(maxsize=4)
+def _spreads(seed_json: str, objects_json: str) -> dict[str, Any]:
+	seed, objects = json.loads(seed_json), json.loads(objects_json)
+	twice = {
+		name: all(read in seed["photos"][key].get("second_reads", {}) for reads in part.get("ends", [part.get("reads", {})]) for key, read in reads.items())
+		for name, part in seed["parts"].items()
+	}
+	for photo in seed["photos"].values():
+		photo["second_reads"] = {**photo["reads"], **photo.get("second_reads", {})}
+	return {
+		"lenses": lens_ranges(seed, objects),
+		"parts": {name: {**item, "read_twice": twice[name]} for name, item in measure(seed, objects, seed["parts"], lens_range="controls").items()},
+	}
+
+
+def spreads(seed: dict[str, Any], objects: Objects) -> dict[str, Any]:
+	"""The lenses that the controls allow, and how far every part of the seed can lie from its recorded place over them.
+
+	The recorded place of a part with an ``object`` is that object's. A part is moved by the largest difference between two readers
+	on any photograph that both read, and by at least one pixel; ``read_twice`` says whether both read it on every photograph.
+	"""
+	return copy.deepcopy(_spreads(json.dumps(seed), json.dumps(objects)))
+
+
+SPREAD_COLUMNS = "Farthest from its place | With the readers' own points"
+
+
+def describe_spreads() -> str:
+	"""What a report has to say about the two columns that give ``worst`` and ``mixed``."""
+	return (
+		"The last two columns say how far a part can lie from its recorded place, which is the table's or the drawing's where the camera seed names one. Both try every lens. The first moves all "
+		"reads the worst way at once, by the largest difference between two readers, or by one pixel where the part was read once; the second takes the readers' own points in every mixture, so a "
+		"part that was read once only feels the lenses."
+	)
 
 
 def describe_ranges(ranges: dict[str, dict[str, Any]]) -> str:
