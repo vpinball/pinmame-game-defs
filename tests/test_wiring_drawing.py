@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -175,6 +176,72 @@ class CheckTests(unittest.TestCase):
 		self.assertTrue(self.settled([{"page": "board", "read": "hole"}]))
 		self.seed["pages"]["above"].update(photograph=True, image=self.seed["pages"]["below"]["image"])
 		self.assertFalse(wiring.other_art(self.seed, self.objects, "below", "above"))
+
+	def one_drawing(self, table: tuple[str, ...] = (), check: tuple[dict, ...] = (), **changes) -> dict[str, str]:
+		self.settled(list(check))
+		self.seed["one_drawing"] = {"part": {"part": "the body of the switch", "read": "outline", "reason": "nothing else shows it", **changes}}
+		return wiring.one_drawing(self.seed, self.objects, register.evaluate(self.seed, self.objects), {"part": list(table)})
+
+	def test_one_drawing_validates_only_the_parts_the_seed_names(self):
+		self.assertEqual({"part": "nothing else shows it"}, self.one_drawing())
+		self.assertFalse(self.settled([]))
+		del self.seed["one_drawing"]
+		self.assertEqual({}, wiring.one_drawing(self.seed, self.objects, register.evaluate(self.seed, self.objects), {}))
+		self.seed["one_drawing"] = {"other": {"part": "a coil", "read": "outline", "reason": "hidden"}}
+		with self.assertRaisesRegex(ValueError, "other: it is not a measured position"):
+			wiring.one_drawing(self.seed, self.objects, register.evaluate(self.seed, self.objects), {"other": []})
+
+	def test_one_drawing_has_to_draw_the_part_itself(self):
+		self.assertTrue(self.one_drawing(read="centre"))
+		for read in ("label", "number", "box", "leader", None):
+			with self.subTest(read), self.assertRaisesRegex(ValueError, "the part's outline or centre"):
+				self.one_drawing(read=read)
+		for missing in ("part", "reason"):
+			with self.subTest(missing), self.assertRaisesRegex(ValueError, "needs the part that the drawing draws and the reason"):
+				self.one_drawing(**{missing: ""})
+
+	def test_one_drawing_needs_a_drawing_with_a_fit_within_the_limit(self):
+		pdf_page = self.seed["pages"]["below"].pop("pdf_page")
+		with self.assertRaisesRegex(ValueError, "below is no factory drawing"):
+			self.one_drawing()
+		self.seed["pages"]["below"]["pdf_page"] = pdf_page
+		figures = register.evaluate(self.seed, self.objects)
+		for key, value in (("photograph", True), ("frame", "table")):
+			with self.subTest(key), mock.patch.object(wiring, "settled", return_value={"part": False}), mock.patch.dict(self.seed["pages"]["below"], {key: value}):
+				with self.assertRaisesRegex(ValueError, "below is no factory drawing"):
+					wiring.one_drawing(self.seed, self.objects, figures, {"part": []})
+		self.seed["pages"]["below"]["controls"][0]["pixel"][1] += 90
+		with self.assertRaisesRegex(ValueError, "the controls of below miss each other"):
+			self.one_drawing()
+
+	def test_one_drawing_has_to_enclose_the_part(self):
+		self.one_drawing()
+		for page in ("below", "above"):
+			self.read(page, "part", (0.5, 0.95))
+		with self.assertRaisesRegex(ValueError, "the controls of below do not enclose it"):
+			wiring.one_drawing(self.seed, self.objects, register.evaluate(self.seed, self.objects), {"part": []})
+
+	def test_a_part_that_something_else_shows_does_not_rest_on_one_drawing(self):
+		self.objects.update(near=(0.45, 0.5), far=(0.48, 0.5))
+		with self.assertRaisesRegex(ValueError, r"the table shows it too, as near 0\.0100 away$"):
+			self.one_drawing(table=("near",))
+		with self.assertRaisesRegex(ValueError, "as far 0.0400 away, and contradicts the drawing"):
+			self.one_drawing(table=("far",))
+		with self.assertRaisesRegex(ValueError, "an independent check settles it"):
+			self.one_drawing(check=({"object": "near"},))
+		self.seed["pages"]["above"].pop("pdf_page")
+		self.seed["pages"]["above"]["photograph"] = True
+		with self.assertRaisesRegex(ValueError, "an independent check settles it"):
+			self.one_drawing()
+		self.read("above", "part", (0.48, 0.5))
+		with self.assertRaisesRegex(ValueError, "do not confirm the measurement"):
+			register.evaluate(self.seed, self.objects)
+
+	def test_the_text_has_to_say_that_one_drawing_holds_the_part(self):
+		wiring.refuse_silent(["part"], {"part": f"measured on the drawing; {wiring.ONE_DRAWING}", "other": "measured"})
+		for texts in ({"part": "measured on the drawing"}, {}):
+			with self.assertRaisesRegex(ValueError, "one drawing alone holds part"):
+				wiring.refuse_silent(["part"], texts)
 
 	def test_a_part_outside_the_controls_is_not_settled(self):
 		self.seed["pages"]["above"].pop("pdf_page")

@@ -10,7 +10,8 @@ What a drawing says still needs something that can contradict it, and a second p
 location maps, the parts views and the wiring pages of one manual are prints of one drawing in different scale and colour,
 so they agree by construction. ``other_art`` therefore takes any two drawings as one art. Only a comparison of outlines
 recorded in the seed can show otherwise; no name or label does. ``settled`` tells which of the register's ``positions``
-have a check that could have failed, on a page of other art or against a table object; the rest are only observed.
+have a check that could have failed, on a page of other art or against a table object; the rest are only observed, except
+the parts that the seed names under ``one_drawing`` with the reason and that pass the conditions of the rule for them.
 
 This module adds the checks a manual's drawings need. ``refuse_repeated_controls`` refuses two controls on one part.
 ``confirm`` compares the reads of any register page with the table objects they should be, and the table's coordinate stays.
@@ -70,6 +71,10 @@ MIN_OUTLINE_POINTS = 24
 SAME = 0.3
 # A stored read may differ from a fresh one by this many points.
 TOLERANCE = 0.05
+# What the text of a placement and the report have to say when one drawing alone validates it.
+ONE_DRAWING = "it rests on one drawing alone"
+# What a read has to be for that. A printed number, a label, a box or the end of a leader is none of these.
+DRAWN = ("outline", "centre")
 # Colours are compared with this tolerance per channel.
 SHADE = 0.02
 
@@ -359,6 +364,59 @@ def settled(seed: dict[str, Any], objects: dict[str, Point], figures: dict[str, 
 		inside = seed["pages"][item["page"]].get("frame") == "table" or locate(seed, objects, item["page"], item["read"])[1]
 		result[name] = inside and any("object" in check or check["enclosed"] and other_art(seed, objects, item["page"], check["page"]) for check in item["checks"])
 	return result
+
+
+def one_drawing(seed: dict[str, Any], objects: dict[str, Point], figures: dict[str, Any], table: dict[str, list[str]]) -> dict[str, str]:
+	"""The positions that one factory drawing alone validates, each with its reason.
+
+	``seed["one_drawing"]`` names them one by one: ``{name: {"part": what the drawing draws there, "read": "outline" or "centre",
+	"reason": why nothing else shows it}}``. ``figures`` is what ``playfield_register.evaluate`` returned, and ``table`` gives for
+	every named position the table objects that stand for the part itself, projections left out. A position is refused when
+
+	- the entry does not say what the drawing draws, how it was read, or why nothing else shows the part;
+	- its page is not a drawing, or the page's controls miss each other by more than the seed's limit when left out;
+	- the page's controls do not enclose the part;
+	- something else shows it: a check that ``settled`` accepts, or a table object, which either confirms or contradicts it.
+
+	The device's note and the spatial report must say so too; ``refuse_silent`` checks a set of such texts.
+
+	Whoever reviews the seed has to look at four things that no code can see: that the read really is the part's outline or
+	centre on the page, that ``table`` leaves out no object of the part, that every photograph is marked as one, and that no hole
+	of the bare board or photograph outside the seed shows the part elsewhere.
+	"""
+	result = {}
+	named = seed.get("one_drawing", {})
+	checked = settled(seed, objects, {name: figures["positions"][name] for name in named if name in figures["positions"]})
+	for name, item in named.items():
+		if name not in checked:
+			raise ValueError(f"{name}: it is not a measured position")
+		if not item.get("part") or not item.get("reason"):
+			raise ValueError(f"{name}: it needs the part that the drawing draws and the reason why nothing else shows it")
+		if item.get("read") not in DRAWN:
+			raise ValueError(f"{name}: the read has to be the part's {' or '.join(DRAWN)}, not {item.get('read')!r}")
+		figure = figures["positions"][name]
+		page = seed["pages"][figure["page"]]
+		if "pdf_page" not in page or page.get("photograph") or page.get("frame") == "table":
+			raise ValueError(f"{name}: {figure['page']} is no factory drawing")
+		if figures["pages"][figure["page"]]["leave_one_out_max"] > seed["limit"]:
+			raise ValueError(f"{name}: the controls of {figure['page']} miss each other by more than {seed['limit']}")
+		if not locate(seed, objects, figure["page"], figure["read"])[1]:
+			raise ValueError(f"{name}: the controls of {figure['page']} do not enclose it")
+		if table[name]:
+			key = max(table[name], key=lambda other: math.dist((figure["x"], figure["y"]), objects[other]))
+			offset = math.dist((figure["x"], figure["y"]), objects[key])
+			raise ValueError(f"{name}: the table shows it too, as {key} {offset:.4f} away" + (", and contradicts the drawing" if offset > seed["limit"] else ""))
+		if checked[name]:
+			raise ValueError(f"{name}: an independent check settles it, so it does not rest on one drawing")
+		result[name] = item["reason"]
+	return result
+
+
+def refuse_silent(names: Iterable[str], texts: dict[str, str]) -> None:
+	"""Raise unless the text of every one of ``names`` says that the place rests on one drawing alone."""
+	silent = sorted(name for name in names if ONE_DRAWING not in texts.get(name, ""))
+	if silent:
+		raise ValueError(f"no text says that one drawing alone holds {', '.join(silent)}")
 
 
 def refuse_repeated_controls(seed: dict[str, Any]) -> None:

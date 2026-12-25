@@ -624,7 +624,8 @@ UK_POST_NOTES = {
     33: ("The 2022 manual's cabinet wiring page (PDF 126) calls it the Left Outlane Ball Deflector of the UK Post Save "
          "feature, worked by the left of the two UK-only cabinet buttons (switch 1). No retained table models it and the "
          "scanned bare board has no such opening; the placement is the middle of the opening the 2022 bottom view "
-         "(PDF 123) draws at the top of the left outlane, where DR.7 prints its grey box AUX 1. Only the manual shows it." + ONE_DRAWING),
+         "(PDF 123) draws at the top of the left outlane, where DR.7 prints its grey box AUX 1. The row of "
+         "three small holes beside it belongs to another part, the adjustable outlane post. Only the manual shows it." + ONE_DRAWING),
     34: ("The 2022 manual's cabinet wiring page (PDF 126) calls it the Center Up/Down Post of the UK Post Save feature, "
          "raised when both UK-only cabinet buttons (switches 1 and 8) are pressed together. No retained table models it. "
          "The playfield parts list (PDF 82) says a plug-cap fills the hole 'if a Center Post (@ Drain) is used, then "
@@ -634,7 +635,8 @@ UK_POST_NOTES = {
     35: ("The 2022 manual's cabinet wiring page (PDF 126) calls it the Right Outlane Ball Deflector of the UK Post Save "
          "feature, worked by the right of the two UK-only cabinet buttons (switch 8). No retained table models it and the "
          "scanned bare board has no such opening; the placement is the middle of the opening the 2022 bottom view "
-         "(PDF 123) draws at the top of the right outlane, where DR.7 prints its grey box AUX 3. Only the manual shows it." + ONE_DRAWING),
+         "(PDF 123) draws at the top of the right outlane, where DR.7 prints its grey box AUX 3. The row of "
+         "three small holes beside it belongs to another part, the adjustable outlane post. Only the manual shows it." + ONE_DRAWING),
 }
 # VPW's LeftFlipper and RightFlipper pivots, normalized against its 952 x 2203 bounds.
 FLIPPER_PIVOTS = {"left": (0.289107, 0.850172), "right": (0.621009, 0.850172)}
