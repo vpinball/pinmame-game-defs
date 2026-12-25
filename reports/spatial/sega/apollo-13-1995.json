@@ -27,7 +27,7 @@
     "source_ref": "vpx-extraction.apollo-13-vr-room-2-1-4",
     "total_bytes": 161358707
   },
-  "format": "pinmame-spatial-audit",
+  "format": "pinmame-spatial-blockers",
   "machine_id": "sega.apollo-13.1995",
   "not_applicable_device_count": 76,
   "one_drawing_alone": {
@@ -250,7 +250,7 @@
     "switch.10 to switch.14, switch.15, device.q1": "The trough's parts are carried from its side view onto the board.",
     "switch.43, switch.50, switch.51, device.q5": "The rocket's parts are carried from its side view onto the board, between its two ends on the coil location drawing."
   },
-  "promotion_decision": "author_ready: every used device has a validated placement or a controlled not_applicable record. A table object keeps its coordinate where a drawing or a photograph of an underside puts the part at the same place; the other parts are measured on the bare playfield, a drawing or an underside and found again on another source. The raised parts and the back panel rest on photographs of two machines or of one machine and the table's object. 4 parts rest on one drawing alone: the moon's two limit switches and the two relay boards.",
+  "promotion_decision": "partial: the four spot lamps of the general illumination stay observed, because each can be aimed. Every other used device has a validated placement or a controlled not_applicable record. A table object keeps its coordinate where a drawing or a photograph of an underside puts the part at the same place; the other parts are measured on the bare playfield, a drawing or an underside and found again on another source. The raised parts and the back panel rest on photographs of two machines or of one machine and the table's object. 4 parts rest on one drawing alone: the moon's two limit switches and the two relay boards.",
   "register": {
     "along": {
       "rocket-bulb-front": {
@@ -4531,6 +4531,11 @@
             "y": 0.114
           }
         },
+        "apart": {
+          "n and q": 0.026,
+          "n and u": 0.036,
+          "q and u": 0.011
+        },
         "height": 203,
         "machine": "q",
         "photographs": [
@@ -4555,6 +4560,11 @@
             "y": 0.089
           }
         },
+        "apart": {
+          "n and q": 0.02,
+          "n and u": 0.032,
+          "q and u": 0.015
+        },
         "height": 208,
         "machine": "q",
         "photographs": [
@@ -4573,6 +4583,9 @@
             "x": 0.881,
             "y": 0.052
           }
+        },
+        "apart": {
+          "q and u": 0.006
         },
         "height": 291,
         "machine": "q",
@@ -4593,6 +4606,9 @@
             "x": 0.911,
             "y": 0.076
           }
+        },
+        "apart": {
+          "q and u": 0.023
         },
         "height": 285,
         "machine": "q",
@@ -4686,6 +4702,17 @@
     "spatial_seed_sha256": "49820cb0f66bc69c00d44b8b4e331365fce8f35cdb2db91c67e57c0608b01110",
     "table_sha256": "c1b4a2343a4b1c0c92980c5b75b86bc25ef8191358d67de0ae4e6f2ff0814138"
   },
-  "unresolved_geometry": [],
+  "unresolved_geometry": [
+    {
+      "placements": [
+        "gi.relay.emitter.32",
+        "gi.relay.emitter.33",
+        "gi.relay.emitter.34",
+        "gi.relay.emitter.35"
+      ],
+      "reason": "The four spot lamps, emitters 32-35, are placed at the middle of the reflector's front rim, not at the bulb, which sits behind it by an amount that was not measured. Their places stay observed: one screw holds each lamp's black wedge socket to its bracket, no stop shows on the photographs that would keep it from turning, and the rims stand apart from machine to machine, at all but the right inner lamp by more than the reads and the lenses allow (left outer n and q 0.020, n and u 0.032, q and u 0.015; left inner n and q 0.026, n and u 0.036, q and u 0.011; right inner q and u 0.006; right outer q and u 0.023).",
+      "resolution_path": "Show on the holder itself, or on a page that draws it, that the socket cannot turn on its bracket, and then measure the bulb on two machines."
+    }
+  ],
   "version": 1
 }

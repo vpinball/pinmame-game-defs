@@ -59,6 +59,8 @@ SPANS = {"trough": "the whole trough", "trough-switches": "the row of its five s
 PANEL_ALONG = 0.02
 # A raised part keeps the coordinate of the table's own object when the photographs put it nearer than this.
 KEEP_TABLE = 0.02
+# The spot lamps. A holder that one screw keeps may be aimed by hand, so its lamp stands elsewhere on each machine and stays observed.
+AIMED = {"spot-left-outer": "left outer", "spot-left-inner": "left inner", "spot-right-inner": "right inner", "spot-right-outer": "right outer"}
 # Raised parts whose checking table object stands for something else, so its coordinate is never kept.
 OTHER_OBJECT = {"f6-corner", "lamp-63", "f5-panel", "spot-right-inner", "spot-right-outer"}
 SLING = "The two contacts are the holes at the ends of the slingshot's rubber, the upper one first."
@@ -206,8 +208,22 @@ def raised(root: Path, objects: dict[str, tuple[float, float]]) -> dict[str, dic
 			entry.update(object=part["object"], object_offset=round(math.dist((place["x"], place["y"]), target), 3))
 			if name not in OTHER_OBJECT and entry["object_offset"] < KEEP_TABLE:
 				entry.update(measured=[place["x"], place["y"]], x=target[0], y=target[1])
+		if name in AIMED:
+			places = {entry["machine"]: (place["x"], place["y"]), **{key.rsplit(" ", 1)[1]: (located[key]["x"], located[key]["y"]) for key in others}}
+			machines = sorted(places)
+			entry["apart"] = {f"{a} and {b}": round(math.dist(places[a], places[b]), 3) for index, a in enumerate(machines) for b in machines[index + 1:]}
 		result[name] = entry
 	return result
+
+
+def aimed_text(figures: dict[str, Any]) -> str:
+	"""What was measured of the spot lamps, how far the machines are apart, and why the places stay observed."""
+	lamps = "; ".join(f"{label} {', '.join(f'{pair} {distance:.3f}' for pair, distance in figures['raised'][name]['apart'].items())}" for name, label in AIMED.items())
+	return (
+		"The four spot lamps, emitters 32-35, are placed at the middle of the reflector's front rim, not at the bulb, which sits behind it by an amount that was not measured. "
+		"Their places stay observed: one screw holds each lamp's black wedge socket to its bracket, no stop shows on the photographs that would keep it from turning, and the rims stand apart from machine to machine, "
+		f"at all but the right inner lamp by more than the reads and the lenses allow ({lamps})."
+	)
 
 
 def measure(root: Path = ROOT) -> dict[str, Any]:
@@ -293,9 +309,11 @@ def apply(definition: dict[str, Any], measured: dict[str, Any]) -> None:
 			item = positions[name]
 			role = next(part for part in reversed(key.split(".")) if not part.isdigit())
 			refs = list(dict.fromkeys([MANUAL_SOURCE, CORE_SOURCE, *item["sources"]])) if role == "display" else list(item["sources"])
-			placements.append({"id": key, "role": role, "space": "playfield", "x": item["x"], "y": item["y"], "provenance": {"status": "validated", "source_refs": refs}})
-		device["spatial"] = {"status": "validated", "placements": placements}
+			placements.append({"id": key, "role": role, "space": "playfield", "x": item["x"], "y": item["y"], "provenance": {"status": "observed" if name in AIMED else "validated", "source_refs": refs}})
+		device["spatial"] = {"status": "observed" if any(name in AIMED for _, name in pairs) else "validated", "placements": placements}
 		device["provenance"]["source_refs"] = list(dict.fromkeys(device["provenance"]["source_refs"] + [ref for _, name in pairs for ref in positions[name]["sources"]]))
+		if identifier == "gi.relay":
+			device["physical"]["notes"] += " " + aimed_text(measured["figures"])
 		if identifier in {"gi.relay", "display.playfield-7-segment"}:
 			continue
 		what = next((text for prefix, text in WHAT.items() if identifier.startswith(prefix)), "")

@@ -25,8 +25,8 @@ from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json
 ROOT = Path(__file__).resolve().parents[1]
 
 MACHINE_ID = "sega.apollo-13.1995"
-DEFINITION_PATH = ROOT / "machines/author-ready/sega/apollo-13-1995.json"
-STALE_PARTIAL_PATH = ROOT / "machines/partial/sega/apollo-13-1995.json"
+DEFINITION_PATH = ROOT / "machines/partial/sega/apollo-13-1995.json"
+STALE_AUTHOR_READY_PATH = ROOT / "machines/author-ready/sega/apollo-13-1995.json"
 KNOWLEDGE_PATH = ROOT / "knowledge/sega/apollo-13-1995.md"
 KNOWLEDGE_SEED_PATH = ROOT / "tools/seeds/sega/apollo-13-1995.md"
 SPATIAL_SEED_PATH = ROOT / "tools/seeds/sega/apollo-13-1995-spatial.json"
@@ -2045,11 +2045,11 @@ def build(measured: dict[str, Any]) -> dict[str, Any]:
 			"playfield": {"width": PLAYFIELD_WIDTH, "height": PLAYFIELD_HEIGHT, "units": "vpx"},
 		},
 		"coverage": {
-			"status": "author_ready",
-			"missing": [],
+			"status": "partial",
+			"missing": ["spatial_placement"],
 			"dimensions": {
 				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "validated",
-				"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "validated",
+				"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "spatial_placement": "observed",
 			},
 		},
 		"controller": {"platform": "pinmame.whitestar", "inversion_applied_by_emulator": True},
@@ -2121,11 +2121,12 @@ def build_spatial_report(definition: dict[str, Any], measured: dict[str, Any]) -
 	devices = definition["inputs"] + definition["outputs"] + definition["displays"]
 	placed = [device for device in devices if device.get("spatial", {}).get("placements")]
 	drawn = [name for name in measured["figures"]["drawn"]]
+	observed = [item["id"] for device in placed for item in device["spatial"]["placements"] if item["provenance"]["status"] == "observed"]
 	by_name: dict[str, list[str]] = {}
 	for identifier, name in measured["placements"].items():
 		by_name.setdefault(name, []).append(identifier)
 	return {
-		"format": "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID,
+		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID,
 		"coordinate_convention": {
 			"space": "playfield", "source_bounds": {"left": 0.0, "top": 0.0, "right": PLAYFIELD_WIDTH, "bottom": PLAYFIELD_HEIGHT},
 			"x": f"x/{PLAYFIELD_WIDTH:g}; 0=left, 1=right", "y": f"y/{PLAYFIELD_HEIGHT:g}; 0=rear/backglass, 1=apron/player",
@@ -2161,9 +2162,14 @@ def build_spatial_report(definition: dict[str, Any], measured: dict[str, Any]) -
 			"Machine g puts the left dome of the back panel 0.011 from machine n, but its two directions let that difference reach 0.025 with the lens and the reads, so it is recorded and not counted. Machine j's right dome is not counted for the same reason.",
 		],
 		"register": register.report(measured, ROOT),
-		"unresolved_geometry": [],
+		"unresolved_geometry": [{
+			"placements": observed,
+			"reason": register.aimed_text(measured["figures"]),
+			"resolution_path": "Show on the holder itself, or on a page that draws it, that the socket cannot turn on its bracket, and then measure the bulb on two machines.",
+		}],
 		"promotion_decision": (
-			"author_ready: every used device has a validated placement or a controlled not_applicable record. A table object keeps its "
+			"partial: the four spot lamps of the general illumination stay observed, because each can be aimed. Every other used device has a "
+			"validated placement or a controlled not_applicable record. A table object keeps its "
 			"coordinate where a drawing or a photograph of an underside puts the part at the same place; the other parts are measured on the "
 			"bare playfield, a drawing or an underside and found again on another source. The raised parts and the back panel rest on "
 			f"photographs of two machines or of one machine and the table's object. {len(drawn)} parts rest on one drawing alone: the moon's two limit switches and "
@@ -2178,7 +2184,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"# Apollo 13 (Sega, 1995) spatial audit", "",
 		f"Retained VPX SHA-256 `{TABLE_SHA256}`; script `{SCRIPT_SHA256}`; {EXTRACTION_FILE_COUNT}-file extraction manifest `{EXTRACTION_MANIFEST_SHA256}`; manual `{MANUAL_SHA256}`.", "",
 		f"Bounds: `{TABLE_BOUNDS}`. Every coordinate is x/{PLAYFIELD_WIDTH:g} and y/{PLAYFIELD_HEIGHT:g}.", "",
-		f"{report['placed_device_count']} devices have {report['placement_count']} placements, all validated; {report['not_applicable_device_count']} have a controlled `not_applicable` record. "
+		f"{report['placed_device_count']} devices have {report['placement_count']} placements, all validated but {len(report['unresolved_geometry'][0]['placements'])}; {report['not_applicable_device_count']} have a controlled `not_applicable` record. "
 		f"The [register seed](../../../{audit['seed']}) and the [camera seed](../../../{audit['camera_seed']}) hold every read; the JSON report gives every check.", "",
 		"## Pages", "", "| Page | Controls | Largest residual | Leave one out |", "| --- | ---: | ---: | ---: |",
 	]
@@ -2194,6 +2200,8 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	lines += [f"- {name}: {value}" for name, value in audit["left_out"]["reads"].items()]
 	lines += ["", audit["left_out"]["dropped"], "", "## Projections", ""]
 	lines += [f"- **{name}:** {text}" for name, text in report["projections"].items()]
+	lines += ["", "## Unresolved geometry", ""]
+	lines += [f"- {', '.join(f'`{name}`' for name in item['placements'])}: {item['reason']} Resolution path: {item['resolution_path']}" for item in report["unresolved_geometry"]]
 	lines += ["", "## Disclosures", ""]
 	lines += [f"- {item}" for item in report["disclosures"]]
 	lines += ["", "## Promotion decision", "", report["promotion_decision"], ""]
@@ -2222,8 +2230,8 @@ def generate() -> Path:
 
 
 def check() -> None:
-	if STALE_PARTIAL_PATH.exists():
-		raise RuntimeError(f"Stale Apollo 13 partial artifact: {STALE_PARTIAL_PATH}")
+	if STALE_AUTHOR_READY_PATH.exists():
+		raise RuntimeError(f"Stale Apollo 13 author-ready artifact: {STALE_AUTHOR_READY_PATH}")
 	for path, content in artifacts():
 		if not path.is_file() or path.read_bytes() != content:
 			raise RuntimeError(f"Apollo 13 deterministic artifact drift: {path}")

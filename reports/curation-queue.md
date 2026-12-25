@@ -141,7 +141,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 135 | 1995 | Strikes N' Spares (rev. 6) | Gottlieb | partial | 6% |
 | 136 | 1995 | Waterworld | Gottlieb | partial | 13% |
 | 137 | 1995 | MAC Jungle (New version) | MAC S.A. | partial | 6% |
-| 138 | 1995 | Apollo 13 | Sega | author_ready | 100% |
+| 138 | 1995 | Apollo 13 | Sega | partial | 94% |
 | 139 | 1995 | Batman Forever | Sega | partial | 81% |
 | 140 | 1995 | Baywatch | Sega | partial | 75% |
 | 141 | 1995 | Mary Shelley's Frankenstein | Sega | partial | 75% |

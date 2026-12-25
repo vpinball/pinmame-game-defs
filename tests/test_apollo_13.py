@@ -20,8 +20,9 @@ import apollo_13_spatial_seed as seed_tool  # noqa: E402
 import curate_apollo_13 as curator  # noqa: E402
 
 MACHINE_ID = "sega.apollo-13.1995"
-DEFINITION_PATH = ROOT / "machines" / "author-ready" / "sega" / "apollo-13-1995.json"
-STALE_PARTIAL_PATH = ROOT / "machines" / "partial" / "sega" / "apollo-13-1995.json"
+DEFINITION_PATH = ROOT / "machines" / "partial" / "sega" / "apollo-13-1995.json"
+STALE_AUTHOR_READY_PATH = ROOT / "machines" / "author-ready" / "sega" / "apollo-13-1995.json"
+SPOT_LAMPS = {f"gi.relay.emitter.{number}" for number in range(32, 36)}
 KNOWLEDGE_PATH = ROOT / "knowledge" / "sega" / "apollo-13-1995.md"
 SEED_PATH = ROOT / "tools" / "seeds" / "sega" / "apollo-13-1995-spatial.json"
 EXCERPT_DIRECTORY = ROOT / "evidence" / "excerpts" / MACHINE_ID
@@ -98,10 +99,10 @@ class Apollo13Tests(unittest.TestCase):
 		self.assertIn("alone publishes the fast-flip", drivers["apollo13"]["variant_notes"])
 		self.assertIn("No harness run booted it", drivers["apollo14"]["variant_notes"])
 		coverage = self.definition["coverage"]
-		self.assertEqual(("author_ready", []), (coverage["status"], coverage["missing"]))
-		self.assertEqual({"validated"}, set(coverage["dimensions"].values()))
+		self.assertEqual(("partial", ["spatial_placement"]), (coverage["status"], coverage["missing"]))
+		self.assertEqual({"spatial_placement"}, {name for name, status in coverage["dimensions"].items() if status != "validated"})
 		self.assertEqual([], self.definition["conflicts"])
-		self.assertFalse(STALE_PARTIAL_PATH.exists())
+		self.assertFalse(STALE_AUTHOR_READY_PATH.exists())
 		for item in self.definition["inputs"] + self.definition["outputs"] + self.definition["displays"] + self.definition["mechanisms"]:
 			self.assertEqual("validated", item["provenance"]["status"], item["id"])
 		catalog = load(ROOT / "catalog/pinmame.json")
@@ -656,9 +657,9 @@ class Apollo13Tests(unittest.TestCase):
 			spatial = item["spatial"]
 			if spatial["status"] == "not_applicable":
 				continue
-			self.assertEqual("validated", spatial["status"], item["id"])
+			self.assertEqual("observed" if item["id"] == "gi.relay" else "validated", spatial["status"], item["id"])
 			for placement in spatial["placements"]:
-				self.assertEqual("validated", placement["provenance"]["status"], placement["id"])
+				self.assertEqual("observed" if placement["id"] in SPOT_LAMPS else "validated", placement["provenance"]["status"], placement["id"])
 				self.assertIn(register_tool.REGISTER_SOURCE, placement["provenance"]["source_refs"], placement["id"])
 				self.assertNotIn(placement["id"], published)
 				self.assertTrue(0 <= placement["x"] <= 1 and 0 <= placement["y"] <= 1, placement["id"])
@@ -678,6 +679,22 @@ class Apollo13Tests(unittest.TestCase):
 			self.assertEqual("not_applicable", self.device("output.solenoid", address)["spatial"]["status"], address)
 		# The start button's lamp and the eight letters of the backbox's speaker panel.
 		self.assertEqual({57, *range(65, 73)}, {address for address in range(1, 81) if self.device("output.lamp", address)["availability"] == "used" and self.device("output.lamp", address)["spatial"]["status"] == "not_applicable"})
+
+	def test_the_spot_lamps_stay_observed_because_they_can_be_aimed(self) -> None:
+		report = load(curator.SPATIAL_REPORT_PATH)
+		[blocker] = report["unresolved_geometry"]
+		self.assertEqual(SPOT_LAMPS, set(blocker["placements"]))
+		self.assertIn(blocker["reason"], self.device("output.gi", 0)["physical"]["notes"])
+		self.assertIn("front rim, not at the bulb", blocker["reason"])
+		raised = report["register"]["raised"]
+		apart = {name: raised[name]["apart"] for name in register_tool.AIMED}
+		self.assertEqual({"n and q", "n and u", "q and u"}, set(apart["spot-left-inner"]))
+		self.assertEqual({"n and q", "n and u", "q and u"}, set(apart["spot-left-outer"]))
+		self.assertEqual([{"q and u"}] * 2, [set(apart[name]) for name in ("spot-right-inner", "spot-right-outer")])
+		self.assertEqual(0.036, max(distance for pairs in apart.values() for distance in pairs.values()))
+		for pairs in apart.values():
+			for pair, distance in pairs.items():
+				self.assertIn(f"{pair} {distance:.3f}", blocker["reason"])
 
 	def test_four_parts_rest_on_one_drawing_and_say_so(self) -> None:
 		parts = {"switch.36-moon-home-position", "switch.37-moon-forward-position", "device.q19-moon-motor-relay", "device.q20-rocket-motor-relay"}
