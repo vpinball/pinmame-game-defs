@@ -264,7 +264,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 258 | 1989 | Atlantis | Bally | partial | 94% |
 | 259 | 1989 | Elvira and the Party Monsters | Bally | partial | 94% |
 | 260 | 1989 | Mousin' Around! | Bally | partial | 94% |
-| 261 | 1989 | Transporter the Rescue | Bally | partial | 88% |
+| 261 | 1989 | Transporter the Rescue | Bally | partial | 94% |
 | 262 | 1989 | Monday Night Football | Data East | partial | 19% |
 | 263 | 1989 | Playboy 35th Anniversary | Data East | partial | 69% |
 | 264 | 1989 | Robocop | Data East | partial | 75% |

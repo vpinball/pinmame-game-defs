@@ -7,19 +7,19 @@ and the exact VPX extraction supplies observed geometry. No image or ROM is redi
 from __future__ import annotations
 
 import argparse
-import copy
 import hashlib
 import json
 import os
 from pathlib import Path
 
-import drawing_callouts
+import transporter_the_rescue_spatial as spatial_module
 from build_external_evidence_manifest import build_manifest, canonical_bytes as manifest_bytes
 from pinmame_flipper_column import (
     VPM_CORE_SHA256, VPM_S11_SHA256, VPM_LIBRARY_SOURCE, VPM_LIBRARY_URI,
     flipper_column_inputs, flipper_column_relationships,
 )
-from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
+from pinmame_game_defs.jsonio import canonical_bytes, load_json
+from transporter_the_rescue_spatial import CALLOUT_SOURCE, CAMERA_SOURCE, PHOTO_SOURCE, REGISTER_SOURCE
 
 ROOT = Path(__file__).resolve().parents[1]
 ID = "bally.transporter-the-rescue.1989"
@@ -36,23 +36,31 @@ CORE = "pinmame.core.46e1a01a0f73"
 VPX = "vpx-table.transporter-vpw-105"
 SCRIPT = "vpx-script.transporter-vpw-105"
 EXTRACTION = "vpx-extraction.transporter-vpw-105"
-CALLOUT_SOURCE = "drawing-callouts.transporter.1989"
-CALLOUT_PATH = Path("tools/seeds/bally/transporter-the-rescue-1989-callouts.json")
-PHOTO_PATH = Path("tools/seeds/bally/transporter-the-rescue-1989-photo-sockets.json")
-PHOTO_SOURCE = "photo.transporter.underplayfield"
 BULLETIN = "service-bulletin.transporter.1989"
 RUNTIME = "runtime.transporter.l3-service"
 RUNTIME_PATH = Path("evidence/runtime/system-11/transporter-l3-service.json")
 RUNTIME_SHA = "099a26aed5154f060649b747d21a677fd997744ff6bda79cc9f37872e3e1b982"
+LAMP_RUNTIME = "runtime.transporter.l3-single-lamps"
 LAMP_RUNTIME_PATH = Path("evidence/runtime/system-11/transporter-l3-single-lamps.json")
 LAMP_RUNTIME_SHA = "d98720799973b5792d72b4a0ee3a6b86dccfd549393966ffd86b060086a6d47f"
 REVISION = "46e1a01a0f73dc5ce163d98db1ae435883ecc450"
+PHOTO_DIRECTORY = f"{ID}/playfield-photos-2026-12-25"
 MANIFEST_SHA = "adbdad05e280be0e58c2364cf9d0992b20624da4ad280ce1ee5001e839818165"
 EXTRACTION_PATH = Path("bally/transporter-the-rescue-1989/extracted-vpxtool")
 VPX_ORIGIN = "https://vpuniverse.com/files/file/7899-transporter-the-rescue-bally-1989-vpw/"
 VPX_ACQUIRED_AT = "2026-11-06T08:58:54.988127+00:00"
 VPX_ACQUISITION = f"Origin {VPX_ORIGIN}; extractor vpxtool git:v0.33.3; acquired_at records the source archive acquisition from its retained mtime"
 WIDTH, HEIGHT = 952.965, 1976.52
+COIL_PLACES = {
+    1: " The position is the tip of the outhole switch lever, where the ball rests.",
+    2: " The position is that of the ball it feeds; the coil stands further to the right, under the shooter lane.",
+    3: " The position is the middle of the opening of the target bank.", 4: " The position is the middle of the opening of the target bank.",
+    5: " The position is that of the locked ball; the coil lies on the upper level just in front of it.",
+    8: " The position is that of the locked ball; the coil lies on the upper level just in front of it.",
+    6: " The position is the hole of the popper.",
+    10: " The position is the solenoid under the board, whose pin works the gate above.",
+    18: " The position is the opening of the slingshot's arm.", 20: " The position is the opening of the slingshot's arm.",
+}
 DRAWINGS = {
     "switch-locations": (54, "0.235,0.145,0.695,0.86", 265, "1172x2348"),
     "lamp-locations": (56, "0.21,0.14,0.69,0.865", 275, "1222x2380"),
@@ -85,7 +93,8 @@ def located(item_id: str, role: str, objects: list[str], facts: dict, status: st
     placements = []
     for i, name in enumerate(objects, 1):
         obj = facts["objects"][name]
-        x, y = round(obj["x"] / WIDTH, 6), round(obj["y"] / HEIGHT, 6)
+        measured = spatial_module.place(f"{item_id}.{role}.{i}")
+        x, y = measured or (round(obj["x"] / WIDTH, 6), round(obj["y"] / HEIGHT, 6))
         if name in ("Flasherbase1", "Flasherbase2"):
             # The factory calls these playfield flashers; they sit on the rear rail. This is
             # an explicit projection onto that rail, not a silent clamp of arbitrary objects.
@@ -97,6 +106,16 @@ def located(item_id: str, role: str, objects: list[str], facts: dict, status: st
             "x": x, "y": y, "provenance": prov(VPX, SCRIPT, MANUAL, status=status),
         })
     return {"status": status, "placements": placements}
+
+
+def measured_only(item_id: str, role: str, count: int = 1) -> dict:
+    """Placements of a part that the table does not model at its own place."""
+    placements = []
+    for i in range(1, count + 1):
+        x, y = spatial_module.place(f"{item_id}.{role}.{i}")
+        placements.append({"id": f"{item_id}.{role}.{i}", "role": role, "space": "playfield", "x": x, "y": y,
+                           "provenance": prov(MANUAL, status="observed")})
+    return {"status": "observed", "placements": placements}
 
 
 def aliases(facts: dict, section: str, group: str, address: int, manual: str | None = None) -> list[dict]:
@@ -138,6 +157,7 @@ def source_records(facts: dict, root: Path) -> list[dict]:
         raise ValueError("compact runtime evidence differs from its pinned hash")
     if hashlib.sha256((root / LAMP_RUNTIME_PATH).read_bytes()).hexdigest() != LAMP_RUNTIME_SHA:
         raise ValueError("compact lamp evidence differs from its pinned hash")
+    excerpts.append(file_excerpt(root, "lamp-test", "lamp-test.md", "PDF 38 (1-35), All Lamps test"))
     for name, (page, crop, xref, pixels) in DRAWINGS.items():
         excerpt = file_excerpt(root, name, name + ".md", f"PDF {page}, factory drawing")
         image = Path(f"evidence/excerpts/{ID}/{name}.webp")
@@ -172,7 +192,7 @@ def source_records(facts: dict, root: Path) -> list[dict]:
         {"id": RUNTIME, "kind": "runtime_scenario", "uri": "internal:evidence/runtime/system-11/transporter-l3-service.json",
          "sha256": RUNTIME_SHA, "revision": REVISION, "attribution": "pinmame-game-defs curation",
          "locator": "LibPinMAME tsptr_l3 coil and switch service tests; static U27 switch names for l3/lx4/lx4b"},
-        {"id": "runtime.transporter.l3-single-lamps", "kind": "runtime_scenario", "uri": "internal:" + LAMP_RUNTIME_PATH.as_posix(),
+        {"id": LAMP_RUNTIME, "kind": "runtime_scenario", "uri": "internal:" + LAMP_RUNTIME_PATH.as_posix(),
          "sha256": LAMP_RUNTIME_SHA, "revision": REVISION, "attribution": "pinmame-game-defs curation",
          "locator": "ROM Single Lamps steps 1-64 pair display numbers and public lamp transitions; 18/56 display NOT USED while the diagnostic sweep pulses them"},
         {"id": VPX, "kind": "vpx_table", "uri": "external:pinmame-vpx-sources/bally/transporter-the-rescue-1989/Transporter%20the%20Rescue%20%28Midway%201989%29%20VPW%20v1.05.vpx",
@@ -192,16 +212,17 @@ def source_records(facts: dict, root: Path) -> list[dict]:
          "sha256": VPM_S11_SHA256, "license": "NOASSERTION", "attribution": "VPinMAME script-library contributors",
          "locator": f"Retained s11.vbs constants and vpmKeyDown/vpmKeyUp; retained core.vbs SHA-256 {VPM_CORE_SHA256}, cvpmFlips2 and game-on dispatch",
          "excerpts": [file_excerpt(root, "vpm-script-library-flippers", "vpm-script-library-flippers.md", "s11.vbs lines 22-40 and 69-130; core.vbs cvpmFlips2, vpmInit and output dispatch")]},
-        {"id": CALLOUT_SOURCE, "kind": "human_review", "uri": "internal:" + CALLOUT_PATH.as_posix(),
-         "sha256": hashlib.sha256((root / CALLOUT_PATH).read_bytes()).hexdigest(),
-         "locator": "Independently read native factory drawing pixels, exact table controls, curator verification and excluded checks; drawing_callouts.py affine and leave-one-out evaluation",
-         "attribution": "Independent pixel reader; primary curator visual verification"},
-        {"id": PHOTO_SOURCE, "kind": "human_review", "uri": "https://www.ipdb.org/images/2630/image-23.jpg",
-         "sha256": "c589fb8e79673a894ea551d80e70303d6ac4b5df56caac97387254613f4d2696", "source_id": "ipdb.2630.photo-55768",
-         "original_filename": "image-23.jpg", "acquired_at": "2026-11-06T09:03:00Z", "license": "NOASSERTION",
-         "attribution": "Oliver Paust, hosted by IPDB; retained original outside Git",
-         "locator": "Verified Transporter machine 2630, https://www.ipdb.org/machine.cgi?id=2630; photograph page https://www.ipdb.org/showpic.pl?id=2630&picno=55768; six-socket playfield board, 1200x1805 original pixels; portable control/socket seed " + PHOTO_PATH.as_posix(),
-         "excerpts": [file_excerpt(root, "photograph-sockets", "photograph-sockets.md", "IPDB photo 55768, six-socket board and six affine controls")]},
+        {"id": PHOTO_SOURCE, "kind": "human_review", "uri": f"external:pinmame-review-artifacts/{PHOTO_DIRECTORY}/manifest.json",
+         "sha256": spatial_module.read_seed("photo-register")["retained_artifacts"]["manifest_sha256"], "acquired_at": "2026-12-25T00:00:00Z",
+         "locator": "Seventeen photographs of playfield tops and undersides of nine boards; the canonical manifest lists every file with its size and SHA-256, the readers' pixels in reads.json and camera-reads.json included",
+         "license": "NOASSERTION", "attribution": "the photographers, by post and advertisement in the excerpt", "rights": "NOASSERTION",
+         "excerpts": [file_excerpt(root, "playfield-photographs", "playfield-photographs.md", "the photographs and what each shows")]},
+        *({"id": identifier, "kind": "human_review", "uri": f"internal:{spatial_module.SEEDS[name]}", "revision": "2026-12-25",
+           "sha256": spatial_module.seed_sha256(name), "locator": locator, "license": "NOASSERTION", "attribution": "pinmame-game-defs curation"}
+          for identifier, name, locator in (
+              (REGISTER_SOURCE, "photo-register", "Openings, sockets and switches read on the table's flat playfield pictures and on photographs, each photograph fitted to one of the pictures by its own homography"),
+              (CAMERA_SOURCE, "photo-cameras", "Lamps above the board, located by cameras fitted to photographs"),
+              (CALLOUT_SOURCE, "callouts", "Callouts and drawn parts of the manual's three location drawings, read without table data"))),
         {"id": EXTRACTION, "kind": "vpx_table",
          "uri": "external:pinmame-vpx-sources/bally/transporter-the-rescue-1989/extracted-vpxtool/manifest.json",
          "sha256": MANIFEST_SHA, "locator": "Official sorted full-file SHA-256 manifest, 2104 files, 196647547 bytes; " + VPX_ACQUISITION,
@@ -221,78 +242,6 @@ def load_facts(root: Path = ROOT) -> dict:
     facts = load_json(root / FACTS)
     facts["objects"].update(load_json(root / SPATIAL_FACTS)["objects"])
     return facts
-
-
-def spatial_review(definition: dict, root: Path = ROOT) -> dict:
-    seed = load_json(root / CALLOUT_PATH)
-    devices = {(x["binding"]["group"], x["binding"]["device"]): x
-               for x in definition["inputs"] + definition["outputs"]}
-    measurements = []
-    for entry in seed["measurements"]:
-        item = devices[entry["group"], entry["address"]]
-        page = seed["pages"][entry["page"]]
-        transform = drawing_callouts.fit([(tuple(c["pixel"]), tuple(c["xy"])) for c in page["controls"]])
-        points = [drawing_callouts.apply(transform, pixel) for pixel in entry["pixels"]]
-        item["spatial"] = {"status": "observed", "placements": [
-            {"id": f"{item['id']}.{'sensor' if entry['group'].startswith('pinmame.input') else 'emitter'}.{i}",
-             "role": "sensor" if entry["group"].startswith("pinmame.input") else "emitter",
-             "space": "playfield", "x": round(x, 6), "y": round(y, 6),
-             "provenance": prov(MANUAL, CALLOUT_SOURCE, VPX, status="observed")}
-            for i, (x, y) in enumerate(points, 1)]}
-        if entry["reason"] not in item["physical"]["notes"]:
-            item["physical"]["notes"] += " " + entry["reason"]
-        measurements.append({**entry, "normalized": [[round(x, 6), round(y, 6)] for x, y in points]})
-    positions = {p["id"]: (p["x"], p["y"]) for item in devices.values()
-                 for p in item.get("spatial", {}).get("placements", [])}
-    result = drawing_callouts.evaluate(seed, positions)
-    for item in definition["inputs"]:
-        if item["binding"]["group"] != "pinmame.input.switch":
-            continue
-        table_object = SWITCH_OBJECTS.get(item["binding"]["device"])
-        for placement in item.get("spatial", {}).get("placements", []):
-            check = result["placements"].get(placement["id"])
-            if not check or check["read"] is None:
-                continue
-            controls = seed["pages"][check["page"]]["controls"]
-            independent = [c for c in controls if c["table_object"] != table_object]
-            if len(independent) == len(controls):
-                continue
-            if len(independent) < 4:
-                raise ValueError("independent placement check requires four other controls")
-            transform = drawing_callouts.fit([(tuple(c["pixel"]), tuple(c["xy"])) for c in independent])
-            offset = drawing_callouts.distance(drawing_callouts.apply(transform, check["pixel"]), positions[placement["id"]])
-            check.update(control_object_excluded=table_object, control_count=len(independent),
-                         independent_control_fit=transform, control_offset=round(offset, 4),
-                         agrees=check["agrees"] and offset <= result["limit"])
-    for item in devices.values():
-        spatial = item.get("spatial", {})
-        for p in spatial.get("placements", []):
-            check = result["placements"].get(p["id"])
-            if check:
-                p["provenance"] = prov(VPX, SCRIPT, MANUAL, CALLOUT_SOURCE,
-                                       status="validated" if check["agrees"] else "observed")
-        if spatial.get("placements"):
-            states = {p["provenance"]["status"] for p in spatial["placements"]}
-            spatial["status"] = "validated" if states == {"validated"} else "candidate" if "candidate" in states else "observed"
-    result["measurements"] = measurements
-    photo = load_json(root / PHOTO_PATH)
-    photo_fit = drawing_callouts.fit([(tuple(c["pixel"]), (c["table"][0] / WIDTH, c["table"][1] / HEIGHT)) for c in photo["controls"]])
-    for observation in photo["candidate_socket_observations"]:
-        item = devices["pinmame.output.lamp", observation["public_lamp"]]
-        x, y = drawing_callouts.apply(photo_fit, observation["pixel"])
-        item["spatial"] = {"status": "observed", "placements": [
-            {"id": f"{item['id']}.emitter.1", "role": "emitter", "space": "playfield", "x": round(x, 4), "y": round(y, 4),
-             "provenance": prov(PHOTO_SOURCE, MANUAL, SCRIPT, VPX, status="observed")}]}
-        base_note = item["physical"]["notes"].split(" Candidate insert-effect anchors")[0].split(" Physical socket-base axis")[0]
-        item["physical"]["notes"] = base_note + " Physical socket-base axis observed on the unique six-socket board in IPDB photo 55768, with manual/VPX topology identifying its lamp. Affine photo fit is approximate and remains observed."
-    result["photo_sockets"] = {"seed": PHOTO_PATH.as_posix(), "seed_sha256": hashlib.sha256((root / PHOTO_PATH).read_bytes()).hexdigest(),
-                               "observed_lamps": [x["public_lamp"] for x in photo["candidate_socket_observations"]],
-                               "control_uncertainty_pixels": photo["control_uncertainty_pixels"], "rms_normalized": photo["rms_normalized"],
-                               "transform": photo_fit, "limitations": photo["limitations"]}
-    result["rule"] = drawing_callouts.RULE + " When a checked placement's own table object is also a control, that object is excluded and its control offset is recomputed from the other four controls; the independent fit and excluded object are recorded per placement."
-    result["seed"] = CALLOUT_PATH.as_posix()
-    result["seed_sha256"] = hashlib.sha256((root / CALLOUT_PATH).read_bytes()).hexdigest()
-    return result
 
 
 def switch_records(facts: dict) -> list[dict]:
@@ -361,7 +310,8 @@ def switch_records(facts: dict) -> list[dict]:
         elif n in SWITCH_OBJECTS and SWITCH_OBJECTS[n] in facts["objects"]:
             name = SWITCH_OBJECTS[n]
             item["spatial"] = located(item_id, "sensor", [name], facts)
-            item["physical"]["notes"] += f" Observed VPX object {name}; walls use mean drag-point coordinates."
+            if n in (63, 64):
+                item["spatial"] = measured_only(item_id, "sensor", 2)
         result.append(item)
     for n, label in ((-7, "Advance"), (-6, "Up/Down"), (-5, "CPU Diagnostics"), (-4, "Sound Diagnostics")):
         item_id = legacy_id(facts, "inputs", group, n, f"switch.diagnostic-{abs(n)}")
@@ -420,7 +370,7 @@ def output_records(facts: dict) -> list[dict]:
         if n in range(45, 49):
             notes += " PinMAME synthesizes identical pairs 45/46 from right and 47/48 from left button while enabled; these are not measured winding or EOS states."
         if n == 9:
-            notes += " Enabled output 9 turns the playfield GI off; de-energized output 9 turns it on (embedded SolGI). The table uses output 9 for both GI effects, simplifying factory wiring; 33 VPX bulb meshes are observed but physical count is unproved."
+            notes += " Enabled output 9 turns the playfield GI off; de-energized output 9 turns it on (embedded SolGI). The table uses output 9 for both GI effects, simplifying factory wiring. Photographs show a real socket at each of the 33 places recorded here; whether the factory fitted more is not proved."
         if n in (27, 28):
             notes += " Manual prints two playfield flashlamps."
         if n in (11, 15, 16, 29, 31):
@@ -430,7 +380,9 @@ def output_records(facts: dict) -> list[dict]:
         if n == 10:
             notes += " The parts list prints SM2-35-4001-DC, whereas this table prints SM2-35-4000-DC."
         if n == 22:
-            notes += " The parts list prints 5580-09555-01 where this table prints 5530-09555-01; both identify the same insert-board GI relay. Its lamp-on/off polarity is unestablished: the retained script has no separate output 22 callback, and the manual identifies the relay coil without showing its GI load contacts. Do not infer polarity from output 9."
+            notes += " The parts list prints 5580-09555-01 where this table prints 5530-09555-01; both identify the same insert-board GI relay. Enabled output 22 turns the insert-board GI off; released, it leaves it lit. The manual says that the General Illumination lamps stay lit steadily during the All Lamps test (PDF 38), and the ROM keeps output 22 released through that test."
+        if n in (9, 22):
+            item["provenance"]["source_refs"].append(LAMP_RUNTIME)
         item["physical"] = {"notes": notes or "Unpopulated public output address."}
         if row:
             item["wiring"] = {"board": "CPU and auxiliary power driver boards", "driver_transistor": row[6],
@@ -451,15 +403,16 @@ def output_records(facts: dict) -> list[dict]:
         elif n in COIL_OBJECTS and COIL_OBJECTS[n] in facts["objects"]:
             name = COIL_OBJECTS[n]
             item["spatial"] = located(item_id, "effect", [name], facts)
-            item["physical"]["notes"] += f" Projected onto its own mechanism at VPX object {name}, not a measured coil centre."
+            item["physical"]["notes"] += COIL_PLACES.get(n, " The position is that of the mechanism that the coil works.")
         elif n in (11, 15, 16, 26, 27, 28):
             names = {11: ["Flasherbase6"], 15: ["Flasherbase5"], 16: ["Turn3Flasher"],
                      26: ["BridgeFlasher"], 27: ["Flasherbase1", "Flasherbase2"],
                      28: ["Flasherbase3", "Flasherbase4"]}[n]
             item["spatial"] = located(item_id, "emitter", names, facts)
-            item["physical"]["notes"] += " Playfield bulbs are placed on their own modelled dome axes or show_bulb_mesh Light centres; insert-board bulbs remain cabinet devices."
             if n == 27:
-                item["physical"]["notes"] += " Rear-panel domes project to y=0: raw y=-6.3529983 and -6.4993663 VPU, factory drawing 03C on the rear rail and physical photographs."
+                item["physical"]["notes"] += " The two red domes stand on the upright panel at the rear edge, so their y is 0."
+        elif kind == "flasher":
+            item["spatial"] = measured_only(item_id, "emitter")
         result.append(item)
     group = "pinmame.output.lamp"
     lamp_cols = {int(r[0]): r for r in facts["lamp_wiring"] if len(r) == 5 and r[0].isdigit()}
@@ -489,10 +442,12 @@ def output_records(facts: dict) -> list[dict]:
                 names.append(f"L{n}B")
             elif n == 40:
                 names.append("L40a")
-            item["spatial"] = located(item_id, "emitter", names, facts, status="candidate")
-            item["physical"]["notes"] += " Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert."
+            item["spatial"] = located(item_id, "emitter", names, facts)
         result.append(item)
     return result
+
+
+FIGURES: dict = {}
 
 
 def build(root: Path = ROOT) -> dict:
@@ -532,10 +487,10 @@ def build(root: Path = ROOT) -> dict:
     definition = {
         "format": "pinmame-machine-definition", "schema_version": 2, "machine": facts["machine"],
         "controller": {"platform": "pinmame.system-11", "hardware_generation": "0x100", "inversion_applied_by_emulator": True},
-        "coverage": {"status": "partial", "missing": ["polarity", "spatial_placement"],
+        "coverage": {"status": "partial", "missing": ["spatial_placement"],
                      "dimensions": {"catalog_identity": "validated", "address_enumeration": "validated",
                                     "semantic_naming": "validated", "physical_wiring": "observed", "display_inventory": "validated",
-                                    "mechanisms": "validated", "recreation_knowledge": "observed", "polarity": "unknown",
+                                    "mechanisms": "validated", "recreation_knowledge": "observed", "polarity": "validated",
                                     "variant_coverage": "validated", "spatial_placement": "observed"}},
         "drivers": drivers, "inputs": inputs, "outputs": outputs, "displays": displays,
         "mechanisms": mechanisms, "relationships": relationships, "sources": source_records(facts, root),
@@ -543,34 +498,30 @@ def build(root: Path = ROOT) -> dict:
     }
     definition["machine"].update(kind="physical_pinball", model_number="2008",
                                  playfield={"width": WIDTH, "height": HEIGHT, "units": "vpx"})
-    spatial_review(definition, root)
+    spatial_module.align(definition)
+    figures = spatial_module.apply(definition)
+    FIGURES.clear()
+    FIGURES.update(figures)
     return definition
 
 
-def report(definition: dict, root: Path = ROOT) -> dict:
-    definition = copy.deepcopy(definition)
-    review = spatial_review(definition, root)
+def report(definition: dict) -> dict:
     entries = []
     for item in definition["inputs"] + definition["outputs"]:
         spatial = item.get("spatial", {})
         for p in spatial.get("placements", []):
-            entries.append({"id": p["id"], "binding": item["binding"], "x": p["x"], "y": p["y"], "status": spatial["status"]})
+            entries.append({"id": p["id"], "binding": item["binding"], "x": p["x"], "y": p["y"], "status": p["provenance"]["status"]})
     return {"format": "pinmame-spatial-blockers", "version": 1,
             "machine_id": ID, "status": "partial", "playfield_bounds": [0, 0, WIDTH, HEIGHT],
-            "transform": "x / 952.965, y / 1976.52, rounded to six decimals",
+            "transform": "table coordinates: x / 952.965, y / 1976.52, rounded to six decimals; measured points: three decimals",
             "source_manifest_sha256": MANIFEST_SHA, "extraction_file_count": 2104,
-            "extraction_byte_count": 196647547, "placements": entries, "callout_check": review,
+            "extraction_byte_count": 196647547, "placements": entries, **spatial_module.report(FIGURES),
             "extractor": "vpxtool git:v0.33.3",
             "manifest_algorithm": "tools/build_external_evidence_manifest.py: all relative POSIX file paths sorted case-sensitively, byte size and SHA-256; excludes only manifest.json and manifest.sha256; UTF-8 sorted-key compact JSON plus LF, SHA-256 over those bytes",
             "source_hashes": {"table": "4cd27942999d39e6f1e23e6a2d65f24b61dc176f7eb5ede9c720a981c05718ff",
                               "embedded_script": "ac708574ef0cdd488f1ff4c63da2888d622e609fcf88b818448fd03a214756de",
                               "manual": "d1e29962c3bc53733ba61a62d8d814d2a1adbf508f78dfe10c01cd4fb95f2ce9"},
-            "omitted": [x["id"] for x in definition["inputs"] + definition["outputs"] if "spatial" not in x],
-            "blockers": ["Backbox GI output 22 lamp-on/off polarity is unestablished; the source identifies its relay coil but not its load contacts, and the retained script has no independent callback.",
-                         "Factory GI socket quantity is not proved; the 33 table bulb meshes are observations only.",
-                         "Apart from six physical socket observations at lamps 1 and 4-8, playfield matrix-lamp anchors remain candidate art-effect positions; multi-bulb inserts 13/14/40 especially need individual physical socket evidence.",
-                         "Solenoid flashers 29, 30 and 31 have physical counts but no unambiguous bulb/socket centre in the retained model or location drawing; their spatial keys stay omitted.",
-                         "Factory-drawing measurements and unconfirmed table placements remain observed; the report records each checked placement's own affine residual."]}
+            "blockers": [f"{name}: {reason}." for name, reason in sorted(spatial_module.OPEN.items())]}
 
 
 def knowledge_text() -> str:
@@ -596,35 +547,32 @@ PinMAME copies flipper buttons 82 and 84 into lane-change optos 57 and 58; consu
 
 ## Spatial evidence and remaining limits
 
-The lamp matrix has blank cells 18 and 56, named NOT USED by the ROM's lamp test even though its sweep pulses them. Lamp numbers 107 and 109 in the VPX script are local fade indexes, not public lamp addresses. Manual solenoid parts tables disagree for 06A, 10 and the printed relay part at 22; the literal readings and device notes preserve these details. GI output 9 is physically playfield and 22 backbox; the table drives both effects from 9. In the embedded SolGI callback, enabled output 9 turns GI off and de-energized output 9 turns it on. Output 22's lamp-on/off polarity remains unestablished: the manual identifies its relay coil but omits its GI load contacts, and the script has no separate 22 callback. Its polarity must not be copied from 9. Thirty-three playfield table bulb meshes are observed, without inventing an authoritative total socket quantity from their grouping.
+The lamp matrix has blank cells 18 and 56, named NOT USED by the ROM's lamp test even though its sweep pulses them. Lamp numbers 107 and 109 in the VPX script are local fade indexes, not public lamp addresses. Manual solenoid parts tables disagree for 06A, 10 and the printed relay part at 22; the literal readings and device notes preserve these details. G.I. output 9 works the playfield string and 22 the insert board; the table drives both effects from 9. Both relays leave their lamps lit while they are released, and an enabled output turns its lamps off. The embedded SolGI callback says so for 9. For 22 the manual's lamp test says so: during All Lamps every feature lamp blinks while the General Illumination lamps stay lit steadily (PDF 38), and the ROM keeps both outputs released through that test.
 
-Fourteen switch positions agree with independently read factory part locations under both affine fits. For jet switches 60-62, each jet's own Bumper object is excluded from its control fit; the other four controls and the separate leave-one-out callout check still agree. The physical popper and each of the paired sling switches are measured on the factory drawing; the popper's table physics kicker is displaced from its physical drawing position. Six actual lamp socket-base axes (1 and 4-8) are observed in Oliver Paust's raised-playfield photograph, fitted through three flipper shafts and three under-jet ring centres. Camera perspective, component depth and approximate controls keep these measurements observed. The other insert-art anchors remain candidates because the lamp drawing marks insert regions rather than individual sockets; it draws one symbol for each of the two-bulb inserts 13/14/40. Backbox lamps and insert-board flashlamps have controlled cabinet spatial records.
+Photographs of nine boards carry most positions. The table's picture of the bare playfield has its openings cut out, and two bare boards and the wired undersides of five machines agree with it within 0.02. The upper right level with the two ball locks is a board of its own; four photographs of it are fitted to the table's picture of that level. Its three rear bulbs stand 0.012 to 0.015 further from the rear edge than the table puts them. The table also has the switch of the popper and the standup target 30 elsewhere: the popper's hole is at (0.837, 0.357), its leaf switch beside it, and target 30 stands at (0.487, 0.180). The gate coil sits under the board at (0.889, 0.431), its pin reaching up to the gate at the right wall.
 
-The manual, exact table, eight retained IPDB photographs and all 63 Pinside gallery thumbnails were examined; the available playfield photos retain their plastics and the underside views are partly obscured by wiring. They cannot prove an exhaustive GI inventory or the remaining individual sockets. Flashers 29/30/31 have known presence and quantity but no unambiguous physical bulb centre in the model or factory drawing. These spatial requirements and the unestablished backbox GI output 22 polarity keep the machine partial. The generated spatial report lists the exact retained source hashes, projection classes, measurements and remaining candidate/omitted records; no physical-machine conflict is manufactured from a rendering omission.
+The clear dish on the left carries three beacons. The Turn 1 and Turn 2 flashers are blue domes at its left edge, and the Turn 3 bulb sits in a clip on its rear right rim, about 245 table units above the board. The Bridge flasher shines through the cup under the ramp that leaves the dish. The two Top Left flashers are red domes on the upright rear panel. The lamps of the escape hatch, G.I. 14 and 15, stand on a metal rail about 120 units up, and lamp 36 stands about 105 units up in the corner by the upper flipper.
 
-Source roles: the factory manual and SB11/SB13 own physical inventory and factory changes; the exact embedded VPW v1.05 script and retained s11/core libraries own runtime behavior; pinned PinMAME owns controller transport and driver grouping; the factory location drawings, exact table and original IPDB photograph own the explicitly differentiated spatial observations. Printed wiring details are transcribed in the adjacent excerpts. Live-emulator evidence is retained as `evidence/runtime/system-11/transporter-l3-service.json` and `transporter-l3-single-lamps.json`; ROM bytes and original copyrighted sources stay outside Git.
+Three lamps hang on bent brackets, and their bulbs stand elsewhere on each machine: the Ball Lock flasher (29) between the two locks, up to 0.043 apart on three machines, and the two bulbs under the Excellerator Arrow (lamp 40). A recreation may put them anywhere in that range; the middle is recorded, and they stay observed. These also stay observed, because too few photographs show them well enough: the second bulb of lamp 13, lamp 28 behind the "X" target, the bulb at the left plate of the upper level (G.I. 13), the third place of the trough, the switch of the Transport path, the left outlane kicker and the two blue domes. The right red dome agrees on three machines, but only one of them shows it on two photographs. The spatial report names what each still needs, and these positions keep the machine partial.
+
+Source roles: the factory manual and SB11/SB13 own physical inventory and factory changes; the exact embedded VPW v1.05 script and retained s11/core libraries own runtime behavior; pinned PinMAME owns controller transport and driver grouping; the photographs, the factory location drawings and the exact table own the positions. Printed wiring details are transcribed in the adjacent excerpts. Live-emulator evidence is retained as `evidence/runtime/system-11/transporter-l3-service.json` and `transporter-l3-single-lamps.json`; ROM bytes and original copyrighted sources stay outside Git.
 """
 
 
 def report_text(data: dict) -> str:
-    lines = ["# Transporter the Rescue spatial audit", "", "Status: partial; remaining coverage gaps are polarity and spatial placement.", "",
-             f"Bounds: {data['playfield_bounds']}. {data['transform']}.",
+    states = [entry["status"] for entry in data["placements"]]
+    lines = ["# Transporter the Rescue spatial audit", "", "Status: partial; the remaining coverage gap is spatial placement.", "",
+             f"Bounds: {data['playfield_bounds']}. {data['transform'].capitalize()}.",
              f"Extraction manifest SHA-256: `{MANIFEST_SHA}`.", "",
-             "Table coordinates are centres or documented mean wall drag points. Fourteen switch placements are independently checked against their own factory callout; the report records both affine residuals. Each jet switch 60-62 excludes its own Bumper object from the control fit, using the other four controls; these per-placement fits and offsets are recorded alongside the separate leave-one-out callout check. Measured factory drawing points are observed, never checked against the same page. Coils project onto their own mechanism; matrix-lamp art anchors stay candidate. Rear-panel domes project explicitly to y=0 from raw negative y values.",
-             "GI placements are show-bulb-mesh members of the retained GI collection; the table groups both factory circuits under output 9, so these do not prove physical socket count.",
-             "", f"Recorded placements: {len(data['placements'])}.", "",
-             "## Omitted spatial records", ""]
-    lines += [f"- {x}" for x in data["omitted"]]
-    lines += ["", "## Blockers", ""] + [f"- {x}" for x in data["blockers"]] + [""]
-    lines += ["## Drawing reconciliation", "", data["callout_check"]["rule"], "",
-              f"Checked {len(data['callout_check']['placements'])}; agreeing {sum(x['agrees'] for x in data['callout_check']['placements'].values())}.", "",
-              "The factory lamp drawing marks insert regions rather than individual sockets. Six socket bases at lamps 1 and 4-8 are observed on the original raised-playfield photograph; their affine photo fit and uncertainty are in the JSON report. Other retained photographs include intact plastics or partial underside views and cannot prove exhaustive GI fitment or separate the two sockets behind inserts 13/14/40. These gaps remain spatial blockers, with no invented physical-machine conflict.", ""]
-    return "\n".join(lines)
+             f"Recorded placements: {len(states)}, {states.count('validated')} of them validated and {states.count('observed')} observed. "
+             "The G.I. placements began as the table's G.I. bulbs; photographs show a real socket at each of them, but do not prove that no other socket exists."]
+    lines += spatial_module.render(data)
+    return "\n".join(lines) + "\n"
 
 
 def artifacts(root: Path) -> dict[Path, bytes]:
     definition = build(root)
-    data = report(definition, root)
+    data = report(definition)
     return {DEFINITION: canonical_bytes(definition), SEED: canonical_bytes(definition),
             REPORT: canonical_bytes(data), REPORT_MD: report_text(data).encode("utf-8"),
             KNOWLEDGE: knowledge_text().encode("utf-8")}
@@ -661,6 +609,9 @@ def main() -> None:
         if not configured:
             raise ValueError("PINMAME_VPX_SOURCES_ROOT is required to verify retained extraction")
         verify_extraction(Path(configured))
+        artifacts_root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+        if artifacts_root:
+            spatial_module.verify_external(Path(configured), Path(artifacts_root))
         print("Extraction manifest, file hashes and pinned coordinates match.")
         return
     if (ROOT / AUTHOR).exists():

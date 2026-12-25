@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import hashlib
-import copy
 import json
 import os
 import re
@@ -14,6 +13,7 @@ from unittest.mock import patch
 
 from pinmame_game_defs.validation import validate_machine
 import curate_transporter_the_rescue as curator
+import transporter_the_rescue_spatial as spatial
 
 
 @contextmanager
@@ -66,8 +66,8 @@ class TransporterDefinitionTests(unittest.TestCase):
         self.assertEqual(set(self.coils), set(range(1, 51)))
         self.assertEqual(set(self.lamps), set(range(1, 65)))
         self.assertEqual([], validate_machine(self.definition, curator.ROOT))
-        self.assertEqual(self.definition["coverage"]["missing"], ["polarity", "spatial_placement"])
-        self.assertEqual(self.definition["coverage"]["dimensions"]["polarity"], "unknown")
+        self.assertEqual(self.definition["coverage"]["missing"], ["spatial_placement"])
+        self.assertEqual(self.definition["coverage"]["dimensions"]["polarity"], "validated")
         self.assertEqual(self.definition["knowledge"]["status"], "partial")
         self.assertEqual(self.definition["machine"]["model_number"], "2008")
         self.assertEqual(self.definition["machine"]["playfield"], {"width": 952.965, "height": 1976.52, "units": "vpx"})
@@ -112,34 +112,56 @@ class TransporterDefinitionTests(unittest.TestCase):
 
     def test_gi_polarity_and_shared_right_flipper_behavior(self):
         self.assertIn("Enabled output 9 turns the playfield GI off", self.coils[9]["physical"]["notes"])
-        self.assertIn("polarity is unestablished", self.coils[22]["physical"]["notes"])
+        self.assertIn("Enabled output 22 turns the insert-board GI off; released, it leaves it lit.", self.coils[22]["physical"]["notes"])
         self.assertIn("both the lower-right and upper-right", self.inputs[82]["physical"]["notes"])
         self.assertIn(curator.MANUAL, self.inputs[82]["provenance"]["source_refs"])
         mechanism = next(x for x in self.definition["mechanisms"] if x["id"] == "mechanism.flippers")
         self.assertIn("drives both lower-right and upper-right", mechanism["behavior"])
         knowledge = curator.knowledge_text()
-        self.assertIn("enabled output 9 turns GI off", knowledge)
-        self.assertIn("Output 22's lamp-on/off polarity remains unestablished", knowledge)
+        self.assertIn("Both relays leave their lamps lit while they are released", knowledge)
+        excerpt = (curator.ROOT / "evidence/excerpts" / curator.ID / "lamp-test.md").read_text(encoding="utf-8")
+        self.assertIn("the General Illumination lamps remain lighted steadily", excerpt)
         self.assertIn("right cabinet button (input 82) drives both", knowledge)
 
-    def test_jet_control_checks_exclude_the_checked_object(self):
-        seed = json.loads((curator.ROOT / curator.CALLOUT_PATH).read_text(encoding="utf-8"))
-        checks = curator.report(self.definition)["callout_check"]["placements"]
-        for address in (60, 61, 62):
-            placement = self.inputs[address]["spatial"]["placements"][0]
-            check = checks[placement["id"]]
-            table_object = curator.SWITCH_OBJECTS[address]
-            controls = [c for c in seed["pages"][check["page"]]["controls"]
-                        if c["table_object"] != table_object]
-            self.assertEqual(check["control_object_excluded"], table_object)
-            self.assertEqual(check["control_count"], 4)
-            transform = curator.drawing_callouts.fit([(tuple(c["pixel"]), tuple(c["xy"])) for c in controls])
-            offset = curator.drawing_callouts.distance(curator.drawing_callouts.apply(transform, check["pixel"]),
-                                                      (placement["x"], placement["y"]))
-            self.assertEqual(check["independent_control_fit"], transform)
-            self.assertEqual(check["control_offset"], round(offset, 4))
-            self.assertLess(offset, 0.07)
-            self.assertTrue(check["agrees"])
+    def test_positions_come_from_the_measurements(self):
+        placements = {p["id"]: p for device in self.definition["inputs"] + self.definition["outputs"]
+                      for p in (device.get("spatial") or {}).get("placements", [])}
+        self.assertEqual(len(placements), 135)
+        for name, placement in placements.items():
+            measured = spatial.place(name)
+            if measured:
+                self.assertEqual((placement["x"], placement["y"]), measured, name)
+        self.assertEqual({name for name, p in placements.items() if p["provenance"]["status"] != "validated"}, set(spatial.OPEN))
+        for name, partner in spatial.PLACED_WITH.items():
+            self.assertEqual((placements[name]["x"], placements[name]["y"]), (placements[partner]["x"], placements[partner]["y"]))
+
+    def test_a_position_without_evidence_has_to_be_listed(self):
+        shorter = {name: reason for name, reason in spatial.OPEN.items() if name != "switch.trough-3.sensor.1"}
+        with patch.object(spatial, "OPEN", shorter), self.assertRaisesRegex(RuntimeError, "trough-3"):
+            curator.build()
+        with patch.object(spatial, "HELD", {}), self.assertRaisesRegex(RuntimeError, "top-left-flasher.emitter.2"):
+            curator.build()
+
+    def test_a_part_that_moves_too_far_is_refused(self):
+        original = spatial.photo_camera_stability.evaluate
+
+        def looser(*args, **kwargs):
+            figures = original(*args, **kwargs)
+            figures["corner bulb"]["worst"] = 0.071
+            return figures
+
+        spatial._measured.cache_clear()
+        try:
+            with patch.object(spatial.photo_camera_stability, "evaluate", looser), \
+                    self.assertRaisesRegex(RuntimeError, "when its reads and lenses change"):
+                spatial.measured()
+        finally:
+            spatial._measured.cache_clear()
+
+    def test_lamps_on_brackets_differ_between_machines(self):
+        for name, item in spatial.spread().items():
+            self.assertGreaterEqual(len(item["reads"]), 3, name)
+            self.assertGreater(item["apart"], 0.02, name)
 
     def test_runtime_service_evidence(self):
         path = curator.ROOT / curator.RUNTIME_PATH
@@ -217,41 +239,6 @@ class TransporterDefinitionTests(unittest.TestCase):
                 generated.assert_called_once_with(root)
             self.assertEqual(target.read_bytes(), b"modified\n")
 
-    def test_report_uses_supplied_root_for_drawing_and_photo(self):
-        with scratch_root() as root:
-            for relative in (curator.CALLOUT_PATH, curator.PHOTO_PATH):
-                target = root / relative
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes((curator.ROOT / relative).read_bytes())
-            photo_path = root / curator.PHOTO_PATH
-            photo = json.loads(photo_path.read_text(encoding="utf-8"))
-            photo["limitations"] = "custom-root regression sentinel"
-            photo["candidate_socket_observations"][0]["pixel"][0] += 100
-            photo_path.write_text(json.dumps(photo), encoding="utf-8")
-            definition = copy.deepcopy(self.definition)
-            original = copy.deepcopy(definition)
-            result = curator.report(definition, root=root)
-            self.assertEqual(definition, original)
-            self.assertEqual(result["callout_check"]["photo_sockets"]["limitations"], photo["limitations"])
-            self.assertEqual(result["callout_check"]["photo_sockets"]["seed_sha256"],
-                             hashlib.sha256(photo_path.read_bytes()).hexdigest())
-            target = photo["candidate_socket_observations"][0]["public_lamp"]
-            old = next(x for x in original["outputs"] if x["binding"] == {
-                "group": "pinmame.output.lamp", "device": target})["spatial"]["placements"][0]
-            reported = next(x for x in result["placements"] if x["id"] == old["id"])
-            self.assertNotEqual((reported["x"], reported["y"]), (old["x"], old["y"]))
-
-    def test_artifacts_passes_custom_root_to_report(self):
-        with scratch_root() as root:
-            marker_definition, marker_report = {}, {"marker": "custom-root"}
-            with patch.object(curator, "build", return_value=marker_definition), \
-                    patch.object(curator, "report", return_value=marker_report) as make_report, \
-                    patch.object(curator, "report_text", return_value="report\n"):
-                curator.artifacts(root)
-            args, kwargs = make_report.call_args
-            self.assertEqual(args[0], marker_definition)
-            self.assertEqual(kwargs.get("root", args[1] if len(args) > 1 else None), root)
-
     def test_verify_extraction_uses_supplied_facts_root(self):
         with scratch_root() as root:
             source_root, facts_root = root / "external", root / "custom-facts"
@@ -294,12 +281,13 @@ class TransporterDefinitionTests(unittest.TestCase):
         for address in (63, 64):
             self.assertEqual(self.inputs[address]["physical"]["quantity"], 2)
             self.assertEqual(len(self.inputs[address]["spatial"]["placements"]), 2)
-            self.assertEqual(self.inputs[address]["spatial"]["status"], "observed")
+            self.assertEqual(self.inputs[address]["spatial"]["status"], "validated")
         for address in (11, 12, 13):
             self.assertTrue(self.inputs[address]["initial_active"])
-        self.assertEqual({n for n, x in self.coils.items() if "spatial" not in x}, {29, 30, 31})
+        self.assertFalse([n for n, x in self.coils.items() if "spatial" not in x])
+        self.assertEqual({n for n, x in self.coils.items() if x["spatial"]["status"] == "observed"}, {9, 11, 14, 15, 27, 29})
         for address in set(range(1, 41)) - {18}:
-            self.assertEqual(self.lamps[address]["spatial"]["status"], "observed" if address in (1, 4, 5, 6, 7, 8) else "candidate")
+            self.assertEqual(self.lamps[address]["spatial"]["status"], "observed" if address in (13, 28, 40) else "validated")
         for address in (13, 14, 40):
             self.assertEqual(len(self.lamps[address]["spatial"]["placements"]), 2)
         self.assertNotIn(107, self.lamps)
@@ -308,10 +296,9 @@ class TransporterDefinitionTests(unittest.TestCase):
             self.assertEqual(p["y"], 0)
         report = curator.report(self.definition)
         self.assertEqual(report["format"], "pinmame-spatial-blockers")
-        checked = report["callout_check"]["placements"]
-        self.assertEqual(len(checked), 14)
-        self.assertTrue(all(x["agrees"] for x in checked.values()))
-        self.assertIn(curator.CALLOUT_SOURCE, self.inputs[15]["spatial"]["placements"][0]["provenance"]["source_refs"])
+        self.assertEqual((report["callout_check"]["checked"], report["callout_check"]["validated"]), (78, 78))
+        self.assertEqual(len(report["blockers"]), len(spatial.OPEN))
+        self.assertIn(curator.REGISTER_SOURCE, self.inputs[15]["spatial"]["placements"][0]["provenance"]["source_refs"])
         self.assertEqual(report["extraction_file_count"], 2104)
 
     @unittest.skipUnless(os.environ.get("PINMAME_MANUALS_ROOT"), "retained manual root not configured")
@@ -326,18 +313,17 @@ class TransporterDefinitionTests(unittest.TestCase):
     @unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained drawing/library root not configured")
     def test_drawing_and_library_bytes(self):
         base = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])
-        seed = json.loads((curator.ROOT / curator.CALLOUT_PATH).read_text(encoding="utf-8"))
-        for page in seed["pages"].values():
-            image = page["image"]
-            self.assertEqual(hashlib.sha256((base / image["path"]).read_bytes()).hexdigest(), image["sha256"])
+        if os.environ.get("PINMAME_VPX_SOURCES_ROOT"):
+            spatial.verify_external(Path(os.environ["PINMAME_VPX_SOURCES_ROOT"]), base)
         for name, digest in (("s11.vbs", curator.VPM_S11_SHA256), ("core.vbs", curator.VPM_CORE_SHA256)):
             self.assertEqual(hashlib.sha256((base / "vpm-script-libs" / name).read_bytes()).hexdigest(), digest)
-        photo = json.loads((curator.ROOT / curator.PHOTO_PATH).read_text(encoding="utf-8"))
-        self.assertEqual(hashlib.sha256((base / photo["source"]["path"]).read_bytes()).hexdigest(), photo["source"]["sha256"])
-        self.assertEqual(photo["control_uncertainty_pixels"], 25)
-        for row in photo["candidate_socket_observations"]:
-            p = self.lamps[row["public_lamp"]]["spatial"]["placements"][0]
-            self.assertEqual([p["x"], p["y"]], row["normalized"])
+        for name, expected in (("coil-repeat", "c62a467c01dfa17e2bb3977b85ba12f9b49ede2e263ab1b4ab6978f2315b21d4"),
+                               ("lamps", "816de18a30be47eb8a1667290a958334d5d8d6d4014a96deb6c072c4c28e489e")):
+            raw = (base / f"transporter-the-rescue-1989/harness/{name}.json").read_bytes()
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), expected)
+            changed = {event["number"] for event in json.loads(raw)["events"]
+                       if event.get("event") == "solenoid" and 18.45 < event["time_s"] < 27.8}
+            self.assertEqual(changed, set())
 
     @unittest.skipUnless(os.environ.get("PINMAME_VPX_SOURCES_ROOT"), "retained extraction root not configured")
     def test_full_external_extraction_manifest(self):

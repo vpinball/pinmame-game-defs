@@ -12,14 +12,13 @@
       "display_inventory": "validated",
       "mechanisms": "validated",
       "physical_wiring": "observed",
-      "polarity": "unknown",
+      "polarity": "validated",
       "recreation_knowledge": "observed",
       "semantic_naming": "validated",
       "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
     "missing": [
-      "polarity",
       "spatial_placement"
     ],
     "status": "partial"
@@ -787,7 +786,7 @@
       "label": "Outhole",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 2, row 2; manual label: Outhole. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object Drain; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 2, row 2; manual label: Outhole. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. switch.drain.sensor.1 is extrapolated on the photographs: two boards agree within 0.0043; board-6-underside: 0.0521 beyond its controls, 7 controls held out over 0.1715, worst error 0.0133; board-5-underside: 0.0521 beyond its controls, 7 controls held out over 0.1843, worst error 0.0147.",
         "part_number": "5647-12133-12",
         "switch_type": "leaf"
       },
@@ -808,17 +807,19 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.548044,
-            "y": 0.945573
+            "x": 0.552,
+            "y": 0.947
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -859,7 +860,7 @@
       "label": "Trough 1, Right",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 2, row 3; manual label: Trough 1, Right. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object BallRelease; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 2, row 3; manual label: Trough 1, Right. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1.",
         "part_number": "5647-12073-08",
         "switch_type": "leaf"
       },
@@ -880,17 +881,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.885068,
-            "y": 0.852846
+            "x": 0.868,
+            "y": 0.852
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -931,7 +935,7 @@
       "label": "Trough 2, Middle",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 2, row 4; manual label: Trough 2, Middle. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object Trough2; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 2, row 4; manual label: Trough 2, Middle. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1.",
         "part_number": "5647-09957-00",
         "switch_type": "leaf"
       },
@@ -952,17 +956,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.834664,
-            "y": 0.86782
+            "x": 0.824,
+            "y": 0.861
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -1003,7 +1010,7 @@
       "label": "Trough 3, Left",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 2, row 5; manual label: Trough 3, Left. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object Trough3; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 2, row 5; manual label: Trough 3, Left. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. switch.trough-3.sensor.1 stays observed: the photographs show the balls of the first two places of the trough only; the position is the table's.",
         "part_number": "5647-09957-00",
         "switch_type": "leaf"
       },
@@ -1074,7 +1081,7 @@
       "label": "Shooter Lane",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 2, row 6; manual label: Shooter Lane. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object SW14; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 2, row 6; manual label: Shooter Lane. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1.",
         "part_number": "5647-12073-04",
         "switch_type": "leaf"
       },
@@ -1095,17 +1102,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.934816,
-            "y": 0.876445
+            "x": 0.936,
+            "y": 0.876
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -1145,7 +1155,7 @@
       "label": "Ball Popper",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 2, row 7; manual label: Ball Popper. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object SW15; walls use mean drag-point coordinates. Factory drawing marks the physical popper below the table physics kicker; measured part centre replaces the displaced runtime proxy.",
+        "notes": "Matrix column 2, row 7; manual label: Ball Popper. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. switch.saucer-popper.sensor.1 is extrapolated on the photographs: two boards agree within 0.0015; board-1-top: 0.0498 beyond its controls, 13 controls held out over 0.1061, worst error 0.004; board-2-top: 0.0498 beyond its controls, 13 controls held out over 0.1061, worst error 0.0048.",
         "part_number": "A-11657",
         "switch_type": "leaf"
       },
@@ -1164,19 +1174,21 @@
             "id": "switch.saucer-popper.sensor.1",
             "provenance": {
               "source_refs": [
+                "vpx-table.transporter-vpw-105",
+                "vpx-script.transporter-vpw-105",
                 "manual.bally.transporter-the-rescue.1989",
-                "drawing-callouts.transporter.1989",
-                "vpx-table.transporter-vpw-105"
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.783124,
-            "y": 0.472033
+            "x": 0.837,
+            "y": 0.357
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -1216,7 +1228,7 @@
       "label": "X-cellerator Standup Target",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 2, row 8; manual label: X-cellerator Standup Target. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object SW16; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 2, row 8; manual label: X-cellerator Standup Target. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. switch.standup-target.sensor.1 has the table's coordinates; the part drawn on the manual's location drawing confirms them, and no photograph used here shows it.",
         "part_number": "SW-1A-184-12",
         "switch_type": "leaf"
       },
@@ -1288,7 +1300,7 @@
       "label": "Top of Ramp",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 3, row 1; manual label: Top of Ramp. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object SW17; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 3, row 1; manual label: Top of Ramp. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. switch.ramp-lane-entry.sensor.1 has the table's coordinates; the part drawn on the manual's location drawing confirms them, and no photograph used here shows it.",
         "part_number": "p/o D-12781",
         "switch_type": "leaf"
       },
@@ -1411,7 +1423,7 @@
       "label": "Left Drop Target Bank \"R\"",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 3, row 3; manual label: Left Drop Target Bank \"R\". Drop-bank opto; normally open describes the comparator's matrix contact, not the beam. Observed VPX object SW19; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 3, row 3; manual label: Left Drop Target Bank \"R\". Drop-bank opto; normally open describes the comparator's matrix contact, not the beam. switch.left-drop-target-1.sensor.1 has the table's coordinates; the part drawn on the manual's location drawing confirms them, and no photograph used here shows it.",
         "part_number": "p/o C-12559",
         "switch_type": "opto"
       },
@@ -1483,7 +1495,7 @@
       "label": "Left Drop Target Bank \"E\"",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 3, row 4; manual label: Left Drop Target Bank \"E\". Drop-bank opto; normally open describes the comparator's matrix contact, not the beam. Observed VPX object SW20; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 3, row 4; manual label: Left Drop Target Bank \"E\". Drop-bank opto; normally open describes the comparator's matrix contact, not the beam. switch.left-drop-target-2.sensor.1 has the table's coordinates; the part drawn on the manual's location drawing confirms them, and no photograph used here shows it.",
         "part_number": "p/o C-12559",
         "switch_type": "opto"
       },
@@ -1555,7 +1567,7 @@
       "label": "Left Drop Target Bank \"S\"",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 3, row 5; manual label: Left Drop Target Bank \"S\". Drop-bank opto; normally open describes the comparator's matrix contact, not the beam. Observed VPX object SW21; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 3, row 5; manual label: Left Drop Target Bank \"S\". Drop-bank opto; normally open describes the comparator's matrix contact, not the beam. switch.left-drop-target-3.sensor.1 has the table's coordinates; the part drawn on the manual's location drawing confirms them, and no photograph used here shows it.",
         "part_number": "p/o C-12559",
         "switch_type": "opto"
       },
@@ -1627,7 +1639,7 @@
       "label": "Middle Drop Target Bank \"C\"",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 3, row 6; manual label: Middle Drop Target Bank \"C\". Drop-bank opto; normally open describes the comparator's matrix contact, not the beam. Observed VPX object SW22; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 3, row 6; manual label: Middle Drop Target Bank \"C\". Drop-bank opto; normally open describes the comparator's matrix contact, not the beam. switch.right-drop-target-1.sensor.1 has the table's coordinates; the part drawn on the manual's location drawing confirms them, and no photograph used here shows it.",
         "part_number": "p/o C-12559",
         "switch_type": "opto"
       },
@@ -1699,7 +1711,7 @@
       "label": "Middle Drop Target Bank \"U\"",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 3, row 7; manual label: Middle Drop Target Bank \"U\". Drop-bank opto; normally open describes the comparator's matrix contact, not the beam. Observed VPX object SW23; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 3, row 7; manual label: Middle Drop Target Bank \"U\". Drop-bank opto; normally open describes the comparator's matrix contact, not the beam. switch.right-drop-target-2.sensor.1 has the table's coordinates; the part drawn on the manual's location drawing confirms them, and no photograph used here shows it.",
         "part_number": "p/o C-12559",
         "switch_type": "opto"
       },
@@ -1771,7 +1783,7 @@
       "label": "Middle Drop Target Bank \"E\"",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 3, row 8; manual label: Middle Drop Target Bank \"E\". Drop-bank opto; normally open describes the comparator's matrix contact, not the beam. Observed VPX object SW24; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 3, row 8; manual label: Middle Drop Target Bank \"E\". Drop-bank opto; normally open describes the comparator's matrix contact, not the beam. switch.right-drop-target-3.sensor.1 has the table's coordinates; the part drawn on the manual's location drawing confirms them, and no photograph used here shows it.",
         "part_number": "p/o C-12559",
         "switch_type": "opto"
       },
@@ -1843,7 +1855,7 @@
       "label": "Top Lane Left \"S\"",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 4, row 1; manual label: Top Lane Left \"S\". System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object SW25; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 4, row 1; manual label: Top Lane Left \"S\". System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1.",
         "part_number": "5647-12073-19",
         "switch_type": "leaf"
       },
@@ -1865,14 +1877,16 @@
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
                 "manual.bally.transporter-the-rescue.1989",
-                "drawing-callouts.transporter.1989"
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.217374,
-            "y": 0.114265
+            "x": 0.218,
+            "y": 0.113
           }
         ],
         "status": "validated"
@@ -1915,7 +1929,7 @@
       "label": "Top Lane Middle \"O\"",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 4, row 2; manual label: Top Lane Middle \"O\". System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object SW26; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 4, row 2; manual label: Top Lane Middle \"O\". System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1.",
         "part_number": "5647-12073-19",
         "switch_type": "leaf"
       },
@@ -1937,14 +1951,16 @@
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
                 "manual.bally.transporter-the-rescue.1989",
-                "drawing-callouts.transporter.1989"
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.322514,
-            "y": 0.123265
+            "x": 0.323,
+            "y": 0.123
           }
         ],
         "status": "validated"
@@ -1987,7 +2003,7 @@
       "label": "Top Lane Right \"S\"",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 4, row 3; manual label: Top Lane Right \"S\". System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object SW27; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 4, row 3; manual label: Top Lane Right \"S\". System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1.",
         "part_number": "5647-12073-19",
         "switch_type": "leaf"
       },
@@ -2009,14 +2025,16 @@
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
                 "manual.bally.transporter-the-rescue.1989",
-                "drawing-callouts.transporter.1989"
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
               "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.427452,
-            "y": 0.114798
+            "x": 0.427,
+            "y": 0.114
           }
         ],
         "status": "validated"
@@ -2161,7 +2179,7 @@
       "label": "Jet 10 Point",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 4, row 6; manual label: Jet 10 Point. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object SW30; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 4, row 6; manual label: Jet 10 Point. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1.",
         "part_number": "SW-1A-120",
         "switch_type": "leaf"
       },
@@ -2182,17 +2200,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.567393,
-            "y": 0.214863
+            "x": 0.487,
+            "y": 0.18
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -2232,7 +2253,7 @@
       "label": "Transport",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 4, row 7; manual label: Transport. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object SW31; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 4, row 7; manual label: Transport. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. switch.transporter-loop.sensor.1 stays observed: the switch sits on the raised path, one photograph shows it, and the leader of its callout is broken; the position is the table's.",
         "part_number": "p/o D-12766",
         "switch_type": "leaf"
       },
@@ -2354,7 +2375,7 @@
       "label": "Left (Orion) Lockup",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 5, row 1; manual label: Left (Orion) Lockup. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object SW33; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 5, row 1; manual label: Left (Orion) Lockup. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1.",
         "part_number": "5647-12073-19",
         "switch_type": "leaf"
       },
@@ -2375,17 +2396,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.65838,
-            "y": 0.174483
+            "x": 0.661,
+            "y": 0.174
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -2425,7 +2449,7 @@
       "label": "Right (Orion) Lockup",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 5, row 2; manual label: Right (Orion) Lockup. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object SW34; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 5, row 2; manual label: Right (Orion) Lockup. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1.",
         "part_number": "5647-12073-19",
         "switch_type": "leaf"
       },
@@ -2446,17 +2470,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.827929,
-            "y": 0.205346
+            "x": 0.831,
+            "y": 0.206
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -2496,7 +2523,7 @@
       "label": "Spinner",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 5, row 3; manual label: Spinner. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object SW35; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 5, row 3; manual label: Spinner. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. switch.spinner.sensor.1 has the table's coordinates; the part drawn on the manual's location drawing confirms them, and no photograph used here shows it.",
         "part_number": "5647-12133-08",
         "switch_type": "leaf"
       },
@@ -2517,9 +2544,10 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2527,7 +2555,7 @@
             "y": 0.358758
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -2618,7 +2646,7 @@
       "label": "Left Return",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 5, row 5; manual label: Left Return. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object SW37; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 5, row 5; manual label: Left Return. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1.",
         "part_number": "5647-12073-19",
         "switch_type": "leaf"
       },
@@ -2639,17 +2667,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.136388,
-            "y": 0.714139
+            "x": 0.136,
+            "y": 0.714
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -2740,7 +2771,7 @@
       "label": "Right Return",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 5, row 7; manual label: Right Return. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object SW39; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 5, row 7; manual label: Right Return. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1.",
         "part_number": "5647-12073-19",
         "switch_type": "leaf"
       },
@@ -2761,17 +2792,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.774823,
-            "y": 0.711945
+            "x": 0.775,
+            "y": 0.712
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -2811,7 +2845,7 @@
       "label": "Right Outlane",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 5, row 8; manual label: Right Outlane. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object SW40; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 5, row 8; manual label: Right Outlane. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1.",
         "part_number": "5647-12073-19",
         "switch_type": "leaf"
       },
@@ -2832,17 +2866,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.845678,
-            "y": 0.714058
+            "x": 0.846,
+            "y": 0.711
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -3810,7 +3847,7 @@
       "label": "Left Outlane",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 8, row 3; manual label: Left Outlane. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object SW59; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 8, row 3; manual label: Left Outlane. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. switch.lane-rollover.59.sensor.1 is extrapolated on the photographs: two boards agree within 0.0055; board-2-top: 0.0474 beyond its controls, 6 controls held out over 0.1014, worst error 0.0047; board-5-underside: 0.0462 beyond its controls, 5 controls held out over 0.1014, worst error 0.006.",
         "part_number": "5647-12073-19",
         "switch_type": "leaf"
       },
@@ -3831,17 +3868,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.063596,
-            "y": 0.783216
+            "x": 0.064,
+            "y": 0.783
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -3881,7 +3921,7 @@
       "label": "Left Jet",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 8, row 4; manual label: Left Jet. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object Bumper1; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 8, row 4; manual label: Left Jet. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. switch.pop-bumper-1-top.sensor.1 has the table's coordinates; the part drawn on the manual's location drawing confirms them, and no photograph used here shows it.",
         "part_number": "p/o C-12872",
         "switch_type": "leaf"
       },
@@ -3953,7 +3993,7 @@
       "label": "Right Jet",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 8, row 5; manual label: Right Jet. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object Bumper2; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 8, row 5; manual label: Right Jet. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. switch.pop-bumper-2-middle.sensor.1 has the table's coordinates; the part drawn on the manual's location drawing confirms them, and no photograph used here shows it.",
         "part_number": "p/o C-12872",
         "switch_type": "leaf"
       },
@@ -4025,7 +4065,7 @@
       "label": "Bottom Jet",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 8, row 6; manual label: Bottom Jet. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Observed VPX object Bumper3; walls use mean drag-point coordinates.",
+        "notes": "Matrix column 8, row 6; manual label: Bottom Jet. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. switch.pop-bumper-3-bottom.sensor.1 has the table's coordinates; the part drawn on the manual's location drawing confirms them, and no photograph used here shows it.",
         "part_number": "p/o C-12872",
         "switch_type": "leaf"
       },
@@ -4097,7 +4137,7 @@
       "label": "Left Slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 8, row 7; manual label: Left Slingshot. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Two physically separate actuating switches share this matrix address (manual B-12459 and B-12715). Observed VPX object LeftSlingShot; walls use mean drag-point coordinates. Two leaders mark the two physical sling actuating switches sharing this address; these points lie outside the controls hull and remain observed.",
+        "notes": "Matrix column 8, row 7; manual label: Left Slingshot. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Two physically separate actuating switches share this matrix address (manual B-12459 and B-12715).",
         "quantity": 2,
         "switch_type": "leaf"
       },
@@ -4118,14 +4158,15 @@
               "source_refs": [
                 "manual.bally.transporter-the-rescue.1989",
                 "drawing-callouts.transporter.1989",
-                "vpx-table.transporter-vpw-105"
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.199395,
-            "y": 0.678699
+            "x": 0.2,
+            "y": 0.678
           },
           {
             "id": "switch.left-slingshot.sensor.2",
@@ -4133,17 +4174,18 @@
               "source_refs": [
                 "manual.bally.transporter-the-rescue.1989",
                 "drawing-callouts.transporter.1989",
-                "vpx-table.transporter-vpw-105"
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.234959,
-            "y": 0.728473
+            "x": 0.233,
+            "y": 0.73
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -4183,7 +4225,7 @@
       "label": "Right Slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Matrix column 8, row 8; manual label: Right Slingshot. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Two physically separate actuating switches share this matrix address (manual B-12459 and B-12715). Observed VPX object RightSlingShot; walls use mean drag-point coordinates. Two leaders mark the two physical sling actuating switches sharing this address; these points lie outside the controls hull and remain observed.",
+        "notes": "Matrix column 8, row 8; manual label: Right Slingshot. System 11 reads the matrix uninverted with zero game inversion mask; script asserts active at 1. Two physically separate actuating switches share this matrix address (manual B-12459 and B-12715).",
         "quantity": 2,
         "switch_type": "leaf"
       },
@@ -4204,14 +4246,15 @@
               "source_refs": [
                 "manual.bally.transporter-the-rescue.1989",
                 "drawing-callouts.transporter.1989",
-                "vpx-table.transporter-vpw-105"
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.706963,
-            "y": 0.679924
+            "x": 0.708,
+            "y": 0.678
           },
           {
             "id": "switch.right-slingshot.sensor.2",
@@ -4219,17 +4262,18 @@
               "source_refs": [
                 "manual.bally.transporter-the-rescue.1989",
                 "drawing-callouts.transporter.1989",
-                "vpx-table.transporter-vpw-105"
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.681145,
-            "y": 0.729797
+            "x": 0.675,
+            "y": 0.729
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -5115,7 +5159,7 @@
       "kind": "coil",
       "label": "Outhole Kicker",
       "physical": {
-        "notes": "Manual Solenoid Table 01A: Outhole Kicker; type Switched; wire Vio-Brn; CPU 1P11-1 (Gry-Brn), shared 01A/C; playfield/cabinet 5J1-9; 5J4-9 (A); transistor Q33; part AE-23-800; quantity [blank]. Projected onto its own mechanism at VPX object Drain, not a measured coil centre.",
+        "notes": "Manual Solenoid Table 01A: Outhole Kicker; type Switched; wire Vio-Brn; CPU 1P11-1 (Gry-Brn), shared 01A/C; playfield/cabinet 5J1-9; 5J4-9 (A); transistor Q33; part AE-23-800; quantity [blank]. The position is the tip of the outhole switch lever, where the ball rests. device.outhole-drain-kick.effect.1 is extrapolated on the photographs: two boards agree within 0.0043; board-6-underside: 0.0521 beyond its controls, 7 controls held out over 0.1715, worst error 0.0133; board-5-underside: 0.0521 beyond its controls, 7 controls held out over 0.1843, worst error 0.0147.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -5135,17 +5179,19 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.548044,
-            "y": 0.945573
+            "x": 0.552,
+            "y": 0.947
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU and auxiliary power driver boards",
@@ -5190,7 +5236,7 @@
       "kind": "coil",
       "label": "Ball Eject (Shtr Lane Feeder)",
       "physical": {
-        "notes": "Manual Solenoid Table 02A: Ball Eject (Shtr Lane Feeder); type Switched; wire Vio-Red; CPU 1P11-3 (Gry-Red), shared 02A/C; playfield/cabinet 5J1-7; 5J4-8 (A); transistor Q25; part AE-23-800; quantity [blank]. Projected onto its own mechanism at VPX object BallRelease, not a measured coil centre.",
+        "notes": "Manual Solenoid Table 02A: Ball Eject (Shtr Lane Feeder); type Switched; wire Vio-Red; CPU 1P11-3 (Gry-Red), shared 02A/C; playfield/cabinet 5J1-7; 5J4-8 (A); transistor Q25; part AE-23-800; quantity [blank]. The position is that of the ball it feeds; the coil stands further to the right, under the shooter lane.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -5210,17 +5256,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.885068,
-            "y": 0.852846
+            "x": 0.868,
+            "y": 0.852
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU and auxiliary power driver boards",
@@ -5265,7 +5314,7 @@
       "kind": "coil",
       "label": "Left Drop Target Bank",
       "physical": {
-        "notes": "Manual Solenoid Table 03A: Left Drop Target Bank; type Switched; wire Vio-Orn; CPU 1P11-4 (Gry-Orn), shared 03A/C; playfield/cabinet 5J1-6; 5J4-7 (A); transistor Q32; part AE-23-800; quantity [blank]. Projected onto its own mechanism at VPX object SW20, not a measured coil centre.",
+        "notes": "Manual Solenoid Table 03A: Left Drop Target Bank; type Switched; wire Vio-Orn; CPU 1P11-4 (Gry-Orn), shared 03A/C; playfield/cabinet 5J1-6; 5J4-7 (A); transistor Q32; part AE-23-800; quantity [blank]. The position is the middle of the opening of the target bank.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -5285,17 +5334,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.115858,
-            "y": 0.470605
+            "x": 0.11,
+            "y": 0.471
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU and auxiliary power driver boards",
@@ -5340,7 +5392,7 @@
       "kind": "coil",
       "label": "Right Drop Target Bank",
       "physical": {
-        "notes": "Manual Solenoid Table 04A: Right Drop Target Bank; type Switched; wire Vio-Yel; CPU 1P11-5 (Gry-Yel), shared 04A/C; playfield/cabinet 5J1-5; 5J4-6 (A); transistor Q24; part AE-23-800; quantity [blank]. Projected onto its own mechanism at VPX object SW23, not a measured coil centre.",
+        "notes": "Manual Solenoid Table 04A: Right Drop Target Bank; type Switched; wire Vio-Yel; CPU 1P11-5 (Gry-Yel), shared 04A/C; playfield/cabinet 5J1-5; 5J4-6 (A); transistor Q24; part AE-23-800; quantity [blank]. The position is the middle of the opening of the target bank.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -5360,17 +5412,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.533897,
-            "y": 0.324246
+            "x": 0.537,
+            "y": 0.321
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU and auxiliary power driver boards",
@@ -5415,7 +5470,7 @@
       "kind": "coil",
       "label": "Left (Orion) Lockup",
       "physical": {
-        "notes": "Manual Solenoid Table 05A: Left (Orion) Lockup; type Switched; wire Vio-Grn; CPU 1P11-6 (Gry-Grn), shared 05A/C; playfield/cabinet 5J1-4; 5J4-5 (A); transistor Q31; part AE-23-800; quantity [blank]. Projected onto its own mechanism at VPX object LockLSol, not a measured coil centre.",
+        "notes": "Manual Solenoid Table 05A: Left (Orion) Lockup; type Switched; wire Vio-Grn; CPU 1P11-6 (Gry-Grn), shared 05A/C; playfield/cabinet 5J1-4; 5J4-5 (A); transistor Q31; part AE-23-800; quantity [blank]. The position is that of the locked ball; the coil lies on the upper level just in front of it. device.left-ball-lock.effect.1 is placed with switch.lane-rollover.sensor.1, a part of the same assembly.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -5435,17 +5490,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register",
+                "drawing-callouts.transporter.1989"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.660122,
-            "y": 0.212663
+            "x": 0.661,
+            "y": 0.174
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU and auxiliary power driver boards",
@@ -5490,7 +5548,7 @@
       "kind": "coil",
       "label": "Ball Popper",
       "physical": {
-        "notes": "Manual Solenoid Table 06A: Ball Popper; type Switched; wire Vio-Blu; CPU 1P11-7 (Gry-Blu), shared 06A/C; playfield/cabinet 5J1-3; 5J4-4 (A); transistor Q23; part AE-26-1200; quantity [blank]. The parts list prints AE-23-1200, whereas this table prints AE-26-1200. Projected onto its own mechanism at VPX object SW15, not a measured coil centre.",
+        "notes": "Manual Solenoid Table 06A: Ball Popper; type Switched; wire Vio-Blu; CPU 1P11-7 (Gry-Blu), shared 06A/C; playfield/cabinet 5J1-3; 5J4-4 (A); transistor Q23; part AE-26-1200; quantity [blank]. The parts list prints AE-23-1200, whereas this table prints AE-26-1200. The position is the hole of the popper. device.popper-saucer-kick.effect.1 is extrapolated on the photographs: two boards agree within 0.0015; board-1-top: 0.0498 beyond its controls, 13 controls held out over 0.1061, worst error 0.004; board-2-top: 0.0498 beyond its controls, 13 controls held out over 0.1061, worst error 0.0048.",
         "part_number": "AE-26-1200"
       },
       "provenance": {
@@ -5510,17 +5568,19 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.836255,
-            "y": 0.356852
+            "x": 0.837,
+            "y": 0.357
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU and auxiliary power driver boards",
@@ -5630,7 +5690,7 @@
       "kind": "coil",
       "label": "Right (Orion) Lockup",
       "physical": {
-        "notes": "Manual Solenoid Table 08A: Right (Orion) Lockup; type Switched; wire Vio-Gry; CPU 1P11-9 (Gry-Blk), shared 08A/C; playfield/cabinet 5J1-1; 5J4-2 (A); transistor Q22; part AE-23-800; quantity [blank]. Projected onto its own mechanism at VPX object LockRSol, not a measured coil centre.",
+        "notes": "Manual Solenoid Table 08A: Right (Orion) Lockup; type Switched; wire Vio-Gry; CPU 1P11-9 (Gry-Blk), shared 08A/C; playfield/cabinet 5J1-1; 5J4-2 (A); transistor Q22; part AE-23-800; quantity [blank]. The position is that of the locked ball; the coil lies on the upper level just in front of it. device.right-ball-lock.effect.1 is placed with switch.lane-rollover.34.sensor.1, a part of the same assembly.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -5650,17 +5710,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register",
+                "drawing-callouts.transporter.1989"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.829015,
-            "y": 0.244943
+            "x": 0.831,
+            "y": 0.206
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU and auxiliary power driver boards",
@@ -5705,14 +5768,15 @@
       "kind": "gi",
       "label": "Playfield G.I.",
       "physical": {
-        "notes": "Manual Solenoid Table 09: Playfield G.I.; type Controlled; wire Brn-Blk; CPU 1P12-1; playfield/cabinet 5J2-9; 5J6-9; 2J4-3; transistor Q17; part 5580-09555-01[4a]; quantity [blank]. Enabled output 9 turns the playfield GI off; de-energized output 9 turns it on (embedded SolGI). The table uses output 9 for both GI effects, simplifying factory wiring; 33 VPX bulb meshes are observed but physical count is unproved."
+        "notes": "Manual Solenoid Table 09: Playfield G.I.; type Controlled; wire Brn-Blk; CPU 1P12-1; playfield/cabinet 5J2-9; 5J6-9; 2J4-3; transistor Q17; part 5580-09555-01[4a]; quantity [blank]. Enabled output 9 turns the playfield GI off; de-energized output 9 turns it on (embedded SolGI). The table uses output 9 for both GI effects, simplifying factory wiring. Photographs show a real socket at each of the 33 places recorded here; whether the factory fitted more is not proved. device.gi-relay.emitter.3 is placed with switch.pop-bumper-3-bottom.sensor.1, a part of the same assembly. device.gi-relay.emitter.4 is placed with switch.pop-bumper-1-top.sensor.1, a part of the same assembly. device.gi-relay.emitter.5 is placed with switch.pop-bumper-2-middle.sensor.1, a part of the same assembly. device.gi-relay.emitter.13 stays observed: one photograph shows its bulb, from the side only; the position is the table's. device.gi-relay.emitter.23 is extrapolated on the photographs: two boards agree within 0.0018; board-1-top: 0.0064 beyond its controls, 2 controls held out over 0.1198, worst error 0.0017; board-4-underside: 0.0064 beyond its controls, 2 controls held out over 0.1198, worst error 0.0023. device.gi-relay.emitter.25 is extrapolated on the photographs: two boards agree within 0.0022; board-1-top: 0.0097 beyond its controls, 2 controls held out over 0.0462, worst error 0.0021; board-4-underside: 0.0097 beyond its controls, 2 controls held out over 0.0515, worst error 0.0026."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.transporter-the-rescue.1989",
           "pinmame.core.46e1a01a0f73",
           "vpx-script.transporter-vpw-105",
-          "runtime.transporter.l3-service"
+          "runtime.transporter.l3-service",
+          "runtime.transporter.l3-single-lamps"
         ],
         "status": "validated"
       },
@@ -5724,14 +5788,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.69264,
-            "y": 0.741666
+            "x": 0.694,
+            "y": 0.742
           },
           {
             "id": "device.gi-relay.emitter.2",
@@ -5739,14 +5805,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.214788,
-            "y": 0.741368
+            "x": 0.215,
+            "y": 0.742
           },
           {
             "id": "device.gi-relay.emitter.3",
@@ -5754,14 +5822,15 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.260938,
-            "y": 0.310024
+            "x": 0.261159,
+            "y": 0.309785
           },
           {
             "id": "device.gi-relay.emitter.4",
@@ -5769,14 +5838,15 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.177216,
-            "y": 0.216046
+            "x": 0.177558,
+            "y": 0.21532
           },
           {
             "id": "device.gi-relay.emitter.5",
@@ -5784,14 +5854,15 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.473057,
-            "y": 0.253902
+            "x": 0.472702,
+            "y": 0.25413
           },
           {
             "id": "device.gi-relay.emitter.6",
@@ -5799,14 +5870,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.955072,
-            "y": 0.022988
+            "x": 0.956,
+            "y": 0.038
           },
           {
             "id": "device.gi-relay.emitter.7",
@@ -5814,14 +5887,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.875445,
-            "y": 0.110364
+            "x": 0.865,
+            "y": 0.116
           },
           {
             "id": "device.gi-relay.emitter.8",
@@ -5829,14 +5904,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.707276,
-            "y": 0.101164
+            "x": 0.693,
+            "y": 0.107
           },
           {
             "id": "device.gi-relay.emitter.9",
@@ -5844,14 +5921,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.620336,
-            "y": 0.022988
+            "x": 0.618,
+            "y": 0.035
           },
           {
             "id": "device.gi-relay.emitter.10",
@@ -5859,14 +5938,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.876907,
-            "y": 0.181099
+            "x": 0.866,
+            "y": 0.171
           },
           {
             "id": "device.gi-relay.emitter.11",
@@ -5874,14 +5955,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.746807,
-            "y": 0.183542
+            "x": 0.745,
+            "y": 0.191
           },
           {
             "id": "device.gi-relay.emitter.12",
@@ -5889,14 +5972,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.79124,
-            "y": 0.022988
+            "x": 0.788,
+            "y": 0.035
           },
           {
             "id": "device.gi-relay.emitter.13",
@@ -5919,14 +6004,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-cameras"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.738855,
-            "y": 0.444503
+            "x": 0.77,
+            "y": 0.481
           },
           {
             "id": "device.gi-relay.emitter.15",
@@ -5934,14 +6021,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-cameras"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.748337,
-            "y": 0.401736
+            "x": 0.771,
+            "y": 0.44
           },
           {
             "id": "device.gi-relay.emitter.16",
@@ -5949,14 +6038,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.174525,
-            "y": 0.270925
+            "x": 0.172,
+            "y": 0.271
           },
           {
             "id": "device.gi-relay.emitter.17",
@@ -5964,14 +6055,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.215112,
-            "y": 0.803237
+            "x": 0.216,
+            "y": 0.803
           },
           {
             "id": "device.gi-relay.emitter.18",
@@ -5979,14 +6072,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.152813,
-            "y": 0.781079
+            "x": 0.153,
+            "y": 0.781
           },
           {
             "id": "device.gi-relay.emitter.19",
@@ -5994,14 +6089,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.68884,
-            "y": 0.803911
+            "x": 0.688,
+            "y": 0.805
           },
           {
             "id": "device.gi-relay.emitter.20",
@@ -6009,14 +6106,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.751139,
-            "y": 0.781753
+            "x": 0.753,
+            "y": 0.783
           },
           {
             "id": "device.gi-relay.emitter.21",
@@ -6024,14 +6123,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.835936,
-            "y": 0.60282
+            "x": 0.835,
+            "y": 0.603
           },
           {
             "id": "device.gi-relay.emitter.22",
@@ -6039,14 +6140,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.072225,
-            "y": 0.45163
+            "x": 0.072,
+            "y": 0.452
           },
           {
             "id": "device.gi-relay.emitter.23",
@@ -6054,14 +6157,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.045439,
-            "y": 0.314619
+            "x": 0.047,
+            "y": 0.315
           },
           {
             "id": "device.gi-relay.emitter.24",
@@ -6069,14 +6174,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.060579,
-            "y": 0.48083
+            "x": 0.061,
+            "y": 0.481
           },
           {
             "id": "device.gi-relay.emitter.25",
@@ -6084,14 +6191,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.046021,
-            "y": 0.565338
+            "x": 0.046,
+            "y": 0.565
           },
           {
             "id": "device.gi-relay.emitter.26",
@@ -6099,14 +6208,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.600783,
-            "y": 0.308656
+            "x": 0.601,
+            "y": 0.309
           },
           {
             "id": "device.gi-relay.emitter.27",
@@ -6114,14 +6225,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.549733,
-            "y": 0.295054
+            "x": 0.551,
+            "y": 0.295
           },
           {
             "id": "device.gi-relay.emitter.28",
@@ -6129,14 +6242,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.54033,
-            "y": 0.196602
+            "x": 0.54,
+            "y": 0.197
           },
           {
             "id": "device.gi-relay.emitter.29",
@@ -6144,14 +6259,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.54033,
-            "y": 0.145432
+            "x": 0.54,
+            "y": 0.146
           },
           {
             "id": "device.gi-relay.emitter.30",
@@ -6159,14 +6276,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.165818,
-            "y": 0.111739
+            "x": 0.165,
+            "y": 0.112
           },
           {
             "id": "device.gi-relay.emitter.31",
@@ -6174,14 +6293,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.374394,
-            "y": 0.120951
+            "x": 0.374,
+            "y": 0.121
           },
           {
             "id": "device.gi-relay.emitter.32",
@@ -6189,14 +6310,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.479478,
-            "y": 0.112507
+            "x": 0.479,
+            "y": 0.113
           },
           {
             "id": "device.gi-relay.emitter.33",
@@ -6204,14 +6327,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.269602,
-            "y": 0.120506
+            "x": 0.27,
+            "y": 0.121
           }
         ],
         "status": "observed"
@@ -6255,7 +6380,7 @@
       "kind": "coil",
       "label": "Top Flipper Gate",
       "physical": {
-        "notes": "Manual Solenoid Table 10: Top Flipper Gate; type Controlled; wire Brn-Red; CPU 1P12-2; playfield/cabinet 5J2-8; 5J6-8; 2J4-5; transistor Q9; part SM2-35-4000-DC; quantity [blank]. The parts list prints SM2-35-4001-DC, whereas this table prints SM2-35-4000-DC. Projected onto its own mechanism at VPX object GateSol10, not a measured coil centre.",
+        "notes": "Manual Solenoid Table 10: Top Flipper Gate; type Controlled; wire Brn-Red; CPU 1P12-2; playfield/cabinet 5J2-8; 5J6-8; 2J4-5; transistor Q9; part SM2-35-4000-DC; quantity [blank]. The parts list prints SM2-35-4001-DC, whereas this table prints SM2-35-4000-DC. The position is the solenoid under the board, whose pin works the gate above. device.gate-open.effect.1 is extrapolated on the photographs: two boards agree within 0.0163; board-6-underside: 0.1031 beyond its controls, 10 controls held out over 0.2133, worst error 0.0105; board-4-underside: 0.162 beyond its controls, 14 controls held out over 0.3326, worst error 0.0141.",
         "part_number": "SM2-35-4000-DC"
       },
       "provenance": {
@@ -6275,17 +6400,19 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.934436,
-            "y": 0.400605
+            "x": 0.889,
+            "y": 0.431
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU and auxiliary power driver boards",
@@ -6326,7 +6453,7 @@
       "kind": "flasher",
       "label": "Turn 1 Flasher",
       "physical": {
-        "notes": "Manual Solenoid Table 11: Turn 1 Flasher; type Controlled; wire Brn-Orn; CPU 1P12-4; playfield/cabinet 5J2-6; 5J6-7; 2J4-6; transistor Q16; part #906/#89 flashlamps; quantity 1p,1i. Manual prints one playfield and one insert-board flashlamp; quantity includes both locations. Playfield bulbs are placed on their own modelled dome axes or show_bulb_mesh Light centres; insert-board bulbs remain cabinet devices.",
+        "notes": "Manual Solenoid Table 11: Turn 1 Flasher; type Controlled; wire Brn-Orn; CPU 1P12-4; playfield/cabinet 5J2-6; 5J6-7; 2J4-6; transistor Q16; part #906/#89 flashlamps; quantity 1p,1i. Manual prints one playfield and one insert-board flashlamp; quantity includes both locations. device.turn-1-flasher.emitter.1 stays observed: the dome stands on the clear dish just outside the controls of the photographs that show it, and the end of its leader on the drawing is uncertain; the position is the table's.",
         "quantity": 2
       },
       "provenance": {
@@ -6494,7 +6621,7 @@
       "kind": "coil",
       "label": "Left Outlane Kicker",
       "physical": {
-        "notes": "Manual Solenoid Table 14: Left Outlane Kicker; type Controlled; wire Brn-Blu; CPU 1P12-7; playfield/cabinet 5J2-4; 5J6-3; transistor Q7; part AE-23-800; quantity [blank]. Projected onto its own mechanism at VPX object KickBack, not a measured coil centre.",
+        "notes": "Manual Solenoid Table 14: Left Outlane Kicker; type Controlled; wire Brn-Blu; CPU 1P12-7; playfield/cabinet 5J2-4; 5J6-3; transistor Q7; part AE-23-800; quantity [blank]. The position is that of the mechanism that the coil works. device.auto-fire-kickback.effect.1 stays observed: the leader of its callout ends beside the slot of the outer lane, the drawing does not show the kicker there, and no photograph shows it; the position is the table's.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -6565,7 +6692,7 @@
       "kind": "flasher",
       "label": "Turn 2 Flasher",
       "physical": {
-        "notes": "Manual Solenoid Table 15: Turn 2 Flasher; type Controlled; wire Brn-Vio; CPU 1P12-8; playfield/cabinet 5J5-2; 5J6-2; transistor Q14; part #906/#89 flashlamps; quantity 1p,1i. Manual prints one playfield and one insert-board flashlamp; quantity includes both locations. Playfield bulbs are placed on their own modelled dome axes or show_bulb_mesh Light centres; insert-board bulbs remain cabinet devices.",
+        "notes": "Manual Solenoid Table 15: Turn 2 Flasher; type Controlled; wire Brn-Vio; CPU 1P12-8; playfield/cabinet 5J5-2; 5J6-2; transistor Q14; part #906/#89 flashlamps; quantity 1p,1i. Manual prints one playfield and one insert-board flashlamp; quantity includes both locations. device.turn-2-flasher.emitter.1 stays observed: the dome stands on the clear dish just outside the controls of the photographs that show it, and its number on the drawing has no leader; the position is the table's.",
         "quantity": 2
       },
       "provenance": {
@@ -6636,7 +6763,7 @@
       "kind": "flasher",
       "label": "Turn 3 Flasher",
       "physical": {
-        "notes": "Manual Solenoid Table 16: Turn 3 Flasher; type Controlled; wire Brn-Gry; CPU 1P12-9; playfield/cabinet 5J2-1; 5J6-1; transistor Q6; part #906/#89 flashlamps; quantity 1p,1i. Manual prints one playfield and one insert-board flashlamp; quantity includes both locations. Playfield bulbs are placed on their own modelled dome axes or show_bulb_mesh Light centres; insert-board bulbs remain cabinet devices.",
+        "notes": "Manual Solenoid Table 16: Turn 3 Flasher; type Controlled; wire Brn-Gry; CPU 1P12-9; playfield/cabinet 5J2-1; 5J6-1; transistor Q6; part #906/#89 flashlamps; quantity 1p,1i. Manual prints one playfield and one insert-board flashlamp; quantity includes both locations.",
         "quantity": 2
       },
       "provenance": {
@@ -6656,17 +6783,19 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-cameras"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.291295,
-            "y": 0.321853
+            "x": 0.296,
+            "y": 0.328
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU and auxiliary power driver boards",
@@ -6695,7 +6824,7 @@
       "kind": "coil",
       "label": "Left Thumper Bumper",
       "physical": {
-        "notes": "Manual Solenoid Table 17: Left Thumper Bumper; type Special #1; wire Blu-Brn; CPU 1P10-7; playfield/cabinet 5J3-7; 5J7-7; transistor Q75; part AE-23-800; quantity [blank]. Projected onto its own mechanism at VPX object Bumper1, not a measured coil centre.",
+        "notes": "Manual Solenoid Table 17: Left Thumper Bumper; type Special #1; wire Blu-Brn; CPU 1P10-7; playfield/cabinet 5J3-7; 5J7-7; transistor Q75; part AE-23-800; quantity [blank]. The position is that of the mechanism that the coil works. device.solenoid-17.effect.1 is placed with switch.pop-bumper-1-top.sensor.1, a part of the same assembly.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -6715,9 +6844,10 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6725,7 +6855,7 @@
             "y": 0.21532
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU and auxiliary power driver boards",
@@ -6754,7 +6884,7 @@
       "kind": "coil",
       "label": "Left Slingshot Kicker",
       "physical": {
-        "notes": "Manual Solenoid Table 18: Left Slingshot Kicker; type Special #2; wire Blu-Red; CPU 1P19-4; playfield/cabinet 5J3-6; 5J7-6; transistor Q71; part AE-26-1500; quantity [blank]. Projected onto its own mechanism at VPX object LeftSlingShot, not a measured coil centre.",
+        "notes": "Manual Solenoid Table 18: Left Slingshot Kicker; type Special #2; wire Blu-Red; CPU 1P19-4; playfield/cabinet 5J3-6; 5J7-6; transistor Q71; part AE-26-1500; quantity [blank]. The position is the opening of the slingshot's arm.",
         "part_number": "AE-26-1500"
       },
       "provenance": {
@@ -6774,17 +6904,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.226258,
-            "y": 0.70322
+            "x": 0.21,
+            "y": 0.704
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU and auxiliary power driver boards",
@@ -6813,7 +6946,7 @@
       "kind": "coil",
       "label": "Right Thumper Bumper",
       "physical": {
-        "notes": "Manual Solenoid Table 19: Right Thumper Bumper; type Special #3; wire Blu-Orn; CPU 1P19-3; playfield/cabinet 5J3-3; 5J7-3; transistor Q73; part AE-23-800; quantity [blank]. Projected onto its own mechanism at VPX object Bumper2, not a measured coil centre.",
+        "notes": "Manual Solenoid Table 19: Right Thumper Bumper; type Special #3; wire Blu-Orn; CPU 1P19-3; playfield/cabinet 5J3-3; 5J7-3; transistor Q73; part AE-23-800; quantity [blank]. The position is that of the mechanism that the coil works. device.solenoid-19.effect.1 is placed with switch.pop-bumper-2-middle.sensor.1, a part of the same assembly.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -6833,9 +6966,10 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6843,7 +6977,7 @@
             "y": 0.25413
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU and auxiliary power driver boards",
@@ -6872,7 +7006,7 @@
       "kind": "coil",
       "label": "Right Slingshot Kicker",
       "physical": {
-        "notes": "Manual Solenoid Table 20: Right Slingshot Kicker; type Special #4; wire Blu-Yel; CPU 1P19-6; playfield/cabinet 5J3-4; 5J7-5; transistor Q69; part AE-26-1500; quantity [blank]. Projected onto its own mechanism at VPX object RightSlingShot, not a measured coil centre.",
+        "notes": "Manual Solenoid Table 20: Right Slingshot Kicker; type Special #4; wire Blu-Yel; CPU 1P19-6; playfield/cabinet 5J3-4; 5J7-5; transistor Q69; part AE-26-1500; quantity [blank]. The position is the opening of the slingshot's arm.",
         "part_number": "AE-26-1500"
       },
       "provenance": {
@@ -6892,17 +7026,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.681157,
-            "y": 0.704417
+            "x": 0.699,
+            "y": 0.704
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU and auxiliary power driver boards",
@@ -6931,7 +7068,7 @@
       "kind": "coil",
       "label": "Bottom Thumper Bumper",
       "physical": {
-        "notes": "Manual Solenoid Table 21: Bottom Thumper Bumper; type Special #5; wire Blu-Grn; CPU 1P19-8; playfield/cabinet 5J3-2; 5J7-2; transistor Q77; part AE-23-800; quantity [blank]. Projected onto its own mechanism at VPX object Bumper3, not a measured coil centre.",
+        "notes": "Manual Solenoid Table 21: Bottom Thumper Bumper; type Special #5; wire Blu-Grn; CPU 1P19-8; playfield/cabinet 5J3-2; 5J7-2; transistor Q77; part AE-23-800; quantity [blank]. The position is that of the mechanism that the coil works. device.solenoid-21.effect.1 is placed with switch.pop-bumper-3-bottom.sensor.1, a part of the same assembly.",
         "part_number": "AE-23-800"
       },
       "provenance": {
@@ -6951,9 +7088,10 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6961,7 +7099,7 @@
             "y": 0.309785
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU and auxiliary power driver boards",
@@ -6990,14 +7128,15 @@
       "kind": "gi",
       "label": "Backbox G.I.",
       "physical": {
-        "notes": "Manual Solenoid Table 22: Backbox G.I.; type Special #6; wire Blu-Blk; CPU 1P19-9; playfield/cabinet 5J3-1; 5J7-1; transistor Q79; part 5530-09555-01[4b]; quantity [blank]. The parts list prints 5580-09555-01 where this table prints 5530-09555-01; both identify the same insert-board GI relay. Its lamp-on/off polarity is unestablished: the retained script has no separate output 22 callback, and the manual identifies the relay coil without showing its GI load contacts. Do not infer polarity from output 9."
+        "notes": "Manual Solenoid Table 22: Backbox G.I.; type Special #6; wire Blu-Blk; CPU 1P19-9; playfield/cabinet 5J3-1; 5J7-1; transistor Q79; part 5530-09555-01[4b]; quantity [blank]. The parts list prints 5580-09555-01 where this table prints 5530-09555-01; both identify the same insert-board GI relay. Enabled output 22 turns the insert-board GI off; released, it leaves it lit. The manual says that the General Illumination lamps stay lit steadily during the All Lamps test (PDF 38), and the ROM keeps output 22 released through that test."
       },
       "provenance": {
         "source_refs": [
           "manual.bally.transporter-the-rescue.1989",
           "pinmame.core.46e1a01a0f73",
           "vpx-script.transporter-vpw-105",
-          "runtime.transporter.l3-service"
+          "runtime.transporter.l3-service",
+          "runtime.transporter.l3-single-lamps"
         ],
         "status": "validated"
       },
@@ -7144,7 +7283,7 @@
       "kind": "flasher",
       "label": "Playfield 2X Flasher",
       "physical": {
-        "notes": "Manual Solenoid Table 01C: Playfield 2X Flasher; type Switched; wire Blk-Brn; CPU shared 01A/C; playfield/cabinet 5J5-9 (C); transistor Q33; part #906 flashlamp; quantity 1p. Factory flasher leader endpoint on its own 2X lamp symbol, measured on this drawing rather than the script glow.",
+        "notes": "Manual Solenoid Table 01C: Playfield 2X Flasher; type Switched; wire Blk-Brn; CPU shared 01A/C; playfield/cabinet 5J5-9 (C); transistor Q33; part #906 flashlamp; quantity 1p.",
         "quantity": 1
       },
       "provenance": {
@@ -7164,17 +7303,18 @@
               "source_refs": [
                 "manual.bally.transporter-the-rescue.1989",
                 "drawing-callouts.transporter.1989",
-                "vpx-table.transporter-vpw-105"
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.356327,
-            "y": 0.776783
+            "x": 0.359,
+            "y": 0.787
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU and auxiliary power driver boards",
@@ -7215,7 +7355,7 @@
       "kind": "flasher",
       "label": "Bridge Flasher",
       "physical": {
-        "notes": "Manual Solenoid Table 02C: Bridge Flasher; type Switched; wire Blk-Red; CPU shared 02A/C; playfield/cabinet 5J5-8 (C); transistor Q25; part #906 flashlamp; quantity 1p. Playfield bulbs are placed on their own modelled dome axes or show_bulb_mesh Light centres; insert-board bulbs remain cabinet devices.",
+        "notes": "Manual Solenoid Table 02C: Bridge Flasher; type Switched; wire Blk-Red; CPU shared 02A/C; playfield/cabinet 5J5-8 (C); transistor Q25; part #906 flashlamp; quantity 1p.",
         "quantity": 1
       },
       "provenance": {
@@ -7235,17 +7375,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-cameras"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.24967,
-            "y": 0.407276
+            "x": 0.266,
+            "y": 0.412
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU and auxiliary power driver boards",
@@ -7286,7 +7429,7 @@
       "kind": "flasher",
       "label": "Top Left Flashers",
       "physical": {
-        "notes": "Manual Solenoid Table 03C: Top Left Flashers; type Switched; wire Blk-Orn; CPU shared 03A/C; playfield/cabinet 5J5-7 (C); transistor Q32; part #906 flashlamp; quantity 2p. Manual prints two playfield flashlamps. Playfield bulbs are placed on their own modelled dome axes or show_bulb_mesh Light centres; insert-board bulbs remain cabinet devices. Rear-panel domes project to y=0: raw y=-6.3529983 and -6.4993663 VPU, factory drawing 03C on the rear rail and physical photographs.",
+        "notes": "Manual Solenoid Table 03C: Top Left Flashers; type Switched; wire Blk-Orn; CPU shared 03A/C; playfield/cabinet 5J5-7 (C); transistor Q32; part #906 flashlamp; quantity 2p. Manual prints two playfield flashlamps. The two red domes stand on the upright panel at the rear edge, so their y is 0. device.top-left-flasher.emitter.2 stays observed: two photographs of one machine and one photograph each of two others agree on it, but no second machine shows it on two photographs of its own.",
         "quantity": 2
       },
       "provenance": {
@@ -7306,13 +7449,15 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-cameras"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.206377,
+            "x": 0.215,
             "y": 0.0
           },
           {
@@ -7321,13 +7466,15 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-cameras"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.403122,
+            "x": 0.419,
             "y": 0.0
           }
         ],
@@ -7372,7 +7519,7 @@
       "kind": "flasher",
       "label": "Jet Flashers",
       "physical": {
-        "notes": "Manual Solenoid Table 04C: Jet Flashers; type Switched; wire Blk-Yel; CPU shared 04A/C; playfield/cabinet 5J5-6 (C); transistor Q24; part #906 flashlamp; quantity 2p. Manual prints two playfield flashlamps. Playfield bulbs are placed on their own modelled dome axes or show_bulb_mesh Light centres; insert-board bulbs remain cabinet devices.",
+        "notes": "Manual Solenoid Table 04C: Jet Flashers; type Switched; wire Blk-Yel; CPU shared 04A/C; playfield/cabinet 5J5-6 (C); transistor Q24; part #906 flashlamp; quantity 2p. Manual prints two playfield flashlamps. device.jet-flasher.emitter.2 is extrapolated on the photographs: two boards agree within 0.0005; board-1-top: 0.0025 beyond its controls, 2 controls held out over 0.0526, worst error 0.0018; board-2-top: 0.0025 beyond its controls, 2 controls held out over 0.0526, worst error 0.0033.",
         "quantity": 2
       },
       "provenance": {
@@ -7392,14 +7539,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.074684,
-            "y": 0.169321
+            "x": 0.078,
+            "y": 0.171
           },
           {
             "id": "device.jet-flasher.emitter.2",
@@ -7407,17 +7556,19 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.580969,
-            "y": 0.171174
+            "x": 0.582,
+            "y": 0.171
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU and auxiliary power driver boards",
@@ -7458,7 +7609,7 @@
       "kind": "flasher",
       "label": "Ball Lock Flashers",
       "physical": {
-        "notes": "Manual Solenoid Table 05C: Ball Lock Flashers; type Switched; wire Blk-Grn; CPU shared 05A/C; playfield/cabinet 5J4-5 (C); transistor Q31; part #906/#89 flashlamps; quantity 1p,1i. Manual prints one playfield and one insert-board flashlamp; quantity includes both locations.",
+        "notes": "Manual Solenoid Table 05C: Ball Lock Flashers; type Switched; wire Blk-Grn; CPU shared 05A/C; playfield/cabinet 5J4-5 (C); transistor Q31; part #906/#89 flashlamps; quantity 1p,1i. Manual prints one playfield and one insert-board flashlamp; quantity includes both locations. device.ball-lock-flasher.emitter.1 is the middle of the places on three machines: (0.723, 0.284), (0.748, 0.28), (0.765, 0.287). device.ball-lock-flasher.emitter.1 stays observed: the lamp hangs on a bent bracket, and the photographs of three machines show its bulb at different places.",
         "quantity": 2
       },
       "provenance": {
@@ -7469,6 +7620,26 @@
           "runtime.transporter.l3-service"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.ball-lock-flasher.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.745,
+            "y": 0.284
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "CPU and auxiliary power driver boards",
@@ -7521,6 +7692,27 @@
         ],
         "status": "validated"
       },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.single-standup-flasher.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.313,
+            "y": 0.394
+          }
+        ],
+        "status": "validated"
+      },
       "wiring": {
         "board": "CPU and auxiliary power driver boards",
         "drive_connection": "5J5-4 (C)",
@@ -7560,7 +7752,7 @@
       "kind": "flasher",
       "label": "Ball Popper Flashers",
       "physical": {
-        "notes": "Manual Solenoid Table 07C: Ball Popper Flashers; type Switched; wire Blk-Vio; CPU shared 07A/C; playfield/cabinet 5J5-3 (C); transistor Q30; part #906/#89 flashlamps; quantity 1p,1i. Manual prints one playfield and one insert-board flashlamp; quantity includes both locations.",
+        "notes": "Manual Solenoid Table 07C: Ball Popper Flashers; type Switched; wire Blk-Vio; CPU shared 07A/C; playfield/cabinet 5J5-3 (C); transistor Q30; part #906/#89 flashlamps; quantity 1p,1i. Manual prints one playfield and one insert-board flashlamp; quantity includes both locations. device.ball-popper-flasher.emitter.1 is extrapolated on the photographs: two boards agree within 0.0035; board-6-underside: 0 beyond its controls, largest leave-one-out error 0.0119; board-3-underside-middle: 0.0421 beyond its controls, 2 controls held out over 0.1635, worst error 0.0023.",
         "quantity": 2
       },
       "provenance": {
@@ -7569,6 +7761,26 @@
           "pinmame.core.46e1a01a0f73",
           "vpx-script.transporter-vpw-105",
           "runtime.transporter.l3-service"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.ball-popper-flasher.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.785,
+            "y": 0.467
+          }
         ],
         "status": "validated"
       },
@@ -7611,7 +7823,7 @@
       "kind": "flasher",
       "label": "Playfield 3X Flasher",
       "physical": {
-        "notes": "Manual Solenoid Table 08C: Playfield 3X Flasher; type Switched; wire Blk-Gry; CPU shared 08A/C; playfield/cabinet 5J5-2 (C); transistor Q22; part #906 flashlamp; quantity 1p. Factory flasher leader endpoint on its own 3X lamp symbol, measured on this drawing rather than the script glow.",
+        "notes": "Manual Solenoid Table 08C: Playfield 3X Flasher; type Switched; wire Blk-Gry; CPU shared 08A/C; playfield/cabinet 5J5-2 (C); transistor Q22; part #906 flashlamp; quantity 1p.",
         "quantity": 1
       },
       "provenance": {
@@ -7631,17 +7843,18 @@
               "source_refs": [
                 "manual.bally.transporter-the-rescue.1989",
                 "drawing-callouts.transporter.1989",
-                "vpx-table.transporter-vpw-105"
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.573108,
-            "y": 0.778067
+            "x": 0.551,
+            "y": 0.789
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU and auxiliary power driver boards",
@@ -8448,7 +8661,7 @@
       "kind": "lamp",
       "label": "Shoot Again",
       "physical": {
-        "notes": "Manual lamp matrix column 1, row 1; literal cell Shoot Again. Physical socket-base axis observed on the unique six-socket board in IPDB photo 55768, with manual/VPX topology identifying its lamp. Affine photo fit is approximate and remains observed.",
+        "notes": "Manual lamp matrix column 1, row 1; literal cell Shoot Again.",
         "quantity": 1
       },
       "provenance": {
@@ -8465,20 +8678,22 @@
             "id": "lamp.lamp-1.emitter.1",
             "provenance": {
               "source_refs": [
-                "photo.transporter.underplayfield",
-                "manual.bally.transporter-the-rescue.1989",
+                "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "vpx-table.transporter-vpw-105"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.4652,
-            "y": 0.6293
+            "x": 0.454,
+            "y": 0.629
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -8522,7 +8737,7 @@
       "kind": "lamp",
       "label": "Left Lock Status",
       "physical": {
-        "notes": "Manual lamp matrix column 1, row 2; literal cell Left Lock Status. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 1, row 2; literal cell Left Lock Status.",
         "quantity": 1
       },
       "provenance": {
@@ -8541,17 +8756,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.695447,
-            "y": 0.06889
+            "x": 0.695,
+            "y": 0.069
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -8595,7 +8813,7 @@
       "kind": "lamp",
       "label": "Right Lock Status",
       "physical": {
-        "notes": "Manual lamp matrix column 1, row 3; literal cell Right Lock Status. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 1, row 3; literal cell Right Lock Status.",
         "quantity": 1
       },
       "provenance": {
@@ -8614,17 +8832,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.874533,
-            "y": 0.069472
+            "x": 0.874,
+            "y": 0.069
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -8668,7 +8889,7 @@
       "kind": "lamp",
       "label": "Center 50K",
       "physical": {
-        "notes": "Manual lamp matrix column 1, row 4; literal cell Center 50K. Physical socket-base axis observed on the unique six-socket board in IPDB photo 55768, with manual/VPX topology identifying its lamp. Affine photo fit is approximate and remains observed.",
+        "notes": "Manual lamp matrix column 1, row 4; literal cell Center 50K.",
         "quantity": 1
       },
       "provenance": {
@@ -8685,20 +8906,22 @@
             "id": "lamp.lamp-4.emitter.1",
             "provenance": {
               "source_refs": [
-                "photo.transporter.underplayfield",
-                "manual.bally.transporter-the-rescue.1989",
+                "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "vpx-table.transporter-vpw-105"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.3237,
-            "y": 0.6115
+            "x": 0.324,
+            "y": 0.614
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -8742,7 +8965,7 @@
       "kind": "lamp",
       "label": "Center 100K",
       "physical": {
-        "notes": "Manual lamp matrix column 1, row 5; literal cell Center 100K. Physical socket-base axis observed on the unique six-socket board in IPDB photo 55768, with manual/VPX topology identifying its lamp. Affine photo fit is approximate and remains observed.",
+        "notes": "Manual lamp matrix column 1, row 5; literal cell Center 100K.",
         "quantity": 1
       },
       "provenance": {
@@ -8759,20 +8982,22 @@
             "id": "lamp.lamp-5.emitter.1",
             "provenance": {
               "source_refs": [
-                "photo.transporter.underplayfield",
-                "manual.bally.transporter-the-rescue.1989",
+                "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "vpx-table.transporter-vpw-105"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.3929,
-            "y": 0.5982
+            "x": 0.385,
+            "y": 0.598
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -8816,7 +9041,7 @@
       "kind": "lamp",
       "label": "Center 150K",
       "physical": {
-        "notes": "Manual lamp matrix column 1, row 6; literal cell Center 150K. Physical socket-base axis observed on the unique six-socket board in IPDB photo 55768, with manual/VPX topology identifying its lamp. Affine photo fit is approximate and remains observed.",
+        "notes": "Manual lamp matrix column 1, row 6; literal cell Center 150K.",
         "quantity": 1
       },
       "provenance": {
@@ -8833,20 +9058,22 @@
             "id": "lamp.lamp-6.emitter.1",
             "provenance": {
               "source_refs": [
-                "photo.transporter.underplayfield",
-                "manual.bally.transporter-the-rescue.1989",
+                "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "vpx-table.transporter-vpw-105"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.4656,
-            "y": 0.5951
+            "x": 0.455,
+            "y": 0.592
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -8890,7 +9117,7 @@
       "kind": "lamp",
       "label": "Center 200K",
       "physical": {
-        "notes": "Manual lamp matrix column 1, row 7; literal cell Center 200K. Physical socket-base axis observed on the unique six-socket board in IPDB photo 55768, with manual/VPX topology identifying its lamp. Affine photo fit is approximate and remains observed.",
+        "notes": "Manual lamp matrix column 1, row 7; literal cell Center 200K.",
         "quantity": 1
       },
       "provenance": {
@@ -8907,20 +9134,22 @@
             "id": "lamp.lamp-7.emitter.1",
             "provenance": {
               "source_refs": [
-                "photo.transporter.underplayfield",
-                "manual.bally.transporter-the-rescue.1989",
+                "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "vpx-table.transporter-vpw-105"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.5358,
-            "y": 0.5997
+            "x": 0.523,
+            "y": 0.599
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -8964,7 +9193,7 @@
       "kind": "lamp",
       "label": "Center 250K",
       "physical": {
-        "notes": "Manual lamp matrix column 1, row 8; literal cell Center 250K. Physical socket-base axis observed on the unique six-socket board in IPDB photo 55768, with manual/VPX topology identifying its lamp. Affine photo fit is approximate and remains observed.",
+        "notes": "Manual lamp matrix column 1, row 8; literal cell Center 250K.",
         "quantity": 1
       },
       "provenance": {
@@ -8981,20 +9210,22 @@
             "id": "lamp.lamp-8.emitter.1",
             "provenance": {
               "source_refs": [
-                "photo.transporter.underplayfield",
-                "manual.bally.transporter-the-rescue.1989",
+                "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "vpx-table.transporter-vpw-105"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.6035,
-            "y": 0.6145
+            "x": 0.586,
+            "y": 0.613
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -9038,7 +9269,7 @@
       "kind": "lamp",
       "label": "Bonus 2X",
       "physical": {
-        "notes": "Manual lamp matrix column 2, row 1; literal cell Bonus 2X. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 2, row 1; literal cell Bonus 2X.",
         "quantity": 1
       },
       "provenance": {
@@ -9057,17 +9288,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.35241,
-            "y": 0.726072
+            "x": 0.353,
+            "y": 0.725
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -9107,7 +9341,7 @@
       "kind": "lamp",
       "label": "Bonus 3X",
       "physical": {
-        "notes": "Manual lamp matrix column 2, row 2; literal cell Bonus 3X. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 2, row 2; literal cell Bonus 3X.",
         "quantity": 1
       },
       "provenance": {
@@ -9126,17 +9360,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.418451,
-            "y": 0.734803
+            "x": 0.419,
+            "y": 0.734
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -9176,7 +9413,7 @@
       "kind": "lamp",
       "label": "Bonus 4X",
       "physical": {
-        "notes": "Manual lamp matrix column 2, row 3; literal cell Bonus 4X. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 2, row 3; literal cell Bonus 4X.",
         "quantity": 1
       },
       "provenance": {
@@ -9195,17 +9432,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.494883,
-            "y": 0.734137
+            "x": 0.495,
+            "y": 0.733
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -9245,7 +9485,7 @@
       "kind": "lamp",
       "label": "Bonus 5X",
       "physical": {
-        "notes": "Manual lamp matrix column 2, row 4; literal cell Bonus 5X. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 2, row 4; literal cell Bonus 5X.",
         "quantity": 1
       },
       "provenance": {
@@ -9264,17 +9504,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.560179,
-            "y": 0.72322
+            "x": 0.56,
+            "y": 0.722
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -9314,7 +9557,7 @@
       "kind": "lamp",
       "label": "Playfield 2X",
       "physical": {
-        "notes": "Manual lamp matrix column 2, row 5; literal cell Playfield 2X **. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 2, row 5; literal cell Playfield 2X **. lamp.lamp-13.emitter.2 stays observed: only one photograph shows this socket free of its wires.",
         "quantity": 2
       },
       "provenance": {
@@ -9333,14 +9576,17 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.323868,
-            "y": 0.777349
+            "x": 0.319,
+            "y": 0.772
           },
           {
             "id": "lamp.lamp-13.emitter.2",
@@ -9348,17 +9594,19 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.378406,
-            "y": 0.785404
+            "x": 0.411,
+            "y": 0.778
           }
         ],
-        "status": "candidate"
+        "status": "observed"
       },
       "wiring": {
         "board": "CPU board",
@@ -9398,7 +9646,7 @@
       "kind": "lamp",
       "label": "Playfield 3X",
       "physical": {
-        "notes": "Manual lamp matrix column 2, row 6; literal cell Playfield 3X **. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 2, row 6; literal cell Playfield 3X **.",
         "quantity": 2
       },
       "provenance": {
@@ -9417,14 +9665,17 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.584451,
-            "y": 0.77422
+            "x": 0.591,
+            "y": 0.77
           },
           {
             "id": "lamp.lamp-14.emitter.2",
@@ -9432,17 +9683,19 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.525442,
-            "y": 0.783579
+            "x": 0.518,
+            "y": 0.778
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -9482,7 +9735,7 @@
       "kind": "lamp",
       "label": "LOCK 1 Now",
       "physical": {
-        "notes": "Manual lamp matrix column 2, row 7; literal cell LOCK 1 Now. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 2, row 7; literal cell LOCK 1 Now.",
         "quantity": 1
       },
       "provenance": {
@@ -9501,17 +9754,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.200188,
-            "y": 0.423832
+            "x": 0.201,
+            "y": 0.425
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -9551,7 +9807,7 @@
       "kind": "lamp",
       "label": "LOCK 2 Now",
       "physical": {
-        "notes": "Manual lamp matrix column 2, row 8; literal cell LOCK 2 Now. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 2, row 8; literal cell LOCK 2 Now.",
         "quantity": 1
       },
       "provenance": {
@@ -9570,17 +9826,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.235741,
-            "y": 0.467329
+            "x": 0.236,
+            "y": 0.469
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -9620,7 +9879,7 @@
       "kind": "lamp",
       "label": "Multi-Ball",
       "physical": {
-        "notes": "Manual lamp matrix column 3, row 1; literal cell Multi-Ball. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 3, row 1; literal cell Multi-Ball.",
         "quantity": 1
       },
       "provenance": {
@@ -9639,17 +9898,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.647683,
-            "y": 0.427533
+            "x": 0.647,
+            "y": 0.431
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -9740,7 +10002,7 @@
       "kind": "lamp",
       "label": "L Drop Target \"R\"",
       "physical": {
-        "notes": "Manual lamp matrix column 3, row 3; literal cell L Drop Target \"R\". Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 3, row 3; literal cell L Drop Target \"R\".",
         "quantity": 1
       },
       "provenance": {
@@ -9759,17 +10021,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.203968,
-            "y": 0.564061
+            "x": 0.196,
+            "y": 0.559
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -9809,7 +10074,7 @@
       "kind": "lamp",
       "label": "L Drop Target \"E\"",
       "physical": {
-        "notes": "Manual lamp matrix column 3, row 4; literal cell L Drop Target \"E\". Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 3, row 4; literal cell L Drop Target \"E\".",
         "quantity": 1
       },
       "provenance": {
@@ -9828,17 +10093,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.21365,
-            "y": 0.535759
+            "x": 0.205,
+            "y": 0.531
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -9878,7 +10146,7 @@
       "kind": "lamp",
       "label": "L Drop Target \"S\"",
       "physical": {
-        "notes": "Manual lamp matrix column 3, row 5; literal cell L Drop Target \"S\". Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 3, row 5; literal cell L Drop Target \"S\".",
         "quantity": 1
       },
       "provenance": {
@@ -9897,17 +10165,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.220491,
-            "y": 0.509079
+            "x": 0.211,
+            "y": 0.503
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -9947,7 +10218,7 @@
       "kind": "lamp",
       "label": "Mid. Drop Trgt \"C\"",
       "physical": {
-        "notes": "Manual lamp matrix column 3, row 6; literal cell Mid. Drop Trgt \"C\". Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 3, row 6; literal cell Mid. Drop Trgt \"C\".",
         "quantity": 1
       },
       "provenance": {
@@ -9966,17 +10237,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.470852,
-            "y": 0.370536
+            "x": 0.471,
+            "y": 0.367
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -10016,7 +10290,7 @@
       "kind": "lamp",
       "label": "Mid. Drop Trgt \"U\"",
       "physical": {
-        "notes": "Manual lamp matrix column 3, row 7; literal cell Mid. Drop Trgt \"U\". Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 3, row 7; literal cell Mid. Drop Trgt \"U\".",
         "quantity": 1
       },
       "provenance": {
@@ -10035,17 +10309,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.511701,
-            "y": 0.392437
+            "x": 0.513,
+            "y": 0.389
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -10085,7 +10362,7 @@
       "kind": "lamp",
       "label": "Mid Drop Trgt \"E\"",
       "physical": {
-        "notes": "Manual lamp matrix column 3, row 8; literal cell Mid Drop Trgt \"E\". Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 3, row 8; literal cell Mid Drop Trgt \"E\".",
         "quantity": 1
       },
       "provenance": {
@@ -10104,17 +10381,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.553709,
-            "y": 0.41554
+            "x": 0.555,
+            "y": 0.412
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -10154,7 +10434,7 @@
       "kind": "lamp",
       "label": "Top Lanes, Left",
       "physical": {
-        "notes": "Manual lamp matrix column 4, row 1; literal cell Top Lanes, Left. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 4, row 1; literal cell Top Lanes, Left.",
         "quantity": 1
       },
       "provenance": {
@@ -10173,17 +10453,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.216187,
-            "y": 0.063043
+            "x": 0.217,
+            "y": 0.062
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -10223,7 +10506,7 @@
       "kind": "lamp",
       "label": "Top Lanes, Middle",
       "physical": {
-        "notes": "Manual lamp matrix column 4, row 2; literal cell Top Lanes, Middle. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 4, row 2; literal cell Top Lanes, Middle.",
         "quantity": 1
       },
       "provenance": {
@@ -10242,17 +10525,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.321483,
-            "y": 0.063008
+            "x": 0.322,
+            "y": 0.062
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -10292,7 +10578,7 @@
       "kind": "lamp",
       "label": "Top Lanes, Right",
       "physical": {
-        "notes": "Manual lamp matrix column 4, row 3; literal cell Top Lanes, Right. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 4, row 3; literal cell Top Lanes, Right. lamp.lamp-27.emitter.1 is extrapolated on the photographs: two boards agree within 0.0012; board-1-top: 0.0321 beyond its controls, 8 controls held out over 0.1246, worst error 0.0014; board-2-top: 0.0321 beyond its controls, 8 controls held out over 0.1246, worst error 0.0034.",
         "quantity": 1
       },
       "provenance": {
@@ -10311,17 +10597,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.426637,
-            "y": 0.062787
+            "x": 0.427,
+            "y": 0.062
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -10361,7 +10650,7 @@
       "kind": "lamp",
       "label": "\"X\" Target",
       "physical": {
-        "notes": "Manual lamp matrix column 4, row 4; literal cell \"X\" Target. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 4, row 4; literal cell \"X\" Target. lamp.lamp-28.emitter.1 stays observed: the lamp stands behind the target under the board, and no two photographs show its bulb; the position is the table's.",
         "quantity": 1
       },
       "provenance": {
@@ -10382,7 +10671,7 @@
                 "vpx-script.transporter-vpw-105",
                 "manual.bally.transporter-the-rescue.1989"
               ],
-              "status": "candidate"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10390,7 +10679,7 @@
             "y": 0.34954
           }
         ],
-        "status": "candidate"
+        "status": "observed"
       },
       "wiring": {
         "board": "CPU board",
@@ -10430,7 +10719,7 @@
       "kind": "lamp",
       "label": "EXTRA BALL",
       "physical": {
-        "notes": "Manual lamp matrix column 4, row 5; literal cell EXTRA BALL. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 4, row 5; literal cell EXTRA BALL.",
         "quantity": 1
       },
       "provenance": {
@@ -10449,17 +10738,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.340999,
-            "y": 0.216564
+            "x": 0.338,
+            "y": 0.214
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -10499,7 +10791,7 @@
       "kind": "lamp",
       "label": "Left Kicker Lane",
       "physical": {
-        "notes": "Manual lamp matrix column 4, row 6; literal cell Left Kicker Lane. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 4, row 6; literal cell Left Kicker Lane.",
         "quantity": 1
       },
       "provenance": {
@@ -10518,17 +10810,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.064002,
-            "y": 0.734544
+            "x": 0.062,
+            "y": 0.729
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -10568,7 +10863,7 @@
       "kind": "lamp",
       "label": "Left SPECIAL",
       "physical": {
-        "notes": "Manual lamp matrix column 4, row 7; literal cell Left SPECIAL. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 4, row 7; literal cell Left SPECIAL.",
         "quantity": 1
       },
       "provenance": {
@@ -10587,17 +10882,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.062931,
-            "y": 0.677932
+            "x": 0.063,
+            "y": 0.676
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -10637,7 +10935,7 @@
       "kind": "lamp",
       "label": "Right SPECIAL",
       "physical": {
-        "notes": "Manual lamp matrix column 4, row 8; literal cell Right SPECIAL. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 4, row 8; literal cell Right SPECIAL.",
         "quantity": 1
       },
       "provenance": {
@@ -10656,17 +10954,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.844067,
-            "y": 0.762193
+            "x": 0.844,
+            "y": 0.761
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -10706,7 +11007,7 @@
       "kind": "lamp",
       "label": "Left Return Lane",
       "physical": {
-        "notes": "Manual lamp matrix column 5, row 1; literal cell Left Return Lane. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 5, row 1; literal cell Left Return Lane.",
         "quantity": 1
       },
       "provenance": {
@@ -10725,17 +11026,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.138003,
-            "y": 0.650974
+            "x": 0.137,
+            "y": 0.648
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -10775,7 +11079,7 @@
       "kind": "lamp",
       "label": "Right Return Lane",
       "physical": {
-        "notes": "Manual lamp matrix column 5, row 2; literal cell Right Return Lane. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 5, row 2; literal cell Right Return Lane.",
         "quantity": 1
       },
       "provenance": {
@@ -10794,17 +11098,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.774598,
-            "y": 0.651061
+            "x": 0.774,
+            "y": 0.647
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -10844,7 +11151,7 @@
       "kind": "lamp",
       "label": "Right Spinner",
       "physical": {
-        "notes": "Manual lamp matrix column 5, row 3; literal cell Right Spinner. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 5, row 3; literal cell Right Spinner.",
         "quantity": 1
       },
       "provenance": {
@@ -10863,17 +11170,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.682681,
-            "y": 0.565583
+            "x": 0.682,
+            "y": 0.566
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -10913,7 +11223,7 @@
       "kind": "lamp",
       "label": "Top Flipper",
       "physical": {
-        "notes": "Manual lamp matrix column 5, row 4; literal cell Top Flipper. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 5, row 4; literal cell Top Flipper.",
         "quantity": 1
       },
       "provenance": {
@@ -10932,17 +11242,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-cameras"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.855011,
-            "y": 0.594661
+            "x": 0.847,
+            "y": 0.591
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -10982,7 +11295,7 @@
       "kind": "lamp",
       "label": "Super Bonus, Bottom",
       "physical": {
-        "notes": "Manual lamp matrix column 5, row 5; literal cell Super Bonus, Bottom. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 5, row 5; literal cell Super Bonus, Bottom.",
         "quantity": 1
       },
       "provenance": {
@@ -11001,17 +11314,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.407012,
-            "y": 0.555513
+            "x": 0.405,
+            "y": 0.553
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -11051,7 +11367,7 @@
       "kind": "lamp",
       "label": "Super Bonus, Middle",
       "physical": {
-        "notes": "Manual lamp matrix column 5, row 6; literal cell Super Bonus, Middle. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 5, row 6; literal cell Super Bonus, Middle.",
         "quantity": 1
       },
       "provenance": {
@@ -11070,17 +11386,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.38272,
-            "y": 0.509992
+            "x": 0.381,
+            "y": 0.507
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -11120,7 +11439,7 @@
       "kind": "lamp",
       "label": "Super Bonus, Top",
       "physical": {
-        "notes": "Manual lamp matrix column 5, row 7; literal cell Super Bonus, Top. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 5, row 7; literal cell Super Bonus, Top.",
         "quantity": 1
       },
       "provenance": {
@@ -11139,17 +11458,20 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "drawing-callouts.transporter.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.35826,
-            "y": 0.46445
+            "x": 0.357,
+            "y": 0.461
           }
         ],
-        "status": "candidate"
+        "status": "validated"
       },
       "wiring": {
         "board": "CPU board",
@@ -11189,7 +11511,7 @@
       "kind": "lamp",
       "label": "Excellerator Arrow",
       "physical": {
-        "notes": "Manual lamp matrix column 5, row 8; literal cell Excellerator Arrow **. Candidate insert-effect anchors from script-bound Light art objects, not observations of physical socket centres. Flood/glow companions are excluded. Factory lamp symbols corroborate identity and order; they do not resolve the individual sockets of a multi-bulb insert.",
+        "notes": "Manual lamp matrix column 5, row 8; literal cell Excellerator Arrow **. lamp.lamp-40.emitter.1 is the middle of the places on three machines: (0.352, 0.415), (0.374, 0.417), (0.33, 0.401). lamp.lamp-40.emitter.1 stays observed: the lamp hangs on a bent bracket, and the photographs of three machines show its bulb at different places. lamp.lamp-40.emitter.2 is the middle of the places on three machines: (0.312, 0.429), (0.318, 0.406), (0.312, 0.408). lamp.lamp-40.emitter.2 stays observed: the lamp hangs on a bent bracket, and the photographs of three machines show its bulb at different places.",
         "quantity": 2
       },
       "provenance": {
@@ -11208,14 +11530,16 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.345543,
-            "y": 0.40608
+            "x": 0.352,
+            "y": 0.411
           },
           {
             "id": "lamp.lamp-40.emitter.2",
@@ -11223,17 +11547,19 @@
               "source_refs": [
                 "vpx-table.transporter-vpw-105",
                 "vpx-script.transporter-vpw-105",
-                "manual.bally.transporter-the-rescue.1989"
+                "manual.bally.transporter-the-rescue.1989",
+                "evidence.transporter.playfield-photographs",
+                "evidence.transporter.photo-register"
               ],
-              "status": "candidate"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.31087,
-            "y": 0.410332
+            "x": 0.314,
+            "y": 0.414
           }
         ],
-        "status": "candidate"
+        "status": "observed"
       },
       "wiring": {
         "board": "CPU board",
@@ -12600,6 +12926,15 @@
           "transcribed_by": "Initial transcription, independently visually verified by the primary curator"
         },
         {
+          "id": "excerpt.transporter.lamp-test",
+          "locator": "PDF 38 (1-35), All Lamps test",
+          "method": "mixed",
+          "path": "evidence/excerpts/bally.transporter-the-rescue.1989/lamp-test.md",
+          "reviewed": true,
+          "sha256": "d5d4351e5f125ab3c63936a1a0c23b5fe693be055269a0008608320ba716cc49",
+          "transcribed_by": "Initial mechanical inventory and primary curator source verification"
+        },
+        {
           "id": "excerpt.transporter.switch-locations",
           "image": "evidence/excerpts/bally.transporter-the-rescue.1989/switch-locations.webp",
           "image_derivation": "Bally_1989_Transporter_the_Rescue_English_Manual.pdf page 54, crop box 0.235,0.145,0.695,0.86, scanned page rendered at its native resolution (embedded image xref 265, 2544px across 8.48in), rendered at 300 dpi, grayscale, 1172x2348 WebP quality 60",
@@ -12753,35 +13088,56 @@
       "uri": "external:pinmame-review-artifacts/vpm-script-libs/s11.vbs"
     },
     {
-      "attribution": "Independent pixel reader; primary curator visual verification",
-      "id": "drawing-callouts.transporter.1989",
-      "kind": "human_review",
-      "locator": "Independently read native factory drawing pixels, exact table controls, curator verification and excluded checks; drawing_callouts.py affine and leave-one-out evaluation",
-      "sha256": "08428cf9dd774527286af90d7e1fe6a5201f80679518fb51333c518549443da2",
-      "uri": "internal:tools/seeds/bally/transporter-the-rescue-1989-callouts.json"
-    },
-    {
-      "acquired_at": "2026-11-06T09:03:00Z",
-      "attribution": "Oliver Paust, hosted by IPDB; retained original outside Git",
+      "acquired_at": "2026-12-25T00:00:00Z",
+      "attribution": "the photographers, by post and advertisement in the excerpt",
       "excerpts": [
         {
-          "id": "excerpt.transporter.photograph-sockets",
-          "locator": "IPDB photo 55768, six-socket board and six affine controls",
+          "id": "excerpt.transporter.playfield-photographs",
+          "locator": "the photographs and what each shows",
           "method": "mixed",
-          "path": "evidence/excerpts/bally.transporter-the-rescue.1989/photograph-sockets.md",
+          "path": "evidence/excerpts/bally.transporter-the-rescue.1989/playfield-photographs.md",
           "reviewed": true,
-          "sha256": "be921663b6ef0e32c611d65e254d20786cc07af43cec8cd7099dcd42f45b97fc",
+          "sha256": "b8e783f14996f9b4e860a0872d89fba0ad62e6d0a6a71245037993db588163e7",
           "transcribed_by": "Initial mechanical inventory and primary curator source verification"
         }
       ],
-      "id": "photo.transporter.underplayfield",
+      "id": "evidence.transporter.playfield-photographs",
       "kind": "human_review",
       "license": "NOASSERTION",
-      "locator": "Verified Transporter machine 2630, https://www.ipdb.org/machine.cgi?id=2630; photograph page https://www.ipdb.org/showpic.pl?id=2630&picno=55768; six-socket playfield board, 1200x1805 original pixels; portable control/socket seed tools/seeds/bally/transporter-the-rescue-1989-photo-sockets.json",
-      "original_filename": "image-23.jpg",
-      "sha256": "c589fb8e79673a894ea551d80e70303d6ac4b5df56caac97387254613f4d2696",
-      "source_id": "ipdb.2630.photo-55768",
-      "uri": "https://www.ipdb.org/images/2630/image-23.jpg"
+      "locator": "Seventeen photographs of playfield tops and undersides of nine boards; the canonical manifest lists every file with its size and SHA-256, the readers' pixels in reads.json and camera-reads.json included",
+      "rights": "NOASSERTION",
+      "sha256": "6f70970a86b7b25f68d5abffacc7bc1451baa83f5a7f3b2ec47b25ee3c2083b9",
+      "uri": "external:pinmame-review-artifacts/bally.transporter-the-rescue.1989/playfield-photos-2026-12-25/manifest.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "id": "evidence.transporter.photo-register",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Openings, sockets and switches read on the table's flat playfield pictures and on photographs, each photograph fitted to one of the pictures by its own homography",
+      "revision": "2026-12-25",
+      "sha256": "7135ca57df4c2bbdf97605b4a446a2769699277ce80774217a9bf08502645d83",
+      "uri": "internal:tools/seeds/bally/transporter-the-rescue-1989-photo-register.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "id": "evidence.transporter.photo-cameras",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Lamps above the board, located by cameras fitted to photographs",
+      "revision": "2026-12-25",
+      "sha256": "15850363d42e5f02281b8514deadeaeafc209479b59f131c6046baaa238d5613",
+      "uri": "internal:tools/seeds/bally/transporter-the-rescue-1989-photo-cameras.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "id": "drawing-callouts.transporter.1989",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Callouts and drawn parts of the manual's three location drawings, read without table data",
+      "revision": "2026-12-25",
+      "sha256": "7a6de9071e4bebad01fe132b4bf645f04df10d11766413b9abed371e6b35bbbd",
+      "uri": "internal:tools/seeds/bally/transporter-the-rescue-1989-callouts.json"
     },
     {
       "acquired_at": "2026-11-06T08:58:54.988127+00:00",
