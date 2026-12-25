@@ -20,7 +20,7 @@ CONVENTIONAL_FLIPPER_MACHINES = {"bally.the-party-zone-conventional-flippers.199
 class RepositoryValidationTests(unittest.TestCase):
 	@classmethod
 	def setUpClass(cls) -> None:
-		cls.transformers = load_json(ROOT / "machines" / "author-ready" / "stern" / "transformers-limited-edition-2011.json")
+		cls.transformers = load_json(ROOT / "machines" / "partial" / "stern" / "transformers-limited-edition-2011.json")
 
 	def author_ready_fixture(self) -> dict[str, object]:
 		definition = copy.deepcopy(self.transformers)

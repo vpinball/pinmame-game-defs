@@ -12,11 +12,13 @@
       "physical_wiring": "validated",
       "recreation_knowledge": "validated",
       "semantic_naming": "validated",
-      "spatial_placement": "validated",
+      "spatial_placement": "observed",
       "variant_coverage": "validated"
     },
-    "missing": [],
-    "status": "author_ready"
+    "missing": [
+      "spatial_placement"
+    ],
+    "status": "partial"
   },
   "displays": [
     {
@@ -5899,7 +5901,7 @@
       "kind": "coil",
       "label": "Auto launch",
       "physical": {
-        "notes": "Measured on the coil drawing: the callout stands on the launcher in the shooter lane. The drawing of the playfield bottom shows the housing of the launcher 0.037 from it."
+        "notes": "The launcher at the lower end of the shooter lane, on the drawing of the playfield bottom. The coil drawing prints the number 0.035 from it, on the same launcher. This place rests on one factory drawing alone."
       },
       "provenance": {
         "source_refs": [
@@ -5916,14 +5918,14 @@
             "provenance": {
               "source_refs": [
                 "manual.transformers-pro-le.2011",
-                "evidence.transformers-le-drawing-callouts"
+                "evidence.transformers-le-lamp-sockets"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.968,
-            "y": 0.886
+            "x": 0.967,
+            "y": 0.851
           }
         ],
         "status": "validated"
@@ -6021,7 +6023,7 @@
       "kind": "coil",
       "label": "Left orbit gate",
       "physical": {
-        "notes": "The gate over the entrance of the left top lane, read on the assembly drawing."
+        "notes": "The gate over the entrance of the left top lane, read on the assembly drawing. The coil drawing prints the number beside it. This place rests on one factory drawing alone."
       },
       "provenance": {
         "source_refs": [
@@ -6081,7 +6083,7 @@
       "kind": "coil",
       "label": "Right orbit gate",
       "physical": {
-        "notes": "The gate over the rear of the right orbit, read on the assembly drawing."
+        "notes": "The gate over the rear of the right orbit, read on the assembly drawing. The coil drawing prints the number beside it. This place rests on one factory drawing alone."
       },
       "provenance": {
         "source_refs": [
@@ -6566,7 +6568,7 @@
       "kind": "coil",
       "label": "Left slingshot",
       "physical": {
-        "notes": "Measured on the coil drawing, which draws the coil assembly under the playfield."
+        "notes": "The body of the coil under the playfield, on the drawing of the playfield bottom. The coil drawing prints the number on it. This place rests on one factory drawing alone."
       },
       "provenance": {
         "source_refs": [
@@ -6583,14 +6585,14 @@
             "provenance": {
               "source_refs": [
                 "manual.transformers-pro-le.2011",
-                "evidence.transformers-le-drawing-callouts"
+                "evidence.transformers-le-lamp-sockets"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.297,
-            "y": 0.718
+            "x": 0.3,
+            "y": 0.716
           }
         ],
         "status": "validated"
@@ -6626,7 +6628,7 @@
       "kind": "coil",
       "label": "Right slingshot",
       "physical": {
-        "notes": "Measured on the coil drawing, which draws the coil assembly under the playfield."
+        "notes": "The body of the coil under the playfield, on the drawing of the playfield bottom. The coil drawing prints the number on it. This place rests on one factory drawing alone."
       },
       "provenance": {
         "source_refs": [
@@ -6643,14 +6645,14 @@
             "provenance": {
               "source_refs": [
                 "manual.transformers-pro-le.2011",
-                "evidence.transformers-le-drawing-callouts"
+                "evidence.transformers-le-lamp-sockets"
               ],
               "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.617,
-            "y": 0.721
+            "x": 0.613,
+            "y": 0.72
           }
         ],
         "status": "validated"
@@ -7178,7 +7180,7 @@
       "kind": "flasher",
       "label": "Backpanel right flasher",
       "physical": {
-        "notes": "The red dome on the back panel, about 0.3 of the playfield width above the board. It is mounted on the panel, just behind the rear edge, and is placed at y 0; the three photographs put it 0.003 from that edge. The coil drawing prints the label 0.14 to the right of it."
+        "notes": "The red dome on the back panel, about 0.3 of the playfield width above the board. It is mounted on the panel, just behind the rear edge, and is placed at y 0. The photographs put it near x 0.813, but the two of one machine that show all of it leave its place along the panel and its depth open by more than the limit, so it stays observed. The coil drawing prints the label 0.14 to the right of it."
       },
       "provenance": {
         "source_refs": [
@@ -7196,9 +7198,11 @@
               "source_refs": [
                 "photo.transformers-le.pinside-club",
                 "evidence.transformers-le-photo-cameras",
+                "photo.transformers-le.sale-advertisements",
+                "evidence.transformers-le-photographs",
                 "manual.transformers-pro-le.2011"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7206,7 +7210,7 @@
             "y": 0.0
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "I/O Power Driver board",
@@ -7415,7 +7419,7 @@
       "kind": "flasher",
       "label": "Slingshot flasher",
       "physical": {
-        "notes": "Two chrome cone reflectors, one above each slingshot, share the output. They are read on the assembly drawing; the coil drawing prints one box with the number 27 beside each.",
+        "notes": "Two ribbed plastic caps, a purple one on the left slingshot and a red one on the right, share the output. They are read on the assembly drawing, and photographs of three machines show the middle of each cap within 0.007 of that place, whatever the lens. The coil drawing prints one box with the number 27 beside each.",
         "quantity": 2
       },
       "provenance": {
@@ -7433,7 +7437,10 @@
             "provenance": {
               "source_refs": [
                 "manual.transformers-pro-le.2011",
-                "evidence.transformers-le-drawing-callouts"
+                "evidence.transformers-le-drawing-callouts",
+                "photo.transformers-le.pinside-club",
+                "photo.transformers-le.sale-advertisements",
+                "evidence.transformers-le-photographs"
               ],
               "status": "validated"
             },
@@ -7447,7 +7454,10 @@
             "provenance": {
               "source_refs": [
                 "manual.transformers-pro-le.2011",
-                "evidence.transformers-le-drawing-callouts"
+                "evidence.transformers-le-drawing-callouts",
+                "photo.transformers-le.pinside-club",
+                "photo.transformers-le.sale-advertisements",
+                "evidence.transformers-le-photographs"
               ],
               "status": "validated"
             },
@@ -8156,7 +8166,7 @@
       "kind": "motor",
       "label": "Starscream platform motor",
       "physical": {
-        "notes": "The motor that turns the platform, on the drawing of the playfield bottom."
+        "notes": "The motor that turns the platform, on the drawing of the playfield bottom. This place rests on one factory drawing alone."
       },
       "provenance": {
         "source_refs": [
@@ -8216,7 +8226,7 @@
       "kind": "relay",
       "label": "Starscream motor direction relay",
       "physical": {
-        "notes": "The drawing of the playfield bottom shows the relay as item 31, part 511-6970-00, which the wiring diagram on PDF page 118 names the disc direction relay."
+        "notes": "The drawing of the playfield bottom shows the relay as item 31, part 511-6970-00, which the wiring diagram on PDF page 118 names the disc direction relay. This place rests on one factory drawing alone."
       },
       "provenance": {
         "source_refs": [
@@ -8337,7 +8347,7 @@
       "kind": "coil",
       "label": "Optimus Prime bash solenoid",
       "physical": {
-        "notes": "The solenoid stands under the figure and rocks it. The position is the label A4 of the coil drawing, which stands on the figure's mounting plate: a projection, with an uncertainty of about 0.04."
+        "notes": "The solenoid stands under the figure and rocks it. The position is the label A4 of the coil drawing, which stands on the figure's mounting plate: a projection, with an uncertainty of about 0.04. A printed label shows no part, so the position stays observed."
       },
       "provenance": {
         "source_refs": [
@@ -8357,7 +8367,7 @@
                 "manual.transformers-pro-le.2011",
                 "evidence.transformers-le-drawing-callouts"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "effect",
             "space": "playfield",
@@ -8365,7 +8375,7 @@
             "y": 0.127
           }
         ],
-        "status": "validated"
+        "status": "observed"
       },
       "wiring": {
         "board": "520-5325-01 12-transistor auxiliary driver board",
@@ -12121,7 +12131,7 @@
       "label": "General illumination master",
       "physical": {
         "location": "playfield, back panel and coin door",
-        "notes": "One relay switches four fused 5.7 V AC circuits, so all of them follow public 0 together. The manual's lighting page prints circuit B (F1) with ten bulbs at the upper left and middle of the playfield, circuit Y (F2) with seven at the lower left, circuit V (F4) with ten on the right, and circuit G (F3) with ten on the back panel and the #555 bulbs in the coin door: two on machines for the United States and three on machines for Europe. The quantity counts the two. The page notes that quantities may change during production. The placements are numbered per circuit. Ten and seven sockets are placed for B and Y, as printed. Thirteen are placed for V: nine in the row beside the right orbit, two at the right slingshot and two at the right return lane; the drawing of the Limited Edition's playfield bottom shows eleven of them. .y4, .y5, .v8 and .v9 stand in the slingshot openings, which that drawing leaves blank; a photographed underside of a Pro, whose lower playfield is the same, shows them. .x1 is a red bulb beside the captive-ball lane that no page draws; it is lit on four photographs together with the general illumination, and its circuit is not known. The back panel has six bulbs, not ten: its assembly drawing (PDF page 39) lists and draws six and the photographs show them. Photographs place .g2 to .g5. .g1, hidden behind the Starscream platform on every photograph, and .g6 follow from the even row on the assembly drawing. The panel stands just behind the rear edge, so they are placed at y 0. The coin-door bulbs have no playfield position.",
+        "notes": "One relay switches four fused 5.7 V AC circuits, so all of them follow public 0 together. The manual's lighting page prints circuit B (F1) with ten bulbs at the upper left and middle of the playfield, circuit Y (F2) with seven at the lower left, circuit V (F4) with ten on the right, and circuit G (F3) with ten on the back panel and the #555 bulbs in the coin door: two on machines for the United States and three on machines for Europe. The quantity counts the two. The page notes that quantities may change during production. The placements are numbered per circuit. Ten and seven sockets are placed for B and Y, as printed. Thirteen are placed for V: nine in the row beside the right orbit, two at the right slingshot and two at the right return lane; the drawing of the Limited Edition's playfield bottom shows eleven of them. .y4, .y5, .v8 and .v9 stand in the slingshot openings, which that drawing leaves blank; a photographed underside of a Pro, whose lower playfield is the same, shows them. .x1 is a red bulb beside the captive-ball lane that no page draws; it is lit on four photographs together with the general illumination, and its circuit is not known. The back panel has six bulbs, not ten: its assembly drawing (PDF page 39) lists and draws six and the photographs show them. .g3, .g4 and .g5 are held by two photographs of one machine, and by the drawing of the panel and photographs of two more machines, which agree with their places along the panel. .g1, .g2 and .g6 stay observed: .g1 is hidden behind the Starscream platform on every photograph and follows, like .g6, from the even row on the drawing; the photographs leave the depth of .g2 and the place of .g6 open. The panel stands just behind the rear edge, so they are placed at y 0. The coin-door bulbs have no playfield position.",
         "quantity": 39
       },
       "provenance": {
@@ -12638,10 +12648,12 @@
               "source_refs": [
                 "manual.transformers-pro-le.2011",
                 "photo.transformers-le.pinside-club",
+                "photo.transformers-le.sale-advertisements",
                 "evidence.transformers-le-photo-cameras",
-                "evidence.transformers-le-drawing-callouts"
+                "evidence.transformers-le-drawing-callouts",
+                "evidence.transformers-le-photographs"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12654,10 +12666,12 @@
               "source_refs": [
                 "manual.transformers-pro-le.2011",
                 "photo.transformers-le.pinside-club",
+                "photo.transformers-le.sale-advertisements",
                 "evidence.transformers-le-photo-cameras",
-                "evidence.transformers-le-drawing-callouts"
+                "evidence.transformers-le-drawing-callouts",
+                "evidence.transformers-le-photographs"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12670,8 +12684,10 @@
               "source_refs": [
                 "manual.transformers-pro-le.2011",
                 "photo.transformers-le.pinside-club",
+                "photo.transformers-le.sale-advertisements",
                 "evidence.transformers-le-photo-cameras",
-                "evidence.transformers-le-drawing-callouts"
+                "evidence.transformers-le-drawing-callouts",
+                "evidence.transformers-le-photographs"
               ],
               "status": "validated"
             },
@@ -12686,8 +12702,10 @@
               "source_refs": [
                 "manual.transformers-pro-le.2011",
                 "photo.transformers-le.pinside-club",
+                "photo.transformers-le.sale-advertisements",
                 "evidence.transformers-le-photo-cameras",
-                "evidence.transformers-le-drawing-callouts"
+                "evidence.transformers-le-drawing-callouts",
+                "evidence.transformers-le-photographs"
               ],
               "status": "validated"
             },
@@ -12702,8 +12720,10 @@
               "source_refs": [
                 "manual.transformers-pro-le.2011",
                 "photo.transformers-le.pinside-club",
+                "photo.transformers-le.sale-advertisements",
                 "evidence.transformers-le-photo-cameras",
-                "evidence.transformers-le-drawing-callouts"
+                "evidence.transformers-le-drawing-callouts",
+                "evidence.transformers-le-photographs"
               ],
               "status": "validated"
             },
@@ -12718,10 +12738,12 @@
               "source_refs": [
                 "manual.transformers-pro-le.2011",
                 "photo.transformers-le.pinside-club",
+                "photo.transformers-le.sale-advertisements",
                 "evidence.transformers-le-photo-cameras",
-                "evidence.transformers-le-drawing-callouts"
+                "evidence.transformers-le-drawing-callouts",
+                "evidence.transformers-le-photographs"
               ],
-              "status": "validated"
+              "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
@@ -12729,7 +12751,7 @@
             "y": 0.0
           }
         ],
-        "status": "validated"
+        "status": "observed"
       }
     }
   ],
@@ -12990,6 +13012,24 @@
       "uri": "https://pinside.com/pinball/forum/topic/transformers-club"
     },
     {
+      "acquired_at": "2026-12-25T00:30:00Z",
+      "attribution": "Pinside contributors",
+      "id": "photo.transformers-le.sale-advertisements",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Photographs of two more Transformers Limited Edition machines in the sale advertisements 182912 and 186397. Retained with their addresses and hashes under manuals/by-machine/stern.transformers-limited-edition.2011-sale-photographs, manifest SHA-256 643115034e7d2d263c471f92e375799ffab0a0bba9a04fb5db54b6f02ffb39cf.",
+      "uri": "https://pinside.com/pinball/market/classifieds/ad/182912"
+    },
+    {
+      "attribution": "PinMAME game definitions contributors",
+      "id": "evidence.transformers-le-photographs",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Reads by two readers of the back panel's lights and of the two flasher caps on the slingshots on photographs of four machines, and the cameras fitted to artwork that each shares with the scan of the board (tools/transformers_le_photographs.py).",
+      "sha256": "3b80de5c0c2ab6fcabaa52ae3ac4caa057cc463fb80e445c9788b91cd0f0d3a1",
+      "uri": "internal:tools/seeds/stern/transformers-limited-edition-2011-photographs.json"
+    },
+    {
       "attribution": "PinMAME game definitions contributors",
       "id": "evidence.transformers-le-drawing-callouts",
       "kind": "human_review",
@@ -13013,7 +13053,7 @@
       "kind": "human_review",
       "license": "NOASSERTION",
       "locator": "Reads of the board scan and of the drawing of the playfield bottom, PDF page 48, which place the general-illumination sockets, the inserts, slots and openings, the motors and the relays; and of the lighting drawing, PDF page 102, for the trough and the ball trap (tools/lamp_sockets.py).",
-      "sha256": "cccf4bbe5c6d6721a1969e8e6f76c857621e0cee23328344ba8959e33bdd015f",
+      "sha256": "78be0ed942f7d656b4aeb4fda7612ecf4ce5e0c4eecedd3a935c4ae250e830f0",
       "uri": "internal:tools/seeds/stern/transformers-limited-edition-2011-sockets.json"
     }
   ]

@@ -27,7 +27,7 @@ import lamp_sockets  # noqa: E402
 import photo_cameras  # noqa: E402
 
 PRO_PATH = ROOT / "machines" / "author-ready" / "stern" / "transformers-pro-2011.json"
-LE_PATH = ROOT / "machines" / "author-ready" / "stern" / "transformers-limited-edition-2011.json"
+LE_PATH = ROOT / "machines" / "partial" / "stern" / "transformers-limited-edition-2011.json"
 PRO_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "transformers-pro-boot-start.json"
 LE_EVIDENCE_PATH = ROOT / "evidence" / "runtime" / "sam" / "transformers-limited-edition-boot-start.json"
 
@@ -517,18 +517,21 @@ class TransformersLimitedEditionSpatialTests(unittest.TestCase):
 				with self.assertRaisesRegex((ValueError, RuntimeError), message):
 					le_spatial.build_definition()
 
-	def test_limited_edition_is_author_ready_and_reproduces(self) -> None:
-		self.assertEqual("author_ready", self.le["coverage"]["status"])
-		self.assertEqual([], self.le["coverage"]["missing"])
+	def test_only_positions_are_open_and_the_record_reproduces(self) -> None:
+		self.assertEqual(("partial", ["spatial_placement"]), (self.le["coverage"]["status"], self.le["coverage"]["missing"]))
+		self.assertEqual({"spatial_placement"}, {name for name, state in self.le["coverage"]["dimensions"].items() if state != "validated"})
 		self.assertEqual([], self.le["conflicts"])
 		self.assertEqual([], validate_machine(self.le, ROOT))
 		self.assertNotIn("stern.transformers-limited-edition.2011", SPATIAL_RETROFIT_PENDING_MACHINE_IDS)
-		self.assertFalse(le_spatial.STALE_PARTIAL_PATH.exists())
+		self.assertFalse(le_spatial.STALE_AUTHOR_READY_PATH.exists())
 		self.assertFalse((ROOT / "machines" / "stubs" / "tf_180h.json").exists())
 		self.assertNotIn("Spatial retrofit blocker register", (ROOT / self.le["knowledge"]["path"]).read_text(encoding="utf-8"))
 		le_spatial.check()
 
-	def test_every_device_has_a_validated_position_or_a_reason(self) -> None:
+	def test_every_device_has_a_position_or_a_reason(self) -> None:
+		opened = {placement["id"] for placement in self.places.values() if placement["provenance"]["status"] != "validated"}
+		self.assertEqual({"gi.master.emitter.g1", "gi.master.emitter.g2", "gi.master.emitter.g6", "device.backpanel-right-flasher.emitter", "device.optimus-prime-bash-solenoid.effect"}, opened)
+		self.assertEqual(opened, set(le_spatial.UNRESOLVED))
 		for device in self.le["inputs"] + self.le["outputs"] + self.le["displays"]:
 			spatial = device["spatial"]
 			with self.subTest(device=device["id"]):
@@ -536,9 +539,10 @@ class TransformersLimitedEditionSpatialTests(unittest.TestCase):
 					if device.get("availability") == "used":
 						self.assertIn(spatial["reason"], {"cabinet_or_service", "dip_switch", "virtual"})
 				else:
-					self.assertEqual("validated", spatial["status"])
+					states = {placement["provenance"]["status"] for placement in spatial["placements"]}
+					self.assertLessEqual(states, {"validated", "observed"})
+					self.assertEqual("observed" if "observed" in states else "validated", spatial["status"])
 					self.assertIn(device["availability"], {"used", "optional"})
-					self.assertTrue(all(placement["provenance"]["status"] == "validated" for placement in spatial["placements"]))
 
 	def test_no_position_cites_the_pro_table_alone(self) -> None:
 		for identifier, placement in self.places.items():
@@ -560,6 +564,48 @@ class TransformersLimitedEditionSpatialTests(unittest.TestCase):
 		self.assertEqual(len(names) + 2, gi["physical"]["quantity"])
 		self.assertEqual({0.0}, {placement["y"] for placement in gi["spatial"]["placements"] if ".g" in placement["id"].removeprefix("gi.")})
 
+	def test_the_back_panel_holds_only_what_every_lens_holds(self) -> None:
+		panel = self.evidence.photographs["panel"]
+		self.assertEqual({f"gi.master.emitter.g{number}" for number in (3, 4, 5)}, {name for name, light in panel.items() if light["holds"]})
+		for name, light in panel.items():
+			for pair in light["pairs"].values():
+				self.assertGreaterEqual(pair["read_error_pixels"], 1.0, name)
+				within = pair["worst_x_offset"]["lenses_and_read_error"] <= 0.02 and max(map(abs, pair["y_range"]["lenses_and_read_error"])) <= 0.03
+				self.assertEqual(within, pair["holds"], name)
+		# The second bulb stays within the limit along the panel; only its depth is open.
+		second = panel["gi.master.emitter.g2"]
+		self.assertLessEqual(max(second["pairs"]["machine 1"]["worst_x_offset"]["lenses_and_read_error"], second["other_sources_worst_offset"]), 0.02)
+		self.assertLess(second["pairs"]["machine 1"]["y_range"]["lenses_and_read_error"][0], -0.03)
+
+	def test_a_light_that_settles_or_moves_has_to_be_decided_again(self) -> None:
+		import transformers_le_photographs as photographs
+
+		with mock.patch.object(photographs.stability, "passes", return_value=True), self.assertRaisesRegex(ValueError, "other lights of the back panel"):
+			le_spatial.build_definition()
+		seed = load_json(ROOT / photographs.SEED)
+		self.assertTrue(all(len(photo["controls"]) >= 25 for photo in seed["photos"].values()))
+		seed["panel"]["gi.master.emitter.g4"]["L"] = [[x + 40, y] for x, y in seed["panel"]["gi.master.emitter.g4"]["L"]]
+		with mock.patch.object(photographs, "load_json", return_value=seed), self.assertRaisesRegex(ValueError, "other lights of the back panel"):
+			le_spatial.build_definition()
+
+	def test_photographs_confirm_the_caps_on_the_slingshots(self) -> None:
+		caps = self.evidence.photographs["caps"]
+		self.assertEqual({f"device.slingshot-flasher.emitter.{side}" for side in ("left", "right")}, set(caps))
+		for name, cap in caps.items():
+			self.assertGreaterEqual(cap["photographs"], 3, name)
+			self.assertLess(cap["worst_offset"]["lenses_and_read_error"], 0.01, name)
+
+	def test_places_of_one_drawing_say_so(self) -> None:
+		devices = {f"{device['id']}.effect": device for device in self.le["outputs"]}
+		saying = {identifier for identifier, device in devices.items() if "This place rests on one factory drawing alone." in device.get("physical", {}).get("notes", "")}
+		self.assertEqual(le_spatial.ONE_DRAWING, saying)
+		report = load_json(le_spatial.REPORT_PATH)
+		self.assertEqual(sorted(saying), report["single_drawing"])
+		# Each is a drawn part: no place is the read of a printed number.
+		self.assertTrue(all(report["placed_by"][identifier].split()[0] in ("point", "drawn") for identifier in saying))
+		self.assertEqual("pinmame-spatial-blockers", report["format"])
+		self.assertEqual(set(le_spatial.UNRESOLVED), {entry["placement"] for entry in report["unresolved_geometry"]})
+
 	def test_every_placement_is_checked_or_explained(self) -> None:
 		seed = self.seed("callouts")
 		self.assertEqual(set(seed["excluded_checks"]), set(le_spatial.OTHER_CHECKS))
@@ -576,7 +622,7 @@ class TransformersLimitedEditionSpatialTests(unittest.TestCase):
 				le_spatial.build_definition()
 
 	def test_a_changed_seed_is_refused(self) -> None:
-		for name, path in (("callouts", le_spatial.CALLOUT_SEED_PATH), ("cameras", le_spatial.CAMERA_SEED_PATH), ("sockets", le_spatial.SOCKET_SEED_PATH)):
+		for name, path in (("callouts", le_spatial.CALLOUT_SEED_PATH), ("cameras", le_spatial.CAMERA_SEED_PATH), ("sockets", le_spatial.SOCKET_SEED_PATH), ("photographs", le_spatial.PHOTOGRAPH_SEED_PATH)):
 			seed = self.seed(name)
 			seed["note"] = "changed"
 			with self.subTest(name):
@@ -628,6 +674,12 @@ class TransformersLimitedEditionSpatialTests(unittest.TestCase):
 
 	def test_retained_evidence(self) -> None:
 		self.assertGreater(le_spatial.verify_retained(external_root("PINMAME_REVIEW_ARTIFACTS_ROOT")), 30)
+
+	def test_retained_sale_photographs(self) -> None:
+		import transformers_le_photographs as photographs
+
+		external_root("PINMAME_MANUALS_ROOT")
+		self.assertTrue(photographs.verify_external(ROOT))
 
 
 class PhotoCameraTests(unittest.TestCase):

@@ -117,7 +117,7 @@
     "seed_sha256": "efb44203ad9be0831a6a4c1876fb9e55d5a0607922d10c32333b5e5d68994c13",
     "validated": 71
   },
-  "format": "pinmame-spatial-audit",
+  "format": "pinmame-spatial-blockers",
   "lamp_sockets": {
     "limit": 0.03,
     "pages": {
@@ -149,6 +149,11 @@
         "x": 0.352,
         "y": 0.34
       },
+      "drawn.left-slingshot-coil": {
+        "page": "bottom",
+        "x": 0.3,
+        "y": 0.716
+      },
       "drawn.megatron-motor": {
         "page": "bottom",
         "x": 0.42,
@@ -168,6 +173,11 @@
         "page": "bottom",
         "x": 0.817,
         "y": 0.15
+      },
+      "drawn.right-slingshot-coil": {
+        "page": "bottom",
+        "x": 0.613,
+        "y": 0.72
       },
       "drawn.starscream-direction-relay": {
         "page": "bottom",
@@ -621,7 +631,7 @@
       "reason": "Its label is a box set aside in free space, or stands clear of the part."
     },
     "device.auto-launch.effect": {
-      "against": "point drawn.auto-launch-housing",
+      "against": "measured device.auto-launch.effect",
       "check": "place",
       "offset": 0.035,
       "reason": "The place was read on a drawing or on the scan; a second source checks it."
@@ -686,9 +696,9 @@
       "reason": "Its label is a box set aside in free space, or stands clear of the part."
     },
     "device.left-slingshot.effect": {
-      "against": "pro device.left-slingshot.effect",
+      "against": "measured device.left-slingshot.effect",
       "check": "place",
-      "offset": 0.001,
+      "offset": 0.004,
       "reason": "The place was read on a drawing or on the scan; a second source checks it."
     },
     "device.megatron-cannon-recoil.effect": {
@@ -758,22 +768,26 @@
       "reason": "Its label is a box set aside in free space, or stands clear of the part."
     },
     "device.right-slingshot.effect": {
-      "against": "pro device.right-slingshot.effect",
+      "against": "measured device.right-slingshot.effect",
       "check": "place",
-      "offset": 0.003,
+      "offset": 0.004,
       "reason": "The place was read on a drawing or on the scan; a second source checks it."
     },
     "device.slingshot-flasher.emitter.left": {
-      "against": "p64 label 27",
-      "check": "label",
-      "offset": 0.023,
-      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+      "against": "the assembly drawing",
+      "check": "photographs",
+      "largest_pixels": 4.8,
+      "offset": 0.007,
+      "photographs": 4,
+      "reason": "Its label is a box set aside in free space, or stands clear of the part."
     },
     "device.slingshot-flasher.emitter.right": {
-      "against": "p64 label 27",
-      "check": "label",
-      "offset": 0.024,
-      "reason": "Its label is a box, or stands clear of the part, so it shows the neighbourhood only."
+      "against": "the assembly drawing",
+      "check": "photographs",
+      "largest_pixels": 4.6,
+      "offset": 0.004,
+      "photographs": 3,
+      "reason": "Its label is a box set aside in free space, or stands clear of the part."
     },
     "device.starscream-motor-direction-relay.effect": {
       "against": "item 31 of PDF page 47, 511-6970-00, which PDF page 118 names DISK DIR RELAY ASSY",
@@ -1412,10 +1426,613 @@
       }
     }
   },
+  "photographs": {
+    "caps": {
+      "device.slingshot-flasher.emitter.left": {
+        "drawn": [
+          0.182,
+          0.725
+        ],
+        "largest_pixels_off": 4.8,
+        "photographs": 4,
+        "read_error_pixels": 2.1,
+        "worst_offset": {
+          "lenses": 0.002,
+          "lenses_and_read_error": 0.007
+        },
+        "x": 0.181,
+        "y": 0.724
+      },
+      "device.slingshot-flasher.emitter.right": {
+        "drawn": [
+          0.732,
+          0.725
+        ],
+        "largest_pixels_off": 4.6,
+        "photographs": 3,
+        "read_error_pixels": 1.1,
+        "worst_offset": {
+          "lenses": 0.003,
+          "lenses_and_read_error": 0.004
+        },
+        "x": 0.734,
+        "y": 0.724
+      }
+    },
+    "lenses": [
+      "own focal length",
+      "with distortion",
+      "focal length x 0.95",
+      "focal length x 0.97",
+      "focal length x 1.03",
+      "focal length x 1.05"
+    ],
+    "panel": {
+      "device.backpanel-right-flasher.emitter": {
+        "alone": {
+          "H": [
+            0.795,
+            0.83
+          ],
+          "L": [
+            0.8,
+            0.827
+          ]
+        },
+        "holds": false,
+        "other_sources_worst_offset": 0.018,
+        "pairs": {
+          "machine 2": {
+            "holds": false,
+            "largest_pixels_off": 14.1,
+            "other_source_x": 0.813,
+            "read_error_pixels": 1.0,
+            "worst_x_offset": {
+              "lenses": 0.02,
+              "lenses_and_mixed_reads": 0.02,
+              "lenses_and_read_error": 0.023
+            },
+            "x": {
+              "focal length x 0.95": 0.794,
+              "focal length x 0.97": 0.793,
+              "focal length x 1.03": 0.793,
+              "focal length x 1.05": 0.793,
+              "own focal length": 0.793,
+              "with distortion": 0.819
+            },
+            "y_range": {
+              "lenses": [
+                -0.004,
+                0.033
+              ],
+              "lenses_and_read_error": [
+                -0.008,
+                0.037
+              ]
+            }
+          }
+        },
+        "published_x": 0.813
+      },
+      "gi.master.emitter.g2": {
+        "alone": {
+          "H": [
+            0.302,
+            0.32
+          ],
+          "L": [
+            0.307,
+            0.319
+          ]
+        },
+        "drawing": [
+          0.294,
+          0.325
+        ],
+        "holds": false,
+        "other_sources_worst_offset": 0.016,
+        "pairs": {
+          "machine 1": {
+            "holds": false,
+            "largest_pixels_off": 9.1,
+            "other_source_x": 0.309,
+            "read_error_pixels": 1.0,
+            "worst_x_offset": {
+              "lenses": 0.009,
+              "lenses_and_mixed_reads": 0.009,
+              "lenses_and_read_error": 0.011
+            },
+            "x": {
+              "focal length x 0.95": 0.313,
+              "focal length x 0.97": 0.314,
+              "focal length x 1.03": 0.317,
+              "focal length x 1.05": 0.318,
+              "own focal length": 0.315,
+              "with distortion": 0.314
+            },
+            "y_range": {
+              "lenses": [
+                -0.027,
+                -0.011
+              ],
+              "lenses_and_read_error": [
+                -0.031,
+                -0.007
+              ]
+            }
+          },
+          "machine 2": {
+            "holds": false,
+            "largest_pixels_off": 3.6,
+            "other_source_x": 0.309,
+            "read_error_pixels": 1.1,
+            "worst_x_offset": {
+              "lenses": 0.014,
+              "lenses_and_mixed_reads": 0.014,
+              "lenses_and_read_error": 0.015
+            },
+            "x": {
+              "focal length x 0.95": 0.321,
+              "focal length x 0.97": 0.321,
+              "focal length x 1.03": 0.322,
+              "focal length x 1.05": 0.323,
+              "own focal length": 0.321,
+              "with distortion": 0.309
+            },
+            "y_range": {
+              "lenses": [
+                -0.078,
+                0.08
+              ],
+              "lenses_and_read_error": [
+                -0.086,
+                0.085
+              ]
+            }
+          }
+        },
+        "published_x": 0.309
+      },
+      "gi.master.emitter.g3": {
+        "alone": {
+          "H": [
+            0.436,
+            0.44
+          ],
+          "L": [
+            0.434,
+            0.438
+          ]
+        },
+        "drawing": [
+          0.432,
+          0.443
+        ],
+        "holds": true,
+        "other_sources_worst_offset": 0.007,
+        "pairs": {
+          "machine 1": {
+            "holds": true,
+            "largest_pixels_off": 9.8,
+            "other_source_x": 0.436,
+            "read_error_pixels": 1.0,
+            "worst_x_offset": {
+              "lenses": 0.006,
+              "lenses_and_mixed_reads": 0.007,
+              "lenses_and_read_error": 0.008
+            },
+            "x": {
+              "focal length x 0.95": 0.442,
+              "focal length x 0.97": 0.441,
+              "focal length x 1.03": 0.438,
+              "focal length x 1.05": 0.438,
+              "own focal length": 0.44,
+              "with distortion": 0.439
+            },
+            "y_range": {
+              "lenses": [
+                -0.025,
+                -0.014
+              ],
+              "lenses_and_read_error": [
+                -0.029,
+                -0.01
+              ]
+            }
+          },
+          "machine 2": {
+            "holds": false,
+            "largest_pixels_off": 8.9,
+            "other_source_x": 0.436,
+            "read_error_pixels": 1.0,
+            "worst_x_offset": {
+              "lenses": 0.015,
+              "lenses_and_mixed_reads": 0.015,
+              "lenses_and_read_error": 0.016
+            },
+            "x": {
+              "focal length x 0.95": 0.433,
+              "focal length x 0.97": 0.435,
+              "focal length x 1.03": 0.441,
+              "focal length x 1.05": 0.443,
+              "own focal length": 0.438,
+              "with distortion": 0.451
+            },
+            "y_range": {
+              "lenses": [
+                -0.064,
+                0.066
+              ],
+              "lenses_and_read_error": [
+                -0.07,
+                0.071
+              ]
+            }
+          }
+        },
+        "published_x": 0.436
+      },
+      "gi.master.emitter.g4": {
+        "alone": {
+          "H": [
+            0.557,
+            0.566
+          ],
+          "L": [
+            0.559,
+            0.566
+          ]
+        },
+        "drawing": [
+          0.559,
+          0.569
+        ],
+        "holds": true,
+        "other_sources_worst_offset": 0.007,
+        "pairs": {
+          "machine 1": {
+            "holds": true,
+            "largest_pixels_off": 9.5,
+            "other_source_x": 0.564,
+            "read_error_pixels": 1.0,
+            "worst_x_offset": {
+              "lenses": 0.007,
+              "lenses_and_mixed_reads": 0.007,
+              "lenses_and_read_error": 0.008
+            },
+            "x": {
+              "focal length x 0.95": 0.571,
+              "focal length x 0.97": 0.569,
+              "focal length x 1.03": 0.561,
+              "focal length x 1.05": 0.559,
+              "own focal length": 0.565,
+              "with distortion": 0.565
+            },
+            "y_range": {
+              "lenses": [
+                -0.023,
+                -0.015
+              ],
+              "lenses_and_read_error": [
+                -0.026,
+                -0.012
+              ]
+            }
+          },
+          "machine 2": {
+            "holds": false,
+            "largest_pixels_off": 10.7,
+            "other_source_x": 0.564,
+            "read_error_pixels": 1.1,
+            "worst_x_offset": {
+              "lenses": 0.019,
+              "lenses_and_mixed_reads": 0.019,
+              "lenses_and_read_error": 0.021
+            },
+            "x": {
+              "focal length x 0.95": 0.545,
+              "focal length x 0.97": 0.547,
+              "focal length x 1.03": 0.554,
+              "focal length x 1.05": 0.556,
+              "own focal length": 0.551,
+              "with distortion": 0.577
+            },
+            "y_range": {
+              "lenses": [
+                -0.036,
+                0.06
+              ],
+              "lenses_and_read_error": [
+                -0.042,
+                0.065
+              ]
+            }
+          }
+        },
+        "published_x": 0.564
+      },
+      "gi.master.emitter.g5": {
+        "alone": {
+          "H": [
+            0.675,
+            0.7
+          ],
+          "L": [
+            0.679,
+            0.696
+          ]
+        },
+        "drawing": [
+          0.675,
+          0.706
+        ],
+        "holds": true,
+        "other_sources_worst_offset": 0.018,
+        "pairs": {
+          "machine 1": {
+            "holds": true,
+            "largest_pixels_off": 10.4,
+            "other_source_x": 0.693,
+            "read_error_pixels": 1.0,
+            "worst_x_offset": {
+              "lenses": 0.01,
+              "lenses_and_mixed_reads": 0.01,
+              "lenses_and_read_error": 0.011
+            },
+            "x": {
+              "focal length x 0.95": 0.701,
+              "focal length x 0.97": 0.697,
+              "focal length x 1.03": 0.686,
+              "focal length x 1.05": 0.683,
+              "own focal length": 0.692,
+              "with distortion": 0.692
+            },
+            "y_range": {
+              "lenses": [
+                -0.026,
+                -0.02
+              ],
+              "lenses_and_read_error": [
+                -0.028,
+                -0.017
+              ]
+            }
+          },
+          "machine 2": {
+            "holds": false,
+            "largest_pixels_off": 14.2,
+            "other_source_x": 0.693,
+            "read_error_pixels": 2.2,
+            "worst_x_offset": {
+              "lenses": 0.024,
+              "lenses_and_mixed_reads": 0.026,
+              "lenses_and_read_error": 0.029
+            },
+            "x": {
+              "focal length x 0.95": 0.669,
+              "focal length x 0.97": 0.67,
+              "focal length x 1.03": 0.674,
+              "focal length x 1.05": 0.676,
+              "own focal length": 0.672,
+              "with distortion": 0.703
+            },
+            "y_range": {
+              "lenses": [
+                -0.017,
+                0.046
+              ],
+              "lenses_and_read_error": [
+                -0.027,
+                0.055
+              ]
+            }
+          }
+        },
+        "published_x": 0.693
+      },
+      "gi.master.emitter.g6": {
+        "alone": {
+          "H": [
+            0.791,
+            0.827
+          ],
+          "L": [
+            0.799,
+            0.825
+          ]
+        },
+        "drawing": [
+          0.791,
+          0.843
+        ],
+        "holds": false,
+        "other_sources_worst_offset": 0.029,
+        "pairs": {
+          "machine 2": {
+            "holds": false,
+            "largest_pixels_off": 18.7,
+            "other_source_x": 0.82,
+            "read_error_pixels": 1.0,
+            "worst_x_offset": {
+              "lenses": 0.029,
+              "lenses_and_mixed_reads": 0.03,
+              "lenses_and_read_error": 0.032
+            },
+            "x": {
+              "focal length x 0.95": 0.791,
+              "focal length x 0.97": 0.791,
+              "focal length x 1.03": 0.791,
+              "focal length x 1.05": 0.791,
+              "own focal length": 0.791,
+              "with distortion": 0.818
+            },
+            "y_range": {
+              "lenses": [
+                -0.0,
+                0.038
+              ],
+              "lenses_and_read_error": [
+                -0.004,
+                0.042
+              ]
+            }
+          }
+        },
+        "published_x": 0.82
+      }
+    },
+    "panel_drawing": {
+      "locator": "PDF page 39: the printed sheet of the back panel (item 2) with its six bulb holes, along the upright render",
+      "right_end": {
+        "H": [
+          0.934,
+          0.986
+        ],
+        "J": [
+          0.924,
+          1.0
+        ]
+      },
+      "sheet_width": [
+        0.848,
+        1.0
+      ],
+      "x": {
+        "1": [
+          0.157,
+          0.209
+        ],
+        "2": [
+          0.294,
+          0.325
+        ],
+        "3": [
+          0.432,
+          0.443
+        ],
+        "4": [
+          0.559,
+          0.569
+        ],
+        "5": [
+          0.675,
+          0.706
+        ],
+        "6": [
+          0.791,
+          0.843
+        ]
+      }
+    },
+    "panel_limit": 0.02,
+    "photos": {
+      "C": {
+        "controls": 42,
+        "image": {
+          "height": 2048,
+          "path": "stern.transformers-limited-edition.2011/photos/pinside-club-bfb208fb9a71.jpg",
+          "root": "review-artifacts",
+          "sha256": "9420c77d02b3f80c07ce942f267f330cd7548e2a74e1e1d2e1709035d5316402",
+          "width": 1536
+        },
+        "locator": "Owner's photograph, machine 1: the rear of the playfield with the back panel",
+        "machine": 1,
+        "rms_pixels": 1.5
+      },
+      "F": {
+        "controls": 34,
+        "image": {
+          "height": 2048,
+          "path": "stern.transformers-limited-edition.2011/photos/pinside-club-0855bf4bed46.jpg",
+          "root": "review-artifacts",
+          "sha256": "d2d7796ea5e700748184acc2cb31a8a7171db9ff045f27764ce07e040081484e",
+          "width": 1536
+        },
+        "locator": "Owner's photograph of machine 4",
+        "machine": 4,
+        "rms_pixels": 1.2
+      },
+      "G": {
+        "controls": 25,
+        "image": {
+          "height": 2048,
+          "path": "stern.transformers-limited-edition.2011/photos/pinside-club-6f871b0d9504.jpg",
+          "root": "review-artifacts",
+          "sha256": "5f7573c28e0b808d1707006aab7295ce301ab3fe2c637edc578eb03de9f384c1",
+          "width": 1536
+        },
+        "locator": "The same machine, taken two weeks later from another height",
+        "machine": 1,
+        "rms_pixels": 2.1
+      },
+      "H": {
+        "controls": 25,
+        "image": {
+          "height": 1711,
+          "path": "by-machine/stern.transformers-limited-edition.2011-sale-photographs/pictures/pinside_market_182912_1_d10188ebf42d.jpg",
+          "root": "manuals",
+          "sha256": "634ad78dcdb7192118e4b986e15f8461b7219fdce061285fa34f2a5e5ace21c6",
+          "width": 1290
+        },
+        "locator": "Sale advertisement 182912, machine 2, from the front",
+        "machine": 2,
+        "rms_pixels": 1.2
+      },
+      "J": {
+        "controls": 25,
+        "image": {
+          "height": 1710,
+          "path": "by-machine/stern.transformers-limited-edition.2011-sale-photographs/pictures/pinside_market_182912_2_f697be70a5a8.jpg",
+          "root": "manuals",
+          "sha256": "805b53f62f671820be4a0fc63fe65e91b71a916be258e081a9d608776dc51d7e",
+          "width": 1290
+        },
+        "locator": "The same machine from the front left and nearer",
+        "machine": 2,
+        "rms_pixels": 1.3
+      },
+      "K": {
+        "controls": 26,
+        "image": {
+          "height": 3000,
+          "path": "by-machine/stern.transformers-limited-edition.2011-sale-photographs/pictures/pinside_market_186397_2_b3e0e4f0eb3b.jpg",
+          "root": "manuals",
+          "sha256": "42278ab1b546ce3932dcde6533a570d58e93f6bd92a807561c13be76c56bc800",
+          "width": 2250
+        },
+        "locator": "Sale advertisement 186397, machine 3, without the glass",
+        "machine": 3,
+        "rms_pixels": 1.3
+      },
+      "L": {
+        "controls": 25,
+        "image": {
+          "height": 3000,
+          "path": "by-machine/stern.transformers-limited-edition.2011-sale-photographs/pictures/pinside_market_186397_5eda7541ac8d.jpg",
+          "root": "manuals",
+          "sha256": "39f061cee0afc9b27a0a86ee9643c0577db485dd067c1b8341b13a344025af51",
+          "width": 2250
+        },
+        "locator": "The same machine from farther away, with the whole back panel",
+        "machine": 3,
+        "rms_pixels": 0.8
+      }
+    },
+    "read_by": {
+      "date": "2026-12-25",
+      "method": "Two readers read the bulbs, the dome and the flasher caps on enlarged crops, each without the other's reads, the drawings or the definition. A bulb is the middle of its glass at the lower edge, the dome the middle of its base ring, a cap the point of its flat top where the rays meet. The controls of the cameras are features that a matching program found on the photograph and on the scan of the bare board, one for each field of an even grid over the board, picked without regard to how well they fit; those of photograph F are the artwork points of the camera seed."
+    },
+    "retained_artifacts": {
+      "directory": "by-machine/stern.transformers-limited-edition.2011-sale-photographs",
+      "manifest_sha256": "643115034e7d2d263c471f92e375799ffab0a0bba9a04fb5db54b6f02ffb39cf",
+      "root_variable": "PINMAME_MANUALS_ROOT"
+    },
+    "seed": "tools/seeds/stern/transformers-limited-edition-2011-photographs.json"
+  },
   "placed_by": {
     "device.allspark-flasher.emitter": "photo allspark-cube",
     "device.allspark-left-eject.effect": "board eject-left",
-    "device.auto-launch.effect": "measured device.auto-launch.effect",
+    "device.auto-launch.effect": "point drawn.auto-launch-housing",
     "device.backpanel-right-flasher.emitter": "photo back-panel-dome",
     "device.bottom-pop-bumper.effect": "board bumper-3",
     "device.bumblebee-flasher.emitter": "photo car-bulb",
@@ -1427,7 +2044,7 @@
     "device.left-flipper.effect": "board flipper-hole-left",
     "device.left-orbit-gate.effect": "drawn left-orbit-gate",
     "device.left-ramp-flasher.emitter": "photo left-ramp-reflector",
-    "device.left-slingshot.effect": "measured device.left-slingshot.effect",
+    "device.left-slingshot.effect": "point drawn.left-slingshot-coil",
     "device.megatron-cannon-recoil.effect": "photo cannon-muzzle",
     "device.megatron-drop-target-down.effect": "board opening-drop-target",
     "device.megatron-drop-target-up.effect": "board opening-drop-target",
@@ -1444,7 +2061,7 @@
     "device.right-pop-bumper.effect": "board bumper-2",
     "device.right-ramp-flasher.emitter": "photo right-ramp-emblem",
     "device.right-side-flasher.emitter": "socket device.right-side-flasher.emitter",
-    "device.right-slingshot.effect": "measured device.right-slingshot.effect",
+    "device.right-slingshot.effect": "point drawn.right-slingshot-coil",
     "device.slingshot-flasher.emitter.left": "drawn left-slingshot-dome",
     "device.slingshot-flasher.emitter.right": "drawn right-slingshot-dome",
     "device.starscream-motor-direction-relay.effect": "point drawn.starscream-direction-relay",
@@ -1581,7 +2198,7 @@
     "device.megatron-drop-target-down": "The coil hangs under the drop target. The position is a projection onto the opening of the board through which the target rises; the photographs place the target itself 0.009 from it.",
     "device.megatron-drop-target-up": "The coil hangs under the drop target. The position is a projection onto the opening of the board through which the target rises; the photographs place the target itself 0.009 from it.",
     "device.megatron-figure-motor-relay": "The drawing of the playfield bottom shows two identical relays, at 0.383, 0.164 and 0.817, 0.150, and does not say which one this is. The position is a projection onto the motor under the Megatron figure that the relay switches, on the drawing of the playfield bottom.",
-    "device.optimus-prime-bash-solenoid": "The solenoid stands under the figure and rocks it. The position is the label A4 of the coil drawing, which stands on the figure's mounting plate: a projection, with an uncertainty of about 0.04.",
+    "device.optimus-prime-bash-solenoid": "The solenoid stands under the figure and rocks it. The position is the label A4 of the coil drawing, which stands on the figure's mounting plate: a projection, with an uncertainty of about 0.04. A printed label shows no part, so the position stays observed.",
     "device.optimus-prime-ramp-motor-relay": "The drawing of the playfield bottom shows two identical relays, at 0.383, 0.164 and 0.817, 0.150, and does not say which one this is. The position is a projection onto the ramp motor that the relay switches.",
     "device.right-flipper": "The position is a projection onto the bat's pivot, where the coil acts. The coil itself hangs under the playfield beside it, at about 0.70, 0.82.",
     "lamp.ironhide-mini-playfield-1-59": "Limited Edition feature/insert lighting is distributed through the documented LED boards and SAM lamp channels. The mini-playfield's lamp board shows three groups of light-emitting diodes in one row from front to back, at y 0.081, 0.109 and 0.135. The lamp drawing prints one box for the three lamps. Whether 57 or 59 is the front one is not documented, so the position is a projection onto the middle of the row, with an uncertainty of 0.027 along it.",
@@ -1612,19 +2229,55 @@
     "switch.trough-3": "The four balls lie along the trough that the factory drawing of the playfield bottom shows; this position is a projection, one ball diameter from the next along its axis, with an uncertainty of about 0.03. The switch drawing prints one box for switches 18 to 22.",
     "switch.trough-4-left": "The four balls lie along the trough that the factory drawing of the playfield bottom shows; this position is a projection, one ball diameter from the next along its axis, with an uncertainty of about 0.03. The switch drawing prints one box for switches 18 to 22."
   },
-  "promotion_decision": "author_ready: every used or optional playfield device has a position measured on the Limited Edition's own board, drawings or photographs, or a disclosed projection onto its own assembly; every other device has a controlled not-applicable record.",
+  "promotion_decision": "partial: 5 positions stay observed (see unresolved_geometry). Every other used or optional playfield device has a position measured on the Limited Edition's own board, drawings or photographs, or a disclosed projection onto its own assembly; every other device has a controlled not-applicable record.",
   "retained_manifests": {
     "review-artifacts/stern.transformers-limited-edition.2011/callout-check": "1ee81c98d03577d016c485dd4618635ef812c3986e29f0441b9047cb3b224f43",
     "review-artifacts/stern.transformers-limited-edition.2011/photo-reads": "1252cb6a9f0821b93de4fac88cb6689677271f5b6026299ec5a2fa9aad0f2e5c",
     "review-artifacts/stern.transformers-limited-edition.2011/photos": "5e94d8eb00f2aa6efe6dd3fdb8d23ce2c18cc49d3e0d73a211672bb52e0bc2b3"
   },
+  "single_drawing": [
+    "device.auto-launch.effect",
+    "device.left-orbit-gate.effect",
+    "device.left-slingshot.effect",
+    "device.right-orbit-gate.effect",
+    "device.right-slingshot.effect",
+    "device.starscream-motor-direction-relay.effect",
+    "device.starscream-platform-motor.effect"
+  ],
   "source_hashes": {
     "callouts_seed_sha256": "efb44203ad9be0831a6a4c1876fb9e55d5a0607922d10c32333b5e5d68994c13",
     "cameras_seed_sha256": "e57efb0c96d91c3adee35ce823ae6d1bd8d9efca17013ba7571c07898a7b800d",
+    "photographs_seed_sha256": "3b80de5c0c2ab6fcabaa52ae3ac4caa057cc463fb80e445c9788b91cd0f0d3a1",
     "ruler_spatial_seed_sha256": "2046ee9a74524f8387c4714c8b8b0c4c229375ce736e1f8bae94a51a2bc64b62",
     "ruler_table_sha256": "e33eea31994e327bc11dec5348e66618f7713486680e302f3e87a7cbdde67469",
-    "sockets_seed_sha256": "cccf4bbe5c6d6721a1969e8e6f76c857621e0cee23328344ba8959e33bdd015f"
+    "sockets_seed_sha256": "78be0ed942f7d656b4aeb4fda7612ecf4ce5e0c4eecedd3a935c4ae250e830f0"
   },
-  "unresolved_geometry": [],
+  "unresolved_geometry": [
+    {
+      "needed": "Photographs of one machine from clearly different heights that show the whole row of bulbs, the dome and the inserts of the playfield, with the Starscream platform turned away or taken off, or the bare panel photographed with a ruler.",
+      "placement": "gi.master.emitter.g1",
+      "reason": "The bulb is hidden behind the Starscream platform on every photograph. Its place follows from the even row on the drawing of the panel."
+    },
+    {
+      "needed": "Photographs of one machine from clearly different heights that show the whole row of bulbs, the dome and the inserts of the playfield, with the Starscream platform turned away or taken off, or the bare panel photographed with a ruler.",
+      "placement": "gi.master.emitter.g2",
+      "reason": "Two photographs of machine 1 hold it within the limit along the panel, and the drawing and two more machines agree. With the read error its depth reaches just beyond the panel's."
+    },
+    {
+      "needed": "Photographs of one machine from clearly different heights that show the whole row of bulbs, the dome and the inserts of the playfield, with the Starscream platform turned away or taken off, or the bare panel photographed with a ruler.",
+      "placement": "gi.master.emitter.g6",
+      "reason": "Machine 1 shows it on one photograph only. The two photographs of machine 2 do not hold it within the limit along the panel, nor on the panel's depth."
+    },
+    {
+      "needed": "Photographs of one machine from clearly different heights that show the whole row of bulbs, the dome and the inserts of the playfield, with the Starscream platform turned away or taken off, or the bare panel photographed with a ruler.",
+      "placement": "device.backpanel-right-flasher.emitter",
+      "reason": "The two photographs of machine 2 do not hold it within the limit along the panel, nor on the panel's depth; those of machine 1 cut it off or show it once."
+    },
+    {
+      "needed": "A photograph of the Optimus Prime assembly without the figure, or of the underside of the board there.",
+      "placement": "device.optimus-prime-bash-solenoid.effect",
+      "reason": "Nothing shows the solenoid. Its place is the printed label A4 of the coil drawing."
+    }
+  ],
   "version": 1
 }

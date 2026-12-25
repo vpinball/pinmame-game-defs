@@ -39,8 +39,8 @@ A label in a box, or one that stands clear of any part, confirms nothing by itse
 | `device.ironhide-mini-playfield-control-gate.effect` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p64 label 12 | 0.003 |
 | `device.decepticon-flasher.emitter` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p64 label 17 | 0.038 |
 | `device.center-lane-arrow-flasher.emitter` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p64 label 25 | 0.023 |
-| `device.slingshot-flasher.emitter.left` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p64 label 27 | 0.023 |
-| `device.slingshot-flasher.emitter.right` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p64 label 27 | 0.024 |
+| `device.slingshot-flasher.emitter.left` | Its label is a box set aside in free space, or stands clear of the part. | photographs | the assembly drawing, 4 photographs | 0.007 |
+| `device.slingshot-flasher.emitter.right` | Its label is a box set aside in free space, or stands clear of the part. | photographs | the assembly drawing, 3 photographs | 0.004 |
 | `lamp.right-outlane-27.emitter` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p66 label 27 | 0.004 |
 | `lamp.right-return-lane-28.emitter` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p66 label 28 | 0.001 |
 | `lamp.sentinel-prime-31.emitter` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p66 label 31 | 0.004 |
@@ -52,9 +52,9 @@ A label in a box, or one that stands clear of any part, confirms nothing by itse
 | `lamp.top-lane-red-bottom-72.emitter` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p66 label 72 | 0.003 |
 | `switch.right-two-bank-bottom-target.sensor` | The place was read on a drawing or on the scan; a second source checks it. | place | table sw37 | 0.009 |
 | `switch.right-two-bank-top-target.sensor` | The place was read on a drawing or on the scan; a second source checks it. | place | table sw50 | 0.012 |
-| `device.auto-launch.effect` | The place was read on a drawing or on the scan; a second source checks it. | place | point drawn.auto-launch-housing | 0.035 |
-| `device.left-slingshot.effect` | The place was read on a drawing or on the scan; a second source checks it. | place | pro device.left-slingshot.effect | 0.001 |
-| `device.right-slingshot.effect` | The place was read on a drawing or on the scan; a second source checks it. | place | pro device.right-slingshot.effect | 0.003 |
+| `device.auto-launch.effect` | The place was read on a drawing or on the scan; a second source checks it. | place | measured device.auto-launch.effect | 0.035 |
+| `device.left-slingshot.effect` | The place was read on a drawing or on the scan; a second source checks it. | place | measured device.left-slingshot.effect | 0.004 |
+| `device.right-slingshot.effect` | The place was read on a drawing or on the scan; a second source checks it. | place | measured device.right-slingshot.effect | 0.004 |
 | `device.optimus-prime-flasher.emitter.rear` | The place was read on a drawing or on the scan; a second source checks it. | place | board opening-optimus-rear | 0.031 |
 | `device.optimus-prime-flasher.emitter.front` | The place was read on a drawing or on the scan; a second source checks it. | place | board opening-optimus-front | 0.016 |
 | `switch.left-slingshot.sensor.upper` | Its label is a box, or stands clear of the part, so it shows the neighbourhood only. | label | p61 label 26 | 0.035 |
@@ -162,7 +162,54 @@ A photograph from above is fitted by six posts of the mini-playfield that the as
 
 ## Back panel
 
-The assembly drawing shows six bulb holes in an even row. Photographs place the bulbs 2 to 5; each is predicted within 0.0029 by the drawing and the other three. The row puts the bulbs 1 and 6 at x 0.181 and 0.82; the drawing shows the sixth above the red dome, which the photographs place 0.007 from it.
+The assembly drawing shows six bulb holes in an even row. The published places of the bulbs 2 to 5 come from three photographs of two machines; each is predicted within 0.0029 by the drawing and the other three. The row puts the bulbs 1 and 6 at x 0.181 and 0.82; the drawing shows the sixth above the red dome, which the photographs place 0.007 from it.
+
+The photographs below test these places. Each camera is fitted with 6 lenses, because artwork on the flat board fixes a lens only loosely. A light is validated when the two photographs of machine 1 hold it within 0.02 along the panel and within 0.03 of the rear edge, whatever the lens and with the read error at its worst, and when all other sources agree within 0.02: one photograph each of the machines 2 and 3, for any depth within 0.03 of the rear edge, and the drawing. The drawing gives the holes as shares of the printed sheet, which stands centred on the board; its width is taken from 0.848 of the board's, the least that its right end on two photographs of machine 2 allows, to the whole board's. That end was read once.
+
+| Photograph | Machine | Shows | Controls | Root mean square in pixels |
+| --- | --- | --- | --- | --- |
+| H | 2 | Sale advertisement 182912, machine 2, from the front | 25 | 1.2 |
+| J | 2 | The same machine from the front left and nearer | 25 | 1.3 |
+| K | 3 | Sale advertisement 186397, machine 3, without the glass | 26 | 1.3 |
+| L | 3 | The same machine from farther away, with the whole back panel | 25 | 0.8 |
+| C | 1 | Owner's photograph, machine 1: the rear of the playfield with the back panel | 42 | 1.5 |
+| G | 1 | The same machine, taken two weeks later from another height | 25 | 2.1 |
+| F | 4 | Owner's photograph of machine 4 | 34 | 1.2 |
+
+| Light | Published x | Photographs | Farthest along the panel, all lenses and read error | Depth range (y) | Lines of sight miss by, pixels | Holds |
+| --- | --- | --- | --- | --- | --- | --- |
+| `gi.master.emitter.g2` | 0.309 | machine 1 | 0.011 | -0.031 to -0.007 | 9.1 | no |
+| `gi.master.emitter.g2` | 0.309 | machine 2 | 0.015 | -0.086 to 0.085 | 3.6 | no |
+| `gi.master.emitter.g3` | 0.436 | machine 1 | 0.008 | -0.029 to -0.01 | 9.8 | yes |
+| `gi.master.emitter.g3` | 0.436 | machine 2 | 0.016 | -0.07 to 0.071 | 8.9 | no |
+| `gi.master.emitter.g4` | 0.564 | machine 1 | 0.008 | -0.026 to -0.012 | 9.5 | yes |
+| `gi.master.emitter.g4` | 0.564 | machine 2 | 0.021 | -0.042 to 0.065 | 10.7 | no |
+| `gi.master.emitter.g5` | 0.693 | machine 1 | 0.011 | -0.028 to -0.017 | 10.4 | yes |
+| `gi.master.emitter.g5` | 0.693 | machine 2 | 0.029 | -0.027 to 0.055 | 14.2 | no |
+| `gi.master.emitter.g6` | 0.82 | machine 2 | 0.032 | -0.004 to 0.042 | 18.7 | no |
+| `device.backpanel-right-flasher.emitter` | 0.813 | machine 2 | 0.023 | -0.008 to 0.037 | 14.1 | no |
+
+| Light | Published x | Photograph H alone, x | Photograph L alone, x | Drawing, x | Validated |
+| --- | --- | --- | --- | --- | --- |
+| `gi.master.emitter.g2` | 0.309 | 0.302 to 0.32 | 0.307 to 0.319 | 0.294 to 0.325 | no |
+| `gi.master.emitter.g3` | 0.436 | 0.436 to 0.44 | 0.434 to 0.438 | 0.432 to 0.443 | yes |
+| `gi.master.emitter.g4` | 0.564 | 0.557 to 0.566 | 0.559 to 0.566 | 0.559 to 0.569 | yes |
+| `gi.master.emitter.g5` | 0.693 | 0.675 to 0.7 | 0.679 to 0.696 | 0.675 to 0.706 | yes |
+| `gi.master.emitter.g6` | 0.82 | 0.791 to 0.827 | 0.799 to 0.825 | 0.791 to 0.843 | no |
+| `device.backpanel-right-flasher.emitter` | 0.813 | 0.795 to 0.83 | 0.8 to 0.827 |  | no |
+
+The two photographs of machine 2 were both taken from low in front, so they leave the depth open, and with it the place along the panel. Machine 1 was photographed once from low in front and once from beside the right rail and nearly twice as high, which holds both, although their lines of sight pass each other by the distance shown.
+
+## Flasher caps of the slingshots
+
+The middle of each cap's flat top on photographs of three machines, against its place on the assembly drawing:
+
+| Cap | Photographs | Place on the photographs | Drawn | Farthest offset, all lenses | With the read error |
+| --- | --- | --- | --- | --- | --- |
+| `device.slingshot-flasher.emitter.left` | 4 | 0.181, 0.724 | 0.182, 0.725 | 0.002 | 0.007 |
+| `device.slingshot-flasher.emitter.right` | 3 | 0.734, 0.724 | 0.732, 0.725 | 0.003 | 0.004 |
+
+Two readers read the bulbs, the dome and the flasher caps on enlarged crops, each without the other's reads, the drawings or the definition. A bulb is the middle of its glass at the lower edge, the dome the middle of its base ring, a cap the point of its flat top where the rays meet. The controls of the cameras are features that a matching program found on the photograph and on the scan of the bare board, one for each field of an even grid over the board, picked without regard to how well they fit; those of photograph F are the artwork points of the camera seed.
 
 ## General-illumination sockets
 
@@ -265,7 +312,7 @@ The limit is 0.03. The holes of the board place the sockets, and the drawing of 
 | `switch.left-flipper-end-of-stroke.sensor` | board flipper-hole-left |
 | `switch.right-flipper-end-of-stroke.sensor` | board flipper-hole-right |
 | `device.trough-up-kicker.effect` | point drawn.trough-exit |
-| `device.auto-launch.effect` | measured device.auto-launch.effect |
+| `device.auto-launch.effect` | point drawn.auto-launch-housing |
 | `device.megatron-lock-eject.effect` | board megatron-opening |
 | `device.left-orbit-gate.effect` | drawn left-orbit-gate |
 | `device.right-orbit-gate.effect` | drawn right-orbit-gate |
@@ -275,8 +322,8 @@ The limit is 0.03. The holes of the board place the sockets, and the drawing of 
 | `device.right-pop-bumper.effect` | board bumper-2 |
 | `device.bottom-pop-bumper.effect` | board bumper-3 |
 | `device.ironhide-mini-playfield-control-gate.effect` | photo mini-gate-box |
-| `device.left-slingshot.effect` | measured device.left-slingshot.effect |
-| `device.right-slingshot.effect` | measured device.right-slingshot.effect |
+| `device.left-slingshot.effect` | point drawn.left-slingshot-coil |
+| `device.right-slingshot.effect` | point drawn.right-slingshot-coil |
 | `device.left-flipper.effect` | board flipper-hole-left |
 | `device.right-flipper.effect` | board flipper-hole-right |
 | `device.decepticon-flasher.emitter` | photo left-ramp-emblem |
@@ -398,7 +445,7 @@ The published position of each of these devices stands for something else than t
 - `device.megatron-figure-motor-relay`: The drawing of the playfield bottom shows two identical relays, at 0.383, 0.164 and 0.817, 0.150, and does not say which one this is. The position is a projection onto the motor under the Megatron figure that the relay switches, on the drawing of the playfield bottom.
 - `device.optimus-prime-ramp-motor-relay`: The drawing of the playfield bottom shows two identical relays, at 0.383, 0.164 and 0.817, 0.150, and does not say which one this is. The position is a projection onto the ramp motor that the relay switches.
 - `device.megatron-cannon-recoil`: The coil sits behind the barrel of the cannon beside the figure (PDF page 10, cannon recoil) and pulls the barrel back. The position is a projection onto the muzzle, placed from four photographs; the coil lies up to about 0.09 to the rear of it.
-- `device.optimus-prime-bash-solenoid`: The solenoid stands under the figure and rocks it. The position is the label A4 of the coil drawing, which stands on the figure's mounting plate: a projection, with an uncertainty of about 0.04.
+- `device.optimus-prime-bash-solenoid`: The solenoid stands under the figure and rocks it. The position is the label A4 of the coil drawing, which stands on the figure's mounting plate: a projection, with an uncertainty of about 0.04. A printed label shows no part, so the position stays observed.
 - `device.ironhide-mini-playfield-left`: Neither the location drawing, which prints a box beside the row of openings, nor a photograph shows the solenoid. The position is a projection onto the middle of the mini-playfield, between its six posts, with an uncertainty of about 0.06.
 - `device.ironhide-mini-playfield-right`: Neither the location drawing, which prints a box beside the row of openings, nor a photograph shows the solenoid. The position is a projection onto the middle of the mini-playfield, between its six posts, with an uncertainty of about 0.06.
 - `lamp.megatron-top-48`: Limited Edition feature/insert lighting is distributed through the documented LED boards and SAM lamp channels. The bulb in the wedge socket at the top of the plate behind the Megatron figure (PDF page 26, Megatron body assembly). One photograph shows it, behind the figure's left shoulder as the player sees it. Its height is taken from the figure's head, which two photographs measure, and it moves with the figure, so the position is a projection with an uncertainty of about 0.04. Figures that owners have fitted in place of the original can hide it. The lamp drawing prints its box in free space.
@@ -406,6 +453,26 @@ The published position of each of these devices stands for something else than t
 - `lamp.ironhide-mini-playfield-2-58`: Limited Edition feature/insert lighting is distributed through the documented LED boards and SAM lamp channels. The mini-playfield's lamp board shows three groups of light-emitting diodes in one row from front to back, at y 0.081, 0.109 and 0.135. The lamp drawing prints one box for the three lamps, in the order of their numbers, so 58 is taken as the middle one: a projection, since no source names the groups.
 - `lamp.ironhide-mini-playfield-1-59`: Limited Edition feature/insert lighting is distributed through the documented LED boards and SAM lamp channels. The mini-playfield's lamp board shows three groups of light-emitting diodes in one row from front to back, at y 0.081, 0.109 and 0.135. The lamp drawing prints one box for the three lamps. Whether 57 or 59 is the front one is not documented, so the position is a projection onto the middle of the row, with an uncertainty of 0.027 along it.
 
+## Places that rest on one factory drawing alone
+
+Nothing but the manual shows these parts, and its pages are one drawing. Each part is drawn itself and stands inside the controls of its page:
+
+- `device.auto-launch.effect`
+- `device.left-orbit-gate.effect`
+- `device.left-slingshot.effect`
+- `device.right-orbit-gate.effect`
+- `device.right-slingshot.effect`
+- `device.starscream-motor-direction-relay.effect`
+- `device.starscream-platform-motor.effect`
+
+## Open positions
+
+- `gi.master.emitter.g1`: The bulb is hidden behind the Starscream platform on every photograph. Its place follows from the even row on the drawing of the panel. Needed: Photographs of one machine from clearly different heights that show the whole row of bulbs, the dome and the inserts of the playfield, with the Starscream platform turned away or taken off, or the bare panel photographed with a ruler.
+- `gi.master.emitter.g2`: Two photographs of machine 1 hold it within the limit along the panel, and the drawing and two more machines agree. With the read error its depth reaches just beyond the panel's. Needed: Photographs of one machine from clearly different heights that show the whole row of bulbs, the dome and the inserts of the playfield, with the Starscream platform turned away or taken off, or the bare panel photographed with a ruler.
+- `gi.master.emitter.g6`: Machine 1 shows it on one photograph only. The two photographs of machine 2 do not hold it within the limit along the panel, nor on the panel's depth. Needed: Photographs of one machine from clearly different heights that show the whole row of bulbs, the dome and the inserts of the playfield, with the Starscream platform turned away or taken off, or the bare panel photographed with a ruler.
+- `device.backpanel-right-flasher.emitter`: The two photographs of machine 2 do not hold it within the limit along the panel, nor on the panel's depth; those of machine 1 cut it off or show it once. Needed: Photographs of one machine from clearly different heights that show the whole row of bulbs, the dome and the inserts of the playfield, with the Starscream platform turned away or taken off, or the bare panel photographed with a ruler.
+- `device.optimus-prime-bash-solenoid.effect`: Nothing shows the solenoid. Its place is the printed label A4 of the coil drawing. Needed: A photograph of the Optimus Prime assembly without the figure, or of the underside of the board there.
+
 ## Promotion decision
 
-author_ready: every used or optional playfield device has a position measured on the Limited Edition's own board, drawings or photographs, or a disclosed projection onto its own assembly; every other device has a controlled not-applicable record.
+partial: 5 positions stay observed (see unresolved_geometry). Every other used or optional playfield device has a position measured on the Limited Edition's own board, drawings or photographs, or a disclosed projection onto its own assembly; every other device has a controlled not-applicable record.
