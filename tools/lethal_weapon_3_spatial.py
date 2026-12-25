@@ -1,15 +1,13 @@
 """Lethal Weapon 3 (1992) placements: the photo register over the table's playfield picture, and cameras for the raised parts."""
 from __future__ import annotations
 
-import functools
-import itertools
 import json
 import math
-import operator
 from pathlib import Path
 from typing import Any, Callable
 
 from pinmame_game_defs.jsonio import load_json
+import photo_camera_stability
 import photo_cameras as cameras
 import photo_register_placements as placements
 import playfield_register as register
@@ -28,17 +26,8 @@ FOLDERS = {
 	"location drawings": ("PINMAME_MANUALS_ROOT", PHOTOS.parent / "location-drawings", "d6a3c8450272e3468ccb80a1a3d10aa6f336fcdafafd99c171f6da6c286d844a"),
 }
 CAMERAS = Path("tools/seeds/data-east/lethal-weapon-3-1992-photo-cameras.json")
-CAMERAS_SHA = "fada3bf5ea8b2a547ddf0ec5b3f6d856d4e9a3c233167ba6233b9c7c19ad59ff"
+CAMERAS_SHA = "15b8f0417f87fe353810bdba29b204b6a883f2543ae3a4d42c6bc7eea8256c47"
 
-# The focal length, in lengths of a picture's long side, and the distortion that fit all photographs of a machine best
-# together: with the distortion fitted and without any.
-COMMON_LENS = {
-	"machine of post 6639629": ((0.8682, -0.0984), (0.8761, 0.0)), "machine of post 4768912": ((0.8733, 0.0224), (0.8742, 0.0)),
-	"stripped machine of the gallery": ((0.99, 0.066), (0.9817, 0.0)),
-}
-FOCAL_SHARES = (1.0, 0.95, 0.97, 1.03, 1.05)
-# A read counts as at least this uncertain, in pixels, however well two readers agree.
-SMALLEST_READ_ERROR = 1.0
 # Two sources for a part on the upright back panel have to agree this well along the panel.
 PANEL_LIMIT = 0.02
 
@@ -220,113 +209,52 @@ def drawn_rows(definition: dict[str, Any], root: Path) -> list[dict[str, Any]]:
 	return rows
 
 
-def lens_models(root: Path) -> dict[str, dict[str, list[float]]]:
-	"""The cameras under every lens tried: each photograph as the seed has it, or one lens for all photographs of a machine."""
-	seed, points = camera_seed(root), matched(root)
-	bounds, models = seed["bounds"], {}
+def _measured(seed: dict[str, Any], points: dict[str, register.Point]) -> dict[str, Any]:
+	"""The lenses that the controls of each photograph allow, and the two sources of every raised part over all of them."""
+	pairs, later = SOURCES | FURTHER, seed["second_reads"]["photos"]
+	trial: dict[str, Any] = {**seed, "photos": {}, "parts": {}}
 	for key, photo in seed["photos"].items():
-		size = (photo["image"]["width"], photo["image"]["height"])
-		controls = [(tuple(photo["reads"][read]), [points[name][0] * bounds[0], points[name][1] * bounds[1], 0.0]) for read, name in photo["controls"].items()]
-		own = cameras.solve_camera(photo["start"], size, controls, photo.get("focal"))
-		models.setdefault("the seed's lens", {})[key] = own
-		for lens, title in zip(COMMON_LENS[photo["machine"]], ("common lens", "common lens without distortion")):
-			for share in FOCAL_SHARES:
-				fixed = [lens[0] * share * max(size) / 1000, lens[1]]
-
-				def residuals(free: list[float], fixed: list[float] = fixed, size: tuple[int, int] = size, controls: list[Any] = controls) -> list[float]:
-					return [offset for pixel, point in controls for offset in map(operator.sub, cameras.image_of(fixed + free, size, point), pixel)]
-				free = cameras.least_squares(residuals, own[2:], cameras.CAMERA_STEPS[2:])
-				models.setdefault(title if share == 1 else f"{title}, focal length {share - 1:+.0%}", {})[key] = fixed + free
-	return models
-
-
-def _place(views: list[tuple[list[float], tuple[int, int]]], pixels: list[tuple[float, float]], near: list[float], bounds: list[float]) -> list[float]:
-	def residuals(point: list[float]) -> list[float]:
-		return [offset for (camera, size), pixel in zip(views, pixels) for offset in map(operator.sub, cameras.image_of(camera, size, point), pixel)]
-	point = cameras.least_squares(residuals, [near[0] * bounds[0], near[1] * bounds[1], -near[2]], [1.0, 1.0, 1.0])
-	return [point[0] / bounds[0], point[1] / bounds[1], -point[2]]
-
-
-def read_errors(seed: dict[str, Any], part: str) -> dict[str, float | None]:
-	"""On every photograph of the part the largest distance in pixels between two readers; None where no later reader was sure of it."""
-	later = seed["second_reads"]["photos"]
-	errors: dict[str, float | None] = {}
-	for key, read in seed["parts"][part]["reads"].items():
-		reads = [seed["photos"][key]["reads"][read], *later.get(key, {}).get(read, ())]
-		errors[key] = round(max(math.dist(a, b) for a, b in itertools.combinations(reads, 2)), 1) if len(reads) > 1 else None
-	return errors
+		# Of several later reads the one farthest from the first.
+		second = {read: max(found, key=lambda pixel, first=photo["reads"][read]: math.dist(pixel, first)) for read, found in later.get(key, {}).items() if read in photo["reads"]}
+		trial["photos"][key] = {**{name: value for name, value in photo.items() if name != "focal"}, "second_reads": second}
+	for title, (first, other) in pairs.items():
+		part = {"reads": seed["parts"][first]["reads"], **({"panel": True} if first.startswith("dome-back") else {})}
+		if other in seed["parts"]:
+			trial["parts"] |= {f"{title}: {first}": part, title: {"reads": seed["parts"][other]["reads"], "agrees_with": f"{title}: {first}"}}
+		else:
+			trial["parts"][title] = part | {"object": other}
+	found, result = photo_camera_stability.spreads(trial, points), {}
+	for title, pair in pairs.items():
+		seen = {name: found["parts"][entry] for name, entry in zip(pair, (f"{title}: {pair[0]}", title)) if entry in found["parts"]} if pair[1] in seed["parts"] else {pair[0]: found["parts"][title]}
+		panel, item = pair[0].startswith("dome-back"), found["parts"][title]
+		kind = ("apart_" if pair[1] in seed["parts"] else "", "_along" if panel else "")
+		entry = {
+			"sources": list(pair), "compared": "along the panel" if panel else "in the plane of the board", "limit": PANEL_LIMIT if panel else seed["limit"],
+			"read_errors": {name: part["read_error_pixels"] for name, part in seen.items()},
+			"seen_by_a_second_reader": all(any(read in later.get(key, {}) for key, read in seed["parts"][name]["reads"].items()) for name in seen),
+			"apart": item[f"{kind[0]}worst{kind[1]}"], "apart_readers_mixed": item[f"{kind[0]}mixed{kind[1]}"],
+		}
+		entry["stable"] = entry["seen_by_a_second_reader"] and entry["apart"] <= entry["limit"]
+		if panel:
+			# A part on the panel also has to stay on it, whatever the lens and the reads.
+			entry["depth"] = [min(part["depth"][0] for part in seen.values()), max(part["depth"][1] for part in seen.values())]
+			entry["stable"] = entry["stable"] and max(map(abs, entry["depth"])) <= cameras.PANEL_DEPTH
+		result[title] = entry
+	return {"lenses": found["lenses"], "parts": result}
 
 
-def _stability(seed: dict[str, Any], models: dict[str, dict[str, list[float]]], points: dict[str, register.Point], pair: tuple[str, str]) -> dict[str, Any]:
-	bounds, panel = seed["bounds"], pair[0].startswith("dome-back")
-	axes, limit = (0,) if panel else (0, 1), PANEL_LIMIT if panel else seed["limit"]
-	seen = [name for name in pair if name in seed["parts"]]
-	errors = {name: read_errors(seed, name) for name in seen}
-	confirmed = all(any(value is not None for value in item.values()) for item in errors.values())
-	error = max(SMALLEST_READ_ERROR, *(value for item in errors.values() for value in item.values() if value is not None))
-	ways = [(1.0,), (-1.0,)] if panel else [(math.cos(math.radians(angle)), math.sin(math.radians(angle))) for angle in range(0, 360, 5)]
-	amounts = {"lenses only": 0.0, "1 px": 1.0, "read error": error}
-	worst, mixed, depths = {title: (0.0, "") for title in amounts}, 0.0, []
-	for title, lens in models.items():
-		places, moves, mixtures = [], [], []
-		for side, name in zip((1, -1), pair):
-			if name not in seed["parts"]:
-				places.append([*points[name], 0.0])
-				mixtures.append([places[-1]])
-				continue
-			reads = seed["parts"][name]["reads"]
-			views = [(lens[key], (seed["photos"][key]["image"]["width"], seed["photos"][key]["image"]["height"])) for key in reads]
-			pixels = [tuple(seed["photos"][key]["reads"][read]) for key, read in reads.items()]
-			place = cameras.locate([(*view, pixel) for view, pixel in zip(views, pixels)], tuple(bounds))[0]
-			places.append(place)
-			deep = 0.0
-			for index, (x, y) in enumerate(pixels):
-				# What one pixel in x and one in y of this read move the place by.
-				moved = [_place(views, [*pixels[:index], step, *pixels[index + 1:]], place, bounds) for step in ((x + 1, y), (x, y + 1))]
-				moves.append([[side * (point[axis] - place[axis]) for axis in axes] for point in moved])
-				deep += math.hypot(*(point[1] - place[1] for point in moved))
-			depths += [place[1] - error * deep, place[1] + error * deep]
-			later = seed["second_reads"]["photos"]
-			choices = [[pixel, *map(tuple, later.get(key, {}).get(read, ()))] for (key, read), pixel in zip(reads.items(), pixels)]
-			mixtures.append([_place(views, list(chosen), place, bounds) for chosen in itertools.product(*choices)])
-		apart = [places[0][axis] - places[1][axis] for axis in axes]
-		for amount, pixels_moved in amounts.items():
-			for way in ways:
-				reached = sum(map(operator.mul, apart, way)) + pixels_moved * sum(math.hypot(*(sum(map(operator.mul, step, way)) for step in move)) for move in moves)
-				worst[amount] = max(worst[amount], (reached, title))
-		mixed = max([mixed, *(math.hypot(*(a[axis] - b[axis] for axis in axes)) for a, b in itertools.product(*mixtures))])
-	result = {
-		"sources": list(pair), "compared": "along the panel" if panel else "in the plane of the board", "limit": limit, "reader_distances": errors, "read_error": error,
-		"seen_by_a_second_reader": confirmed, "disagreement": {amount: round(value, 4) for amount, (value, _) in worst.items()}, "worst_lens": worst["read error"][1],
-		"mixed_reads": round(mixed, 4), "stable": confirmed and round(worst["read error"][0], 4) <= limit,
-	}
-	if panel:
-		# A part on the panel also has to stay on it, whatever the lens and the reads.
-		result["depth"] = [round(min(depths), 4), round(max(depths), 4)]
-		result["stable"] = result["stable"] and max(map(abs, result["depth"])) <= cameras.PANEL_DEPTH
-	return result
+def stability(root: Path) -> dict[str, Any]:
+	"""Whether the two sources of every raised part still agree over every lens and read.
 
-
-@functools.lru_cache(maxsize=2)
-def _stabilities(root: Path, digests: tuple[str, ...]) -> str:
-	seed, models, points = camera_seed(root), lens_models(root), matched(root)
-	return json.dumps({name: _stability(seed, models, points, pair) for name, pair in (SOURCES | FURTHER).items()})
-
-
-def stability(root: Path) -> dict[str, dict[str, Any]]:
-	"""Whether the two sources of every raised part still agree when the lenses are changed and the reads are moved.
-
-	``disagreement`` moves every read by the part's read error at once, in the worst directions, under every lens; the first
-	reader's distance to a later one is the read error, and each read moves by it in the direction that hurts most. A move
-	of a read shifts the place in proportion, so the worst case adds up the shifts of the single reads. A part on the back
-	panel is compared along the panel and has to stay within the panel's depth under the same moves. ``mixed_reads`` takes any reader's own read on each photograph instead; it is
-	reported and decides nothing, and so do the pairs of ``FURTHER``.
+	Each photograph takes every lens that its own controls allow. ``apart`` moves every read by the largest distance between
+	two readers at once, in the worst directions, and decides together with the depth of a part on the panel. ``apart_readers_mixed``
+	takes the readers' own points in every mixture; it is reported and decides nothing, and so do the pairs of ``FURTHER``.
 	"""
-	return json.loads(_stabilities(root, tuple(placements.sha(root / path) for path in SEEDS)))
+	return _measured(camera_seed(root), matched(root))
 
 
 def raised_rows(definition: dict[str, Any], root: Path) -> list[dict[str, Any]]:
-	seed, seen, settled, devices, rows = camera_seed(root), located(root)["parts"], stability(root), placements.devices_by_key(definition), []
+	seed, seen, settled, devices, rows = camera_seed(root), located(root)["parts"], stability(root)["parts"], placements.devices_by_key(definition), []
 	for key, parts in sorted(RAISED.items()):
 		device, role = devices[key]["id"], placements.ROLES[key[0]]
 		for published, part in parts:
@@ -341,12 +269,11 @@ def raised_rows(definition: dict[str, Any], root: Path) -> list[dict[str, Any]]:
 
 def open_reason(item: dict[str, Any]) -> str:
 	"""Why a raised part is not settled."""
-	reached, error, depth = item["disagreement"]["read error"], item["read_error"], item["depth"]
+	depth = item["depth"]
 	reasons = [text for text, failed in (
-		(f"the places can lie {reached} apart, more than the {item['limit']} allowed", reached > item["limit"]),
+		(f"the places can lie {item['apart']} apart {item['compared']}, more than the {item['limit']} allowed", item["apart"] > item["limit"]),
 		(f"the lines of sight meet up to {depth[1]} in front of the rear edge, more than the {cameras.PANEL_DEPTH} within which the panel's parts stand", max(map(abs, depth)) > cameras.PANEL_DEPTH)) if failed]
-	return (f"the two machines' photographs put it within {item['disagreement']['lenses only']} of each other {item['compared']} under every lens tried, but the readers differ by up to {error} pixels, "
-		f"and with every read moved by that much {' and '.join(reasons)}. "
+	return (f"the photographs of two machines do not hold it: over every lens that their controls allow, with every read moved by the up to {max(item['read_errors'].values())} pixels between two readers, {', and '.join(reasons)}. "
 		"Resolution path: a sharp photograph, or two from different sides, of the mirrored back panel of a further machine, on which the domes and a dozen parts of the board show")
 
 
@@ -383,7 +310,7 @@ def report(definition: dict[str, Any], root: Path) -> dict[str, Any]:
 		data["format"], data["status"] = "pinmame-spatial-blockers", f"partial at {GAME.definition.as_posix()}"
 		if definition["coverage"]["status"] != "partial":
 			raise RuntimeError(f"{MACHINE_ID} is {definition['coverage']['status']} with unsettled placements")
-	data["raised"] = {"drawn": {str(number): item for number, item in drawn_parts(root).items()}, "lenses_tried": {"common": COMMON_LENS, "focal_shares": list(FOCAL_SHARES), "smallest_read_error": SMALLEST_READ_ERROR}, "second_reads": seed["second_reads"]["read_by"], "stability": stability(root), "limit": seed["limit"], "pixel_limit": seed["pixel_limit"], "parts": seen["parts"], "placements": raised, "not_used": seed["not_used"],
+	data["raised"] = {"drawn": {str(number): item for number, item in drawn_parts(root).items()}, "second_reads": seed["second_reads"]["read_by"], "stability": stability(root), "limit": seed["limit"], "pixel_limit": seed["pixel_limit"], "parts": seen["parts"], "placements": raised, "not_used": seed["not_used"],
 		"photos": {key: {"image": seed["photos"][key]["image"]["path"], "sha256": seed["photos"][key]["image"]["sha256"], "machine": seed["photos"][key]["machine"], **values}
 			for key, values in seen["photos"].items()}}
 	return data
@@ -397,19 +324,18 @@ def report_markdown(data: dict[str, Any]) -> str:
 		f"of sight of two or more photographs of one machine meet. Another machine or the table's object has to agree within {raised['limit']}, on the upright back panel within {PANEL_LIMIT} along the panel.", "",
 		"| Photograph | Machine | Controls | Largest offset, pixels |", "| --- | --- | ---: | ---: |",
 		*(f"| `{key}` {photo['image'].rsplit('/', 1)[-1]} | {photo['machine']} | {photo['controls']} | {photo['largest_pixels']} |" for key, photo in raised["photos"].items()), "",
-		"Every settled place also has to survive a stability test. All photographs of a machine get one common lens, with and without distortion, and its focal length is moved to "
-		+ ", ".join(str(share) for share in FOCAL_SHARES[1:]) + " of its value. A second reader measured the parts on new tiles without the first result. Every read of a part is then moved by the largest "
-		"distance between two readers, at least one pixel, all at once and each in the direction that hurts most. "
-		f"A dome on the back panel is compared along the panel, and its lines of sight also have to meet within {cameras.PANEL_DEPTH} of the rear edge under the same moves. The last column takes any reader's own read on each photograph; it decides nothing.", "",
-		"| Part | Sources | Compared | Read error, pixels | Apart, lenses only | Apart, 1 px | Apart, read error | Limit | Readers mixed | Result |", "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |"]
-	for name, item in raised["stability"].items():
-		apart = item["disagreement"]
-		lines.append(f"| `{name}` | {' and '.join(f'`{source}`' for source in item['sources'])} | {item['compared']} | {item['read_error']} | {apart['lenses only']} | {apart['1 px']} | {apart['read error']} | {item['limit']} | {item['mixed_reads']} | "
+		"Every settled place also has to survive a stability test. Each photograph takes every lens that its own controls allow, with and without distortion. A second reader measured the parts on new tiles without the first result. "
+		"Every read of a part is then moved by the largest distance between two readers, at least one pixel, all at once and each in the direction that hurts most. The table gives the largest distance between the two sources that comes out. "
+		f"A dome on the back panel is compared along the panel, and its lines of sight also have to meet within {cameras.PANEL_DEPTH} of the rear edge under the same moves. The column before the last takes the readers' own points in every mixture; it decides nothing.", "",
+		"| Part | Sources | Compared | Read errors, pixels | Apart | Limit | Apart, readers mixed | Result |", "| --- | --- | --- | ---: | ---: | ---: | ---: | --- |"]
+	stable = raised["stability"]["parts"]
+	for name, item in stable.items():
+		lines.append(f"| `{name}` | {' and '.join(f'`{source}`' for source in item['sources'])} | {item['compared']} | {' and '.join(map(str, item['read_errors'].values()))} | {item['apart']} | {item['limit']} | {item['apart_readers_mixed']} | "
 			f"{'reported only' if name in FURTHER else 'settled' if item['stable'] else 'open'} |")
-	lines += ["", "The depths in front of the rear edge at which the lines of sight to the domes meet, over every lens with every read moved by the read error:", "",
-		*(f"- `{name}`: {item['depth'][0]} to {item['depth'][1]}" for name, item in raised["stability"].items() if "depth" in item)]
+	lines += ["", photo_camera_stability.describe_ranges(raised["stability"]["lenses"]), "", "The depths in front of the rear edge at which the lines of sight to the domes meet, over every lens with every read moved by the read error:", "",
+		*(f"- `{name}`: {item['depth'][0]} to {item['depth'][1]}" for name, item in stable.items() if "depth" in item)]
 	parts = raised["parts"]
-	lines += ["", "Two sources settle a part. The rows marked as reported only compare it with a further machine, the stripped one of the gallery (`-m5`), or with the other machine that shows it. The stripped machine agrees as read and under every lens. Its two photographs look at the sign from directions only 17 degrees apart, against 34 to 54 degrees on the other machines, so a moved read shifts its places farther.", "", "The places of every part, by machine:", "", "| Part | x | y | Height | Photographs | Check |", "| --- | ---: | ---: | ---: | ---: | --- |"]
+	lines += ["", "Two sources settle a part. The rows marked as reported only compare it with a further machine, the stripped one of the gallery (`-m5`), or with the other machine that shows it. The stripped machine's two photographs look at the sign from directions only 17 degrees apart, against 34 to 54 degrees on the other machines, so a moved read shifts its places farther.", "", "The places of every part, by machine:", "", "| Part | x | y | Height | Photographs | Check |", "| --- | ---: | ---: | ---: | ---: | --- |"]
 	for name, item in parts.items():
 		check = f"{item['offset']} from `{item.get('agrees_with') or item['object']}`" if "offset" in item else "-"
 		lines.append(f"| `{name}` | {item['x']} | {item['y']} | {item['height']} | {item['photos']} | {check} |")

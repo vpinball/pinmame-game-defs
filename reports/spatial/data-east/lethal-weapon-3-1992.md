@@ -231,9 +231,9 @@ The curator compared the pages through their fits. Left out are the reads that a
 ## Unresolved
 
 - `switch.matrix-50.sensor`: the manual's switch drawing draws the open end of the ramp 0.0225 from the table's gate, but not the switch itself. One photograph each of two machines (`m1a`, `m2a`) shows its wire in a slot of the ramp's rear wall at that end, and no second photograph of either machine shows it clearly. Resolution path: a second sharp photograph of the ramp's exit on either machine, from another side.
-- `flasher.driver-2-right.effect.2`: the two machines' photographs put it within 0.0113 of each other along the panel under every lens tried, but the readers differ by up to 5.1 pixels, and with every read moved by that much the places can lie 0.0201 apart, more than the 0.02 allowed and the lines of sight meet up to 0.048 in front of the rear edge, more than the 0.03 within which the panel's parts stand. Resolution path: a sharp photograph, or two from different sides, of the mirrored back panel of a further machine, on which the domes and a dozen parts of the board show.
-- `flasher.driver-2-right.effect.3`: the two machines' photographs put it within 0.0066 of each other along the panel under every lens tried, but the readers differ by up to 5.1 pixels, and with every read moved by that much the lines of sight meet up to 0.0414 in front of the rear edge, more than the 0.03 within which the panel's parts stand. Resolution path: a sharp photograph, or two from different sides, of the mirrored back panel of a further machine, on which the domes and a dozen parts of the board show.
-- `flasher.driver-2-right.effect.4`: the two machines' photographs put it within 0.0122 of each other along the panel under every lens tried, but the readers differ by up to 5.0 pixels, and with every read moved by that much the places can lie 0.0241 apart, more than the 0.02 allowed and the lines of sight meet up to 0.0419 in front of the rear edge, more than the 0.03 within which the panel's parts stand. Resolution path: a sharp photograph, or two from different sides, of the mirrored back panel of a further machine, on which the domes and a dozen parts of the board show.
+- `flasher.driver-2-right.effect.2`: the photographs of two machines do not hold it: over every lens that their controls allow, with every read moved by the up to 5.1 pixels between two readers, the places can lie 0.028 apart along the panel, more than the 0.02 allowed, and the lines of sight meet up to 0.053 in front of the rear edge, more than the 0.03 within which the panel's parts stand. Resolution path: a sharp photograph, or two from different sides, of the mirrored back panel of a further machine, on which the domes and a dozen parts of the board show.
+- `flasher.driver-2-right.effect.3`: the photographs of two machines do not hold it: over every lens that their controls allow, with every read moved by the up to 5.1 pixels between two readers, the lines of sight meet up to 0.045 in front of the rear edge, more than the 0.03 within which the panel's parts stand. Resolution path: a sharp photograph, or two from different sides, of the mirrored back panel of a further machine, on which the domes and a dozen parts of the board show.
+- `flasher.driver-2-right.effect.4`: the photographs of two machines do not hold it: over every lens that their controls allow, with every read moved by the up to 5.0 pixels between two readers, the places can lie 0.022 apart along the panel, more than the 0.02 allowed, and the lines of sight meet up to 0.035 in front of the rear edge, more than the 0.03 within which the panel's parts stand. Resolution path: a sharp photograph, or two from different sides, of the mirrored back panel of a further machine, on which the domes and a dozen parts of the board show.
 
 ## Raised parts
 
@@ -246,37 +246,39 @@ The curator compared the pages through their fits. Left out are the reads that a
 | `m2a` pinside_forum_4768912_2_b74c83ebd57b.jpg | machine of post 4768912 | 19 | 8.3 |
 | `m2b` pinside_forum_4768912_4_7dfd321433d1.jpg | machine of post 4768912 | 52 | 14.9 |
 | `m2c` pinside_forum_4768912_3_47c29fde92ac.jpg | machine of post 4768912 | 65 | 14.3 |
-| `m5a` pinside_archive_283_87d13e732d11.jpg | stripped machine of the gallery | 12 | 15.1 |
-| `m5b` pinside_archive_283_99a7af1c5231.jpg | stripped machine of the gallery | 15 | 13.6 |
+| `m5a` pinside_archive_283_87d13e732d11.jpg | stripped machine of the gallery | 12 | 13.8 |
+| `m5b` pinside_archive_283_99a7af1c5231.jpg | stripped machine of the gallery | 15 | 9.3 |
 
-Every settled place also has to survive a stability test. All photographs of a machine get one common lens, with and without distortion, and its focal length is moved to 0.95, 0.97, 1.03, 1.05 of its value. A second reader measured the parts on new tiles without the first result. Every read of a part is then moved by the largest distance between two readers, at least one pixel, all at once and each in the direction that hurts most. A dome on the back panel is compared along the panel, and its lines of sight also have to meet within 0.03 of the rear edge under the same moves. The last column takes any reader's own read on each photograph; it decides nothing.
+Every settled place also has to survive a stability test. Each photograph takes every lens that its own controls allow, with and without distortion. A second reader measured the parts on new tiles without the first result. Every read of a part is then moved by the largest distance between two readers, at least one pixel, all at once and each in the direction that hurts most. The table gives the largest distance between the two sources that comes out. A dome on the back panel is compared along the panel, and its lines of sight also have to meet within 0.03 of the rear edge under the same moves. The column before the last takes the readers' own points in every mixture; it decides nothing.
 
-| Part | Sources | Compared | Read error, pixels | Apart, lenses only | Apart, 1 px | Apart, read error | Limit | Readers mixed | Result |
-| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `sign-1` | `sign-1` and `sign-1-m2` | in the plane of the board | 4.1 | 0.0062 | 0.0088 | 0.0177 | 0.025 | 0.0083 | settled |
-| `sign-2` | `sign-2` and `sign-2-m2` | in the plane of the board | 3.2 | 0.0079 | 0.01 | 0.0153 | 0.025 | 0.0089 | settled |
-| `sign-3` | `sign-3` and `sign-3-m2` | in the plane of the board | 3.6 | 0.0049 | 0.0068 | 0.013 | 0.025 | 0.0056 | settled |
-| `dome-front` | `dome-front` and `dome-front-m2` | in the plane of the board | 3.2 | 0.0049 | 0.007 | 0.0132 | 0.025 | 0.0077 | settled |
-| `dome-back-1` | `dome-back-1` and `dome-back-1-m2` | along the panel | 5.0 | 0.0122 | 0.0145 | 0.0241 | 0.02 | 0.0124 | open |
-| `dome-back-2` | `dome-back-2` and `dome-back-2-m2` | along the panel | 5.1 | 0.0066 | 0.0087 | 0.017 | 0.02 | 0.0082 | open |
-| `dome-back-3` | `dome-back-3` and `dome-back-3-m2` | along the panel | 5.1 | 0.0113 | 0.013 | 0.0201 | 0.02 | 0.014 | open |
-| `eye-left` | `eye-left` and `L27` | in the plane of the board | 1.4 | 0.017 | 0.0183 | 0.0189 | 0.025 | 0.0182 | settled |
-| `eye-right-m2` | `eye-right-m2` and `L27b` | in the plane of the board | 1.0 | 0.0196 | 0.021 | 0.021 | 0.025 | 0.0202 | settled |
-| `sign-1, third machine` | `sign-1` and `sign-1-m5` | in the plane of the board | 4.1 | 0.0161 | 0.0212 | 0.0373 | 0.025 | 0.0221 | reported only |
-| `sign-2, third machine` | `sign-2` and `sign-2-m5` | in the plane of the board | 3.2 | 0.0155 | 0.0199 | 0.0299 | 0.025 | 0.0169 | reported only |
-| `sign-3, third machine` | `sign-3` and `sign-3-m5` | in the plane of the board | 4.1 | 0.0144 | 0.0184 | 0.0315 | 0.025 | 0.0189 | reported only |
-| `dome-front, third machine` | `dome-front` and `dome-front-m5` | in the plane of the board | 5.8 | 0.0217 | 0.0255 | 0.0441 | 0.025 | 0.0277 | reported only |
-| `eye-left, third machine` | `eye-left` and `eye-left-m5` | in the plane of the board | 1.4 | 0.0134 | 0.0187 | 0.0209 | 0.025 | 0.0142 | reported only |
-| `eye-right, two machines` | `eye-right` and `eye-right-m2` | in the plane of the board | 4.1 | 0.0088 | 0.0106 | 0.0159 | 0.025 | 0.0089 | reported only |
-| `eye-right, first machine` | `eye-right` and `L27b` | in the plane of the board | 4.1 | 0.0247 | 0.025 | 0.026 | 0.025 | 0.0249 | reported only |
+| Part | Sources | Compared | Read errors, pixels | Apart | Limit | Apart, readers mixed | Result |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| `sign-1` | `sign-1` and `sign-1-m2` | in the plane of the board | 4.1 and 2.8 | 0.023 | 0.025 | 0.015 | settled |
+| `sign-2` | `sign-2` and `sign-2-m2` | in the plane of the board | 3.2 and 3.2 | 0.016 | 0.025 | 0.011 | settled |
+| `sign-3` | `sign-3` and `sign-3-m2` | in the plane of the board | 2.2 and 3.6 | 0.015 | 0.025 | 0.01 | settled |
+| `dome-front` | `dome-front` and `dome-front-m2` | in the plane of the board | 3.2 and 3.0 | 0.014 | 0.025 | 0.008 | settled |
+| `dome-back-1` | `dome-back-1` and `dome-back-1-m2` | along the panel | 1.0 and 5.0 | 0.022 | 0.02 | 0.016 | open |
+| `dome-back-2` | `dome-back-2` and `dome-back-2-m2` | along the panel | 2.2 and 5.1 | 0.019 | 0.02 | 0.013 | open |
+| `dome-back-3` | `dome-back-3` and `dome-back-3-m2` | along the panel | 5.1 and 4.5 | 0.028 | 0.02 | 0.022 | open |
+| `eye-left` | `eye-left` and `L27` | in the plane of the board | 1.4 | 0.019 | 0.025 | 0.018 | settled |
+| `eye-right-m2` | `eye-right-m2` and `L27b` | in the plane of the board | 1.0 | 0.021 | 0.025 | 0.021 | settled |
+| `sign-1, third machine` | `sign-1` and `sign-1-m5` | in the plane of the board | 4.1 and 2.0 | 0.036 | 0.025 | 0.029 | reported only |
+| `sign-2, third machine` | `sign-2` and `sign-2-m5` | in the plane of the board | 3.2 and 1.4 | 0.028 | 0.025 | 0.021 | reported only |
+| `sign-3, third machine` | `sign-3` and `sign-3-m5` | in the plane of the board | 2.2 and 4.1 | 0.028 | 0.025 | 0.019 | reported only |
+| `dome-front, third machine` | `dome-front` and `dome-front-m5` | in the plane of the board | 3.2 and 5.8 | 0.04 | 0.025 | 0.028 | reported only |
+| `eye-left, third machine` | `eye-left` and `eye-left-m5` | in the plane of the board | 1.4 and 1.0 | 0.026 | 0.025 | 0.02 | reported only |
+| `eye-right, two machines` | `eye-right` and `eye-right-m2` | in the plane of the board | 4.1 and 1.0 | 0.013 | 0.025 | 0.01 | reported only |
+| `eye-right, first machine` | `eye-right` and `L27b` | in the plane of the board | 4.1 | 0.027 | 0.025 | 0.026 | reported only |
+
+The focal lengths tried, in lengths of each photograph's long side: `m1a` 0.84 to 0.945; `m1b` 0.829 to 0.889; `m2a` 0.692 to 0.988; `m2b` 0.849 to 0.899; `m2c` 0.805 to 1.005; `m5a` 0.867 to 1.077; `m5b` 0.918 to 1.131. A range ends where the residual of the controls has grown by 10 %.
 
 The depths in front of the rear edge at which the lines of sight to the domes meet, over every lens with every read moved by the read error:
 
-- `dome-back-1`: -0.0025 to 0.0419
-- `dome-back-2`: 0.0002 to 0.0414
-- `dome-back-3`: -0.0022 to 0.048
+- `dome-back-1`: 0.002 to 0.035
+- `dome-back-2`: -0.008 to 0.045
+- `dome-back-3`: -0.033 to 0.053
 
-Two sources settle a part. The rows marked as reported only compare it with a further machine, the stripped one of the gallery (`-m5`), or with the other machine that shows it. The stripped machine agrees as read and under every lens. Its two photographs look at the sign from directions only 17 degrees apart, against 34 to 54 degrees on the other machines, so a moved read shifts its places farther.
+Two sources settle a part. The rows marked as reported only compare it with a further machine, the stripped one of the gallery (`-m5`), or with the other machine that shows it. The stripped machine's two photographs look at the sign from directions only 17 degrees apart, against 34 to 54 degrees on the other machines, so a moved read shifts its places farther.
 
 The places of every part, by machine:
 
@@ -290,20 +292,20 @@ The places of every part, by machine:
 | `dome-back-3-m2` | 0.778 | 0.025 | 178 | 2 | 0.008 from `dome-back-3` |
 | `dome-front` | 0.373 | 0.171 | 218 | 2 | - |
 | `dome-front-m2` | 0.375 | 0.168 | 214 | 3 | 0.003 from `dome-front` |
-| `dome-front-m5` | 0.358 | 0.164 | 216 | 2 | 0.017 from `dome-front` |
+| `dome-front-m5` | 0.359 | 0.167 | 226 | 2 | 0.014 from `dome-front` |
 | `eye-left` | 0.116 | 0.297 | 141 | 2 | 0.014 from `L27` |
-| `eye-left-m5` | 0.129 | 0.297 | 146 | 2 | 0.013 from `eye-left` |
+| `eye-left-m5` | 0.123 | 0.298 | 146 | 2 | 0.007 from `eye-left` |
 | `eye-right` | 0.9 | 0.334 | 134 | 2 | 0.023 from `L27b` |
 | `eye-right-m2` | 0.899 | 0.339 | 141 | 2 | 0.005 from `eye-right` |
 | `sign-1` | 0.165 | 0.212 | 242 | 2 | - |
 | `sign-1-m2` | 0.166 | 0.214 | 236 | 3 | 0.002 from `sign-1` |
-| `sign-1-m5` | 0.156 | 0.206 | 237 | 2 | 0.011 from `sign-1` |
+| `sign-1-m5` | 0.153 | 0.206 | 239 | 2 | 0.013 from `sign-1` |
 | `sign-2` | 0.228 | 0.206 | 242 | 2 | - |
 | `sign-2-m2` | 0.224 | 0.206 | 234 | 3 | 0.004 from `sign-2` |
-| `sign-2-m5` | 0.218 | 0.201 | 239 | 2 | 0.011 from `sign-2` |
+| `sign-2-m5` | 0.216 | 0.203 | 246 | 2 | 0.012 from `sign-2` |
 | `sign-3` | 0.283 | 0.198 | 238 | 2 | - |
 | `sign-3-m2` | 0.283 | 0.197 | 232 | 3 | 0.0 from `sign-3` |
-| `sign-3-m5` | 0.274 | 0.192 | 237 | 2 | 0.011 from `sign-3` |
+| `sign-3-m5` | 0.273 | 0.194 | 246 | 2 | 0.01 from `sign-3` |
 
 The spinners and the ramp's gates are the table's objects. The manual's switch location drawing, printed page 25, draws the spinners and the switch over the ramp's entrance. Of the ramp's exit it draws the open end, not the switch, so switch 50 stays open. The drawing's fit to the board leaves out the controls near the part, and the rest enclose it:
 

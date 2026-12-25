@@ -890,59 +890,37 @@ class LethalWeapon3SpatialTests(unittest.TestCase):
         """A settled part keeps within its limit under every lens with every read moved; the rear domes do not."""
         import lethal_weapon_3_spatial as spatial
 
-        raised = self.report["raised"]
-        self.assertEqual({f"dome-back-{n}" for n in (1, 2, 3)}, {name for name in spatial.SOURCES if not raised["stability"][name]["stable"]})
+        raised, seed = self.report["raised"], spatial.camera_seed(ROOT)
+        self.assertEqual({f"dome-back-{n}" for n in (1, 2, 3)}, {name for name in spatial.SOURCES if not raised["stability"]["parts"][name]["stable"]})
         for name, pair in spatial.SOURCES.items():
-            item = raised["stability"][name]
+            item = raised["stability"]["parts"][name]
             self.assertEqual(list(pair), item["sources"], name)
             self.assertTrue(item["seen_by_a_second_reader"], name)
             self.assertEqual(0.02 if name.startswith("dome-back") else 0.025, item["limit"], name)
-            self.assertGreaterEqual(item["read_error"], 1.0, name)
+            self.assertGreaterEqual(min(item["read_errors"].values()), 1.0, name)
             on_panel = "depth" not in item or max(map(abs, item["depth"])) <= 0.03
             self.assertEqual(name.startswith("dome-back"), "depth" in item, name)
-            self.assertEqual(item["stable"], item["disagreement"]["read error"] <= item["limit"] and on_panel, name)
-            machines = {raised["photos"][key]["machine"] for source in pair for key in item["reader_distances"].get(source, ())}
+            self.assertEqual(item["stable"], item["apart"] <= item["limit"] and on_panel, name)
+            machines = {raised["photos"][key]["machine"] for source in pair for key in seed["parts"].get(source, {"reads": ()})["reads"]}
             self.assertTrue(len(machines) == 2 or pair[1].startswith("L27"), name)
         for placement in raised["placements"]:
             if placement["part"] in spatial.SOURCES:
-                self.assertEqual("validated" if raised["stability"][placement["part"]]["stable"] else "observed", placement["status"], placement["placement_id"])
+                self.assertEqual("validated" if raised["stability"]["parts"][placement["part"]]["stable"] else "observed", placement["status"], placement["placement_id"])
 
     def test_a_larger_read_error_opens_a_settled_part(self) -> None:
         import copy
 
         import lethal_weapon_3_spatial as spatial
 
-        seed, models, points = spatial.camera_seed(ROOT), spatial.lens_models(ROOT), spatial.matched(ROOT)
-        self.assertTrue(spatial._stability(seed, models, points, spatial.SOURCES["sign-2"])["stable"])
+        seed, points = spatial.camera_seed(ROOT), spatial.matched(ROOT)
+        self.assertTrue(spatial.stability(ROOT)["parts"]["sign-2"]["stable"])
         moved, [x, y] = copy.deepcopy(seed), seed["photos"]["m1a"]["reads"]["sign-2"]
         moved["second_reads"]["photos"]["m1a"]["sign-2"] = [[x + 12, y]]
-        self.assertFalse(spatial._stability(moved, models, points, spatial.SOURCES["sign-2"])["stable"])
+        self.assertFalse(spatial._measured(moved, points)["parts"]["sign-2"]["stable"])
         unseen = copy.deepcopy(seed)
         for key in ("m1a", "m1b"):
             del unseen["second_reads"]["photos"][key]["sign-2"]
-        self.assertFalse(spatial._stability(unseen, models, points, spatial.SOURCES["sign-2"])["stable"])
-
-    def test_a_read_moves_by_the_read_error_in_any_direction_and_no_farther(self) -> None:
-        """The worst case of each read is a step of that length, not one of that length along both axes of the picture."""
-        import math
-
-        import lethal_weapon_3_spatial as spatial
-
-        seed, points = spatial.camera_seed(ROOT), spatial.matched(ROOT)
-        models = {"the seed's lens": spatial.lens_models(ROOT)["the seed's lens"]}
-        pair = spatial.SOURCES["dome-back-2"]
-        item = spatial._stability(seed, models, points, pair)
-        places, reach = [], 0.0
-        for name in pair:
-            reads = seed["parts"][name]["reads"]
-            views = [(models["the seed's lens"][key], (seed["photos"][key]["image"]["width"], seed["photos"][key]["image"]["height"])) for key in reads]
-            pixels = [tuple(seed["photos"][key]["reads"][read]) for key, read in reads.items()]
-            place = spatial.cameras.locate([(*view, pixel) for view, pixel in zip(views, pixels)], tuple(seed["bounds"]))[0]
-            places.append(place[0])
-            for index, (x, y) in enumerate(pixels):
-                turned = [spatial._place(views, [*pixels[:index], (x + math.cos(math.tau * n / 72), y + math.sin(math.tau * n / 72)), *pixels[index + 1:]], place, seed["bounds"])[0] for n in range(72)]
-                reach += max(abs(value - place[0]) for value in turned)
-        self.assertAlmostEqual(abs(places[0] - places[1]) + reach, item["disagreement"]["1 px"], 3)
+        self.assertFalse(spatial._measured(unseen, points)["parts"]["sign-2"]["stable"])
 
     def test_the_spinners_and_gates_take_the_tables_place_and_the_drawing_confirms_it(self) -> None:
         switches = bindings(self.definition, "inputs", "pinmame.input.switch")
