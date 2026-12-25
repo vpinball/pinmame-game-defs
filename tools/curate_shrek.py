@@ -1,8 +1,8 @@
 """Build the reviewed Stern Shrek (2008) machine definition.
 
 Deterministic and side-effect free until ``--write`` is passed. The device tables live in
-``shrek_devices.py`` and the table placements in ``shrek_spatial.py``; the recreation note is the
-seed ``tools/seeds/stern/shrek-2008-knowledge.md``. Excerpts under
+``shrek_devices.py``, the table placements in ``shrek_spatial.py`` and the measured ones in
+``shrek_register.py``; the recreation note is the seed ``tools/seeds/stern/shrek-2008-knowledge.md``. Excerpts under
 ``evidence/excerpts/stern.shrek.2008/`` and the compact runtime summaries under
 ``evidence/runtime/sam/shrek-*.json`` (written by ``shrek_runtime.py``) are committed inputs: this
 script digests them into the source records and refuses to run when one is missing.
@@ -31,20 +31,20 @@ if str(TOOLS) not in sys.path:
 
 import drawing_callouts  # noqa: E402
 import shrek_devices as dev  # noqa: E402
+import shrek_register as register  # noqa: E402
 import shrek_spatial as spatial  # noqa: E402
 from shrek_devices import (  # noqa: E402
-	CATALOG, CORE, IPDB, MANUAL, ROM, RT_CG_CLOSED, RT_CG_CLOSED_141, RT_CG_OPEN, RT_CG_OPEN_141, RT_COIL, RT_FASTFLIP, RT_LAMP, RT_PLAY, RT_SWITCH, SCRIPT, TABLE, provenance,
+	CATALOG, CORE, IPDB, MANUAL, ROM, RT_CG_CLOSED, RT_CG_CLOSED_141, RT_CG_OPEN, RT_CG_OPEN_141, RT_COIL, RT_FASTFLIP, RT_LAMP, RT_LATCH, RT_LATCH_141, RT_PLAY, RT_SWITCH, SCRIPT, TABLE, provenance,
 )
 
 
 ROOT = Path(__file__).resolve().parents[1]
 MACHINE_ID = "stern.shrek.2008"
-DEFINITION_PATH = ROOT / "machines/partial/stern/shrek-2008.json"
+DEFINITION_PATH = ROOT / "machines/author-ready/stern/shrek-2008.json"
 KNOWLEDGE_PATH = ROOT / "knowledge/stern/shrek-2008.md"
 KNOWLEDGE_SEED = ROOT / "tools/seeds/stern/shrek-2008-knowledge.md"
 CALLOUT_PATH = ROOT / "tools/seeds/stern/shrek-2008-callouts.json"
 AUDIT_PATH = ROOT / "reports/spatial/stern/shrek-2008.json"
-AUTHOR_READY_PATH = ROOT / "machines/author-ready/stern/shrek-2008.json"
 CALLOUTS = "review.shrek-drawing-callouts-2026-11-27"
 EXCERPT_ROOT = ROOT / "evidence/excerpts/stern.shrek.2008"
 RUNTIME_ROOT = ROOT / "evidence/runtime/sam"
@@ -63,6 +63,7 @@ IPDB_IMAGE_URL = "https://www.ipdb.org/images/5301/image-{n}.jpg"
 IPDB_CAPTIONS = {"2": "IPDB image 37466, Playfield, 624x1024", "16": "IPDB image 37814, Sample Game - Mini-Playfield (Serial number E 216298), 900x1200, Federico Croci",
                  "22": "IPDB image 37817, Sample Game - Playfield (Serial number E 216298), 900x1200, Federico Croci"}
 IPDB_RETAINED = "shrek-2008/ipdb"
+EVIDENCE_ROOT = "review-artifacts/stern/shrek-2008/placement-2026-12-25"
 
 CATALOG_JSON = json.loads((ROOT / "catalog/pinmame.json").read_text(encoding="utf-8"))
 DRIVERS = {driver["id"]: driver for driver in CATALOG_JSON["drivers"] if driver.get("machine_id") == MACHINE_ID}
@@ -79,6 +80,8 @@ RUNTIME_SOURCES = {
 	RT_CG_OPEN: ("shrek-shr_130-castle-guard-probe-open.json", "The same shr_130 probe with switch 35 written open before the boot-stabilization wait: the ROM fires Q19 in two trains of five pulses, one beginning within 0.1 s of Start and one within 40 ms of the first Puss In Boots hit, both ending before the host closes 35; the summary's event times are read from the raw trace."),
 	RT_CG_CLOSED_141: ("shrek-shr_141-castle-guard-probe-closed.json", "The castle-guard probe with switch 35 written closed before the boot-stabilization wait, on shr_141: Q19 never changes."),
 	RT_CG_OPEN_141: ("shrek-shr_141-castle-guard-probe-open.json", "The castle-guard probe with switch 35 written open before the boot-stabilization wait, on shr_141: the ROM fires Q19 in two trains of five pulses, one beginning within 0.1 s of Start and one within 40 ms of the first Puss In Boots hit, both ending before the host closes 35."),
+	RT_LATCH: ("shrek-shr_130-latch-gate-probe.json", "shr_130 probe of the castle guard's latch gate, 2026-12-25: a game started with switch 35 open and closed during the coil pulses that follow, then five times switch 35 opened, a control stand-up target (switch 8) hit, the Puss In Boots target (switch 3) hit and switch 35 closed. The summary lists the rises of public solenoid 19 after each stimulus."),
+	RT_LATCH_141: ("shrek-shr_141-latch-gate-probe.json", "The same latch-gate probe on shr_141; the ROM pulses public solenoid 19 after the same stimuli as on shr_130."),
 	"runtime.shrek.shr-141.switch-test-sweep": ("shrek-shr_141-switch-test-sweep.json", "Fresh-NVRAM shr_141 switch test with the same scenario as the shr_130 run, retained to compare the two firmware revisions."),
 	"runtime.shrek.shr-141.coil-test-sweep": ("shrek-shr_141-coil-test-sweep.json", "Fresh-NVRAM shr_141 Single Coil Test with the same scenario as the shr_130 run, retained to compare the two firmware revisions."),
 	"runtime.shrek.shr-141.lamp-test-sweep": ("shrek-shr_141-lamp-test-sweep.json", "Fresh-NVRAM shr_141 Single Lamp Test with the same scenario as the shr_130 run, retained to compare the two firmware revisions."),
@@ -139,7 +142,7 @@ def sources() -> list[dict[str, Any]]:
 		},
 		{
 			"attribution": "Ninuzzu and Tom Tower (credited in the script)", "id": TABLE, "kind": "vpx_table", "license": "NOASSERTION", "known_working": False,
-			"locator": "Shrek (Stern 2008).vpx from the user's VPX archive (48,439,296 bytes, table version 1.0 by Ninuzzu, extracted with vpxtool git:v0.33.3). Playfield bounds left 0, top 0, right 952, bottom 2115. A second copy in the archive, Shrek (stern 2008).vpx (48,414,720 bytes, SHA-256 " + ALT_TABLE_SHA256 + "), embeds a byte-identical script; its objects were not used. A reconstruction with known defects (see the knowledge note): its pop bumper objects pulse the reverse of the factory's switch order, it models no trough, draws the back-panel flash lamps as three dome primitives whose sockets it does not place, and its script colours its G.I. lights but never binds them to PinMAME's G.I. output.",
+			"locator": "Shrek (Stern 2008).vpx from the user's VPX archive (48,439,296 bytes, table version 1.0 by Ninuzzu, extracted with vpxtool git:v0.33.3). Playfield bounds left 0, top 0, right 952, bottom 2115. A second copy in the archive, Shrek (stern 2008).vpx (48,414,720 bytes, SHA-256 " + ALT_TABLE_SHA256 + "), embeds a byte-identical script; its objects were not used. A reconstruction with known defects (see the knowledge note): its pop bumper objects pulse the reverse of the factory's switch order, it models no trough, draws the Magic Mirror flash lamp only as glow sprites, and its script colours its G.I. lights but never binds them to PinMAME's G.I. output.",
 			"sha256": TABLE_SHA256, "uri": "external:vpx-sources/stern/shrek-2008/source/Shrek (Stern 2008).vpx",
 		},
 		{
@@ -159,10 +162,25 @@ def sources() -> list[dict[str, Any]]:
 		},
 		{
 			"id": CALLOUTS, "kind": "human_review", "uri": "internal:" + CALLOUT_PATH.relative_to(ROOT).as_posix(), "sha256": sha256_file(CALLOUT_PATH),
-			"locator": "2026-11-27 factory location-drawing callout check of DR.5 (switches) and DR.7 (lamps), PDF pages 7 and 9: every numbered box transcribed independently on the retained 300 dpi renders, verifier corrections recorded with their reasons, per-page control fits and a callout fit of the switch page; a table switch placement whose own box lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). DR.7 is fitted but checks nothing, because its lamp placements are projections or lamp 61's two bumper LEDs. The DR.9 coil and flash-lamp page is not fitted, so no coil or flasher placement is checked. Reads, overlays and generator are retained under review-artifacts with a pinned manifest.",
+			"locator": "2026-11-27 factory location-drawing callout check of DR.5 (switches) and DR.7 (lamps), PDF pages 7 and 9: every numbered box transcribed independently on the retained 300 dpi renders, verifier corrections recorded with their reasons, per-page control fits and a callout fit of the switch page; a table switch placement whose own box lands within 0.07 normalized under both fits is validated (tools/drawing_callouts.py). DR.7 is fitted but checks nothing here: the register places the lamps. Reads, overlays and generator are retained under review-artifacts with a pinned manifest.",
 			"license": "NOASSERTION", "attribution": "PinMAME game definitions contributors",
 		},
 	]
+	result.append({
+		"id": register.REGISTER_SOURCE, "kind": "human_review", "uri": f"internal:{register.REGISTER_SEED}", "sha256": sha256_file(ROOT / register.REGISTER_SEED),
+		"locator": (
+			"2026-12-25 register of the playfield: the drilled holes of the table's picture of the playfield, photographs of two bare playfields (IPDB 5301 images 17 and 18), the drawings of PDF pages 7, 11, 72, 115 and 126, and the table's picture and photographs of the mini playfields of five machines. "
+			f"{register.CAMERA_SEED} (SHA-256 {sha256_file(ROOT / register.CAMERA_SEED)}) adds photographs of two machines from above, which check the parts above the playfield and on the back panel. "
+			"tools/shrek_register.py fits every page and refuses a position that no page of other art, table object or photograph confirms. "
+			f"The pictures and the raw reads are retained under {EVIDENCE_ROOT} with a pinned manifest."
+		),
+		"license": "NOASSERTION", "attribution": "PinMAME game definitions contributors",
+	})
+	result.append({
+		"id": register.PHOTO_SOURCE, "kind": "human_review", "uri": "https://www.ipdb.org/machine.cgi?id=5301", "acquired_at": "2026-12-25T00:00:00Z",
+		"locator": f"Photographs of two bare playfields (IPDB 5301 images 17 and 18) and of seven machines in the Pinside market ads 61359, 96200, 126247, 138575, 140226, 149492 and 165791 (https://pinside.com/pinball/market/classifieds/ad/<number>), retained under {EVIDENCE_ROOT}/pictures/; sources.json there gives the address of each and manifest.json its SHA-256.",
+		"license": "NOASSERTION", "attribution": "The photographers credited on the IPDB page and the sellers who posted the Pinside ads",
+	})
 	rom_excerpt = [excerpt("excerpt.shrek.rom-service-tests", "rom-service-tests.md", "ROM switch, dedicated-switch, coil and lamp test names transcribed from the retained DMD frames of both firmware revisions")]
 	fast_flip = [excerpt("excerpt.shrek.fast-flip-diagnostic", "fast-flip-diagnostic.md", "Verbatim log rows of the shr_141 fast-flip memory probe and the sam.c lines it tests", method="manual")]
 	for identifier, (filename, locator) in RUNTIME_SOURCES.items():
@@ -224,7 +242,10 @@ def mechanisms(outputs: list[dict[str, Any]]) -> list[dict[str, Any]]:
 		mechanism("mechanism.merlin-eject", "Merlin eject (vertical up-kicker)", "kicker", [o(5)], [s(64)],
 			"An eject hole whose ball closes switch 64 (a simulated-roller microswitch) and is kicked out by the vertical up-kicker Q5 (27-1500). Lamp 62 (Merlin, mystery) is its feature. The retained gameplay probe shows the ROM firing Q5 once switch 64 has closed and reopened.", play, assembly="500-6846-01"),
 		mechanism("mechanism.castle-guard-gate", "Castle guard latch gate (left ramp)", "gate", [o(19)], [s(35), s(33)],
-			"The left plastic ramp carries a latch gate housing with a trip coil (Q19, 32-1250) and a roller microswitch (35); switch 33 (Left ramp made) is the ramp's exit-gate switch. The instruction card says shooting the Puss In Boots target (switch 3, upper left) lowers the Castle Guard target and advances the Castle Guard award, and collecting all five awards starts Repay Your Debt; lamps 43-47 (200K to 500K and Repay Your Debt) are the left-ramp awards. " + dev.CASTLE_GUARD_OBSERVED + " In every probe each Puss In Boots hit flashed the back-panel flash lamp Q27 and lit the next left-ramp award lamp (44, then 45). The probes thus show the ROM firing Q19 in bounded retries only while 35 reads open; no retained run leaves 35 open without a Puss In Boots hit, so what starts the second train is not established. What ends a train, what Q19 does to the physical gate, and how the Castle Guard target is lowered after a Puss In Boots hit when no coil fires, are not documented or observed, so the latch geometry and its switch causality stay unproven. In the retained script a ball hitting the guard wall (CastleGuardsw) opens 35, drops the wall and rotates the guard primitive away; a switch 3 hit rotates it back and restores the wall only after that has happened (its CGUp flag); and the Q19 callback only closes 35 and moves nothing. Those handlers are the table's model, not a documented sequence of the machine.", castle, status="observed", assembly="500-6590-01-ND"),
+			"A flap with the Castle Guard picture hangs across the entrance of the left plastic ramp and blocks it. The flap (535-9169-00) hangs on the lower of the housing's two hinge wires, and the latch gate bracket (535-9168-00) on the upper one. A ball that strikes the flap swings it up, and the latch holds it there, so the ramp is open. Trip coil Q19 (32-1250) under the top of the housing releases the latch, and the flap falls back. Roller microswitch 35 sits beside the upper bracket: closed means the flap is down, open means it is up. Switch 33 is the switch of the wire gate at the ramp's exit and counts a ball that has gone round. "
+			+ dev.CASTLE_GUARD_OBSERVED + " That agrees with the instruction card: shooting the Puss In Boots target (upper left) lowers the Castle Guard target and advances the Castle Guard award, and all five awards start Repay Your Debt. Lamps 43-47 (200K to 500K and Repay Your Debt) are the left-ramp awards. A Puss In Boots hit also flashes the back panel (Q27) and lights the next award lamp, whether 35 is open or closed. "
+			"For a recreation: start with the flap down and 35 closed; when a ball hits it, raise the flap and open 35; on a Q19 pulse drop the flap and close 35. The retained table does the same with its guard wall, except that a Puss In Boots hit, and not Q19, turns its guard back.",
+			castle, [{"id": "position.down", "label": "Flap down, ramp blocked", "sensors": [s(35)]}, {"id": "position.up", "label": "Flap up and latched, ramp open", "sensors": []}], assembly="500-6590-01-ND"),
 		mechanism("mechanism.donkey-figure", "Donkey rotating figure", "toy", [o(20)], [],
 			"A 5 V stepper motor (NPM PF35T-48D4STD, part 511-5043-00) on the stepper motor controller PCB assembly 511-5045-00 (board 520-5261-00), driven through Q20, turns the Donkey figure on its platform to face the Donkey mini-pinball machine. The motor has no position switch: the ROM's Donkey Motor Test (\"'S'\" icon) pulses the motor enough steps to bring the platform against the raised stop of the motor mounting bracket from any position, then pulses it in the opposite direction to align the figure. The manual says to run that test whenever the platform is refitted to the motor shaft adaptor. Q20 is absent from the Single and Cycling Coil Tests; the retained gameplay probe shows the ROM pulsing public solenoid 20.", common + (RT_PLAY,), assembly="500-7030-01"),
 		mechanism("mechanism.magic-mirror", "Magic Mirror (Prince Charming)", "toy", [], [s(49)],
@@ -240,19 +261,19 @@ def mechanisms(outputs: list[dict[str, Any]]) -> list[dict[str, Any]]:
 		mechanism("mechanism.orbits-and-lanes", "Orbits, lanes, spinner, captive balls and fixed targets", "other", [], [s(n) for n in (3, 4, 5, 6, 7, 8, 10, 24, 25, 28, 29, 39, 40, 41, 42, 43, 48, 57)],
 			"The remaining playfield switches at their enumerated addresses: the left orbit (Puss In Boots) stand-up 3, the right 2-bank stand-ups 4 and 5, the two captive (Newton) balls' rollovers 6 and 7, which the instruction card says spell P-I-N-B-A-L-L (lamps 9-15) (the playfield parts page counts four of the eight steel balls as \"2 Movable Captive Balls and 2 Stationary Captive Balls\" and lists two Newton ball retention brackets 535-9523-00 and wire forms 535-9522-00, so each Newton assembly holds a movable and a stationary ball), the Fairy Godmother 8 and Fiona 10 stand-ups, the 3-bank stand-ups 41-43, outlanes and return lanes 24, 25, 28 and 29, the Pinocchio return 40, the right orbit 57 and its spinner 39, and the sneak ramp 48. Their contacts are momentary: use the pulse flag recorded on each switch.", script),
 		mechanism("mechanism.optional-devices", "Optional coin meter, knocker or ticket dispenser", "other", [o(24), *tickets], [d(19)],
-			"Coil Q24 (5 V) is optional: the manual says a coin meter, token dispenser or knocker is wired there when required, and the retained gameplay probe shows the ROM pulsing public 24 once per coin credited. The optional ticket dispenser and ticket meter hang on the backbox auxiliary driver PCB 520-5068-01, which PinMAME does not publish: the manual's Ticket Dispenser Test keeps Aux 1 (#33, Q1) energized as the dispenser's enable drive, pulses Aux 3 (#35, Q3, the dispenser's switched ground) to advance a ticket, and clicks the ticket meter on Aux 2 (#34, Q2) once per ticket; the dispenser reports the notch between tickets on dedicated switch D-19.", common + (RT_PLAY,), status="observed"),
+			"Coil Q24 (5 V) is optional: the manual says a coin meter, token dispenser or knocker is wired there when required, and the retained gameplay probe shows the ROM pulsing public 24 once per coin credited. The optional ticket dispenser and ticket meter hang on the backbox auxiliary driver PCB 520-5068-01, which PinMAME does not publish: the manual's Ticket Dispenser Test keeps Aux 1 (#33, Q1) energized as the dispenser's enable drive, pulses Aux 3 (#35, Q3, the dispenser's switched ground) to advance a ticket, and clicks the ticket meter on Aux 2 (#34, Q2) once per ticket; the dispenser reports the notch between tickets on dedicated switch D-19.", common + (RT_PLAY,)),
 	]
 
 
-def build() -> dict[str, Any]:
+def build(measured: dict[str, Any] | None = None) -> dict[str, Any]:
 	outputs = dev.outputs()
 	definition = {
 		"format": "pinmame-machine-definition", "schema_version": 2,
 		"machine": {"id": MACHINE_ID, "name": "Shrek", "manufacturer": "Stern", "year": 2008, "kind": "physical_pinball", "ipdb_id": 5301, "opdb_id": "G5LW9-ML371"},
 		"coverage": {
-			"status": "partial",
-			"missing": ["mechanism_behavior", "output_semantics", "spatial_placement"],
-			"dimensions": {"address_enumeration": "validated", "catalog_identity": "validated", "mechanisms": "observed", "physical_wiring": "validated", "recreation_knowledge": "validated", "semantic_naming": "observed", "spatial_placement": "observed", "variant_coverage": "validated"},
+			"status": "author_ready",
+			"missing": [],
+			"dimensions": {name: "validated" for name in ("address_enumeration", "catalog_identity", "mechanisms", "physical_wiring", "recreation_knowledge", "semantic_naming", "spatial_placement", "variant_coverage")},
 		},
 		"controller": {"platform": "pinmame.sam", "inversion_applied_by_emulator": True},
 		"drivers": driver_records(), "inputs": dev.inputs(), "outputs": outputs,
@@ -262,6 +283,7 @@ def build() -> dict[str, Any]:
 	}
 	spatial.attach(definition, spatial.load_seed())
 	drawing_callouts.apply_to_definition(definition, json.loads(CALLOUT_PATH.read_text(encoding="utf-8")), CALLOUTS)
+	register.apply(definition, measured or register.measure())
 	return definition
 
 
@@ -281,55 +303,59 @@ def callout_sentence(check: dict[str, Any]) -> str:
 		rest.setdefault(CALLOUT_PAGE_KINDS[item["page"]], []).append(int(item["label"]))
 	parts = [f"{kind}{'es' if kind == 'switch' else 's'} {', '.join(str(n) for n in sorted(numbers))}" for kind, numbers in sorted(rest.items())]
 	left = f" The checked placements that stay observed, each with a note on its device: {'; '.join(parts)}." if parts else ""
-	return (f"A factory location-drawing callout check validates {check['validated']} of the {check['checked']} switch placements it covers: "
-	        "every numbered box on DR.5 and DR.7 was transcribed independently, each page was fitted against its pop-bumper and flipper-pivot "
-	        "controls, the switch page also against its other boxes, and a placement validates when its own box lands within 0.07 normalized "
-	        "under both fits. The lamp page checks nothing: its lamps are projections onto the insert lights, post and spot light the script "
-	        "binds, which the drawing cannot validate, and the two bumper-cap LEDs of lamp 61 are too few for a callout fit "
+	return (f"A factory location-drawing callout check validates {check['validated']} of the {check['checked']} switches that the table models at the contact itself: "
+	        "every numbered box on DR.5 and DR.7 was transcribed independently, the page was fitted against its pop-bumper and flipper-pivot "
+	        "controls and against its other boxes, and a placement validates when its own box lands within 0.07 normalized under both fits "
 	        f"(`{check['seed']}`).{left}")
 
 
-def audit(definition: dict[str, Any]) -> dict[str, Any]:
+def audit(definition: dict[str, Any], measured: dict[str, Any]) -> dict[str, Any]:
 	seed = spatial.load_seed()
-	groups = ("inputs", "outputs", "displays")
-	missing = [x["id"] for group in groups for x in definition[group] if x.get("availability", "used") in {"used", "optional"} and "spatial" not in x]
-	placements = [pl for group in groups for x in definition[group] for pl in (x.get("spatial") or {}).get("placements", [])]
+	devices = [*definition["inputs"], *definition["outputs"], *definition["displays"]]
+	placed = [device for device in devices if (device.get("spatial") or {}).get("placements")]
+	placements = [place for device in placed for place in device["spatial"]["placements"]]
 	return {
-		"format": "pinmame-spatial-blockers", "version": 1, "machine_id": MACHINE_ID, "promotion": "partial",
-		"table_sha256": seed["table_sha256"], "extraction_manifest_sha256": seed["table_manifest_sha256"],
-		"coordinates": "x=raw_x/952, y=raw_y/2115; six-decimal repository helper values; player view, y rear to apron",
-		"source_seed_sha256": sha256_file(spatial.SEED_PATH), "manual_sha256": MANUAL_SHA256, "embedded_script_sha256": SCRIPT_SHA256,
-		"located_observations": len(placements),
-		"validated_placements": sum(pl["provenance"]["status"] == "validated" for pl in placements),
-		"missing_spatial_ids": missing,
-		"unresolved_conflict_ids": [x["id"] for x in definition["conflicts"]],
-		"projection_classes": {
-			"exact_named_vpx_object_center": "observed, and validated where drawing_callout_check agrees: the table's swN rollover triggers and stand-up hit targets, the only switch objects the table models at the contact itself",
-			"switch_mechanism_projection": "observed projection of switches onto the part the ball strikes, because the table does not model the contact: 1 and 2 onto the ball saver post wall CPC they share, slingshot switches 26 and 27 (two blade switches each) onto the LeftSlingShot and RightSlingShot walls, drop-target optos 9 and 44-47 onto their target walls, scoop and eject switches 13 and 64 onto their kickers, pop-bumper switches 30-32 onto their bumpers (placed by the factory naming, not the script's reversed pulses), exit-gate switch 33 onto the LeftGate gate, spinner switch 39 onto the sw39 spinner, castle-guard switch 35 onto the CastleGuardsw flap, Magic Mirror switch 49 onto its sw49 hit face, the mini trough's opto 55 onto the sw55 kicker, and the mini-playfield optos 52-54 onto the invisible sw52-sw54 triggers where the ball crosses each beam; none of these placements is checked",
-			"bumper_led_bulb": "observed emitters on the l61 and l61a bulb lights in the top and bottom bumper caps, which draw their bulb mesh; DR.7 draws one box 61 for both, so neither is checked",
-			"insert_light_projection": f"observed projection of the {len(spatial.INSERT_LAMPS)} insert lamps 3-58 and 62-67 and the mini-playfield lamp 68 onto the insert lights the script binds (textured with the playfield art, no bulb mesh), lamp 69 onto the CenterPost primitive and lamp 70 onto its l70 light; the table models no bulb or socket for them, so each point is the part's position in the table, not a measured socket, and none is checked against DR.7",
-			"led_board_letter": f"observed projection of the {len(spatial.LED_OBJECTS)} mini-playfield name LEDs onto the table's LEDn object lying on the same printed letter of the mini-playfield art; the LED PCB below the art is not modelled",
-			"flasher_dome": "observed emitters for Q23 and Q32 at the centres of the f23p and f32p dome primitives (flap2 meshes centred on their stored positions, neither rotated nor translated); the lights F23b and F32b the script fades inside them lie within five units",
-			"flasher_light_projection": "observed projection of Q29-Q31 onto the F29-F31 lights the script fades; the table models no dome or socket for them",
-			"coil_mechanism_anchor": "observed effect anchor on the mechanism object the coil drives (flipper pivots, kickers, the Baby bank's mean wall position, the ball saver post wall, the castle-guard wall, the Donkey figure primitive); the coil body is not modelled and the DR.9 page is not fitted",
-			"manual_drawing_projection": "not used for coordinates; the factory DR.5 boxes validate table switch placements, and DR.7 is fitted but checks nothing (drawing_callout_check)",
-			"cabinet_or_service": "not applicable, including the backbox DMD", "virtual_or_unused": "not applicable"},
-		"drawing_callout_check": callout_check(definition),
-		"unreconciled_geometry": {
-			"back_panel_flash_domes": {
-				"devices": [dev.output_id(n) for n in sorted(spatial.BACK_PANEL_DOMES)],
-				"table_objects": {name: seed["objects"][name][:2] for name in spatial.BACK_PANEL_DOMES.values()},
-				"manual": "PDF page 113, Back Panel Assembly: three 2-lug stand-up sockets (077-5101-00) with #89 bulbs labelled Flash Q27, Q26 and Q25 from left to right in the rear view, under the green (Q25), yellow (Q26) and clear (Q27) covers of the front perspective view",
-				"needed": "the domes stand on the upright back panel; reconcile their order and spacing with the page 113 elevation (position along the panel fitted over its sockets, checked on a second elevation) before placing Q25-Q27 on the panel's plane",
-			},
-			"back_panel_gi": {
-				"devices": ["gi.master"],
-				"table_objects": {name: seed["objects"][name][:2] for name in spatial.BACK_PANEL_BULB_COVERS},
-				"manual": "PDF page 113, Back Panel Assembly: ten G.I. sockets (077-5000-00) with yellow #44 bulbs (165-5053-06-HF) along the panel's top row; PDF page 123, General Illumination Circuit: the rear view of the back panel marks ten G sockets on circuit 3 (WHT-GRN and GRN), and the bottom view of the playfield marks the circuit 2 (Y) and circuit 4 (V) sockets",
-				"needed": "the table's ten bulb-cover primitives match page 113's count but are not bound to PinMAME's G.I. output; reconcile them with the page 113 elevation, and measure the playfield G.I. sockets on the page 123 bottom view, before placing the G.I.",
-			},
+		"format": "pinmame-spatial-audit", "version": 1, "machine_id": MACHINE_ID,
+		"coordinate_convention": {
+			"space": "playfield", "source_bounds": seed["bounds"],
+			"x": "x/952; 0=left, 1=right", "y": "y/2115; 0=rear/backglass, 1=apron/player",
 		},
-		"reason": "The retained table models no trough, so trough switches 18-22 have no placement; the back-panel flash lamps Q25-Q27 are modelled as domes on the upright back panel that are not yet reconciled with the back-panel elevation, the Magic Mirror flash lamp Q28 exists only as glow sprites, and the DR.9 coil and flash-lamp page is not fitted; the table's G.I. lights are never bound to PinMAME's G.I. output, and the G.I. sockets drawn on PDF pages 113 and 123 are not measured, so the G.I. output has no placement either. Most lamp and the three flasher-light placements are disclosed projections that no drawing can validate. Measured placements for the unplaced devices, or a table that models them, are needed before author readiness.",
+		"source_hashes": {
+			"table_sha256": seed["table_sha256"], "embedded_script_sha256": SCRIPT_SHA256, "manual_sha256": MANUAL_SHA256, "extraction_manifest_sha256": seed["table_manifest_sha256"],
+			"spatial_seed_sha256": sha256_file(spatial.SEED_PATH), "callout_seed_sha256": sha256_file(CALLOUT_PATH),
+		},
+		"placed_device_count": len(placed), "placement_count": len(placements),
+		"validated_placement_count": sum(place["provenance"]["status"] == "validated" for place in placements),
+		"not_applicable_device_count": sum((device.get("spatial") or {}).get("status") == "not_applicable" for device in devices),
+		"drawing_callout_check": callout_check(definition),
+		"register": register.report(measured),
+		"projections": {
+			"trough up-kicker (coil 1, switches 21 and 22)": "The centre of the ball that rests against the upper end of the trough's slot. Both opto beams cross it, one above the other, and the up-kicker lifts it.",
+			"autoplunger (coil 2)": "Shooter-lane switch 23, where the ball the autoplunger strikes rests.",
+			"up/down post (coils 4 and 12, switches 1 and 2, lamp 69)": "The post between the flippers; its two coils and two switches hang below it.",
+			"drop targets (3, 6), scoop and eject (5, 13), slingshots (7, 8), bumpers (9-11), flippers (14-18), latch gate (19), Donkey (20), mini shooter (21)": "The part the coil moves or clears, not the coil body.",
+			"flipper end-of-stroke switches (81, 83)": "The flipper's shaft; the contacts sit on the flipper assembly below the board.",
+			"scoop, eject, bumper, drop-target, mirror, spinner and latch-gate switches (9, 13, 30-32, 35, 39, 44-47, 49, 64)": "The part the ball moves or rests in; each device's note says where the switch sits on its assembly.",
+			"mini playfield optos (52-54)": "The middle between the two boards of the pair.",
+			"mini-trough opto (55)": "The hole between the mini flippers above the shooter ramp on which the mini-pinball rests.",
+			"Magic Mirror flash lamp (28)": "The middle one of the mirror's five inserts, where the coil location drawing prints 28.",
+			"insert lamps and name letters (3-58, 62-68, 81-125)": "The insert or round window that the lamp lights from below.",
+		},
+		"disclosures": [
+			"The drawings are pages of one manual and count as one drawing, so none of them checks another.",
+			"The boxes 44-47 of the switch location drawing (DR. 5) run the other way round than the ROM's switch names, the bank's assembly drawing and the ROM's lamps in the gameplay probe. The placements follow those three, and the four boxes are no checks.",
+			"The mini playfield's rear target (switch 51) and the photographed ends of the lane optos (52 and 53) lie outside the controls of the photographs. Each is measured on photographs of two machines that agree within 0.004 and pass a hold-out over at least the distance that is asked for; positions.<name>.extrapolation lists the distances and errors.",
+			"The inner board of the left lane opto (switch 53) shows on the drawing of the mini playfield alone; the outer board of that pair and both boards of the right pair are checked by photographs.",
+			"The back panel stands upright at the rear edge, so its ten lamps and three domes differ in height rather than in y. Their x is the assembly drawing's; photographs of one machine from the left and the right put every one of them within 0.005 along the panel.",
+			"The castle guard's spot light and the two of the mini playfield are compared at the middle of the reflector's rim, which the photographs show, while the placement is the neck that holds the bulb. Two photographs show each rim; both readers called the third one's doubtful, and it is not used.",
+			"The spot light at the drop targets is placed by three photographs of one machine alone; two photographs of a second machine check it.",
+			"Sockets 10, 13, 18 and 19 are hidden on the photographs of the bare boards; the table's picture of the drilled playfield and the drawing of the underside agree on them within 0.002.",
+			"The two coin-door G.I. bulbs are counted, not placed.",
+		],
+		"promotion_decision": (
+			"Promoted: every used or optional device has a placement that a bare board, a factory drawing, a photograph or the table's own object confirms, or a disclosed projection onto a confirmed part, or a controlled not-applicable record. "
+			"The latch-gate probes of both firmware revisions settle the castle guard gate, and no conflict is open."
+		),
 	}
 
 
@@ -342,12 +368,13 @@ SCRIPT_RELATIVE = "source/Shrek (Stern 2008).vbs"
 def verify_external() -> list[str]:
 	"""Check every retained input whose root is configured; a configured root without its files fails.
 
-	The drawing-callout renders and reads; the retained IPDB page and photographs against their pins; the
+	The register's pictures and reads; the drawing-callout renders and reads; the retained IPDB page and photographs against their pins; the
 	manual PDF against its pin; the table, its extracted script and the extraction manifest against
 	theirs; and the spatial seed's coordinates, recomputed from the extracted game items. Returns what
 	was checked.
 	"""
 	manuals, reviews, vpx = (os.environ.get(name) for name in ("PINMAME_MANUALS_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT", "PINMAME_VPX_SOURCES_ROOT"))
+	register.verify_external(ROOT)
 	drawing_callouts.verify_retained(json.loads(CALLOUT_PATH.read_text(encoding="utf-8")), ROOT, Path(manuals) if manuals else None, Path(reviews) if reviews else None)
 	checked = []
 	if reviews:
@@ -377,8 +404,8 @@ def verify_external() -> list[str]:
 			raise SystemExit(f"the retained table extraction under {root} does not match its manifest: {error}") from error
 		if digest != seed["table_manifest_sha256"]:
 			raise SystemExit(f"the extraction manifest {digest} is not the one the spatial seed pins")
-		register = extract_spatial_candidates(root / "analysis/vpxtool-extracted", root / TABLE_RELATIVE, seed["normalization"]["vpxtool"])
-		if spatial.seed_from_register(register, digest) != seed:
+		candidates = extract_spatial_candidates(root / "analysis/vpxtool-extracted", root / TABLE_RELATIVE, seed["normalization"]["vpxtool"])
+		if spatial.seed_from_register(candidates, digest) != seed:
 			raise SystemExit("the spatial seed's coordinates do not reproduce from the retained extraction")
 		checked.append("table, script, extraction and coordinates")
 	return checked
@@ -397,15 +424,14 @@ def main() -> None:
 	checked = verify_external()
 	if checked:
 		print("retained inputs match their pins: " + "; ".join(checked))
-	definition = build()
+	measured = register.measure()
+	definition = build(measured)
 	artifacts = {
 		DEFINITION_PATH: canonical_bytes(definition),
 		KNOWLEDGE_PATH: knowledge_text(definition).encode("utf-8"),
-		AUDIT_PATH: canonical_bytes(audit(definition)),
+		AUDIT_PATH: canonical_bytes(audit(definition, measured)),
 	}
 	if args.write:
-		if AUTHOR_READY_PATH.is_file() and definition["coverage"]["status"] != "author_ready":
-			raise SystemExit(f"refusing to write a partial while an author-ready artifact exists (preserved): {AUTHOR_READY_PATH.relative_to(ROOT)}")
 		for path, wanted in artifacts.items():
 			write_bytes(path, wanted)
 		print("wrote " + ", ".join(str(path.relative_to(ROOT)) for path in artifacts))

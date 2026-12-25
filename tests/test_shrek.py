@@ -3,13 +3,14 @@
 The load-bearing assertions are the ones that survive every schema check but would not survive a
 wrong derivation: the public-address contract the ROM's own service tests prove (pinned frame by
 frame), the matrix polarity rule, the manual-derived mini-playfield LED letters, the lamp addresses
-the manual prints NOT USED that the ROM still drives, and the castle-guard probes that keep the
-latch gate's behavior open.
+the manual prints NOT USED that the ROM still drives, the probes that settle the castle guard's
+latch gate, and the checks behind every measured place.
 """
 
 from __future__ import annotations
 
 import contextlib
+import copy
 import hashlib
 import io
 import json
@@ -25,8 +26,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import drawing_callouts  # noqa: E402
+import shrek_register as register  # noqa: E402
 
-DEFINITION_PATH = ROOT / "machines" / "partial" / "stern" / "shrek-2008.json"
+DEFINITION_PATH = ROOT / "machines" / "author-ready" / "stern" / "shrek-2008.json"
 KNOWLEDGE_PATH = ROOT / "knowledge" / "stern" / "shrek-2008.md"
 RUNTIME_ROOT = ROOT / "evidence" / "runtime" / "sam"
 EXCERPT_ROOT = ROOT / "evidence" / "excerpts" / "stern.shrek.2008"
@@ -43,7 +45,8 @@ DRIVERS = ["shr_141", "shr_130"]
 USED_MATRIX_SWITCHES = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 35, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 57, 64}
 OPTO_SWITCHES = {9, 21, 22, 44, 45, 46, 47, 52, 53, 54, 55}
 USED_LAMPS = set(range(1, 59)) | set(range(61, 71))
-UNKNOWN_LAMPS = {59, 60, 75, 76}
+# Printed NOT USED, and driven by the ROM outside its lamp test all the same.
+LIVE_UNFITTED_LAMPS = {59, 60, 75, 76}
 UNUSED_LAMPS = {71, 72, 73, 74, 77, 78, 79, 80}
 LED_LAMPS = {81, 82, 83, 84, 89, 90, 91, 92, 97, 98, 99, 100, 105, 106, 107, 108, 114, 121, 122, 123, 124, 125}
 LED_NAMES = {
@@ -59,7 +62,7 @@ COIL_SELECTOR = [*range(1, 20), 21, 23, *range(25, 33)]
 
 # Shrek's own wording that happens to equal another catalog driver id once case is folded: the
 # PINBALL letter lamps and scoop insert, the Donkey mini-pinball, the Magic Mirror, the Rally the
-# Villains and Dragon Multiball inserts, the manufacturer's name, the parts list's "standard force"
+# Villains and Dragon Multiball inserts, the latch-gate probes' ball strikes, the manufacturer's name, the parts list's "standard force"
 # and Lite-Force switches, and the manual prose the excerpts quote verbatim. The Shrek manual also
 # prints callouts carried over from another Stern game's pages (the G.I. drawing's Peter, Brian and
 # Stewie spots on PDF page 123, the P-49 "Brian Beer Can Assembly" reference on PDF page 75); the
@@ -71,13 +74,14 @@ ALLOWED_CONTEXTS = {
 	            'pinball a"', "pinball l (first)", "pinball l (second)", "pinball (scoop)", "pinball [scoop]", '\\"pinball\\"', "/ pinball /",
 	            "swamp, pinball, multiball", "donkey pinball", "stern pinball", "internet pinball database", "shrek pinball service",
 	            "(pinball, lamp 30)", "| 30 | pinball |", "dr. pinball", "this pinball game", "retrieve the pinball", "ejected pinball",
-	            "pinball (steel)", "shrek® pinball", "a pinball must be in the ball trough", 'alignment)", "pinball"', "spi pinball games"),
+	            "pinball (steel)", "shrek® pinball", "a pinball must be in the ball trough", 'alignment)", "pinball"', "spi pinball games", "pinside.com/pinball/", '"insert pinball"'),
 	"magic": ("magic mirror", "magic-mirror", "(magic) mirror"),
 	"rally": ("rally the villains", "rally the villians", "rally the vil-lians", "rally-the-villains", "`rally the vil-`"),
 	"dragon": ("dragon multiball", "dragon multi-ball", "dragon-multiball", "`dragon multi-`"),
 	"force": ("standard force", "lite-force", "std. force"),
 	"break": ("for a break-down of parts",),
 	"escape": ("exit or escape",),
+	"strike": ("35 opens, strike ", "hit after strike "),
 	"brian": ("brian beer can assembly", "light reflector brian spotlight"),
 	"beer can": ("brian beer can assembly",),
 	"peter": ("left ramp @ peter spot",),
@@ -132,16 +136,18 @@ class ShrekDefinitionTests(unittest.TestCase):
 	def test_identity_coverage_and_regeneration(self) -> None:
 		machine = self.definition["machine"]
 		self.assertEqual((MACHINE_ID, 5301, 2008, "G5LW9-ML371"), (machine["id"], machine["ipdb_id"], machine["year"], machine["opdb_id"]))
-		self.assertEqual("partial", self.definition["coverage"]["status"])
-		self.assertEqual(["mechanism_behavior", "output_semantics", "spatial_placement"], self.definition["coverage"]["missing"])
+		self.assertEqual("author_ready", self.definition["coverage"]["status"])
+		self.assertEqual([], self.definition["coverage"]["missing"])
+		self.assertEqual({"validated"}, set(self.definition["coverage"]["dimensions"].values()))
 		self.assertEqual({"platform": "pinmame.sam", "inversion_applied_by_emulator": True}, self.definition["controller"])
 		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual([("display.dmd", "dmd", 128, 32)], [(display["id"], display["kind"], display["width"], display["height"]) for display in self.definition["displays"]])
 		import curate_shrek
 
-		self.assertEqual(self.definition, json.loads(json.dumps(curate_shrek.build())))
+		measured = register.measure()
+		self.assertEqual(self.definition, json.loads(json.dumps(curate_shrek.build(measured))))
 		self.assertEqual(self.knowledge, curate_shrek.knowledge_text(self.definition))
-		self.assertEqual(load_json(AUDIT), json.loads(json.dumps(curate_shrek.audit(self.definition))))
+		self.assertEqual(load_json(AUDIT), json.loads(json.dumps(curate_shrek.audit(self.definition, measured))))
 		# No record built from the earlier catalog revision survives.
 		self.assertNotIn("8371478a7640", json.dumps(self.definition))
 
@@ -154,11 +160,11 @@ class ShrekDefinitionTests(unittest.TestCase):
 			for variable, message in (("PINMAME_MANUALS_ROOT", "retained manual"), ("PINMAME_VPX_SOURCES_ROOT", "Shrek \\(Stern 2008\\).vpx is missing")):
 				environment = {name: "" for name in ("PINMAME_MANUALS_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT", "PINMAME_VPX_SOURCES_ROOT")}
 				environment[variable] = directory
-				with mock.patch.dict(os.environ, environment), self.assertRaisesRegex(SystemExit, message):
+				with mock.patch.dict(os.environ, environment), mock.patch.object(curate_shrek.register, "verify_external"), self.assertRaisesRegex(SystemExit, message):
 					curate_shrek.verify_external()
 			environment = {name: "" for name in ("PINMAME_MANUALS_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT", "PINMAME_VPX_SOURCES_ROOT")}
 			environment["PINMAME_REVIEW_ARTIFACTS_ROOT"] = directory
-			with mock.patch.dict(os.environ, environment), mock.patch.object(curate_shrek.drawing_callouts, "verify_retained"), self.assertRaisesRegex(SystemExit, "retained IPDB copy"):
+			with mock.patch.dict(os.environ, environment), mock.patch.object(curate_shrek.drawing_callouts, "verify_retained"), mock.patch.object(curate_shrek.register, "verify_external"), self.assertRaisesRegex(SystemExit, "retained IPDB copy"):
 				curate_shrek.verify_external()
 		configured = [name for name in ("PINMAME_REVIEW_ARTIFACTS_ROOT", "PINMAME_MANUALS_ROOT", "PINMAME_VPX_SOURCES_ROOT") if os.environ.get(name)]
 		expected = {"PINMAME_REVIEW_ARTIFACTS_ROOT": "IPDB page and photographs", "PINMAME_MANUALS_ROOT": "manual", "PINMAME_VPX_SOURCES_ROOT": "table, script, extraction and coordinates"}
@@ -178,19 +184,6 @@ class ShrekDefinitionTests(unittest.TestCase):
 
 		with mock.patch.object(spatial, "extract_spatial_candidates", moved), self.assertRaisesRegex(SystemExit, "do not reproduce"):
 			curate_shrek.verify_external()
-
-	def test_curator_never_writes_a_partial_beside_an_author_ready_record(self) -> None:
-		import curate_shrek
-
-		roots = {name: "" for name in ("PINMAME_MANUALS_ROOT", "PINMAME_REVIEW_ARTIFACTS_ROOT", "PINMAME_VPX_SOURCES_ROOT")}
-		with contextlib.ExitStack() as stack:
-			# Any existing file stands in for a promoted record; nothing may be written.
-			stack.enter_context(mock.patch.object(curate_shrek, "AUTHOR_READY_PATH", DEFINITION_PATH))
-			stack.enter_context(mock.patch.object(curate_shrek, "write_bytes", side_effect=AssertionError("an artifact was written")))
-			stack.enter_context(mock.patch.object(sys, "argv", ["curate_shrek.py", "--write"]))
-			stack.enter_context(mock.patch.dict(os.environ, roots))
-			with self.assertRaisesRegex(SystemExit, "refusing to write a partial"):
-				curate_shrek.main()
 
 	def test_driver_family_is_exhaustive_and_firmware_only(self) -> None:
 		drivers = {driver["id"]: driver for driver in self.definition["drivers"]}
@@ -273,19 +266,17 @@ class ShrekDefinitionTests(unittest.TestCase):
 		self.assertEqual("BRN-ORG", self.solenoids[3]["wiring"]["control_wire"])
 		self.assertIn("YEL-VIO BRN-BLK", self.solenoids[3]["physical"]["notes"])
 
-	def test_lamp_space_unexplained_addresses_and_led_board(self) -> None:
+	def test_lamp_space_unfitted_addresses_and_led_board(self) -> None:
 		self.assertEqual(set(range(1, 129)), set(self.lamps))
 		self.assertEqual(USED_LAMPS, {number for number in range(1, 81) if self.lamps[number]["availability"] == "used"})
-		self.assertEqual(UNUSED_LAMPS, {number for number in range(1, 81) if self.lamps[number]["availability"] == "unused"})
-		self.assertEqual(UNKNOWN_LAMPS, {number for number, lamp in self.lamps.items() if lamp["availability"] == "unknown"})
-		# Printed NOT USED but driven by the ROM outside its lamp test: unknown, observed, and the reason output_semantics stays open.
-		for number in UNKNOWN_LAMPS:
+		self.assertEqual(UNUSED_LAMPS | LIVE_UNFITTED_LAMPS, {number for number in range(1, 81) if self.lamps[number]["availability"] == "unused"})
+		self.assertEqual({"used", "unused"}, {lamp["availability"] for lamp in self.lamps.values()})
+		# Printed NOT USED but driven by the ROM outside its lamp test: no lamp is fitted, and the note says what the ROM does there.
+		for number in LIVE_UNFITTED_LAMPS:
 			lamp = self.lamps[number]
-			self.assertEqual("observed", lamp["provenance"]["status"], number)
+			self.assertEqual(("not_applicable", "unused"), (lamp["spatial"]["status"], lamp["spatial"]["reason"]), number)
 			self.assertIn("Printed NOT USED", lamp["physical"]["notes"], number)
-			self.assertIn("The ROM still publishes state here outside the t", lamp["physical"]["notes"], number)
-			self.assertNotIn("spatial", lamp, number)
-		self.assertIn("output_semantics", self.definition["coverage"]["missing"])
+			self.assertIn("The ROM also publishes state here outside the test", lamp["physical"]["notes"], number)
 		for number in UNUSED_LAMPS:
 			self.assertIn("among the retained runs, no other (the gameplay and castle-guard probes, or the switch and coil sweeps) publishes any state here", self.lamps[number]["physical"]["notes"], number)
 			self.assertIn("The address is unused on the manual's fitment evidence", self.lamps[number]["physical"]["notes"], number)
@@ -320,6 +311,7 @@ class ShrekDefinitionTests(unittest.TestCase):
 		for circuit in ("F1", "F2", "F3", "F4"):
 			self.assertIn(circuit, gi[0]["physical"]["notes"])
 		self.assertIn("name an earlier S.A.M. game's characters", gi[0]["physical"]["notes"])
+		self.assertIn("ten is the circuit's total", gi[0]["physical"]["notes"])
 
 	def test_optional_ticket_outputs_are_physical_and_not_transported(self) -> None:
 		tickets = by_binding(self.definition, "outputs", "physical.output.ticket")
@@ -348,7 +340,7 @@ class ShrekDefinitionTests(unittest.TestCase):
 		# The public solenoid space is untouched: 33 stays the synthetic game-on state and 51-66 stay unused.
 		self.assertEqual(1, sum(1 for item in self.definition["outputs"] if item["binding"] == {"group": "pinmame.output.solenoid", "device": 33}))
 
-	def test_mechanisms_reference_declared_devices_and_keep_the_open_items(self) -> None:
+	def test_mechanisms_reference_declared_devices(self) -> None:
 		ids = {device["id"] for device in self.definition["inputs"] + self.definition["outputs"]}
 		for mechanism in self.definition["mechanisms"]:
 			self.assertLessEqual(set(mechanism["actuators"] + mechanism["sensors"]), ids, mechanism["id"])
@@ -356,22 +348,20 @@ class ShrekDefinitionTests(unittest.TestCase):
 				self.assertLessEqual(set(position["sensors"]), ids, mechanism["id"])
 		self.assertEqual(15, len(self.definition["mechanisms"]))
 		mechanisms = {mechanism["id"]: mechanism for mechanism in self.definition["mechanisms"]}
-		self.assertEqual({"mechanism.castle-guard-gate", "mechanism.optional-devices"}, {key for key, mechanism in mechanisms.items() if mechanism["provenance"]["status"] != "validated"})
+		self.assertEqual({"validated"}, {mechanism["provenance"]["status"] for mechanism in mechanisms.values()})
 		guard = mechanisms["mechanism.castle-guard-gate"]
 		self.assertEqual(["device.19-castle-guard-gate-trip-coil"], guard["actuators"])
 		self.assertEqual({"switch.35-castle-guard", "switch.33-left-ramp-made"}, set(guard["sensors"]))
-		for fragment in ("two trains of five pulses about 1.6 s apart", "each train ends while 35 still reads open", "bounded retries", "What ends a train"):
+		self.assertEqual({"position.down": ["switch.35-castle-guard"], "position.up": []}, {position["id"]: position["sensors"] for position in guard["positions"]})
+		for fragment in ("pulses Q19 only while 35 reads open", "stops as soon as 35 reads closed", "the first, fourth and fifth time the ROM pulsed Q19 at once", "pulsed it only when the Puss In Boots target (switch 3) was hit",
+		                 "on a Q19 pulse drop the flap and close 35"):
 			self.assertIn(fragment, guard["behavior"])
-		self.assertNotIn("ten times", guard["behavior"])
-		self.assertIn("Those handlers are the table's model, not a documented sequence of the machine.", guard["behavior"])
+		self.assertLessEqual({f"runtime.shrek.shr-{driver}.latch-gate-probe" for driver in ("130", "141")}, set(guard["provenance"]["source_refs"]))
 		self.assertIn("2 Movable Captive Balls and 2 Stationary Captive Balls", " ".join(mechanism["behavior"] for mechanism in self.definition["mechanisms"]))
 		baby = mechanisms["mechanism.baby-drop-targets"]
 		self.assertEqual({44, 45, 46, 47}, {self.inputs_by_id(sensor) for sensor in baby["sensors"]})
 		self.assertIn("switch 47 is BABY 1 (TOP), the rear target", baby["behavior"])
-		self.assertIn("mechanism_behavior", self.definition["coverage"]["missing"])
-		remains = self.knowledge.split("## What remains", 1)[1].split("\n## ", 1)[0]
-		for fragment in ("Lamps 59, 60, 75 and 76 (`output_semantics`)", "The castle-guard latch gate (`mechanism_behavior`)", "Spatial placement (`spatial_placement`)"):
-			self.assertIn(fragment, remains)
+		self.assertNotIn("## What remains", self.knowledge)
 
 	def inputs_by_id(self, identifier: str) -> int:
 		return next(device["binding"]["device"] for device in self.definition["inputs"] if device["id"] == identifier)
@@ -412,64 +402,23 @@ class ShrekDefinitionTests(unittest.TestCase):
 		self.assertIn("`0100080000000004 get33=1`", fast_flip)
 		self.assertIn("holds **no** `solenoid` event for public 33", fast_flip)
 
-	def test_spatial_placements_are_bounded_unique_and_absent_where_unsupplied(self) -> None:
+	def test_spatial_placements_are_bounded_unique_and_complete(self) -> None:
 		ids = [pl["id"] for group in ("inputs", "outputs") for item in self.definition[group] for pl in (item.get("spatial") or {}).get("placements", [])]
 		self.assertEqual(len(ids), len(set(ids)))
 		for group in ("inputs", "outputs"):
 			for item in self.definition[group]:
 				for pl in (item.get("spatial") or {}).get("placements", []):
 					self.assertTrue(0 <= pl["x"] <= 1 and 0 <= pl["y"] <= 1, pl["id"])
-		# The trough sensors, the back-panel and Magic Mirror flash lamps and the G.I. have no supported position.
-		for address in (18, 19, 20, 21, 22):
-			self.assertNotIn("spatial", self.inputs[address], address)
-		for address in (25, 26, 27, 28):
-			self.assertNotIn("spatial", self.solenoids[address], address)
-		self.assertNotIn("spatial", by_binding(self.definition, "outputs", "pinmame.output.gi")[0])
+					self.assertEqual("validated", pl["provenance"]["status"], pl["id"])
+		# Every fitted device has a place or a controlled record that it has none on the playfield.
+		for group in ("inputs", "outputs", "displays"):
+			for item in self.definition[group]:
+				self.assertIn("spatial", item, item["id"])
 		# One lamp-matrix address, two bumper-cap LED modules.
 		self.assertEqual(["placement.lamp-61-l61.emitter", "placement.lamp-61-l61a.emitter"], [pl["id"] for pl in self.lamps[61]["spatial"]["placements"]])
-		self.assertIn("spatial_placement", self.definition["coverage"]["missing"])
 		# The backbox DMD is not a playfield device.
 		(display,) = self.definition["displays"]
 		self.assertEqual(("not_applicable", "cabinet_or_service"), (display["spatial"]["status"], display["spatial"]["reason"]))
-
-	def test_projections_are_disclosed_and_flash_domes_sit_on_their_primitives(self) -> None:
-		import shrek_spatial
-
-		seed = load_json(SPATIAL_SEED)
-		# A lamp or flash the table models no bulb, LED or dome for is a disclosed projection, never validated.
-		projected = [self.lamps[number] for number in sorted(shrek_spatial.PROJECTED_LAMPS | LED_LAMPS)] + [self.solenoids[number] for number in sorted(shrek_spatial.PROJECTED_FLASHERS)]
-		self.assertEqual(65 + 22 + 3, len(projected))
-		for device in projected:
-			self.assertIn("Spatial: projection.", device["physical"]["notes"], device["id"])
-			self.assertEqual({"observed"}, {pl["provenance"]["status"] for pl in device["spatial"]["placements"]}, device["id"])
-		self.assertNotIn("Spatial: projection.", self.lamps[61]["physical"]["notes"])
-		# Switches the table models only through the part the ball strikes: the ball saver post's two microswitches share
-		# the post wall, each slingshot address carries two blade switches, and the drop-target optos, the castle guard's
-		# latch-gate switch and the Magic Mirror's microswitch sit below or behind the parts the table models.
-		self.assertEqual({1, 2, 9, 13, 26, 27, 30, 31, 32, 33, 35, 39, 44, 45, 46, 47, 49, 52, 53, 54, 55, 64}, set(shrek_spatial.PROJECTED_SWITCHES))
-		# Every switch placement left exact is a rollover trigger or a stand-up hit target; the mini-playfield optos' triggers are projections.
-		self.assertEqual({"Trigger", "HitTarget"}, {name.split(".")[0] for number, name in shrek_spatial.SWITCH_OBJECTS.items() if number not in shrek_spatial.PROJECTED_SWITCHES})
-		self.assertEqual({1: "microswitch", 2: "microswitch", 33: "microswitch", 39: "microswitch"}, {number: self.inputs[number]["physical"]["switch_type"] for number in (1, 2, 33, 39)})
-		for number in shrek_spatial.PROJECTED_SWITCHES:
-			switch = self.inputs[number]
-			self.assertTrue(switch["physical"]["notes"].startswith("Spatial: projection.") or " Spatial: projection." in switch["physical"]["notes"], number)
-			self.assertEqual({"observed"}, {pl["provenance"]["status"] for pl in switch["spatial"]["placements"]}, number)
-		self.assertEqual({26: 2, 27: 2}, {number: switch["physical"]["quantity"] for number, switch in self.inputs.items() if switch["physical"].get("quantity", 1) != 1})
-		# The two mesh-matched flash domes sit at their dome primitives; the script's dome light lies within 5 table units.
-		width, height = seed["bounds"]["right"] - seed["bounds"]["left"], seed["bounds"]["bottom"] - seed["bounds"]["top"]
-		for number, primitive in ((23, "Primitive.f23p"), (32, "Primitive.f32p")):
-			placement = self.solenoids[number]["spatial"]["placements"][0]
-			self.assertEqual(seed["objects"][primitive][:2], [placement["x"], placement["y"]], number)
-			self.assertEqual(primitive, shrek_spatial.FLASHER_OBJECTS[number])
-			light = seed["objects"][shrek_spatial.DOME_LIGHTS[number]]
-			self.assertLess(((light[0] - placement["x"]) * width) ** 2 + ((light[1] - placement["y"]) * height) ** 2, 25, number)
-			self.assertNotIn("Spatial: projection.", self.solenoids[number]["physical"]["notes"], number)
-		# The back-panel flash domes and G.I. are named as unreconciled geometry, not placed.
-		unreconciled = load_json(AUDIT)["unreconciled_geometry"]
-		self.assertEqual({"back_panel_flash_domes", "back_panel_gi"}, set(unreconciled))
-		self.assertEqual([f"device.{n}-" for n in (25, 26, 27)], [device[:len(f"device.{n}-")] for device, n in zip(unreconciled["back_panel_flash_domes"]["devices"], (25, 26, 27))])
-		for name in shrek_spatial.BACK_PANEL_DOMES.values():
-			self.assertIn(name, unreconciled["back_panel_flash_domes"]["table_objects"])
 
 	def test_pinmame_core_source_carries_the_old_mame_licence(self) -> None:
 		# sam.c and core.c have no "// license:BSD-3-Clause" first line, so the pinned LICENSE keeps them under the old MAME licence.
@@ -529,14 +478,15 @@ class ShrekDefinitionTests(unittest.TestCase):
 	def test_spatial_seed_and_audit_are_pinned(self) -> None:
 		seed = load_json(SPATIAL_SEED)
 		audit = load_json(AUDIT)
-		self.assertEqual("pinmame-spatial-blockers", audit["format"])
+		self.assertEqual("pinmame-spatial-audit", audit["format"])
 		self.assertEqual(MACHINE_ID, audit["machine_id"])
-		self.assertEqual(hashlib.sha256(SPATIAL_SEED.read_bytes()).hexdigest(), audit["source_seed_sha256"])
-		self.assertEqual(seed["table_sha256"], audit["table_sha256"])
+		self.assertEqual(hashlib.sha256(SPATIAL_SEED.read_bytes()).hexdigest(), audit["source_hashes"]["spatial_seed_sha256"])
+		self.assertEqual(seed["table_sha256"], audit["source_hashes"]["table_sha256"])
 		self.assertEqual("e5646e01", seed["table_sha256"][:8])
-		self.assertEqual(sum(1 for group in ("inputs", "outputs", "displays") for item in self.definition[group] for _ in (item.get("spatial") or {}).get("placements", [])), audit["located_observations"])
+		count = sum(1 for group in ("inputs", "outputs", "displays") for item in self.definition[group] for _ in (item.get("spatial") or {}).get("placements", []))
+		self.assertEqual((206, 206, 206), (count, audit["placement_count"], audit["validated_placement_count"]))
 
-	def test_drawing_callout_check_decides_every_placement_status(self) -> None:
+	def test_drawing_callout_check_decides_the_switches_placed_on_table_objects(self) -> None:
 		seed = load_json(CALLOUTS)
 		decisions = drawing_callouts.evaluate(seed, drawing_callouts.placements_of(self.definition))
 		self.assertIn(CALLOUT_SOURCE, {source["id"] for source in self.definition["sources"]})
@@ -546,7 +496,8 @@ class ShrekDefinitionTests(unittest.TestCase):
 				decision = decisions["placements"].get(placement["id"])
 				status = placement["provenance"]["status"]
 				if decision is None:
-					self.assertEqual("observed", status, placement["id"])
+					# Coil 2 takes the place of shooter-lane switch 23, which the drawing checks; the register measures the others.
+					self.assertIn(CALLOUT_SOURCE if placement["id"] == "placement.coil-2.effect" else register.REGISTER_SOURCE, placement["provenance"]["source_refs"], placement["id"])
 					continue
 				checked += 1
 				agreed += decision["agrees"]
@@ -557,21 +508,12 @@ class ShrekDefinitionTests(unittest.TestCase):
 		self.assertEqual(set(), {pid for pid, decision in decisions["placements"].items() if not decision["agrees"]})
 		self.assertEqual(drawing_callouts.summary(seed, decisions, "tools/seeds/stern/shrek-2008-callouts.json", hashlib.sha256(CALLOUTS.read_bytes()).hexdigest()),
 		                 load_json(AUDIT)["drawing_callout_check"])
-		# The mini-playfield inset, the 4-bank whose numbering the drawing reverses, the switch projections
-		# onto mechanism centres and every lamp-matrix placement (projections, and lamp 61's two modules,
-		# too few for the lamp page's fit) are never checked.
+		# The register places every other switch and lamp and compares it with the drawings itself; DR.5 numbers the 4-bank the other way round.
 		lamp_placements = [pl["id"] for number in range(1, 81) for pl in (self.lamps[number].get("spatial") or {}).get("placements", [])]
-		mechanism = [f"placement.switch-{n}.sensor" for n in (1, 2, 9, 13, 26, 27, 30, 31, 32, 33, 35, 39, 49, 64)]
-		excluded = [f"placement.switch-{n}.sensor" for n in range(44, 48)] + [f"placement.switch-{n}.sensor" for n in range(50, 56)] + mechanism + lamp_placements
+		excluded = [f"placement.switch-{n}.sensor" for n in (1, 2, 9, 13, 26, 27, 30, 31, 32, 33, 35, 39, *range(44, 48), 49, *range(50, 56), 64)] + lamp_placements
 		self.assertEqual(91, len(excluded))
 		self.assertEqual(set(excluded), set(seed["excluded_checks"]))
-		self.assertEqual({"placement.lamp-61-l61.emitter", "placement.lamp-61-l61a.emitter"}, {pid for pid, reason in seed["excluded_checks"].items() if "lamp 61's two bumper-cap LED modules" in reason})
-		import shrek_spatial
-
-		# Lamp 68 is a projection too, but it is excluded as part of the mini-playfield inset.
-		projected = {pl["id"] for number in shrek_spatial.PROJECTED_LAMPS - {68} for pl in self.lamps[number]["spatial"]["placements"]}
-		self.assertEqual(projected, {pid for pid, reason in seed["excluded_checks"].items() if reason.startswith("a disclosed projection onto the insert light")})
-		self.assertEqual(set(mechanism), {pid for pid, reason in seed["excluded_checks"].items() if reason.startswith("a disclosed projection onto the part the ball strikes")})
+		self.assertEqual({f"placement.switch-{n}.sensor" for n in range(44, 48)}, {pid for pid, reason in seed["excluded_checks"].items() if "numbers the 4-bank's boxes 44 to 47 from the rear down" in reason})
 		for pid in excluded:
 			self.assertNotIn(pid, seed["checks"], pid)
 		self.assertEqual({"pdf-7", "pdf-9"}, set(seed["pages"]))
@@ -608,7 +550,7 @@ class ShrekDefinitionTests(unittest.TestCase):
 			self.assertNotEqual([], other_machine_leaks(self.catalog, mutated)[0], injected)
 
 	def identifier_blobs(self) -> list[tuple[str, str]]:
-		blobs = [(path.name, json.dumps(load_json(path), ensure_ascii=False)) for path in (DEFINITION_PATH, SPATIAL_SEED, AUDIT, CALLOUTS, FRAME_READINGS)]
+		blobs = [(path.name, json.dumps(load_json(path), ensure_ascii=False)) for path in (DEFINITION_PATH, SPATIAL_SEED, AUDIT, CALLOUTS, FRAME_READINGS, ROOT / register.REGISTER_SEED, ROOT / register.CAMERA_SEED)]
 		blobs.append((KNOWLEDGE_PATH.name, self.knowledge))
 		blobs += [(path.name, json.dumps(load_json(path), ensure_ascii=False)) for path in sorted(RUNTIME_ROOT.glob("shrek-*.json"))]
 		blobs += [(path.name, path.read_text(encoding="utf-8")) for path in sorted((ROOT / "evidence/excerpts" / MACHINE_ID).glob("*.md"))]
@@ -646,7 +588,7 @@ class ShrekRuntimeEvidenceTests(unittest.TestCase):
 	def test_every_runtime_source_cites_its_summary_and_raw_run(self) -> None:
 		cited = {source["uri"] for source in self.definition["sources"] if source["kind"] == "runtime_scenario"}
 		files = {"internal:evidence/runtime/sam/" + path.name for path in RUNTIME_ROOT.glob("shrek-*.json")}
-		self.assertEqual(12, len(files))
+		self.assertEqual(14, len(files))
 		self.assertEqual(files, cited)
 		for source in self.definition["sources"]:
 			if source["kind"] != "runtime_scenario":
@@ -776,7 +718,7 @@ class ShrekRuntimeEvidenceTests(unittest.TestCase):
 				self.assertIn("the previous position's lamp also rises once more and goes out as the selector moves", evidence["runtime"]["command_template"])
 				self.retained(evidence, driver)
 
-	def test_castle_guard_probes_keep_the_latch_gate_open(self) -> None:
+	def test_castle_guard_probes_fire_the_trip_coil_only_while_35_is_open(self) -> None:
 		for driver in DRIVERS:
 			with self.subTest(driver=driver):
 				closed = self.summary(f"shrek-{driver}-castle-guard-probe-closed.json")
@@ -805,6 +747,29 @@ class ShrekRuntimeEvidenceTests(unittest.TestCase):
 				self.assertLess(trains[0][0] - start, 0.1)
 				self.assertTrue(0 <= trains[1][0] - puss < 0.04)
 				self.assertLess(self.event_times(run, "solenoid", 19, False)[-1], close)
+
+	def test_the_latch_gate_probe_ties_the_puss_target_to_the_trip_coil(self) -> None:
+		for driver in DRIVERS:
+			with self.subTest(driver=driver):
+				evidence = self.summary(f"shrek-{driver}-latch-gate-probe.json")
+				steps = {item["label"].split(":")[0]: 19 in item["transitioned_solenoid_addresses"] for item in evidence["runtime"]["observations"]["named_action_observations"]}
+				self.assertTrue(next(fired for label, fired in steps.items() if label.startswith("Start button (switch 35 open)")))
+				run = self.retained(evidence, driver)
+				if run is None:
+					continue
+				# Read independently of the builder: the coil's rises between each write of 35 and the next target hits.
+				rises = self.event_times(run, "solenoid", 19, True)
+				opens = [time for time in self.event_times(run, "switch", 35, False) if time > self.event_times(run, "switch", 23, True)[0]]
+				closes = self.event_times(run, "switch", 35, True)
+				puss = self.event_times(run, "switch", 3, True)
+				self.assertEqual(5, len(opens))
+				drawn = []
+				for opened in opens:
+					hit, closed = min(time for time in puss if time > opened), min(time for time in closes if time > opened)
+					drawn.append((sum(opened < rise < hit for rise in rises), sum(hit < rise < closed for rise in rises)))
+					self.assertFalse([rise for rise in rises if closed < rise < min((time for time in opens if time > closed), default=closed + 5)], opened)
+				self.assertEqual([True, False, False, True, True], [before > 0 for before, _ in drawn])
+				self.assertTrue(all(after > 0 for _, after in drawn))
 
 	@staticmethod
 	def event_times(run: dict, kind: str, number: int, state: bool) -> list[float]:
@@ -881,7 +846,7 @@ class ShrekRuntimeEvidenceTests(unittest.TestCase):
 				self.assertEqual({1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 23, 24, 31, 32}, set(observations["solenoid_addresses_seen"]))
 				self.assertEqual([0], observations["gi_addresses_seen"])
 				self.assertEqual([{"depth": 4, "height": 32, "type": 14, "width": 128}], observations["display_layouts_seen"])
-				self.assertTrue(UNKNOWN_LAMPS <= set(observations["lamp_addresses_seen"]))
+				self.assertTrue(LIVE_UNFITTED_LAMPS <= set(observations["lamp_addresses_seen"]))
 				actions = {item["label"].split(":")[0]: item for item in observations["named_action_observations"]}
 				self.assertEqual([3], actions["drop target 45 down (whole bank down)"]["transitioned_solenoid_addresses"])
 				for item in observations["named_action_observations"]:
@@ -975,6 +940,116 @@ class ShrekRuntimeEvidenceTests(unittest.TestCase):
 			with mock.patch.object(runtime, "load_run", return_value=(run_path, {})), mock.patch.object(runtime, "seal", side_effect=AssertionError("a pinned directory was sealed")):
 				with self.assertRaisesRegex(RuntimeError, "switch-sweep-shr_141 is pinned but has no manifest"):
 					runtime.seal_new(Path(directory))
+
+
+
+class ShrekRegisterTests(unittest.TestCase):
+	@classmethod
+	def setUpClass(cls) -> None:
+		cls.definition = load_json(DEFINITION_PATH)
+		cls.seed = load_json(ROOT / register.REGISTER_SEED)
+		cls.views = load_json(ROOT / register.CAMERA_SEED)
+		cls.places = {(device["binding"]["group"], device["binding"]["device"]): [(p["x"], p["y"]) for p in (device.get("spatial") or {}).get("placements", [])] for device in cls.definition["inputs"] + cls.definition["outputs"]}
+
+	def at(self, kind: str, address: int) -> tuple[float, float]:
+		return self.places[register.GROUPS[kind], address][0]
+
+	def test_the_register_places_each_device_where_its_checks_put_it(self) -> None:
+		trough = [self.at("switch", number) for number in (18, 19, 20, 21)]
+		self.assertEqual([(0.708, 0.907), (0.748, 0.897), (0.789, 0.887), (0.868, 0.864)], trough)
+		self.assertEqual({trough[-1]}, {self.at("switch", 22), self.at("solenoid", 1)})
+		self.assertEqual(2, len(self.places["pinmame.input.switch", 26]))
+		self.assertEqual(2, len(self.places["pinmame.input.switch", 27]))
+		self.assertEqual([(0.695, 0.077), (0.921, 0.074), (0.771, 0.058)], [self.at("switch", number) for number in (53, 52, 54)])
+		self.assertEqual([(0.096, 0.0), (0.187, 0.0), (0.276, 0.0)], [self.at("solenoid", number) for number in (25, 26, 27)])
+		self.assertEqual(self.at("switch", 23), self.at("solenoid", 2))
+		self.assertEqual({self.at("switch", 1)}, {self.at("solenoid", 4), self.at("solenoid", 12), self.at("switch", 2), self.at("lamp", 69)})
+		# The end-of-stroke contacts are projections onto the shafts of their flippers.
+		self.assertEqual([self.at("solenoid", 16), self.at("solenoid", 15)], [self.at("switch", 81), self.at("switch", 83)])
+
+	def test_each_drop_target_stands_beside_its_own_lamp(self) -> None:
+		# Lamps 35-38 mark the targets from the rear to the front, and the ROM names switch 47 the rear one.
+		for switch, lamp in ((47, 35), (46, 36), (45, 37), (44, 38)):
+			target = self.at("switch", switch)
+			self.assertEqual(lamp, min((35, 36, 37, 38), key=lambda number: abs(self.at("lamp", number)[1] - target[1])), switch)
+
+	def test_general_illumination_has_a_place_for_every_bulb_on_the_playfield(self) -> None:
+		places = self.places["pinmame.output.gi", 0]
+		# 13 sockets and three spot lights on circuit 2, 8 sockets and two spot lights on circuit 4, ten back-panel bulbs.
+		self.assertEqual(13 + 8 + 3 + 2 + 10, len(places))
+		self.assertEqual(len(places), len(set(places)))
+		panel = places[26:]
+		self.assertEqual(sorted(panel), panel)
+		self.assertEqual({0.0}, {y for _, y in panel})
+		# The Donkey spot light is lamp 70, so it is not counted again here.
+		self.assertGreater(min(((x - self.at("lamp", 70)[0]) ** 2 + (y - self.at("lamp", 70)[1]) ** 2) ** 0.5 for x, y in places), 0.01)
+
+	def test_every_raised_part_keeps_its_place_with_another_lens(self) -> None:
+		audit = load_json(AUDIT)["register"]
+		self.assertEqual(set(self.seed["raised"]) | set(self.seed["panel"]["parts"]) | {"spot-drop-bank", "spot-drop-bank-2", "spot-right", "opto-ramp", "flash-left", "flash-right"}, set(audit["stability"]))
+		for name, item in audit["stability"].items():
+			self.assertLessEqual(item.get("worst_along", item["worst"]), 0.02 if "worst_along" in item else 0.025, name)
+		self.assertTrue(all(item["difference"] <= 0.02 for item in audit["panel"].values()))
+		# The controls of every photograph fix its lens more closely than the change tried.
+		self.assertTrue(all(item["ended_by"] == ["controls", "controls"] and item["longest"] / item["shortest"] < 1.1 for item in audit["lenses"].values()))
+
+	def test_a_moved_read_stops_the_build(self) -> None:
+		def pixel(page: str, read: str, dx: float, dy: float):
+			def change(seed: dict) -> None:
+				point = seed["pages"][page]["reads"][read]["pixel"]
+				point[0] += dx
+				point[1] += dy
+			return change
+
+		def without_control(page: str, read: str):
+			def change(seed: dict) -> None:
+				controls = seed["pages"][page]["controls"]
+				controls[:] = [control for control in controls if control["read"] != read]
+			return change
+
+		def swap_targets(seed: dict) -> None:
+			seed["drop_targets"]["targets"].reverse()
+
+		def swap_trough(seed: dict) -> None:
+			seed["trough"]["reads"].reverse()
+
+		def swap_domes(seed: dict) -> None:
+			parts = seed["panel"]["parts"]
+			parts["dome-25"], parts["dome-27"] = parts["dome-27"], parts["dome-25"]
+
+		def another_window(seed: dict) -> None:
+			seed["confirmed"]["window-left"]["object"] = "Light.F31"
+
+		changes = {
+			"a trough switch": pixel("wiring", "trough switch 2", 0, 120), "the up-kicker": pixel("wiring", "end box centre", 60, 0), "the corner that encloses the up-kicker": without_control("wiring", "right tab inner front corner"), "the left spot light": pixel("assembly", "reflector lower left neck", 30, 0),
+			"a back-panel dome": pixel("assembly", "back dome 1", 40, 0), "a back-panel bulb": pixel("assembly", "panel bulb 5", 40, 0), "the ramp's opto pair": pixel("mini", "rear pair middle", 60, 0),
+			"the targets' order": swap_targets, "the trough's order": swap_trough, "the domes' order": swap_domes, "another window": another_window,
+		}
+		load = register.load_json
+		for name, change in changes.items():
+			with self.subTest(change=name):
+				seed = copy.deepcopy(self.seed)
+				change(seed)
+				self.assertNotEqual(self.seed, seed)
+				with mock.patch.object(register, "load_json", side_effect=lambda path: seed if Path(path).name == "shrek-2008-register.json" else load(path)):
+					with self.assertRaises(ValueError):
+						register.measure()
+
+	def test_a_loose_lens_stops_the_build(self) -> None:
+		found = {"spot-left": {"worst": 0.026}, "dome-25": {"worst": 0.03, "worst_along": 0.021}, "spot-drop-bank-2": {"worst": 0.01, "apart_worst": 0.026}, "cover-1": {"worst": 1.0}}
+		for name, item in found.items():
+			register._stability.cache_clear()
+			with self.subTest(part=name), mock.patch.object(register.photo_camera_stability, "evaluate", return_value={name: item}), mock.patch.object(register.photo_camera_stability, "lens_ranges", return_value={}):
+				if name.startswith("cover-"):
+					self.assertEqual({}, register.stability(self.seed, self.views, {}))
+				else:
+					with self.assertRaisesRegex(ValueError, "another lens or other reads"):
+						register.stability(self.seed, self.views, {})
+		register._stability.cache_clear()
+
+	@unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained review artifacts not configured")
+	def test_the_retained_pictures_match_the_register(self) -> None:
+		register.verify_external()
 
 
 if __name__ == "__main__":

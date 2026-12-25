@@ -14,7 +14,7 @@ the raw run, so a misreading cannot change them. The ``shr_141`` gameplay
 probe ran under the fast-flip memory wrapper retained in its directory; its log is transcribed in
 ``evidence/excerpts/stern.shrek.2008/fast-flip-diagnostic.md`` and parsed here, so the summary's
 account of the word, the getter and the callback stream is rebuilt from the log and trace. The
-castle-guard pulse sequences and the Donkey stepper's boot pulses are likewise read from the raw traces.
+castle-guard and latch-gate pulse sequences and the Donkey stepper's boot pulses are likewise read from the raw traces.
 Each summary's ROM archive digest is the pin in ``ROM_ARCHIVES``, never a hash of today's library,
 and its attribution says that the pin was hashed after the run because the trace records no digest;
 with ``PINMAME_ROM_LIBRARY_ROOT`` set, both modes also check that library against the pins.
@@ -57,8 +57,9 @@ SCENARIOS = {
 	"gameplay": ROOT / "tools/harness-scenarios/stern/shrek-2008-gameplay-probe.json",
 	"guard-closed": ROOT / "tools/harness-scenarios/stern/shrek-2008-castle-guard-probe.json",
 	"guard-open": ROOT / "tools/harness-scenarios/stern/shrek-2008-castle-guard-probe-open.json",
+	"latch": ROOT / "tools/harness-scenarios/stern/shrek-2008-latch-gate-probe.json",
 }
-RUN_DIRECTORIES = {"switch": "switch-sweep", "coil": "coil-sweep", "lamp": "lamp-sweep", "gameplay": "gameplay-probe", "guard-closed": "castle-guard-probe-closed", "guard-open": "castle-guard-probe-open"}
+RUN_DIRECTORIES = {"switch": "switch-sweep", "coil": "coil-sweep", "lamp": "lamp-sweep", "gameplay": "gameplay-probe", "guard-closed": "castle-guard-probe-closed", "guard-open": "castle-guard-probe-open", "latch": "latch-gate-probe"}
 DRIVERS = ("shr_141", "shr_130")
 VERSIONS = {"shr_141": "V1.41", "shr_130": "V1.3"}
 HARNESS_RELATIVE = "shrek-2008/harness"
@@ -97,9 +98,12 @@ RUN_MANIFESTS: dict[str, str] = {
 	"castle-guard-probe-closed-shr_130": "14202141ca40da994313d2feb2d6c98347ab5a5b0137ab103a32d7e635575dce",
 	"castle-guard-probe-open-shr_141": "d76d943bca90318e2cda926e8ab8b5eec2d97b27f7f3b895b94277bfb176383c",
 	"castle-guard-probe-open-shr_130": "55569418cbb8e3bd85cd43173b7514e2a344dc8edc43c717649641827e533f2b",
+	"latch-gate-probe-shr_141": "99919e1dd5de251e5367ff50876b6f95413f584fb76221bc1f24d263d9eac3d6",
+	"latch-gate-probe-shr_130": "3da8b04b8812d23eabe36fec9c498435748af4b0969cd9d707446d552b775780",
 }
 PGM_HEADER = b"P5\n128 32\n255\n"
 CASTLE_COIL = 19
+LATCH_STIMULI = {16: "Start", 3: "Puss In Boots target (3) hit", 8: "control target (8) hit", 23: "ball in the shooter lane"}
 DONKEY_COIL = 20
 FAST_FLIP_SOLENOID = 33
 
@@ -420,6 +424,23 @@ def guard_timeline(run: dict[str, Any]) -> str:
 	        f"public 35 written {' and '.join(writes)}; {coil}. After the settle of the initial EOS writes, {eos_readback(run)}.")
 
 
+def latch_timeline(run: dict[str, Any]) -> str:
+	"""The latch-gate probe's writes to 35, its target hits and the trip coil's pulses, in the order of the raw trace."""
+	entries: list[tuple[str, list[float]]] = []
+	for event in run["events"]:
+		if event.get("event") == "switch" and event.get("step", 0) >= 16:
+			number, state, at = event["number"], event["state"], event["time_s"]
+			if number == 35:
+				entries.append((f"35 {'closed' if state else 'opened'} at {at:.3f} s", []))
+			elif state and number in LATCH_STIMULI:
+				entries.append((f"{LATCH_STIMULI[number]} at {at:.3f} s", []))
+		elif event.get("event") == "solenoid" and event["number"] == CASTLE_COIL and event["state"]:
+			if not entries:
+				raise RuntimeError("public 19 rose before the first stimulus")
+			entries[-1][1].append(event["time_s"])
+	return " Sequence from the raw trace, each stimulus with the rises of public 19 that followed it before the next: " + "; ".join(f"{text}: {times(pulses) + ' s' if pulses else 'none'}" for text, pulses in entries) + "."
+
+
 def donkey_boot_pulses(run: dict[str, Any]) -> str:
 	step = step_map(run)["boot stabilization"]
 	states = next((item["states"] for item in step.get("transitions", {}).get("solenoids", []) if item["number"] == DONKEY_COIL), [])
@@ -464,6 +485,8 @@ def probe_summary(root: Path, kind: str, driver: str, first_step: int, note: str
 	digest = sealed_digest(path, driver)
 	if kind.startswith("guard"):
 		note += guard_timeline(run)
+	elif kind == "latch":
+		note += latch_timeline(run)
 	elif kind == "gameplay":
 		note += donkey_boot_pulses(run)
 	actions = []
@@ -488,6 +511,8 @@ GAMEPLAY_NOTE = ". Every public switch write is a host stimulus, never a ROM obs
 WRAPPED_NOTE = " This run went through the retained memprobe.py wrapper, which runs tools/run_pinmame_harness.py unchanged and after each output poll reads 8 bytes of main-CPU memory at the shr_141 fast-flip address and PinmameGetSolenoid(33), logging a line to fastflip-word.json whenever either changes (fast-flip diagnostic excerpt)."
 GUARD_NOTE = ". Every public switch write is a host stimulus, never a ROM observation. The run seats the four trough balls and the mini-pinball on switch 55, writes 1 to the lower flipper EOS pair (83, 81), sets castle-guard switch 35 {state} with those initial writes before the 30 s boot-stabilization wait (the harness writes no switch before power-up; the writes land about 2.8 s into the trace, with the emulator already running), inserts six coins, starts a game, models a served and plunged ball, hits the Puss In Boots target (switch 3), writes 35 open, closes it again and hits switch 3 once more; each observation lists the public solenoids that changed during the step and the lamp-matrix lamps that turned on. The EOS writes do not hold: PinMAME's core switch update rewrites the public EOS bits on every update from its flipper-coil stroke timer, which never runs on S.A.M. because the platform drives none of PinMAME's flipper solenoid outputs, so they read back 0. Separately, the S.A.M. dedicated-switch read copies each flipper button bit into its EOS bit in the word the CPU sees. No flipper is exercised."
 
+LATCH_NOTE = ". Every public switch write is a host stimulus, never a ROM observation. The run seats the four trough balls and the mini-pinball on switch 55 and starts a game with castle-guard switch 35 open, closes 35 during the coil pulses that follow, plunges a ball, and then opens and closes 35 five times as five balls lifting the gate would, with a control stand-up target (8) and the Puss In Boots target (3) hit while it is open; each observation lists the public solenoids that changed during the step and the lamp-matrix lamps that turned on."
+
 
 def build_all(root: Path) -> dict[str, dict[str, Any]]:
 	"""Every committed summary, keyed by file name, derived from the retained runs under ``root``."""
@@ -497,6 +522,7 @@ def build_all(root: Path) -> dict[str, dict[str, Any]]:
 		outputs[f"shrek-{driver}-gameplay-probe.json"] = probe_summary(root, "gameplay", driver, 8, GAMEPLAY_NOTE + (WRAPPED_NOTE if wrapped else ""), wrapped=wrapped)
 		outputs[f"shrek-{driver}-castle-guard-probe-closed.json"] = probe_summary(root, "guard-closed", driver, 10, GUARD_NOTE.format(state="closed"))
 		outputs[f"shrek-{driver}-castle-guard-probe-open.json"] = probe_summary(root, "guard-open", driver, 10, GUARD_NOTE.format(state="open"))
+		outputs[f"shrek-{driver}-latch-gate-probe.json"] = probe_summary(root, "latch", driver, 16, LATCH_NOTE)
 		outputs[f"shrek-{driver}-switch-test-sweep.json"] = switch_summary(root, driver)
 		outputs[f"shrek-{driver}-coil-test-sweep.json"] = coil_summary(root, driver)
 		outputs[f"shrek-{driver}-lamp-test-sweep.json"] = lamp_summary(root, driver)

@@ -30,13 +30,14 @@ RT_CG_CLOSED = "runtime.shrek.shr-130.castle-guard-probe-closed"
 RT_CG_OPEN = "runtime.shrek.shr-130.castle-guard-probe-open"
 RT_CG_CLOSED_141 = "runtime.shrek.shr-141.castle-guard-probe-closed"
 RT_CG_OPEN_141 = "runtime.shrek.shr-141.castle-guard-probe-open"
-CASTLE_GUARD_SOURCES = (RT_CG_CLOSED, RT_CG_OPEN, RT_CG_CLOSED_141, RT_CG_OPEN_141)
-# What the four castle-guard probes record; the timelines in their summaries are read from the raw traces.
+RT_LATCH = "runtime.shrek.shr-130.latch-gate-probe"
+RT_LATCH_141 = "runtime.shrek.shr-141.latch-gate-probe"
+CASTLE_GUARD_SOURCES = (RT_CG_CLOSED, RT_CG_OPEN, RT_CG_CLOSED_141, RT_CG_OPEN_141, RT_LATCH, RT_LATCH_141)
+# What the castle-guard and latch-gate probes record; the timelines in their summaries are read from the raw traces.
 CASTLE_GUARD_OBSERVED = (
-	"In the retained castle-guard probes of both firmware revisions, with public 35 written open before the 30 s boot-stabilization wait (about 2.8 s into each trace; the harness writes no switch before power-up), the ROM fires Q19 in two trains of five pulses about 1.6 s apart: "
-	"the first begins within 0.1 s of Start, the second within 40 ms of the first Puss In Boots hit (switch 3), 3.3 to 3.7 s after the first train's last pulse, and each "
-	"train ends while 35 still reads open. The host wrote 35 closed only after the second train had ended, and the next Puss In Boots hit drew no Q19 pulse. With 35 "
-	"written closed at that point neither revision fires Q19: not at Start, not on either Puss In Boots hit, and not during the 4 s 35 was written open mid-ball."
+	"In the retained probes of both firmware revisions the ROM pulses Q19 only while 35 reads open, about 1.6 s apart, stops as soon as 35 reads closed, and otherwise ends the train by itself, mostly after five pulses. "
+	"It does so at Start when 35 is open, and never at Start when 35 is closed. During play the rules decide when an open gate comes down. The latch-gate probes opened 35 five times: the first, fourth and fifth time the ROM pulsed Q19 at once; the second and third time "
+	"it left Q19 alone, also when a control target (switch 8) was hit, and pulsed it only when the Puss In Boots target (switch 3) was hit. Two older probes opened 35 once for 4 s after a Puss In Boots hit and drew no pulse either. A Puss In Boots hit while 35 was open always started a new train."
 )
 TICKET_SOURCES = (MANUAL, RT_COIL, "runtime.shrek.shr-141.coil-test-sweep")
 
@@ -104,7 +105,7 @@ SWITCHES: dict[int, tuple[str, bool, tuple[str, ...], str, str, str, str, str]] 
 	31: ("Right pop bumper", True, (), "leaf", "180-5015-04", "Right pop bumper, below playfield", "RIGHT BUMPER", "Stack (blade) switch with spoon actuator in switch assembly 515-6459-09."),
 	32: ("Bottom pop bumper", True, (), "leaf", "180-5015-04", "Bottom pop bumper, below playfield", "BOTTOM BUMPER", "Stack (blade) switch with spoon actuator in switch assembly 515-6459-09."),
 	33: ("Left ramp made", True, (), "microswitch", "180-5087-00", "Left ramp exit gate, above and below playfield", "LEFT RAMP MADE", "Exit-gate microswitch on the exit gate assembly (parts item A-33; the left ramp page lists it as item 5 \"Switch, Exit Gate\" 180-5087-00 with switch body protect plate 535-6539-00, item 6, and labels it SW. 33). The continuation page (PDF page 107) also prints \"SW. 35\" beside these exit-gate items; page 106's labels and the ROM's switch test (LEFT RAMP MADE 33, CASTLE GUARD 35) identify the exit-gate switch as 33, so that label is not followed. The retained script pulses it from the left gate's hit event."),
-	35: ("Castle guard", False, (), "microswitch", "180-5119-02", "Latch gate housing and trip coil assembly 500-6590-01-ND on the left ramp, above playfield", "CASTLE GUARD", "Roller-actuator Lite-Force microswitch of the latch gate (parts item C-35; left ramp page item 2 [I]) whose trip coil is Q19. " + CASTLE_GUARD_OBSERVED + " What ends a train, and what the gate does physically when Q19 is energized, are not documented or observed. The retained script asserts 35 from its Q19 callback and clears it when the ball hits its castle-guard wall."),
+	35: ("Castle guard", False, (), "microswitch", "180-5119-02", "Latch gate housing and trip coil assembly 500-6590-01-ND on the left ramp, above playfield", "CASTLE GUARD", "Roller-actuator Lite-Force microswitch of the latch gate (parts item C-35; left ramp page item 2 [I]) whose trip coil is Q19. Closed means the flap is down and blocks the ramp; open means a ball has lifted it and the latch holds it up. " + CASTLE_GUARD_OBSERVED + " The retained script opens 35 when the ball hits its castle-guard wall and closes it from its Q19 callback, which is the same sense."),
 	39: ("Right orbit spinner", True, (), "microswitch", "180-5010-04", "Right orbit spinner assembly, above playfield", "RIGHT ORBIT SPINNER", "Microswitch with a 1-1/4 in. actuator blade on the spinner and switch assembly (parts item B-39); 180-5010-04 is the part the Up/Down post page draws as a microswitch body with a blade actuator."),
 	40: ("Pinocchio return (inner lane)", False, (), "leaf", "500-6227-02", "Left inner lane, below playfield", "PINOCCHIO RETURN", "The grid prints \"PINOCCHIO RETURN [INNER LT.]\". Roll-over switch, right-mount style (parts item F-40)."),
 	41: ("3-bank stand-up bottom", True, (), "leaf", "515-5162-08", "Below playfield", "3 BANK BOT", "Riveted switch-and-target assembly 515-5162-08 (parts item G-41)."),
@@ -351,7 +352,7 @@ COILS: dict[int, tuple[str, str, str, str, str, str, str, str, str]] = {
 	16: ("Right flipper", "coil", "used", "RIGHT FLIPPER", "BLU-YEL", "ORG-VIO", "23-1100 (090-5030-ND)", "RIGHT FLIPPER (50v RED/YEL)", "Lower-right flipper assembly 500-6543-04-ND; fused 3 A on the playfield (BLU-YEL feed)."),
 	17: ("Left mini-flipper", "coil", "used", "LEFT MINI FLIPPER", "BRN", "VIO-BRN", "27-950 (090-5046-01-ND)", "LEFT MINI FLIPPER (UPR. P/F)", "Left flipper of the Donkey mini-playfield (mini-flipper assembly 500-7019-00, no EOS switch); the flipper circuit page says the mini-playfield flippers operate with the lower button presses when programming allows."),
 	18: ("Right mini-flipper", "coil", "used", "RIGHT MINI FLIPPER", "BRN", "VIO-RED", "27-950 (090-5046-01-ND)", "RIGHT MINI FLIPPER (UPR. P/F)", "Right flipper of the Donkey mini-playfield (mini-flipper assembly 500-7019-01, no EOS switch)."),
-	19: ("Castle guard gate trip coil", "coil", "used", "CASTLE GUARD", "BRN", "VIO-ORG", "32-1250 (515-6916-01-ND)", "CASTLE GUARD (LEFT RAMP GATE)", "Trip coil of the latch gate housing 500-6590-01-ND on the left ramp. The retained castle-guard probes record two trains of five pulses of this coil, one beginning within 0.1 s of Start and one within 40 ms of the first Puss In Boots hit, while switch 35 reads open, and none while 35 reads closed (see switch 35)."),
+	19: ("Castle guard gate trip coil", "coil", "used", "CASTLE GUARD", "BRN", "VIO-ORG", "32-1250 (515-6916-01-ND)", "CASTLE GUARD (LEFT RAMP GATE)", "Trip coil of the latch gate housing 500-6590-01-ND on the left ramp. A pulse releases the latch and the flap falls shut. The ROM repeats the pulse while switch 35 reads open and never fires the coil while 35 reads closed (see switch 35)."),
 	20: ("Donkey motor drive", "motor", "used", "", "", "", "Stepper motor 511-5043-00", "DONKEY MOTOR DRIVE", "5 V stepper motor (NPM PF35T-48D4STD) and stepper motor controller PCB 511-5045-00 that turn the Donkey figure toward the Donkey mini-pinball machine; absent from the Single and Cycling Coil Tests and exercised by the ROM's Donkey Motor Test (\"'S'\" icon)."),
 	21: ("Mini-trough (mini-playfield shooter)", "coil", "used", "MINI TROUGH", "BRN", "VIO-GRN", "27-950 (090-5046-01-ND)", "MINI TROUGH (SHOOTER UPR. P/F)", "Mini-playfield shooter assembly 500-7023-00 that shoots the 5/8 in. mini-pinball resting on mini-trough opto 55."),
 	22: ("Unused driver Q22", "coil", "unused", "", "", "", "", "NOT USED", "The coil chart prints row #22 NOT USED, shaded grey with blank power, voltage and coil cells (control line VIO-BLU at J7-P8 still printed), and the ROM's Single Coil Test skips the position. No retained run publishes any state at public solenoid 22."),
@@ -400,9 +401,17 @@ def coil_wiring(address: int) -> dict[str, Any]:
 	return wiring
 
 
+OUTPUT_ROLES = {
+	("pinmame.output.solenoid", 24): "cabinet.coin-meter", ("pinmame.output.lamp", 1): "cabinet.start", ("pinmame.output.lamp", 2): "cabinet.tournament",
+	**{("physical.output.ticket", address): "service.ticket" for address in (33, 34, 35)},
+}
+
+
 def make_output(address: int, label: str, kind: str, availability: str, sources: tuple[str, ...], group: str = "pinmame.output.solenoid", manual_address: str | None = None, physical: dict[str, Any] | None = None, wiring: dict[str, Any] | None = None, stable_id: str | None = None, status: str = "validated") -> dict[str, Any]:
 	namespace = {"pinmame.output.lamp": "pinmame.lamp", "pinmame.output.gi": "pinmame.gi", "physical.output.ticket": "manual.service-output"}.get(group, "pinmame.solenoid")
 	result: dict[str, Any] = {"id": stable_id or f"device.{slug(label)}", "label": label, "kind": kind, "binding": {"group": group, "device": address}, "aliases": aliases(namespace, address, manual_address), "availability": availability, "provenance": provenance(*sources, status=status)}
+	if (group, address) in OUTPUT_ROLES:
+		result["roles"] = [OUTPUT_ROLES[group, address]]
 	if physical:
 		result["physical"] = physical
 	if wiring:
@@ -510,16 +519,14 @@ LAMPS: dict[int, tuple[str, str, str]] = {
 	69: ("Ball saver post", "BALL SAVER POST", "BALL SAVER POST"), 70: ("Donkey spot light", "DONKEY SPOT LIGHT", "DONKEY SPOT LIGHT"),
 	**{n: (f"Not used {n}", f"NOT USED #{n}", "NOT USED") for n in range(71, 81)},
 }
-LAMP_UNUSED = {*range(71, 75), *range(77, 81)}
+LAMP_UNUSED = {59, 60, *range(71, 81)}
 # The faint part number printed below each shaded NOT USED cell where it is not 165-5000-44-HF.
 LAMP_FAINT_PART = {73: "165-5002-00"}
-# Printed NOT USED and named NOT USED by the ROM's lamp test, yet the ROM publishes state there outside the test.
-LAMP_UNEXPLAINED = {59, 60, 75, 76}
-LAMP_UNEXPLAINED_NOTE = {
-	59: "every retained run shows the ROM blinking it with the attract-mode lamp effects from power-up, and the shr_141 gameplay probe shows it toggling about two hundred times during play",
-	60: "every retained run shows the ROM blinking it with the attract-mode lamp effects from power-up, and the shr_141 gameplay probe shows it toggling about two hundred times during play",
-	75: "every retained run shows the ROM turning it on about 1.2 s after power-up and keeping it on through attract mode and play; the service-test sweeps show it turning off as the service menu opens",
-	76: "every retained run shows the ROM turning it on about 1.2 s after power-up and keeping it on through attract mode and play; the service-test sweeps show it turning off as the service menu opens",
+# Printed NOT USED and named NOT USED by the ROM's lamp test; the ROM also publishes state there outside the test.
+LAMP_LIVE_UNFITTED = {59, 60, 75, 76}
+LAMP_LIVE_NOTE = {
+	**dict.fromkeys((59, 60), "in every retained run it blinks with the attract-mode lamp effects, together with more than sixty other lamps, and in play it only strobes in the same sweeps as lamp 61 and the first lamps of the other groups, so the state is the lamp shows' own"),
+	**dict.fromkeys((75, 76), "in every retained run the ROM turns it on about 1.2 s after power-up, keeps it on through attract mode and play, and turns it off when the service menu opens; it never changes with play"),
 }
 LAMP_555 = {1, 3, 9, 17, 25, 33, 41, 49, 57, 65}
 LAMP_ABOVE_PLAYFIELD = {61, 68, 70}
@@ -552,7 +559,7 @@ def lamp_outputs() -> list[dict[str, Any]]:
 	items: list[dict[str, Any]] = []
 	for address in range(1, 81):
 		label, rom_name, manual_name = LAMPS[address]
-		availability = "unused" if address in LAMP_UNUSED else "unknown" if address in LAMP_UNEXPLAINED else "used"
+		availability = "unused" if address in LAMP_UNUSED else "used"
 		row, column = divmod(address - 1, 8)
 		ic, drive_wire, drive_pin = LAMP_COLUMN[column]
 		transistor, return_wire, return_pin = LAMP_ROW[row]
@@ -581,9 +588,9 @@ def lamp_outputs() -> list[dict[str, Any]]:
 			if address in {61, 70}:
 				notes.append("Printed D.O.T.S.: the lamp's diode is on a playfield terminal strip (PDF page 126).")
 			physical["notes"] = " ".join(notes)
-		elif availability == "unknown":
+		elif address in LAMP_LIVE_UNFITTED:
 			cell = "the cell prints no bulb legend or part number" if address in {59, 60} else "the shaded cell prints no bulb legend, only a faint part number 165-5000-44-HF below it"
-			text = f"Printed NOT USED in the manual's lamp grid ({cell}), and the ROM's own lamp test steps through the address printing \"{rom_name}\". The ROM still publishes state here outside the test: {LAMP_UNEXPLAINED_NOTE[address]}. No retained source explains that state, so the address is neither a fitted lamp nor a proven dead one; a recreation should not place a bulb here."
+			text = f"Printed NOT USED in the manual's lamp grid ({cell}), and the ROM's own lamp test steps through the address printing \"{rom_name}\". The ROM also publishes state here outside the test: {LAMP_LIVE_NOTE[address]}. No lamp is fitted, so a recreation places no bulb here."
 			if address == 75:
 				text += " The retained script carries commented-out lines that would bind public lamp 75 to its nineteen G.I. lights (GI1-GI19); it binds no live callback to the G.I. at all."
 			if address == 76:
@@ -596,10 +603,9 @@ def lamp_outputs() -> list[dict[str, Any]]:
 		sources: tuple[str, ...] = (MANUAL, RT_LAMP, CORE) if address in LAMP_SCRIPT_UNBOUND else (MANUAL, RT_LAMP, CORE, SCRIPT)
 		if address == 22:
 			sources += (IPDB,)
-		if address in {35, 36, 38} | LAMP_UNEXPLAINED:
-			sources += (RT_PLAY, RT_FASTFLIP) if address in LAMP_UNEXPLAINED else (RT_PLAY,)
-		status = "observed" if availability == "unknown" else "validated"
-		items.append(make_output(address, label, "lamp", availability, sources, group="pinmame.output.lamp", manual_address=str(address), physical=physical, wiring=wiring, stable_id=f"lamp.{address}-{slug(label)}", status=status))
+		if address in {35, 36, 38} | LAMP_LIVE_UNFITTED:
+			sources += (RT_PLAY, RT_FASTFLIP) if address in LAMP_LIVE_UNFITTED else (RT_PLAY,)
+		items.append(make_output(address, label, "lamp", availability, sources, group="pinmame.output.lamp", manual_address=str(address), physical=physical, wiring=wiring, stable_id=f"lamp.{address}-{slug(label)}"))
 	return items
 
 
@@ -657,10 +663,12 @@ def gi_outputs() -> list[dict[str, Any]]:
 	notes = (
 		"PinMAME publishes one aggregate GI channel (public GI 0), the on/off state of the G.I. relay RLY1 that switches the 5.7 VAC feed of all four general-illumination circuits. "
 		"The manual lists four fused circuits on connector J15: circuit 1 (F1, BRN-WHT to WHT-BRN) is printed \"Location: Not Used\" with no bulbs; circuit 2 (F2, YELLOW to WHT-YEL) feeds 13 #44 and 3 #555 bulbs on the left side and in spot lights above the playfield; "
-		"circuit 3 (F3, GREEN to WHT-GRN) feeds 10 #44 and 2 #555 bulbs, the ten yellow #44 G.I. bulbs of the back panel (165-5053-06-HF, drawn on WHT-GRN and GRN) plus the coin-door lamps; circuit 4 (F4, VIOLET to WHT-VIO) feeds 8 #44 and 10 #555 bulbs, including spot lights above the playfield. "
-		"The page's four boxed spot-light captions name an earlier S.A.M. game's characters, a carry-over, so the reflector positions they mark are not used here. The manual notes G.I. bulb quantities may change during production. Every retained run shows GI 0 on from power-up."
+		"circuit 3 (F3, GREEN to WHT-GRN) feeds 10 #44 and 2 #555 bulbs, the ten yellow #44 G.I. bulbs of the back panel (165-5053-06-HF, drawn on WHT-GRN and GRN) plus the coin-door lamps; circuit 4 (F4, VIOLET to WHT-VIO) feeds 8 #44 bulbs on the right side and the two #555 spot lights of the mini playfield. The page prints \"10 each #555 Bulb\" for circuit 4, but its last bulb position is \"#10*\", as circuit 2 ends at \"#16*\" with 13 and 3 bulbs and circuit 3 at \"#12*\" with 10 and 2, so ten is the circuit's total. "
+		"The page's four boxed spot-light captions name an earlier S.A.M. game's characters, a carry-over; the reflectors themselves are on Shrek's own assembly drawings (PDF pages 72 and 115, six reflectors 545-5409-01) and photographs. Four stand above the main playfield: three carry circuit 2's #555 bulbs and the fourth is controlled lamp 70. "
+		"The 36 placements are the 13 #44 sockets of circuit 2 (gi-1 to gi-13), the 8 of circuit 4 (gi-14 to gi-21), the spot lights at the 4-bank drop targets (gi-22), at the left side (gi-23) and on the castle guard's latch gate housing (gi-24), the front (gi-25) and rear (gi-26) spot lights of the mini playfield, and the ten yellow back-panel bulbs from left to right (gi-27 to gi-36). The coin-door bulbs have no place on the playfield. "
+		"The manual notes G.I. bulb quantities may change during production. Every retained run shows GI 0 on from power-up. The retained table binds none of its G.I. lights to this output."
 	)
-	return [make_output(0, "General illumination", "gi", "used", (MANUAL, CORE, RT_PLAY), group="pinmame.output.gi", manual_address="GI-0", physical={"location": "Playfield spot lights, back panel and coin door", "notes": notes}, stable_id="gi.master")]
+	return [make_output(0, "General illumination", "gi", "used", (MANUAL, CORE, RT_PLAY), group="pinmame.output.gi", manual_address="GI-0", physical={"location": "Below the playfield, spot lights above the playfield and the mini playfield, back panel and coin door", "notes": notes}, stable_id="gi.master")]
 
 
 def outputs() -> list[dict[str, Any]]:

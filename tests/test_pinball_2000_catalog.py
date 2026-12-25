@@ -103,14 +103,15 @@ class Pinball2000CatalogTests(unittest.TestCase):
 		# Embryon's too.
 		# Catacomb's likewise.
 		# Stars's too.
+		# Shrek's promotion moves one more to author_ready.
 		self.assertEqual(
 			{
-				"author_ready_count": 100,
+				"author_ready_count": 101,
 				"driver_count": 2981,
 				"game_count": 820,
 				"machine_count": 843,
 				"non_game_count": 23,
-				"partial_count": 717,
+				"partial_count": 716,
 				"root_driver_count": 819,
 				"stub_count": 26,
 			},
