@@ -228,7 +228,7 @@ Physical machines are processed newest-to-oldest. Unknown-year candidates are la
 | 222 | 1991 | Car Hop | Gottlieb | partial | 13% |
 | 223 | 1991 | Class of 1812 | Gottlieb | partial | 94% |
 | 224 | 1991 | Hoops | Gottlieb | partial | 13% |
-| 225 | 1991 | Surf 'n Safari | Gottlieb | partial | 75% |
+| 225 | 1991 | Surf 'n Safari | Gottlieb | partial | 94% |
 | 226 | 1991 | Atleta | Inder (Spain) | partial | 6% |
 | 227 | 1991 | Hurricane | Williams | partial | 19% |
 | 228 | 1991 | SlugFest (First Model) | Williams | partial | 69% |

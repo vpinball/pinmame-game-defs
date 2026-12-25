@@ -90,13 +90,10 @@ class SurfNSafariDefinitionTests(unittest.TestCase):
 	def test_definition_validates_and_keeps_its_open_requirements(self) -> None:
 		self.assertEqual([], validate_machine(self.definition, ROOT))
 		coverage = self.definition["coverage"]
-		self.assertEqual(("partial", ["input_semantics", "output_semantics", "mechanism_behavior", "spatial_placement"]), (coverage["status"], coverage["missing"]))
+		self.assertEqual(("partial", ["spatial_placement"]), (coverage["status"], coverage["missing"]))
 		self.assertEqual("observed", coverage["dimensions"]["spatial_placement"])
 		self.assertEqual([], self.definition["conflicts"])
-		(whirlpool,) = [item for item in self.definition["mechanisms"] if item["provenance"]["status"] != "validated"]
-		self.assertEqual(("mechanism.whirlpool", "observed"), (whirlpool["id"], whirlpool["provenance"]["status"]))
-		self.assertIn("Unresolved:", whirlpool["behavior"])
-		self.assertIn("no source settles", self.switches[52]["physical"]["notes"])
+		self.assertEqual({"validated"}, {item["provenance"]["status"] for item in self.definition["mechanisms"]})
 		machine = self.definition["machine"]
 		self.assertEqual((2461, "731", "G5W0z-MLW6N", 1991), (machine["ipdb_id"], machine["model_number"], machine["opdb_id"], machine["year"]))
 		# The power-up screen prints IPDB's model number and the ball count.
@@ -159,17 +156,23 @@ class SurfNSafariDefinitionTests(unittest.TestCase):
 		expected = {**curator.ROM_SWITCH_NAMES, **curator.SPARE_SWITCHES, **{address: "NOT USED" for address in NOT_USED}}
 		self.assertEqual(expected, pairs)
 		self.assertEqual(SPARES, set(curator.SPARE_SWITCHES))
-		self.assertEqual(NOT_USED, {address for address in MATRIX if self.switches[address]["availability"] == "unused"})
-		self.assertEqual(SPARES, {address for address, item in self.switches.items() if item["availability"] == "unknown"})
+		self.assertEqual(NOT_USED | SPARES, {address for address in MATRIX if self.switches[address]["availability"] == "unused"})
+		self.assertEqual(set(), {address for address, item in self.switches.items() if item["availability"] == "unknown"})
 
-	def test_the_switches_named_only_by_number_do_nothing_in_play_and_stay_unknown(self) -> None:
+	def test_the_switches_named_only_by_number_do_nothing_in_play_and_are_not_fitted(self) -> None:
 		note = self.runs["spare-switches"]["note"]
 		steps = re.findall(r"spare switch (\d+): solenoids rising (none|\[[\d, ]*\])", note)
 		self.assertEqual(sorted((str(address), "none") for address in SPARES), sorted(steps))
 		self.assertIn("scored 20,000 before them and brought the score to 40,000 after them", note)
 		for address in SPARES:
 			self.assertIn("run spare-switches", self.switches[address]["physical"]["notes"])
-			self.assertNotIn("spatial", self.switches[address])
+			self.assertIn(curator.MACHINES_SOURCE, self.switches[address]["provenance"]["source_refs"])
+			self.assertEqual("unused", self.switches[address]["spatial"]["reason"])
+		census = (curator.EXCERPT_DIRECTORY / "undersides.md").read_text(encoding="utf-8")
+		table = census.split("## Switches under the board", 1)[1].split("No other switch", 1)[0]
+		counted = {int(number) for row in re.findall(r"^\| ([\d, and]+) \|", table, re.M) for number in re.findall(r"\d+", row)}
+		# The buttons, the coin inputs and start sit in the cabinet; every other switch the ROM names was seen under the board.
+		self.assertEqual({address for address in curator.ROM_SWITCH_NAMES if address >= 5 and address not in (6, 7)}, counted)
 
 	def test_every_fitted_switch_is_normally_open(self) -> None:
 		for address, device in self.switches.items():
@@ -193,10 +196,10 @@ class SurfNSafariDefinitionTests(unittest.TestCase):
 		self.assertIn("right flipper button: solenoids rising none, synthetic flipper outputs [45, 46]", note)
 
 	def test_the_cabinet_port_has_four_coin_inputs_and_start(self) -> None:
-		# The ROM counts all four; which of them a coin door wires is open.
+		# The ROM counts all four; a door has one per slot, so each is optional.
 		self.assertEqual({-5, 0, 1, 2, 3}, {address for address, item in self.switches.items() if item["availability"] == "optional"})
 		for address in range(4):
-			self.assertIn("no source says which of the four inputs a door wires", self.switches[address]["physical"]["notes"])
+			self.assertIn("so the input is optional", self.switches[address]["physical"]["notes"])
 		self.assertEqual(
 			{0: ["cabinet.coin"], 1: ["cabinet.coin"], 2: ["cabinet.coin"], 3: ["cabinet.coin"], 4: ["cabinet.start"], 6: ["cabinet.flipper"], 7: ["cabinet.flipper"]},
 			{address: self.switches[address]["roles"] for address in range(8) if "roles" in self.switches[address]},
@@ -261,7 +264,7 @@ class SurfNSafariDefinitionTests(unittest.TestCase):
 			{curator.norm(name) for name in curator.GI_REAR_LIGHTS},
 			{(item["x"], item["y"]) for item in illumination if curator.SCRIPT_SOURCE in item["provenance"]["source_refs"]},
 		)
-		self.assertEqual(28, len(illumination))
+		self.assertEqual(30, len(illumination))
 
 	def test_only_register_confirmed_and_surrounded_positions_are_validated(self) -> None:
 		counts = {"observed": 0, "validated": 0}
@@ -272,27 +275,45 @@ class SurfNSafariDefinitionTests(unittest.TestCase):
 				status = item["provenance"]["status"]
 				counts[status] += 1
 				self.assertTrue(0 <= item["x"] <= 1 and 0 <= item["y"] <= 1, item["id"])
-				names = [name for name, point in curator.REGISTER["positions"].items() if point["enclosed"] and curator.norm(name) == (item["x"], item["y"])]
+				names = [name for name in curator.REGISTER["positions"] if curator.position(name) == (item["x"], item["y"]) and (curator.settled(name) or name in curator.MEASURED)]
 				self.assertEqual(bool(names), curator.REGISTER_SOURCE in item["provenance"]["source_refs"], item["id"])
 				if status == "validated":
-					self.assertTrue(names, item["id"])
-		self.assertEqual({"observed": 148, "validated": 10}, counts)
-		# An insert's centre is not a socket, and only the table says which lamps the G.I. relay feeds.
-		for device in (*(self.lamps[address] for address in curator.INSERT_LAMPS), self.solenoids[15], self.solenoids[23], self.solenoids[31]):
-			self.assertEqual({"observed"}, {item["provenance"]["status"] for item in device["spatial"]["placements"]}, device["id"])
-		self.assertEqual(158, len(identifiers))
+					self.assertTrue(any(curator.settled(name) and name not in curator.FOOT_ONLY for name in names), item["id"])
+		self.assertEqual({"observed": 39, "validated": 125}, counts)
+		self.assertEqual(164, len(identifiers))
+		for address in curator.INSERT_LAMPS:
+			self.assertEqual("validated", self.lamps[address]["spatial"]["status"], address)
+		# The relay's 13 bulbs at drilled holes are settled; the back panel's, Bulb9 and the two long sockets are not.
+		illumination = self.solenoids[31]["spatial"]["placements"]
+		self.assertEqual(
+			{curator.norm(name) for name in curator.GI_BOARD_LIGHTS if name != "Bulb9"},
+			{(item["x"], item["y"]) for item in illumination if item["provenance"]["status"] == "validated"},
+		)
+
+	def test_positions_beyond_the_controls_keep_the_registers_terms_and_print_them(self) -> None:
+		beyond = {name: item["extrapolation"] for name, item in curator.REGISTER["positions"].items() if "extrapolation" in item}
+		self.assertEqual({"Bulb10", "coil-bay", "l5", "l6", "outhole-switch", "release-opening", "sw30", "trough-switch"}, set(beyond))
+		report = curator.SPATIAL_REPORT_MARKDOWN_PATH.read_text(encoding="utf-8")
+		for name, device in (("outhole-switch", self.switches[5]), ("trough-switch", self.switches[25]), ("sw30", self.switches[30]), ("release-opening", self.solenoids[28]), ("coil-bay", self.solenoids[29]), ("l5", self.lamps[5]), ("l6", self.lamps[6]), ("Bulb10", self.solenoids[31])):
+			with self.subTest(part=name):
+				figures = beyond[name]
+				self.assertEqual(2, len(figures["pages"]))
+				self.assertIn(f"the two differ by {figures['disagreement']}", device["physical"]["notes"])
+				for page, item in figures["pages"].items():
+					self.assertIn(str(item["worst_held_out_error"]), device["physical"]["notes"])
+					self.assertIn(f"| `{name}` | {page} | {item['beyond_hull']} |", report)
 
 	def test_the_register_refuses_a_read_that_leaves_the_part(self) -> None:
 		seed = load(curator.REGISTER_PATH)
 		points = {name: curator.norm(name) for name in curator.TABLE_OBJECTS}
-		self.assertEqual(92, len(playfield_register.evaluate(seed, points)["positions"]))
+		self.assertEqual(126, len(playfield_register.evaluate(seed, points)["positions"]))
 		self.assertEqual(0.0125, seed["limit"])
 		moved = dict(points)
 		moved["l72"] = (points["l72"][0] + 0.05, points["l72"][1])
 		with self.assertRaises(Exception):
 			playfield_register.evaluate(copy.deepcopy(seed), moved)
 
-	def test_a_position_needs_both_photographs_and_its_own_table_object(self) -> None:
+	def test_a_position_needs_two_pictures_and_its_own_table_object(self) -> None:
 		entry = curator.REGISTER["positions"]["f151"]
 		original = entry["checks"]
 		self.assertTrue(curator.confirmed("f151"))
@@ -303,23 +324,24 @@ class SurfNSafariDefinitionTests(unittest.TestCase):
 		finally:
 			entry["checks"] = original
 
-	def test_the_unmeasured_optos_and_the_trough_stay_open(self) -> None:
+	def test_the_unmeasured_optos_and_the_sign_lamps_stay_open(self) -> None:
 		for address in (50, 51, 52):
 			self.assertEqual("observed", self.switches[address]["spatial"]["status"])
+			self.assertIn("one beam", self.switches[address]["physical"]["notes"])
 			self.assertIn("No photograph measures the sensor", self.switches[address]["physical"]["notes"])
 		self.assertEqual(2, len(self.switches[52]["spatial"]["placements"]))
 		without = [item["binding"]["device"] for item in self.definition["inputs"] + self.definition["outputs"] if "spatial" not in item]
-		self.assertEqual(SPARES | {25} | set(curator.SIGN_LAMPS), set(without))
+		self.assertEqual(set(curator.SIGN_LAMPS), set(without))
 		report = load(curator.SPATIAL_REPORT_PATH)
 		self.assertEqual(len(without), len(report["omitted_bindings"]))
 		self.assertEqual({f"f{address}" for address in curator.SIGN_LAMPS}, {entry["object"] for entry in report["visual_references"]})
-		for blocker in report["blockers"][:4]:
+		for blocker in report["blockers"]:
 			self.assertIn("Resolution path:", blocker)
 
 	def test_placements_follow_the_bound_objects(self) -> None:
 		for device, names in (
-			(self.switches[5], ("Drain",)), (self.switches[21], ("sw21",)), (self.switches[35], ("sw35",)), (self.switches[52], ("sw52", "sw52a")),
-			(self.solenoids[7], ("sw35",)), (self.solenoids[10], ("sw21",)), (self.solenoids[15], ("l125",)), (self.solenoids[16], ("fur1", "fur2")),
+			(self.switches[21], ("sw21",)), (self.switches[35], ("sw35",)), (self.switches[52], ("sw52", "sw52a")),
+			(self.solenoids[7], ("sw35",)), (self.solenoids[10], ("sw21",)), (self.solenoids[16], ("fur1", "fur2")),
 			(self.solenoids[17], ("Flasher24B6",)), (self.solenoids[18], ("Flasher24B4",)), (self.solenoids[19], ("Flasher24B3",)),
 			(self.solenoids[20], ("Flasher24B5",)), (self.solenoids[21], ("Flasher24B2",)), (self.solenoids[22], ("Flasher24B7",)),
 			(self.solenoids[23], ("l122",)), (self.solenoids[24], ("f151",)), (self.solenoids[25], ("Flasher24B1",)),
@@ -327,24 +349,60 @@ class SurfNSafariDefinitionTests(unittest.TestCase):
 		):
 			with self.subTest(device=device["id"]):
 				self.assertEqual([curator.norm(name) for name in names], self.points(device))
-		# Each bank reset sits on its middle target, which is the mean of the three.
+		for device, names in (
+			(self.switches[5], ("outhole-switch",)), (self.switches[25], ("trough-switch",)), (self.switches[31], ("slot-31",)), (self.solenoids[28], ("release-opening",)), (self.solenoids[29], ("coil-bay",)),
+			(self.switches[15], ("target-15",)), (self.solenoids[6], ("target-15",)), (self.switches[22], ("target-22",)), (self.solenoids[4], ("kicker-left",)), (self.solenoids[5], ("kicker-right",)),
+			(self.switches[13], ("sling-left-rear", "sling-left-front")), (self.switches[14], ("sling-right-rear", "sling-right-front")), (self.solenoids[15], ("flash-rear", "flash-side")),
+		):
+			with self.subTest(device=device["id"]):
+				self.assertEqual([curator.position(name) for name in names], self.points(device))
+				self.assertEqual("validated", device["spatial"]["status"])
+		# A rubber's arm slot lies between its two contacts, and a bank's slot runs under its three targets.
+		for coil, switch in ((4, 13), (5, 14)):
+			((_, arm),), (rear, front) = self.points(self.solenoids[coil]), self.points(self.switches[switch])
+			self.assertLess(rear[1], arm)
+			self.assertLess(arm, front[1])
 		for coil, targets in ((8, ("sw16", "sw26", "sw36")), (9, ("sw17", "sw27", "sw37"))):
 			(point,) = self.points(self.solenoids[coil])
 			for axis in range(2):
-				self.assertAlmostEqual(sum(curator.norm(name)[axis] for name in targets) / 3, point[axis], places=3)
-		# 14 bulbs under the board and the back panel's row of 14.
+				self.assertAlmostEqual(sum(curator.norm(name)[axis] for name in targets) / 3, point[axis], delta=0.01)
+		# 16 sockets under the board and the back panel's row of 14.
 		illumination = self.points(self.solenoids[31])
-		self.assertEqual((28, 14), (len(illumination), sum(y == 0 for _, y in illumination)))
-		self.assertNotIn("quantity", self.solenoids[31])
+		self.assertEqual((30, 14), (len(illumination), sum(y == 0 for _, y in illumination)))
+		self.assertEqual(30, self.solenoids[31]["physical"]["quantity"])
+
+	def test_replaced_placements_do_not_reuse_their_identifiers(self) -> None:
+		identifiers = {item["id"] for device in self.definition["inputs"] + self.definition["outputs"] for item in device.get("spatial", {}).get("placements", [])}
+		for device, role in ((self.switches[13], "sensor"), (self.switches[14], "sensor"), (self.solenoids[15], "emitter")):
+			self.assertNotIn(f"{device['id']}.{role}", identifiers)
+			self.assertLessEqual({f"{device['id']}.{role}.1", f"{device['id']}.{role}.2"}, identifiers)
+
+	def test_wiring_follows_the_playboard_schematic(self) -> None:
+		sheet = (curator.EXCERPT_DIRECTORY / "playboard-schematic.md").read_text(encoding="utf-8")
+		rows = {}
+		for line in sheet.splitlines():
+			cells = [cell.strip() for cell in line.strip("|").split("|")]
+			if len(cells) > 4 and re.fullmatch(r"A3J[56]-\d+", cells[0]):
+				rows[int(cells[2]) + 1] = cells
+		self.assertEqual(set(range(1, 33)), set(rows))
+		for address, cells in rows.items():
+			device = self.solenoids[address]
+			with self.subTest(solenoid=address):
+				self.assertEqual((cells[0], cells[1]), (device["wiring"]["drive_connection"], device["wiring"]["drive_wire"]))
+				if address in range(11, 26):
+					self.assertEqual((f"({device['physical']['quantity']})", cells[6].split(",")[0]), (cells[4], device["wiring"]["power_wire"]))
+				elif address not in (7, 10, 26, 27, 30, 31, 32):
+					self.assertEqual((f"(A-{device['physical']['part_number']})", device["wiring"]["power_wire"]), (cells[3].split(",")[0], cells[5].split(",")[0]))
+		# The board prints 16570 at both up-kicker holes, against the sheet's A-5195.
+		self.assertEqual(("16570", "16570"), tuple(self.solenoids[address]["physical"]["part_number"] for address in (7, 10)))
+		self.assertEqual({"(A-5195)"}, {rows[address][3] for address in (7, 10)})
 
 	def test_projections_are_disclosed(self) -> None:
 		report = load(curator.SPATIAL_REPORT_PATH)
 		projected = {(item["group"].rsplit(".", 1)[1], item["address"]) for item in report["projections"]}
-		self.assertEqual({("switch", 13), ("switch", 14), ("solenoid", 4), ("solenoid", 5), ("solenoid", 8), ("solenoid", 9), ("solenoid", 15), ("solenoid", 23)} | {("lamp", address) for address in curator.INSERT_LAMPS}, projected)
+		self.assertEqual({("solenoid", 23)} | {("lamp", address) for address in curator.INSERT_LAMPS}, projected)
 		for address in curator.INSERT_LAMPS:
-			self.assertIn("not a measured bulb socket", self.lamps[address]["physical"]["notes"])
-		for address in (15, 23):
-			self.assertIn("not a measured bulb socket", self.solenoids[address]["physical"]["notes"])
+			self.assertIn("not the bulb's socket below it", self.lamps[address]["physical"]["notes"])
 
 	def test_the_tables_defects_are_noted_on_devices(self) -> None:
 		self.assertIn("vpmNudge.TiltSwitch = 151", self.switches[-7]["physical"]["notes"])
@@ -544,15 +602,27 @@ class SurfNSafariRetainedEvidenceTests(unittest.TestCase):
 				evidence.multiball(run, name.endswith("made"))
 
 	def test_the_register_photographs_are_the_retained_ones(self) -> None:
-		root = self.root("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		review, tables = self.root("PINMAME_REVIEW_ARTIFACTS_ROOT"), self.root("PINMAME_VPX_SOURCES_ROOT")
 		pages = load(curator.REGISTER_PATH)["pages"]
-		self.assertEqual(6, len(pages))
+		self.assertEqual(14, len(pages))
 		for name, page in pages.items():
 			image = page["image"]
-			payload = (root / image["path"]).read_bytes()
+			payload = ((tables if name == "drawing" else review) / image["path"]).read_bytes()
 			with self.subTest(page=name):
 				self.assertEqual(image["sha256"], hashlib.sha256(payload).hexdigest())
-				self.assertEqual((image["width"], image["height"]), jpeg_size(payload))
+				size = (int.from_bytes(payload[16:20], "big"), int.from_bytes(payload[20:24], "big")) if payload.startswith(b"\x89PNG") else jpeg_size(payload)
+				self.assertEqual((image["width"], image["height"]), size)
+
+	def test_the_other_machines_photographs_match_the_cited_digests(self) -> None:
+		photos = self.root("PINMAME_REVIEW_ARTIFACTS_ROOT") / curator.MACHINES_DIRECTORY
+		self.assertEqual(curator.MACHINES_MANIFEST_SHA256, self.digest(photos / "manifest.json"))
+		self.assertEqual(curator.SCHEMATIC_SHA256, self.digest(photos / curator.SCHEMATIC_FILENAME))
+		excerpt = (curator.EXCERPT_DIRECTORY / "undersides.md").read_text(encoding="utf-8")
+		rows = re.findall(r"^\| `([^`]+)` \| `([0-9a-f]{64})` \|", excerpt, re.M)
+		self.assertEqual(9, len(rows))
+		for name, digest in rows:
+			with self.subTest(photo=name):
+				self.assertEqual(digest, self.digest(photos / name))
 
 	def test_retained_photographs_match_the_cited_digests(self) -> None:
 		photos = self.root("PINMAME_REVIEW_ARTIFACTS_ROOT") / curator.PHOTO_DIRECTORY

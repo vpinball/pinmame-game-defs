@@ -1,8 +1,8 @@
 # Surf 'n Safari (Gottlieb 1991)
 
-Coverage: **partial**; `coverage.missing` is `["input_semantics", "output_semantics", "mechanism_behavior",
-"spatial_placement"]`. Every controller address is enumerated, those the ROM names carry its names, and the mechanisms and
-rules a table needs are described below. [Open questions](#open-questions) says what each open requirement waits for.
+Coverage: **partial**; `coverage.missing` is `["spatial_placement"]`. Every controller address is named or accounted for, and
+the mechanisms and rules a table needs are described below. [Open questions](#open-questions) says which positions wait for
+what.
 `tools/curate_surf_n_safari.py` generates the definition and the spatial report and copies this note from
 `tools/seeds/gottlieb/surf-n-safari-1991-knowledge.md`.
 
@@ -18,14 +18,15 @@ rules a table needs are described below. [Open questions](#open-questions) says 
 
 ## Evidence
 
-- **No service manual is retained.** IPDB lists none. A printed one exists: an owner's photograph shows its section on the
-  self-tests.
-- **The ROM's service tests** stand in for it. The test button (-8) steps through the self-tests; the right flipper button
+- **Of the service manual only the Playboard Schematic Diagram is retained** (28139, pages 49-50), as an owner's photograph. It
+  gives every coil, relay and flasher line with wire, pin and lamp count, but no switch or lamp matrix. IPDB lists no manual.
+- **The ROM's service tests** name everything else. The test button (-8) steps through the self-tests; the right flipper button
   (141) steps the item and the start button (4) fires the displayed driver. Test 4 is the Lamp Matrix, 5 Relay+Solenoid, 6
   Switch Matrix, 9 the coin counters.
 - **Known-working script**: Kiwi's v1.3.4. The retained table is the same author's v1.0.0.
-- **Photographs of a stripped playfield**, both sides, confirm the table's inserts, holes and parts on the board. The
-  underside also carries the printed fuse list F15-F23.
+- **Photographs of a bare board**, both sides, **and of three more machines** give the positions of the inserts, holes and
+  parts on the board, and a count of every switch and lamp socket under it. The underside carries the printed fuse list
+  F15-F23.
 - **Rules**: Martin Keates's 1993 rule sheet and the factory's French instruction card.
 
 ## Controller addressing
@@ -36,12 +37,11 @@ rules a table needs are described below. [Open questions](#open-questions) says 
 - Public 1 is a closed switch. Every fitted switch rests open, the three optos included.
 - The Q relay (32) powers the flippers, pop bumpers and kicking rubbers. It is on throughout the self-tests, so firing it in
   the coil test drops it and raises it again.
-- The cabinet port fills 0-3 (four coin inputs; which of them a coin door wires is not known) and 4 (start). There are no
-  separate advance buttons.
+- The cabinet port fills 0-3 (four coin inputs, of which a door uses one per slot; doors with one and with two slots exist)
+  and 4 (start). There are no separate advance buttons.
 - Drive the flipper buttons at 141 (right) and 143 (left). PinMAME copies them into 7 and 6 and overwrites a write there.
-- 80-117 read `NOT USED` in the switch test. 40-47, 53-57 and 60-77 read only `SWITCH <n>`: the ROM names no part there, and
-  a pulse on each with a ball in play neither scored nor fired a coil. A table can leave them at 0; whether the machine wires
-  any is unknown.
+- 80-117 read `NOT USED` in the switch test. 40-47, 53-57 and 60-77 read only `SWITCH <n>`, and
+  no machine has a switch for them: the undersides show only switches the test names. Leave them at 0.
 - The flashers 11-25 carry 67 in the ROM's names, the #67 bulb. PinMAME models them as #89.
 - PinMAME types lamp 67 as the 'Monster Nostrils' LED. The ROM names 66 `RODNEY'S NOSE` and 67 `ELEPHANT`, so that type is
   one address off.
@@ -80,7 +80,7 @@ Rodney the crocodile stands behind the Splash targets and does not move.
 - **Pipeline.** 7 lifts the ball into a wire guide that ends in the left inlane.
 - **Rapids.** The ramp starts at the left, runs around the back and down the right side to the right inlane.
 - **Whirlpool.** The ball circles in the bowl, then falls through its bottom hole onto the pop bumpers. Each closure of 52
-  scores a swirl; see [Open questions](#open-questions) for how many a lap gives.
+  scores a swirl. One opto beam crosses the whole bowl, so a lap closes 52 twice, once on each side.
 - **Boomerang.** Under the spinner at the left, around the back, and out to the right of the Splash targets.
 - **Tilt.** The third tilt pulse raised the T relay (31), dropped the Q relay (32) and with it the flippers, and showed TILT.
   The pop bumpers and kicking rubbers, which Q powers, then stayed dead, the outhole coil still worked, and the next ball
@@ -129,22 +129,22 @@ The ROM runs all of these; the table only has to report the switches. They come 
 - **D-O-U-B-L-E** is spelled on the backglass (60-65, 77, 87, 97, 107, 117; two addresses for each letter but E) by the
   plunge hole and by the Pipeline while ADVANCE DOUBLE (21) is lit. Completing it doubles scores, extra balls, specials and
   grid advances until the ball is lost, but a Whirlpool shot still advances the Arcade value only once.
+- **General illumination.** 31 switches one string under the board and one of 14 bulbs in the light strip on the back panel. The
+  schematic prints 13 bulbs under the board; the machines photographed have 16: one at each of 13 holes, one in the opening of
+  the Souvenirs target and two under the Pipeline hole.
 - **Relays.** 26 (lightbox) and 31 (playfield) turn their illumination off while energized, both together for the outlane's
   exit award.
 
 ## Open questions
 
-- **Coin switches** (`input_semantics`). The ROM counts four coin inputs, 0-3. The photographs show doors with one and two
-  slots, and no source says which inputs they use.
-- **Unnamed switches** (`input_semantics`). No source says whether any of 40-47, 53-57 and 60-77 is wired. The manual's
-  switch matrix chart would.
-- **Illumination** (`output_semantics`). The ROM names relay 31 T RELAY GI LAMPS, but which lamps it feeds, and how many, is
-  the table's grouping. The two bulbs of flasher 16 are the table's as well.
-- **Whirlpool sensors** (`mechanism_behavior`). One switch address, 52. The rule sheet speaks of two optical sensors in the
-  bowl and the table closes 52 on both sides of it, so a lap scores twice there. Whether the machine has two beams or one is
-  not known.
-- **Positions** (`spatial_placement`): the optos 50, 51 and 52 sit at the table's triggers. One owner's photograph shows an
-  opto window at the ramp's left bend, but the ramp was loose, so it could not be measured. The trough switch 25 and the sign
-  lamps 44-47 and 52-55 are not placed, because the retained table has no part for them. The seven domes, the plunge lamps,
-  the nose lights and the 14-lamp rear light board rest on the table alone, as does the order of domes 17-20.
-- The manual's switch, lamp and coil location drawings would settle most of these.
+All of them are positions (`spatial_placement`):
+
+- **The optos 50, 51 and 52** sit at the table's triggers. One owner's photograph shows an opto window at the ramp's left bend,
+  but with the ramp loose.
+- **The sign lamps 44-47 and 52-55** are not placed, because the retained table has only glow sprites for them.
+- **Parts on the ramp, the bowl and the back panel** rest on the table alone: the seven domes, the two bulbs of flasher 16, the
+  sign lamps 42, 43, 50 and 51, the plunge lamps, the nose and the light strip. The order of domes 17-20 is the script's; the schematic
+  only numbers them.
+- **The spinner** hangs above the board, and three G.I. bulbs reach away from their feet.
+
+The manual's switch, lamp and coil location drawings would settle most of these. Owners have the printed manual.

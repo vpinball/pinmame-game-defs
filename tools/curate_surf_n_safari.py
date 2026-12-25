@@ -5,15 +5,17 @@ from the literals here and the tracked seeds, and copies the knowledge note from
 ``--regenerate`` is the only path that writes.
 
 Surf 'n Safari is a System 3 alphanumeric machine (``GEN_GTS3``, ``mGTS3BS``, alpha generation 2), declared as
-``INITGAME1(surfnsaf, ALPHA, FLIP67, 3/*?*/, SNDBRD_GTS3, 4)``. No service manual is retained, so the ROM's own service tests
-name every switch, lamp and solenoid, and a harness run of each pairs the name with the public address
-(``evidence/runtime/gts3/surf-n-safari-surfnsaf-service-tests.json``).
+``INITGAME1(surfnsaf, ALPHA, FLIP67, 3/*?*/, SNDBRD_GTS3, 4)``. The ROM's own service tests name every switch, lamp and
+solenoid, and a harness run of each pairs the name with the public address
+(``evidence/runtime/gts3/surf-n-safari-surfnsaf-service-tests.json``). Of the service manual only the playboard schematic is
+retained; it gives the wiring, the coil numbers and the lamp counts.
 
 Positions are the objects of the retained v1.0.0 table
-(``tools/seeds/gottlieb/surf-n-safari-1991-table-objects.json``). A photo register
-(``tools/seeds/gottlieb/surf-n-safari-1991-photo-register.json``) measures the holes and inserts of one stripped playfield on
-photographs of its printed side and its underside. A placement is ``validated`` only when both photographs and the table
-object agree within the register's limit and the photographs' other controls surround it; every other one is ``observed``.
+(``tools/seeds/gottlieb/surf-n-safari-1991-table-objects.json``), or measurements where the table has no object at the part. A
+photo register (``tools/seeds/gottlieb/surf-n-safari-1991-photo-register.json``) measures holes, inserts and parts on
+photographs of a bare board and of two machines. A placement is ``validated`` only when two pictures, and the table object if
+there is one, agree within the register's limit and the pictures' other controls surround it, or the register's terms for a
+point beyond them hold; every other one is ``observed``.
 """
 
 from __future__ import annotations
@@ -55,6 +57,8 @@ CARD_SOURCE = "manual.gottlieb.surf-n-safari.1991.french-instruction-card"
 SETUP_CARD_SOURCE = "manual.gottlieb.surf-n-safari.1991.setup-card"
 RULE_SHEET_SOURCE = "rule-sheet.gottlieb.surf-n-safari.1991.mjk"
 UNDERSIDE_SOURCE = "photographs.gottlieb.surf-n-safari.1991.underside-legends"
+SCHEMATIC_SOURCE = "manual.gottlieb.surf-n-safari.1991.playboard-schematic"
+MACHINES_SOURCE = "photographs.gottlieb.surf-n-safari.1991.undersides-and-coin-door"
 PHOTO_SOURCE = "photographs.gottlieb.surf-n-safari.1991"
 REGISTER_SOURCE = "photo-register.gottlieb.surf-n-safari.1991"
 RUNTIME_SOURCE = "runtime.surf-n-safari.surfnsaf-service-tests"
@@ -77,8 +81,13 @@ CARD_SHA256 = "4a52518b179bc545f3471d4739e1932301a2522073db9f391ec6b4549d20d7a9"
 SETUP_CARD_SHA256 = "8fa10c5a8f33aec4bd5ebd37640e95472a923be602358589c9b3c5e2a4c273ed"
 PHOTO_DIRECTORY = f"{MACHINE_ID}/photos"
 PHOTO_MANIFEST_SHA256 = "96678ef66c06f9023d4b5b29f0f2662a855c23374d8eb0ea490abc3a5cc95d2f"
+MACHINES_DIRECTORY = f"{MACHINE_ID}/photos-2026-12-25"
+MACHINES_MANIFEST_SHA256 = "abb268c92916a3c77d1d4e9b961246a5def1b5cef976551f75e88bb3eb819ba6"
+SCHEMATIC_FILENAME = "3703290_e11ff46e5cde.jpeg"
+SCHEMATIC_SHA256 = "281fd06564eda776c5dd4bbacd73eb8987dbcccff0175ca58abeaa5f8bd911ba"
 GALLERY_URI = "https://pinside.com/pinball/machine/surf-n-safari/gallery"
 ACQUIRED_AT = "2026-12-24T00:00:00Z"
+MACHINES_ACQUIRED_AT = "2026-12-25T00:00:00Z"
 
 VPX_DIRECTORY = Path("gottlieb/surf-n-safari-1991")
 TABLE_FILENAME = "Surf _n Safari (Gottlieb 1991).vpx"
@@ -95,7 +104,7 @@ EXTRACTION_MANIFEST_SHA256 = "dfddeef123f25d3427f0a403de98f9b0ed54bc252233050792
 PLAYFIELD_WIDTH = 952.0
 PLAYFIELD_HEIGHT = 2162.0
 TABLE_BOUNDS = "left=0 top=0 right=952 bottom=2162"
-COVERAGE_MISSING = ["input_semantics", "output_semantics", "mechanism_behavior", "spatial_placement"]
+COVERAGE_MISSING = ["spatial_placement"]
 
 # (left, right) in the driver's own FLIP_SWNO macro order (FLIP67).
 FLIP_SWNO = (6, 7)
@@ -127,7 +136,7 @@ ROM_SWITCH_NAMES = {
 	33: "LEFT RETURN RO", 34: "RIGHT RETURN RO", 35: "LEFT HOLE", 36: "CENTER DT 3", 37: "RIGHT DT 3",
 	50: "LEFT RAPIDS OPTO", 51: "RIGHT RAPIDS OPTO", 52: "WHIRL LOOP OPTO",
 }
-# The test calls these positions only SWITCH <n>, n counting the matrix in eights. Whether one is wired is unknown.
+# The test calls these positions only SWITCH <n>, n counting the matrix in eights. No machine has a switch for them.
 SPARE_SWITCHES = {address: f"SWITCH {(address // 10) * 8 + address % 10}" for address in MATRIX_ADDRESSES if 40 <= address <= 77 and address not in ROM_SWITCH_NAMES}
 SWITCH_LABELS = {
 	0: "Left Coin Chute", 1: "Right Coin Chute", 2: "Center Coin Chute", 3: "Fourth Coin Chute", 4: "Start (Credit) Button",
@@ -182,15 +191,35 @@ SCRIPT_WRITERS = {
 	52: "sw52 and sw52a, two triggers on opposite sides of the bowl, both write it (lines 662-665)",
 }
 SWITCH_OBJECTS = {
-	5: ("Drain",), 10: ("Bumper1",), 11: ("Bumper2",), 12: ("Bumper3",), 13: ("SxEmKickerT1",), 14: ("DxEmKickerT1",),
-	15: ("KickingTsw15",), 16: ("sw16",), 26: ("sw26",), 36: ("sw36",), 17: ("sw17",), 27: ("sw27",), 37: ("sw37",),
-	20: ("sw20",), 21: ("sw21",), 22: ("KickingTsw22",), 23: ("sw23",), 24: ("sw24",), 30: ("sw30",), 31: ("sw31",),
+	5: ("outhole-switch",), 10: ("Bumper1",), 11: ("Bumper2",), 12: ("Bumper3",), 13: ("sling-left-rear", "sling-left-front"),
+	14: ("sling-right-rear", "sling-right-front"), 15: ("target-15",), 16: ("sw16",), 26: ("sw26",), 36: ("sw36",), 17: ("sw17",), 27: ("sw27",), 37: ("sw37",),
+	20: ("sw20",), 21: ("sw21",), 22: ("target-22",), 23: ("sw23",), 24: ("sw24",), 25: ("trough-switch",), 30: ("sw30",), 31: ("slot-31",),
 	32: ("Psw32",), 33: ("sw33",), 34: ("sw34",), 35: ("sw35",), 50: ("sw50",), 51: ("sw51",), 52: ("sw52", "sw52a"),
 }
-SWITCH_PROJECTED = {
-	13: "the left kicking rubber's arm, one point for the rubber's contacts, whose number and places no source gives",
-	14: "the right kicking rubber's arm, one point for the rubber's contacts, whose number and places no source gives",
+# What the register measured for a placement that takes its position from it instead of from a table object.
+MEASURED = {
+	"outhole-switch": "the two screws of the leaf switch at the far end of the drain chute (the table's Drain is the hole the ball falls into)",
+	"sling-left-rear": "the rear one of the two holes its contacts reach through behind the left rubber",
+	"sling-left-front": "the front one of those holes",
+	"sling-right-rear": "the rear one of the two holes its contacts reach through behind the right rubber",
+	"sling-right-front": "the front one of those holes",
+	"kicker-left": "the slot in which the kicker's arm moves, between the two contacts",
+	"kicker-right": "the slot in which the kicker's arm moves, between the two contacts",
+	"target-15": "the target, in its triangular opening",
+	"target-22": "the target, in its slanted opening",
+	"trough-switch": "the two screws of the L-shaped plate that holds the switch at the slanted trough slot's end",
+	"slot-31": "the middle of the slot in which the switch's wire moves (the table's trigger lies up to 0.016 from it)",
+	"bank-centre": "the middle of the slot in which the three targets stand",
+	"bank-right": "the middle of the slot in which the three targets stand",
+	"flash-rear": "the bulb of the socket that comes from the rear",
+	"flash-side": "the open end of the socket that comes from the side, where its bulb begins",
+	"release-opening": "the square cut-out in which the release coil works (the table's object is a ball position)",
+	"coil-bay": "the bay of the L-shaped cut-out that holds the coil",
+	"tall-left": "the foot of the left long socket",
+	"tall-right": "the foot of the right long socket",
 }
+# The feet of the two long sockets are measured, but their bulbs reach about 0.04 further to the rear.
+FOOT_ONLY = frozenset({"tall-left", "tall-right"})
 
 # --- Solenoids. The Relay+Solenoid Test numbers its drivers from 0; the public address is one higher.
 ROM_COIL_NAMES = {
@@ -245,23 +274,40 @@ CABINET_SOLENOIDS = {
 	32: "relay in the cabinet or backbox", **{address: "backbox, behind the backglass" for address in range(11, 15)},
 }
 SOLENOID_OBJECTS = {
-	1: ("Bumper1",), 2: ("Bumper2",), 3: ("Bumper3",), 4: ("SxEmKickerT1",), 5: ("DxEmKickerT1",), 6: ("KickingTsw15",),
-	7: ("sw35",), 8: ("sw26",), 9: ("sw27",), 10: ("sw21",), 15: ("l125",), 16: ("fur1", "fur2"), 17: ("Flasher24B6",),
+	1: ("Bumper1",), 2: ("Bumper2",), 3: ("Bumper3",), 4: ("kicker-left",), 5: ("kicker-right",), 6: ("target-15",),
+	7: ("sw35",), 8: ("bank-centre",), 9: ("bank-right",), 10: ("sw21",), 15: ("flash-rear", "flash-side"), 16: ("fur1", "fur2"), 17: ("Flasher24B6",),
 	18: ("Flasher24B4",), 19: ("Flasher24B3",), 20: ("Flasher24B5",), 21: ("Flasher24B2",), 22: ("Flasher24B7",),
-	23: ("l122",), 24: ("f151",), 25: ("Flasher24B1",), 28: ("BallRelease",), 29: ("Drain",),
+	23: ("l122",), 24: ("f151",), 25: ("Flasher24B1",), 28: ("release-opening",), 29: ("coil-bay",),
 }
-SOLENOID_PROJECTED = {
-	4: "the left kicking rubber's arm, not the coil's own mount", 5: "the right kicking rubber's arm, not the coil's own mount",
-	8: "the bank's middle target", 9: "the bank's middle target", 15: "the centre of the clear insert between the pop bumpers, not a measured bulb socket",
-	23: "the centre of the 250K insert, not a measured bulb socket",
+SOLENOID_PROJECTED = {23: "the centre of the 250K insert that its bulb lights from beside it"}
+# The manual's Playboard Schematic Diagram: (name, driver pin, drive wire, supply wire at the load, coil or relay part, volts).
+SCHEMATIC = {
+	1: ("LEFT POP BUMPER", "A3J5-1", "200", "011", "16570", 48), 2: ("RIGHT POP BUMPER", "A3J5-2", "211", "022", "16570", 48),
+	3: ("BOTTOM POP BUMPER", "A3J5-3", "222", "033", "16570", 48), 4: ("LEFT KICKING RUBBER", "A3J5-4", "233", "044", "5195", 48),
+	5: ("RIGHT KICKING RUBBER", "A3J5-5", "244", "055", "5195", 48), 6: ("KICKING TARGET", "A3J5-6", "255", "066", "5195", 48),
+	7: ("LEFT UPKICKER", "A3J5-7", "266", "888", "16570", 48), 8: ("CENTER 3 BANK RESET", "A3J5-8", "277", "188", "26926", 48),
+	9: ("RIGHT 3 BANK RESET", "A3J5-18", "300", "188", "26926", 48), 10: ("TOP UPKICKER", "A3J5-17", "311", "888", "16570", 48),
+	11: ("LIGHTBOX INSERT #1", "A3J5-16", "322", "622", None, 20), 12: ("LIGHTBOX INSERT #2", "A3J5-15", "333", "633", None, 20),
+	13: ("LIGHTBOX INSERT #3", "A3J5-14", "344", "644", None, 20), 14: ("LIGHTBOX INSERT #4", "A3J5-13", "355", "655", None, 20),
+	15: ("POP BUMPERS", "A3J5-12", "366", "666", None, 20), 16: ("UNDER RAPIDS RAMP", "A3J5-11", "377", "677", None, 20),
+	17: ("#1 WHIRLPOOL DOME", "A3J6-17", "100", "800", None, 20), 18: ("#2 WHIRLPOOL DOME", "A3J6-16", "111", "811", None, 20),
+	19: ("#3 WHIRLPOOL DOME", "A3J6-15", "122", "822", None, 20), 20: ("#4 WHIRLPOOL DOME", "A3J6-14", "133", "833", None, 20),
+	21: ("#1 L. RAPIDS DOME", "A3J6-13", "144", "844", None, 20), 22: ("#2 L. RAPIDS DOME", "A3J6-12", "155", "855", None, 20),
+	23: ("SPINNER \"250,000\"", "A3J6-11", "166", "866", None, 20), 24: ("ARCADE TARGET", "A3J6-10", "177", "877", None, 20),
+	25: ("R. RAPIDS DOME", "A3J6-1", "500", "600", None, 20), 26: ("LB INSERT ILLUM RELAY (A)", "A3J6-2", "511", "588", "16890", 20),
+	27: ("TKT/COIN MTR", "A3J6-3", "522", None, None, None), 28: ("BALL RELEASE", "A3J6-4", "533", "077", "26451", 48),
+	29: ("OUTHOLE", "A3J6-5", "544", "077", "26451", 48), 30: ("KNOCKER", "A3J6-6", "555", None, None, None),
+	31: ("TILT RELAY (T)", "A3J6-7", "566", "588", "16890", 20), 32: ("GAME OVER RELAY (Q)", "A3J6-8", "577", "588", "16890", 20),
 }
+FLASHER_BULBS = {address: 2 if address <= 16 else 1 for address in range(11, 26)}
 FUSES = {
-	1: "F15 'LEFT POP BUMPER'", 2: "F16 'RIGHT POP BUMPER'", 3: "F17 'BOTTOM POP BUMPER'", 4: "F18 or F19 'KICKING RUBBER'",
-	5: "F18 or F19 'KICKING RUBBER'", 6: "F20 'KICKING TARGET'", 7: "F23 'UPKICKERS'", 8: "F22 'TARGET BANK RESET'",
+	1: "F15 'LEFT POP BUMPER'", 2: "F16 'RIGHT POP BUMPER'", 3: "F17 'BOTTOM POP BUMPER'", 4: "F18 'KICKING RUBBER'",
+	5: "F19 'KICKING RUBBER'", 6: "F20 'KICKING TARGET'", 7: "F23 'UPKICKERS'", 8: "F22 'TARGET BANK RESET'",
 	9: "F22 'TARGET BANK RESET'", 10: "F23 'UPKICKERS'", 28: "F21 'BALL RELEASE / OUTHOLE'", 29: "F21 'BALL RELEASE / OUTHOLE'",
 }
 GI_BOARD_LIGHTS = tuple(f"Bulb{index}" for index in range(1, 15))
 GI_REAR_LIGHTS = tuple(f"BulbTop{index}" for index in range(1, 15))
+GI_LONG_SOCKETS = ("tall-left", "tall-right")
 
 # --- Lamps, named by the Lamp Matrix Test.
 GRID = {7: "PIPELINE", 8: "RAPIDS", 9: "BOOMERANG", 10: "SPLASH", 11: "WHIRLPOOL"}
@@ -319,7 +365,7 @@ VERSION_MATCH = {
 }
 # These bulbs lie on their side, so the stored point is the base in its socket and the glass stands up to 27 table units in front.
 SIDEWAYS_BULBS = frozenset({*(f"BulbTop{index}" for index in range(1, 19)), "LedS", "LedD"})
-INSERT_PROJECTION = "the centre of the printed insert, or half insert, its light l<n> covers, not a measured bulb socket"
+INSERT_PROJECTION = "the centre of the insert its light l<n> covers, or the round end of a long insert that two lamps share, not the bulb's socket below it"
 
 TABLE_OBJECTS: dict[str, dict[str, Any]] = load_json(TABLE_OBJECTS_PATH)["objects"]
 
@@ -340,12 +386,21 @@ def norm(name: str) -> tuple[float, float]:
 REGISTER = playfield_register.evaluate(load_json(REGISTER_PATH), {name: norm(name) for name in TABLE_OBJECTS})
 
 
-def confirmed(name: str) -> bool:
-	"""Both photographs and the table object agree on the part, and the photographs' other controls surround the part."""
+def settled(name: str) -> bool:
+	"""Another picture confirms the part, and either controls surround it on both or the register's terms for a point beyond them hold."""
 	entry = REGISTER["positions"].get(name)
-	if entry is None or not entry["enclosed"]:
-		return False
-	return any(check.get("object") == name for check in entry["checks"]) and any("page" in check for check in entry["checks"])
+	return entry is not None and (entry["enclosed"] or "extrapolation" in entry) and any("page" in check for check in entry["checks"])
+
+
+def confirmed(name: str) -> bool:
+	"""The part is settled, and the table object of that name, if there is one, is at it."""
+	return settled(name) and (name in MEASURED or any(check.get("object") == name for check in REGISTER["positions"][name]["checks"]))
+
+
+def position(name: str) -> tuple[float, float]:
+	if name in MEASURED:
+		return REGISTER["positions"][name]["x"], REGISTER["positions"][name]["y"]
+	return norm(name)
 
 
 def build_extraction_manifest(extraction_root: Path) -> dict[str, Any]:
@@ -409,15 +464,14 @@ def not_applicable(reason: str, *source_refs: str) -> dict[str, Any]:
 TABLE_REFS = (VPX_TABLE_SOURCE, VPX_EXTRACTION_SOURCE)
 
 
-def located(identifier: str, role: str, names: tuple[str, ...], unsettled: bool = False) -> dict[str, Any]:
-	"""``unsettled`` keeps a placement observed even on a confirmed part: a projection, or a lamp whose string is not proven."""
+def located(identifier: str, role: str, names: tuple[str, ...]) -> dict[str, Any]:
 	placements = []
 	for index, name in enumerate(names, start=1):
-		x, y = norm(name)
-		sure = confirmed(name) and not unsettled
+		x, y = position(name)
+		refs = (*(() if name in MEASURED else TABLE_REFS), *((SCRIPT_SOURCE,) if name in VERSION_MATCH or name in GI_REAR_LIGHTS else ()), *((REGISTER_SOURCE,) if name in MEASURED or confirmed(name) else ()))
 		placements.append({
 			"id": f"{identifier}.{role}" + (f".{index}" if len(names) > 1 else ""), "role": role, "space": "playfield", "x": x, "y": y,
-			"provenance": provenance(*TABLE_REFS, *((SCRIPT_SOURCE,) if name in VERSION_MATCH or name in GI_REAR_LIGHTS else ()), *((REGISTER_SOURCE,) if confirmed(name) else ()), status="validated" if sure else "observed"),
+			"provenance": provenance(*refs, status="validated" if confirmed(name) and name not in FOOT_ONLY else "observed"),
 		})
 	return {"status": "validated" if all(item["provenance"]["status"] == "validated" for item in placements) else "observed", "placements": placements}
 
@@ -436,15 +490,29 @@ def placement_note(names: tuple[str, ...]) -> str:
 	return _placement_note(names) + version_note(names)
 
 
+def extrapolation_note(name: str) -> str:
+	"""The figures the placement rules ask for where a position lies beyond a photograph's controls."""
+	figures = REGISTER["positions"][name].get("extrapolation")
+	if figures is None:
+		return ""
+	pages = "; ".join(
+		f"{page}: {item['beyond_hull']} beyond its controls, " + (f"{item['held_out']} controls held out over {item['hold_out_distance']}, worst error {item['worst_held_out_error']}" if "held_out" in item else f"which surround it, largest left-out error {item['leave_one_out_max']}")
+		for page, item in figures["pages"].items()
+	)
+	return f" It lies beyond the controls of the photographs that settle it ({pages}); the two differ by {figures['disagreement']}."
+
+
 def _placement_note(names: tuple[str, ...]) -> str:
+	if all(name in MEASURED for name in names):
+		notes = []
+		for name in names:
+			offsets = [check["offset"] for check in REGISTER["positions"][name]["checks"]]
+			notes.append(f" Measured on photographs (photo register, {name}): {MEASURED[name]}; the other pictures show it within {max(offsets)}." + extrapolation_note(name))
+		return "".join(notes)
 	labels = " and ".join(f"{TABLE_OBJECTS[name]['kind']} {name}" for name in names)
 	note = f" Placed at the retained table's {labels}"
 	if all(confirmed(name) for name in names):
-		return note + ", which photographs of a stripped playfield's printed side and underside confirm (photo register)."
-	seen = [name for name in names if name in REGISTER["positions"]]
-	if seen:
-		offset = max(check["offset"] for name in seen for check in REGISTER["positions"][name]["checks"])
-		return note + f". The photo register finds the part within {offset} of it, but near the edge of the controls that hold a photograph, so the point stays observed."
+		return note + ", which photographs confirm (photo register)." + "".join(map(extrapolation_note, names))
 	return note + "."
 
 
@@ -522,6 +590,24 @@ def source_records() -> list[dict[str, Any]]:
 			"excerpts": [_excerpt("rule-sheet", "The playfield section through the end-of-ball bonus", "rule-sheet.md", "curator, copied from the retained text")],
 		},
 		{
+			"id": SCHEMATIC_SOURCE, "kind": "manual", "uri": "https://pinside.com/pinball/forum/topic/surf-n-safari-vertical-up-kicker-problem",
+			"sha256": SCHEMATIC_SHA256, "acquired_at": MACHINES_ACQUIRED_AT, "original_filename": SCHEMATIC_FILENAME,
+			"locator": f"The printed service manual, pages 49-50: Playboard Schematic Diagram 28139, 09-06-91, for #731. An owner's photograph (post 3703290), retained as review-artifacts/{MACHINES_DIRECTORY}/{SCHEMATIC_FILENAME}. Of the rest of the manual only one page on the self-tests was seen, so it gives no switch or lamp matrix wiring",
+			"license": "NOASSERTION", "attribution": "Premier Technology (manual); a Pinside contributor (photograph)", "rights": photo_rights,
+			"excerpts": [_excerpt("playboard-schematic", "The whole sheet", "playboard-schematic.md", "curator, read from the photograph")],
+		},
+		{
+			"id": MACHINES_SOURCE, "kind": "human_review", "uri": f"external:pinmame-review-artifacts/{MACHINES_DIRECTORY}/manifest.json",
+			"sha256": MACHINES_MANIFEST_SHA256, "acquired_at": MACHINES_ACQUIRED_AT,
+			"locator": (
+				"Photographs of three more machines from Pinside for-sale topics (ads 59675, 79431 and 166195): undersides, a stripped "
+				"playfield from above and the back of a coin door; and four forum topics in which owners describe the optos, the trough "
+				"switch and an up-kicker coil. The manifest lists each file and sources.json its address and time"
+			),
+			"license": "NOASSERTION", "attribution": "Pinside contributors", "rights": photo_rights,
+			"excerpts": [_excerpt("undersides", "Switches, lamp sockets, coin door and the owners' reports", "undersides.md", "curator, read from the photographs and topics")],
+		},
+		{
 			"id": UNDERSIDE_SOURCE, "kind": "human_review", "uri": GALLERY_URI, "acquired_at": ACQUIRED_AT,
 			"locator": f"Three photographs of a stripped playfield's underside (470_4ded5bc78bab.jpg, 470_9b9f63f29d7e.jpg and 470_4c1163fea2c8.jpg under review-artifacts/{PHOTO_DIRECTORY}/pinside-gallery/): the factory's printed fuse list F15-F23 and the coil part numbers beside their positions",
 			"license": "NOASSERTION", "attribution": "Pinside gallery contributors", "rights": photo_rights,
@@ -544,11 +630,12 @@ def source_records() -> list[dict[str, Any]]:
 			"id": REGISTER_SOURCE, "kind": "human_review", "uri": f"internal:{REGISTER_PATH.relative_to(ROOT).as_posix()}", "revision": "repository",
 			"sha256": _file_sha256(REGISTER_PATH),
 			"locator": (
-				"Pixel reads on six photographs of one stripped playfield, three of its printed side and three of its underside, each fitted "
-				"to the table by a homography on named controls and evaluated by tools/playfield_register.py. Each position is read on "
-				"one side and checked on the other and against its table object, with every control at the part held out"
+				"Pixel reads on 13 photographs of a bare board and of the machines of Pinside ads 59675 and 166195, each fitted to the "
+				"table by a homography on named controls, and on the retained table's own drawing of the bare playfield, which that table "
+				"maps edge to edge; evaluated by tools/playfield_register.py. Each position is read on one picture and checked on another, "
+				"and against its table object if it has one, with every control at the part held out"
 			),
-			"license": "NOASSERTION", "attribution": "Independent readers of the retained Pinside gallery photographs",
+			"license": "NOASSERTION", "attribution": "Independent readers of the retained photographs; Kiwi (the drawing)",
 		},
 		{
 			"id": RUNTIME_SOURCE, "kind": "runtime_scenario", "uri": f"internal:{RUNTIME_EVIDENCE_PATH.relative_to(ROOT).as_posix()}",
@@ -672,12 +759,13 @@ def input_devices() -> list[dict[str, Any]]:
 			name = SPARE_SWITCHES.get(address, "NOT USED")
 			if address in SPARE_SWITCHES:
 				items.append(_device(
-					identifier, f"Unnamed Switch (Matrix Position {address})", "switch", "pinmame.input.switch", address, "unknown", (*CORE_REFS, RUNTIME_SOURCE, SCRIPT_SOURCE),
+					identifier, f"Unnamed Switch (Matrix Position {address})", "switch", "pinmame.input.switch", address, "unused", (*CORE_REFS, RUNTIME_SOURCE, SCRIPT_SOURCE, MACHINES_SOURCE),
 					physical={"notes": notes + matrix_test_note(address, name) + (
-						" The ROM gives the position only its matrix number, no part. A pulse there with a ball in play neither scored nor fired a "
-						"coil (run spare-switches), and the known-working script never writes it. A recreation needs nothing here, but no wiring "
-						"source says whether a switch is fitted. Resolution path: the printed manual's switch matrix chart."
+						" The ROM gives the position only its matrix number, no part. No switch is fitted: on the undersides of three machines "
+						"every switch is one the test names, or the tilt. A pulse there with a ball in play neither scored nor fired a coil "
+						"(run spare-switches), and the known-working script never writes it."
 					)},
+					spatial=not_applicable("unused", MACHINES_SOURCE, RUNTIME_SOURCE),
 				))
 				continue
 			items.append(_device(
@@ -698,8 +786,8 @@ def input_devices() -> list[dict[str, Any]]:
 			refs.append(SCRIPT_SOURCE)
 		notes += READ_PATH_NOTE
 		if address <= 3:
-			notes += " The ROM accepts a coin here, but whether a machine has the switch depends on its coin door: the photographs show doors with one and two slots, and no source says which of the four inputs a door wires. Resolution path: the manual's coin door wiring."
-			refs += [VPM_LIBRARY_SOURCE, PHOTO_SOURCE]
+			notes += " The ROM accepts a coin here. Whether a machine has the switch depends on the coin door it was built with, so the input is optional: the photographs show a door with one slot and doors with two, one microswitch to a slot."
+			refs += [VPM_LIBRARY_SOURCE, PHOTO_SOURCE, MACHINES_SOURCE]
 			physical["location"] = "coin door"
 		if address == 4:
 			notes += " Held at 1 alone it put no line of its own on the Switch Matrix Test display: in the self-tests it is the button that fires the displayed driver and answers the factory-settings prompts (runs switch-matrix-a, solenoids and nvram-init). GTS31_COMPORTS calls it START1, and the cabinet labels it START GAME."
@@ -720,30 +808,34 @@ def input_devices() -> list[dict[str, Any]]:
 		if address == 50:
 			notes += " An owner's photographs show an opto board whose connector is labelled 1A25J2, which the restorer's handwritten tape calls 'L. Ramp Switch', and a slot-shaped window through the channel wall at the ramp's left bend."
 			refs.append(PHOTO_SOURCE)
+		if address in (50, 51, 52):
+			notes += " The playboard schematic draws one transmitter and one receiver on each of the three interface boards, so the address has one beam."
+			refs += [SCHEMATIC_SOURCE, MACHINES_SOURCE]
 		if address == 52:
-			notes += " The rule sheet speaks of two optical sensors in the bowl, and the table models two triggers on this one address. The ROM names no other whirlpool switch. Whether two beams share the address, so that a lap scores twice, or one beam's emitter and receiver were counted as two, no source settles."
+			notes += " The beam runs across the whole bowl (an owner writes of brightening the sender 'to get across the long distance across the bowl'), so a circling ball cuts it twice in a lap. The rule sheet's 'two' sensors are its two ends, and the table's two triggers stand where the ball cuts it."
 			refs.append(RULE_SHEET_SOURCE)
 		if address in (15, 22):
 			notes += (
 				" The rule sheet's Souvenirs target, at the bottom left above the outlane, which bounces the ball back." if address == 15 else
-				" The rule sheet calls it spring loaded like the Souvenirs target and IPDB counts two kickback targets, but the ROM's driver list and the printed fuse list name a single kicking-target coil, and no coil answered this switch: it returns the ball without a coil of its own."
+				" The rule sheet calls it spring loaded like the Souvenirs target and IPDB counts two kickback targets, but the ROM's driver list and the printed fuse list name a single kicking-target coil, and no coil answered this switch, and the undersides show a leaf switch and no coil there: it returns the ball without a coil of its own."
 			)
-			refs += [RULE_SHEET_SOURCE] if address == 15 else [RULE_SHEET_SOURCE, IDENTITY_SOURCE, UNDERSIDE_SOURCE]
+			refs += [RULE_SHEET_SOURCE] if address == 15 else [RULE_SHEET_SOURCE, IDENTITY_SOURCE, UNDERSIDE_SOURCE, MACHINES_SOURCE]
 		if address == 25:
 			notes += (
-				" The factory setup card has three balls placed in the trough. The table has no object for the switch, and no retained "
-				"photograph shows where it sits along the trough, so it is not placed."
+				" The factory setup card has three balls placed in the trough. An owner found the 'trough switch for 3rd-ball position' at "
+				"its upper end, where the undersides show it. The table has no object for it."
 			)
-			refs.append(SETUP_CARD_SOURCE)
+			refs += [SETUP_CARD_SOURCE, MACHINES_SOURCE]
+		if address in (13, 14):
+			notes += " The rubber has two leaf switches, one toward each end, which share this address: the factory printed an outline for each, and the undersides show both."
+			refs += [UNDERSIDE_SOURCE, MACHINES_SOURCE]
+			physical["quantity"] = 2
 		if address in SWITCH_OBJECTS:
 			names = SWITCH_OBJECTS[address]
-			if address in SWITCH_PROJECTED:
-				notes += f" Projected onto {SWITCH_PROJECTED[address]} (Primitive {names[0]})."
-			else:
-				notes += placement_note(names)
+			notes += placement_note(names)
 			if address in (50, 51, 52):
 				notes += " No photograph measures the sensor, so its place along the ball's path is the table author's."
-			extra["spatial"] = located(identifier, "sensor", names, address in SWITCH_PROJECTED)
+			extra["spatial"] = located(identifier, "sensor", names)
 			refs += [ref for item in extra["spatial"]["placements"] for ref in item["provenance"]["source_refs"]]
 		if address in CABINET_SWITCH_ROLES:
 			extra["roles"] = [CABINET_SWITCH_ROLES[address]]
@@ -812,16 +904,27 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			notes += " The ROM fires it from its switch, so a consumer drives only the switch; the known-working script binds no callback and kicks the ball with the table's own physics."
 			refs.append(SCRIPT_SOURCE)
 		if address in FUSES:
-			notes += f" The fuse list printed on the playfield's underside feeds it from {FUSES[address]}."
+			notes += f" The fuse list printed on the playfield's underside feeds it from {FUSES[address]}, as the schematic does."
 			refs.append(UNDERSIDE_SOURCE)
+		schematic_name, pin, drive, supply, part, volts = SCHEMATIC[address]
+		notes += f" The manual's playboard schematic prints it as SOL.{address - 1} {schematic_name}, drive wire {drive} on {pin}."
+		refs.append(SCHEMATIC_SOURCE)
+		if address in (7, 10):
+			notes += " The schematic gives it coil A-5195 and fuse F23 1.5 A, but the production board prints 16570 at the hole and 2 A for F23, and an owner found an A-16570 in the rear one."
+			refs += [UNDERSIDE_SOURCE, MACHINES_SOURCE]
 		if address in FLASHER_SOLENOIDS:
-			notes += " 67 in the ROM's name is the #67 flasher bulb; PinMAME's surfnsa block models it as a #89."
+			count = FLASHER_BULBS[address]
+			notes += f" It lights {'two #67 bulbs' if count == 2 else 'one #67 bulb'}, fed from +20 V (588) through a {'3.3' if address <= 16 else '6.6'} ohm resistor; PinMAME's surfnsa block models the bulb as a #89."
 		if 11 <= address <= 14:
-			notes += " The ROM's name puts it behind the backglass; which part of the picture each of the four lights is not known."
+			notes += " It is behind the backglass; which part of the picture each of the four lights is not known."
+		if address == 15:
+			notes += " Both bulbs lie under the clear insert between the bumpers, one socket from the rear and one from the side."
+			refs.append(MACHINES_SOURCE)
 		if address == 16:
-			notes += " The ROM gives no bulb count. The table draws it on two bulbs under the rear of the ramp, so both are placed without a quantity."
+			notes += " An owner's photograph of the rear with the ramp off shows its two sockets near the table's two bulbs."
+			refs.append(PHOTO_SOURCE)
 		if address in range(17, 21):
-			notes += " The photographs show four red domes on the ring of the bowl. The table puts 17 on the rear right dome, 18 on the front right, 19 on the front left and 20 on the rear left; only its script gives that order."
+			notes += " The photographs show four red domes on the ring of the bowl. The known-working script puts 17 on the rear right dome, 18 on the front right, 19 on the front left and 20 on the rear left; the schematic numbers them #1 to #4 without saying where they stand."
 			refs.append(PHOTO_SOURCE)
 		if address in (21, 22, 25):
 			notes += {
@@ -838,35 +941,48 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			notes += " It rose only in the coil test."
 		if address == 31:
 			notes += (
-				" PinMAME's System 3 init types it as the 'T' relay, general illumination. The lamps are lit while it is off. The placements "
-				"are the retained table's 14 bulbs under the board and its 14 on the light board across the back panel, each at its base on the "
-				"rear edge. Both scripts put the 14 under the board on this relay; only v1.3.4 also drives the rear ones, by the same names "
-				"BulbTop1-BulbTop14 (lines 1095-1108). A "
-				"photograph of a lit machine shows 14 evenly spaced positions there. Which lamps the relay feeds is the table's grouping, not a "
-				"wiring source's, so every placement stays observed and no quantity is recorded."
+				" PinMAME's System 3 init types it as the 'T' relay, general illumination. The schematic feeds two strings of #44 bulbs "
+				"(6 VAC, wires 000 and 788) through a contact of it that is closed at rest, so both are lit while it is off: (13) PLAYBOARD "
+				"ILLUMINATION and (14) LIGHT STRIP ILLUMINATION. The strip is the light board across the back panel; a photograph of a lit "
+				"machine shows its 14 positions, and they are placed at the table's BulbTop1-BulbTop14, each at its base on the rear edge "
+				"(only the v1.3.4 script drives them, lines 1095-1108). Under the board the undersides show 16 sockets on that wire pair, "
+				"three more than the schematic of September 1991 prints: one over each of 13 drilled holes, which are the table's Bulb1 to "
+				"Bulb8 and Bulb10 to Bulb14; one that leans into the opening of the Souvenirs target, the table's Bulb9; and two long ones "
+				"side by side under the Pipeline hole, which the table lacks. The quantity counts the sockets seen. The 13 at holes are "
+				"confirmed on photographs (photo register)."
 			)
-			refs.append(PHOTO_SOURCE)
+			notes += "".join(f" Of these, {name}:" + extrapolation_note(name) for name in GI_BOARD_LIGHTS if confirmed(name) and extrapolation_note(name))
+			notes += " The two long sockets are placed at their feet, which are measured; their bulbs reach about 0.04 further to the rear, so they stay observed, like Bulb9 and the strip."
+			refs += [PHOTO_SOURCE, MACHINES_SOURCE]
 		if address == 32:
 			notes += " PinMAME passes its state to core_updateSw as the flipper enable: the synthetic outputs 45-48 follow the buttons only while it is on. gts3.vbs names it GameOnSolenoid."
 			refs += [VPM_LIBRARY_SOURCE, PHOTO_SOURCE]
 		kind = "flasher" if address in FLASHER_SOLENOIDS else SOLENOID_KIND.get(address, "coil")
 		identifier = f"device.{slug(SOLENOID_LABELS[address])}"
-		physical: dict[str, Any] = {}
+		physical: dict[str, Any] = {"part_number": part} if part else {}
+		wiring: dict[str, Any] = {"board": "A3 driver board", "drive_connection": pin, "drive_wire": drive}
+		if supply:
+			wiring.update(power_wire=supply, voltage_type="dc", nominal_voltage_v=volts)
+		if address in FLASHER_BULBS:
+			physical["quantity"] = FLASHER_BULBS[address]
+		if address == 31:
+			physical["quantity"] = len(GI_BOARD_LIGHTS + GI_REAR_LIGHTS + GI_LONG_SOCKETS)
 		if address in CABINET_SOLENOIDS:
 			physical["location"] = CABINET_SOLENOIDS[address]
 			spatial = not_applicable("cabinet_or_service", CORE_SOURCE, RUNTIME_SOURCE)
 		else:
-			names = GI_BOARD_LIGHTS + GI_REAR_LIGHTS if address == 31 else SOLENOID_OBJECTS[address]
+			names = GI_BOARD_LIGHTS + GI_REAR_LIGHTS + GI_LONG_SOCKETS if address == 31 else SOLENOID_OBJECTS[address]
 			if address in SOLENOID_PROJECTED:
-				notes += f" Projected onto {SOLENOID_PROJECTED[address]} ({TABLE_OBJECTS[names[0]]['kind']} {names[0]})."
+				notes += f" Placed at {SOLENOID_PROJECTED[address]} ({TABLE_OBJECTS[names[0]]['kind']} {names[0]}), which the photographs confirm (photo register)."
+				refs += [MACHINES_SOURCE]
 			elif address != 31:
 				notes += placement_note(names)
-			spatial = located(identifier, "emitter" if kind == "flasher" or address == 31 else "effect", names, address == 31 or address in SOLENOID_PROJECTED)
+			spatial = located(identifier, "emitter" if kind == "flasher" or address == 31 else "effect", names)
 			refs += [ref for item in spatial["placements"] for ref in item["provenance"]["source_refs"]]
 		physical["notes"] = notes
 		items.append(_device(
 			identifier, SOLENOID_LABELS[address], kind, "pinmame.output.solenoid", address, "optional" if address == 27 else "used", tuple(refs),
-			physical=physical, spatial=spatial,
+			physical=physical, wiring=wiring, spatial=spatial,
 		))
 	for address, (side, winding) in {45: ("Right", "Power"), 46: ("Right", "Hold"), 47: ("Left", "Power"), 48: ("Left", "Hold")}.items():
 		label, button = f"Synthetic {side} Flipper {winding}", 141 if side == "Right" else 143
@@ -920,7 +1036,7 @@ def lamp_outputs() -> list[dict[str, Any]]:
 			if address in INSERT_LAMPS:
 				notes += f" The point is {INSERT_PROJECTION}."
 			notes += placement_note(names)
-			spatial = located(identifier, "emitter", names, address in INSERT_LAMPS)
+			spatial = located(identifier, "emitter", names)
 			refs += [ref for item in spatial["placements"] for ref in item["provenance"]["source_refs"]]
 		physical["notes"] = notes
 		items.append(_device(identifier, LAMP_LABELS[address], "lamp", "pinmame.output.lamp", address, "used", tuple(refs), physical=physical, **({"spatial": spatial} if spatial else {})))
@@ -952,8 +1068,9 @@ def mechanisms() -> list[dict[str, Any]]:
 			"The machine holds three balls (the setup card and the power-up screen). A drained ball lands on OUTHOLE (5) and the coil "
 			"OUTHOLE (29) kicks it into the trough; BALL RELEASE (28) feeds a ball to SHOOTER LANE (30), where the player plunges it. TROUGH "
 			"(25) closed means three balls home: the ROM fired 29 for every drain and began the next ball only once 25 had closed (runs "
-			"gameplay, tilt and both multiball runs). The script gives 25 to the third trough position.",
-			SETUP_CARD_SOURCE,
+			"gameplay, tilt and both multiball runs). The switch sits at the upper end of the sloping trough, where the third ball rests; "
+			"the script gives it to the third trough position. A wire across the lower end keeps a second ball from following into the lane.",
+			SETUP_CARD_SOURCE, MACHINES_SOURCE,
 		),
 		mechanism(
 			"splash-drop-targets", "Splash drop bank", "drop_target_bank", (8,), (16, 26, 36),
@@ -994,9 +1111,8 @@ def mechanisms() -> list[dict[str, Any]]:
 			"whirlpool", "Whirlpool ramp and bowl", "other", (), (52,),
 			"A short ramp under the WHIRLPOOL sign feeds a bowl in which the ball circles before it drops through a hole at the bottom onto the "
 			"pop bumpers. The ROM scored WHIRLPOOL for a closure of WHIRL LOOP OPTO (52) and flashed the four domes on the ring (17-20). "
-			"Unresolved: the rule sheet counts two optical sensors and the table closes 52 on both sides of the bowl, but no source shows "
-			"whether the machine has two beams on 52 or one, and so whether a lap scores once or twice.",
-			RULE_SHEET_SOURCE, PHOTO_SOURCE, status="observed",
+			"One opto beam crosses the whole bowl, so a circling ball cuts it on both sides, twice in a lap, and each cut closes 52 once.",
+			RULE_SHEET_SOURCE, PHOTO_SOURCE, SCHEMATIC_SOURCE, MACHINES_SOURCE,
 		),
 		mechanism(
 			"boomerang-spinner", "Boomerang spinner lane", "other", (), (20,),
@@ -1007,23 +1123,26 @@ def mechanisms() -> list[dict[str, Any]]:
 		mechanism(
 			"bumpers-and-kicking-rubbers", "Pop bumpers, kicking rubbers and kicking target", "other", (1, 2, 3, 4, 5, 6), (10, 11, 12, 13, 14, 15),
 			"Three pop bumpers under the whirlpool (switches 10-12, coils 1-3), two kicking rubbers, the slingshots (13 and 14, coils 4 and "
-			"5), and the Souvenirs kicking target above the left outlane (15, coil 6). The CPU reads each switch and fires its coil "
+			"5), and the Souvenirs kicking target above the left outlane (15, coil 6). Each rubber has a contact toward either end, both on "
+			"its one switch, and the kicker's arm between them. The CPU reads each switch and fires its coil "
 			"(run gameplay), so a consumer drives only the switch.",
-			CORE_SOURCE, UNDERSIDE_SOURCE,
+			CORE_SOURCE, UNDERSIDE_SOURCE, MACHINES_SOURCE,
 		),
 		mechanism(
 			"flippers", "Two flippers, cabinet-wired", "other", (32,), (141, 143),
 			"Two flippers fired by the cabinet buttons while the Q relay (32) is energized. PinMAME fabricates 45-48 from the buttons at 141 "
-			"and 143 while 32 is on, and copies the buttons into 7 and 6 for the ROM.",
-			CORE_SOURCE, VPM_LIBRARY_SOURCE,
+			"and 143 while 32 is on, and copies the buttons into 7 and 6 for the ROM. The buttons ground coils A-25959 (wires 022 and 033), "
+			"fed through a contact of the Q relay; a contact on each flipper cuts its strong winding.",
+			CORE_SOURCE, VPM_LIBRARY_SOURCE, SCHEMATIC_SOURCE,
 		),
 		mechanism(
 			"relays-and-cabinet", "Illumination relays, knocker and coin meter", "other", (26, 31, 30, 27), (),
 			"The 'A' relay (26) switches the lightbox illumination and the 'T' relay (31) the playfield's; each string is dark while its relay is "
 			"energized. The ROM raised both for the outlane's EXIT AWARD. On a tilt it raised 31 and dropped the Q relay (32), and the pop "
-			"bumper and kicking rubber switches then fired nothing (run tilt): the manual's section III.D says the Q relay powers them. "
+			"bumper and kicking rubber switches then fired nothing (run tilt): the Q relay's contact feeds the three pop bumpers, both kicking "
+			"rubbers, the kicking target and the flippers, while the outhole, the ball release, the up-kickers and the bank resets are fed past it. "
 			"KNOCKER (30) is in the cabinet; COIN MET/TIX COIL (27) drives an optional accessory.",
-			CORE_SOURCE, PHOTO_SOURCE,
+			CORE_SOURCE, PHOTO_SOURCE, SCHEMATIC_SOURCE,
 		),
 	]
 
@@ -1061,8 +1180,8 @@ def build() -> dict[str, Any]:
 		"coverage": {
 			"status": "partial", "missing": COVERAGE_MISSING,
 			"dimensions": {
-				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "observed", "physical_wiring": "unknown",
-				"mechanisms": "observed", "variant_coverage": "validated", "recreation_knowledge": "validated", "display_inventory": "validated",
+				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated", "physical_wiring": "observed",
+				"mechanisms": "validated", "variant_coverage": "validated", "recreation_knowledge": "validated", "display_inventory": "validated",
 				"spatial_placement": "observed",
 			},
 		},
@@ -1081,20 +1200,16 @@ def build() -> dict[str, Any]:
 
 SPATIAL_BLOCKERS = [
 	"Switches 50, 51 and 52 (the ramp and whirlpool optos): no retained source measures them. The placements are the table's triggers. "
-	"One owner's photograph shows a window at the ramp's left bend, but with the ramp loose, so it gives no coordinate; and only the rule "
-	"sheet says the bowl has two sensors, which also leaves the scoring of a lap open. Resolution path: the manual's switch location drawing, which any owner of the printed manual "
-	"can scan, or square photographs of the ramp's and bowl's opto windows on an assembled machine.",
+	"One owner's photograph shows a window at the ramp's left bend, but with the ramp loose. Resolution path: the manual's switch location "
+	"drawing, which any owner of the printed manual can scan, or square photographs of the ramp's and bowl's opto windows on an assembled machine.",
 	"Lamps 44-47 and 52-55 (the bulbs over the two ramp signs) are not placed: the retained table has only glow sprites for them. Resolution "
-	"path: the bulb objects Led44-Led55 of a later version of the same table, checked against the manual's lamp location drawing.",
-	"Switch 25 (trough) is not placed: the table has no object for it, and no photograph shows it along the trough. Resolution path: the "
-	"manual's switch location drawing or a photograph of the trough from below.",
-	"The parts that stand on the ramp, the bowl and the back panel (the seven domes, the lamps 42, 43, 50 and 51 that light the signs, the plunge lamps, the crocodile's nose "
-	"and the rear light board) are not on the bare board the register measures, and rest on one table. Which whirlpool dome each of "
-	"17-20 fires, how many bulbs 16 has and which lamps the G.I. relay feeds is also the table's alone. Resolution path: the manual's lamp and coil "
-	"location drawings, or the machine's coil test filmed from above.",
-	"The register confirms some positions only near the edge of a photograph's controls, and has no read on both sides for others (the "
-	"outer targets of both banks, the kicking and arcade targets, the rollovers 30 and 31, the spinner, the award inserts, the outhole "
-	"and the ball release). These stay observed.",
+	"path: the manual's lamp location drawing, or cameras fitted to several photographs of the assembled machine.",
+	"The parts that stand on the ramp, the bowl and the back panel (the seven domes, the two bulbs of 16, the lamps 42, 43, 50 and 51 that light the signs, the plunge "
+	"lamps, the crocodile's nose and the light strip) are not on the bare board the register measures, and rest on one table. Resolution "
+	"path: the manual's lamp and coil location drawings, or cameras fitted to several photographs of the assembled machine.",
+	"The spinner 20 stands above the board on its lane's wires, and three G.I. bulbs under the board (at the Souvenirs target and under the "
+	"Pipeline hole) reach away from their measured feet. Resolution path: the manual's location drawings, or a second machine's underside "
+	"photographed square on, with the Pipeline up-kicker removed.",
 ]
 
 
@@ -1127,6 +1242,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"extraction": {"fail_closed": True, "file_count": EXTRACTION_FILE_COUNT, "source_ref": VPX_EXTRACTION_SOURCE},
 		"source_hashes": {
 			"embedded_script_sha256": EMBEDDED_SCRIPT_SHA256, "photo_manifest_sha256": PHOTO_MANIFEST_SHA256,
+			"machines_manifest_sha256": MACHINES_MANIFEST_SHA256, "schematic_photograph_sha256": SCHEMATIC_SHA256,
 			"photo_register_sha256": _file_sha256(REGISTER_PATH), "table_sha256": TABLE_SHA256,
 		},
 		"placement_count": sum(statuses.values()), "placement_status_counts": dict(sorted(statuses.items())),
@@ -1138,8 +1254,7 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			for address in SIGN_LAMPS
 		],
 		"projections": [
-			*({"group": "pinmame.input.switch", "address": address, "reason": f"Projected onto {reason}."} for address, reason in SWITCH_PROJECTED.items()),
-			*({"group": "pinmame.output.solenoid", "address": address, "reason": f"Projected onto {reason}."} for address, reason in SOLENOID_PROJECTED.items()),
+			*({"group": "pinmame.output.solenoid", "address": address, "reason": f"Placed at {reason}."} for address, reason in SOLENOID_PROJECTED.items()),
 			*({"group": "pinmame.output.lamp", "address": address, "reason": f"The point is {INSERT_PROJECTION}."} for address in INSERT_LAMPS),
 		],
 		"excluded_object_classes": [
@@ -1155,6 +1270,8 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 	groups: dict[tuple[str, str], list[int]] = {}
 	for entry in report["projections"]:
 		groups.setdefault((entry["group"].rsplit(".", 1)[1], entry["reason"]), []).append(entry["address"])
+	measured = [name for name in positions if name in MEASURED]
+	beyond = {name: item["extrapolation"] for name, item in positions.items() if "extrapolation" in item}
 	lines = [
 		f"# {TITLE} (Gottlieb, 1991) spatial review", "",
 		f"Status: {report['status']}. The machine record stays `partial`; the blockers below keep `spatial_placement` missing.", "",
@@ -1163,15 +1280,27 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"the retained extraction.", "",
 		"## Evidence decisions", "",
 		"- A placement is the table object the script binds to the address, or the bulb or dome the script's sprite covers.",
-		f"- The photo register reads {len(positions)} parts on photographs of one stripped playfield, on the printed side and again on the "
-		f"underside. {sum(item['enclosed'] for item in positions.values())} of them agree with each other and the table within "
-		f"{report['photo_register']['limit']} of the playfield and are surrounded by the photographs' other controls; only those placements can be `validated`.",
-		"- An insert's centre is a projection, not a bulb socket, so a lamp or flasher placed on one stays `observed` even where the register confirms the insert. So does every lamp of the G.I. relay, whose grouping only the table gives.",
+		f"- The photo register measures {len(positions)} parts on 13 photographs, of a bare board and of the machines of Pinside ads 59675 and "
+		"166195, and on the retained table's drawing of the bare playfield. A placement can be `validated` only if another picture, and the "
+		f"table object if it is at the part, agree within {report['photo_register']['limit']} of the playfield, and the pictures' other controls "
+		"surround the part or the terms for a point beyond them hold.",
+		f"- {len(measured)} of these are placed at the measurement itself, because the table has no object at the part or a wrong one.",
+		"- A lamp's placement is its insert, not the bulb's socket under it.",
+		"- The G.I. bulbs: the playboard schematic feeds one string under the board, on wires 000 and 788, and on the photographed undersides the sockets at the 13 holes hang on that pair. "
+		"So the relay's lamps at those holes follow from the machine, not from the table's grouping.",
 		"- The 14 lamps of the rear light board stand on the back panel, at y = 0.", "",
-		"## Photo register", "", "| Photograph | Controls | Largest residual | Largest left-out residual |", "| --- | ---: | ---: | ---: |",
-		*(f"| {name} | {page['controls']} | {page['residual_max']} | {page['leave_one_out_max']} |" for name, page in pages.items()), "",
-		"| Part | x | y | Offsets (other side, table) | Surrounded |", "| --- | ---: | ---: | --- | --- |",
+		"## Photo register", "", "| Picture | Controls | Largest residual | Largest left-out residual |", "| --- | ---: | ---: | ---: |",
+		*(f"| {name} | {page['controls']} | {page['residual_max']} | {page['leave_one_out_max']} |" if "residual_max" in page else f"| {name} (the table's drawing) | - | - | - |" for name, page in pages.items()), "",
+		"| Part | x | y | Offsets (other pictures, table) | Surrounded |", "| --- | ---: | ---: | --- | --- |",
 		*(f"| `{name}` | {item['x']} | {item['y']} | {', '.join(str(check['offset']) for check in item['checks'])} | {'yes' if item['enclosed'] else 'no'} |" for name, item in positions.items()), "",
+		"## Parts beyond the controls", "",
+		"These parts lie outside the controls of the two photographs that settle them. For each photograph: how far outside, then the largest error "
+		"of controls held out over at least twice that distance.", "",
+		"| Part | Photograph | Beyond | Held out | Over | Worst error | Difference between the two |", "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
+		*(
+			f"| `{name}` | {page} | {item['beyond_hull']} | {item.get('held_out', '-')} | {item.get('hold_out_distance', '-')} | {item.get('worst_held_out_error', item.get('leave_one_out_max'))} | {figures['disagreement']} |"
+			for name, figures in beyond.items() for page, item in figures["pages"].items()
+		), "",
 		"## Projections", "",
 		*(f"- {group.title()} {', '.join(map(str, addresses))}: {reason}" for (group, reason), addresses in groups.items()), "",
 		"## Visual references, not placed", "",
@@ -1183,9 +1312,8 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"## Excluded table objects", "", *(f"- {entry}" for entry in report["excluded_object_classes"]), "",
 		"## Blockers", "", *(f"- {blocker}" for blocker in report["blockers"]), "",
 		"## Promotion decision", "",
-		f"Refused: `coverage.missing` is `{json.dumps(COVERAGE_MISSING)}`. Every fitted switch the ROM names has a settled polarity. No source says which coin inputs a door wires, whether the 29 "
-		"switches the ROM names only by number are wired, which lamps the G.I. relay feeds and how many, how many beams the whirlpool has, or, "
-		"beyond one table, where the parts above the board sit.", "",
+		f"Refused: `coverage.missing` is `{json.dumps(COVERAGE_MISSING)}`. Every address is named and every one without a part is accounted for; the wiring, the G.I. strings and the whirlpool's one beam are "
+		"settled. What is missing is a second source for the parts that stand above the board, and any for the eight bulbs over the ramp signs.", "",
 	]
 	return "\n".join(lines)
 
