@@ -800,7 +800,7 @@ class SpatialMigrationTests(unittest.TestCase):
 		# Austin Powers' settled UK post order removes one.
 		# Creature from the Black Lagoon's settled chase-board wiring removes one.
 		# Corvette's settled G.I. string wiring removes one.
-		self.assertEqual(37, report["missing_requirement_counts"]["unresolved_conflicts"])
+		self.assertEqual(36, report["missing_requirement_counts"]["unresolved_conflicts"])
 		# The Lord of the Rings promotion splits off its 2009 Limited Edition, adding one record.
 		# Dr. Dude's WPC batch adds a second physical hardware record without adding drivers.
 		# Wild Texas likewise separates a physical conversion without adding drivers.

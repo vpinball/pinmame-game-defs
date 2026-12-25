@@ -23,6 +23,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+import fire_spatial
+from fire_spatial import CALLOUT_SOURCE, CAMERA_SOURCE, PHOTO_SOURCE, REGISTER_SOURCE
 from pinmame_game_defs.conflicts import unresolved_conflicts
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 from pinmame_flipper_column import (
@@ -267,7 +269,7 @@ SOLENOID_PARTS = {
 }
 
 SOLENOID_QUANTITIES = {
-	14: 4, 25: 4, 26: 4, 27: 2, 28: 2, 30: 3, 31: 3,
+	14: 4, 25: 4, 26: 4, 27: 2, 28: 4, 30: 3, 31: 3,
 }
 
 SOLENOID_WIRING = {
@@ -318,12 +320,12 @@ LAMP_LABELS = {
 	53: "Center Building (Upper Left)", 54: "Center Building (Upper Right)",
 	55: "Corner Buildings (Upper Right #1)", 56: "Corner Buildings (Upper Right #2)",
 	57: "Left Kickbig Buildings (#1)", 58: "Left Kickbig Buildings (#2)",
-	59: "Right Lockup Buildings (#1)", 60: "Right Lockup Buildings (#2, Unresolved)",
+	59: "Right Lockup Buildings",
 	61: "PUT OUT FIRE (Left Return)", 62: "PUT OUT FIRE (Right Return)",
 	63: "LITES RESCUE (Left Ramp)", 64: "LITES RESCUE (Right Ramp)",
 }
-UNUSED_LAMPS = frozenset({1, 2, 3, 43})
-DOUBLE_LAMPS = frozenset({9, 10, 29, 30})
+UNUSED_LAMPS = frozenset({1, 2, 3, 43, 60})
+DOUBLE_LAMPS = frozenset({10, 29, 30})
 
 ROM_LAMP_NAMES = {
 	1: "NOT USED", 2: "NOT USED", 3: "NOT USED", 4: "FIRE X X2", 5: "FIRE X X3", 6: "FIRE X X5", 7: "FIRE X X7",
@@ -353,7 +355,6 @@ LAMP_ROW_WIRING = {
 
 # Exact retained VPX object coordinates from Fire! (Williams 1987).vpx (964 x 1974 VPX units).
 SWITCH_OBJECTS: dict[int, tuple[str, tuple[float, float]]] = {
-	10: ("Kicker Drain", (485.23, 1865.72)),
 	11: ("HitTarget sw11", (133.54, 954.47)), 12: ("HitTarget sw12", (123.50, 1009.86)), 13: ("HitTarget sw13", (112.83, 1068.16)),
 	14: ("HitTarget sw14", (739.81, 947.93)), 15: ("HitTarget sw15", (749.74, 1005.98)), 16: ("HitTarget sw16", (760.59, 1066.65)),
 	17: ("HitTarget sw17", (319.40, 285.40)), 18: ("HitTarget sw18", (308.79, 331.60)), 19: ("HitTarget sw19", (298.61, 379.35)),
@@ -377,25 +378,32 @@ SWITCH_OBJECTS: dict[int, tuple[str, tuple[float, float]]] = {
 	62: ("Wall RightSlingShot1 (drag-point mean)", (569.14, 526.66)),
 }
 
-SWITCH_PROJECTIONS: dict[int, tuple[tuple[float, float], str]] = {
-	41: ((36.48, 505.28), "Projected onto Primitive LRamp hinge pivot (front/rail end around which LRamp.ObjRotx tilts; the table models switch 41 in script state from LRampTimer)."),
-	42: ((750.82, 485.04), "Projected onto Primitive RRamp hinge pivot (front/rail end around which RRamp.ObjRotx tilts; the table models switch 42 in script state from RRampTimer)."),
-	59: ((435.09, 393.75), "Projected onto Primitive Ladder hinge pivot (front end around which Ladder.ObjRotx tilts; the table models limit switch 59 in script state from CRampTimer)."),
-	63: ((435.09, 393.75), "Projected onto Primitive Ladder hinge pivot (front end around which Ladder.ObjRotx tilts; the table models limit switch 63 in script state from CRampTimer)."),
+# Switches that the table keeps in script state: their places are measured, not taken from a table object.
+MEASURED_SWITCHES = {
+	10: "The lever's tip under the drain, read on two undersides; it carries the WHT-RED wire of row 2.",
+	41: "At the slot of the left ramp's lifting mechanism in the bare playfield; its callout ends beside the slot.",
+	42: "At the slot of the right ramp's lifting mechanism in the bare playfield; its callout ends beside the slot.",
+	54: "The trough switch on the front plate, joined to the WHT-BLU wire of row 6 on two undersides.",
+	55: "The trough switch on the rear plate, read on two undersides.",
+	56: "The trough switch at the feeder's end, the only one of the other type (5647-09633-00), with the WHT-GRY wire of row 8.",
+	59: "At the cut-out of the ladder ramp, whose motor and cam under the board work both of its limit switches.",
+	63: "At the cut-out of the ladder ramp, whose motor and cam under the board work both of its limit switches.",
 }
 
 SOLENOID_PROJECTIONS: dict[int, tuple[tuple[float, float], str]] = {
 	1: ((485.23, 1865.72), "Kicker Drain (outhole kicker assembly)"),
 	2: ((833.94, 1685.30), "Kicker BallRelease (ball shooter lane feeder assembly)"),
-	3: ((36.48, 505.28), "Primitive LRamp hinge pivot (left ramp raise coil)"),
-	4: ((36.48, 505.28), "Primitive LRamp hinge pivot (left ramp lower/release coil)"),
 	5: ((434.37, 1725.00), "Wall PlugA (fireplug center post assembly)"),
 	6: ((829.04, 1076.75), "Kicker sw53 (right lockup eject assembly)"),
-	7: ((750.82, 485.04), "Primitive RRamp hinge pivot (right ramp raise coil)"),
-	9: ((435.09, 393.75), "Primitive Ladder hinge pivot (center ladder ramp motor assembly)"),
 	13: ((437.50, 1003.00), "Flasher Flames playfield flame-window decal (flames tube motor and internal lamps assembly; not a bulb socket)"),
 	15: ((46.51, 1030.44), "Kicker sw50 (left kickbig eject assembly)"),
-	29: ((750.82, 485.04), "Primitive RRamp hinge pivot (right ramp lower/release coil)"),
+}
+MEASURED_COILS = {
+	3: "the slot of the left ramp's lifting mechanism, whose raise and release coils hang below it",
+	4: "the slot of the left ramp's lifting mechanism, whose raise and release coils hang below it",
+	7: "the slot of the right ramp's lifting mechanism, whose raise and release coils hang below it",
+	9: "the cut-out of the ladder ramp, whose motor hangs below it; the relay itself is on the relay board C-11677-3",
+	29: "the slot of the right ramp's lifting mechanism, whose raise and release coils hang below it",
 }
 
 SOLENOID_OBJECTS: dict[int, list[tuple[str, tuple[float, float]]]] = {
@@ -412,13 +420,27 @@ WINDOW_LIGHTS: list[tuple[str, tuple[float, float]]] = [
 	("Light W10", (367.25, 1160.38)), ("Light W11", (320.00, 1160.62)), ("Light W12", (273.00, 1160.12)),
 ]
 
-# Only the eight GI lights with show_bulb_mesh=True in the retained VPX table.
-GI_BULB_LIGHTS: list[tuple[str, tuple[float, float]]] = [
-	("Light GI1", (202.88, 1452.12)), ("Light GI2", (175.93, 1376.99)),
-	("Light GI3", (681.99, 1449.04)), ("Light GI4", (708.03, 1356.13)),
-	("Light GI5", (197.00, 1588.72)), ("Light GI6", (133.50, 1543.69)),
-	("Light GI8", (690.08, 1579.47)), ("Light GI9", (743.57, 1537.32)),
-]
+# Sockets of the playfield G.I.: twenty-seven holes of the bare playfield and the two small sockets behind the FIRE! logo.
+GI_SOCKETS = 29
+FLASHER_SOCKETS = {
+	25: (4, "Sockets 1 and 2 hang under the left RESCUE VICTIM window, 3 and 4 stand on top at the upper left 3-bank."),
+	26: (4, "Sockets 1 and 2 hang under the right RESCUE VICTIM window, 3 and 4 stand on top at the upper right 3-bank."),
+	27: (2, "Both sockets hang under the round RESCUE SHOT window."),
+	28: (4, "Sockets 1 and 2 hang under the middle windows, 3 and 4 behind the FIRE! logo: four bulbs on each of three machines, where the Solenoid Table prints two."),
+	30: (1, "One of its three bulbs stands on the board at the left kickbig; the other two are in the backbox."),
+	31: (1, "One of its three bulbs stands on the board at the right lockup; the other two are in the backbox."),
+}
+# Lamps without a usable table light: their sockets are measured on photographs or on the location drawing.
+MEASURED_LAMPS = {
+	9: (1, "One small socket with the yellow wire with red stripes of column 2 hangs under the round RESCUE SHOT window, together with the two flash lamps of solenoid 27. Four undersides of three machines show no second one, although the Lamp-Matrix Table and the Lamps list print two."),
+	29: (2, "Two sockets hang under the left RESCUE VICTIM window."),
+	30: (2, "Two sockets hang under the right RESCUE VICTIM window."),
+	**{number: (1, "The socket stands on top of the playfield at the upper left 3-bank.") for number in (35, 36)},
+	**{number: (1, "The socket stands on top of the playfield at the upper right 3-bank.") for number in (49, 50)},
+	**{number: (1, "The socket stands on a building board at the rear edge.") for number in range(51, 57)},
+	**{number: (1, "The socket stands on the building board at the left kickbig.") for number in (57, 58)},
+	59: (1, "The socket stands on the building board at the right lockup."),
+}
 
 LAMP_LIGHTS: dict[int, list[tuple[str, tuple[float, float]]]] = {
 	4: [("Light l4", (436.00, 847.62))], 5: [("Light l5", (435.75, 788.88))],
@@ -445,8 +467,8 @@ LAMP_LIGHTS: dict[int, list[tuple[str, tuple[float, float]]]] = {
 }
 
 SWITCH_LEVELS_UNCONFIRMED_DISPLAY = frozenset({33, 48, 51, 58, 61, 62, 63, 64})
-CABINET_SOLENOIDS = frozenset({8, 11, 14, 32})
-INTERNAL_NONVISUAL_SOLENOIDS = frozenset({12})
+CABINET_SOLENOID_ROLES = {8: "cabinet.knocker", 11: "backbox.general-illumination", 14: "backbox.flasher", 32: "backbox.bell"}
+INTERNAL_NONVISUAL_SOLENOID_ROLES = {12: "internal.relay"}
 
 
 def norm(x: float, y: float) -> tuple[float, float]:
@@ -481,6 +503,16 @@ def located(identifier: str, role: str, entries: list[tuple[str, tuple[float, fl
 	]
 	order = {"candidate": 0, "observed": 1, "validated": 2}
 	return {"status": min((p["provenance"]["status"] for p in placements), key=order.__getitem__), "placements": placements}
+
+
+def measured(identifier: str, role: str, count: int = 1) -> dict[str, Any]:
+	"""Placements at their measured points; ``fire_spatial.apply`` sets their status and sources."""
+	placements = []
+	for index in range(1, count + 1):
+		name = f"{identifier}.{role}" + (f".{index}" if count > 1 else "")
+		x, y = fire_spatial.place(name)
+		placements.append({"id": name, "role": role, "space": "playfield", "x": x, "y": y, "provenance": provenance(MANUAL_SOURCE, status="observed")})
+	return {"status": "observed", "placements": placements}
 
 
 def not_applicable(reason: str, *source_refs: str) -> dict[str, Any]:
@@ -622,6 +654,30 @@ def source_records() -> list[dict[str, Any]]:
 			"locator": f"VPinMAME S11.VBS (SHA-256 {VPM_S11_SHA256}) and core.vbs (SHA-256 {VPM_CORE_SHA256}) defining swLRFlip=82 and swLLFlip=84.",
 			"license": "BSD-3-Clause", "attribution": "VPinMAME script library contributors",
 		},
+		{
+			"id": PHOTO_SOURCE, "kind": "human_review", "uri": "external:pinmame-review-artifacts/williams.fire.1987/playfield-photos-2026-12-25/manifest.json",
+			"sha256": fire_spatial.read_seed("photo-register")["retained_artifacts"]["manifest_sha256"], "acquired_at": "2026-12-25T00:00:00Z",
+			"locator": (
+				"Fourteen photographs of playfield tops and undersides; the canonical manifest lists every file with its size and "
+				"SHA-256, the readers' pixels in reads.json and the three manual pages the callouts were read on included."
+			),
+			"license": "NOASSERTION", "attribution": "the photographers, by post and advertisement in the excerpt", "rights": "NOASSERTION",
+			"excerpts": [_excerpt(
+				"excerpt.fire.playfield-photographs", "the fourteen photographs and what each shows", "playfield-photographs.md",
+				transcribed_by="curator, read from the photographs",
+			)],
+		},
+		*(
+			{
+				"id": identifier, "kind": "human_review", "uri": f"internal:{fire_spatial.SEEDS[name]}", "revision": "2026-12-25",
+				"sha256": fire_spatial.seed_sha256(name), "locator": locator, "license": "NOASSERTION", "attribution": "pinmame-game-defs curation",
+			}
+			for identifier, name, locator in (
+				(REGISTER_SOURCE, "photo-register", "Holes, slots, inserts and sockets read on a flat scan of the playfield and on photographs, each image fitted to the scan by its own homography"),
+				(CAMERA_SOURCE, "photo-cameras", "The sockets above and below the board, located by cameras fitted to photographs"),
+				(CALLOUT_SOURCE, "callouts", "Callouts of the manual's three location drawings, read without table data"),
+			)
+		),
 	]
 
 
@@ -704,12 +760,13 @@ def input_devices() -> list[dict[str, Any]]:
 			notes += f" Placed at retained VPX {obj_name}."
 			if address == 60:
 				notes += " Physical Window Assembly (B-11501) wires two 5647-12073-05 microswitches in parallel."
-		elif address in SWITCH_PROJECTIONS:
-			xy, reason = SWITCH_PROJECTIONS[address]
-			extra["spatial"] = located(f"switch.matrix-{address}", "sensor", [("projection", xy, "observed")], *SPATIAL_SOURCES)
-			notes += f" {reason}"
+			elif address in (57, 58, 61, 62):
+				notes += " Each slingshot has two leaf switches, this scoring one and the kicker's own; the placement is the arm's slot between them."
 		else:
-			notes += " Retained VPX trough uses cvpmBallStack on Drain/BallRelease without an individual trigger for this trough slot; spatial omitted."
+			extra["spatial"] = measured(f"switch.matrix-{address}", "sensor")
+			notes += f" {MEASURED_SWITCHES[address]}"
+			if address in (54, 55, 56):
+				notes += " The leaders of callouts 54, 55 and 56 end in the empty apron in the reverse order (PDF p. 55); wires and part numbers name the switches."
 		physical: dict[str, Any] = {"switch_type": sw_type, "notes": notes}
 		if part:
 			physical["part_number"] = part
@@ -787,10 +844,12 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			physical["quantity"] = SOLENOID_QUANTITIES[address]
 		extra: dict[str, Any] = {}
 		refs: tuple[str, ...] = (MANUAL_SOURCE, ROM_TABLE_SOURCE, RUNTIME_SOURCE, CORE_SOURCE)
-		if address in INTERNAL_NONVISUAL_SOLENOIDS:
+		if address in INTERNAL_NONVISUAL_SOLENOID_ROLES:
+			extra["roles"] = [INTERNAL_NONVISUAL_SOLENOID_ROLES[address]]
 			extra["spatial"] = not_applicable("internal_nonvisual", MANUAL_SOURCE, CORE_SOURCE)
 			physical["notes"] += " Mounted on under-playfield Relay Board C-11677-2; selects A-side (1-8) vs C-side (25-32) via Diode Board C-11702."
-		elif address in CABINET_SOLENOIDS:
+		elif address in CABINET_SOLENOID_ROLES:
+			extra["roles"] = [CABINET_SOLENOID_ROLES[address]]
 			extra["spatial"] = not_applicable("cabinet_or_service", MANUAL_SOURCE, CORE_SOURCE)
 			if address == 14:
 				physical["notes"] += (
@@ -811,24 +870,33 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 			elif address == 8:
 				physical["notes"] += " Mounted inside upper-right backbox (B-10686 Knocker Assembly)."
 		elif address == 10:
-			extra["spatial"] = located(identifier, "emitter", [(n, xy, "observed") for n, xy in GI_BULB_LIGHTS], *SPATIAL_SOURCES)
-			physical["notes"] += " Placed at the 8 retained VPX GI lights with show_bulb_mesh=True (GI1-GI6, GI8, GI9); table grouping does not assert physical GI bulb quantity."
-			refs = (MANUAL_SOURCE, ROM_TABLE_SOURCE, RUNTIME_SOURCE, CORE_SOURCE, VPX_SCRIPT_SOURCE)
+			extra["spatial"] = measured(identifier, "emitter", GI_SOCKETS)
+			physical["notes"] += (
+				" One relay switches all the G.I. of the playfield. The placements are holes of the bare playfield that light plastics from below; "
+				"photographs show bulbs in them or sockets on plain yellow and violet wires, not on the banded wires of the lamp matrix. Two more, "
+				"28 and 29, are the small sockets behind the FIRE! logo. The four small holes at the upper slingshots, at (.294, .246), (.332, .290), "
+				"(.605, .243) and (.573, .288), and the hole at (.854, .134) are not placed, because no photograph shows clearly what sits in them, "
+				"so the total number is not stated."
+			)
 		elif address == 16:
 			extra["spatial"] = located(identifier, "emitter", [(n, xy, "observed") for n, xy in WINDOW_LIGHTS], *SPATIAL_SOURCES)
 			physical["notes"] += " Relay on C-11677-2 switching the retained VPX table's 12 window lights (W1-W12) in the 16-window central grid (no manual page prints a separate bulb count for Sol 16, so physical quantity is omitted)."
 			refs = (MANUAL_SOURCE, ROM_TABLE_SOURCE, RUNTIME_SOURCE, CORE_SOURCE, VPX_SCRIPT_SOURCE)
 		elif address in SOLENOID_PROJECTIONS:
 			xy, reason = SOLENOID_PROJECTIONS[address]
-			proj_status = "observed" if address in (3, 4, 7, 9, 13, 29) else "validated"
-			extra["spatial"] = located(identifier, "effect", [("projection", xy, proj_status)], *SPATIAL_SOURCES)
+			extra["spatial"] = located(identifier, "effect", [("projection", xy, "observed")], *SPATIAL_SOURCES)
 			physical["notes"] += f" Projected onto {reason}."
+		elif address in MEASURED_COILS:
+			extra["spatial"] = measured(identifier, "effect")
+			physical["notes"] += f" Placed at {MEASURED_COILS[address]}."
 		elif address in SOLENOID_OBJECTS:
 			objs = SOLENOID_OBJECTS[address]
 			extra["spatial"] = located(identifier, "effect", [(n, xy, "observed") for n, xy in objs], *SPATIAL_SOURCES)
 			physical["notes"] += f" Placed at retained VPX {objs[0][0]}."
 		else:
-			physical["notes"] += " Retained VPX table drives building glow helpers rather than individual #89 bulb sockets; spatial omitted pending physical socket measurements."
+			count, note = FLASHER_SOCKETS[address]
+			extra["spatial"] = measured(identifier, "emitter", count)
+			physical["notes"] += f" {note} The table's building glow lights are not sockets."
 		items.append(_device(
 			identifier, label, kind, "pinmame.output.solenoid", address, "used",
 			refs, aliases=aliases, wiring=wiring, physical=physical, **extra,
@@ -855,22 +923,12 @@ def lamp_outputs() -> list[dict[str, Any]]:
 				f"lamp.matrix-{address}", f"Unused Lamp {address}", "lamp", "pinmame.output.lamp", address, "unused",
 				(MANUAL_SOURCE, ROM_TABLE_SOURCE, RUNTIME_SOURCE, CORE_SOURCE),
 				aliases=aliases, wiring=wiring,
-				physical={"notes": "Printed Not Used in both Lamp-Matrix Table and Lamps list; ROM Single Lamps names it \"NOT USED\"."},
-				spatial=not_applicable("unused", MANUAL_SOURCE),
-			))
-			continue
-		if address == 60:
-			items.append(_device(
-				"lamp.matrix-60", LAMP_LABELS[60], "lamp", "pinmame.output.lamp", 60, "unknown",
-				(MANUAL_SOURCE, ROM_TABLE_SOURCE, RUNTIME_SOURCE, CORE_SOURCE),
-				status="conflicted", aliases=aliases, wiring=wiring,
-				physical={
-					"notes": (
-						"Lamps list and playfield diagram (PDF p. 58) list and draw lamp 60 as \"Buildings (Right Lockup)\", "
-						"whereas the Lamp-Matrix Table (PDF pp. 57, 74) prints \"Not Used\" and fire_u27.l3 names it \"NOT USED\". "
-						"Left unknown/conflicted pending physical playfield harness verification."
-					),
-				},
+				physical={"notes": (
+					"Both copies of the Lamp-Matrix Table print it Not Used and the ROM's Single Lamps names it \"NOT USED\". The Lamps list "
+					"(PDF p. 58) prints a second \"Buildings (Right Lockup)\" lamp, and its callout ends in empty space. The building board at the right "
+					"lockup carries one lamp and one flash lamp on two machines, and no RED-YEL wire of row 4 reaches it."
+				) if address == 60 else "Printed Not Used in both Lamp-Matrix Table and Lamps list; ROM Single Lamps names it \"NOT USED\"."},
+				spatial=not_applicable("unused", MANUAL_SOURCE, *([PHOTO_SOURCE] if address == 60 else [])),
 			))
 			continue
 		label = LAMP_LABELS[address]
@@ -886,10 +944,11 @@ def lamp_outputs() -> list[dict[str, Any]]:
 			entries = [(n, xy, "observed") for n, xy in LAMP_LIGHTS[address]]
 			extra["spatial"] = located(f"lamp.matrix-{address}", "emitter", entries, *SPATIAL_SOURCES)
 			physical["notes"] += " Placed at retained VPX " + ", ".join(n for n, _ in LAMP_LIGHTS[address]) + "."
-		elif address in (9, 29, 30):
-			physical["notes"] += " Double-lamp insert (quantity 2 in manual) modelled by a single VPX light; spatial omitted until both physical sockets are placed."
 		else:
-			physical["notes"] += " Building lamp drawn on manual PDF p. 58 but represented by shared building primitives/glows in the retained VPX table; spatial omitted."
+			count, note = MEASURED_LAMPS[address]
+			extra["spatial"] = measured(f"lamp.matrix-{address}", "emitter", count)
+			physical.setdefault("quantity", count)
+			physical["notes"] += f" {note}"
 		items.append(_device(
 			f"lamp.matrix-{address}", label, "lamp", "pinmame.output.lamp", address, "used",
 			(MANUAL_SOURCE, ROM_TABLE_SOURCE, RUNTIME_SOURCE, CORE_SOURCE),
@@ -930,7 +989,7 @@ def mechanisms() -> list[dict[str, Any]]:
 			"mechanism.trough", "Outhole, three-ball trough, and shooter-lane feeder", "kicker",
 			[output_id(1), output_id(2)], ["switch.matrix-10", "switch.matrix-54", "switch.matrix-55", "switch.matrix-56", "switch.matrix-25"],
 			"Drained balls close Outhole (10) and are kicked by Solenoid 1 (AE-23-800-01) into the three-ball trough (switches 56 right/#1, "
-			"55 mid/#2, 54 left/#3). Solenoid 2 (C-9638, AE-23-800-03) feeds the rightmost ball into the shooter lane (switch 25).",
+			"55 mid/#2, 54 left/#3, which stand on two plates one behind the other). Solenoid 2 (C-9638, AE-23-800-03) feeds the rightmost ball into the shooter lane (switch 25).",
 			*m, assembly="B-8039 / B-8644 / C-9638",
 		),
 		mechanism(
@@ -1017,21 +1076,7 @@ def relationships() -> list[dict[str, Any]]:
 
 
 def conflicts() -> list[dict[str, Any]]:
-	return [
-		{
-			"id": "conflict.lamp-60-fitment",
-			"path": "outputs[id=lamp.matrix-60]",
-			"status": "unresolved",
-			"description": (
-				"The Lamps list and playfield diagram (PDF p. 58, FIRE! 53) list and draw lamp 60 as \"Buildings (Right Lockup)\", "
-				"whereas both copies of the Lamp-Matrix Table (PDF pp. 57 and 74) print \"Not Used\" and fire_u27.l3 names lamp 60 "
-				"\"NOT USED\" (Single Lamps steps across 60 as NOT USED). Resolution path: Inspect a production Fire! playfield "
-				"wiring harness at 1J7-9 / 1J6-5 (column 8, row 4) behind the Right Lockup building plastic to confirm whether a "
-				"second lamp socket is fitted."
-			),
-			"source_refs": [MANUAL_SOURCE, ROM_TABLE_SOURCE, RUNTIME_SOURCE],
-		}
-	]
+	return []
 
 
 def drivers() -> list[dict[str, Any]]:
@@ -1051,15 +1096,14 @@ def drivers() -> list[dict[str, Any]]:
 
 
 SPATIAL_BLOCKERS = [
-	"Switches 54-56 (Ball Trough #3, #2, #1): the retained VPX table uses cvpmBallStack on Drain/BallRelease without individual trough triggers, so spatial is omitted.",
-	"Flashers 25-28, 30, 31: the retained VPX table drives building glow helpers rather than individual physical #89 flashlamp sockets, so spatial is omitted.",
-	"Double-lamp inserts 9, 29, 30: marked [2] Double Lamps in the manual but modelled by a single VPX light each, so spatial is omitted until both physical sockets are placed.",
-	"Building lamps 35-36, 49-59 (and conflicted 60): drawn on manual PDF p. 58 but modelled via shared building primitives/glows in the retained VPX table, so spatial is omitted.",
-	"Single-table observed placements (switches, lamps, slingshots, Window Lites 16, and Playfield G.I. 10) have not yet been callout-checked against the factory location drawings.",
+	"Building lamps 51-56 at the rear edge: their callouts end in empty space, and no two photographs with enough controls show the stripped rear. A second photograph of the building boards from another side, with twelve or more points of the playfield in it, would settle them.",
+	"Building lamps 57-59 at the left kickbig and the right lockup: one photograph shows the lamps clearly. A second one of the same boards from another side, with twelve or more points of the playfield in it, would settle them.",
+	"Socket 1 of flasher 27 under the RESCUE SHOT window: one photograph shows its mouth. A second underside photograph past the ladder motor would settle it.",
+	"G.I. sockets 9 and 12 at the rear: one photograph shows their bulbs, beyond its controls. A top view of the bare or stripped rear edge would settle them.",
 ]
 
 
-def build() -> dict[str, Any]:
+def _build() -> tuple[dict[str, Any], dict[str, Any]]:
 	definition = {
 		"format": "pinmame-machine-definition",
 		"schema_version": 2,
@@ -1070,7 +1114,7 @@ def build() -> dict[str, Any]:
 		},
 		"coverage": {
 			"status": STATUS,
-			"missing": ["spatial_placement", "unresolved_conflicts"],
+			"missing": ["spatial_placement"],
 			"dimensions": {
 				"catalog_identity": "validated", "address_enumeration": "validated", "semantic_naming": "validated",
 				"physical_wiring": "validated", "mechanisms": "validated", "variant_coverage": "validated",
@@ -1088,12 +1132,17 @@ def build() -> dict[str, Any]:
 		"knowledge": {"path": KNOWLEDGE_PATH, "status": "complete"},
 		"conflicts": conflicts(),
 	}
+	figures = fire_spatial.apply(definition)
 	assert bool(unresolved_conflicts(definition)) == ("unresolved_conflicts" in definition["coverage"]["missing"])
 	identifiers = [device["id"] for device in definition["inputs"] + definition["outputs"]]
 	duplicates = sorted({identifier for identifier in identifiers if identifiers.count(identifier) > 1})
 	if duplicates:
 		raise RuntimeError(f"Fire! device identifiers are not unique: {duplicates}")
-	return definition
+	return definition, figures
+
+
+def build() -> dict[str, Any]:
+	return _build()[0]
 
 
 def build_extraction_manifest(extraction_root: Path) -> dict[str, Any]:
@@ -1139,7 +1188,7 @@ def verify_extraction_manifest(source_root: Path) -> dict[str, Any]:
 	return actual
 
 
-def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
+def build_spatial_report(definition: dict[str, Any], figures: dict[str, Any]) -> dict[str, Any]:
 	located_inputs, located_outputs, omitted_inputs, omitted_outputs = [], [], [], []
 	na_inputs: dict[str, list[int]] = {}
 	na_outputs: dict[str, list[dict[str, Any]]] = {}
@@ -1199,8 +1248,8 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		"omitted_inputs": sorted(omitted_inputs),
 		"omitted_outputs": sorted(omitted_outputs, key=lambda item: (item["group"], item["address"])),
 		"projections": (
-			[{"group": "pinmame.input.switch", "address": address, "reason": reason} for address, (_, reason) in sorted(SWITCH_PROJECTIONS.items())]
-			+ [{"group": "pinmame.output.solenoid", "address": address, "reason": f"Projected onto {reason}."} for address, (_, reason) in sorted(SOLENOID_PROJECTIONS.items())]
+			[{"group": "pinmame.output.solenoid", "address": address, "reason": f"Projected onto {reason}."} for address, (_, reason) in sorted(SOLENOID_PROJECTIONS.items())]
+			+ [{"group": "pinmame.output.solenoid", "address": address, "reason": f"Placed at {reason}."} for address, reason in sorted(MEASURED_COILS.items())]
 		),
 		"excluded_object_classes": [
 			"LightBuilding2/2a, LightBuilding3/3a, LightBuilding5/5a, LightBuilding8/8a, LightCenterBuilding/a/b, CenterBuildingGlow1-3, F128: shared glow helpers, not physical sockets",
@@ -1208,7 +1257,8 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 			"GI11, GI12, GILogo: GI lights with show_bulb_mesh=False",
 			"StartControl, StopControl, TRBallDrop1, TRBallDrop2: VPX ball-control and sound triggers with no switch binding",
 		],
-		"unresolved": ["lamp.matrix-60"],
+		"unresolved": sorted(fire_spatial.OPEN),
+		**fire_spatial.report(figures),
 	}
 
 
@@ -1217,7 +1267,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"# Fire! (Williams, 1987) spatial review",
 		"",
 		f"Status: {report['status']}. The machine record stays `partial` at `machines/partial/williams/fire-1987.json` "
-		f"with `coverage.missing = [\"spatial_placement\", \"unresolved_conflicts\"]`.",
+		f"with `coverage.missing = [\"spatial_placement\"]`.",
 		"",
 		f"Geometry source: retained `{TABLE_RELATIVE_PATH}` (SHA-256 `{TABLE_SHA256}`), bounds `{TABLE_BOUNDS}`. "
 		f"Normalized via x/{PLAYFIELD_WIDTH:g} and y/{PLAYFIELD_HEIGHT:g}, rounded to at most six decimal places.",
@@ -1240,8 +1290,8 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"",
 		"## Blockers",
 		"",
-	] + [f"- {b}" for b in report["blockers"]] + [""]
-	return "\n".join(lines)
+	] + [f"- {b}" for b in report["blockers"]]
+	return "\n".join(lines + fire_spatial.render(report)) + "\n"
 
 
 def generate(root: Path = ROOT) -> Path:
@@ -1250,10 +1300,10 @@ def generate(root: Path = ROOT) -> Path:
 		if STATUS != "author_ready":
 			raise RuntimeError(f"refusing to replace the author-ready Fire! definition with a {STATUS} one: {stale}")
 		stale.unlink()
-	definition = build()
+	definition, figures = _build()
 	write_json(root / DEFINITION_PATH.relative_to(ROOT), definition)
 	write_json(root / SEED_PATH.relative_to(ROOT), definition)
-	report = build_spatial_report(definition)
+	report = build_spatial_report(definition, figures)
 	write_json(root / SPATIAL_REPORT_PATH.relative_to(ROOT), report)
 	write_text(root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT), render_spatial_report(report))
 	return root / DEFINITION_PATH.relative_to(ROOT)
@@ -1264,13 +1314,13 @@ def check(root: Path = ROOT) -> None:
 	seed_path = root / SEED_PATH.relative_to(ROOT)
 	if (root / STALE_DEFINITION_PATH.relative_to(ROOT)).exists():
 		raise RuntimeError(f"Fire! is recorded {STATUS} but a stale artifact exists at {STALE_DEFINITION_PATH}")
-	definition = build()
+	definition, figures = _build()
 	expected = canonical_bytes(definition)
 	if not definition_path.is_file() or definition_path.read_bytes() != expected:
 		raise RuntimeError(f"Fire! definition drifted from its deterministic curator: {definition_path}")
 	if not seed_path.is_file() or seed_path.read_bytes() != expected:
 		raise RuntimeError(f"Fire! seed is not byte-identical to the definition: {seed_path}")
-	report = build_spatial_report(definition)
+	report = build_spatial_report(definition, figures)
 	report_path = root / SPATIAL_REPORT_PATH.relative_to(ROOT)
 	markdown_path = root / SPATIAL_REPORT_MARKDOWN_PATH.relative_to(ROOT)
 	if not report_path.is_file() or report_path.read_bytes() != canonical_bytes(report):

@@ -13,6 +13,7 @@ if str(ROOT / "tools") not in sys.path:
 	sys.path.insert(0, str(ROOT / "tools"))
 
 import curate_fire  # noqa: E402
+import fire_spatial  # noqa: E402
 from pinmame_game_defs.conflicts import unresolved_conflicts  # noqa: E402
 from pinmame_game_defs.jsonio import canonical_bytes, load_json  # noqa: E402
 from pinmame_game_defs.validation import validate_machine  # noqa: E402
@@ -103,20 +104,52 @@ class FireDefinitionTests(unittest.TestCase):
 		self.assertEqual(len(solenoids[16]["spatial"]["placements"]), 12)
 		# Lamp 51 is used (Lamps list + ROM override matrix table)
 		self.assertEqual(lamps[51]["availability"], "used")
-		# Lamp 60 is conflicted/unknown with a concrete resolution path
-		self.assertEqual(lamps[60]["availability"], "unknown")
-		self.assertEqual(lamps[60]["provenance"]["status"], "conflicted")
-		open_conflicts = unresolved_conflicts(self.definition)
-		self.assertEqual([c["id"] for c in open_conflicts], ["conflict.lamp-60-fitment"])
-		self.assertIn("Resolution path:", open_conflicts[0]["description"])
+		# Lamp 60 is not fitted: matrix table, ROM and two building boards against the Lamps list
+		self.assertEqual(lamps[60]["availability"], "unused")
+		self.assertEqual(lamps[60]["spatial"]["reason"], "unused")
+		self.assertIn(fire_spatial.PHOTO_SOURCE, lamps[60]["spatial"]["provenance"]["source_refs"])
+		self.assertEqual(unresolved_conflicts(self.definition), [])
 		self.assertEqual(self.definition["coverage"]["status"], "partial")
-		self.assertEqual(self.definition["coverage"]["missing"], ["spatial_placement", "unresolved_conflicts"])
+		self.assertEqual(self.definition["coverage"]["missing"], ["spatial_placement"])
+
+	def test_measured_positions(self) -> None:
+		devices = {d["id"]: d for d in self.definition["inputs"] + self.definition["outputs"]}
+		places = {p["id"]: p for d in devices.values() for p in (d.get("spatial") or {}).get("placements", [])}
+		self.assertEqual({name for name, p in places.items() if p["provenance"]["status"] != "validated"}, set(fire_spatial.OPEN))
+		self.assertTrue(all(d.get("spatial") for d in devices.values()))
+		counts = {
+			"lamp.matrix-9": (1, 1), "lamp.matrix-29": (2, 2), "lamp.matrix-30": (2, 2),
+			"device.left-rescue-and-3-bank-flashers": (4, 4), "device.right-rescue-and-3-bank-flashers": (4, 4),
+			"device.center-ramp-flashers": (2, 2), "device.window-and-fire-flashers": (4, 4),
+			"device.lower-left-3-bank-and-left-backbox-flashers": (3, 1), "device.lower-right-3-bank-and-right-backbox-flashers": (3, 1),
+			"device.playfield-g-i-relay": (None, 29),
+		}
+		for name, (quantity, placed) in counts.items():
+			self.assertEqual((devices[name]["physical"].get("quantity"), len(devices[name]["spatial"]["placements"])), (quantity, placed), name)
+		for name in ("54", "55", "56"):
+			self.assertEqual(devices[f"switch.matrix-{name}"]["spatial"]["status"], "validated")
+		self.assertLess(places["switch.matrix-54.sensor"]["x"], places["switch.matrix-56.sensor"]["x"])
+		self.assertLess(places["switch.matrix-55.sensor"]["y"], places["switch.matrix-54.sensor"]["y"])
+		stability = self.spatial_report["photo_measurement"]["stability"]
+		self.assertEqual(max(item["worst"] for item in stability.values()), 0.039)
+		self.assertEqual(max(item["mixed"] for item in stability.values()), 0.014)
+		self.assertEqual(self.spatial_report["callout_check"]["not_validated"], {})
+
+	def test_a_position_off_its_measured_place_is_refused(self) -> None:
+		for identifier in ("lamp.matrix-9.emitter", "device.playfield-g-i-relay.emitter.2", "switch.matrix-56.sensor"):
+			definition = load_json(curate_fire.DEFINITION_PATH)
+			for device in definition["inputs"] + definition["outputs"]:
+				for item in (device.get("spatial") or {}).get("placements", []):
+					if item["id"] == identifier:
+						item["x"] += 0.03
+			with self.assertRaisesRegex(RuntimeError, "is published"):
+				fire_spatial.apply(definition)
 
 	def test_catalog_reconciliation(self) -> None:
 		machines = {m["id"]: m for m in self.catalog["machines"]}
 		entry = machines["williams.fire.1987"]
 		self.assertEqual(entry["coverage_status"], "partial")
-		self.assertEqual(entry["completion_score"], 88)
+		self.assertEqual(entry["completion_score"], 94)
 		self.assertEqual(entry["driver_count"], 2)
 		self.assertEqual(entry["root_drivers"], ["fire_l3"])
 		self.assertEqual(entry["definition_sha256"], _sha256(curate_fire.DEFINITION_PATH))
@@ -148,7 +181,7 @@ class FireDefinitionTests(unittest.TestCase):
 		self.assertIn("switch.matrix-63", mechs["mechanism.center-ladder-ramp"]["sensors"])
 		self.assertIn("mechanism.fireplug", mechs)
 		self.assertIn("mechanism.slingshots", mechs)
-		self.assertEqual(len(self.spatial_report["projections"]), 15)
+		self.assertEqual(len(self.spatial_report["projections"]), 11)
 		expected_runtime = build_fire_runtime_evidence.build_payload(ROOT)
 		actual_runtime = load_json(curate_fire.RUNTIME_EVIDENCE_PATH)
 		self.assertEqual(canonical_bytes(actual_runtime), canonical_bytes(expected_runtime))
@@ -188,6 +221,9 @@ class FireDefinitionTests(unittest.TestCase):
 			manual_path = Path(manuals_root) / "by-machine/williams.fire.1987/Williams_1987_Fire_Instruction_Manual.pdf"
 			self.assertTrue(manual_path.is_file(), f"Missing retained Fire! manual: {manual_path}")
 			self.assertEqual(_sha256(manual_path), curate_fire.MANUAL_SHA256)
+		review_root = os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT")
+		if vpx_root and review_root:
+			fire_spatial.verify_external(Path(vpx_root), Path(review_root))
 
 
 if __name__ == "__main__":

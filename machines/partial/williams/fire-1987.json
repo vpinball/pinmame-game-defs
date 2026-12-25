@@ -1,17 +1,5 @@
 {
-  "conflicts": [
-    {
-      "description": "The Lamps list and playfield diagram (PDF p. 58, FIRE! 53) list and draw lamp 60 as \"Buildings (Right Lockup)\", whereas both copies of the Lamp-Matrix Table (PDF pp. 57 and 74) print \"Not Used\" and fire_u27.l3 names lamp 60 \"NOT USED\" (Single Lamps steps across 60 as NOT USED). Resolution path: Inspect a production Fire! playfield wiring harness at 1J7-9 / 1J6-5 (column 8, row 4) behind the Right Lockup building plastic to confirm whether a second lamp socket is fitted.",
-      "id": "conflict.lamp-60-fitment",
-      "path": "outputs[id=lamp.matrix-60]",
-      "source_refs": [
-        "manual.williams.fire.1987",
-        "rom-static.fire.fire-l3-name-tables",
-        "runtime.fire.l3-service-and-mechanisms"
-      ],
-      "status": "unresolved"
-    }
-  ],
+  "conflicts": [],
   "controller": {
     "hardware_generation": "0x100",
     "inversion_applied_by_emulator": true,
@@ -30,8 +18,7 @@
       "variant_coverage": "validated"
     },
     "missing": [
-      "spatial_placement",
-      "unresolved_conflicts"
+      "spatial_placement"
     ],
     "status": "partial"
   },
@@ -919,7 +906,7 @@
       "label": "Outhole",
       "normally_closed": false,
       "physical": {
-        "notes": "Manual Switch-Matrix Table: \"Outhole\"; Switches list: \"Outhole\" (part 17-1067). ROM Switch Levels: \"OUTHOLE\". Active at public 1 in Switch Levels (uninverted System 11 matrix -> normally open). Placed at retained VPX Kicker Drain.",
+        "notes": "Manual Switch-Matrix Table: \"Outhole\"; Switches list: \"Outhole\" (part 17-1067). ROM Switch Levels: \"OUTHOLE\". Active at public 1 in Switch Levels (uninverted System 11 matrix -> normally open). The lever's tip under the drain, read on two undersides; it carries the WHT-RED wire of row 2.",
         "part_number": "17-1067",
         "switch_type": "leaf"
       },
@@ -938,20 +925,19 @@
             "id": "switch.matrix-10.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.fire-williams-1987",
-                "vpx-extraction.fire-williams-1987",
-                "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.503351,
-            "y": 0.945147
+            "x": 0.536,
+            "y": 0.949
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -1005,9 +991,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1015,7 +1002,7 @@
             "y": 0.483521
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -1069,9 +1056,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1079,7 +1069,7 @@
             "y": 0.511581
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -1133,9 +1123,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1143,7 +1134,7 @@
             "y": 0.541114
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -1197,9 +1188,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1207,7 +1199,7 @@
             "y": 0.480208
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -1261,9 +1253,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1271,7 +1266,7 @@
             "y": 0.509615
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -1325,9 +1320,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1335,7 +1331,7 @@
             "y": 0.54035
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -1389,9 +1385,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1399,7 +1396,7 @@
             "y": 0.14458
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -1453,9 +1450,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1463,7 +1463,7 @@
             "y": 0.167984
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -1517,9 +1517,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1527,7 +1528,7 @@
             "y": 0.192173
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -1581,9 +1582,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1591,7 +1593,7 @@
             "y": 0.144417
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -1645,9 +1647,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1655,7 +1658,7 @@
             "y": 0.167822
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -1709,9 +1712,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1719,7 +1723,7 @@
             "y": 0.191753
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -1891,9 +1895,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1901,7 +1906,7 @@
             "y": 0.877715
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -1955,9 +1960,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -1965,7 +1971,7 @@
             "y": 0.87386
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -2019,9 +2025,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2029,7 +2036,7 @@
             "y": 0.096591
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -2083,9 +2090,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2093,7 +2101,7 @@
             "y": 0.096459
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -2247,9 +2255,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2257,7 +2266,7 @@
             "y": 0.005552
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -2311,9 +2320,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2321,7 +2331,7 @@
             "y": 0.005395
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -2353,7 +2363,7 @@
       "label": "Left Drain Lane",
       "normally_closed": false,
       "physical": {
-        "notes": "Manual Switch-Matrix Table: \"Drain Lane (left)\"; Switches list: \"L Drain Lane\" (part SW-1A-124). U27 ROM table: \"LEFT OUTLANE\" (not captured on display during the 1.0 s Switch Levels sweep; active-high polarity follows System 11 uninverted matrix pia4a_r / invSw=0). Placed at retained VPX Trigger sw33.",
+        "notes": "Manual Switch-Matrix Table: \"Drain Lane (left)\"; Switches list: \"L Drain Lane\" (part SW-1A-124). U27 ROM table: \"LEFT OUTLANE\" (not captured on display during the 1.0 s Switch Levels sweep; active-high polarity follows System 11 uninverted matrix pia4a_r / invSw=0). Placed at retained VPX Trigger sw33. switch.matrix-33.sensor is measured on the flat scan and extrapolated on the photographs: two boards agree within 0.006; board-1-top: 0.0087 beyond its controls, 2 controls held out over 0.0186, worst error 0.0035; board-2-underside: 0.0117 beyond its controls, 2 controls held out over 0.0305, worst error 0.0108.",
         "part_number": "SW-1A-124",
         "switch_type": "leaf"
       },
@@ -2375,9 +2385,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2385,7 +2398,7 @@
             "y": 0.704534
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -2439,9 +2452,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2449,7 +2465,7 @@
             "y": 0.695289
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -2503,9 +2519,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2513,7 +2532,7 @@
             "y": 0.705294
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -2567,9 +2586,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2577,7 +2599,7 @@
             "y": 0.703014
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -2631,9 +2653,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2641,7 +2664,7 @@
             "y": 0.056454
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -2695,9 +2718,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2705,7 +2729,7 @@
             "y": 0.053303
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -2759,9 +2783,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2769,7 +2794,7 @@
             "y": 0.077194
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -2823,9 +2848,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -2833,7 +2859,7 @@
             "y": 0.066753
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -2865,7 +2891,7 @@
       "label": "Left Ramp Down",
       "normally_closed": false,
       "physical": {
-        "notes": "Manual Switch-Matrix Table: \"Left Ramp Down\"; Switches list: \"Left Ramp Down\" (part 5647-12001-00). ROM Switch Levels: \"LEFT RAMP DN\". Active at public 1 in Switch Levels (uninverted System 11 matrix -> normally open). Projected onto Primitive LRamp hinge pivot (front/rail end around which LRamp.ObjRotx tilts; the table models switch 41 in script state from LRampTimer).",
+        "notes": "Manual Switch-Matrix Table: \"Left Ramp Down\"; Switches list: \"Left Ramp Down\" (part 5647-12001-00). ROM Switch Levels: \"LEFT RAMP DN\". Active at public 1 in Switch Levels (uninverted System 11 matrix -> normally open). At the slot of the left ramp's lifting mechanism in the bare playfield; its callout ends beside the slot.",
         "part_number": "5647-12001-00",
         "switch_type": "microswitch"
       },
@@ -2884,20 +2910,20 @@
             "id": "switch.matrix-41.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.fire-williams-1987",
-                "vpx-extraction.fire-williams-1987",
-                "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.037842,
-            "y": 0.255968
+            "x": 0.191,
+            "y": 0.317
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -2929,7 +2955,7 @@
       "label": "Right Ramp Down",
       "normally_closed": false,
       "physical": {
-        "notes": "Manual Switch-Matrix Table: \"Right Ramp Down\"; Switches list: \"Right Ramp Down\" (part 5647-12001-00). ROM Switch Levels: \"RIGHT RAMP DN\". Active at public 1 in Switch Levels (uninverted System 11 matrix -> normally open). Projected onto Primitive RRamp hinge pivot (front/rail end around which RRamp.ObjRotx tilts; the table models switch 42 in script state from RRampTimer).",
+        "notes": "Manual Switch-Matrix Table: \"Right Ramp Down\"; Switches list: \"Right Ramp Down\" (part 5647-12001-00). ROM Switch Levels: \"RIGHT RAMP DN\". Active at public 1 in Switch Levels (uninverted System 11 matrix -> normally open). At the slot of the right ramp's lifting mechanism in the bare playfield; its callout ends beside the slot.",
         "part_number": "5647-12001-00",
         "switch_type": "microswitch"
       },
@@ -2948,20 +2974,20 @@
             "id": "switch.matrix-42.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.fire-williams-1987",
-                "vpx-extraction.fire-williams-1987",
-                "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.778859,
-            "y": 0.245714
+            "x": 0.715,
+            "y": 0.315
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -3015,9 +3041,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3025,7 +3052,7 @@
             "y": 0.331434
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -3079,9 +3106,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3089,7 +3119,7 @@
             "y": 0.272923
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -3143,9 +3173,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3153,7 +3184,7 @@
             "y": 0.200481
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -3207,9 +3238,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3217,7 +3249,7 @@
             "y": 0.141211
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -3271,9 +3303,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3281,7 +3314,7 @@
             "y": 0.089286
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -3335,9 +3368,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3345,7 +3379,7 @@
             "y": 0.067437
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -3399,9 +3433,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3409,7 +3446,7 @@
             "y": 0.42808
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -3463,9 +3500,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3473,7 +3513,7 @@
             "y": 0.522006
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -3577,9 +3617,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3587,7 +3628,7 @@
             "y": 0.518617
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -3641,9 +3682,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3651,7 +3693,7 @@
             "y": 0.545466
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -3683,7 +3725,7 @@
       "label": "Ball Trough #3 (Left)",
       "normally_closed": false,
       "physical": {
-        "notes": "Manual Switch-Matrix Table: \"Ball Trough #3 (left)\"; Switches list: \"Ball Trough #3 (left)\" (part 5647-09957-00). ROM Switch Levels: \"TROU LF 3 BALLS\". Active at public 1 in Switch Levels (uninverted System 11 matrix -> normally open). Retained VPX trough uses cvpmBallStack on Drain/BallRelease without an individual trigger for this trough slot; spatial omitted.",
+        "notes": "Manual Switch-Matrix Table: \"Ball Trough #3 (left)\"; Switches list: \"Ball Trough #3 (left)\" (part 5647-09957-00). ROM Switch Levels: \"TROU LF 3 BALLS\". Active at public 1 in Switch Levels (uninverted System 11 matrix -> normally open). The trough switch on the front plate, joined to the WHT-BLU wire of row 6 on two undersides. The leaders of callouts 54, 55 and 56 end in the empty apron in the reverse order (PDF p. 55); wires and part numbers name the switches.",
         "part_number": "5647-09957-00",
         "switch_type": "microswitch"
       },
@@ -3693,6 +3735,26 @@
           "rom-static.fire.fire-l3-name-tables",
           "runtime.fire.l3-service-and-mechanisms",
           "pinmame.core.46e1a01a0f73"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.matrix-54.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.754,
+            "y": 0.909
+          }
         ],
         "status": "validated"
       },
@@ -3726,7 +3788,7 @@
       "label": "Ball Trough #2 (Mid)",
       "normally_closed": false,
       "physical": {
-        "notes": "Manual Switch-Matrix Table: \"Ball Trough #2 (mid)\"; Switches list: \"Ball Trough #2 (mid)\" (part 5647-09957-00). ROM Switch Levels: \"TROU MD 2 BALLS\". Active at public 1 in Switch Levels (uninverted System 11 matrix -> normally open). Retained VPX trough uses cvpmBallStack on Drain/BallRelease without an individual trigger for this trough slot; spatial omitted.",
+        "notes": "Manual Switch-Matrix Table: \"Ball Trough #2 (mid)\"; Switches list: \"Ball Trough #2 (mid)\" (part 5647-09957-00). ROM Switch Levels: \"TROU MD 2 BALLS\". Active at public 1 in Switch Levels (uninverted System 11 matrix -> normally open). The trough switch on the rear plate, read on two undersides. The leaders of callouts 54, 55 and 56 end in the empty apron in the reverse order (PDF p. 55); wires and part numbers name the switches.",
         "part_number": "5647-09957-00",
         "switch_type": "microswitch"
       },
@@ -3736,6 +3798,26 @@
           "rom-static.fire.fire-l3-name-tables",
           "runtime.fire.l3-service-and-mechanisms",
           "pinmame.core.46e1a01a0f73"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.matrix-55.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.763,
+            "y": 0.874
+          }
         ],
         "status": "validated"
       },
@@ -3769,7 +3851,7 @@
       "label": "Ball Trough #1 (Right)",
       "normally_closed": false,
       "physical": {
-        "notes": "Manual Switch-Matrix Table: \"Ball Trough #1 (right)\"; Switches list: \"Ball Trough #1 (right)\" (part 5647-09633-00). ROM Switch Levels: \"TROU RT 1 BALL\". Active at public 1 in Switch Levels (uninverted System 11 matrix -> normally open). Retained VPX trough uses cvpmBallStack on Drain/BallRelease without an individual trigger for this trough slot; spatial omitted.",
+        "notes": "Manual Switch-Matrix Table: \"Ball Trough #1 (right)\"; Switches list: \"Ball Trough #1 (right)\" (part 5647-09633-00). ROM Switch Levels: \"TROU RT 1 BALL\". Active at public 1 in Switch Levels (uninverted System 11 matrix -> normally open). The trough switch at the feeder's end, the only one of the other type (5647-09633-00), with the WHT-GRY wire of row 8. The leaders of callouts 54, 55 and 56 end in the empty apron in the reverse order (PDF p. 55); wires and part numbers name the switches.",
         "part_number": "5647-09633-00",
         "switch_type": "microswitch"
       },
@@ -3779,6 +3861,26 @@
           "rom-static.fire.fire-l3-name-tables",
           "runtime.fire.l3-service-and-mechanisms",
           "pinmame.core.46e1a01a0f73"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "switch.matrix-56.sensor",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "sensor",
+            "space": "playfield",
+            "x": 0.813,
+            "y": 0.923
+          }
         ],
         "status": "validated"
       },
@@ -3812,7 +3914,7 @@
       "label": "Lower Left Slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Manual Switch-Matrix Table: \"Lower left Kicker\"; Switches list: \"Left Sling (scoring)***\" (part SW-1A-122). ROM Switch Levels: \"L LEFT SLING\". Active at public 1 in Switch Levels (uninverted System 11 matrix -> normally open). Placed at retained VPX Wall LeftSlingShot (drag-point mean).",
+        "notes": "Manual Switch-Matrix Table: \"Lower left Kicker\"; Switches list: \"Left Sling (scoring)***\" (part SW-1A-122). ROM Switch Levels: \"L LEFT SLING\". Active at public 1 in Switch Levels (uninverted System 11 matrix -> normally open). Placed at retained VPX Wall LeftSlingShot (drag-point mean). Each slingshot has two leaf switches, this scoring one and the kicker's own; the placement is the arm's slot between them.",
         "part_number": "SW-1A-122",
         "switch_type": "leaf"
       },
@@ -3834,9 +3936,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3844,7 +3949,7 @@
             "y": 0.708161
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -3876,7 +3981,7 @@
       "label": "Lower Right Slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Manual Switch-Matrix Table: \"Lower right Kicker\"; Switches list: \"RightSling (scoring)***\" (part SW-1A-122). U27 ROM table: \"L RIGHT SLING\" (not captured on display during the 1.0 s Switch Levels sweep; active-high polarity follows System 11 uninverted matrix pia4a_r / invSw=0). Placed at retained VPX Wall RightSlingShot (drag-point mean).",
+        "notes": "Manual Switch-Matrix Table: \"Lower right Kicker\"; Switches list: \"RightSling (scoring)***\" (part SW-1A-122). U27 ROM table: \"L RIGHT SLING\" (not captured on display during the 1.0 s Switch Levels sweep; active-high polarity follows System 11 uninverted matrix pia4a_r / invSw=0). Placed at retained VPX Wall RightSlingShot (drag-point mean). Each slingshot has two leaf switches, this scoring one and the kicker's own; the placement is the arm's slot between them.",
         "part_number": "SW-1A-122",
         "switch_type": "leaf"
       },
@@ -3898,9 +4003,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -3908,7 +4016,7 @@
             "y": 0.708191
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -3940,7 +4048,7 @@
       "label": "Center Ramp Down",
       "normally_closed": false,
       "physical": {
-        "notes": "Manual Switch-Matrix Table: \"Center Ramp Down\"; Switches list: \"Center Ramp Down\" (part 17-1012). ROM Switch Levels: \"CENTER RAMP DN\". Active at public 1 in Switch Levels (uninverted System 11 matrix -> normally open). Projected onto Primitive Ladder hinge pivot (front end around which Ladder.ObjRotx tilts; the table models limit switch 59 in script state from CRampTimer).",
+        "notes": "Manual Switch-Matrix Table: \"Center Ramp Down\"; Switches list: \"Center Ramp Down\" (part 17-1012). ROM Switch Levels: \"CENTER RAMP DN\". Active at public 1 in Switch Levels (uninverted System 11 matrix -> normally open). At the cut-out of the ladder ramp, whose motor and cam under the board work both of its limit switches.",
         "part_number": "17-1012",
         "switch_type": "leaf"
       },
@@ -3959,20 +4067,20 @@
             "id": "switch.matrix-59.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.fire-williams-1987",
-                "vpx-extraction.fire-williams-1987",
-                "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.451338,
-            "y": 0.199468
+            "x": 0.451,
+            "y": 0.155
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -4026,9 +4134,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -4036,7 +4145,7 @@
             "y": 0.078197
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -4068,7 +4177,7 @@
       "label": "Upper Left Slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Manual Switch-Matrix Table: \"Upper left Kicker\"; Switches list: \"Upper Left Sling (scoring)***\" (part SW-1A-122). U27 ROM table: \"U LEFT SLING\" (not captured on display during the 1.0 s Switch Levels sweep; active-high polarity follows System 11 uninverted matrix pia4a_r / invSw=0). Placed at retained VPX Wall LeftSlingShot1 (drag-point mean).",
+        "notes": "Manual Switch-Matrix Table: \"Upper left Kicker\"; Switches list: \"Upper Left Sling (scoring)***\" (part SW-1A-122). U27 ROM table: \"U LEFT SLING\" (not captured on display during the 1.0 s Switch Levels sweep; active-high polarity follows System 11 uninverted matrix pia4a_r / invSw=0). Placed at retained VPX Wall LeftSlingShot1 (drag-point mean). Each slingshot has two leaf switches, this scoring one and the kicker's own; the placement is the arm's slot between them.",
         "part_number": "SW-1A-122",
         "switch_type": "leaf"
       },
@@ -4090,9 +4199,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -4100,7 +4210,7 @@
             "y": 0.264205
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -4132,7 +4242,7 @@
       "label": "Upper Right Slingshot",
       "normally_closed": false,
       "physical": {
-        "notes": "Manual Switch-Matrix Table: \"Upper right Kicker\"; Switches list: \"Upper RightSling (scoring)***\" (part SW-1A-122). U27 ROM table: \"U RIGHT SLING\" (not captured on display during the 1.0 s Switch Levels sweep; active-high polarity follows System 11 uninverted matrix pia4a_r / invSw=0). Placed at retained VPX Wall RightSlingShot1 (drag-point mean).",
+        "notes": "Manual Switch-Matrix Table: \"Upper right Kicker\"; Switches list: \"Upper RightSling (scoring)***\" (part SW-1A-122). U27 ROM table: \"U RIGHT SLING\" (not captured on display during the 1.0 s Switch Levels sweep; active-high polarity follows System 11 uninverted matrix pia4a_r / invSw=0). Placed at retained VPX Wall RightSlingShot1 (drag-point mean). Each slingshot has two leaf switches, this scoring one and the kicker's own; the placement is the arm's slot between them.",
         "part_number": "SW-1A-122",
         "switch_type": "leaf"
       },
@@ -4154,9 +4264,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
@@ -4164,7 +4275,7 @@
             "y": 0.266798
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -4196,7 +4307,7 @@
       "label": "Center Ramp Up",
       "normally_closed": false,
       "physical": {
-        "notes": "Manual Switch-Matrix Table: \"Center Ramp Up\"; Switches list: \"Center Ramp Up\" (part 17-1074). U27 ROM table: \"CENTER RAMP UP\" (not captured on display during the 1.0 s Switch Levels sweep; active-high polarity follows System 11 uninverted matrix pia4a_r / invSw=0). Projected onto Primitive Ladder hinge pivot (front end around which Ladder.ObjRotx tilts; the table models limit switch 63 in script state from CRampTimer).",
+        "notes": "Manual Switch-Matrix Table: \"Center Ramp Up\"; Switches list: \"Center Ramp Up\" (part 17-1074). U27 ROM table: \"CENTER RAMP UP\" (not captured on display during the 1.0 s Switch Levels sweep; active-high polarity follows System 11 uninverted matrix pia4a_r / invSw=0). At the cut-out of the ladder ramp, whose motor and cam under the board work both of its limit switches.",
         "part_number": "17-1074",
         "switch_type": "leaf"
       },
@@ -4215,20 +4326,20 @@
             "id": "switch.matrix-63.sensor",
             "provenance": {
               "source_refs": [
-                "vpx-table.fire-williams-1987",
-                "vpx-extraction.fire-williams-1987",
-                "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "sensor",
             "space": "playfield",
-            "x": 0.451338,
-            "y": 0.199468
+            "x": 0.451,
+            "y": 0.155
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -4652,7 +4763,7 @@
         "device.ball-shooter-lane-feeder"
       ],
       "assembly_part_number": "B-8039 / B-8644 / C-9638",
-      "behavior": "Drained balls close Outhole (10) and are kicked by Solenoid 1 (AE-23-800-01) into the three-ball trough (switches 56 right/#1, 55 mid/#2, 54 left/#3). Solenoid 2 (C-9638, AE-23-800-03) feeds the rightmost ball into the shooter lane (switch 25).",
+      "behavior": "Drained balls close Outhole (10) and are kicked by Solenoid 1 (AE-23-800-01) into the three-ball trough (switches 56 right/#1, 55 mid/#2, 54 left/#3, which stand on two plates one behind the other). Solenoid 2 (C-9638, AE-23-800-03) feeds the rightmost ball into the shooter lane (switch 25).",
       "id": "mechanism.trough",
       "kind": "kicker",
       "label": "Outhole, three-ball trough, and shooter-lane feeder",
@@ -4928,7 +5039,8 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -4988,7 +5100,8 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -5027,7 +5140,7 @@
       "kind": "coil",
       "label": "Left Ramp Raise",
       "physical": {
-        "notes": "Manual Solenoid 03A (AE-24-900-02); ROM Coil Test: \"LEFT UP RAMP\". Projected onto Primitive LRamp hinge pivot (left ramp raise coil).",
+        "notes": "Manual Solenoid 03A (AE-24-900-02); ROM Coil Test: \"LEFT UP RAMP\". Placed at the slot of the left ramp's lifting mechanism, whose raise and release coils hang below it.",
         "part_number": "AE-24-900-02"
       },
       "provenance": {
@@ -5045,20 +5158,20 @@
             "id": "device.left-ramp-raise.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.fire-williams-1987",
-                "vpx-extraction.fire-williams-1987",
-                "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.037842,
-            "y": 0.255968
+            "x": 0.191,
+            "y": 0.317
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -5087,7 +5200,7 @@
       "kind": "coil",
       "label": "Left Ramp Lower",
       "physical": {
-        "notes": "Manual Solenoid 04A (SM-26-600-DC); ROM Coil Test: \"LEFT DN RAMP\". Projected onto Primitive LRamp hinge pivot (left ramp lower/release coil).",
+        "notes": "Manual Solenoid 04A (SM-26-600-DC); ROM Coil Test: \"LEFT DN RAMP\". Placed at the slot of the left ramp's lifting mechanism, whose raise and release coils hang below it.",
         "part_number": "SM-26-600-DC"
       },
       "provenance": {
@@ -5105,20 +5218,20 @@
             "id": "device.left-ramp-lower.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.fire-williams-1987",
-                "vpx-extraction.fire-williams-1987",
-                "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.037842,
-            "y": 0.255968
+            "x": 0.191,
+            "y": 0.317
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -5168,7 +5281,8 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -5228,7 +5342,8 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -5267,7 +5382,7 @@
       "kind": "coil",
       "label": "Right Ramp Raise",
       "physical": {
-        "notes": "Manual Solenoid 07A (AE-24-900-02); ROM Coil Test: \"RIGHT UP RAMP\". Projected onto Primitive RRamp hinge pivot (right ramp raise coil).",
+        "notes": "Manual Solenoid 07A (AE-24-900-02); ROM Coil Test: \"RIGHT UP RAMP\". Placed at the slot of the right ramp's lifting mechanism, whose raise and release coils hang below it.",
         "part_number": "AE-24-900-02"
       },
       "provenance": {
@@ -5285,20 +5400,20 @@
             "id": "device.right-ramp-raise.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.fire-williams-1987",
-                "vpx-extraction.fire-williams-1987",
-                "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.778859,
-            "y": 0.245714
+            "x": 0.715,
+            "y": 0.315
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -5339,6 +5454,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "cabinet.knocker"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5377,7 +5495,7 @@
       "kind": "motor",
       "label": "Center Ramp Motor Relay",
       "physical": {
-        "notes": "Manual Solenoid 09 (5580-12145-00 / 14-7944); ROM Coil Test: \"CN RAMP MOTOR\". Projected onto Primitive Ladder hinge pivot (center ladder ramp motor assembly).",
+        "notes": "Manual Solenoid 09 (5580-12145-00 / 14-7944); ROM Coil Test: \"CN RAMP MOTOR\". Placed at the cut-out of the ladder ramp, whose motor hangs below it; the relay itself is on the relay board C-11677-3.",
         "part_number": "5580-12145-00 / 14-7944"
       },
       "provenance": {
@@ -5395,20 +5513,20 @@
             "id": "device.center-ramp-motor-relay.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.fire-williams-1987",
-                "vpx-extraction.fire-williams-1987",
-                "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.451338,
-            "y": 0.199468
+            "x": 0.451,
+            "y": 0.155
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -5437,7 +5555,7 @@
       "kind": "gi",
       "label": "Playfield G.I. Relay",
       "physical": {
-        "notes": "Manual Solenoid 10 (5580-12145-00); ROM Coil Test: \"GENERAL ILLUM\". Placed at the 8 retained VPX GI lights with show_bulb_mesh=True (GI1-GI6, GI8, GI9); table grouping does not assert physical GI bulb quantity.",
+        "notes": "Manual Solenoid 10 (5580-12145-00); ROM Coil Test: \"GENERAL ILLUM\". One relay switches all the G.I. of the playfield. The placements are holes of the bare playfield that light plastics from below; photographs show bulbs in them or sockets on plain yellow and violet wires, not on the banded wires of the lamp matrix. Two more, 28 and 29, are the small sockets behind the FIRE! logo. The four small holes at the upper slingshots, at (.294, .246), (.332, .290), (.605, .243) and (.573, .288), and the hole at (.854, .134) are not placed, because no photograph shows clearly what sits in them, so the total number is not stated. device.playfield-g-i-relay.emitter.9 stays observed: the hole is on the flat scan and a photograph shows its bulb, but it lies beyond the controls of that photograph. device.playfield-g-i-relay.emitter.12 stays observed: the hole is on the flat scan and a photograph shows its bulb, but it lies beyond the controls of that photograph. device.playfield-g-i-relay.emitter.22 is measured on the flat scan and extrapolated on the photographs: two boards agree within 0.0024; board-1-top: 0.0259 beyond its controls, 2 controls held out over 0.0679, worst error 0.0038; board-4-underside-rear: 0.0203 beyond its controls, 2 controls held out over 0.1797, worst error 0.0076.",
         "part_number": "5580-12145-00"
       },
       "provenance": {
@@ -5445,8 +5563,7 @@
           "manual.williams.fire.1987",
           "rom-static.fire.fire-l3-name-tables",
           "runtime.fire.l3-service-and-mechanisms",
-          "pinmame.core.46e1a01a0f73",
-          "vpx-script.fire-williams-1987"
+          "pinmame.core.46e1a01a0f73"
         ],
         "status": "validated"
       },
@@ -5456,129 +5573,436 @@
             "id": "device.playfield-g-i-relay.emitter.1",
             "provenance": {
               "source_refs": [
-                "vpx-table.fire-williams-1987",
-                "vpx-extraction.fire-williams-1987",
-                "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.210456,
-            "y": 0.735623
+            "x": 0.204,
+            "y": 0.737
           },
           {
             "id": "device.playfield-g-i-relay.emitter.2",
             "provenance": {
               "source_refs": [
-                "vpx-table.fire-williams-1987",
-                "vpx-extraction.fire-williams-1987",
-                "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.1825,
-            "y": 0.697563
+            "x": 0.167,
+            "y": 0.686
           },
           {
             "id": "device.playfield-g-i-relay.emitter.3",
             "provenance": {
               "source_refs": [
-                "vpx-table.fire-williams-1987",
-                "vpx-extraction.fire-williams-1987",
-                "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.707459,
-            "y": 0.734063
+            "x": 0.701,
+            "y": 0.737
           },
           {
             "id": "device.playfield-g-i-relay.emitter.4",
             "provenance": {
               "source_refs": [
-                "vpx-table.fire-williams-1987",
-                "vpx-extraction.fire-williams-1987",
-                "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.734471,
-            "y": 0.686996
+            "x": 0.739,
+            "y": 0.686
           },
           {
             "id": "device.playfield-g-i-relay.emitter.5",
             "provenance": {
               "source_refs": [
-                "vpx-table.fire-williams-1987",
-                "vpx-extraction.fire-williams-1987",
-                "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.204357,
-            "y": 0.804823
+            "x": 0.234,
+            "y": 0.731
           },
           {
             "id": "device.playfield-g-i-relay.emitter.6",
             "provenance": {
               "source_refs": [
-                "vpx-table.fire-williams-1987",
-                "vpx-extraction.fire-williams-1987",
-                "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.138485,
-            "y": 0.782011
+            "x": 0.198,
+            "y": 0.686
           },
           {
             "id": "device.playfield-g-i-relay.emitter.7",
             "provenance": {
               "source_refs": [
-                "vpx-table.fire-williams-1987",
-                "vpx-extraction.fire-williams-1987",
-                "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.715851,
-            "y": 0.800137
+            "x": 0.667,
+            "y": 0.731
           },
           {
             "id": "device.playfield-g-i-relay.emitter.8",
             "provenance": {
               "source_refs": [
-                "vpx-table.fire-williams-1987",
-                "vpx-extraction.fire-williams-1987",
-                "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.708,
+            "y": 0.687
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.9",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
               "status": "observed"
             },
             "role": "emitter",
             "space": "playfield",
-            "x": 0.771338,
-            "y": 0.778784
+            "x": 0.868,
+            "y": 0.053
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.10",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.854,
+            "y": 0.087
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.11",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.691,
+            "y": 0.129
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.12",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.211,
+            "y": 0.131
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.13",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.634,
+            "y": 0.148
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.14",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.267,
+            "y": 0.149
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.15",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.66,
+            "y": 0.202
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.16",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.242,
+            "y": 0.203
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.17",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.701,
+            "y": 0.231
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.18",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.214,
+            "y": 0.236
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.19",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.682,
+            "y": 0.249
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.20",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.219,
+            "y": 0.26
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.21",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.861,
+            "y": 0.306
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.22",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.048,
+            "y": 0.325
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.23",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.841,
+            "y": 0.336
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.24",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.054,
+            "y": 0.361
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.25",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.069,
+            "y": 0.389
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.26",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.816,
+            "y": 0.439
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.27",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.047,
+            "y": 0.591
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.28",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.37,
+            "y": 0.701
+          },
+          {
+            "id": "device.playfield-g-i-relay.emitter.29",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.461,
+            "y": 0.701
           }
         ],
         "status": "observed"
@@ -5622,6 +6046,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "backbox.general-illumination"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5672,6 +6099,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "internal.relay"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5731,9 +6161,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -5741,7 +6172,7 @@
             "y": 0.508105
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -5784,6 +6215,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "backbox.flasher"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -5843,7 +6277,8 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
               "status": "validated"
             },
@@ -5904,9 +6339,11 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5920,9 +6357,11 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5936,9 +6375,11 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5952,9 +6393,11 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5968,9 +6411,11 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -5984,9 +6429,11 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6000,9 +6447,11 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6016,9 +6465,11 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6032,9 +6483,11 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6048,9 +6501,11 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6064,9 +6519,11 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6080,9 +6537,11 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -6090,7 +6549,7 @@
             "y": 0.5877
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -6236,9 +6695,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6246,7 +6706,7 @@
             "y": 0.264205
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -6296,9 +6756,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6306,7 +6767,7 @@
             "y": 0.266798
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -6356,9 +6817,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6366,7 +6828,7 @@
             "y": 0.708161
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -6416,9 +6878,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
@@ -6426,7 +6889,7 @@
             "y": 0.708191
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -6531,7 +6994,7 @@
       "kind": "flasher",
       "label": "Left Rescue and 3-Bank Flashers",
       "physical": {
-        "notes": "Manual Solenoid 01C (#89 flashlamps); ROM Coil Test: \"LF BRK DN FLSH\". Retained VPX table drives building glow helpers rather than individual #89 bulb sockets; spatial omitted pending physical socket measurements.",
+        "notes": "Manual Solenoid 01C (#89 flashlamps); ROM Coil Test: \"LF BRK DN FLSH\". Sockets 1 and 2 hang under the left RESCUE VICTIM window, 3 and 4 stand on top at the upper left 3-bank. The table's building glow lights are not sockets.",
         "part_number": "#89 flashlamps",
         "quantity": 4
       },
@@ -6541,6 +7004,71 @@
           "rom-static.fire.fire-l3-name-tables",
           "runtime.fire.l3-service-and-mechanisms",
           "pinmame.core.46e1a01a0f73"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.left-rescue-and-3-bank-flashers.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-cameras"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.273,
+            "y": 0.396
+          },
+          {
+            "id": "device.left-rescue-and-3-bank-flashers.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-cameras"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.319,
+            "y": 0.394
+          },
+          {
+            "id": "device.left-rescue-and-3-bank-flashers.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-cameras"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.277,
+            "y": 0.135
+          },
+          {
+            "id": "device.left-rescue-and-3-bank-flashers.emitter.4",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-cameras"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.272,
+            "y": 0.19
+          }
         ],
         "status": "validated"
       },
@@ -6571,7 +7099,7 @@
       "kind": "flasher",
       "label": "Right Rescue and 3-Bank Flashers",
       "physical": {
-        "notes": "Manual Solenoid 02C (#89 flashlamps); ROM Coil Test: \"RT BRK DN FLSH\". Retained VPX table drives building glow helpers rather than individual #89 bulb sockets; spatial omitted pending physical socket measurements.",
+        "notes": "Manual Solenoid 02C (#89 flashlamps); ROM Coil Test: \"RT BRK DN FLSH\". Sockets 1 and 2 hang under the right RESCUE VICTIM window, 3 and 4 stand on top at the upper right 3-bank. The table's building glow lights are not sockets.",
         "part_number": "#89 flashlamps",
         "quantity": 4
       },
@@ -6581,6 +7109,71 @@
           "rom-static.fire.fire-l3-name-tables",
           "runtime.fire.l3-service-and-mechanisms",
           "pinmame.core.46e1a01a0f73"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.right-rescue-and-3-bank-flashers.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-cameras"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.556,
+            "y": 0.393
+          },
+          {
+            "id": "device.right-rescue-and-3-bank-flashers.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-cameras"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.648,
+            "y": 0.394
+          },
+          {
+            "id": "device.right-rescue-and-3-bank-flashers.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-cameras"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.625,
+            "y": 0.138
+          },
+          {
+            "id": "device.right-rescue-and-3-bank-flashers.emitter.4",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-cameras"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.642,
+            "y": 0.191
+          }
         ],
         "status": "validated"
       },
@@ -6611,7 +7204,7 @@
       "kind": "flasher",
       "label": "Center Ramp Flashers",
       "physical": {
-        "notes": "Manual Solenoid 03C (#89 flashlamps); ROM Coil Test: \"CN RAMP FLASHER\". Retained VPX table drives building glow helpers rather than individual #89 bulb sockets; spatial omitted pending physical socket measurements.",
+        "notes": "Manual Solenoid 03C (#89 flashlamps); ROM Coil Test: \"CN RAMP FLASHER\". Both sockets hang under the round RESCUE SHOT window. The table's building glow lights are not sockets. device.center-ramp-flashers.emitter.1 stays observed: the socket was read well on one photograph only, and it hangs too low for a flat fit.",
         "part_number": "#89 flashlamps",
         "quantity": 2
       },
@@ -6623,6 +7216,41 @@
           "pinmame.core.46e1a01a0f73"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.center-ramp-flashers.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.417,
+            "y": 0.23
+          },
+          {
+            "id": "device.center-ramp-flashers.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-cameras"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.47,
+            "y": 0.249
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -6651,9 +7279,9 @@
       "kind": "flasher",
       "label": "Window and FIRE Flashers",
       "physical": {
-        "notes": "Manual Solenoid 04C (#89 flashlamps); ROM Coil Test: \"FIRE FLASHER\". Retained VPX table drives building glow helpers rather than individual #89 bulb sockets; spatial omitted pending physical socket measurements.",
+        "notes": "Manual Solenoid 04C (#89 flashlamps); ROM Coil Test: \"FIRE FLASHER\". Sockets 1 and 2 hang under the middle windows, 3 and 4 behind the FIRE! logo: four bulbs on each of three machines, where the Solenoid Table prints two. The table's building glow lights are not sockets.",
         "part_number": "#89 flashlamps",
-        "quantity": 2
+        "quantity": 4
       },
       "provenance": {
         "source_refs": [
@@ -6661,6 +7289,71 @@
           "rom-static.fire.fire-l3-name-tables",
           "runtime.fire.l3-service-and-mechanisms",
           "pinmame.core.46e1a01a0f73"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.window-and-fire-flashers.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.389,
+            "y": 0.468
+          },
+          {
+            "id": "device.window-and-fire-flashers.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.511,
+            "y": 0.469
+          },
+          {
+            "id": "device.window-and-fire-flashers.emitter.3",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.395,
+            "y": 0.699
+          },
+          {
+            "id": "device.window-and-fire-flashers.emitter.4",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.508,
+            "y": 0.688
+          }
         ],
         "status": "validated"
       },
@@ -6691,7 +7384,7 @@
       "kind": "coil",
       "label": "Right Ramp Lower",
       "physical": {
-        "notes": "Manual Solenoid 05C (SM-26-600-DC); ROM Coil Test: \"RIGHT DN RAMP\". Projected onto Primitive RRamp hinge pivot (right ramp lower/release coil).",
+        "notes": "Manual Solenoid 05C (SM-26-600-DC); ROM Coil Test: \"RIGHT DN RAMP\". Placed at the slot of the right ramp's lifting mechanism, whose raise and release coils hang below it.",
         "part_number": "SM-26-600-DC"
       },
       "provenance": {
@@ -6709,20 +7402,20 @@
             "id": "device.right-ramp-lower.effect",
             "provenance": {
               "source_refs": [
-                "vpx-table.fire-williams-1987",
-                "vpx-extraction.fire-williams-1987",
-                "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "effect",
             "space": "playfield",
-            "x": 0.778859,
-            "y": 0.245714
+            "x": 0.715,
+            "y": 0.315
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -6751,7 +7444,7 @@
       "kind": "flasher",
       "label": "Lower Left 3-Bank and Left Backbox Flashers",
       "physical": {
-        "notes": "Manual Solenoid 06C (#89 flashlamps); ROM Coil Test: \"LL BANK FLASHER\". Retained VPX table drives building glow helpers rather than individual #89 bulb sockets; spatial omitted pending physical socket measurements.",
+        "notes": "Manual Solenoid 06C (#89 flashlamps); ROM Coil Test: \"LL BANK FLASHER\". One of its three bulbs stands on the board at the left kickbig; the other two are in the backbox. The table's building glow lights are not sockets.",
         "part_number": "#89 flashlamps",
         "quantity": 3
       },
@@ -6761,6 +7454,26 @@
           "rom-static.fire.fire-l3-name-tables",
           "runtime.fire.l3-service-and-mechanisms",
           "pinmame.core.46e1a01a0f73"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.lower-left-3-bank-and-left-backbox-flashers.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-cameras"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.115,
+            "y": 0.541
+          }
         ],
         "status": "validated"
       },
@@ -6791,7 +7504,7 @@
       "kind": "flasher",
       "label": "Lower Right 3-Bank and Right Backbox Flashers",
       "physical": {
-        "notes": "Manual Solenoid 07C (#89 flashlamps); ROM Coil Test: \"LR BANK FLASHER\". Retained VPX table drives building glow helpers rather than individual #89 bulb sockets; spatial omitted pending physical socket measurements.",
+        "notes": "Manual Solenoid 07C (#89 flashlamps); ROM Coil Test: \"LR BANK FLASHER\". One of its three bulbs stands on the board at the right lockup; the other two are in the backbox. The table's building glow lights are not sockets.",
         "part_number": "#89 flashlamps",
         "quantity": 3
       },
@@ -6801,6 +7514,26 @@
           "rom-static.fire.fire-l3-name-tables",
           "runtime.fire.l3-service-and-mechanisms",
           "pinmame.core.46e1a01a0f73"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "device.lower-right-3-bank-and-right-backbox-flashers.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-cameras"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.818,
+            "y": 0.519
+          }
         ],
         "status": "validated"
       },
@@ -6843,6 +7576,9 @@
         ],
         "status": "validated"
       },
+      "roles": [
+        "backbox.bell"
+      ],
       "spatial": {
         "provenance": {
           "source_refs": [
@@ -7726,9 +8462,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7736,7 +8475,7 @@
             "y": 0.429392
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -7788,9 +8527,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7798,7 +8540,7 @@
             "y": 0.399635
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -7850,9 +8592,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7860,7 +8605,7 @@
             "y": 0.370253
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -7912,9 +8657,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7922,7 +8670,7 @@
             "y": 0.340871
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -7974,9 +8722,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -7984,7 +8735,7 @@
             "y": 0.311236
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -8016,8 +8767,8 @@
       "kind": "lamp",
       "label": "RESCUE SHOT",
       "physical": {
-        "notes": "ROM Single Lamps: \"RESCUE SHOT\". Marked [2] Double Lamps in the Lamp-Matrix Table. Double-lamp insert (quantity 2 in manual) modelled by a single VPX light; spatial omitted until both physical sockets are placed.",
-        "quantity": 2
+        "notes": "ROM Single Lamps: \"RESCUE SHOT\". One small socket with the yellow wire with red stripes of column 2 hangs under the round RESCUE SHOT window, together with the two flash lamps of solenoid 27. Four undersides of three machines show no second one, although the Lamp-Matrix Table and the Lamps list print two.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -8025,6 +8776,27 @@
           "rom-static.fire.fire-l3-name-tables",
           "runtime.fire.l3-service-and-mechanisms",
           "pinmame.core.46e1a01a0f73"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.matrix-9.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-cameras"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.447,
+            "y": 0.277
+          }
         ],
         "status": "validated"
       },
@@ -8079,9 +8851,11 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8095,9 +8869,11 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8105,7 +8881,7 @@
             "y": 0.586626
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -8157,9 +8933,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8167,7 +8944,7 @@
             "y": 0.520517
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -8219,9 +8996,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8229,7 +9007,7 @@
             "y": 0.555025
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -8281,9 +9059,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8291,7 +9070,7 @@
             "y": 0.586246
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -8343,9 +9122,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8353,7 +9133,7 @@
             "y": 0.517923
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -8405,9 +9185,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8415,7 +9196,7 @@
             "y": 0.551798
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -8467,9 +9248,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8477,7 +9259,7 @@
             "y": 0.583019
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -8529,9 +9311,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8539,7 +9322,7 @@
             "y": 0.165684
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -8591,9 +9374,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8601,7 +9385,7 @@
             "y": 0.193612
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -8653,9 +9437,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8663,7 +9448,7 @@
             "y": 0.223151
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -8715,9 +9500,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8725,7 +9511,7 @@
             "y": 0.164195
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -8777,9 +9563,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8787,7 +9574,7 @@
             "y": 0.19307
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -8839,9 +9626,10 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8849,7 +9637,7 @@
             "y": 0.222077
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -8901,9 +9689,11 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8911,7 +9701,7 @@
             "y": 0.564336
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -8963,9 +9753,11 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -8973,7 +9765,7 @@
             "y": 0.56231
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -9025,9 +9817,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9035,7 +9830,7 @@
             "y": 0.796545
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -9087,9 +9882,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9097,7 +9895,7 @@
             "y": 0.82694
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -9149,9 +9947,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9159,7 +9960,7 @@
             "y": 0.095937
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -9211,9 +10012,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9221,7 +10025,7 @@
             "y": 0.095431
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -9253,7 +10057,7 @@
       "kind": "lamp",
       "label": "RESCUE VICTIM (Left)",
       "physical": {
-        "notes": "ROM Single Lamps: \"LEFT BRK DR\". Marked [2] Double Lamps in the Lamp-Matrix Table. Double-lamp insert (quantity 2 in manual) modelled by a single VPX light; spatial omitted until both physical sockets are placed.",
+        "notes": "ROM Single Lamps: \"LEFT BRK DR\". Marked [2] Double Lamps in the Lamp-Matrix Table. Two sockets hang under the left RESCUE VICTIM window.",
         "quantity": 2
       },
       "provenance": {
@@ -9262,6 +10066,42 @@
           "rom-static.fire.fire-l3-name-tables",
           "runtime.fire.l3-service-and-mechanisms",
           "pinmame.core.46e1a01a0f73"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.matrix-29.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-cameras"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.268,
+            "y": 0.427
+          },
+          {
+            "id": "lamp.matrix-29.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-cameras"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.299,
+            "y": 0.371
+          }
         ],
         "status": "validated"
       },
@@ -9295,7 +10135,7 @@
       "kind": "lamp",
       "label": "RESCUE VICTIM (Right)",
       "physical": {
-        "notes": "ROM Single Lamps: \"RIGHT BRK DR\". Marked [2] Double Lamps in the Lamp-Matrix Table. Double-lamp insert (quantity 2 in manual) modelled by a single VPX light; spatial omitted until both physical sockets are placed.",
+        "notes": "ROM Single Lamps: \"RIGHT BRK DR\". Marked [2] Double Lamps in the Lamp-Matrix Table. Two sockets hang under the right RESCUE VICTIM window.",
         "quantity": 2
       },
       "provenance": {
@@ -9304,6 +10144,42 @@
           "rom-static.fire.fire-l3-name-tables",
           "runtime.fire.l3-service-and-mechanisms",
           "pinmame.core.46e1a01a0f73"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.matrix-30.emitter.1",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-cameras"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.595,
+            "y": 0.358
+          },
+          {
+            "id": "lamp.matrix-30.emitter.2",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.631,
+            "y": 0.425
+          }
         ],
         "status": "validated"
       },
@@ -9357,9 +10233,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9367,7 +10246,7 @@
             "y": 0.436738
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -9419,9 +10298,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9429,7 +10311,7 @@
             "y": 0.436363
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -9481,9 +10363,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9491,7 +10376,7 @@
             "y": 0.768298
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -9543,9 +10428,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9553,7 +10441,7 @@
             "y": 0.766591
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -9585,7 +10473,8 @@
       "kind": "lamp",
       "label": "3-Bank Buildings (Upper Left #1)",
       "physical": {
-        "notes": "ROM Single Lamps: \"UL BANK BUILDIN\". Building lamp drawn on manual PDF p. 58 but represented by shared building primitives/glows in the retained VPX table; spatial omitted."
+        "notes": "ROM Single Lamps: \"UL BANK BUILDIN\". The socket stands on top of the playfield at the upper left 3-bank.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -9593,6 +10482,27 @@
           "rom-static.fire.fire-l3-name-tables",
           "runtime.fire.l3-service-and-mechanisms",
           "pinmame.core.46e1a01a0f73"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.matrix-35.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-cameras"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.24,
+            "y": 0.148
+          }
         ],
         "status": "validated"
       },
@@ -9626,7 +10536,8 @@
       "kind": "lamp",
       "label": "3-Bank Buildings (Upper Left #2)",
       "physical": {
-        "notes": "ROM Single Lamps: \"UL BANK BUILDIN\". Building lamp drawn on manual PDF p. 58 but represented by shared building primitives/glows in the retained VPX table; spatial omitted."
+        "notes": "ROM Single Lamps: \"UL BANK BUILDIN\". The socket stands on top of the playfield at the upper left 3-bank.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -9634,6 +10545,27 @@
           "rom-static.fire.fire-l3-name-tables",
           "runtime.fire.l3-service-and-mechanisms",
           "pinmame.core.46e1a01a0f73"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.matrix-36.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-cameras"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.271,
+            "y": 0.165
+          }
         ],
         "status": "validated"
       },
@@ -9687,9 +10619,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9697,7 +10632,7 @@
             "y": 0.421287
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -9749,9 +10684,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9759,7 +10697,7 @@
             "y": 0.449595
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -9811,9 +10749,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9821,7 +10762,7 @@
             "y": 0.420086
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -9873,9 +10814,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9883,7 +10827,7 @@
             "y": 0.449402
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -9935,9 +10879,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -9945,7 +10892,7 @@
             "y": 0.760193
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -9997,9 +10944,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10007,7 +10957,7 @@
             "y": 0.760446
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -10110,9 +11060,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10120,7 +11073,7 @@
             "y": 0.624053
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -10172,9 +11125,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10182,7 +11138,7 @@
             "y": 0.6231
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -10234,9 +11190,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10244,7 +11203,7 @@
             "y": 0.621834
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -10296,9 +11255,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10306,7 +11268,7 @@
             "y": 0.623354
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -10358,9 +11320,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10368,7 +11333,7 @@
             "y": 0.623354
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -10400,7 +11365,8 @@
       "kind": "lamp",
       "label": "3-Bank Buildings (Upper Right #1)",
       "physical": {
-        "notes": "ROM Single Lamps: \"UR BANK BUILDIN\". Building lamp drawn on manual PDF p. 58 but represented by shared building primitives/glows in the retained VPX table; spatial omitted."
+        "notes": "ROM Single Lamps: \"UR BANK BUILDIN\". The socket stands on top of the playfield at the upper right 3-bank.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -10408,6 +11374,27 @@
           "rom-static.fire.fire-l3-name-tables",
           "runtime.fire.l3-service-and-mechanisms",
           "pinmame.core.46e1a01a0f73"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.matrix-49.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-cameras"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.64,
+            "y": 0.162
+          }
         ],
         "status": "validated"
       },
@@ -10441,7 +11428,8 @@
       "kind": "lamp",
       "label": "3-Bank Buildings (Upper Right #2)",
       "physical": {
-        "notes": "ROM Single Lamps: \"UR BANK BUILDIN\". Building lamp drawn on manual PDF p. 58 but represented by shared building primitives/glows in the retained VPX table; spatial omitted."
+        "notes": "ROM Single Lamps: \"UR BANK BUILDIN\". The socket stands on top of the playfield at the upper right 3-bank.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -10449,6 +11437,27 @@
           "rom-static.fire.fire-l3-name-tables",
           "runtime.fire.l3-service-and-mechanisms",
           "pinmame.core.46e1a01a0f73"
+        ],
+        "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.matrix-50.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-cameras"
+              ],
+              "status": "validated"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.702,
+            "y": 0.139
+          }
         ],
         "status": "validated"
       },
@@ -10482,7 +11491,8 @@
       "kind": "lamp",
       "label": "Corner Buildings (Upper Left #1)",
       "physical": {
-        "notes": "ROM Single Lamps: \"UL CORN BUILDIN\". Printed Not Used in the Lamp-Matrix Table (PDF pp. 57, 74), but positively listed and drawn on PDF p. 58 (\"Buildings (Upr L corner)\") and named \"UL CORN BUILDIN\" in fire_u27.l3; recorded used. Building lamp drawn on manual PDF p. 58 but represented by shared building primitives/glows in the retained VPX table; spatial omitted."
+        "notes": "ROM Single Lamps: \"UL CORN BUILDIN\". Printed Not Used in the Lamp-Matrix Table (PDF pp. 57, 74), but positively listed and drawn on PDF p. 58 (\"Buildings (Upr L corner)\") and named \"UL CORN BUILDIN\" in fire_u27.l3; recorded used. The socket stands on a building board at the rear edge. lamp.matrix-51.emitter stays observed: the lamp stands on a building board at the rear edge; the leader of its callout ends in empty space, and no two photographs with enough controls show it.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -10492,6 +11502,25 @@
           "pinmame.core.46e1a01a0f73"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.matrix-51.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.077,
+            "y": 0.101
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -10523,7 +11552,8 @@
       "kind": "lamp",
       "label": "Corner Buildings (Upper Left #2)",
       "physical": {
-        "notes": "ROM Single Lamps: \"UL CORN BUILDIN\". Building lamp drawn on manual PDF p. 58 but represented by shared building primitives/glows in the retained VPX table; spatial omitted."
+        "notes": "ROM Single Lamps: \"UL CORN BUILDIN\". The socket stands on a building board at the rear edge. lamp.matrix-52.emitter stays observed: the lamp stands on a building board at the rear edge; the leader of its callout ends in empty space, and no two photographs with enough controls show it.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -10533,6 +11563,25 @@
           "pinmame.core.46e1a01a0f73"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.matrix-52.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.344,
+            "y": 0.045
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -10564,7 +11613,8 @@
       "kind": "lamp",
       "label": "Center Building (Upper Left)",
       "physical": {
-        "notes": "ROM Single Lamps: \"UC CORN BUILDIN\". Building lamp drawn on manual PDF p. 58 but represented by shared building primitives/glows in the retained VPX table; spatial omitted."
+        "notes": "ROM Single Lamps: \"UC CORN BUILDIN\". The socket stands on a building board at the rear edge. lamp.matrix-53.emitter stays observed: the lamp stands on a building board at the rear edge; the leader of its callout ends in empty space, and no two photographs with enough controls show it.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -10574,6 +11624,25 @@
           "pinmame.core.46e1a01a0f73"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.matrix-53.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.521,
+            "y": 0.042
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -10605,7 +11674,8 @@
       "kind": "lamp",
       "label": "Center Building (Upper Right)",
       "physical": {
-        "notes": "ROM Single Lamps: \"UC CORN BUILDIN\". Building lamp drawn on manual PDF p. 58 but represented by shared building primitives/glows in the retained VPX table; spatial omitted."
+        "notes": "ROM Single Lamps: \"UC CORN BUILDIN\". The socket stands on a building board at the rear edge. lamp.matrix-54.emitter stays observed: the lamp stands on a building board at the rear edge; the leader of its callout ends in empty space, and no two photographs with enough controls show it.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -10615,6 +11685,25 @@
           "pinmame.core.46e1a01a0f73"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.matrix-54.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.694,
+            "y": 0.072
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -10646,7 +11735,8 @@
       "kind": "lamp",
       "label": "Corner Buildings (Upper Right #1)",
       "physical": {
-        "notes": "ROM Single Lamps: \"UR CORN BUILDIN\". Building lamp drawn on manual PDF p. 58 but represented by shared building primitives/glows in the retained VPX table; spatial omitted."
+        "notes": "ROM Single Lamps: \"UR CORN BUILDIN\". The socket stands on a building board at the rear edge. lamp.matrix-55.emitter stays observed: the lamp stands on a building board at the rear edge; the leader of its callout ends in empty space, and no two photographs with enough controls show it.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -10656,6 +11746,25 @@
           "pinmame.core.46e1a01a0f73"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.matrix-55.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.864,
+            "y": 0.04
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -10687,7 +11796,8 @@
       "kind": "lamp",
       "label": "Corner Buildings (Upper Right #2)",
       "physical": {
-        "notes": "ROM Single Lamps: \"UR CORN BUILDIN\". Building lamp drawn on manual PDF p. 58 but represented by shared building primitives/glows in the retained VPX table; spatial omitted."
+        "notes": "ROM Single Lamps: \"UR CORN BUILDIN\". The socket stands on a building board at the rear edge. lamp.matrix-56.emitter stays observed: the lamp stands on a building board at the rear edge; the leader of its callout ends in empty space, and no two photographs with enough controls show it.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -10697,6 +11807,25 @@
           "pinmame.core.46e1a01a0f73"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.matrix-56.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.856,
+            "y": 0.075
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -10728,7 +11857,8 @@
       "kind": "lamp",
       "label": "Left Kickbig Buildings (#1)",
       "physical": {
-        "notes": "ROM Single Lamps: \"LEFT LOCKUP\". Building lamp drawn on manual PDF p. 58 but represented by shared building primitives/glows in the retained VPX table; spatial omitted."
+        "notes": "ROM Single Lamps: \"LEFT LOCKUP\". The socket stands on the building board at the left kickbig. lamp.matrix-57.emitter stays observed: the lamp stands on the small building board; only one photograph shows it clearly, and the leader of its callout ends in empty space.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -10738,6 +11868,25 @@
           "pinmame.core.46e1a01a0f73"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.matrix-57.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.106,
+            "y": 0.482
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -10769,7 +11918,8 @@
       "kind": "lamp",
       "label": "Left Kickbig Buildings (#2)",
       "physical": {
-        "notes": "ROM Single Lamps: \"LEFT LOCKUP\". Building lamp drawn on manual PDF p. 58 but represented by shared building primitives/glows in the retained VPX table; spatial omitted."
+        "notes": "ROM Single Lamps: \"LEFT LOCKUP\". The socket stands on the building board at the left kickbig. lamp.matrix-58.emitter stays observed: the lamp stands on the small building board; only one photograph shows it clearly, and the leader of its callout ends in empty space.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -10779,6 +11929,25 @@
           "pinmame.core.46e1a01a0f73"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.matrix-58.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.101,
+            "y": 0.508
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -10808,9 +11977,10 @@
       },
       "id": "lamp.matrix-59",
       "kind": "lamp",
-      "label": "Right Lockup Buildings (#1)",
+      "label": "Right Lockup Buildings",
       "physical": {
-        "notes": "ROM Single Lamps: \"RIGHT LOCKUP\". Building lamp drawn on manual PDF p. 58 but represented by shared building primitives/glows in the retained VPX table; spatial omitted."
+        "notes": "ROM Single Lamps: \"RIGHT LOCKUP\". The socket stands on the building board at the right lockup. lamp.matrix-59.emitter stays observed: the lamp stands on the small building board; only one photograph shows it clearly, and the leader of its callout ends in empty space.",
+        "quantity": 1
       },
       "provenance": {
         "source_refs": [
@@ -10820,6 +11990,25 @@
           "pinmame.core.46e1a01a0f73"
         ],
         "status": "validated"
+      },
+      "spatial": {
+        "placements": [
+          {
+            "id": "lamp.matrix-59.emitter",
+            "provenance": {
+              "source_refs": [
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts"
+              ],
+              "status": "observed"
+            },
+            "role": "emitter",
+            "space": "playfield",
+            "x": 0.801,
+            "y": 0.478
+          }
+        ],
+        "status": "observed"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -10842,16 +12031,16 @@
           "value": "60"
         }
       ],
-      "availability": "unknown",
+      "availability": "unused",
       "binding": {
         "device": 60,
         "group": "pinmame.output.lamp"
       },
       "id": "lamp.matrix-60",
       "kind": "lamp",
-      "label": "Right Lockup Buildings (#2, Unresolved)",
+      "label": "Unused Lamp 60",
       "physical": {
-        "notes": "Lamps list and playfield diagram (PDF p. 58) list and draw lamp 60 as \"Buildings (Right Lockup)\", whereas the Lamp-Matrix Table (PDF pp. 57, 74) prints \"Not Used\" and fire_u27.l3 names it \"NOT USED\". Left unknown/conflicted pending physical playfield harness verification."
+        "notes": "Both copies of the Lamp-Matrix Table print it Not Used and the ROM's Single Lamps names it \"NOT USED\". The Lamps list (PDF p. 58) prints a second \"Buildings (Right Lockup)\" lamp, and its callout ends in empty space. The building board at the right lockup carries one lamp and one flash lamp on two machines, and no RED-YEL wire of row 4 reaches it."
       },
       "provenance": {
         "source_refs": [
@@ -10860,7 +12049,18 @@
           "runtime.fire.l3-service-and-mechanisms",
           "pinmame.core.46e1a01a0f73"
         ],
-        "status": "conflicted"
+        "status": "validated"
+      },
+      "spatial": {
+        "provenance": {
+          "source_refs": [
+            "manual.williams.fire.1987",
+            "evidence.fire.playfield-photographs"
+          ],
+          "status": "validated"
+        },
+        "reason": "unused",
+        "status": "not_applicable"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -10912,9 +12112,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10922,7 +12125,7 @@
             "y": 0.653116
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -10974,9 +12177,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -10984,7 +12190,7 @@
             "y": 0.651849
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -11036,9 +12242,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11046,7 +12255,7 @@
             "y": 0.376454
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -11098,9 +12307,12 @@
                 "vpx-table.fire-williams-1987",
                 "vpx-extraction.fire-williams-1987",
                 "vpx-script.fire-williams-1987",
-                "manual.williams.fire.1987"
+                "manual.williams.fire.1987",
+                "evidence.fire.drawing-callouts",
+                "evidence.fire.playfield-photographs",
+                "evidence.fire.photo-register"
               ],
-              "status": "observed"
+              "status": "validated"
             },
             "role": "emitter",
             "space": "playfield",
@@ -11108,7 +12320,7 @@
             "y": 0.375
           }
         ],
-        "status": "observed"
+        "status": "validated"
       },
       "wiring": {
         "board": "D-11392-556",
@@ -11377,6 +12589,58 @@
       "locator": "VPinMAME S11.VBS (SHA-256 5582155ffbdaeeeb3d86fcb54d7738d9ea5f9c24951b607e30a316f88dfd5f91) and core.vbs (SHA-256 a228644ec9714e32c5c6764254b151dc3ec9df2c438dd5a7ce9e9f324cc56f69) defining swLRFlip=82 and swLLFlip=84.",
       "sha256": "5582155ffbdaeeeb3d86fcb54d7738d9ea5f9c24951b607e30a316f88dfd5f91",
       "uri": "external:pinmame-review-artifacts/vpm-script-libs/s11.vbs"
+    },
+    {
+      "acquired_at": "2026-12-25T00:00:00Z",
+      "attribution": "the photographers, by post and advertisement in the excerpt",
+      "excerpts": [
+        {
+          "id": "excerpt.fire.playfield-photographs",
+          "locator": "the fourteen photographs and what each shows",
+          "method": "manual",
+          "path": "evidence/excerpts/williams.fire.1987/playfield-photographs.md",
+          "reviewed": true,
+          "sha256": "38aeae6a21e2376dd531e975c6ea26444b079c633cbc45dbe946457248bb41c8",
+          "transcribed_by": "curator, read from the photographs"
+        }
+      ],
+      "id": "evidence.fire.playfield-photographs",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Fourteen photographs of playfield tops and undersides; the canonical manifest lists every file with its size and SHA-256, the readers' pixels in reads.json and the three manual pages the callouts were read on included.",
+      "rights": "NOASSERTION",
+      "sha256": "2c7fae8cbe816b9883fe52d199832281b5b5a968c692c2e9ffc3f542abb5c89a",
+      "uri": "external:pinmame-review-artifacts/williams.fire.1987/playfield-photos-2026-12-25/manifest.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "id": "evidence.fire.photo-register",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Holes, slots, inserts and sockets read on a flat scan of the playfield and on photographs, each image fitted to the scan by its own homography",
+      "revision": "2026-12-25",
+      "sha256": "56e7b5e74f6f801dbecedd62675ed345429c234dbc59332bd5d334588f7c00b2",
+      "uri": "internal:tools/seeds/williams/fire-1987-photo-register.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "id": "evidence.fire.photo-cameras",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "The sockets above and below the board, located by cameras fitted to photographs",
+      "revision": "2026-12-25",
+      "sha256": "838172cbb13ff52f26d5f0a8cc51e8805f41a4ac6c7ed8cfacebc6b1ed3af908",
+      "uri": "internal:tools/seeds/williams/fire-1987-photo-cameras.json"
+    },
+    {
+      "attribution": "pinmame-game-defs curation",
+      "id": "evidence.fire.drawing-callouts",
+      "kind": "human_review",
+      "license": "NOASSERTION",
+      "locator": "Callouts of the manual's three location drawings, read without table data",
+      "revision": "2026-12-25",
+      "sha256": "e7b61f94e1af7aa4da7f0f50775105d9d7e606c300a9c2a158ebc94a62c4fa66",
+      "uri": "internal:tools/seeds/williams/fire-1987-callouts.json"
     }
   ]
 }
