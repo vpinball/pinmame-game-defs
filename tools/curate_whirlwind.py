@@ -15,6 +15,7 @@ GI channel. See ``controllers/pinmame/system-11.json`` for the full platform der
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import os
 import re
@@ -23,6 +24,9 @@ from typing import Any
 
 from pinmame_game_defs.jsonio import canonical_bytes, load_json, write_json, write_text
 import drawing_callouts
+import photo_camera_stability
+import photo_cameras
+import playfield_register
 from pinmame_flipper_column import (
 	VPM_CORE_SHA256,
 	VPM_LIBRARY_SOURCE,
@@ -82,7 +86,8 @@ REAR_PLACEMENT_SHA256 = "61ef011370e3c0a23caa8a976b9bb0145353d7d0654681493999788
 MATRIX_BULB_PATH = ROOT / "tools/seeds/williams/whirlwind-1990-matrix-bulbs.json"
 MATRIX_BULB_SHA256 = "92547887b8ee3675356af0feff4dca6b74c38670d22cf99fa1659d7ce87944a5"
 HIDDEN_BULB_PATH = ROOT / "tools/seeds/williams/whirlwind-1990-hidden-bulbs.json"
-HIDDEN_BULB_SHA256 = "4c5e47b2fd2e6aab49973b06583de57f360ea71384f41872dcfab2abd1232778"
+HIDDEN_BULB_SHA256 = "1b3cc5f7390640db68c972a4c677a009b95e2c2d891c5657567c57089225ece0"
+HIDDEN_BULB_PARTS = {28: "million", 32: "million plus"}
 SERVICE_RUN_SHA256 = "8ebba45898c3b38a1ce90a9ad38cbab1bf4cc93b572bb24c8614a2da1a71495e"
 COIL_RUN_SHA256 = "168021c8e573436e4c750805775dc99489749c5d79ae471d963362c7dddf2d39"
 VPM_EXCERPT_SHA256 = "4264fb8055edb5553560743a73ef9460cbae9ca93ce832cfc87ff833c12112dd"
@@ -761,15 +766,15 @@ def source_records() -> list[dict[str, Any]]:
 		{
 			"id": HIDDEN_BULB_SOURCE, "kind": "human_review",
 			"uri": "tools/seeds/williams/whirlwind-1990-hidden-bulbs.json",
-			"revision": "2026-11-07", "sha256": HIDDEN_BULB_SHA256,
-			"locator": "Actual Million/Million Plus glass bodies, public 28/32 second emitters: two independently inspected native views per bulb, physical holder/insert identity, separate stock 08C BLK-GRY wiring, and reproduced constrained two-camera normal projections. Added forward/outer wood controls enclose both targets; positive convex-combination certificates reproduce no-extrapolation. All native URLs/hashes, reads, camera assumptions, rejected variants and conservative 0.015 normalized uncertainty retained. Not insert-art centers or exact filaments/Z.",
+			"revision": "2026-12-25", "sha256": HIDDEN_BULB_SHA256,
+			"locator": "The glass of the second bulbs of public 28 and 32, Million and Million Plus: cameras of four photographs of two machines' undersides, solved from openings, T-nuts and screw holes that a stripped playfield of one of them places, with two sets of reads. The positions are points of the glass, not filaments.",
 			"license": "NOASSERTION", "rights": "NOASSERTION",
-			"attribution": "Williams factory construction; jef4130 Google Photos stock photographs; SimplePin/Pinside exposed replacement-playfield photographs; repository curator physical inspection and projection review",
+			"attribution": "Williams factory construction; jef4130 Google Photos stock photographs; SimplePin/Pinside exposed replacement-playfield photographs; repository curator reads and camera solution",
 			"excerpts": [{
-				"id": "excerpt.whirlwind.hidden-flasher-placement", "locator": "Two physical single-globe measurements, full bounded control sets, camera sensitivity, identity and exact native-photo URLs/hashes/regions",
+				"id": "excerpt.whirlwind.hidden-flasher-placement", "locator": "Both bulbs, their photographs with addresses and hashes, controls, reads, lenses tried and identity",
 				"path": "evidence/excerpts/williams.whirlwind.1990/hidden-flasher-placement.md",
-				"sha256": "12b254bd19424ab01375024f31ed1342549605eafbd2e5c634915a717c722d98",
-				"method": "manual", "transcribed_by": "repository curator, native glass/holders and matched wood openings inspected; both bounded calculations reproduced", "reviewed": True,
+				"sha256": "7d6a424e2f85f07ba62533d4da60fd7ed6e2cd9386aab9c5924ca8d8b522faa9",
+				"method": "manual", "transcribed_by": "repository curator, glass, holders and wood openings read on the photographs", "reviewed": True,
 			}],
 		},
 		{
@@ -1203,20 +1208,28 @@ def matrix_bulbs() -> dict[str, Any]:
 	return seed
 
 
+@functools.lru_cache(maxsize=1)
 def hidden_bulbs() -> dict[str, Any]:
+	"""The camera seed of the two bulbs, the places of its controls, and what the photographs give."""
 	if _file_sha256(HIDDEN_BULB_PATH) != HIDDEN_BULB_SHA256:
-		raise RuntimeError("Whirlwind hidden bulb projection seed changed")
+		raise RuntimeError("Whirlwind hidden bulb camera seed changed")
 	seed = load_json(HIDDEN_BULB_PATH)
-	for row in seed["placements"]:
-		certificate = row["hull_certificate"]
-		weights = certificate["weights"]
-		if min(weights) < 0 or abs(sum(weights) - 1) > 1e-9:
-			raise RuntimeError("Whirlwind hidden bulb control-hull certificate is invalid")
-		for axis in (0, 1):
-			world = sum(weight * row["controls_world_xy"][index][axis] for weight, index in zip(weights, certificate["indices"]))
-			if abs(world / row["bounds"][axis] - row["normalized_xy"][axis]) > 1e-9:
-				raise RuntimeError("Whirlwind hidden bulb control-hull certificate does not reproduce")
-	return seed
+	board, (width, height) = seed["bare_board"], seed["bounds"]
+	pairs = [(tuple(control["pixel"]), (control["table"][0] / width, control["table"][1] / height)) for control in board["controls"].values()]
+	to_table = playfield_register.homography(pairs)
+	objects = {name: playfield_register.project(to_table, tuple(pixel)) for name, pixel in board["features"].items()}
+	return {"seed": seed, "objects": objects, **photo_cameras.evaluate(seed, objects)}
+
+
+@functools.lru_cache(maxsize=1)
+def hidden_bulb_spreads() -> dict[str, Any]:
+	"""How far each part moves over every lens its controls allow and both sets of reads."""
+	found = hidden_bulbs()
+	parts = photo_camera_stability.measure(found["seed"], found["objects"], found["seed"]["parts"], lens_range="controls")
+	loose = sorted(name for name, part in parts.items() if max(part["worst"], part.get("apart_worst", 0)) > found["limit"])
+	if loose:
+		raise RuntimeError(f"The photographs do not hold these bulbs within the limit: {loose}")
+	return {"lenses": photo_camera_stability.lens_ranges(found["seed"], found["objects"]), "parts": parts}
 
 
 def gi_spatial(identifier: str, branch: str) -> dict[str, Any]:
@@ -1240,7 +1253,7 @@ def gi_spatial(identifier: str, branch: str) -> dict[str, Any]:
 
 def flasher_spatials() -> dict[int, dict[str, Any]]:
 	seed = flasher_seed()
-	hidden = {row["address"]: row for row in hidden_bulbs()["placements"]}
+	hidden = {address: hidden_bulbs()["parts"][part] for address, part in HIDDEN_BULB_PARTS.items()}
 	result = {}
 	for address, label in SOLENOID_C_LABELS.items():
 		identifier = output_id(label)
@@ -1249,7 +1262,7 @@ def flasher_spatials() -> dict[int, dict[str, Any]]:
 			if measurement["device"] == identifier:
 				positions.append(drawing_callouts.measured(seed, pid))
 		if address in hidden:
-			positions.append(tuple(hidden[address]["normalized_xy"]))
+			positions.append((hidden[address]["x"], hidden[address]["y"]))
 		spatial = located(identifier, "emitter", positions, MANUAL_SOURCE, FLASHER_DRAWING_SOURCE, FLASHER_TABLE_SOURCE)
 		if address in hidden:
 			spatial["placements"][-1]["provenance"] = provenance(HIDDEN_BULB_SOURCE, MANUAL_SOURCE, FLASHER_TABLE_SOURCE)
@@ -1465,7 +1478,7 @@ def solenoid_outputs() -> list[dict[str, Any]]:
 		}
 		if address in {28, 32}:
 			refs += (HIDDEN_BULB_SOURCE,)
-			extra["physical"]["notes"] += " The separate under-insert Million/Million Plus glass body is placed from two native physical photographs with enclosing, independently matched wood controls and a reproduced two-camera normal projection. Position is rounded to three decimals with conservative 0.015 normalized uncertainty; no exact filament or height is asserted. The factory insert-feature leader alone is excluded as a socket coordinate."
+			extra["physical"]["notes"] += " The bulb under the Million or Million Plus insert is placed by its glass on photographs of two machines' undersides, within .015; the place is a point of the glass, not its filament. The leader of the factory drawing ends on the insert and does not locate the bulb."
 		emit(identifier, label, "flasher", address, "used", refs, **extra)
 
 	# 33-36, 42-44, 45-48, 49, 50, 23, 24: platform address-space slots Whirlwind does not fit a
@@ -1882,7 +1895,7 @@ The original script drives f125-f132/f137/f139/f140 playfield effects as well as
 
 Five script-bound Flupper domes use Flasherbase9/4/3/2/1 for 25/27/28/29/30, normalized by the supplemental table's own 952x2164 bounds. Six round factory flashlamp symbols supply six more locations, measured with nine independently read mechanism controls and rounded to three decimals. The seed retains full native pixels, object hashes and the transform. Five dome checks plus six printed bumper labels pass the .07 callout limit, worst leave-one-out .0538. Million/Million+ insert-feature leaders do not locate their sockets and remain excluded from that drawing check.
 
-The two separate under-insert flashlamps are physically visible in retained stock and exposed replacement-playfield photographs. Million 28's second bulb is projected at approximately (.527,.331), Million Plus 32's at (.616,.352), each rounded to three decimals with conservative 0.015 normalized uncertainty. Two-camera fits remove perspective from each actual single glass body using 12/10 enclosing absolute wood controls and independent same-wood matches; added forward/outer openings prevent extrapolation. Positive convex-combination certificates reproduce the control-hull check. Stock black/grey wiring independently identifies 08C. Native URLs/hashes, glass reads, rejected bad T-nut/wide-lens/depth variants, old unbounded comparisons and all camera assumptions are retained in the hidden-bulbs seed/excerpt. These are approximate bulb-body XY projections, not insert centers, exact filaments or asserted Z.
+The bulbs under the Million and Million Plus inserts show on photographs of two undersides. Million (28) lies at (.525,.331), given by the centre of the rounded end of its glass on four photographs. Million Plus (32) lies at (.619,.355), the middle of its glass; its height is taken from the face of its holder, which three photographs locate. The cameras are solved from 20 to 27 openings, T-nuts and screw holes each, whose places a stripped playfield of the stock machine gives. Over every lens the controls allow and two sets of reads neither bulb moves by more than .006, and the two photographs of the Million Plus glass stay within .011 of each other, against a limit of .015. Black and grey striped wire identifies the 08C bulb on the stock machine. The positions are points of the glass, not filaments.
 
 The Red Parts Catalog printed 3-24 independently draws four mini-dome fixtures on R-13190, one each on 27/28/29/30. Each uses a 03-8171-9 red mini-dome, 03-8172-13 clear receptacle, 24-8802 #906 bulb and 24-8812 socket. The portable ramp-dome-parts excerpt retains every lamp-fixture label and quantity. These four ramp bulbs are part of the thirteen C-bank bulbs; they do not replace the separate insert flashers or identify 25's different fixture.
 
@@ -2090,8 +2103,9 @@ def build_spatial_report(definition: dict[str, Any]) -> dict[str, Any]:
 		},
 		"hidden_bulb_projections": {
 			"source_ref": HIDDEN_BULB_SOURCE, "seed": HIDDEN_BULB_PATH.relative_to(ROOT).as_posix(), "sha256": HIDDEN_BULB_SHA256,
-			"points": [{"address": p["address"], "xy": p["normalized_xy"], "controls": p["control_count"], "uncertainty_norm": p["conservative_uncertainty_norm"]} for p in hidden_bulbs()["placements"]],
-			"method": "Own single glass-body perpendicular XY projection from two physical views; both targets enclosed by independently matched absolute wood controls. Camera assumptions, residuals and rejected variants retained; no exact filament/Z claim.",
+			"limit": hidden_bulbs()["limit"], "photographs": hidden_bulbs()["photos"], "parts": hidden_bulbs()["parts"],
+			"focal_lengths_in_long_sides": hidden_bulb_spreads()["lenses"], "spreads": hidden_bulb_spreads()["parts"],
+			"method": "Cameras solved from openings of the wood that a stripped playfield places. A spread is the largest distance from the recorded place over every lens the controls allow, two sets of reads and at least one pixel of read error.",
 		},
 		"matrix_bulb_audit": {"source_ref": MATRIX_BULB_SOURCE, "seed": MATRIX_BULB_PATH.relative_to(ROOT).as_posix(), "sha256": MATRIX_BULB_SHA256, "playfield_bulbs": 57, "cellar_geometry": "Own script-bound 4K glass meshes replace original colored cover centers."},
 		"unresolved": [],
@@ -2106,7 +2120,7 @@ def render_spatial_report(report: dict[str, Any]) -> str:
 		"## Evidence decisions", "",
 		"- Factory construction identifies 13 C-bank playfield flashlamps. The complete D13356 catalog elevation and actual LMP1-LMP10 pattern prove five rear-playfield flashlamps plus five GI positions; the independent handbook specifies 2/1/2 on 37/39/40, correcting the operations table's three-left-bulb erratum. The original script drives playfield glow helpers and additional backglass/VR proxies; the former mounting conflict was a source-reading error.",
 		"- GI 11 has 15 controlled bulbs: 10 playfield plus 5 rear-panel. GI 16 has 29: 11 playfield plus 18 controlled backbox. Seventeen constant backbox and two coin-door bulbs are excluded. Each playfield emitter has a pinned physical inventory and reviewed coordinate; rear sockets project onto their own panel plane.",
-		"- All 13 C-bank flashlamps are placed: 5 actual dome bases, 6 measured factory symbols and 2 physically photographed under-insert glass bodies. The latter use bounded two-camera projections at approximately (.527,.331)/(.616,.352), with 0.015 normalized uncertainty; no exact filament/Z claim.",
+		"- All 13 C-bank flashlamps are placed: 5 actual dome bases, 6 measured factory symbols and 2 physically photographed under-insert glass bodies. The last two come from solved cameras of four underside photographs, at (.525,.331) and (.619,.355), and hold within .015 over every lens the controls allow; they are points of the glass, not filaments.",
 		"- All 57 playfield matrix bulbs reconcile factory construction with actual socket/PCB correspondence. Six own jet meshes agree exactly; two own cellar glass meshes replace colored cover centers. Insert/glow helpers never add quantities or displace physical bulbs.",
 		"- ROM Switch Levels proves targets 26-29 active at public 1 and inactive at 0, with control 15 before and after. The uninverted S11 read path and zero mask establish normally-open matrix contacts. See the portable drop-target-levels excerpt.",
 		"- Both right flippers have their own coils and EOS switches, sharing one cabinet button. The two physical right coils do not have independent CPU outputs.",

@@ -61,30 +61,162 @@
   },
   "format": "pinmame-spatial-audit",
   "hidden_bulb_projections": {
-    "method": "Own single glass-body perpendicular XY projection from two physical views; both targets enclosed by independently matched absolute wood controls. Camera assumptions, residuals and rejected variants retained; no exact filament/Z claim.",
-    "points": [
-      {
-        "address": 28,
-        "controls": 12,
-        "uncertainty_norm": 0.015,
-        "xy": [
-          0.527,
-          0.331
-        ]
+    "focal_lengths_in_long_sides": {
+      "second machine": {
+        "ended_by": [
+          "controls",
+          "controls"
+        ],
+        "longest": 0.708,
+        "shortest": 0.616
       },
-      {
-        "address": 32,
-        "controls": 10,
-        "uncertainty_norm": 0.015,
-        "xy": [
-          0.616,
-          0.352
-        ]
+      "second machine, wired": {
+        "ended_by": [
+          "controls",
+          "controls"
+        ],
+        "longest": 1.317,
+        "shortest": 0.678
+      },
+      "stock left": {
+        "ended_by": [
+          "controls",
+          "controls"
+        ],
+        "longest": 0.913,
+        "shortest": 0.848
+      },
+      "stock right": {
+        "ended_by": [
+          "controls",
+          "controls"
+        ],
+        "longest": 0.862,
+        "shortest": 0.818
       }
-    ],
+    },
+    "limit": 0.015,
+    "method": "Cameras solved from openings of the wood that a stripped playfield places. A spread is the largest distance from the recorded place over every lens the controls allow, two sets of reads and at least one pixel of read error.",
+    "parts": {
+      "holder": {
+        "height": -29,
+        "largest_pixels": 7.2,
+        "photos": 3,
+        "x": 0.627,
+        "y": 0.358
+      },
+      "million": {
+        "height": -14,
+        "largest_pixels": 8.1,
+        "photos": 4,
+        "x": 0.525,
+        "y": 0.331
+      },
+      "million plus": {
+        "height": -29,
+        "largest_pixels": 0.0,
+        "level_with": "holder",
+        "photos": 1,
+        "x": 0.619,
+        "y": 0.355
+      },
+      "million plus, wired": {
+        "agrees_with": "million plus",
+        "height": -29,
+        "largest_pixels": 0.0,
+        "level_with": "holder",
+        "offset": 0.002,
+        "photos": 1,
+        "x": 0.619,
+        "y": 0.354
+      },
+      "million, stock pair": {
+        "height": -10,
+        "largest_pixels": 2.5,
+        "photos": 2,
+        "x": 0.525,
+        "y": 0.332
+      }
+    },
+    "photographs": {
+      "second machine": {
+        "controls": 27,
+        "largest_pixels": 2.9,
+        "rms_pixels": 1.4
+      },
+      "second machine, wired": {
+        "controls": 25,
+        "largest_pixels": 2.4,
+        "rms_pixels": 1.2
+      },
+      "stock left": {
+        "controls": 20,
+        "largest_pixels": 11.5,
+        "rms_pixels": 5.6
+      },
+      "stock right": {
+        "controls": 23,
+        "largest_pixels": 9.0,
+        "rms_pixels": 5.3
+      }
+    },
     "seed": "tools/seeds/williams/whirlwind-1990-hidden-bulbs.json",
-    "sha256": "4c5e47b2fd2e6aab49973b06583de57f360ea71384f41872dcfab2abd1232778",
-    "source_ref": "physical-projection.whirlwind-million-bulbs"
+    "sha256": "1b3cc5f7390640db68c972a4c677a009b95e2c2d891c5657567c57089225ece0",
+    "source_ref": "physical-projection.whirlwind-million-bulbs",
+    "spreads": {
+      "holder": {
+        "height": -29,
+        "highest": -27,
+        "lowest": -32,
+        "mixed": 0.003,
+        "read_error_pixels": 3.4,
+        "worst": 0.004,
+        "x": 0.627,
+        "y": 0.358
+      },
+      "million": {
+        "height": -14,
+        "highest": -10,
+        "lowest": -18,
+        "mixed": 0.002,
+        "read_error_pixels": 9.2,
+        "worst": 0.006,
+        "x": 0.525,
+        "y": 0.331
+      },
+      "million plus": {
+        "height": -29,
+        "highest": -27,
+        "lowest": -32,
+        "mixed": 0.004,
+        "read_error_pixels": 1.9,
+        "worst": 0.006,
+        "x": 0.619,
+        "y": 0.355
+      },
+      "million plus, wired": {
+        "apart_mixed": 0.006,
+        "apart_worst": 0.011,
+        "height": -29,
+        "highest": -27,
+        "lowest": -32,
+        "mixed": 0.003,
+        "read_error_pixels": 1.8,
+        "worst": 0.005,
+        "x": 0.619,
+        "y": 0.354
+      },
+      "million, stock pair": {
+        "height": -10,
+        "highest": 1,
+        "lowest": -17,
+        "mixed": 0.004,
+        "read_error_pixels": 9.2,
+        "worst": 0.008,
+        "x": 0.525,
+        "y": 0.332
+      }
+    }
   },
   "incomplete_outputs": [],
   "machine_id": "williams.whirlwind.1990",

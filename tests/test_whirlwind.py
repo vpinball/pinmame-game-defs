@@ -227,7 +227,7 @@ class WhirlwindDefinitionTests(unittest.TestCase):
 		for address in (28, 32):
 			self.assertEqual("validated", self.solenoids[address]["spatial"]["status"])
 			self.assertEqual(2, len(self.solenoids[address]["spatial"]["placements"]))
-			self.assertIn("two native physical photographs", self.solenoids[address]["physical"]["notes"])
+			self.assertIn("photographs of two machines' undersides", self.solenoids[address]["physical"]["notes"])
 		self.assertEqual([], self.definition["conflicts"])
 		self.assertEqual([1, 1, 2, 2, 2, 1, 2, 2], [self.solenoids[n]["physical"]["quantity"] for n in range(25, 33)])
 		self.assertIn("three-left-bulb entry is a quantity erratum", self.solenoids[37]["physical"]["notes"])
@@ -420,30 +420,40 @@ class WhirlwindCuratorTests(unittest.TestCase):
 				text = path.read_text(encoding="utf-8")
 				self.assertNotIn("\u00e2\u20ac", text)
 				self.assertNotIn("\ufffd", text)
-		for path in [seed_root / "whirlwind-1990-hidden-bulbs.json", excerpt_root / "hidden-flasher-placement.md"]:
-			with self.subTest(path=path.relative_to(ROOT)):
-				text = path.read_text(encoding="utf-8")
-				for numeric_range in ["219–249 px", "2650–3375", "1550–2600"]:
-					self.assertIn(numeric_range, text)
 
-	def test_hidden_bulbs_have_enclosing_controls_and_independent_physical_views(self) -> None:
+	def test_hidden_bulbs_come_from_solved_cameras(self) -> None:
 		import curate_whirlwind as curator
 
-		seed = curator.hidden_bulbs()
-		self.assertEqual(4, len(seed["photos"]))
-		self.assertEqual([28, 32], [p["address"] for p in seed["placements"]])
-		self.assertEqual([[.527, .331], [.616, .352]], [p["normalized_xy"] for p in seed["placements"]])
-		self.assertEqual([12, 10], [len(p["controls_world_xy"]) for p in seed["placements"]])
-		for row in seed["placements"]:
-			certificate = row["hull_certificate"]
-			self.assertTrue(all(w > 0 for w in certificate["weights"]))
-			self.assertAlmostEqual(1, sum(certificate["weights"]))
-			# Each certificate uses a new independently read enclosing control.
-			self.assertTrue(any(i >= (9 if row["address"] == 28 else 8) for i in certificate["indices"]))
-			for axis in (0, 1):
-				value = sum(w * row["controls_world_xy"][i][axis] for i, w in zip(certificate["indices"], certificate["weights"]))
-				self.assertAlmostEqual(row["normalized_xy"][axis], value / row["bounds"][axis])
-		self.assertEqual(9, seed["million"]["withheld_forward_control_check"]["variant_count"])
+		found = curator.hidden_bulbs()
+		self.assertEqual({"stock left": 20, "stock right": 23, "second machine": 27, "second machine, wired": 25}, {name: photo["controls"] for name, photo in found["photos"].items()})
+		definition = load_json(curator.DEFINITION_PATH)
+		placements = {placement["id"]: placement for device in definition["outputs"] for placement in device.get("spatial", {}).get("placements", [])}
+		for part, place in (("million", (.525, .331)), ("million plus", (.619, .355))):
+			seen = found["parts"][part]
+			self.assertEqual(place, (seen["x"], seen["y"]))
+			placement = placements[found["seed"]["parts"][part]["placement"]]
+			self.assertEqual(place, (placement["x"], placement["y"]))
+			self.assertIn(curator.HIDDEN_BULB_SOURCE, placement["provenance"]["source_refs"])
+
+	def test_hidden_bulbs_hold_over_every_lens_and_both_reads(self) -> None:
+		import curate_whirlwind as curator
+
+		spreads, limit = curator.hidden_bulb_spreads(), curator.hidden_bulbs()["limit"]
+		self.assertEqual(.015, limit)
+		for name, lens in spreads["lenses"].items():
+			self.assertEqual(["controls", "controls"], lens["ended_by"], name)
+		for name, spread in spreads["parts"].items():
+			self.assertLessEqual(spread["worst"], limit, name)
+			self.assertLessEqual(spread.get("apart_worst", 0), limit, name)
+
+	def test_a_bulb_that_the_photographs_do_not_hold_is_refused(self) -> None:
+		import curate_whirlwind as curator
+
+		found = {**curator.hidden_bulbs(), "limit": .005}
+		curator.hidden_bulb_spreads.cache_clear()
+		self.addCleanup(curator.hidden_bulb_spreads.cache_clear)
+		with mock.patch.object(curator, "hidden_bulbs", return_value=found), self.assertRaisesRegex(RuntimeError, "do not hold these bulbs"):
+			curator.hidden_bulb_spreads()
 
 	def test_hidden_bulb_seed_drift_is_rejected(self) -> None:
 		import curate_whirlwind as curator
@@ -451,8 +461,9 @@ class WhirlwindCuratorTests(unittest.TestCase):
 		with tempfile.TemporaryDirectory() as temporary:
 			path = Path(temporary) / "hidden.json"
 			path.write_bytes(curator.HIDDEN_BULB_PATH.read_bytes() + b" ")
+			curator.hidden_bulbs.cache_clear()
 			with mock.patch.object(curator, "HIDDEN_BULB_PATH", path):
-				with self.assertRaisesRegex(RuntimeError, "hidden bulb projection seed changed"):
+				with self.assertRaisesRegex(RuntimeError, "hidden bulb camera seed changed"):
 					curator.build()
 
 	def test_matrix_bulbs_use_own_meshes_and_preserve_physical_quantities(self) -> None:
@@ -770,13 +781,22 @@ class WhirlwindRetainedEvidenceTests(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get("PINMAME_REVIEW_ARTIFACTS_ROOT"), "retained runtime evidence root is not configured")
 class WhirlwindRuntimeEvidenceTests(unittest.TestCase):
-	def test_hidden_bulb_native_sources_and_frozen_reproduction_inputs_match(self) -> None:
+	def test_hidden_bulb_photographs_and_reads_are_the_retained_ones(self) -> None:
 		import curate_whirlwind as curator
 
-		root = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"]) / "whirlwind-20261106"
-		seed = curator.hidden_bulbs()
-		for item in seed["photos"] + seed["external_reproduction_inputs"]:
-			self.assertEqual(item["sha256"], curator._file_sha256(root / item["path"]), item["path"])
+		root = Path(os.environ["PINMAME_REVIEW_ARTIFACTS_ROOT"])
+		seed = curator.hidden_bulbs()["seed"]
+		for view in (seed["bare_board"], *seed["photos"].values()):
+			self.assertEqual(view["image"]["sha256"], curator._file_sha256(root / view["image"]["path"]), view["image"]["path"])
+		evidence = root / "whirlwind-20261225-bulb-cameras"
+		self.assertIn(curator._file_sha256(evidence / "manifest.json"), seed["read_by"])
+		manifest = load_json(evidence / "manifest.json")
+		self.assertEqual({path.name for path in evidence.iterdir()} - {"manifest.json"}, set(manifest))
+		for name, entry in manifest.items():
+			self.assertEqual(entry["sha256"], curator._file_sha256(evidence / name), name)
+		reads = load_json(evidence / "reads.json")
+		for crop, entry in load_json(evidence / "key.json").items():
+			self.assertEqual(reads[crop.removesuffix(".png")]["pixel"], seed["photos"][entry["photo"]]["second_reads"][entry["read"]], crop)
 
 	def test_cellar_bulb_world_mesh_bounds_recompute(self) -> None:
 		import curate_whirlwind as curator

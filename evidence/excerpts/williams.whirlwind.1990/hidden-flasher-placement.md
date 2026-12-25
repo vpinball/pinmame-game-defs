@@ -1,23 +1,42 @@
 # Hidden Million and Million Plus flashlamp placements
 
-Method: manual physical-image review and reproduced two-view pinhole projection. Transcribed/reviewed by repository curator, 2026-11-07. This is factual derived evidence, not a reproduction of whole photographs. Native sources remain external.
+Method: visual review of photographs of real undersides, and solved cameras. Transcribed and reviewed by the repository curator, 2026-12-25. This is derived factual evidence; the photographs themselves stay outside the repository.
 
-Factory operations printed 72/73 names two bulbs on each 04C/08C circuit: one raised ramp/Million pair on 04C (public 28), one Million Plus/Compass pair on 08C (public 32). The insert-feature leader alone does not locate its bulb. The retained original f128/f132 effects and the 4K insert helpers are not physical socket geometry.
+Factory operations pages 72 and 73 name two bulbs on each of circuits 04C and 08C: the raised ramp dome and Million on 04C (public 28), Million Plus and Compass on 08C (public 32). The leaders of the factory drawing end on the insert features and do not locate the bulbs. The table's f128 and f132 effects and its insert helpers are not socket geometry.
 
-| Public output | Physical emitter | Normalized perpendicular glass-body projection | Conservative uncertainty |
-| --- | --- | --- | --- |
-|28|Million, separate from its ramp dome|(0.527,0.331)|0.015 normalized|
-|32|Million Plus, separate from Compass|(0.616,0.352)|0.015 normalized|
+| Public output | Bulb | What the position is | Normalized position | Height below the playfield |
+| --- | --- | --- | --- | --- |
+|28|Million, separate from its ramp dome|centre of the circle that the rounded end of the glass outlines|(0.525,0.331)|14 table units|
+|32|Million Plus, separate from Compass|point on the glass's axis halfway between the holder's face and the centre of its rounded end|(0.619,0.355)|29 table units, taken from the holder's face|
 
-The complete raw control reads, bare-photo-to-world homography, glass reads, brackets, immutable reproduction inputs and their hashes are in `tools/seeds/williams/whirlwind-1990-hidden-bulbs.json`. Both targets are inside the convex hull of their non-bulb controls. Bounds 952x2164 are the retained 4K table; normalized coordinates share left 0/right 1,rear 0/front 1 convention with the original 964x2162 table. Depth only removes perspective in XY; no canonical Z or exact filament is claimed.
+Both bulbs lie flat below the wood in a black wedge holder, over the amber triangle of Million and the red triangle of Million Plus. The coordinates are those of the 952x2164 table.
 
-Million: two stock Sept 12 views show a large clear pear globe beside the long amber triangle, with a separate conventional diode/bayonet nearby. Nine non-bulb anchors initially register the right camera; 88 same-wood matches transfer the left. Because that first anchor cluster does not enclose the bulb, three additional forward openings were independently read on the left view: amber round window, red horizontal opening and long routed slot. A guessed T-nut is rejected (219–249 px residual), never included. Joint camera fits use the 9 right plus 3 left absolute anchors. Focal 2650–3375 native pixels brackets the actual Samsung SM-G930P 4.2 mm/26 mm-equiv EXIF; five glass-read pairs test partial occlusion. Every accepted physical body solution is inside the combined control hull. At 3010 px nominal center (0.5266,0.3310) rounds to the published point; right-control median 11.6 px, forward-left residuals 6.5/17.9/22.2 px and same-wood median 4.1 px. Raw residuals and all focal/read variants are retained. A few wide edge-read combinations imply glass inside wood and are rejected. No C4 cable color is asserted through the loom. Physical identity converges from factory named location, actual separate #906-type wedge globe at the amber opening and the accounted-for other flashlamps.
+## Photographs and controls
 
-Million Plus: Pinside SimplePin posts 6093 and 6112 expose the same black wedge holder and pear globe over the red triangle before/after a lamp-loom stage; actual glass reads (686,1283)/(932,1264) after 270 degree rotation. Eight original non-bulb controls were supplemented by the independently read long routed slot and right outer round wood bore, enclosing the bulb in the full ten-control hull. These additions deliberately supersede the older unbounded fit. Independent 29/46/69 same-wood match sets locate the second camera. No usable focal EXIF: 1550–2600 pixel bracket gives x 0.6130–0.6187,y 0.3506–0.3526; first-anchor RMS 4.8–10.4 px, second-view median 2.0–8.9 px, individual glass image residuals about 2.1 px or less. The 1300 px solution puts glass inside wood and is rejected. The published (0.616,0.352) represents the bounded physically plausible bracket. The older unbounded camera/planar comparators differ by about 0.011 normalized and do not supply the canonical center. A nearby known 03C holder has identical construction; its held-out planar check lands within 0.005 normalized of the factory location. Stock Sept 12 photographs independently show the continuous black/grey striped 08C feed entering this holder. Their loom-covered neck is identity evidence, never a substitute glass center.
+The cameras are solved from openings, T-nuts and screw holes of the wood itself. Their places come from a photograph of the stripped playfield of the stock machine, `primary-google-selected/under-bare.jpg` (4032x2268, SHA-256 `65d1725bd5f015ae346355da9e43e9cff7329ac37c5263c13a74f38305030ef2`), which shows the same cracks and knots as the two stock photographs. Eighteen table objects register that board; left out one at a time they are met within .009.
 
-All photo targets are held out from wood fits. Square pixels, centered optical axes, focal brackets and no local radial distortion are explicit camera assumptions. The conservative 0.015 uncertainty also covers model registration and partial occlusion. Earlier collapsed SIFT fits, bad lock-anchor fit, uncorrected wood-plane glass projections and stock 43 neck-only reads are rejected as canonical coordinate sources; retained diagnostics keep their original candidate flags. Primary acceptance is the combined physical inspection and reproducible sensitivity analysis, not a changed diagnostic flag.
+| Photograph | Controls | Largest miss in pixels |
+| --- | --- | --- |
+|stock machine, from its left|20|12|
+|stock machine, from its right|23|9|
+|second machine, before its lamp loom (post 6093)|27|3|
+|second machine, with its lamp loom (post 6112)|25|3|
 
-## Exact photographs and regions
+## Reads
+
+- Million shows its rounded end on all four photographs. The stock pair alone puts it at (.525,.332), all four at (.525,.331).
+- The glass of Million Plus is behind the loom on the stock photographs. Its holder shows on the stock machine from its right and on both photographs of the second machine. These three locate the middle of the holder's face at (.627,.358), 29 units below the wood. The glass leaves the holder along the holder's own axis, so its height is taken from there, and each photograph of the second machine then gives its place by itself: (.619,.355) and (.619,.354).
+- Two sets of reads were made. The second reader saw only enlarged crops with a pixel grid and one sentence per point. The two sets differ by up to 9.2 pixels on the 4032-pixel photographs and by up to 5 on the 2048-pixel ones.
+
+Every camera was solved again for every focal length, with and without distortion, until the residual of its controls grew by 10 %. Over all of these lenses, both sets of reads and at least one pixel of read error, Million stays within .006, the holder's face within .004 and Million Plus within .006 of its place. The two photographs of Million Plus stay within .011 of each other. The limit is .015.
+
+An earlier version of this seed fitted the same photographs to fewer and coarser controls and put the bulbs at (.527,.331) and (.616,.352). With those controls the places moved by up to .042 when the lens changed.
+
+Identity: the factory location list names Million on 04C and Million Plus on 08C, and the other flashlamps are accounted for separately. On the stock machine the striped black and grey feed of 08C enters the Million Plus holder. No wire colour is claimed for Million, whose feed is hidden by the loom.
+
+The crops, both sets of reads and the control reads are in `external:pinmame-review-artifacts/whirlwind-20261225-bulb-cameras`, with a manifest whose digest is in the seed. The seed is `tools/seeds/williams/whirlwind-1990-hidden-bulbs.json`.
+
+## Exact photographs
 
 - `parent-google-rear-early/selected-originals/million-upper-left.jpg` (4032x2268), SHA256 `b52c102153f2e37c3f1e1368cc290b645291185e38716cf769d758f59c4db092`, acquired `2026-11-07T04:49:50.759907+00:00`. Original: https://lh3.googleusercontent.com/pw/AP1GczNK8b9XhKIKSwKtT8-E0FwwMaQLMpta7i5iyrIfVPv_HiS2BQqEMwTthCbl3IsIDZ1p0ncUEUiEkL0dVf-01e7rrT64DMoF0LCQxSoujORKVI3IwRU=s0-d-ip . Page: https://photos.google.com/share/AF1QipNzrJHgP9BLLB02wpWCcNedqbYrZ-7gK-thqLpWC58RAPj1LI-ce-oyUNx3vEoz2Q/photo/AF1QipNG_aRqzSpyrxX3hcvWKEhUZPVj2puLBNyMvRAB?key=RXlKRjZlVGlyZ0x6T1FEUUFhR2U4eTdsNjBjR2h3 .
 
@@ -27,10 +46,4 @@ All photo targets are held out from wood fits. Square pixels, centered optical a
 
 - `parent-club-stage-originals/post6112-00.jpg` (2048x1536), SHA256 `965767c1d2e2f851205a15c07732df48b34af3717320ab680579f0422204f37e`, acquired `2026-11-07T03:43:06.408161+00:00`. Original: https://o.pinside.com/7/11/c4/711c4a8eb3ae59a337432a491d456b6856048dc3.jpeg . Page: https://pinside.com/pinball/forum/topic/whirlwind-club-members-only/page/123 .
 
-Million stock right native region (1700,1530)-(2050,1775), glass read variants near (1888,1650); stock left region (1800,940)-(2110,1150), read near (1985,1040). Plus stock right region (2150,1300)-(2500,1550) shows holder/striped tail but occludes glass. Plus exposed 6093 rotated region (655,1216)-(786,1338), 6112 rotated region (885,1210)-(1010,1320). Exact read arrays and source hashes are pinned in the seed. Pinside sequence numbers 6093/6112 are thread-local locators, not global post IDs.
-
-Reproduce from `external:pinmame-review-artifacts/whirlwind-20261106/primary-hidden-reviewed/`: Python 3.12 with retained OpenCV/NumPy/SciPy, run `parent_stock44_joint_camera.py` and `parent_simplepin43_bounded.py` in that folder. Read-only native inputs and frozen JSON are hashed in the seed; the repository curator reproduced both calculations before acceptance. These scripts write only their local diagnostic copies.
-
-The pinned seed contains all 12/10 absolute control coordinates and a three-control positive convex-combination certificate for each published point; their weights sum to 1 and reproduce its world XY. This makes the no-extrapolation check independent of OpenCV/SciPy at curator/test time. Original nine/eight-control fits remain hashed only as historical comparators.
-
-An additional Million check omits each of the three forward openings separately at 2850/3010/3200 px (nine fits). All nominal bulbs remain inside the remaining controls; XY spans 0.5250–0.5277/0.3287–0.3323. Maximum withheld errors by feature are approximately 17/29/36 native pixels. The original bad T-nut is permanently absent from this check. The frozen `parent_stock44_joint_holdouts.py` and its full diagnostic are hashed in the seed and were independently reproduced.
+Post numbers 6093 and 6112 are places in the thread, not global post identifiers.
